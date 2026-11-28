@@ -62,8 +62,9 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
       const b = start('waxward'); safe(); player.x = b.cx() - 420;
       step(30, safe);
       const sig = { ram: until(b, /^ram$/, 900), seal: until(b, /^seal$/, 300) };
-      step(80, safe);
-      sig.walls = b.hum.walls.length; sig.wallUp = b.hum.walls.some(w => w.h > 0.9);
+      // the sealing sentence ends (a greedy player at its back is stung out of it, and then it finishes the wall)
+      step(60 * 4, (i) => { safe(); if (i > 20 && !/^(seal|stingwarn|sting|stingspent)$/.test(b.st)) return false; });
+      sig.after = b.st; sig.walls = b.hum.walls.length; sig.wallUp = b.hum.walls.some(w => w.h > 0.9);
       // B: in the seal, its back takes a whole blow and its plated head turns it
       hbSet(b, 'seal', 1.5); const f = b.face, R = b.hum.R;
       const back = whole(b, R.x - f * 90, R.gy - 60), headK = whole(b, R.x + f * 110, R.gy - 70);
