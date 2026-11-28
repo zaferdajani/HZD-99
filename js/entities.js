@@ -8242,6 +8242,16 @@ const EKIND = {
   // three quarters of her on the same plates (tests/foescale.cjs holds the band:
   // an agent reads between 1.5 and 2 of her; nothing else is as big as she is).
   sage: { w: 48, h: 102, hp: 150, spd: 170 },
+  // THE HUM (kingdom 6, zone F) — the hive's machines, each built on the real
+  // insect (js/hum-foes.js). spd is the body's flight or walk; the grub is set
+  // in its cell and its spd is 0. Sizes are the drawn body's, inside her weight
+  // class (tests/foescale.cjs).
+  worker: { w: 34, h: 30, hp: 26, spd: 130 },
+  lancer: { w: 36, h: 32, hp: 34, spd: 150 },
+  grub: { w: 56, h: 40, hp: 40, spd: 0 },
+  nurse: { w: 34, h: 30, hp: 30, spd: 115 },
+  dangler: { w: 40, h: 34, hp: 34, spd: 120 },
+  spiderling: { w: 40, h: 30, hp: 16, spd: 120 },
 };
 // Authored roles, never inferred from the sprite colour. Sages keep their
 // dedicated rescue encounter; industrial hazards contain no captive person.
@@ -8249,7 +8259,10 @@ const STORY_ACTOR_ROLES = Object.freeze({
   crawler: 'infected-person', guard: 'infected-person', flier: 'infected-person',
   hopper: 'infected-person', bat: 'infected-person', sage: 'sage',
   turret: 'empty-construct', blob: 'empty-construct', surge: 'empty-construct',
-  kiln: 'empty-construct', rime: 'empty-construct', snare: 'empty-construct'
+  kiln: 'empty-construct', rime: 'empty-construct', snare: 'empty-construct',
+  // the hive's (js/hum-foes.js): infected like the meadow's, bound by her blow, purified by the crystal
+  worker: 'infected-person', lancer: 'infected-person', grub: 'infected-person', nurse: 'infected-person',
+  dangler: 'infected-person', spiderling: 'infected-person'
 });
 // ...and a STAGED body (the corridor meeting, the break: Boss.meet) is a
 // scene, not a fight — no blow lands on it, so nothing can free or fell the

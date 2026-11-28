@@ -317,3 +317,26 @@ Masters (the public preview MP3s), the alternates and `SOURCES.json` with every 
 
 `fonts/cinzel-latin.woff2`, `fonts/cinzel-latin-ext.woff2` — **Cinzel** by Natanael Gama (The Cinzel Project Authors, https://github.com/NDISCOVER/Cinzel), **SIL Open Font License 1.1** (`fonts/Cinzel-OFL.txt`), the Google Fonts woff2 subsets, unmodified; the character menu's page names.
 
+
+## THE HUM — its foes and the agent SMOKER (2026-11-28)
+
+The insects and SMOKER are drawn in code as stand-ins until their Higgsfield art is fired (the owner, 2026-11-28); nothing of theirs is generated. What they SOUND like is recorded: cut by `tools/hum-audio.py` (cuts in `source/audio/hum/cuts.json`) into `sfx/hum/*.ogg` from **CC0 1.0** recordings on Freesound, archived unchanged (the public preview MP3s) in `source/audio/hum/` with `SOURCES.json` — every page, author and licence, each licence read on the sound's own page.
+
+| file | what | source (all **CC0 1.0**) |
+|---|---|---|
+| `sfx/hum/bee1.ogg` | the worker's wings | **"Insects - Bee; Honeybee, Buzz, Close Perspective" by TheKingOfGeeks360** — https://freesound.org/people/TheKingOfGeeks360/sounds/846433/ |
+| `sfx/hum/bee2.ogg` | the worker's wings, another bee | **"Bee buzzing.wav" by DrDufus** — https://freesound.org/people/DrDufus/sounds/462875/ |
+| `sfx/hum/wasp.ogg` | the lancer's hover and aim | **"Wasp Buzzing 02" by loganzsound** — https://freesound.org/people/loganzsound/sounds/856766/ |
+| `sfx/hum/dive.ogg` | the lancer's dive | **"Wasp Wings 2" by Wakerone** — https://freesound.org/people/Wakerone/sounds/398487/ |
+| `sfx/hum/sting.ogg` | the sting going into the floor | **"Porre_Stabbing_Knife_Various.wav" by LamaMakesMusic** — https://freesound.org/people/LamaMakesMusic/sounds/403532/ |
+| `sfx/hum/nurse.ogg` | the nurse | **"Bumblebee" by Breviceps** — https://freesound.org/people/Breviceps/sounds/466795/ |
+| `sfx/hum/spit.ogg`, `wax.ogg` | the grub's spit, the wax landing | **"squelch_3" by QuantumFellow** — https://freesound.org/people/QuantumFellow/sounds/734836/ ; **"Squelching SFX [6]" by SoundDesignForYou** — https://freesound.org/people/SoundDesignForYou/sounds/649982/ |
+| `sfx/hum/skit1.ogg`, `skit2.ogg` | the spiders' legs | **"Cockroaches scurrying and scratching within a cage" by ThabzMalik** — https://freesound.org/people/ThabzMalik/sounds/767054/ |
+| `sfx/hum/silk.ogg` | the dangler's drop and swing on its thread | **"Foley_Whoosh_Rope_Mono.wav" by Nox_Sound** — https://freesound.org/people/Nox_Sound/sounds/473583/ |
+| `sfx/hum/snap.ogg` | the thread cut | **"Guitar string snap or breaks - various sounds" by khenshom** — https://freesound.org/people/khenshom/sounds/537084/ |
+| `sfx/hum/puff.ogg`, `douse.ogg` | SMOKER's smoke, and the smoke going out | **"Steam/hiss" by wubitog** — https://freesound.org/people/wubitog/sounds/234782/ (douse layered with 571330) |
+| `sfx/hum/bank.ogg` | THE SMOKE BANK rolling out | **"G39-24-Steam Hiss.wav" by craigsmith** — https://freesound.org/people/craigsmith/sounds/438641/ |
+| `sfx/hum/chain1.ogg`, `chain2.ogg` | the censer's chain swung | **"chain" by Nireesa** — https://freesound.org/people/Nireesa/sounds/871608/ ; **"Chain rustle" by Mafon2** — https://freesound.org/people/Mafon2/sounds/347820/ |
+| `sfx/hum/clank.ogg` | the censer struck | **"Metal chain set down on hard floor.wav" by 99021905683** — https://freesound.org/people/99021905683/sounds/571330/ |
+
+Real recordings, never oscillators. A blow on one of them is the game's existing Kenney impacts (`sfx/hits/`).

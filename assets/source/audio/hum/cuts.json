@@ -1,0 +1,148 @@
+{
+ "bee1": {
+  "out": "assets/sfx/hum/bee1.ogg",
+  "layers": [
+   "honeybee_close_thekingofgeeks360_846433.mp3"
+  ],
+  "seconds": 1.45,
+  "loudest_100ms_rms": 0.385
+ },
+ "bee2": {
+  "out": "assets/sfx/hum/bee2.ogg",
+  "layers": [
+   "bee_close_drdufus_462875.mp3"
+  ],
+  "seconds": 1.3,
+  "loudest_100ms_rms": 0.174
+ },
+ "wasp": {
+  "out": "assets/sfx/hum/wasp.ogg",
+  "layers": [
+   "wasp_buzz_loganzsound_856766.mp3"
+  ],
+  "seconds": 1.4,
+  "loudest_100ms_rms": 0.164
+ },
+ "dive": {
+  "out": "assets/sfx/hum/dive.ogg",
+  "layers": [
+   "wasp_wings_wakerone_398487.mp3"
+  ],
+  "seconds": 0.887,
+  "loudest_100ms_rms": 0.186
+ },
+ "sting": {
+  "out": "assets/sfx/hum/sting.ogg",
+  "layers": [
+   "knife_stab_lamamakesmusic_403532.mp3"
+  ],
+  "seconds": 0.46,
+  "loudest_100ms_rms": 0.168
+ },
+ "nurse": {
+  "out": "assets/sfx/hum/nurse.ogg",
+  "layers": [
+   "bumblebee_breviceps_466795.mp3"
+  ],
+  "seconds": 1.6,
+  "loudest_100ms_rms": 0.366
+ },
+ "spit": {
+  "out": "assets/sfx/hum/spit.ogg",
+  "layers": [
+   "squelch_quantumfellow_734836.mp3",
+   "squelch_sounddesignforyou_649982.mp3"
+  ],
+  "seconds": 0.56,
+  "loudest_100ms_rms": 0.186
+ },
+ "wax": {
+  "out": "assets/sfx/hum/wax.ogg",
+  "layers": [
+   "squelch_sounddesignforyou_649982.mp3"
+  ],
+  "seconds": 0.889,
+  "loudest_100ms_rms": 0.167
+ },
+ "skit1": {
+  "out": "assets/sfx/hum/skit1.ogg",
+  "layers": [
+   "cockroach_scurry_thabzmalik_767054.mp3"
+  ],
+  "seconds": 0.52,
+  "loudest_100ms_rms": 0.169
+ },
+ "skit2": {
+  "out": "assets/sfx/hum/skit2.ogg",
+  "layers": [
+   "cockroach_scurry_thabzmalik_767054.mp3"
+  ],
+  "seconds": 0.554,
+  "loudest_100ms_rms": 0.162
+ },
+ "silk": {
+  "out": "assets/sfx/hum/silk.ogg",
+  "layers": [
+   "rope_whoosh_noxsound_473583.mp3"
+  ],
+  "seconds": 0.374,
+  "loudest_100ms_rms": 0.194
+ },
+ "snap": {
+  "out": "assets/sfx/hum/snap.ogg",
+  "layers": [
+   "string_snap_khenshom_537084.mp3"
+  ],
+  "seconds": 0.48,
+  "loudest_100ms_rms": 0.205
+ },
+ "puff": {
+  "out": "assets/sfx/hum/puff.ogg",
+  "layers": [
+   "steam_hiss_wubitog_234782.mp3"
+  ],
+  "seconds": 1.45,
+  "loudest_100ms_rms": 0.232
+ },
+ "bank": {
+  "out": "assets/sfx/hum/bank.ogg",
+  "layers": [
+   "steam_hiss_craigsmith_438641.mp3"
+  ],
+  "seconds": 3.144,
+  "loudest_100ms_rms": 0.277
+ },
+ "chain1": {
+  "out": "assets/sfx/hum/chain1.ogg",
+  "layers": [
+   "chain_rattle_nireesa_871608.mp3"
+  ],
+  "seconds": 0.75,
+  "loudest_100ms_rms": 0.182
+ },
+ "chain2": {
+  "out": "assets/sfx/hum/chain2.ogg",
+  "layers": [
+   "chain_rustle_mafon2_347820.mp3"
+  ],
+  "seconds": 0.62,
+  "loudest_100ms_rms": 0.162
+ },
+ "clank": {
+  "out": "assets/sfx/hum/clank.ogg",
+  "layers": [
+   "chain_setdown_99021905683_571330.mp3"
+  ],
+  "seconds": 0.6,
+  "loudest_100ms_rms": 0.301
+ },
+ "douse": {
+  "out": "assets/sfx/hum/douse.ogg",
+  "layers": [
+   "steam_hiss_wubitog_234782.mp3",
+   "chain_setdown_99021905683_571330.mp3"
+  ],
+  "seconds": 1.25,
+  "loudest_100ms_rms": 0.23
+ }
+}

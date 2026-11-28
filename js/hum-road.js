@@ -1,5 +1,5 @@
 // ===========================================================================
-// THE HUM'S ROAD (owner, 2026-11-28) — Kingdom 6, zone F. docs/HUM_BUILD.md
+// THE HUMR'S ROAD (owner, 2026-11-28) — Kingdom 6, zone F. docs/HUM_BUILD.md
 // is the contract, docs/INSECT_KINGDOMS.md the design.
 //
 // The first kingdom gave her the sword (Ratchet's forge, the raw marble); the
@@ -20,7 +20,7 @@
 // The stand-ins: Wick and the vats are drawn here in code until Higgsfield
 // draws them (the owner, 2026-11-28); nothing else depends on how they look.
 // ===========================================================================
-const HUM = { forge: null, toldT: 0 };
+const HUMR = { forge: null, toldT: 0 };
 const HUM_NECTARS = ['v1', 'v2', 'v3'];
 const HUM_HIDDEN = ['F6'];                     // what the Carrier Note charts
 
@@ -32,7 +32,7 @@ function humNectarCount(save) { const f = (save || G.save || {}).flags || {}; re
 function humUpdate(dt) {
   if (typeof venomStep === 'function') venomStep(dt);
   humForgeStep(dt);
-  if (HUM.toldT > 0) HUM.toldT -= dt;
+  if (HUMR.toldT > 0) HUMR.toldT -= dt;
   const f = humFlags();
   // the fragment's map: everything hidden in the Hum is charted once SMOKER's note is hers
   if (f.carrierNote && !f.carrierCharted && G.save) {
@@ -88,7 +88,7 @@ function humNearLabel(s) {
 function humTakeNectar(s) {
   const f = humFlags(), k = 'nectar_' + s.extra;
   if (!HUM_NECTARS.includes(s.extra)) return false;
-  if (f[k]) { if (HUM.toldT <= 0) { G.toast(t('hum_vat_dry')); HUM.toldT = 2; } return true; }
+  if (f[k]) { if (HUMR.toldT <= 0) { G.toast(t('hum_vat_dry')); HUMR.toldT = 2; } return true; }
   f[k] = 1; persist();
   const n = humNectarCount();
   if (typeof burst === 'function') burst(s.x + s.w / 2, s.y + s.h * 0.3, 14, '#f2b13c', 160, 0.55, 300, 2.4, false);
@@ -104,10 +104,10 @@ function humForge(s) {
   f.stinger = 0; f.stingerUsed = 1;
   f.venomMade = 1; f.venomOn = 1;
   persist();
-  HUM.forge = { t: 0, n: 0, x: s.x + s.w / 2, y: s.y + s.h * 0.45 };
+  HUMR.forge = { t: 0, n: 0, x: s.x + s.w / 2, y: s.y + s.h * 0.45 };
 }
 function humForgeStep(dt) {
-  const F = HUM.forge; if (!F) return;
+  const F = HUMR.forge; if (!F) return;
   F.t += dt;
   // three drops into the blade, each heard, each a green burst; then the card
   while (F.n < 3 && F.t >= 0.15 + F.n * 0.32) {
@@ -116,7 +116,7 @@ function humForgeStep(dt) {
     if (typeof cam !== 'undefined') cam.shake = Math.max(cam.shake, 2);
     F.n++;
   }
-  if (F.t >= 1.2) { HUM.forge = null; if (typeof showItem === 'function') showItem(t('hum_venom'), t('hum_venom_card'), null); }
+  if (F.t >= 1.2) { HUMR.forge = null; if (typeof showItem === 'function') showItem(t('hum_venom'), t('hum_venom_card'), null); }
 }
 
 // ---- the stand-ins, drawn in code (Higgsfield replaces them) -----------------------

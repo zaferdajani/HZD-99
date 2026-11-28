@@ -1,0 +1,328 @@
+{
+  "note": "THE HUM's foes and SMOKER (js/hum-foes.js, js/smoker.js), 2026-11-28. All Freesound files are the public HQ preview MP3s (128 kbps), not the originals (those need a login). Every licence was read on the sound's own page (licence link http://creativecommons.org/publicdomain/zero/1.0/), by tools that fetched each page. Judgements are from title, tags and a loudness/envelope/centroid check, not listening. Cut by tools/hum-audio.py into assets/sfx/hum/.",
+  "files": [
+    {
+      "file": "honeybee_close_thekingofgeeks360_846433.mp3",
+      "used_for": "worker: bee1",
+      "title": "Insects - Bee; Honeybee, Buzz, Close Perspective",
+      "author": "TheKingOfGeeks360",
+      "page": "https://freesound.org/people/TheKingOfGeeks360/sounds/846433/",
+      "download": "https://cdn.freesound.org/previews/846/846433_15895934-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 3.80798,
+      "tags": [
+        "bee",
+        "buzz",
+        "buzzing",
+        "honeybee",
+        "insect"
+      ]
+    },
+    {
+      "file": "bee_close_drdufus_462875.mp3",
+      "used_for": "worker: bee2",
+      "title": "Bee buzzing.wav",
+      "author": "DrDufus",
+      "page": "https://freesound.org/people/DrDufus/sounds/462875/",
+      "download": "https://cdn.freesound.org/previews/462/462875_4474247-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 20.4848,
+      "tags": [
+        "Bee",
+        "buzz",
+        "buzzing",
+        "fly",
+        "insect"
+      ]
+    },
+    {
+      "file": "wasp_buzz_loganzsound_856766.mp3",
+      "used_for": "lancer: wasp (hover)",
+      "title": "Wasp Buzzing 02",
+      "author": "loganzsound",
+      "page": "https://freesound.org/people/loganzsound/sounds/856766/",
+      "download": "https://cdn.freesound.org/previews/856/856766_16682330-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 3.61117,
+      "tags": [
+        "Buzz",
+        "Wasp",
+        "Wings",
+        "bee",
+        "bug",
+        "buzz",
+        "buzzing",
+        "fly",
+        "insect",
+        "insects",
+        "mosquito",
+        "nature",
+        "summer"
+      ]
+    },
+    {
+      "file": "wasp_wings_wakerone_398487.mp3",
+      "used_for": "lancer: dive",
+      "title": "Wasp Wings 2",
+      "author": "Wakerone",
+      "page": "https://freesound.org/people/Wakerone/sounds/398487/",
+      "download": "https://cdn.freesound.org/previews/398/398487_7399650-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 1.20954,
+      "tags": [
+        "24-bit",
+        "48000",
+        "Animal",
+        "Bee",
+        "Buzz",
+        "Buzzing",
+        "Flutter",
+        "Hum",
+        "Insect",
+        "Wasp",
+        "Wav",
+        "woosh"
+      ]
+    },
+    {
+      "file": "bumblebee_breviceps_466795.mp3",
+      "used_for": "nurse",
+      "title": "Bumblebee",
+      "author": "Breviceps",
+      "page": "https://freesound.org/people/Breviceps/sounds/466795/",
+      "download": "https://cdn.freesound.org/previews/466/466795_9159316-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 4.1551,
+      "tags": [
+        "bee",
+        "bumble",
+        "bumblebee",
+        "buzz",
+        "buzzing",
+        "fly",
+        "flying",
+        "hornet",
+        "insect",
+        "nature",
+        "sound",
+        "wasp",
+        "wings"
+      ]
+    },
+    {
+      "file": "cockroach_scurry_thabzmalik_767054.mp3",
+      "used_for": "spiderling and dangler legs: skit1, skit2",
+      "title": "Cockroaches scurrying and scratching within a cage",
+      "author": "ThabzMalik",
+      "page": "https://freesound.org/people/ThabzMalik/sounds/767054/",
+      "download": "https://cdn.freesound.org/previews/767/767054_15764451-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 21.397,
+      "tags": [
+        "Cage",
+        "Cockroach",
+        "Insect",
+        "OWI",
+        "Rustling",
+        "Scratching",
+        "Scurrying",
+        "Tapping",
+        "cage",
+        "insect",
+        "insects",
+        "movement",
+        "sound",
+        "sounds"
+      ]
+    },
+    {
+      "file": "rope_whoosh_noxsound_473583.mp3",
+      "used_for": "dangler: silk (the drop, the swing)",
+      "title": "Foley_Whoosh_Rope_Mono.wav",
+      "author": "Nox_Sound",
+      "page": "https://freesound.org/people/Nox_Sound/sounds/473583/",
+      "download": "https://cdn.freesound.org/previews/473/473583_9250976-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 0.428958,
+      "tags": [
+        "rope",
+        "swhish",
+        "swoosh",
+        "whip",
+        "whoosh",
+        "woosh"
+      ]
+    },
+    {
+      "file": "string_snap_khenshom_537084.mp3",
+      "used_for": "dangler: snap (the thread cut)",
+      "title": "Guitar string snap or breaks - various sounds",
+      "author": "khenshom",
+      "page": "https://freesound.org/people/khenshom/sounds/537084/",
+      "download": "https://cdn.freesound.org/previews/537/537084_6652872-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 35.9882,
+      "tags": [
+        "acoustic",
+        "awkward",
+        "break",
+        "cartoon",
+        "cut",
+        "effect",
+        "funny",
+        "guitar",
+        "hit",
+        "instrument",
+        "loose",
+        "metal",
+        "multiple",
+        "musical"
+      ]
+    },
+    {
+      "file": "squelch_quantumfellow_734836.mp3",
+      "used_for": "grub: spit",
+      "title": "squelch_3",
+      "author": "QuantumFellow",
+      "page": "https://freesound.org/people/QuantumFellow/sounds/734836/",
+      "download": "https://cdn.freesound.org/previews/734/734836_14713973-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 0.568889,
+      "tags": [
+        "flesh",
+        "fruit",
+        "gore",
+        "hit",
+        "horror",
+        "impact",
+        "squelch",
+        "squish",
+        "zombie"
+      ]
+    },
+    {
+      "file": "squelch_sounddesignforyou_649982.mp3",
+      "used_for": "grub: spit layer, wax",
+      "title": "Squelching SFX [6]",
+      "author": "SoundDesignForYou",
+      "page": "https://freesound.org/people/SoundDesignForYou/sounds/649982/",
+      "download": "https://cdn.freesound.org/previews/649/649982_13085623-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 0.988,
+      "tags": [
+        "Squelch",
+        "Squelching",
+        "blood",
+        "flesh",
+        "gore",
+        "tear"
+      ]
+    },
+    {
+      "file": "steam_hiss_wubitog_234782.mp3",
+      "used_for": "SMOKER: puff, douse",
+      "title": "Steam/hiss",
+      "author": "wubitog",
+      "page": "https://freesound.org/people/wubitog/sounds/234782/",
+      "download": "https://cdn.freesound.org/previews/234/234782_3501487-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 1.47447,
+      "tags": [
+        "hiss",
+        "steam",
+        "steamengine",
+        "vapour"
+      ]
+    },
+    {
+      "file": "steam_hiss_craigsmith_438641.mp3",
+      "used_for": "SMOKER: bank",
+      "title": "G39-24-Steam Hiss.wav",
+      "author": "craigsmith",
+      "page": "https://freesound.org/people/craigsmith/sounds/438641/",
+      "download": "https://cdn.freesound.org/previews/438/438641_2524442-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 18.4825,
+      "tags": [
+        "Hiss",
+        "Optical",
+        "Steam",
+        "Vintage"
+      ]
+    },
+    {
+      "file": "chain_rattle_nireesa_871608.mp3",
+      "used_for": "SMOKER: chain1",
+      "title": "chain",
+      "author": "Nireesa",
+      "page": "https://freesound.org/people/Nireesa/sounds/871608/",
+      "download": "https://cdn.freesound.org/previews/871/871608_19197649-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 6.07454,
+      "tags": [
+        "chain",
+        "metal",
+        "rattle"
+      ]
+    },
+    {
+      "file": "chain_rustle_mafon2_347820.mp3",
+      "used_for": "SMOKER: chain2",
+      "title": "Chain rustle",
+      "author": "Mafon2",
+      "page": "https://freesound.org/people/Mafon2/sounds/347820/",
+      "download": "https://cdn.freesound.org/previews/347/347820_1196472-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 5.96429,
+      "tags": [
+        "chain",
+        "chains",
+        "draw",
+        "hit",
+        "metal",
+        "nunchucks",
+        "rustle",
+        "scrape",
+        "short",
+        "steel"
+      ]
+    },
+    {
+      "file": "chain_setdown_99021905683_571330.mp3",
+      "used_for": "SMOKER: clank (the censer), douse layer",
+      "title": "Metal chain set down on hard floor.wav",
+      "author": "99021905683",
+      "page": "https://freesound.org/people/99021905683/sounds/571330/",
+      "download": "https://cdn.freesound.org/previews/571/571330_12894507-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 0.615479,
+      "tags": [
+        "chain",
+        "clang",
+        "iron",
+        "metal",
+        "metallic",
+        "steel"
+      ]
+    },
+    {
+      "file": "knife_stab_lamamakesmusic_403532.mp3",
+      "used_for": "lancer: sting (stuck in the floor)",
+      "title": "Porre_Stabbing_Knife_Various.wav",
+      "author": "LamaMakesMusic",
+      "page": "https://freesound.org/people/LamaMakesMusic/sounds/403532/",
+      "download": "https://cdn.freesound.org/previews/403/403532_3012788-hq.mp3",
+      "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+      "duration_s": 66.2092,
+      "tags": [
+        "break",
+        "flesh",
+        "knife",
+        "porre",
+        "stab",
+        "stabbing",
+        "wood"
+      ]
+    }
+  ]
+}
