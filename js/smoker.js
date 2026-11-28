@@ -24,7 +24,7 @@
 //       hip in front of him; spent, the chain winds back (0.7 s: the opening)
 //     the PUFF — the censer raised to his hood, a breath in (0.5 s), and a cloud of
 //       burning smoke rolled along the floor at her (jump it, or be back from it);
-//       he coughs it out (0.7 s: the opening). Phase two: three of them.
+//       he coughs it out (0.7 s: the opening). Phase two: two of them, 0.6 s apart (a jump between them).
 //     the HOOK — the censer whirled overhead (0.6 s; it picks her spot at 0.4 s and
 //       holds it) and brought down on it; it lies there while he hauls on the chain
 //       (0.85 s: strike the CENSER on the floor and he is bared)
@@ -59,7 +59,7 @@ const SMOKER = Object.freeze({
   room: 'GF1D', hp: 980,
   beat1: 0.65, beat2: 0.5, hold: [130, 300],
   swingprep: 0.45, swing: 0.32, swingR: 128, swingRec: 0.7,
-  puffprep: 0.5, puff: 0.22, puffV: 300, puffLife: 0.95, puffR: 30, puffH: 58, puffRec: 0.7, puffGap: 0.32,
+  puffprep: 0.5, puff: 0.22, puffV: 300, puffLife: 0.95, puffR: 30, puffH: 58, puffRec: 0.7, puffGap: 0.6,
   hookprep: 0.6, hookLock: 0.4, hook: 0.42, hookH: 150, hookR: 50, hookRec: 0.85,
   bankprep: 0.7, bankGrow: 0.6, bank1: 5.0, bank2: 6.2, bankCd: 5.0, bankH: 2.35,
   lashEvery1: 1.15, lashEvery2: 0.85, lashprep: 0.5, lashLock: 0.3, lash: 0.28, lashBack: 0.36, lashR: 330, lashHit: 18, lurk: 70,
@@ -202,7 +202,7 @@ function smokerStep(e, dt) {
   const start = (k) => {
     e.recent = [k, ...(e.recent || [])].slice(0, 2); e.vx = 0; turn(face);
     if (k === 'swing') { smokerSet(e, 'swingprep', T.swingprep); e.inSmoke = false; sfx('sm_chain'); }
-    else if (k === 'puff') { smokerSet(e, 'puffprep', T.puffprep); e.puffN = p2 ? 3 : 1; sfx('sm_puff'); }
+    else if (k === 'puff') { smokerSet(e, 'puffprep', T.puffprep); e.puffN = p2 ? 2 : 1; sfx('sm_puff'); }
     else if (k === 'hook') { smokerSet(e, 'hookprep', T.hookprep); e.hookX = px; e.hookY = py; sfx('sm_chain'); }
     else if (k === 'bank') { smokerSet(e, 'bankprep', T.bankprep); sfx('sm_bank'); }
     sfx('tellmid');

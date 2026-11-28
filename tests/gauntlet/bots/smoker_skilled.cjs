@@ -15,7 +15,7 @@ module.exports = { boss: 'smoker', bot: `(bo, P, ctx) => {
   const face = (x) => { const d = Math.sign(x - pc); if (d && d !== P.face) keys[d > 0 ? R : L] = 1; };
   if (st !== ctx.lastSt) { ctx.hits = 0; ctx.lastSt = st; ctx.moved = 0; ctx.from = pc; }
   // ---- what is already flying, read with her own eyes ----
-  for (const h of (bo.haz || [])) if (h.k === 'puff') { const d = (pc - h.x) * h.dir; if (d > -10 && d < 70) jump(16); }
+  for (const h of (bo.haz || [])) if (h.k === 'puff') { const d = (pc - h.x) * h.dir; if (d > 30 && d < 120) jump(18); }
   const cen = bo.cen, cd = cen ? Math.hypot(cen.x - pc, cen.y - pm) : 1e9;
   const flung = st === 'lash' || st === 'lashback' || st === 'lashprep';
   if (flung && cen) {
@@ -30,6 +30,21 @@ module.exports = { boss: 'smoker', bot: `(bo, P, ctx) => {
   }
   ctx.jumped = 0; ctx.pcd = null;
   const b = bo.bank;
+  // ---- one of the hive in his chamber (a bee, a wasp, a spider): she cuts it down first, between his
+  //      moves, read as he is read (where it was 250 ms ago); she never turns her back on him for it ----
+  const add = G.enemies.find(q => q !== bo && !q.dead && !q.disabled && !q.calm && !q.rescued && q.kind !== 'sage');
+  if (add) {
+    const hist = ctx.addH && ctx.addOf === add ? ctx.addH : (ctx.addOf = add, ctx.addH = []);
+    hist.push({ hs: add.hs, x: add.x + add.w / 2, y: add.y + add.h / 2 }); if (hist.length > 16) hist.shift();
+    const a = hist[0], bd = Math.abs(a.x - pc), bv = pm - a.y;
+    // (his own moves come first: only in his neutral, or in the smoke while he lurks, is there time for it)
+    const busy = !/^(stand|walk|lurk|regather|bankend)$/.test(st) || ad < 150;
+    if (!busy) {
+      if ((a.hs === 'peel' || a.hs === 'dart' || a.hs === 'aim' || a.hs === 'dive' || a.hs === 'crouch' || a.hs === 'pounce') && bd < 150) { jump(14); go(-Math.sign(a.x - pc) || 1); return; }
+      if (bd < 72 && bv > -40 && bv < 90) { face(a.x); swing(); return; }
+      if ((a.hs === 'wheel' || a.hs === 'stuck' || a.hs === 'recover') && bd < 220) { go(Math.sign(a.x - pc)); return; }
+    }
+  }
   switch (st) {
     case 'bared': {                       // THE opening: run in, three blows (two after half), then out
       const lim = bo.hp <= bo.hpMax0 * 0.5 ? 2 : 3;
@@ -37,6 +52,7 @@ module.exports = { boss: 'smoker', bot: `(bo, P, ctx) => {
       return; }
     case 'swingrec': case 'puffrec': {
       const lim = bo.hp <= bo.hpMax0 * 0.5 ? 1 : 2;
+      if ((bo.haz || []).some(h => h.k === 'puff' && (pc - h.x) * h.dir > -40)) return;   // a cloud still rolling at her: not through it
       if (ctx.hits < lim && ad < 170) { if (ad > 58) go(dir); else { face(s.cx); if (swing()) ctx.hits++; } } else if (ad < 120) go(-dir);
       return; }
     case 'hookprep':                      // out from under it (it picks her spot and holds it), not far

@@ -58,7 +58,7 @@
 const HUM_KINDS = { worker: 'fly', lancer: 'fly', nurse: 'fly', grub: 'lie', dangler: 'hang', spiderling: 'walk' };
 // every number is seconds or px; every wind-up is 0.40 s or more (combat-design §2)
 const HUM = Object.freeze({
-  worker: { peel: 0.5, dart: 0.55, dartV: 360, wheel: 0.75, gap: 0.9, first: 0.8, slot: 30,
+  worker: { peel: 0.5, dart: 0.55, dartV: 360, wheel: 0.75, spent: 0.4, gap: 0.9, first: 0.8, slot: 30,
     up: 110, side: 80, near: 380, armForm: 0.6, armDart: 0.6, buzz: 1.9 },
   lancer: { aim: 0.6, track: 0.36, diveV: 520, dive: 1.0, stuck: 1.1, rise: 0.6, cd: [1.4, 2.4],
     side: 130, up: 140, reach: 280, armAir: 0.6 },
@@ -254,7 +254,10 @@ function humWorkerStep(e, dt, px, py, cx, cy) {
     }
     case 'wheel': {                                  // THE OPENING: spent, it slows and turns back up
       const s = humSlot(e), k = smoothK(FLY_K.riseX, dt);
-      e.vx = lerp(e.vx, (s.x - cx) * 0.6, k); e.vy = lerp(e.vy, Math.min(-40, (s.y - cy) * 0.6), smoothK(FLY_K.riseY * 0.4, dt));
+      // (it hangs where it struck, wings labouring, for the first half — within her reach — then climbs
+      // back to its place: an opening that has already flown off over her head is not an opening)
+      if (e.hAge < HUM.worker.spent) { const kh = smoothK(FLY_K.hold, dt); e.vx = lerp(e.vx, 0, kh); e.vy = lerp(e.vy, 12, kh); }
+      else { e.vx = lerp(e.vx, (s.x - cx) * 0.6, k); e.vy = lerp(e.vy, Math.min(-40, (s.y - cy) * 0.6), smoothK(FLY_K.riseY * 0.4, dt)); }
       moveEnt(e, dt);
       if (e.hT <= 0) humSet(e, 'form');
       return;
@@ -439,7 +442,12 @@ function humNurseStep(e, dt, px, py, cx, cy) {
   } else { tx = e.home.x + Math.sin(e.anim * 0.5) * 50; ty = e.home.y + Math.sin(e.anim * 1.1) * 8; if (Math.abs(e.vx) > 14) e.faceTo = Math.sign(e.vx); }
   // the room is the room: not out through its walls
   tx = clamp(tx, 30, G.roomDef.w * TILE - 30);
-  flySteer(e, tx, ty, e.spd, dt); moveEnt(e, dt);
+  // close to her it does not drift off, it BOLTS: straight away from her at once (a startled bee),
+  // not eased round on the cruising steer that would carry it on toward her for a beat
+  if (aw === 2 && !player.dead && dp < T.flee) {
+    const ux = (cx - px) / (dp || 1), uy = Math.min(-0.35, (cy - py) / (dp || 1)), k = smoothK(14, dt);
+    e.vx = lerp(e.vx, ux * e.spd * 1.3, k); e.vy = lerp(e.vy, uy * e.spd * 1.3, k); moveEnt(e, dt);
+  } else { flySteer(e, tx, ty, e.spd, dt); moveEnt(e, dt); }
 }
 
 // ---- the dangler -----------------------------------------------------------------
