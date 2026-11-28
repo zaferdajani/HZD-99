@@ -33,4 +33,4 @@ http.createServer((req, res) => {
   // most often EADDRINUSE: some other server (maybe another checkout's) holds
   // the port. tests/run.cjs then verifies by content whether it is this build.
   console.error('Test server not started: ' + e.message); process.exit(1);
-}).listen(8220, '127.0.0.1', () => console.log('Test server: http://127.0.0.1:8220 serving ' + root));
+}).listen(+(process.env.TEST_PORT || 8220), '127.0.0.1', () => console.log('Test server: http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + ' serving ' + root));

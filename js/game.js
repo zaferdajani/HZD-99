@@ -2411,7 +2411,7 @@ function vlinkTile(tx, ty) {
   if (L.gate && !exitOpen(L.gate)) return '.';
   const nx = tx - L.otx, ny = ty - L.oty, g = L.grid;
   if (ny < 0 || ny >= g.length || nx < 0 || nx >= g[0].length) return '.';
-  if (L.id === 'D3' && !G.save.flags.bossZero && ny >= 15 && nx >= 15 && nx <= 17) return '#';
+  if (L.id === 'D3' && ny >= 15 && nx >= 15 && nx <= 17 && d3KernelShut()) return '#';
   const ch = g[ny][nx];
   if ((ch === 'B' || ch === 'v') && G.save.broken[L.id + ':' + nx + ',' + ny]) return '.';
   return ch;
@@ -2693,7 +2693,7 @@ function topLedge(id, x0, y0, pref, assumeBroken) {
   const g = buildRoom(id), Ht = g.length, Wt = g[0].length;
   const PW = player ? player.w : 24, PH = player ? player.h : 36;
   const br = (G.save && G.save.broken) || {};
-  const plug = id === 'D3' && !(G.save && G.save.flags && G.save.flags.bossZero);
+  const plug = id === 'D3' && d3KernelShut();
   const cell = (tx, ty) => {
     if (tx < 0 || tx >= Wt) return '#';            // the room's sides are walls
     if (ty < 0 || ty >= Ht) return '.';            // under it is the shaft she came up
@@ -8517,7 +8517,7 @@ function tileSig(id) {
   // that gains or loses it must not reuse a bake made without it
   const frac = typeof brHas === 'function' && !isHero() && brHas('fracture') ? 1 : 0;
   return [tileGridId(id), typeof themeId === 'function' ? themeId() : '', br, f.taughtBreak ? 1 : 0, frac,
-    id === 'D3' ? (f.bossZero ? 1 : 0) : '', id === 'X1' && G.roomId === 'X1' && G.x1Bridge ? 1 : 0,
+    id === 'D3' ? (d3KernelShut() ? 0 : 1) : '', id === 'X1' && G.roomId === 'X1' && G.x1Bridge ? 1 : 0,
     tileArtState(ROCK_ART[def.zone]), tileArtState('platforms'), tileArtState('strataRubble'),
     tileArtState('strataIceB'), tileArtState('strataLava'), tileArtState(ik)].join('|');
 }
@@ -16669,11 +16669,13 @@ function drawWorldFrame() {
     c.restore();
   }
   // D3 kernel seal (dynamic, drawn over the cached tiles)
-  if (G.roomId === 'D3' && !G.save.flags.bossZero) {
+  if (G.roomId === 'D3' && d3KernelShut()) {
     const spu = 0.5 + Math.sin(performance.now() / 300) * 0.2;
-    c.fillStyle = 'rgba(224,90,255,' + (0.3 * spu + 0.25) + ')';
+    // (past GLACIERE it is the Hum's seal that holds it, in the hive's own amber: js/hum-world.js)
+    const humS = !!G.save.flags.bossZero, sc = humS ? '#ffb83e' : '#e05aff';
+    c.fillStyle = (humS ? 'rgba(255,184,62,' : 'rgba(224,90,255,') + (0.3 * spu + 0.25) + ')';
     c.fillRect(15 * TILE, 15 * TILE, 3 * TILE, 2 * TILE);
-    ftxt('✦', 16.5 * TILE, 15.8 * TILE, 22, '#e05aff', 'center', '#e05aff');
+    ftxt('✦', 16.5 * TILE, 15.8 * TILE, 22, sc, 'center', sc);
   }
   // ambient darkness — dynamic lights lift what matters
   // ONE MORE FLAT VEIL OVER THE WHOLE VIEW, and it is the fifth. Counted while

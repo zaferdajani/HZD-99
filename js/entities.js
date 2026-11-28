@@ -219,13 +219,22 @@ function relicHas(id) { return G.save.relics && G.save.relics.indexOf(id) >= 0; 
 // asks about tiles — the bake, the enemies, the blade breaking a hatch — is
 // about THIS room and must keep reading air past its edge.
 let tileLinkOn = false;
+// GLACIERE'S FLOOR, the Nest's way in, is sealed until she is purified — and, in the robot
+// world, until the Hum's sage is too (js/hum-world.js hwNestShut). Every reader of the seal asks here.
+function d3KernelShut() {
+  const f = G.save && G.save.flags;
+  if (!f || !f.bossZero) return true;
+  return typeof hwNestShut === 'function' && hwNestShut();
+}
 function tileAt(tx, ty) {
   const g = G.grid;
   if (ty < 0 || ty >= g.length || tx < 0 || tx >= g[0].length) {
     if (tileLinkOn && (ty < 0 || ty >= g.length) && typeof vlinkTile === 'function') return vlinkTile(tx, ty);
     return '.';
   }
-  if (G.roomId === 'D3' && !G.save.flags.bossZero && ty >= 15 && tx >= 15 && tx <= 17) return '#';
+  if (G.roomId === 'D3' && ty >= 15 && tx >= 15 && tx <= 17 && d3KernelShut()) return '#';
+  // (VENOMSPIRE's hollow east wall holds while she fights: js/hum-world.js)
+  if (G.roomId === 'F7' && typeof hwPlugShut === 'function' && hwPlugShut(tx, ty)) return '#';
   // X1: a hardlight bridge seals the floor entrance for the length of the
   // Prowler fight — but ONLY once she is inside and standing clear of it.
   // Until then the way in stays open. It holds through the death collapse,
