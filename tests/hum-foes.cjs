@@ -50,7 +50,11 @@ const SETUP = `
     build(g) { caveCarve(g, 'HUMT', { open: [], anchor: [{ x: 6, y: 15 }, { x: 20, y: 15, w2: 10 }, { x: 34, y: 15 }] }); } };
   if (!ROOMS.GF1D) ROOMS.GF1D = { zone: 'X', cave: 1, w: 44, h: 17, exits: {}, ents: [['sage', 33, 15]],
     build(g) { caveCarve(g, 'GF1D', { open: [], anchor: [{ x: 8, y: 15 }, { x: 33, y: 15, w2: 5 }, { x: 40, y: 15 }] }); } };
+  // THE SAME FIGHT EVERY RUN: each stage seeds the game's dice (as the gauntlet does), so a check
+  // that fails, fails every time and can be looked at
+  window.T_seed = (n) => { let h = (n || 1) * 2654435761 >>> 0; Math.random = () => ((h = Math.imul(h ^ (h >>> 15), 2246822519) + 0x9e3779b9 >>> 0) % 100000) / 100000; };
   window.T_stage = (room, flags) => {
+    T_seed(7);
     const sv = newSave(1); sv.time = 99; sv.storyVersion = 2; sv.weaponMode = 'single';
     Object.assign(sv.flags, { tut: 1, woke: 1, heal: 1, crystal: 1, pl_cshard: 1 }, flags || {});
     startGame(sv); loadRoom(room || 'HUMT'); G.state = 'PLAY'; G.wake = G.dialog = G.cut = G.panels = G.meet = null;
@@ -171,14 +175,21 @@ const SETUP = `
     T_run(6, () => { w.aware = 2; w.hs = 'hover'; w.atkCD = 9; player.x = 6 * TILE; if (n.hs === 'mend' && !mendSeen) { mendSeen = true; n.hurtT = 0.2; } else if (mendSeen && !broke && n.hs !== 'mend') broke = true; });
     // she runs at it: it flies off from her
     T_her(Math.max(2 * TILE, n.x - 120)); let away = 0, toward = 0, dMin = 1e9;
-    T_run(1.0, (f) => { keys[n.x > player.x ? 'ArrowRight' : 'ArrowLeft'] = 1; const dx = n.x - player.x, dy = n.y - player.y, d = Math.hypot(dx, dy);
+    // (measured between their middles: the distance the nurse itself judges her by)
+    T_run(1.0, (f) => { keys[n.x > player.x ? 'ArrowRight' : 'ArrowLeft'] = 1; const dx = (n.x + n.w / 2) - (player.x + player.w / 2), dy = (n.y + n.h / 2) - (player.y + player.h / 2), d = Math.hypot(dx, dy);
       if (f > 12) dMin = Math.min(dMin, d); if (f > 12 && d < HUM.nurse.flee) { if (dx * n.vx + dy * n.vy > 0) away++; else toward++; } });
-    return { mended, mends: G.humMends | 0, bound, lifted, mendSeen, broke, away, toward, dMin: Math.round(dMin) };
+    // ...and caught close (she is on it before it saw her coming): it bolts at once, away from her
+    T_her(20 * TILE); n.x = player.x + player.w / 2 + 70 - n.w / 2; n.y = player.y + player.h / 2 - 40 - n.h / 2; n.vx = -60; n.vy = 0; n.aware = 0; n.seen = false;
+    let bolt = 0, stay = 0;
+    T_run(0.5, (f) => { T_her(20 * TILE); if (f < 6) return; const dx = (n.x + n.w / 2) - (player.x + player.w / 2), dy = (n.y + n.h / 2) - (player.y + player.h / 2);
+      if (dx * n.vx + dy * n.vy > 0) bolt++; else stay++; });
+    return { mended, mends: G.humMends | 0, bound, lifted, mendSeen, broke, away, toward, dMin: Math.round(dMin), bolt, stay };
   });
   check('D  the nurse MENDS a hurt sister', D.mended > 0, D);
   check('   ...lifts a bound one back into the fight', D.lifted === true, { bound: D.bound, lifted: D.lifted });
   check('   ...a blow breaks the mend', D.mendSeen && D.broke, { mendSeen: D.mendSeen, broke: D.broke });
   check('   ...and it keeps away from her: run at, it flies off (never caught standing)', D.away >= D.toward * 3 && D.dMin > 30, { away: D.away, toward: D.toward, closest: D.dMin });
+  check('   ...and caught close before it saw her, it bolts away at once (from the sixth frame on, every frame)', D.bolt > 20 && D.stay === 0, { bolt: D.bolt, stay: D.stay });
 
   // ---- E: the dangler -----------------------------------------------------------------
   const E = await page.evaluate(() => {
