@@ -84,7 +84,8 @@ HUM_INIT.venomspire = function (b) {
   const H = b.hum; H.R = R;
   H.P = { claw: 0, clawUp: 0, reach: 0, sweep: 0, rear: 0, tell: 0, stingTell: 0, sink: 0, curl: 0 };
   H.tail = VS_TAIL.rest.map(d => d * Math.PI / 180);
-  b.st = 'dorm'; b.t = 1;
+  if (b.st === 'dorm') b.t = 1;   // (the constructor leaves it dormant; a body already set in a state keeps it)
+  vsBox(b);
 };
 function vsFace(b) { return Math.cos(b.hum.R.yaw) >= 0 ? 1 : -1; }
 // the tail, in the body's frame: base joint, each joint, the stinger's tip (body units * S)

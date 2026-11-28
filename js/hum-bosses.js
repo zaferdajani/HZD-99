@@ -160,6 +160,7 @@ function hbUpdate(b, dt) {
   b.anim += dt; b.hurtT -= dt;
   if (b.meet) return;
   const H = humInit(b);
+  humSyncBox(b);
   // THE RITUAL OWNS HER: the purification walks, holds and lights; the body only lies still
   if (G.purification && G.purification.b === b) { b.humBeaten = 1; H.subdued = Math.min(1, (H.subdued || 0) + dt * 2); b.vx = b.vy = 0; return; }
   if (b.dead) {
@@ -183,6 +184,20 @@ function hbUpdate(b, dt) {
   HB_STEP[b.kind](b, dt);
   // the gauntlet's probe and the HUD read hideK: is a whole blow possible right now, anywhere?
   b.hideK = H.openNow ? 1 : 0.12;
+  H.boxX = b.x;
+}
+// A BOX MOVED FROM OUTSIDE CARRIES THE BODY WITH IT: a staging, a scripted walk or a harness that places
+// the body by its box (b.x) moves the rig the same way — root, planted feet and a hanging body alike.
+// It only follows a placement; it never advances the body's own time
+function humSyncBox(b) {
+  const H = b.hum, R = H && H.R;
+  if (!R) return;
+  if (H.boxX == null) { H.boxX = b.x; return; }
+  const d = b.x - H.boxX;
+  if (!d) return;
+  R.x += d; if (R.bx != null) R.bx += d;
+  for (const L of (R.legs || [])) if (L.fx != null) { L.fx += d; L.sx0 += d; L.tx += d; }
+  H.boxX = b.x;
 }
 // hidden, a body is no wall and no target (VENOMSPIRE under the sand, WIDOWLOOM up in the dark)
 function humHidden(b) { return !!(b && b.hum && b.hum.hidden); }
@@ -199,7 +214,10 @@ function humHidden(b) { return !!(b && b.hum && b.hum.hidden); }
   { const W = Boss.prototype.update; W.toString = () => Function.prototype.toString.call(W) + '\n' + U.toString(); }
   Boss.prototype.draw = function (c) {
     if (HB_KINDS[this.kind] && !(typeof isHero === 'function' && isHero())) {
+      // (a body is set up the first time it is seen, even before its first step: a room shown on its entry beat)
+      if (!this.hum) humInit(this);
       if (!this.hum || !this.hum.R) return;
+      humSyncBox(this);
       if (this.dead && !this.purified && !this.tamed) return;
       c.save(); try { HUM_DRAW[this.kind](c, this); } catch (e) { if (!this._humDErr) { this._humDErr = 1; console.error(e); } } c.restore();
       return;
@@ -297,7 +315,8 @@ HUM_INIT.waxward = function (b) {
   H.P = { head: 0, curl: 0, wing: 0, beat: 0, gland: 0, tell: 0, mand: 0 };
   H.walls = []; H.wallN = 0; H.face = -1; H.yawTo = Math.PI;
   const a = humArenaX(R.x); H.L0 = a[0]; H.R0 = a[1]; H.F0 = a[1] - a[0];
-  b.st = 'dorm'; b.t = 1;
+  if (b.st === 'dorm') b.t = 1;   // (the constructor leaves it dormant; a body already set in a state keeps it)
+  wxBox(b);                        // (its box is its body from the first frame it is seen)
 };
 function wxBounds(b) {
   const H = b.hum; let L = H.L0, R = H.R0;

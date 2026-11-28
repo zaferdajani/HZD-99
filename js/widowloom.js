@@ -60,7 +60,8 @@ HUM_INIT.widowloom = function (b) {
   R.mode = 'roof';
   H.P = { fang: 0, tell: 0, abd: 0, curl: 0, spin: 0, sway: 0 };
   H.threads = []; H.sheets = [];
-  b.st = 'dorm'; b.t = 1;
+  if (b.st === 'dorm') b.t = 1;   // (the constructor leaves it dormant; a body already set in a state keeps it)
+  wdBox(b);                        // (up on her roof from the first frame she is seen)
 };
 function wdFace(b) { return Math.cos(b.hum.R.yaw) >= 0 ? 1 : -1; }
 function wdFloorY(x) { return humGroundY(x); }
