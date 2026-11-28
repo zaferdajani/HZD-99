@@ -20,6 +20,8 @@
 //      NULLFANG, the first sage, is open the least of all of them
 //   E  healing between trades does not carry anyone through a fight after the rhino
 //   F  no page errors, no bot errors
+//   G  SMOKER, the Hum's agent (GF1D), is in it with the agents: B, C and E hold him, and a player who
+//      reads him beats him
 const path = require('path');
 const { chromium } = require('playwright');
 const { fight } = require('./gauntlet/lib.cjs');
@@ -38,7 +40,10 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   const R = {};
   R.horn = { skilled: sum(await run('horn', 'horn_skilled', SEEDS)), mash: sum(await run('horn', 'horn_mash', SEEDS.slice(0, 2))) };
   const LATER = { tally: ['tally_skilled', 'tally_aggressive', 'tally_mash'], chime: ['chime_skilled', null, 'chime_mash'],
-    alpha: ['alpha_skilled', null, 'alpha_mash'], glitch: ['glitch_skilled', 'glitch_poke', 'glitch_mash'] };
+    alpha: ['alpha_skilled', null, 'alpha_mash'], glitch: ['glitch_skilled', 'glitch_poke', 'glitch_mash'],
+    // THE HUM's agent (kingdom 6, GF1D: js/smoker.js), with the agents. Off chapter one's road (D holds
+    // that); B, C and E hold him as they hold every fight after the rhino, and G that a reader beats him
+    smoker: ['smoker_skilled', null, 'smoker_mash'] };
   for (const b in LATER) { const [sk, alt, mash] = LATER[b];
     R[b] = { skilled: sum(await run(b, sk, SEEDS)), mash: sum(await run(b, mash, SEEDS.slice(0, 2))), pogo: sum(await run(b, 'any_pogo', SEEDS.slice(0, 2))),
       heal: sum(await run(b, 'any_healtrade', SEEDS.slice(0, 2))) };
@@ -47,7 +52,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   const H = R.horn.skilled;
   check('A  the floor: the rhino\'s skilled player wins', H.won >= Math.ceil(H.n * 2 / 3), H);
   check('   ...and the masher dies to him', R.horn.mash.won === 0, R.horn.mash);
-  const NAME = { tally: 'the agent', chime: 'CHIME', alpha: 'the Wolf King', glitch: 'NULLFANG' };
+  const NAME = { tally: 'the agent', chime: 'CHIME', alpha: 'the Wolf King', glitch: 'NULLFANG', smoker: 'SMOKER' };
   for (const b in LATER) { const X = R[b], N = NAME[b];
     check('B  ' + N + ': the masher never wins', X.mash.won === 0, X.mash);
     check('   ' + N + ': bouncing on its back never wins', X.pogo.won === 0, X.pogo);
@@ -69,6 +74,8 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('D  the ladder climbs in the order she plays it: no fight easier for a skilled player than the one before it', climbs, ORDER.map(q => q[0] + ' ' + q[1].won + '/' + q[1].n + ' ' + q[1].cores).join('  ->  '));
   const G2 = R.glitch.skilled;
   check('   ...and NULLFANG, the first sage, is open the least of them all', ['tally', 'chime', 'alpha'].every(b => G2.open <= R[b].skilled.open + 0.03), { nullfang: G2.open, others: ['tally', 'chime', 'alpha'].map(b => R[b].skilled.open) });
+  console.log('info the agents: TALLYMAN ' + R.tally.skilled.won + '/' + R.tally.skilled.n + ' ' + R.tally.skilled.cores + '  ·  SMOKER ' + R.smoker.skilled.won + '/' + R.smoker.skilled.n + ' ' + R.smoker.skilled.cores);
+  check('G  SMOKER: the player who reads him wins (a fight is beaten by fighting it)', R.smoker.skilled.won >= 1, R.smoker.skilled);
   const errs = Object.values(R).flatMap(x => Object.values(x).flatMap(s => s.errs));
   check('F  no page errors and no bot errors', errs.length === 0, errs.slice(0, 3));
   await browser.close();
