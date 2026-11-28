@@ -6,7 +6,7 @@ const COMBAT_ARMOR = Object.freeze({ crawler: 0, guard: 12, flier: 0, turret: 12
   hopper: 4, blob: 8, bat: 0, surge: 10, kiln: 12, rime: 10, snare: 8, sage: 8,
   glitch: 8, alpha: 10, horn: 18, brood: 12, atlas: 18, zero: 16, prism: 12,
   mother: 20, chime: 6, carrier: 8, moth: 10, lattice: 14, lens: 12, winch: 0 });
-const COMBAT_ZONE_ARMOR = Object.freeze({ A: 0, B: 2, C: 4, D: 6, E: 8, X: 8 });
+const COMBAT_ZONE_ARMOR = Object.freeze({ A: 0, B: 2, C: 4, D: 6, F: 7, E: 8, X: 8 });   // F: the Hum, between the Archives and the Nest
 const COMBAT_HERO_CD = Object.freeze([0.26, 0.23, 0.33]);
 const COMBAT_IMPACT = Object.freeze({
   // (owner, 2026-11-13: "add the effects of hitting such as step backwards,

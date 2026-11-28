@@ -154,6 +154,7 @@ const SUITE = [
   ['ios-ready', 'the Xcode project, icon and privacy manifest meet the App Store\'s checks; every Ogg has an AAC copy and an iPhone is handed it'],
   ['story-opening', 'survivor histories and earned Sage/CHIME route', {noBrowser:true}],
   ['story-order', 'the story sheet walked through the real build: beat order, gates, named things, migration'],
+  ['hum-world', 'the Hum (kingdom 6): every room loads, named in five languages, on shaped ground; the ring in wakes only after GLACIERE and NOSTOS has none; her own body walks F1 to F5; the widow\'s far side waits for SMOKER; the door to SMOKER needs both hive seals; the hollow wall holds while the sage fights; the Nest waits for the Hum, with no circle'],
   ['caves-ch1', 'every chapter-one cave pays something of its own; early finds remembered; a rescue never looks like a kill'],
   ['survey-a7', "Ratchet's shaft errand is finished by reading the A7 survey, not by entering the room; early reads remembered; old saves keep what they earned"],
   ['den-gate', "the lion's den and the bell, every entrance, dash/jump bypass and save/load, before and after their milestones"],
