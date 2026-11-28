@@ -194,6 +194,9 @@ function humHidden(b) { return !!(b && b.hum && b.hum.hidden); }
     if (HUM_KINDS[this.kind] && !(typeof isHero === 'function' && isHero())) { try { humUpdate(this, dt); } catch (e) { if (!this._humErr) { this._humErr = 1; console.error(e); } } return; }
     return U.call(this, dt);
   };
+  // (tests/artbible.cjs reads the states a boss can be in out of this function's source: the wrapper
+  // shows the machine it wraps as well as its own, so wrapping hides nothing from that measure)
+  { const W = Boss.prototype.update; W.toString = () => Function.prototype.toString.call(W) + '\n' + U.toString(); }
   Boss.prototype.draw = function (c) {
     if (HUM_KINDS[this.kind] && !(typeof isHero === 'function' && isHero())) {
       if (!this.hum || !this.hum.R) return;

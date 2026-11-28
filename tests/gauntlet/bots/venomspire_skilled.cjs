@@ -35,7 +35,8 @@ module.exports = { boss: 'venomspire', bot: `(bo, P, ctx) => {
   if (st === 'tailwarn' || st === 'fury1warn' || st === 'fury2warn' || st === 'fury3warn') {
     // it tracks until the lock: learned, the stab lands ~(wind-up) after it began; step off at the last moment
     const T = st === 'tailwarn' ? 0.8 : st === 'fury3warn' ? 0.75 : 0.55, rem = T - since - 0.25;
-    if (rem < 0.3 && !ctx.dodged) { ctx.dodged = 1; const dh = Math.abs(pc - headX); ctx.dodgeDir = (front && dh > 110) ? dir : (pc < 220 ? 1 : pc > RW - 220 ? -1 : (front ? -dir : dir)); ctx.dodgeT = front && dh > 110 ? 22 : 26; }
+    // (learned: it stops tracking 0.25 s before it strikes — move once it has stopped, not before)
+    if (rem < 0.22 && !ctx.dodged) { ctx.dodged = 1; const dh = Math.abs(pc - headX); ctx.dodgeDir = (front && dh > 110) ? dir : (pc < 220 ? 1 : pc > RW - 220 ? -1 : (front ? -dir : dir)); ctx.dodgeT = front && dh > 110 ? 22 : 26; }
     if (ctx.dodgeT > 0) { ctx.dodgeT--; keys[ctx.dodgeDir > 0 ? 'ArrowRight' : 'ArrowLeft'] = 1; if (ctx.dodgeT === 25 && typeof P.dashT !== 'undefined') keysP.KeyC = 1; }
     return;
   }

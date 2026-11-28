@@ -39,7 +39,7 @@
 // ===========================================================================
 const VS = {
   S: 1.45, walk: 115,
-  tailWarn: 0.8, tailLock: 0.25, stab: 0.22, stabReach: 250, lunge: 140, stuck: 1.15, stuck2: 1.0, stuck3: 1.3, pull: 0.4, tailRecover: 0.6,
+  tailWarn: 0.8, tailLock: 0.25, stab: 0.22, tipReach: 80, lunge: 260, stuck: 1.15, stuck2: 1.0, stuck3: 1.3, pull: 0.4, tailRecover: 0.6,
   grabWarn: 0.6, grab: 0.2, grabSpent: 0.6, held: 1.6, heldMash: 0.13, grabReach: 120,
   sweepWarn: 0.5, sweep: 0.22, sweepSpent: 0.45,
   lashWarn: 0.5, lash: 0.2, lashSpent: 0.55,
@@ -156,9 +156,11 @@ HUM_STEP.venomspire = function (b, dt, pure) {
   b.t -= dt;
   const stabFrom = (lockX, next) => {
     // THE STAB: the body lunges to bring the stinger over the locked point, the tail arcs down onto it
-    H.lockX = lockX; H.lungeTo = clamp(lockX - f * (VS.stabReach * 0.55), L0, R0);
-    if ((H.lungeTo - R.x) * f < 0) H.lungeTo = R.x;
-    H.lungeTo = R.x + clamp(H.lungeTo - R.x, -VS.lunge, VS.lunge);
+    // (its tail reaches ~VS.tipReach ahead of its middle at the ground: it lunges the rest, so the stinger
+    // comes down ON the point it locked — never short of it, onto someone who stepped inside)
+    H.lockX = lockX;
+    const need = clamp((lockX - R.x) * f - VS.tipReach, 0, VS.lunge);
+    H.lungeTo = clamp(R.x + f * need, L0, R0);
     H.after = next; H.hitStab = 0; humSet(b, 'tailstab', VS.stab); humVoice('vs_click');
   };
   switch (b.st) {
@@ -177,7 +179,7 @@ HUM_STEP.venomspire = function (b, dt, pure) {
       want.claw = 0.15;
       if (b.t <= 0) {
         const headD = her.dx * f - 70 * S;   // her distance ahead of its head
-        const close = headD < 150, mid = headD < 330;
+        const close = headD < 150, mid = headD < 260;
         let deck;
         if (ph === 1) deck = { tail: mid ? 3 : 1.2, grab: close ? 2.4 : 0, sweep: close ? 1.4 : 0 };
         else if (ph === 2) deck = { tail: mid ? 2.4 : 1, grab: close ? 2 : 0, sweep: close ? 1.2 : 0, burrow: 2.2 };
@@ -325,7 +327,7 @@ HUM_STEP.venomspire = function (b, dt, pure) {
     // ---- STAGE THREE: THE FURY ----
     case 'fury1warn': case 'fury2warn': case 'fury3warn': {
       // each wind-up tracks then locks; the third rises highest and sways widest — the one that sticks
-      const k = humK(b), last = b.st === 'fury3warn', locked = b.t < (last ? VS.tailLock : 0.18);
+      const k = humK(b), last = b.st === 'fury3warn', locked = b.t < VS.tailLock;   // (every stab locks as long before it as the tail strike does)
       tailKey = last ? 'high' : 'raised'; tailRate = 9;
       if (!locked) { H.track = her.px; sway = Math.sin(humIn(b) * (last ? 7 : 11)) * (last ? 0.22 : 0.1); }
       want.stingTell = 1; want.tell = 0.5 * k;
