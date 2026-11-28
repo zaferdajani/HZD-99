@@ -404,6 +404,10 @@ function humNurseStep(e, dt, px, py, cx, cy) {
   // it is part of the fight its sisters are in, seen or not
   if (aw < 2 && (G.enemies || []).some(o => o !== e && HUM_KINDS[o.kind] && humActive(o) && (o.aware || 0) === 2 && Math.hypot(o.x - e.x, o.y - e.y) < T.reach)) { e.aware = 2; aw = 2; }
   const dp = Math.hypot(px - cx, py - cy), away = humSide(cx, px);
+  // she is RIGHT ON IT: whatever it saw or did not, it feels her and it is in the fight
+  // (it used to need its own sight or a sister's for this, and a nurse whose sisters were past its
+  // reach and whose look had not come round yet drifted on toward her: tests/hum-foes.cjs D)
+  if (!player.dead && dp < T.flee) { e.aware = 2; aw = 2; }
   if (e.hs === 'mend') {
     const w = e.ward;
     const lost = !w || w.dead || w.rescued || w.calm || (e.mendDown && !w.disabled) || (!e.mendDown && w.disabled);
@@ -437,14 +441,21 @@ function humNurseStep(e, dt, px, py, cx, cy) {
       if (Math.hypot(cx - wx, cy - wy) < T.near + 30 && dp > T.flee) {
         e.ward = w; e.mendDown = !!w.disabled; humSet(e, 'mend', w.disabled ? T.revive : T.mend); sfx('hum_mend');
       }
-    } else { tx = px + away * T.keep; ty = player.y - 120; }
+    } else {
+      // nobody to mend yet: it keeps WITH ITS SISTERS, off her, never closer to her than the keep —
+      // a nurse that waited by her instead flew out of reach of the very ones it mends
+      let sx = 0, sy = 0, n = 0;
+      for (const o of G.enemies || []) if (o !== e && HUM_KINDS[o.kind] && o.kind !== 'nurse' && humActive(o) && Math.hypot(o.x - e.x, o.y - e.y) < T.reach * 1.4) { sx += o.x + o.w / 2; sy += o.y; n++; }
+      if (n) { sx /= n; sy /= n; tx = sx + humSide(sx, px) * 50; ty = sy - 50; if (Math.abs(tx - px) < T.keep) tx = px + humSide(tx, px) * T.keep; }
+      else { tx = px + away * T.keep; ty = player.y - 120; }
+    }
     e.faceTo = humSide(px, cx);
   } else { tx = e.home.x + Math.sin(e.anim * 0.5) * 50; ty = e.home.y + Math.sin(e.anim * 1.1) * 8; if (Math.abs(e.vx) > 14) e.faceTo = Math.sign(e.vx); }
   // the room is the room: not out through its walls
   tx = clamp(tx, 30, G.roomDef.w * TILE - 30);
   // close to her it does not drift off, it BOLTS: straight away from her at once (a startled bee),
   // not eased round on the cruising steer that would carry it on toward her for a beat
-  if (aw === 2 && !player.dead && dp < T.flee) {
+  if (!player.dead && dp < T.flee) {
     const ux = (cx - px) / (dp || 1), uy = Math.min(-0.35, (cy - py) / (dp || 1)), k = smoothK(14, dt);
     e.vx = lerp(e.vx, ux * e.spd * 1.3, k); e.vy = lerp(e.vy, uy * e.spd * 1.3, k); moveEnt(e, dt);
   } else { flySteer(e, tx, ty, e.spd, dt); moveEnt(e, dt); }
