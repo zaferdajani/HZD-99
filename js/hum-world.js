@@ -133,7 +133,7 @@ Object.assign(ROOMS, {
     build(g) { frame(g); seamL(g); seamR(g); } },
   // VENOMSPIRE'S FLOOR — a ground fight: broad sand-and-stone, two low swells
   // she can circle over and no ledge to hide on. The far ring (to the
-  // Underleaf) stands dark mid-floor; the east wall is hollow (the jelly gallery).
+  // Underleaf) stands dark at the far end; the east wall is hollow (the jelly gallery).
   F7: { zone: 'F', hum: 1, grotto: 1, w: 56, h: 17, exits: { L: 'F5', R: 'F6' },
     ents: [['boss', 38, 15, 'venomspire']],
     build(g) {
@@ -206,7 +206,9 @@ GATE_ROOM.F5 = HW_RING_SEALS;
 GATE_ROOM.GF1 = { at: 0.06, to: 'F5', ax: 0.83 };
 // THE FAR RING, to the Underleaf (kingdom 7, not built). It stands dark and
 // says so; nothing sets its lock yet. (F7 is `grotto`, so its door is a ring.)
-GATE_ROOM.F7 = { at: 0.50, to: 'G1', ax: 0.5, lock: 'underleafOpen', lockLine: 'hum_underleaf' };
+// It stands at the FAR end of the floor, past where the fight is fought: mid-floor
+// it stood in the middle of VENOMSPIRE's fight and the scorpion was drawn over it.
+GATE_ROOM.F7 = { at: 0.87, to: 'G1', ax: 0.5, lock: 'underleafOpen', lockLine: 'hum_underleaf' };
 // (a grid built before these rows existed would have no pad under the ring)
 if (typeof gridDrop === 'function') for (const id of ['GD1', 'F1', 'F5', 'GF1', 'F7']) gridDrop(id);
 
