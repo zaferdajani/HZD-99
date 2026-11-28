@@ -362,3 +362,19 @@ kingdoms on top, or insect foes inside the existing ones, he chose **new kingdom
 with an insect sage. Designed in `docs/INSECT_KINGDOMS.md` (THE HUM and THE UNDERLEAF, between the
 Crystal Cache and the Virus Nest); art queued as ART_QUEUE 2ch, ~530 credits, HUSHQUEEN first as
 the proof (~38). Higgsfield held 0.12 credits that day, so nothing is in the game yet.
+- **Build it now, its gadgets the gift** (same day): *"Start building the kingdom with its logics and
+  special quests ... First kingdom gave us the sword, second kingdom gave us the potential to use the
+  shield from the crocodile ... As for insects, give me other gadgets. For example, Queen Hornet ...
+  would give me Stinger or Venom to apply to my sword ... Whenever I hit them, their life will be
+  decreased by the venom ... for a certain period of time."* → js/venom.js, js/hum-road.js (Wick's
+  forge: the stinger and three royal nectars), tests/venom.cjs.
+- **Stand-ins now, Higgsfield later:** *"once [Higgsfield] has enough credits, we can improve those
+  characters graphics ... Can't you do it yourself?"* — the Hum's characters are drawn in code until
+  the art is fired; the fights do not change when it lands.
+- **The spider and the scorpion:** *"a spider that has webs as special powers ... threads across the
+  screen. Needs to be hit to continue ... On the floor, some remaining webs I should avoid standing on
+  ... stuck effect for a couple of seconds. Spider can come from the roof down using a thread that I
+  will have to hit. Others will walk, crawling ... Black Widow. Also, instead of getting the poison
+  from wasp, we can make it from a scorpion ... Make it epic. Write the code for it. Wait for
+  [Higgsfield]."* → WIDOWLOOM (mini-boss), the webs, the dangler and spiderling, VENOMSPIRE the
+  scorpion sage (docs/HUM_BUILD.md).
