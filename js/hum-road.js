@@ -70,7 +70,7 @@ function humInteract(s) {
   return true;
 }
 // a blow on his wax cell opens it as INTERACT does (the contract: "strike WICK's wax cell")
-function humStrike(hb, swing) {
+function hrStrike(hb, swing) {
   if (!humOn() || !swing || swing.humHit || humFlags().wickWoke) return false;
   const s = (G.statics || []).find(q => q.type === 'wick' && aabb(hb, q));
   if (!s) return false;

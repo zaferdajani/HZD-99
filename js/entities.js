@@ -3164,7 +3164,7 @@ class Player {
         if ((G._pillarToldT || 0) <= 0) { G._pillarToldT = 3; G.toast(t(typeof ghHoldsStone === 'function' && ghHoldsStone() ? 'grv_stone_held' : 'pl_hint')); }
       }
       // Wick's wax cell opens to a blow (js/hum-road.js)
-      if (typeof humStrike === 'function') humStrike(hb, this.swing);
+      if (typeof hrStrike === 'function') hrStrike(hb, this.swing);
       // A STRUCK POD IS A USED POD (owner, 2026-11-27: "Why isn't hitting the pods give me any
       // energy that helps me to recharge?"). The blade went through it and nothing happened, so the
       // pod read as scenery. A swing that meets a pod and nothing else does what INTERACT does there
@@ -12086,6 +12086,11 @@ const BSTAT = Object.assign({
   // ground; a hide only its weak points get through, so its number is lower
   // than its fight.
   mirejaw: { w: 300, h: 64, hp: 240, dazeAt: 6, dazeSpan: 2.4, zone: 'B', mini: 1 },
+  // THE HUM (js/hum-bosses.js, js/widowloom.js, js/venomspire.js): each runs its own machine and
+  // sets its own hp there (HUM_B); the box is re-measured off its rig every step
+  waxward: { w: 200, h: 100, hp: 175, dazeAt: 6, dazeSpan: 2.4, zone: 'F', mini: 1 },
+  widowloom: { w: 120, h: 90, hp: 165, dazeAt: 6, dazeSpan: 2.4, zone: 'F', mini: 1 },
+  venomspire: { w: 230, h: 110, hp: 300, dazeAt: 7, dazeSpan: 2.6, zone: 'F' },
 // ...and the Eye's constructs join the same table, so every piece of machinery
 // that already works on a boss — the hurt flash, the health bar, the telegraph
 // wash, the artbible harness — works on them without a second code path. They

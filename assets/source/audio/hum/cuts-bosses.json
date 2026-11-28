@@ -1,0 +1,187 @@
+{
+ "wx_buzz": {
+  "out": "assets/sfx/hum/wx_buzz.ogg",
+  "layers": [
+   "bees_aggressive_dlpcoasters_462867.mp3"
+  ],
+  "seconds": 1.707,
+  "loudest_100ms_rms": 0.334
+ },
+ "wx_tell": {
+  "out": "assets/sfx/hum/wx_tell.ogg",
+  "layers": [
+   "bees_aggressive_dlpcoasters_462867.mp3",
+   "bee_close_felixblume_588533.mp3"
+  ],
+  "seconds": 1.282,
+  "loudest_100ms_rms": 0.288
+ },
+ "wx_wing": {
+  "out": "assets/sfx/hum/wx_wing.ogg",
+  "layers": [
+   "wasp_wings_wakerone_398487.mp3"
+  ],
+  "seconds": 1.3,
+  "loudest_100ms_rms": 0.317
+ },
+ "wx_pass": {
+  "out": "assets/sfx/hum/wx_pass.ogg",
+  "layers": [
+   "bee_close_felixblume_588533.mp3"
+  ],
+  "seconds": 1.152,
+  "loudest_100ms_rms": 0.249
+ },
+ "wx_wax": {
+  "out": "assets/sfx/hum/wx_wax.ogg",
+  "layers": [
+   "wasp_chew_trp_571097.mp3",
+   "leather_stress_noxsound_559079.mp3"
+  ],
+  "seconds": 1.572,
+  "loudest_100ms_rms": 0.206
+ },
+ "wx_sting": {
+  "out": "assets/sfx/hum/wx_sting.ogg",
+  "layers": [
+   "bees_aggressive_dlpcoasters_462867.mp3",
+   "pick_rock_sadiquecat_855629.mp3"
+  ],
+  "seconds": 0.456,
+  "loudest_100ms_rms": 0.321
+ },
+ "web_snap": {
+  "out": "assets/sfx/hum/web_snap.ogg",
+  "layers": [
+   "band_snap_justinstroud_180149.mp3"
+  ],
+  "seconds": 0.4,
+  "loudest_100ms_rms": 0.097
+ },
+ "web_twang": {
+  "out": "assets/sfx/hum/web_twang.ogg",
+  "layers": [
+   "band_twang_qvantor_882279.mp3"
+  ],
+  "seconds": 0.846,
+  "loudest_100ms_rms": 0.209
+ },
+ "web_creak": {
+  "out": "assets/sfx/hum/web_creak.ogg",
+  "layers": [
+   "leather_stress_noxsound_559079.mp3"
+  ],
+  "seconds": 0.786,
+  "loudest_100ms_rms": 0.056
+ },
+ "wd_hiss": {
+  "out": "assets/sfx/hum/wd_hiss.ogg",
+  "layers": [
+   "roach_hisses_thekingofgeeks360_811205.mp3"
+  ],
+  "seconds": 0.717,
+  "loudest_100ms_rms": 0.238
+ },
+ "wd_hiss2": {
+  "out": "assets/sfx/hum/wd_hiss2.ogg",
+  "layers": [
+   "roach_hisses_thekingofgeeks360_811205.mp3"
+  ],
+  "seconds": 0.781,
+  "loudest_100ms_rms": 0.256
+ },
+ "wd_steps": {
+  "out": "assets/sfx/hum/wd_steps.ogg",
+  "layers": [
+   "spider_steps_cabusta9_443723.mp3"
+  ],
+  "seconds": 0.611,
+  "loudest_100ms_rms": 0.107
+ },
+ "wd_bite": {
+  "out": "assets/sfx/hum/wd_bite.ogg",
+  "layers": [
+   "assets/source/audio/swamp/jaw_snap_wigglesworth_830093.mp3",
+   "roach_hisses_thekingofgeeks360_811205.mp3"
+  ],
+  "seconds": 0.442,
+  "loudest_100ms_rms": 0.164
+ },
+ "vs_click": {
+  "out": "assets/sfx/hum/vs_click.ogg",
+  "layers": [
+   "crayfish_click_felixblume_867031.mp3"
+  ],
+  "seconds": 0.816,
+  "loudest_100ms_rms": 0.065
+ },
+ "vs_click2": {
+  "out": "assets/sfx/hum/vs_click2.ogg",
+  "layers": [
+   "crayfish_click_felixblume_867031.mp3"
+  ],
+  "seconds": 0.816,
+  "loudest_100ms_rms": 0.067
+ },
+ "vs_hiss": {
+  "out": "assets/sfx/hum/vs_hiss.ogg",
+  "layers": [
+   "roach_hisses_thekingofgeeks360_811205.mp3"
+  ],
+  "seconds": 0.759,
+  "loudest_100ms_rms": 0.25
+ },
+ "vs_break": {
+  "out": "assets/sfx/hum/vs_break.ogg",
+  "layers": [
+   "roach_hisses_thekingofgeeks360_811205.mp3",
+   "roach_hisses_thekingofgeeks360_811205.mp3",
+   "roach_hisses_thekingofgeeks360_811205.mp3"
+  ],
+  "seconds": 1.976,
+  "loudest_100ms_rms": 0.253
+ },
+ "vs_stab": {
+  "out": "assets/sfx/hum/vs_stab.ogg",
+  "layers": [
+   "pick_rock_sadiquecat_855629.mp3",
+   "crayfish_click_felixblume_867031.mp3"
+  ],
+  "seconds": 0.64,
+  "loudest_100ms_rms": 0.118
+ },
+ "vs_dig": {
+  "out": "assets/sfx/hum/vs_dig.ogg",
+  "layers": [
+   "sand_dig_digpro120_859916.mp3",
+   "sand_hands_schneidi67_662864.mp3"
+  ],
+  "seconds": 1.168,
+  "loudest_100ms_rms": 0.147
+ },
+ "vs_emerge": {
+  "out": "assets/sfx/hum/vs_emerge.ogg",
+  "layers": [
+   "sand_hands_schneidi67_662864.mp3",
+   "pick_rock_sadiquecat_855629.mp3"
+  ],
+  "seconds": 1.306,
+  "loudest_100ms_rms": 0.109
+ },
+ "vs_sweep": {
+  "out": "assets/sfx/hum/vs_sweep.ogg",
+  "layers": [
+   "sand_hands_schneidi67_662864.mp3"
+  ],
+  "seconds": 0.847,
+  "loudest_100ms_rms": 0.106
+ },
+ "vs_step": {
+  "out": "assets/sfx/hum/vs_step.ogg",
+  "layers": [
+   "crayfish_click_felixblume_867031.mp3"
+  ],
+  "seconds": 0.319,
+  "loudest_100ms_rms": 0.075
+ }
+}

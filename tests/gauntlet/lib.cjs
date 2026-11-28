@@ -35,7 +35,10 @@
 // for the agent, sageVulnerable-style laws via its own fields (see AGENT below). openShare is the
 // share of frames it says yes. It ignores whether she could REACH it — that is what the bot is for.
 const { chromium } = require('playwright');
-const ROOMS = { horn: 'CV3', tally: 'GA1D', glitch: 'A4', alpha: 'A10', chime: 'A9', smoker: 'GF1D' };
+const HUMA = require('./hum-arenas.cjs');
+// THE HUM (2026-11-28): WAXWARD F3, WIDOWLOOM F5, VENOMSPIRE F7 — stood in by hum-arenas.cjs until the rooms
+// are in the tree; she meets them with the joined purifier, the dash and the double jump
+const ROOMS = Object.assign({ horn: 'CV3', tally: 'GA1D', glitch: 'A4', alpha: 'A10', chime: 'A9', smoker: 'GF1D' }, HUMA.HUM_ROOM);
 // A CHAMBER THAT IS NOT BUILT YET IN THIS TREE (the Hum's rooms are built in parallel with its foes):
 // the fight is run in a stand-in chamber made here, for the test only — the deep-chamber shape every
 // agent's network has (js/world.js GROTTOES), the agent at its far end. A tree that has the real room
@@ -53,7 +56,9 @@ async function fight(o) {
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
   await page.goto(o.url || ('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html'), { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => typeof startGame === 'function', { timeout: 30000 });
-  const r = await page.evaluate(({ boss, room, entry, seed, bot, secs, flags, react, arena, agent }) => {
+  const hum = !!HUMA.HUM_ROOM[o.boss];
+  if (hum) await page.evaluate(HUMA.SETUP);
+  const r = await page.evaluate(({ boss, room, entry, seed, bot, secs, flags, react, arena, agent, hum, humFlags, humAbil }) => {
     if (arena && !ROOMS[room]) (new Function(arena))();
     window.requestAnimationFrame = () => 0;
     let h = (seed || 1) * 2654435761 >>> 0; Math.random = () => ((h = Math.imul(h ^ (h >>> 15), 2246822519) + 0x9e3779b9 >>> 0) % 100000) / 100000;
@@ -61,6 +66,7 @@ async function fight(o) {
     Object.assign(sv.flags, { tut: 1, woke: 1, 'on_A0B|ratchet': 1, ratchetRepaired: 1, heal: 1, nfMeet: 1, rubbleA5: 1, rubbleCV1B: 1, crystal: 1, pl_cshard: 1, beacon: 1, bossHorn: 1, ghMet: 1, ghWon: 1, gateOpened: 1, bossGlitch: 0 }, flags || {});
     if (boss === 'horn') { delete sv.flags.bossHorn; delete sv.flags.ghWon; delete sv.flags.crystal; delete sv.flags.pl_cshard; }
     if (boss === 'glitch') { delete sv.flags.bossGlitch; }
+    if (hum) { Object.assign(sv.flags, humFlags); sv.abil = Object.assign(sv.abil || {}, humAbil); sv.weaponMode = 'joined'; }
     startGame(sv); if (entry) loadRoom(room, entry); else loadRoom(room);
     const clear = () => { if (G.dialog || G.cut || G.panels || G.meet || G.state !== 'PLAY') { G.dialog = G.cut = G.panels = G.meet = G.wake = null; G.state = 'PLAY'; } };
     const B = () => agent ? G.enemies.find(e => e.kind === 'sage') : (G.boss || G.enemies.find(e => e.kind === boss));
@@ -83,7 +89,7 @@ async function fight(o) {
       if (bo.st !== last) { const dur = (frames - enteredAt) / 60;
         if (last && (/warn|prep|coil|crouch|gather|tell|wind|charge|aim|rear|raise|perch|lock/i.test(last))) { tellT[last] = (tellT[last] || 0) + dur; tellN[last] = (tellN[last] || 0) + 1; }
         moves[bo.st] = (moves[bo.st] || 0) + 1; last = bo.st; enteredAt = frames; }
-      if (bo.dead || bo.hp <= 0 || bo.purified || bo.tamed || bo.tame || bo.locked || (G.save.flags && G.save.flags.ghWon && boss === 'horn')) break;
+      if (bo.dead || bo.hp <= 0 || bo.purified || bo.tamed || bo.tame || bo.locked || bo.humBeaten || (G.save.flags && G.save.flags.ghWon && boss === 'horn')) break;
       for (const k in keys) keys[k] = 0; for (const k in keysP) keysP[k] = 0;
       // A HUMAN'S EYES: what she can react to is the boss as it was REACT frames ago (250 ms)
       hist.push({ st: bo.st, t: bo.t, x: bo.x, y: bo.y, w: bo.w, h: bo.h, cx: bo.cx(), vx: bo.vx || 0, vy: bo.vy || 0, face: bo.face || bo.dir || 0, on: bo.on });
@@ -98,12 +104,13 @@ async function fight(o) {
     const all = blows.full + blows.turned + blows.nothing, lost = hpStart != null && bo ? hpStart - Math.max(0, bo.hp) : 0;   // (the agent: down to its floor, 30%: that is its fight)
     const tells = {}; for (const k in tellT) tells[k] = +(tellT[k] / tellN[k]).toFixed(2);
     const idle = /^(idle|rest|walk|dorm|intro|stand|ghwake|ghspeak|ghbellow)$/;
-    return { boss, room: G.roomId, seed, won: !!(bo && (bo.dead || bo.hp <= 0 || bo.purified || bo.tamed || bo.tame || bo.locked)) || !!(boss === 'horn' && G.save.flags.ghWon), died,
+    return { boss, room: G.roomId, seed, won: !!(bo && (bo.dead || bo.hp <= 0 || bo.purified || bo.tamed || bo.tame || bo.locked || bo.humBeaten)) || !!(boss === 'horn' && G.save.flags.ghWon), died,
       secs: +secsF.toFixed(1), coresLost: 5 - Math.max(0, player.cores), hurtBy, blows, hits: blows.full + blows.turned, fullBlowRate: all ? +(blows.full / all).toFixed(2) : 0,
       dps: secsF > 0 ? +(lost / secsF).toFixed(2) : 0, bossHp: bo ? Math.round(Math.max(0, bo.hp)) + '/' + Math.round(bo.hpMax || bo.hpMax0 || 0) + (bo.kind === 'sage' ? ' (broken at ' + Math.round((bo.hpMax0 || 0) * 0.3) + ')' : '') : '?',
       openShare: probes ? +(opens / probes).toFixed(3) : 0, moves, distinct: Object.keys(moves).filter(k => !idle.test(k)).length, tells, botError: ctx.err || null };
   }, { boss: o.boss, room: ROOMS[o.boss], entry: ENTRY[o.boss] || null, seed: o.seed || 1, bot: o.bot, secs: o.secs || 150, flags: o.flags || null, react: o.react,
-    arena: ARENA[ROOMS[o.boss]] || null, agent: !!AGENTS[o.boss] });
+    arena: ARENA[ROOMS[o.boss]] || null, agent: !!AGENTS[o.boss],
+        hum, humFlags: HUMA.HUM_FLAGS, humAbil: HUMA.HUM_ABIL });
   r.pageErrors = errs.slice(0, 3);
   await page.close(); if (!o.browser) await browser.close();
   return r;

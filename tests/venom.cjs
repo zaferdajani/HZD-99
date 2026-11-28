@@ -72,7 +72,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
     G.statics.push(wick, ...vats);
     const hb = { x: wick.x + 4, y: wick.y + 10, w: 30, h: 30 };
     out.label0 = humNearLabel(wick);
-    humStrike(hb, { set: new Set() }); out.woke = !!G.save.flags.wickWoke; G.dialog = null;
+    hrStrike(hb, { set: new Set() }); out.woke = !!G.save.flags.wickWoke; G.dialog = null;
     humInteract(wick); out.noStinger = !G.save.flags.venomMade; G.dialog = null;
     const closeCards = () => { G.dialog = null; G.state = 'PLAY'; if (typeof OVERLAY_Q !== 'undefined' && Array.isArray(OVERLAY_Q)) OVERLAY_Q.length = 0; };
     humInteract(vats[0]); closeCards(); humInteract(vats[0]); closeCards(); out.oneNectar = humNectarCount();
