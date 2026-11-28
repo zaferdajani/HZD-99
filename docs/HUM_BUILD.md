@@ -1,0 +1,64 @@
+# BUILDING THE HUM — the contract between the four builders (2026-11-28)
+
+Owner, 2026-11-28: *"Start building the kingdom with its logics and special quests ... First
+kingdom gave us the sword, second kingdom gave us the potential to use the shield from the
+crocodile and other stuff. As for insects, give me other gadgets. For example, Queen Hornet would
+be difficult to beat, would give me Stinger or Venom to apply to my sword. That will cause Venom
+effect on enemies. Whenever I hit them, their life will be decreased by the venom. The venom will
+do effect for a certain period of time."* And, on art: *"once [Higgsfield] has enough credits, we
+can improve those characters graphics ... Can't you do it yourself?"*: **the insects are drawn in
+code as STAND-INS now**, built so the Higgsfield art replaces the drawing later without touching
+the fight. Design: `docs/INSECT_KINGDOMS.md` (THE HUM is Kingdom 6, zone **F**).
+
+Every builder works in its OWN NEW FILES and touches shared files only where listed. Text goes
+through `TEXT_LAYERS.push({...})` in your own file (five languages: en ar tr zh ru), never into
+i18n.js. Add your files to `source-files.json` (after `charmenu`). Robot world only: NOSTOS
+(`isHero()`) never sees the Hum.
+
+## Names everyone uses
+
+| thing | id |
+|---|---|
+| zone | `F` (`z_F`: "The Hum") |
+| rooms | `F1` overhang road (arrival) · `F2` comb gallery (WICK's cell, a pod) · `F3` WAXWARD's hall · `F4` nectar channels · `F5` swarm hall (DRONEMASS) · `F6` jelly gallery (hidden: behind a hollow wall, a pod) · `GF1`/`GF1T`/`GF1D` SMOKER's network (a `GROTTOES` row, lair `F7`, flag `bossHushqueen`) · `F7` the queen's chamber |
+| enemy kinds | `worker` (honeybee, flies in threes) · `lancer` (wasp, sting-dive, stuck after a miss) · `grub` (larva, floor cell, spits sticking wax) · `nurse` (mends others, keeps away) |
+| boss kinds | `waxward` (F3) · `dronemass` (F5) · `hushqueen` (F7) — `Boss` kinds, flags `bossWaxward` `bossDronemass` `bossHushqueen` |
+| the agent | SMOKER, in `GF1D`: an `AGENT_ART`/duel row like the others; purified → `sageTame_GF1D` |
+| statics | `['nectar', tx, ty, 'v1'|'v2'|'v3']` — vats in F4, F6, GF1T · `['npc', tx, ty, 'wick']` WICK in F2 (sealed in wax until struck) · `['seal', tx, ty]` the two-seal door to GF1 |
+| flags | `wickWoke` · `humSeal1` (WAXWARD) `humSeal2` (DRONEMASS) · `carrierNote` (SMOKER's fragment) · `stinger` (HUSHQUEEN's drop) · `nectar_v1/v2/v3` · `venomMade` `venomOn` |
+
+## The way through (the order that tests/story-order.cjs must hold)
+
+the ring into F1 (wakes when the kingdom before it is done) → F2: strike WICK's wax cell, he wakes
+(`wickWoke`) and keeps the hive's shop → F3 WAXWARD (`humSeal1`) → F4 → F5 DRONEMASS (`humSeal2`)
+→ both seals open the door to GF1 → GF1T (a trial and vat v3) → GF1D SMOKER (`carrierNote`: the
+map shows the hidden rooms, F6 among them) → F7 HUSHQUEEN (`bossHushqueen`, she drops the
+`stinger`, a life for the sage) → THE VENOM FORGE: WICK distils it from the stinger and three
+royal nectars (v1, v2, v3) → `venomMade`, `venomOn` → the way on (the Underleaf is not built:
+F7's far ring stays dormant, a short card says so).
+
+## Who builds what
+
+| builder | owns (new files) | shared edits allowed |
+|---|---|---|
+| **WORLD** (helper) | `js/hum-world.js`: the rooms (added to `ROOMS`), the `GROTTOES` row, zone-F rows in every `ZONE_*` table, the map cells, the stand-in LOOK of the zone drawn in code (comb backdrop, wax-and-stone ground plate, hanging comb decks only where they are the way up), the music (an existing track until the hive's own), the door in and its gating | `js/world.js` / `js/game.js` / `js/entities.js` only to register zone F where a table needs it; the gate that leads in |
+| **BOSSES** (helper) | `js/hum-bosses.js` (+ one file each if large): WAXWARD, DRONEMASS, HUSHQUEEN — fights, code-drawn stand-in bodies (plated insect rigs posed by code), their recorded CC0 sounds, `bossScrap`, the stinger drop | `BSTAT`/boss tables in entities.js; `tests/boss-ladder.cjs` rows |
+| **FOES** (helper) | `js/hum-foes.js`: worker, lancer, grub, nurse — and SMOKER's duel row and code-drawn plates | the Enemy kind tables; `AGENT_ART` |
+| **ROAD** (main session) | `js/venom.js` (the venom on the blade), `js/hum-road.js` (WICK, the seals, the nectar, the forge, the carrier note's map, the order), WICK's stand-in drawing | `js/gear.js` (the Venom row), `js/charmenu.js` |
+
+## Rules every builder checks before saying done (CLAUDE.md ledger)
+
+- a boss is beaten by FIGHTING it on its signature move and its weak point: no move repeated, no
+  place to hide, never easy, never long; arena framed 15% in from whole, sliding sideways only
+  (`tests/boss-cam.cjs`); sweep it with the gauntlet bots (masher, back-bouncer, heal-trader must
+  LOSE; a reader must WIN) and add it to `tests/boss-ladder.cjs` above the kingdom before it
+- motion like the real insect (wings beat, legs step in tripod gait, the abdomen curls before a
+  sting), a body stands ON the ground, a flier casts nothing that floats
+- an enemy is big enough, alive or down visibly, comes for her once it sees her (`js/sight.js`)
+- HEARD: real recorded insect sound from a CC0 library, credited in `assets/CREDITS.md`, never
+  oscillators, heard over the score
+- no light, rim, halo or outline round any body; no comic devices
+- terrain is shaped ground: no right angles, no squares (skill `terrain-doors`)
+- the word is PURIFY; few words on screen
+- `node build.cjs && npm run app:pack`, then the harnesses you touched plus `tests/run.cjs` subsets
+  listed in your report. Never weaken a test. Commit on your worktree branch; do not push.
