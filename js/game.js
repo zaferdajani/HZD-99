@@ -1340,7 +1340,7 @@ function spawnStatic(type, tx, ty, extra, flagKey) {
   // npc was 32x40 — a head shorter than the player's own 60px plate, and the
   // owner's read of the first one he ever met was "very small, easy to miss".
   // The machine folk stand at her scale now.
-  const sizes = { swsmith: [56, 72], ferry: [56, 64], k2pole: [30, 30], item: [26, 26], bench: [44, 52], chest: [30, 24], mod: [24, 24], term: [26, 32], npc: [40, 56], riddle: [26, 36], secret: [24, 24], trial: [34, 44], vault: [40, 52], pillar: [46, 96] };
+  const sizes = { wick: [44, 60], nectar: [34, 40], swsmith: [56, 72], ferry: [56, 64], k2pole: [30, 30], item: [26, 26], bench: [44, 52], chest: [30, 24], mod: [24, 24], term: [26, 32], npc: [40, 56], riddle: [26, 36], secret: [24, 24], trial: [34, 44], vault: [40, 52], pillar: [46, 96] };
   const [w, h] = sizes[type];
   // `room` is stamped at spawn rather than read from G.roomId at use time,
   // because npcKey() must stay stable for a static that outlives a room change
@@ -2968,6 +2968,7 @@ function doInteract(s) {
   if (!s) return;
   if (typeof k2Interact === 'function' && k2Interact(s)) return;   // Bilge's ferry (conduits-road.js)
   if (typeof swInteract === 'function' && swInteract(s)) return;   // Rivet the pipe-smith (sewer.js)
+  if (typeof humInteract === 'function' && humInteract(s)) return;   // Wick and the nectar vats (hum-road.js)
   if (s.type === 'rescue') {
     const e = s.target;
     if (!e || !e.disabled || e.cleanseT > 0) return;
@@ -3489,6 +3490,7 @@ function update(dt) {
       if (G.plats) for (const pl of G.plats) pl.update(dt);
       if (typeof k2Update === 'function') k2Update(dt);   // the swamp: raft, water, insects (conduits-road.js)
       if (typeof swUpdate === 'function') swUpdate(dt);   // the sewer: lift, channels (sewer.js)
+      if (typeof humUpdate === 'function') humUpdate(dt);   // the Hum: the venom's clock, the forge (hum-road.js)
       if (!(typeof isHero === 'function' && isHero())) ceilWeather(dt, G.roomDef.zone);
       sawHum(dt);
       updateTutor(dt);
@@ -14142,6 +14144,7 @@ function drawStatics(P) {
   for (const s of G.statics) {
     if (typeof k2DrawStatic === 'function' && k2DrawStatic(s)) continue;   // Bilge and his pole (conduits-road.js)
     if (typeof swDrawStatic === 'function' && swDrawStatic(s)) continue;   // Rivet (sewer.js)
+    if (typeof humDrawStatic === 'function' && humDrawStatic(s)) continue;   // Wick, the vats (hum-road.js)
     const bob = Math.sin(performance.now() / 500 + s.t) * 3;
     if (s.type === 'bench' && typeof isHero === 'function' && isHero()) {
       // FOUNTAIN OF LIFE (hero world) — a marble spring of glowing elixir
@@ -14809,7 +14812,7 @@ function drawStatics(P) {
   // instruction, and the press it names would be refused anyway
   if (G.near && G.state === 'PLAY' && !G.recharge && (typeof tutAllows !== 'function' || tutAllows('INT'))) {
     const s = G.near;
-    const label = s.type === 'rescue' ? t(G.save.flags.crystal ? 'story_cleanse' : 'story_binding') : s.type === 'npc' ? t('talk') : s.type === 'bench' ? t('rest') : s.type === 'term' ? t('read') : s.type === 'riddle' ? t('rd_hint') : s.type === 'secret' ? t('secret_hint') : s.type === 'trial' ? t('tt_open') : s.type === 'vault' ? t('vault_hint') : (typeof k2NearLabel === 'function' && k2NearLabel(s)) || (typeof swNearLabel === 'function' && swNearLabel(s)) || t('open');
+    const label = s.type === 'rescue' ? t(G.save.flags.crystal ? 'story_cleanse' : 'story_binding') : s.type === 'npc' ? t('talk') : s.type === 'bench' ? t('rest') : s.type === 'term' ? t('read') : s.type === 'riddle' ? t('rd_hint') : s.type === 'secret' ? t('secret_hint') : s.type === 'trial' ? t('tt_open') : s.type === 'vault' ? t('vault_hint') : (typeof k2NearLabel === 'function' && k2NearLabel(s)) || (typeof swNearLabel === 'function' && swNearLabel(s)) || (typeof humNearLabel === 'function' && humNearLabel(s)) || t('open');
     // "{INT} — Talk": the label names this player's own interact control —
     // and what the press will actually DO (a switched-off Servo is woken)
     const ol = typeof opNearLabel === 'function' ? opNearLabel(s) : null;

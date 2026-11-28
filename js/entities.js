@@ -3154,6 +3154,8 @@ class Player {
         sfx('no');
         if ((G._pillarToldT || 0) <= 0) { G._pillarToldT = 3; G.toast(t(typeof ghHoldsStone === 'function' && ghHoldsStone() ? 'grv_stone_held' : 'pl_hint')); }
       }
+      // Wick's wax cell opens to a blow (js/hum-road.js)
+      if (typeof humStrike === 'function') humStrike(hb, this.swing);
       // A STRUCK POD IS A USED POD (owner, 2026-11-27: "Why isn't hitting the pods give me any
       // energy that helps me to recharge?"). The blade went through it and nothing happened, so the
       // pod read as scenery. A swing that meets a pod and nothing else does what INTERACT does there

@@ -200,6 +200,10 @@ function gearRows(save) {
   // it on her back or takes it off — slower in it, safer from behind
   if (save.flags && save.flags.shellOwned && !(typeof isHero === 'function' && isHero()))
     rows.push(row('shell', 'sw_shell', 'sw_shelld', true, false, !!save.flags.shellOn, 'sw_backslot'));
+  // THE VENOM Wick drew from VENOMSPIRE's sting into her blade (js/venom.js, js/hum-road.js):
+  // Enter puts it on the blade or takes it off
+  if (typeof venomOwned === 'function' && venomOwned(save))
+    rows.push(row('venom', 'hum_venom', 'hum_venomd', true, false, !!save.flags.venomOn, 'gear_handslot'));
   return rows;
 }
 // THE KEY THAT USES IT, said on the part itself — in the words of whatever she
@@ -208,7 +212,7 @@ function gearHow(r) {
   if (!r || !r.acquired || typeof howToOpen !== 'function') return '';
   const id = r.id, act = id === 'boots' || id === 'djump' ? (G.save.abil && G.save.abil.djump ? 'JUMP' : '')
     : id === 'dash' || id === 'phantom' || id === 'sprint' ? 'DASH' : id === 'emp' ? 'CAST' : id === 'key' ? 'INT'
-    : id.startsWith('weapon:') ? 'ATK' : id.startsWith('arm:') ? 'CAST' : '';
+    : id.startsWith('weapon:') || id === 'venom' ? 'ATK' : id.startsWith('arm:') ? 'CAST' : '';
   if (id === 'wall') return t('gear_how_wall');
   if (!act) return '';
   let line = t('gear_how').replace('%k', howToOpen(act));
@@ -241,6 +245,7 @@ function gearActivate() {
     return;
   }
   if (r.id === 'shell') { G.save.flags.shellOn = r.installed ? 0 : 1; persist(); sfx('ok'); return; }
+  if (r.id === 'venom') { G.save.flags.venomOn = r.installed ? 0 : 1; persist(); sfx('ok'); return; }
   if (r.fixed) { G.toast(t('gear_fixed')); sfx('ui'); return; }
   const eq = G.save.equip, at = eq.indexOf(r.id);
   if (at >= 0) eq.splice(at, 1);
