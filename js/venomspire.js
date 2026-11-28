@@ -38,42 +38,45 @@
 //   stage 3: "fury1warn -> stab -> fury2warn -> stab -> fury3warn -> stab -> stuck (open)"  "sandwarn -> sand -> sandspent"
 // ===========================================================================
 const VS = {
-  S: 1.45, walk: 115,
-  tailWarn: 0.8, tailLock: 0.25, stab: 0.22, tipReach: 80, lunge: 260, stuck: 1.15, stuck2: 1.0, stuck3: 1.3, pull: 0.4, tailRecover: 0.6,
+  S: 1.8, walk: 115,      // (the kingdom's sage: ~560 px claw to stinger, over NULLFANG's size)
+  tailWarn: 0.8, tailLock: 0.25, stab: 0.22, tipReach: 100, lunge: 260, venomR: 95, stuck: 1.15, stuck2: 1.0, stuck3: 1.3, pull: 0.4, tailRecover: 0.6,
   grabWarn: 0.6, grab: 0.2, grabSpent: 0.6, held: 1.6, heldMash: 0.13, grabReach: 120,
   sweepWarn: 0.5, sweep: 0.22, sweepSpent: 0.45,
   lashWarn: 0.5, lash: 0.2, lashSpent: 0.55,
   turn: 0.6, notice: 1.4, decide: [0.8, 1.1], decide2: [0.7, 0.95], decide3: [0.55, 0.8],
   breakT: 2.0, furyT: 1.7, awe2: 1.0, awe3: 0.8,
-  burrowWarn: 0.6, ripple: 280, under: 2.4, emergeWarn: 0.65, emerge: 0.28, emergeW: 62, surfaced: 1.05, digout: 0.4,
+  burrowWarn: 0.6, ripple: 280, under: 2.4, emergeWarn: 0.65, emerge: 0.28, emergeW: 72, surfaced: 1.05, digout: 0.4,
   fury1: 0.55, fury2: 0.55, fury3: 0.75, furyStab: 0.2,
   sandWarn: 0.6, sand: 0.3, sandSpent: 0.5, wave: 380, waveT: 1.3,
   dazeT: 1.8,
 };
 // the eight walking legs: low and splayed, the body carried close to the ground
 const VS_LEGS = (() => {
-  const out = [], hips = [24, 12, 0, -12], reach = [50, 16, -22, -58];
+  // (eight long jointed legs that stand the body up off the sand, knees high over it, splayed wide)
+  const out = [], hips = [26, 13, 0, -13], reach = [58, 20, -24, -66];
   for (let i = 0; i < 4; i++) for (const side of [1, -1])
-    out.push({ hx: hips[i], hy: 22, hz: side * 12, reach: reach[i], spread: 20, group: (i + (side > 0 ? 0 : 1)) % 2, l1: 30, l2: 34, i });
+    out.push({ hx: hips[i], hy: 36, hz: side * 16, reach: reach[i], spread: 28, group: (i + (side > 0 ? 0 : 1)) % 2, l1: 46, l2: 46, i });
   return out;
 })();
 const VS_COL = {
-  plate: [[92, 52, 40], [30, 14, 12], [190, 126, 96]],      // corrupted: rust-red plate
+  plate: [[132, 62, 42], [40, 16, 12], [226, 150, 132]],    // corrupted: rust-red plate, a lit top and a dark underside
+  under: [[64, 28, 20], [22, 9, 7], [104, 52, 36]],          // the underside, in its own shade
   pure: [[176, 132, 70], [70, 46, 22], [246, 214, 150]],     // purified: the clean bronze-gold
   joint: [[214, 186, 150], [110, 80, 60], [250, 236, 210]],  // the tail's base joint: pale membrane
-  leg: 'rgb(58,32,26)', legFar: 'rgb(34,18,15)', knob: 'rgb(110,64,48)',
+  leg: 'rgb(150,78,52)', legFar: 'rgb(82,40,30)', knob: 'rgb(196,120,86)',
   sting: [40, 20, 16],
 };
 // tail chain targets (degrees, absolute in the body's frame: 0 forward, 90 up)
 const VS_TAIL = {
-  rest:   [128, 106, 80, 52, 24, -4, -40],
-  raised: [112, 98, 80, 58, 34, 8, -28],
-  high:   [100, 94, 84, 68, 46, 20, -14],
-  low:    [176, 180, 184, 186, 188, 190, 196],
-  cocked: [150, 162, 172, 180, 186, 192, 200],
-  buried: [160, 170, 176, 182, 186, 190, 194],
+  // five segments (the metasoma) and the telson — the venom bulb and the stinger
+  rest:   [140, 112, 76, 40, 4, -40],
+  raised: [104, 94, 80, 60, 30, -6],
+  high:   [100, 94, 80, 58, 30, -10],
+  low:    [176, 180, 184, 188, 192, 198],
+  cocked: [150, 164, 176, 184, 190, 198],
+  buried: [160, 172, 180, 186, 190, 194],
 };
-const VS_SEG = 22;             // body units per tail segment (the tail about the body's own length)
+const VS_SEG = 26;             // body units per tail segment (the tail about the body's own length)
 HUM_INIT.venomspire = function (b) {
   const S = VS.S, R = { x: b.cx(), gy: humGroundY(b.cx(), b.y + b.h), yaw: Math.PI, vx: 0, lift: 0, pitch: 0, legSpan: 50 * S };
   humGaitInit(R, VS_LEGS.map(L => Object.assign({}, L, { hx: L.hx * S, hy: L.hy * S, hz: L.hz * S, reach: L.reach * S, spread: L.spread * S, l1: L.l1 * S, l2: L.l2 * S })), 34 * S);
@@ -86,7 +89,7 @@ HUM_INIT.venomspire = function (b) {
 function vsFace(b) { return Math.cos(b.hum.R.yaw) >= 0 ? 1 : -1; }
 // the tail, in the body's frame: base joint, each joint, the stinger's tip (body units * S)
 function vsTailPts(b) {
-  const S = VS.S, base = [-92 * S, 30 * S], pts = [base];
+  const S = VS.S, base = [-96 * S, 46 * S], pts = [base];
   let x = base[0], y = base[1];
   for (const a of b.hum.tail) { x += Math.cos(a) * VS_SEG * S; y += Math.sin(a) * VS_SEG * S; pts.push([x, y]); }
   return pts;
@@ -123,15 +126,16 @@ HUM_OPEN.venomspire = function (b, x, y) {
   if (st === 'daze') return 1;
   const local = (x - R.x) * f, j = vsJoint(b), nearJoint = Math.hypot(x - j[0], y - j[1]) < 64 * S * 0.6;
   const open = /^(stuck|surfaced|lashspent|turn)$/.test(st);
-  if (open && (nearJoint || local < 10 * S)) return 1;
+  // (in a turn only the joint shows; spent or surfaced, the joint and the back behind the carapace)
+  if (open && (nearJoint || (st !== 'turn' && local < 10 * S))) return 1;
   // stuck, the tail's first three segments stretched over the back are open with the joint
   if (st === 'stuck') {
     const T = vsTailPts(b);
     for (let i = 1; i <= 3; i++) { const p = vsW(b, T[i][0], T[i][1]); if (Math.hypot(x - p[0], y - p[1]) < 30 * S) return 1; }
   }
-  if (nearJoint) return 0.15;
-  if (local > 40 * S) return 0.03;          // the claws and the carapace: they ring off
-  return 0.08;
+  // (the claws, the carapace, the plated back and the joint under its plate: they ring off — only its
+  // weak moments are hurt, as the design says)
+  return 0;
 };
 function vsOpenNow(b) { return /^(stuck|surfaced|lashspent|turn|daze)$/.test(b.st); }
 HB_STEP.venomspire = function (b, dt, pure) {
@@ -176,7 +180,8 @@ HB_STEP.venomspire = function (b, dt, pure) {
       if (tf !== f) { humTurnStart(b, 'turn', VS.turn, tf); humVoice('vs_click'); break; }
       const goal = her.px - f * 250, d = goal - R.x;
       if (Math.abs(d) > 30) vx = Math.sign(d) * VS.walk;
-      want.claw = 0.15;
+      // THE MENACE AT REST: the claws held forward, opening and closing; the tail swaying over the back
+      const tt = G.time || 0; want.claw = 0.4 + 0.3 * Math.sin(tt * 2.3); tailKey = 'rest'; sway = Math.sin(tt * 1.4) * 0.07;   // (the tail curled over its back; it RISES only to strike)
       if (b.t <= 0) {
         const headD = her.dx * f - 70 * S;   // her distance ahead of its head
         const close = headD < 150, mid = headD < 260;
@@ -203,7 +208,7 @@ HB_STEP.venomspire = function (b, dt, pure) {
       const k = humK(b), locked = b.t < VS.tailLock;
       tailKey = 'raised'; tailRate = 7;
       if (!locked) { H.track = her.px; sway = Math.sin(humIn(b) * 9) * 0.14; }
-      want.stingTell = k; want.tell = 0.4 * k; want.claw = 0.3;
+      want.stingTell = k; want.tell = 0.4 * k; want.claw = 0.3; want.rear = 0.18 * k;   // (the front lifts as the tail rises)
       if (b.t <= 0) stabFrom(H.track, 'stuck');
       break;
     }
@@ -217,10 +222,13 @@ HB_STEP.venomspire = function (b, dt, pure) {
       tailKey = null; want.stingTell = 1;
       if (b.t <= 0) {
         humVoice('vs_stab'); cam.shake = Math.max(cam.shake, 6);
-        const tip = vsTailPts(b), tw = vsW(b, tip[tip.length - 1][0], tip[tip.length - 1][1]);
+        const tip = vsTailPts(b), q = tip[tip.length - 1], q0 = tip[tip.length - 2], tw = vsW(b, q[0] + (q[0] - q0[0]) * 0.2, q[1] + (q[1] - q0[1]) * 0.2);   // (the drawn stinger's point)
         H.tip = tw;
         if (Math.abs(her.px - tw[0]) < 30 + player.w / 2 && her.py > tw[1] - 70 && player.y < tw[1] + 10) { if (hbHurt(b, 2, tw[0], 'stab')) H.hitStab = 1; }
-        if (typeof burst === 'function') burst(tw[0], tw[1], 10, '#bfa27a', 200, 0.4, 300, 2.2, false);
+        // THE VENOM: struck into stone, the stinger throws its venom round the point — a bare step clear of
+        // the stinger is not clear of it (jump it, or be well away)
+        if (!H.hitStab && Math.abs(her.px - tw[0]) < VS.venomR && player.on && her.py > tw[1] - 40) hbHurt(b, 1, tw[0], 'venom');
+        if (typeof burst === 'function') { burst(tw[0], tw[1], 10, '#bfa27a', 200, 0.4, 300, 2.2, false); burst(tw[0], tw[1] - 6, 14, '#9fd04a', 260, 0.45, 500, 2, false); }
         if (H.hitStab) hbSet(b, 'tailrecover', VS.tailRecover);
         else if (H.after === 'stuck') hbSet(b, 'stuck', ph === 3 && H.furyN >= 3 ? VS.stuck3 : ph >= 2 ? VS.stuck2 : VS.stuck);
         else hbSet(b, H.after, H.after === 'fury2warn' ? VS.fury2 : VS.fury3);
@@ -241,7 +249,7 @@ HB_STEP.venomspire = function (b, dt, pure) {
       if (b.t <= 0) { hbSet(b, 'grab', VS.grab); H.caught = 0; humVoice('vs_click'); } break; }
     case 'grab': {
       want.claw = 0; want.reach = 1; vx = f * VS.grabReach / VS.grab; tailKey = 'raised';
-      const cx = R.x + f * (128 * S), ok = Math.abs(her.px - cx) < 46 && her.py > R.gy - 64 && !G.webHold;
+      const cx = R.x + f * (140 * S), ok = Math.abs(her.px - cx) < 46 && her.py > R.gy - 64 && !G.webHold;
       if (!H.caught && ok && player && !player.dead && (player.iT || 0) <= 0) { H.caught = 1; H.mash = 0; hbSet(b, 'held', VS.held); humVoice('vs_click2'); cam.shake = Math.max(cam.shake, 5); break; }
       if (b.t <= 0) hbSet(b, 'grabspent', VS.grabSpent);
       break;
@@ -250,7 +258,7 @@ HB_STEP.venomspire = function (b, dt, pure) {
       // PINNED in the claws: she struggles; held too long, the tail comes down on her
       want.claw = 0; want.reach = 0.8; tailKey = 'high'; want.stingTell = humK(b);
       if (player && !player.dead) {
-        const cx = R.x + f * (124 * S);
+        const cx = R.x + f * (136 * S);
         player.x = cx - player.w / 2; player.y = R.gy - 40 - player.h; player.vx = player.vy = 0;
         if (typeof inP === 'function' && inP('ATK')) { b.t -= VS.heldMash; H.mash++; }
       }
@@ -262,7 +270,7 @@ HB_STEP.venomspire = function (b, dt, pure) {
     }
     case 'heldsting': {
       tailKey = null; want.stingTell = 1; want.reach = 0.8;
-      if (player) { const cx = R.x + f * (124 * S); vsTailIK(b, 124 * S, 40, 3); player.x = cx - player.w / 2; player.vx = player.vy = 0; }
+      if (player) { const cx = R.x + f * (136 * S); vsTailIK(b, 136 * S, 40, 3); player.x = cx - player.w / 2; player.vx = player.vy = 0; }
       if (b.t <= 0) { humVoice('vs_stab'); hbHurt(b, 2, R.x, 'heldsting'); if (player) { player.vx = -f * 300; player.vy = -300; } hbSet(b, 'grabspent', VS.grabSpent); }
       break;
     }
@@ -354,6 +362,8 @@ HB_STEP.venomspire = function (b, dt, pure) {
   R.x = clamp(R.x + vx * dt, L0, R0);
   if (!H.hidden) humGaitStep(R, dt, { stepT: Math.abs(vx) > 300 ? 0.07 : 0.12, lift: 10, onPlant: () => { if (Math.random() < 0.25) humVoice('vs_step'); } });
   H.openNow = vsOpenNow(b);
+  // (lunging into the stab its body is no wall to her: it must never shove her back onto the point it locked)
+  H.noWall = b.st === 'tailstab';
   b.face = f; b.vx = R.vx;
   vsBox(b);
 };
@@ -398,72 +408,96 @@ HUM_DRAW.venomspire = function (c, b) {
     return [R.x + lx * wk * dirX, R.gy - R.lift - ly - lift + sinkPx];
   };
   const items = [];
-  // legs (planted by the gait; folded under when it lies subdued)
+  // THE LEGS: eight, long and jointed, planted by the gait; the knees stand high over the body; lit along
+  // their upper edge, so they read off the sand (folded under when it lies subdued)
+  const legCol = (near) => near ? VS_COL.leg : VS_COL.legFar;
   for (const L of R.legs) {
     const hip0 = humProject(R, L.hx, L.hy, L.hz), hip = [hip0[0], hip0[1] + sinkPx - (L.hx > 0 ? rear * 40 * S : 0)];
     let foot = humFootScreen(L);
     if (sinkPx > 40) foot = [foot[0], foot[1] + Math.min(60, sinkPx - 40)];
     const knee = humKnee(hip[0], hip[1], foot[0], foot[1], L.l1, L.l2, 1);
     const near = hip0[2] >= 0;
-    items.push([hip0[2] - 1, () => humLeg(c, hip, knee, foot, 3.2 * S, 2.6 * S, near ? VS_COL.leg : VS_COL.legFar, VS_COL.knob)]);
+    items.push([hip0[2] - 1, () => {
+      humLeg(c, hip, knee, foot, 6.5 * S, 4.5 * S, legCol(near), VS_COL.knob);
+      // the tarsus: a short claw-tipped foot set on the ground
+      c.fillStyle = legCol(near); c.beginPath(); c.moveTo(foot[0] - 5 * S * 0.6, foot[1]); c.lineTo(foot[0] + 5 * S * 0.6, foot[1]); c.lineTo(foot[0], foot[1] - 7 * S * 0.6); c.fill();
+    }]);
   }
-  // the back (mesosoma): one long flat plate in seven bands
-  const bk = BW(-38 * S, 24 * S);
-  items.push([0, () => humPart(c, 'venomspire', 'back', bk[0], bk[1], 0, 130 * S, 34 * S, () =>
-    hbPlate(c, bk[0], bk[1], 64 * S * wk, 16 * S, rear * 0.25 * dirX * -1, col, { bands: 6 }))]);
-  // the carapace and the head
-  const hd = BW(50 * S, 22 * S);
-  items.push([1, () => humPart(c, 'venomspire', 'head', hd[0], hd[1], 0, 70 * S, 34 * S, () => {
-    hbPlate(c, hd[0], hd[1], 34 * S * wk, 17 * S, -rear * 0.4 * dirX, col, { bands: 1 });
-    // the median eyes, dark
-    c.fillStyle = 'rgba(16,10,8,0.9)'; c.beginPath(); c.arc(hd[0] + dirX * 6 * S, hd[1] - 10 * S, 3 * S, 0, Math.PI * 2); c.fill();
+  // THE BODY: a raised armoured body with depth — a dark underside, the long mesosoma above it, and seven
+  // separate tergites riding on top, each lit on its upper face
+  const und = BW(-30 * S, 32 * S), bk = BW(-38 * S, 42 * S);
+  items.push([0, () => humPart(c, 'venomspire', 'back', bk[0], bk[1], 0, 140 * S, 44 * S, () => {
+    hbPlate(c, und[0], und[1], 66 * S * wk, 11 * S, rear * 0.25 * dirX * -1, VS_COL.under, { matte: 1 });
+    hbPlate(c, bk[0], bk[1], 64 * S * wk, 15 * S, rear * 0.25 * dirX * -1, col, { bands: 6 });
+    for (let i = 0; i < 7; i++) {
+      const tg = BW((16 - i * 18.5) * S, (50 - Math.abs(i - 3) * 0.8) * S);
+      hbPlate(c, tg[0], tg[1], 10.5 * S * wk, (9.5 - i * 0.3) * S, 0, col, {});
+    }
   })]);
-  // THE CLAWS: shoulder, arm, forearm, the chela with its moving finger
+  // the carapace (prosoma) and its eyes: a domed shield, lit on top, the chin dark under it
+  const hd = BW(50 * S, 40 * S), chin = BW(52 * S, 31 * S);
+  items.push([1, () => humPart(c, 'venomspire', 'head', hd[0], hd[1], 0, 70 * S, 40 * S, () => {
+    hbPlate(c, chin[0], chin[1], 28 * S * wk, 9 * S, -rear * 0.4 * dirX, VS_COL.under, { matte: 1 });
+    hbPlate(c, hd[0], hd[1], 33 * S * wk, 15 * S, -rear * 0.4 * dirX, col, { bands: 1 });
+    c.fillStyle = 'rgba(16,10,8,0.95)';
+    c.beginPath(); c.arc(hd[0] + dirX * 6 * S, hd[1] - 11 * S, 3.2 * S, 0, Math.PI * 2); c.arc(hd[0] + dirX * 13 * S, hd[1] - 9 * S, 2.4 * S, 0, Math.PI * 2); c.fill();
+    // the Eye looks out through its median eyes - none once it is purified (infEyeClass)
+    if (typeof infEyeMark === 'function') infEyeMark(c, hd[0] + dirX * 6 * S, hd[1] - 11 * S, b, 'eye');
+  })]);
+  // THE PINCERS: big armoured pedipalps held forward and open — shoulder, arm, forearm, the chela's palm and
+  // its two fingers (the moving one opens with P.claw)
   const claws = (near) => {
-    const zs = near ? 1 : -1, sh = BW(62 * S, 18 * S + zs * 2 * S);
+    const zs = near ? 1 : -1, sh = BW(66 * S, 32 * S + zs * 3 * S);
     const up = P.clawUp, reach = P.reach, swp = P.sweep * (near ? 1 : 0.2);
-    const a1 = (-0.25 + up * 1.35 - reach * 0.35 + swp * 0.6) , a2 = (0.4 - up * 0.2 - reach * 0.55 - swp * 0.5);
-    const L1 = 30 * S, L2 = 30 * S;
+    const a1 = (-0.05 + up * 1.25 - reach * 0.35 + swp * 0.6), a2 = (0.22 - up * 0.2 - reach * 0.4 - swp * 0.5);
+    const L1 = 34 * S, L2 = 30 * S;
     const el = [sh[0] + Math.cos(a1) * L1 * dirX * wk, sh[1] - Math.sin(a1) * L1];
     const wr = [el[0] + Math.cos(a1 + a2) * L2 * dirX * wk, el[1] - Math.sin(a1 + a2) * L2];
-    const ca = a1 + a2 + (reach > 0.5 ? -0.2 : 0);
+    const ca = a1 + a2 + (reach > 0.5 ? -0.2 : 0) - (near ? 0 : 0.12);
+    const shade = near ? col : col.map(q => q.map(v => v * 0.72));
     return () => {
-      humLeg(c, sh, el, wr, 5 * S * 0.8, 4.5 * S * 0.8, near ? VS_COL.leg : VS_COL.legFar, VS_COL.knob);
+      humLeg(c, sh, el, wr, 6.5 * S, 6 * S, legCol(near), VS_COL.knob);
       c.save(); c.translate(wr[0], wr[1]); c.scale(dirX, 1); c.rotate(-ca * wk);
-      hbPlate(c, 16 * S, 0, 22 * S, 13 * S, 0, near ? col : col.map(q => q.map(v => v * 0.7)), { tell: P.tell, tellK: 1 });
-      // the fixed finger and the moving one
-      const op = P.claw * 0.6;
-      c.fillStyle = hbMix(col[1].map(v => v * 1.3), HUM_TELL_RGB, P.tell);
-      c.beginPath(); c.moveTo(32 * S, -5 * S); c.quadraticCurveTo(54 * S, -12 * S - op * 16 * S, 60 * S, -2 * S - op * 20 * S); c.lineTo(36 * S, 2 * S); c.fill();
-      c.beginPath(); c.moveTo(32 * S, 5 * S); c.quadraticCurveTo(54 * S, 10 * S + op * 16 * S, 56 * S, 2 * S + op * 18 * S); c.lineTo(36 * S, -1 * S); c.fill();
+      // the palm (manus): a swollen armoured plate, its underside dark
+      hbPlate(c, 22 * S, 4 * S, 26 * S, 10 * S, 0, VS_COL.under, { matte: 1 });
+      hbPlate(c, 20 * S, 0, 28 * S, 16 * S, 0, shade, { tell: P.tell, tellK: 1 });
+      const op = 0.15 + P.claw * 0.85, fc = hbMix(shade[1].map(v => v * 1.6), HUM_TELL_RGB, P.tell);
+      c.fillStyle = fc;
+      // the fixed finger (below) and the moving finger (above), hooked, opening apart
+      c.beginPath(); c.moveTo(38 * S, 2 * S); c.quadraticCurveTo(68 * S, 8 * S + op * 10 * S, 92 * S, 4 * S + op * 16 * S); c.quadraticCurveTo(70 * S, 4 * S, 40 * S, 14 * S); c.fill();
+      c.beginPath(); c.moveTo(38 * S, -3 * S); c.quadraticCurveTo(68 * S, -12 * S - op * 16 * S, 94 * S, -6 * S - op * 26 * S); c.quadraticCurveTo(68 * S, -8 * S - op * 6 * S, 40 * S, -15 * S); c.fill();
       c.restore();
     };
   };
   items.push([-3, claws(false)]);
   items.push([4, claws(true)]);
-  // THE TAIL: seven segments from the base joint up over the back, the stinger at its end
+  // THE TAIL: five segments, each its own plate with a dark joint ring between, and the telson — the
+  // venom bulb and its curved stinger, warming amber when it is about to strike
   const T = vsTailPts(b);
   items.push([2, () => {
-    for (let i = 0; i < T.length - 1; i++) {
+    const n = T.length - 1;     // links: 0..n-2 the segments, n-1 the telson
+    for (let i = 0; i < n - 1; i++) {
       const a = BW(T[i][0], T[i][1]), z = BW(T[i + 1][0], T[i + 1][1]);
       const mx = (a[0] + z[0]) / 2, my = (a[1] + z[1]) / 2, ang = Math.atan2(z[1] - a[1], z[0] - a[0]);
-      const r = (13 - i * 0.8) * S;
+      const r = (12.5 - i * 0.6) * S;
       if (i === 0) {
         // THE BASE JOINT: a pale membrane between the plates — bare when the tail is spent
         const bare = vsOpenNow(b) && st !== 'daze' ? 1 : 0.25;
         hbPlate(c, a[0], a[1], r * 1.05, r * 0.95, 0, VS_COL.joint, { matte: bare < 1, tell: 0 });
         if (bare < 1) { c.globalAlpha = 0.75; hbPlate(c, a[0], a[1], r * 1.0, r * 0.9, 0, col, {}); c.globalAlpha = 1; }
       }
-      humPart(c, 'venomspire', 'tail' + i, mx, my, ang, VS_SEG * S, r * 2, () =>
-        hbPlate(c, mx, my, VS_SEG * S * 0.6, r, ang, col, { tell: 0 }));
+      humPart(c, 'venomspire', 'tail' + i, mx, my, ang, VS_SEG * S, r * 2, () => {
+        hbPlate(c, mx, my, VS_SEG * S * 0.44, r, ang, col, { tell: 0 });
+        // the joint ring to the next segment, dark: the segments read apart
+        hbPlate(c, z[0], z[1], r * 0.42, r * 0.78, ang, VS_COL.under, { matte: 1 });
+      });
     }
-    // the telson: the venom bulb and the curved stinger, warming amber when it is about to strike
-    const e = BW(T[T.length - 1][0], T[T.length - 1][1]), pv = BW(T[T.length - 2][0], T[T.length - 2][1]);
-    const ang = Math.atan2(e[1] - pv[1], e[0] - pv[0]);
-    c.save(); c.translate(e[0], e[1]); c.rotate(ang);
-    hbPlate(c, 4 * S, 0, 15 * S, 11 * S, 0, col, { tell: P.stingTell, tellK: 0.9 });
+    const pv = BW(T[n - 1][0], T[n - 1][1]), e = BW(T[n][0], T[n][1]);
+    const ang = Math.atan2(e[1] - pv[1], e[0] - pv[0]), len = Math.hypot(e[0] - pv[0], e[1] - pv[1]);
+    c.save(); c.translate(pv[0], pv[1]); c.rotate(ang);
+    hbPlate(c, len * 0.42, 0, len * 0.5, 13 * S, 0, col, { tell: P.stingTell, tellK: 0.9 });
     c.fillStyle = hbMix(VS_COL.sting, HUM_TELL_RGB, P.stingTell);
-    c.beginPath(); c.moveTo(14 * S, -6 * S); c.quadraticCurveTo(30 * S, -2 * S, 34 * S, 12 * S); c.quadraticCurveTo(26 * S, 2 * S, 14 * S, 6 * S); c.fill();
+    c.beginPath(); c.moveTo(len * 0.8, -6 * S); c.quadraticCurveTo(len * 1.15, -2 * S, len * 1.2, 14 * S); c.quadraticCurveTo(len * 1.0, 3 * S, len * 0.8, 6 * S); c.fill();
     c.restore();
   }]);
   humDepthDraw(items);

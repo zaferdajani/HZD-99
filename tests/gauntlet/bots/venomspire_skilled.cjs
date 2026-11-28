@@ -19,7 +19,8 @@ module.exports = { boss: 'venomspire', bot: `(bo, P, ctx) => {
   const st = s.st; if (st !== ctx.last) { ctx.prev = ctx.last; ctx.last = st; ctx.enter = ctx.frame; ctx.dodged = 0; }
   const since = (ctx.frame - ctx.enter) / 60;
   const go = (x) => { if (Math.abs(x - pc) > 12) keys[x > pc ? 'ArrowRight' : 'ArrowLeft'] = 1; };
-  const headX = s.cx + face * 100, backX = s.cx - face * 60;
+  const SC = (typeof VS !== 'undefined' ? VS.S : 1.45) / 1.45;   // (its size, learned: the stand-in's scale)
+  const headX = s.cx + face * 100 * SC, backX = s.cx - face * 60 * SC;
   const H = bo.hum || {};
   // held in its claws: struggle
   if (st === 'held' || st === 'heldsting') { if (ctx.frame % 2 === 0) keysP.KeyX = 1; return; }

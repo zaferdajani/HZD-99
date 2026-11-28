@@ -213,7 +213,7 @@ function humHidden(b) { return !!(b && b.hum && b.hum.hidden); }
 })();
 (function humHook2() {
   // a body under the sand or up in the dark is no wall and no target
-  if (typeof bodySolid === 'function') { const bs = bodySolid; bodySolid = function (e) { if (humHidden(e)) return false; return bs.apply(this, arguments); }; }
+  if (typeof bodySolid === 'function') { const bs = bodySolid; bodySolid = function (e) { if (humHidden(e) || (e && e.hum && e.hum.noWall)) return false; return bs.apply(this, arguments); }; }
   if (typeof nfHidden === 'function') { const nh = nfHidden; nfHidden = function (b) { if (humHidden(b)) return true; return nh.apply(this, arguments); }; }
   // THE REWARDS (G.onBossDead): the seals, the agent's name, the stinger
   const obd = G.onBossDead;
@@ -344,6 +344,9 @@ HB_STEP.waxward = function (b, dt, pure) {
   }
   if (b.dazeReq && /^(idle|walk|turn|buttspent|stingspent|stuck)$/.test(b.st)) { b.dazeReq = false; b.dazeCD = 6; hbSet(b, 'daze', WX.dazeT); }
   b.t -= dt;
+  // A WALL BEGUN IS A WALL: whatever takes the bee out of the sealing (the daze, the alarm, its fall),
+  // the wax it laid stands — never a half-built wall left for the rest of the fight
+  if (H.wall && !/^(seal|stingwarn|sting|stingspent)$/.test(b.st)) { H.wall.h = 1; H.wall.built = 1; H.wall = null; }
   if (/^(idle|walk|turn|buttspent|stingspent)$/.test(b.st) && Math.abs(her.px - R.x) < 110 * S && her.py < R.gy - 70 * S && her.py > R.gy - 260) hbSet(b, 'buzzwarn', WX.buzzWarn);
   switch (b.st) {
     case 'dorm': {
@@ -631,6 +634,8 @@ HUM_DRAW.waxward = function (c, b) {
     const rx = 19 * S * Math.max(0.8, Math.abs(cosY)), ry = 21 * S;
     hbPlate(c, Hd[0], Hd[1], rx, ry, tilt(head * 0.5), WX_COL.plate, { tell: tellK, tellK: 0.9 });
     hbPlate(c, Hd[0] + dirX * 4 * S, Hd[1] - 4 * S, 9 * S * Math.max(0.5, Math.abs(cosY)), 13 * S, tilt(0.3), WX_COL.eye, {});
+    // the Eye looks out through it (js/infection-eyes.js): none once it is free of the Eye
+    if (typeof infEyeMark === 'function') infEyeMark(c, Hd[0] + dirX * 4 * S, Hd[1] - 4 * S, b, 'eye');
     // the mandibles: two hooked plates that work the wax
     const mx = Hd[0] + dirX * 16 * S, my = Hd[1] + 13 * S, ma = P.mand * 0.5;
     c.fillStyle = hbMix([60, 46, 26], HUM_TELL_RGB, tellK);

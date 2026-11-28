@@ -403,6 +403,7 @@ function wdDrawBody(c, b, cx, cy, rot, dirX, wk, inv) {
     // eyes: a cluster of small dark lenses
     c.fillStyle = 'rgba(150,20,28,0.85)';
     for (const e of [[26, -6], [30, -3], [23, -9]]) { c.beginPath(); c.arc(e[0] * S, e[1] * S, 2 * S, 0, Math.PI * 2); c.fill(); }
+    if (typeof infEyeMark === 'function') infEyeMark(c, 26 * S, -6 * S, b, 'eye');   // the Eye's mark, at her eyes
     // THE FANGS: the chelicerae, spreading with P.fang, amber-warm in the tell
     const fx = 32 * S, fy = 8 * S, sp = P.fang;
     c.fillStyle = hbMix(WD_COL.fang, HUM_TELL_RGB, tell);
