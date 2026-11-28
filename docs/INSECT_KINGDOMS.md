@@ -52,6 +52,12 @@ motion true to the animal and the cost down (see the art list).
 
 ## KINGDOM 6 — THE HUM (zone F)
 
+> **Changed by the owner the same day:** the sage is **VENOMSPIRE, the scorpion** (the venom's
+> source; a ground fight, three stages), and mini-boss 2 is **WIDOWLOOM, the black widow** with
+> her webs (threads across the way that must be cut, floor webs that hold her two seconds, spiders
+> that come down from the roof on a thread, spiderlings that crawl). HUSHQUEEN and DRONEMASS below
+> are superseded. The build contract, `docs/HUM_BUILD.md`, has his words.
+
 A hive the size of a mountain: comb galleries hung under a stone overhang,
 wax-sealed halls, nectar channels, the queen's chamber at the heart. Hex
 pattern lives in the walls and the BACKDROP only. The ground she stands on is

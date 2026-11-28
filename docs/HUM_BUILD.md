@@ -10,6 +10,30 @@ can improve those characters graphics ... Can't you do it yourself?"*: **the ins
 code as STAND-INS now**, built so the Higgsfield art replaces the drawing later without touching
 the fight. Design: `docs/INSECT_KINGDOMS.md` (THE HUM is Kingdom 6, zone **F**).
 
+**CHANGED BY THE OWNER, 2026-11-28 (later the same day) — this overrides the hornet queen and the
+swarm everywhere below and in the design:** *"You can use also for mini bosses a spider that has
+webs as special powers. Reaching it will require me probably cutting through threads. I will be
+seeing threads across the screen. Needs to be hit to continue and go. On the floor, some remaining
+webs I should avoid standing on because it will give me stuck effect for a couple of seconds.
+Spider can come from the roof down using a thread that I will have to hit. Others will walk,
+crawling, and the spider boss is either triangular or Black Widow. Also, instead of getting the
+poison from wasp, we can make it from a scorpion. So a scorpion fight is a good fight that we can
+do instead of a flying insect. Make it epic. Write the code for it. Wait for [Higgsfield]."*
+- the SAGE is **VENOMSPIRE, the scorpion** (F7, kind `venomspire`, flag `bossVenomspire`): a
+  ground fight, epic, three stages each SAID; it drops the `stinger` (the venom's source). No
+  hornet queen.
+- mini-boss 2 is **WIDOWLOOM, the black widow** (F5, kind `widowloom`, flag `bossWidowloom`, gives
+  `humSeal2`). No swarm.
+- **THE WEBS** (`js/webs.js`, the BOSSES builder): `['web', tx, ty, 'thread', tx2, ty2]` a thread
+  strung across the way that BLOCKS her until it is cut (a blow parts it); `['web', tx, ty, 'floor',
+  wTiles]` a web on the floor that HOLDS her two seconds if she stands in it (she struggles free
+  sooner by mashing); WIDOWLOOM strings and lays both in her fight. The rooms to F5 are strung
+  with threads and floor webs (the WORLD builder places them).
+- two new foes (the FOES builder): `dangler` (a spider that comes down from the roof on its thread
+  and swings at her; strike the THREAD and it falls, winded) and `spiderling` (crawls, comes in
+  low, in numbers).
+- the art waits for Higgsfield; the code-drawn stand-ins play until it lands.
+
 Every builder works in its OWN NEW FILES and touches shared files only where listed. Text goes
 through `TEXT_LAYERS.push({...})` in your own file (five languages: en ar tr zh ru), never into
 i18n.js. Add your files to `source-files.json` (after `charmenu`). Robot world only: NOSTOS
