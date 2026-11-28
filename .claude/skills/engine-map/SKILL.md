@@ -21,6 +21,11 @@ one `<script>` inside each page. Consequences that will bite you:
   script fails to parse — the game boots to a black page with one console
   error. This has happened twice. `node --check js/<file>.js` after editing,
   and `node build.cjs` before believing anything.
+- **A second FUNCTION of the same name is silent.** Unlike a `const`, it does not
+  break the page: the later declaration replaces the earlier for every caller in
+  every file, and the game just plays wrong (2026-11-28: the Hum's bosses stood
+  still because the road's `humUpdate(dt)` replaced theirs). `tests/one-scope.cjs`
+  fails on any top-level name declared twice; prefix a new file's names.
 - **Order matters for top-level execution, not for functions.** Function
   declarations hoist across the whole concatenated file, so `game.js` may call
   something defined later in `touch.js`. Top-level `const` does not: it is in
