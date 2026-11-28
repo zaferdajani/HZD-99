@@ -30,6 +30,24 @@ only its signature move filmed from a real-insect reference. **Fire first, as th
 ~38 credits** (turnaround, parts sheet, two key poses, THE CALL and her ground phase as takes), and show
 the owner her fight as a clip before the rest.
 
+## 2ci. THE HUM'S THREE BOSSES — a parts sheet each ✱ BLOCKED ON CREDITS 2026-11-28 (owner: "once [Higgsfield] has enough credits, we can improve those characters graphics")
+
+WAXWARD (the guard bee, F3), WIDOWLOOM (the black widow, F5) and VENOMSPIRE (the scorpion sage, F7) fight now
+as CODE-DRAWN STAND-INS (`js/hum-rig.js`: plates filled in code, posed by a rig — the gait plants every foot,
+a turn goes round through the head-on view). The pose is kept apart from the painter: every plate is drawn
+through `humPart(c, kind, part, …)`, which draws the fired part instead of the code shape as soon as
+`HUM_SHEET[kind] = { key, rect: { part: [sx, sy, sw, sh] } }` names a sheet in the manifest. So each needs
+ONE parts sheet (about 1 credit, the rig-animation skill's brief, one row, wide gaps, limbs straight):
+- WAXWARD: `head` (with the mandibles closed), `thorax`, `abdomen` (gaster, ochre bands, the four wax glands
+  on its underside closed), one leg in three plates, one wing; machined plate, no outline, chroma field.
+- WIDOWLOOM: `head` (cephalothorax with the chelicerae), `abdomen` (the glossy globe, the red hourglass on
+  its underside), one long leg in two plates.
+- VENOMSPIRE: `head` (carapace), `back` (the mesosoma, seven bands), `tail0`…`tail6` (or one segment drawn
+  once), the telson with its stinger, one claw (chela) open, one walking leg; rust-red corrupted plate.
+Then the signature takes (15 credits each at 480p), from a real-insect reference converted to metal:
+the guard bee building wax with its mandibles; the black widow dropping on her dragline; the scorpion's
+tail strike. Show the owner each fight as a clip with its sheet in.
+
 ## 2cg. THE CHARACTER MENU'S OWN ART ✱ BLOCKED ON CREDITS 2026-11-28 (owner: "graphically amazing interface ... like [Silksong's]")
 
 The menu shipped (js/charmenu.js) on art the game already has — the Conduit ring as her crest, her 8-way turnaround, the jets, boots, cell and marble, the crystal sword cut from its canon plates — and the CC0 Wenrexa kit for its cards, rows and sockets. Higgsfield had 0.12 credits, so nothing was fired for it. When credits are in, these would make it the game's own throughout (about 8 credits at GPT Image 2.6 high 1k):

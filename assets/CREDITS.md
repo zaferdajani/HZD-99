@@ -317,3 +317,29 @@ Masters (the public preview MP3s), the alternates and `SOURCES.json` with every 
 
 `fonts/cinzel-latin.woff2`, `fonts/cinzel-latin-ext.woff2` — **Cinzel** by Natanael Gama (The Cinzel Project Authors, https://github.com/NDISCOVER/Cinzel), **SIL Open Font License 1.1** (`fonts/Cinzel-OFL.txt`), the Google Fonts woff2 subsets, unmodified; the character menu's page names.
 
+
+## THE HUM — the insects' voices and their silk (2026-11-28)
+
+Every file below is cut by `tools/hum-audio.py` (layers, cut points and rates in the script;
+`source/audio/hum/cuts.json`) from **CC0 1.0** recordings on Freesound, archived unchanged (the public HQ
+previews) in `source/audio/hum/` with `SOURCES.json` (each licence read off its page). Real recordings,
+never generated or synthesised. The fights play them through `FIGHT_VOICE` (js/hum-bosses.js `HUM_VOICE`).
+
+| file | what | source |
+|---|---|---|
+| `sfx/hum/wx_buzz.ogg`, `wx_tell.ogg` | WAXWARD's wings and the colony's anger (the ram, its rising warning) | **"Agressive Bees" by dlp_coasters** — https://freesound.org/people/dlp_coasters/sounds/462867/ ; **"Bee recorded individually \| Johanna" by felix.blume** — https://freesound.org/people/felix.blume/sounds/588533/ |
+| `sfx/hum/wx_pass.ogg` | a bee passing close | 588533, as above |
+| `sfx/hum/wx_wing.ogg` | wings thrown up (the lift, the buffet) | **"Wasp Wings 2" by Wakerone** — https://freesound.org/people/Wakerone/sounds/398487/ |
+| `sfx/hum/wx_wax.ogg` | mandibles working the wax | **"180813 Wasp, scratching wood, collecting for nest" by TRP** — https://freesound.org/people/TRP/sounds/571097/ ; **"Foley_Leather_Stress_Mono.wav" by Nox_Sound** — https://freesound.org/people/Nox_Sound/sounds/559079/ |
+| `sfx/hum/wx_sting.ogg` | the sting: a burst of wings over a point into stone | 462867 ; **"Garden pickaxe hitting rock" by Sadiquecat** — https://freesound.org/people/Sadiquecat/sounds/855629/ |
+| `sfx/hum/web_snap.ogg`, `web_twang.ogg`, `web_creak.ogg` | a thread parting, a thread strung, silk under strain | **"rubber band snap.wav" by justinstroud** — https://freesound.org/people/justinstroud/sounds/180149/ ; **"Rubber Band Twang" by Qvantor** — https://freesound.org/people/Qvantor/sounds/882279/ ; 559079 |
+| `sfx/hum/wd_hiss.ogg`, `wd_hiss2.ogg` | WIDOWLOOM's hiss: a real arthropod's (a Madagascar hissing cockroach), pitched down | **"Insects - Madagascar Hissing Cockroach, Several Hisses" by TheKingOfGeeks360** — https://freesound.org/people/TheKingOfGeeks360/sounds/811205/ |
+| `sfx/hum/wd_steps.ogg` | her feet | **"10. Pasos de araña Spider steps.wav" by cabusta9** — https://freesound.org/people/cabusta9/sounds/443723/ |
+| `sfx/hum/wd_bite.ogg` | her fangs | the swamp's archived **"Jaw or teeth bite at air" by Wigglesworth** (830093, CC0, `source/audio/swamp/`) with 811205 |
+| `sfx/hum/vs_click.ogg`, `vs_click2.ogg`, `vs_step.ogg` | VENOMSPIRE's claws and legs | **"Crayfish clicking sound - out of water" by felix.blume** — https://freesound.org/people/felix.blume/sounds/867031/ |
+| `sfx/hum/vs_hiss.ogg`, `vs_break.ogg` | its hiss, and the stages' hiss (pitched down to its size) | 811205, as above |
+| `sfx/hum/vs_stab.ogg` | the stinger into stone | 855629 and 867031, as above |
+| `sfx/hum/vs_dig.ogg`, `vs_emerge.ogg`, `vs_sweep.ogg` | the burrow, the burst up out of the sand, the sand-sweep | **"digging in sand" by DigPro120** — https://freesound.org/people/DigPro120/sounds/859916/ ; **"digging sand with hands.WAV" by schneidi67** — https://freesound.org/people/schneidi67/sounds/662864/ ; 855629 |
+
+The three insects themselves (WAXWARD, WIDOWLOOM, VENOMSPIRE) are drawn in code as stand-ins
+(`js/hum-rig.js`) until Higgsfield fires their parts sheets (docs/ART_QUEUE.md §2ci); no art was generated.

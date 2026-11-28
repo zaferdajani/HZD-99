@@ -1,0 +1,122 @@
+{
+ "note": "Freesound public HQ preview MP3s (the originals need a login), archived unchanged; every licence read off its page as CC0 1.0. Cut by tools/hum-audio.py (cuts.json). The bite also uses the swamp archive jaw snap (assets/source/audio/swamp/jaw_snap_wigglesworth_830093.mp3, CC0).",
+ "files": [
+  {
+   "file": "bee_close_felixblume_588533.mp3",
+   "title": "Bee recorded individually | Johanna by felix.blume",
+   "author": "felix.blume",
+   "page": "https://freesound.org/people/felix.blume/sounds/588533/",
+   "download": "https://cdn.freesound.org/previews/588/588533_1661766-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 61.872
+  },
+  {
+   "file": "bees_aggressive_dlpcoasters_462867.mp3",
+   "title": "Agressive Bees by dlp_coasters",
+   "author": "dlp_coasters",
+   "page": "https://freesound.org/people/dlp_coasters/sounds/462867/",
+   "download": "https://cdn.freesound.org/previews/462/462867_9612971-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 3.657143
+  },
+  {
+   "file": "wasp_chew_trp_571097.mp3",
+   "title": "180813 Wasp, scratching wood, collecting for nest, insect TORONTO.flac by TRP",
+   "author": "TRP",
+   "page": "https://freesound.org/people/TRP/sounds/571097/",
+   "download": "https://cdn.freesound.org/previews/571/571097_97550-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 37.2
+  },
+  {
+   "file": "wasp_wings_wakerone_398487.mp3",
+   "title": "Wasp Wings 2 by Wakerone",
+   "author": "Wakerone",
+   "page": "https://freesound.org/people/Wakerone/sounds/398487/",
+   "download": "https://cdn.freesound.org/previews/398/398487_7399650-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 1.248
+  },
+  {
+   "file": "band_snap_justinstroud_180149.mp3",
+   "title": "rubber band snap.wav by justinstroud",
+   "author": "justinstroud",
+   "page": "https://freesound.org/people/justinstroud/sounds/180149/",
+   "download": "https://cdn.freesound.org/previews/180/180149_3351291-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 13.512
+  },
+  {
+   "file": "band_twang_qvantor_882279.mp3",
+   "title": "Rubber Band Twang by Qvantor",
+   "author": "Qvantor",
+   "page": "https://freesound.org/people/Qvantor/sounds/882279/",
+   "download": "https://cdn.freesound.org/previews/882/882279_19512113-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 0.744
+  },
+  {
+   "file": "roach_hisses_thekingofgeeks360_811205.mp3",
+   "title": "Insects - Madagascar Hissing Cockroach, Several Hisses by TheKingOfGeeks360",
+   "author": "TheKingOfGeeks360",
+   "page": "https://freesound.org/people/TheKingOfGeeks360/sounds/811205/",
+   "download": "https://cdn.freesound.org/previews/811/811205_15895934-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 10.392
+  },
+  {
+   "file": "spider_steps_cabusta9_443723.mp3",
+   "title": "10. Pasos de ara\u00f1a Spider steps.wav by cabusta9",
+   "author": "cabusta9",
+   "page": "https://freesound.org/people/cabusta9/sounds/443723/",
+   "download": "https://cdn.freesound.org/previews/443/443723_7262854-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 8.646531
+  },
+  {
+   "file": "crayfish_click_felixblume_867031.mp3",
+   "title": "Crayfish clicking sound - out of water by felix.blume",
+   "author": "felix.blume",
+   "page": "https://freesound.org/people/felix.blume/sounds/867031/",
+   "download": "https://cdn.freesound.org/previews/867/867031_1661766-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 77.088
+  },
+  {
+   "file": "pick_rock_sadiquecat_855629.mp3",
+   "title": "Garden pickaxe hitting rock by Sadiquecat",
+   "author": "Sadiquecat",
+   "page": "https://freesound.org/people/Sadiquecat/sounds/855629/",
+   "download": "https://cdn.freesound.org/previews/855/855629_5287430-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 93.864
+  },
+  {
+   "file": "sand_dig_digpro120_859916.mp3",
+   "title": "digging in sand by DigPro120",
+   "author": "DigPro120",
+   "page": "https://freesound.org/people/DigPro120/sounds/859916/",
+   "download": "https://cdn.freesound.org/previews/859/859916_7414526-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 8.411429
+  },
+  {
+   "file": "sand_hands_schneidi67_662864.mp3",
+   "title": "digging sand with hands.WAV by schneidi67",
+   "author": "schneidi67",
+   "page": "https://freesound.org/people/schneidi67/sounds/662864/",
+   "download": "https://cdn.freesound.org/previews/662/662864_4895143-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 66.216
+  },
+  {
+   "file": "leather_stress_noxsound_559079.mp3",
+   "title": "Foley_Leather_Stress_Mono.wav by Nox_Sound",
+   "author": "Nox_Sound",
+   "page": "https://freesound.org/people/Nox_Sound/sounds/559079/",
+   "download": "https://cdn.freesound.org/previews/559/559079_9250976-hq.mp3",
+   "licence": "CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)",
+   "duration_s": 19.56
+  }
+ ]
+}
