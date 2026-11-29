@@ -1,0 +1,261 @@
+<title>CLAWBYTE Character Logbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a field ledger of machine animals. Sticky tally bar, then one section per kingdom,
+   each a grid of specimen cards: the new pictures side by side, the game's current art beside them. */
+:root {
+  --bg: #15171a;          /* graphite armour */
+  --panel: #1e2125;
+  --panel-2: #262a2f;
+  --line: #343940;
+  --fg: #ece6d8;          /* ivory accent panels */
+  --muted: #9a958a;
+  --bronze: #c08a4a;      /* the ball joints */
+  --ok: #4fc3b8;          /* purified cyan */
+  --redo: #e0a03c;
+  --eye: #9b6bd6;         /* the Eye's purple */
+  --chroma: #0d0f11;
+  --f-display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); color: var(--fg); }
+body { font: 14px/1.5 var(--f-body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1320px; margin: 0 auto; }
+
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); padding-block: 14px 12px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.toprow { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: baseline; justify-content: space-between; }
+h1 { font: 700 26px/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase; margin: 0; text-wrap: balance; }
+h1 span { color: var(--bronze); }
+.tally { display: flex; gap: 18px; font: 500 13px var(--f-mono); font-variant-numeric: tabular-nums; color: var(--muted); }
+.tally b { color: var(--fg); font-weight: 500; }
+.tally .t-ok b { color: var(--ok); } .tally .t-redo b { color: var(--redo); }
+.filters { max-width: 1320px; margin: 10px auto 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 600 12px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.chip:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+
+.intro { max-width: 68ch; color: var(--muted); margin: 22px 0 8px; }
+.intro strong { color: var(--fg); font-weight: 600; }
+.status { font: 12px var(--f-mono); color: var(--muted); margin: 0 0 8px; min-height: 1.5em; }
+.status.err { color: var(--redo); }
+
+section.kingdom { margin-top: 34px; }
+section.kingdom > h2 { font: 700 18px/1.1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; color: var(--bronze); margin: 0 0 14px; display: flex; gap: 12px; align-items: baseline; }
+section.kingdom > h2 small { font: 400 12px var(--f-mono); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; min-width: 0; position: relative; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 6px 0 0 6px; background: var(--line); }
+.card.s-ok::before { background: var(--ok); } .card.s-redo::before { background: var(--redo); }
+.chead { padding: 12px 14px 8px 16px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.chead h3 { font: 700 19px/1.1 var(--f-display); letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+.tag { font: 500 11px var(--f-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 1px 6px; }
+.tag.role-boss { color: var(--eye); border-color: color-mix(in srgb, var(--eye) 50%, var(--line)); }
+.tag.role-mini { color: var(--bronze); border-color: color-mix(in srgb, var(--bronze) 50%, var(--line)); }
+.stage { margin-left: auto; font: 500 11px var(--f-mono); color: var(--muted); }
+.brief { padding: 0 14px 10px 16px; color: var(--muted); font-size: 13px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; padding: 0 10px 0 12px; }
+.shot { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.shot button.view { padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--chroma); cursor: zoom-in; aspect-ratio: 4 / 3; overflow: hidden; display: block; width: 100%; }
+.shot.picked button.view { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+.shot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.shot .lab { font: 500 11px var(--f-mono); color: var(--muted); display: flex; justify-content: space-between; }
+.shot.now .lab { color: var(--bronze); }
+.pick { font: 600 12px var(--f-body); color: var(--fg); background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 7px 8px; cursor: pointer; }
+.pick:hover { border-color: var(--ok); }
+.shot.picked .pick { background: var(--ok); color: var(--bg); border-color: var(--ok); }
+.cfoot { padding: 10px 14px 12px 16px; display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.redo { font: 600 12px var(--f-body); color: var(--redo); background: transparent; border: 1px solid color-mix(in srgb, var(--redo) 55%, var(--line)); border-radius: 4px; padding: 7px 10px; cursor: pointer; }
+.card.s-redo .redo { background: var(--redo); color: var(--bg); }
+.saved { font: 11px var(--f-mono); color: var(--muted); margin-left: auto; }
+textarea { width: 100%; min-height: 2.6em; resize: vertical; font: 13px/1.4 var(--f-body); color: var(--fg); background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 7px 9px; }
+textarea::placeholder { color: var(--muted); }
+
+.empty { border: 1px dashed var(--line); border-radius: 6px; padding: 28px 20px; color: var(--muted); max-width: 68ch; margin-top: 26px; }
+.empty h2 { font: 700 18px var(--f-display); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); margin: 0 0 6px; }
+
+dialog { border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 0; max-width: min(96vw, 1400px); width: 96vw; border-radius: 6px; }
+dialog::backdrop { background: rgba(0,0,0,.8); }
+dialog img { width: 100%; max-height: 82vh; object-fit: contain; display: block; background: var(--chroma); }
+dialog .dbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; font: 12px var(--f-mono); color: var(--muted); gap: 10px; }
+dialog .dbar button { font: 600 12px var(--f-body); background: var(--panel-2); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="toprow">
+      <h1>Character <span>Logbook</span></h1>
+      <div class="tally" aria-live="polite">
+        <span>waiting <b id="n-wait">0</b></span>
+        <span class="t-ok">approved <b id="n-ok">0</b></span>
+        <span class="t-redo">redo <b id="n-redo">0</b></span>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="Show">
+      <button class="chip" data-f="wait" aria-pressed="true" id="f-wait">Waiting</button>
+      <button class="chip" data-f="all" aria-pressed="false" id="f-all">All</button>
+      <button class="chip" data-f="ok" aria-pressed="false" id="f-ok">Approved</button>
+      <button class="chip" data-f="redo" aria-pressed="false" id="f-redo">Redo</button>
+      <span id="stagechips" style="display:contents"></span>
+    </div>
+  </header>
+
+  <p class="intro">Tap <strong>Use this</strong> under the picture that is right. <strong>Redo</strong> means none of them is right: write what is wrong in the note, in a few words. An approved picture becomes the model for that character's angles, parts and moves. Tap a picture to see it large. <strong>Now</strong> is what the game draws today.</p>
+  <p class="status" id="status">Opening the logbook…</p>
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden>
+    <h2>No pictures yet</h2>
+    New pictures land here kingdom by kingdom as they are made: the first picture of every character for you to approve, then its angles, its parts and its moves.
+  </div>
+</div>
+
+<dialog id="lb" aria-label="Picture">
+  <img id="lbimg" alt="">
+  <div class="dbar"><span id="lbcap"></span><button id="lbclose" type="button">Close</button></div>
+</dialog>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const STAGES = { approve: "Approval", turn: "Angles", parts: "Parts", pose: "Moves", vfx: "Effects", gear: "Gear" };
+  const ROLE = { boss: "sage", mini: "mini-boss", agent: "agent", enemy: "enemy", npc: "NPC", hero: "hero", gear: "gear", pet: "ally" };
+  let db = null, items = [], verdicts = {}, filter = "wait", stageF = "", gotItems = false;
+  try { const f = localStorage.getItem("lb_filter"); if (f) filter = f; const s = localStorage.getItem("lb_stage"); if (s) stageF = s; } catch (e) {}
+
+  const status = (t, err) => { const s = $("status"); s.textContent = t || ""; s.classList.toggle("err", !!err); };
+  const safeUrl = (u) => (typeof u === "string" && (u.startsWith("/_blob/") || u.startsWith("https://"))) ? u : "";
+  const state = (it) => { const v = verdicts[it.id]; if (!v) return "wait"; if (v.redo) return "redo"; if (typeof v.pick === "number") return "ok"; return "wait"; };
+
+  // one write at a time per verdict doc; the latest wins
+  const pending = {}, busy = {};
+  function save(id, data) {
+    pending[id] = data; verdicts[id] = data; render();
+    if (busy[id] || !db) return;
+    const run = async () => {
+      busy[id] = true;
+      while (pending[id]) {
+        const d = pending[id]; pending[id] = null;
+        try { await db.doc("verdicts/" + id).set(d); status("Saved."); }
+        catch (e) { status(e && e.code === "not_granted" ? "Only the owner can approve." : "Could not save: " + (e && e.message || "unknown") + ". Try again.", true); }
+      }
+      busy[id] = false;
+    };
+    run();
+  }
+
+  function setFilter(f) {
+    filter = f; try { localStorage.setItem("lb_filter", f); } catch (e) {}
+    document.querySelectorAll(".chip[data-f]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+    render();
+  }
+  document.querySelectorAll(".chip[data-f]").forEach(b => b.addEventListener("click", () => setFilter(b.dataset.f)));
+
+  function stageChips() {
+    const present = [...new Set(items.map(i => i.stage))].filter(s => STAGES[s]);
+    const box = $("stagechips"); box.textContent = "";
+    if (present.length < 2) { stageF = ""; return; }
+    ["", ...present].forEach(s => {
+      const b = document.createElement("button"); b.className = "chip"; b.id = "st-" + (s || "any");
+      b.textContent = s ? STAGES[s] : "Every stage"; b.setAttribute("aria-pressed", String(stageF === s));
+      b.addEventListener("click", () => { stageF = s; try { localStorage.setItem("lb_stage", s); } catch (e) {} stageChips(); render(); });
+      box.appendChild(b);
+    });
+  }
+
+  function openLb(url, cap) { $("lbimg").src = url; $("lbcap").textContent = cap; try { $("lb").showModal(); } catch (e) { $("lb").setAttribute("open", ""); } }
+  $("lbclose").addEventListener("click", () => $("lb").close());
+  $("lb").addEventListener("click", (e) => { if (e.target === $("lb")) $("lb").close(); });
+
+  function shot(url, label, cls, onPick, picked, cap) {
+    const w = document.createElement("div"); w.className = "shot" + (cls ? " " + cls : "") + (picked ? " picked" : "");
+    const v = document.createElement("button"); v.type = "button"; v.className = "view"; v.setAttribute("aria-label", "See " + cap + " large");
+    const im = document.createElement("img"); im.loading = "lazy"; im.alt = cap; im.src = url; v.appendChild(im);
+    v.addEventListener("click", () => openLb(url, cap));
+    const lab = document.createElement("div"); lab.className = "lab"; const l1 = document.createElement("span"); l1.textContent = label; lab.appendChild(l1);
+    w.append(v, lab);
+    if (onPick) { const p = document.createElement("button"); p.type = "button"; p.className = "pick"; p.textContent = picked ? "Approved" : "Use this"; p.addEventListener("click", onPick); w.appendChild(p); }
+    return w;
+  }
+
+  function card(it) {
+    const v = verdicts[it.id] || {}; const st = state(it);
+    const c = document.createElement("article"); c.className = "card s-" + st; c.id = "c-" + it.id;
+    const h = document.createElement("div"); h.className = "chead";
+    const t = document.createElement("h3"); t.textContent = it.name || it.char || it.id;
+    const r = document.createElement("span"); r.className = "tag role-" + (it.role || ""); r.textContent = ROLE[it.role] || it.role || "";
+    const s = document.createElement("span"); s.className = "stage"; s.textContent = (STAGES[it.stage] || it.stage || "") + (it.view ? " · " + it.view : "");
+    h.append(t); if (r.textContent) h.append(r); h.append(s); c.appendChild(h);
+    if (it.brief) { const b = document.createElement("div"); b.className = "brief"; b.textContent = it.brief; c.appendChild(b); }
+    const g = document.createElement("div"); g.className = "shots";
+    const imgs = Array.isArray(it.images) ? it.images : [];
+    imgs.forEach((im, k) => {
+      const u = safeUrl(im && im.url); if (!u) return;
+      const lab = (im.label || String.fromCharCode(65 + k));
+      g.appendChild(shot(u, lab, "", () => save(it.id, { pick: k, redo: false, note: (verdicts[it.id] || {}).note || "", at: new Date().toISOString(), stage: it.stage || "" }), v.pick === k && !v.redo, (it.name || "") + " " + lab));
+    });
+    const nu = safeUrl(it.now); if (nu) g.appendChild(shot(nu, "Now", "now", null, false, (it.name || "") + ", as the game draws it today"));
+    c.appendChild(g);
+    const f = document.createElement("div"); f.className = "cfoot";
+    const row = document.createElement("div"); row.className = "row";
+    const rb = document.createElement("button"); rb.type = "button"; rb.className = "redo"; rb.textContent = st === "redo" ? "Marked: redo" : "Redo";
+    rb.addEventListener("click", () => save(it.id, { pick: null, redo: st !== "redo", note: (verdicts[it.id] || {}).note || "", at: new Date().toISOString(), stage: it.stage || "" }));
+    const sv = document.createElement("span"); sv.className = "saved"; if (v.at) sv.textContent = new Date(v.at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    row.append(rb, sv);
+    const ta = document.createElement("textarea"); ta.id = "note-" + it.id; ta.placeholder = "What is wrong, or what to keep (optional)"; ta.value = v.note || "";
+    ta.addEventListener("change", () => { const cur = verdicts[it.id] || {}; if ((cur.note || "") === ta.value) return; save(it.id, Object.assign({ pick: null, redo: false, stage: it.stage || "" }, cur, { note: ta.value, at: new Date().toISOString() })); });
+    f.append(row, ta); c.appendChild(f);
+    return c;
+  }
+
+  let renderQueued = false;
+  function render() {
+    if (renderQueued) return; renderQueued = true;
+    requestAnimationFrame(() => {
+      renderQueued = false;
+      const counts = { wait: 0, ok: 0, redo: 0 };
+      items.forEach(i => counts[state(i)]++);
+      $("n-wait").textContent = counts.wait; $("n-ok").textContent = counts.ok; $("n-redo").textContent = counts.redo;
+      const active = document.activeElement && document.activeElement.id;
+      const list = $("list"); list.textContent = "";
+      const shown = items.filter(i => (filter === "all" || state(i) === filter) && (!stageF || i.stage === stageF));
+      $("empty").hidden = !(gotItems && items.length === 0);
+      const groups = new Map();
+      shown.forEach(i => { const k = i.kingdom || "Other"; if (!groups.has(k)) groups.set(k, { order: i.korder ?? 99, list: [] }); groups.get(k).list.push(i); });
+      [...groups.entries()].sort((a, b) => a[1].order - b[1].order).forEach(([k, gr]) => {
+        const sec = document.createElement("section"); sec.className = "kingdom";
+        const h = document.createElement("h2"); h.textContent = k; const sm = document.createElement("small"); sm.textContent = gr.list.length + (gr.list.length === 1 ? " picture set" : " picture sets"); h.appendChild(sm);
+        const grid = document.createElement("div"); grid.className = "grid";
+        gr.list.sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).forEach(i => grid.appendChild(card(i)));
+        sec.append(h, grid); list.appendChild(sec);
+      });
+      if (gotItems && items.length && !shown.length) { const p = document.createElement("p"); p.className = "intro"; p.textContent = filter === "wait" ? "Nothing is waiting for you. Every picture here has an answer." : "Nothing here under this filter."; list.appendChild(p); }
+      if (active) { const el = $(active); if (el && el.focus) el.focus(); }
+    });
+  }
+
+  setFilter(filter);
+  const timer = setTimeout(() => { if (!gotItems) status("The logbook is taking long to open. Reload the page to try again.", true); }, 10000);
+  window.claude && window.claude.use && window.claude.use("db").then((d) => {
+    db = d;
+    if (!db) { clearTimeout(timer); status("Sign in to see and approve the pictures.", true); return; }
+    db.collection("items").onSnapshot((snap) => {
+      clearTimeout(timer); gotItems = true;
+      items = snap.docs.map(d => Object.assign({ id: d.id }, d.data() || {}));
+      status(items.length ? "" : "");
+      stageChips(); render();
+    }, (e) => { clearTimeout(timer); status("Could not open the logbook: " + (e && e.message || e && e.code || "unknown"), true); });
+    db.collection("verdicts").onSnapshot((snap) => {
+      snap.docs.forEach(d => { if (!busy[d.id] && !pending[d.id]) verdicts[d.id] = d.data() || {}; });
+      render();
+    }, () => {});
+  }, () => { clearTimeout(timer); status("Could not open the logbook.", true); });
+  if (!(window.claude && window.claude.use)) { clearTimeout(timer); status("Open this page in Claude to approve the pictures.", true); }
+})();
+</script>
