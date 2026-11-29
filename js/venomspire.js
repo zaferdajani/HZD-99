@@ -76,21 +76,31 @@ const VS_TAIL = {
   // at rest as in the owner's plate: up from the root at the rear, then forward over the whole back, high,
   // the telson over the front with its point down (the plate's six links resampled onto the five segments:
   // 75, 34, 14, 4.5, 4; the telson -32). It RISES from this to strike (raised, high): the tell is a shape.
-  rest:   [75, 34, 14, 4.5, 4, -32],
-  raised: [104, 94, 80, 60, 30, -6],
-  high:   [100, 94, 80, 58, 30, -10],
+  // (owner, 2026-11-29: "It's oval instead of rounded bend ... It's more of a round thing, lifted upward,
+  // elegant": the rest is ONE round arc — every joint turns it by the same angle — lifted over the back)
+  rest:   [104, 76, 48, 20, -8, -36],
+  raised: [118, 92, 66, 40, 14, -12],   // (round too: a higher, wider arc than the rest, the bulb over the front)
+  high:   [112, 88, 64, 40, 16, -10],
   low:    [176, 180, 184, 188, 192, 198],
   cocked: [150, 164, 176, 184, 190, 198],
   buried: [160, 172, 180, 186, 190, 194],
 };
 const VS_SEG = 26;             // body units per tail segment (the tail about the body's own length)
+// THE TAIL STRETCHES (owner, 2026-11-29: "since this is a robot ... we can stretch the tail further to the
+// front, as these connectors hide metallic thread that connects all the parts together"): its links are
+// strung on a steel cable, and in the arc and the strike they draw apart along it, so the tail reaches
+// further over the front. Each pose has its stretch; the body eases into it (H.tailK).
+const VS_STRETCH = { rest: 1.34, raised: 1.42, high: 1.42, low: 1.0, cocked: 1.08, buried: 1.0 };
+// ...and it TAPERS: wide at the root, narrowing link by link to the venom bulb, which is wide again
+// (owner: "the base of the tail is wider ... than the end of the tail until it reaches the venom gland")
+const VS_TAPER = [1.32, 1.18, 1.06, 0.95, 0.86, 0.79];
 HUM_INIT.venomspire = function (b) {
   const S = VS.S, R = { x: b.cx(), gy: humGroundY(b.cx(), b.y + b.h), yaw: Math.PI, vx: 0, lift: 0, pitch: 0, legSpan: 50 * S };
   humGaitInit(R, VS_LEGS.map(L => Object.assign({}, L, { hx: L.hx * S, hy: L.hy * S, hz: L.hz * S, reach: L.reach * S, spread: L.spread * S, l1: L.l1 * S, l2: L.l2 * S })), 34 * S);
   humGaitStep(R, 0, { snap: 1 });
   const H = b.hum; H.R = R;
   H.P = { claw: 0, clawUp: 0, reach: 0, sweep: 0, rear: 0, tell: 0, stingTell: 0, sink: 0, curl: 0 };
-  H.tail = VS_TAIL.rest.map(d => d * Math.PI / 180);
+  H.tail = VS_TAIL.rest.map(d => d * Math.PI / 180); H.tailK = VS_STRETCH.rest;
   if (b.st === 'dorm') b.t = 1;   // (the constructor leaves it dormant; a body already set in a state keeps it)
   vsBox(b);
 };
@@ -99,7 +109,8 @@ function vsFace(b) { return Math.cos(b.hum.R.yaw) >= 0 ? 1 : -1; }
 function vsTailPts(b) {
   const S = VS.S, base = [-96 * S, 46 * S], pts = [base];
   let x = base[0], y = base[1];
-  for (const a of b.hum.tail) { x += Math.cos(a) * VS_SEG * S; y += Math.sin(a) * VS_SEG * S; pts.push([x, y]); }
+  const L = VS_SEG * S * (b.hum.tailK || 1);
+  for (const a of b.hum.tail) { x += Math.cos(a) * L; y += Math.sin(a) * L; pts.push([x, y]); }
   return pts;
 }
 // body frame -> world (ignores the yaw's depth: x along the facing; y up from the ground under the root)
@@ -118,7 +129,8 @@ function vsTailIK(b, tx, ty, passes) {
   }
 }
 function vsTailTo(b, key, dt, rate, sway) {
-  const T = b.hum.tail, tgt = VS_TAIL[key];
+  const T = b.hum.tail, tgt = VS_TAIL[key], K = VS_STRETCH[key];
+  if (K) b.hum.tailK = (b.hum.tailK || 1) + (K - (b.hum.tailK || 1)) * Math.min(1, dt * rate * 0.6);
   for (let i = 0; i < T.length; i++) { const g = tgt[i] * Math.PI / 180 + (sway || 0) * (0.4 + i * 0.12); T[i] += (g - T[i]) * Math.min(1, dt * rate); }
 }
 function vsBox(b) {
@@ -623,7 +635,7 @@ function vsBake(o) {
 // null fits the plate's own length to the bone. up: a screen vector the plate's painted top turns toward.
 // v: { far, tell, pure } (0..1). sub: draw children in the plate's own frame (the jaws on the palm).
 // kAlong: a rod that must reach (a shin to its ankle) keeps its thickness k and stretches along its length only
-function vsBone(c, o, ax, ay, bx, by, k, up, v, sub, reach) {
+function vsBone(c, o, ax, ay, bx, by, k, up, v, sub, reach, thick) {
   const A = o.A, ball = A.ball, end = A.end;
   const th = Math.atan2(by - ay, bx - ax), ph = Math.atan2(end[1] - ball[1], end[0] - ball[0]);
   const fit = Math.hypot(bx - ax, by - ay) / Math.max(1, Math.hypot(end[0] - ball[0], end[1] - ball[1]));
@@ -631,7 +643,7 @@ function vsBone(c, o, ax, ay, bx, by, k, up, v, sub, reach) {
   // which way up: unmirrored, the plate's top (art -y) lands on (sin r, -cos r); mirror if that faces away
   let r = th - ph, m = 1;
   if (up && (Math.sin(r) * up[0] - Math.cos(r) * up[1]) < 0) { m = -1; r = th - (Math.PI - ph); }
-  c.save(); c.translate(ax, ay); c.rotate(r); c.scale(sl * m, s);
+  c.save(); c.translate(ax, ay); c.rotate(r); c.scale(sl * m, s * (thick || 1));   // thick: a tapering chain (the tail)
   vsBlit(c, o, -ball[0], -ball[1], v);
   if (sub) sub(s);
   c.restore();
@@ -787,22 +799,35 @@ function vsDrawArt(c, b, art, subdued, pureK) {
     const pts = []; for (let i = 0; i < n; i++) pts.push(TW(T[i][0], T[i][1]));
     const seg = []; let tot = 0; for (let i = 0; i < pts.length - 1; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); tot += d; }
     const at = (u) => { let d = u * tot; for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const f = seg[i] ? Math.min(1, d / seg[i]) : 0; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; } d -= seg[i]; } return pts[pts.length - 1]; };
-    // the curl's inside is over the back: a link's painted top (its dorsal plate) turns toward it
-    const ctr = BW(-40 * S, 30 * S), LK = art.tail_link, KT = tot / 6 / len(LK) * 1.18;
-    for (let i = 0; i < 6; i++) {
-      const p0 = at(i / 6), p1 = at((i + 1) / 6), mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
-      // THE BASE JOINT (the weak point) shows bare when the tail is spent: its links go the pale membrane
-      // (the two links from the root through the base joint: the reach a blow lands in, HUM_OPEN's nearJoint)
-      vsBone(c, LK, p0[0], p0[1], p1[0], p1[1], KT, [mid[0] - ctr[0], mid[1] - ctr[1]], V(0, { bare: i <= 1 && vsOpenNow(b) && st !== 'daze' ? 1 : 0 }));
-    }
-    // the telson at the links' own scale, its drawn point ON the point the stab strikes (q + (q - q0) * 0.2):
-    // its ball sits back along that line, over the last link's cap
+    // the curl's inside is over the back: a link's painted top (its dorsal plate) turns toward it.
+    // Each link keeps its own length (the tail's stretch opens gaps between them, the steel cable showing in
+    // them) and its own width: the TAPER, widest at the root.
+    const K = H.tailK || 1, ctr = BW(-40 * S, 30 * S), LK = art.tail_link, KT = tot / K / 6 / len(LK) * 1.18;
+    const Lk = len(LK) * KT, hu = Lk / (2 * tot);
+    // the telson (placed below): its drawn point ON the point the stab strikes, its ball back along that line
     const pv = TW(T[n - 1][0], T[n - 1][1]), e = TW(T[n][0], T[n][1]), TS = art.telson;
     const hit = [pv[0] + (e[0] - pv[0]) * 1.2, pv[1] + (e[1] - pv[1]) * 1.2];
     const tl = len(TS) * KT * 0.92, dl = Math.max(1, Math.hypot(hit[0] - pv[0], hit[1] - pv[1]));
-    const tb = [hit[0] - (hit[0] - pv[0]) / dl * tl, hit[1] - (hit[1] - pv[1]) / dl * tl], mid = [(tb[0] + hit[0]) / 2, (tb[1] + hit[1]) / 2];
+    const tb = [hit[0] - (hit[0] - pv[0]) / dl * tl, hit[1] - (hit[1] - pv[1]) / dl * tl], tmid = [(tb[0] + hit[0]) / 2, (tb[1] + hit[1]) / 2];
+    if (K > 1.02) {
+      // THE CABLE the links are strung on, behind them: dark steel with one bright strand
+      c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+      const wTh = len(LK) * KT * 0.09;
+      c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.lineTo(tb[0], tb[1]);
+      c.strokeStyle = 'rgb(46,44,48)'; c.lineWidth = wTh; c.stroke();
+      c.strokeStyle = 'rgba(176,170,160,0.75)'; c.lineWidth = wTh * 0.28; c.stroke();
+      c.restore();
+    }
+    for (let i = 0; i < 6; i++) {
+      const u = (i + 0.5) / 6, p0 = at(Math.max(0, u - hu)), p1 = at(Math.min(1, u + hu)), mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+      // THE BASE JOINT (the weak point) shows bare when the tail is spent: its links go the pale membrane
+      // (the two links from the root through the base joint: the reach a blow lands in, HUM_OPEN's nearJoint)
+      vsBone(c, LK, p0[0], p0[1], p1[0], p1[1], KT, [mid[0] - ctr[0], mid[1] - ctr[1]], V(0, { bare: i <= 1 && vsOpenNow(b) && st !== 'daze' ? 1 : 0 }), null, true, VS_TAPER[i]);
+    }
+    // the telson at the links' own scale, its drawn point ON the point the stab strikes (q + (q - q0) * 0.2):
+    // its ball sits back along that line, over the last link's cap
     H.artTip = hit;
-    vsBone(c, TS, tb[0], tb[1], hit[0], hit[1], null, [mid[0] - ctr[0], mid[1] - ctr[1]], V(0, { tell: P.stingTell * 0.95 }));
+    vsBone(c, TS, tb[0], tb[1], hit[0], hit[1], null, [tmid[0] - ctr[0], tmid[1] - ctr[1]], V(0, { tell: P.stingTell * 0.95 }));
   }]);
   humDepthDraw(items);
 }

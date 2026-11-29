@@ -16,7 +16,12 @@
 //      failing at actually putting them together in a natural way"): at rest, facing left as the plate does, its
 //      silhouette and the plate's (assets/source/hum/gpt/venomspire_plate.png, keyed) are fitted to one box and
 //      overlap by 0.62 or more, and are the same shape of box (long and low, not a tall curl); the first assembly
-//      measured 0.45 and 1.72 against the plate's 2.79
+//      measured 0.45 and 1.72 against the plate's 2.79 — its BODY, below the top of its back: the tail is J
+//   J  ITS TAIL AS HE DESCRIBED IT (2026-11-29, of the plate's tail: "It's oval instead of rounded bend ... more
+//      of a round thing, lifted upward, elegant", "the base of the tail is wider ... until it reaches the venom
+//      gland", "we can stretch the tail further to the front, as these connectors hide metallic thread"): at
+//      rest one round arc (every joint turns it by the same angle), lifted well over the back, the links
+//      narrowing from the root, strung out on their cable
 //   node tests/venomspire-art.cjs     (needs the repo served on :8220)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -137,12 +142,23 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
       const im = new Image(); await new Promise(r => { im.onload = r; im.src = plateSrc; });
       const pc = document.createElement('canvas'); pc.width = im.naturalWidth; pc.height = im.naturalHeight; const px = pc.getContext('2d'); px.drawImage(im, 0, 0);
       // (the plate keyed: not the magenta field, not the green venom drop)
-      const Pm = norm(px.getImageData(0, 0, pc.width, pc.height).data, pc.width, pc.height, (d, i) => !(d[i] > 180 && d[i + 2] > 180 && d[i + 1] < 110) && !(d[i + 1] > 150 && d[i] < 170 && d[i + 2] < 120));
+      // THE BODY is his plate; THE TAIL is his later word (2026-11-29: "It's oval instead of rounded bend ...
+      // more of a round thing, lifted upward, elegant" — and stretched further to the front), so the plate is
+      // compared BELOW the top of its back (plate y 345, the floor at 740), the tail's arc held by J below
+      const cutP = VS_PLATE.back.c[1] - VS_PLATE.back.h / 2;
+      const Pm = norm(px.getImageData(0, 0, pc.width, pc.height).data, pc.width, pc.height, (d, i) => (i / 4 / pc.width) >= cutP && !(d[i] > 180 && d[i + 2] > 180 && d[i + 1] < 110) && !(d[i + 1] > 150 && d[i] < 170 && d[i + 2] < 120));
       const cv = document.createElement('canvas'); cv.width = 1000; cv.height = 600; const c = cv.getContext('2d');
       c.translate(500 - H.R.x, 500 - H.R.gy); G.artProbe = 1; b.draw(c); G.artProbe = 0;
-      const Gm = norm(c.getImageData(0, 0, 1000, 600).data, 1000, 600, (d, i) => d[i + 3] > 100);
+      const cutG = 500 - (VS_PLATE.floor - cutP) * VS_PLATE.g * VS.S / 1.8;
+      const Gm = norm(c.getImageData(0, 0, 1000, 600).data, 1000, 600, (d, i) => (i / 4 / 1000) >= cutG && d[i + 3] > 100);
       let I = 0, U = 0; for (let k = 0; k < Pm.m.length; k++) { if (Pm.m[k] || Gm.m[k]) U++; if (Pm.m[k] && Gm.m[k]) I++; }
       out.I = { iou: +(I / U).toFixed(3), aspect: +Gm.aspect.toFixed(2), plate: +Pm.aspect.toFixed(2) };
+      // J: the tail at rest, as he described it — one ROUND arc (every joint turns it by the same angle),
+      // lifted over the back (its bulb high above the body), tapering from a wide root, strung out on its cable
+      const T = H.tail.map(a => a * 180 / Math.PI), turns = T.slice(1, -1).map((a, i) => T[i] - a);
+      const mean = turns.reduce((x, y) => x + y, 0) / turns.length, spread = Math.max(...turns.map(t => Math.abs(t - mean)));
+      const pts = vsTailPts(b), top = Math.max(...pts.map(q => q[1]));
+      out.J = { turns: turns.map(t => +t.toFixed(1)), spread: +spread.toFixed(1), lift: +(top / (52 * VS.S)).toFixed(2), taper: VS_TAPER, K: +(H.tailK || 1).toFixed(2) };
     }
     return out;
   }, plateB64);
@@ -159,7 +175,8 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('E  the jaws open wide in the grab\'s wind-up and shut in the bite (tip gap)', R.E.open > R.E.shut + 12, R.E);
   check('F  stuck, the tail\'s base link goes the pale membrane (the weak point shows); walking it is plated', R.F.stuck - R.F.walk >= 25, R.F);
   check('G  purified, the violet lights go out', R.G.before > 200 && R.G.after < R.G.before * 0.05, R.G);
-  check('I  it looks like his plate: at rest its silhouette and the plate\'s overlap >= 0.62, the same long low box (aspect within 15%)', R.I.iou >= 0.62 && Math.abs(R.I.aspect / R.I.plate - 1) <= 0.15, R.I);
+  check('I  it looks like his plate: at rest its body\'s silhouette and the plate\'s overlap >= 0.62, the same long low box (aspect within 15%)', R.I.iou >= 0.62 && Math.abs(R.I.aspect / R.I.plate - 1) <= 0.15, R.I);
+  check('J  its tail at rest is one round arc lifted over its back, tapering from a wide root, strung out on its cable', R.J.spread <= 6 && R.J.turns.every(t => t > 15) && R.J.lift >= 2.2 && R.J.taper.every((w, i) => !i || w < R.J.taper[i - 1]) && R.J.K > 1.2, R.J);
   check('H  before the plates land the stand-in draws: never a gap', pre.ink > 5000 && !pre.threw, { ink: pre.ink, threw: pre.threw });
   check('   no page errors', errs.length === 0, errs.slice(0, 3));
   await browser.close();
