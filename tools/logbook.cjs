@@ -93,6 +93,43 @@ for (const g of R.heroLooks || []) jobs.push({
 });
 
 fs.writeFileSync(path.join(ROOT, 'docs/logbook/jobs.json'), JSON.stringify({ made: new Date().toISOString().slice(0, 10), jobs }, null, 1));
+
+// ---- batch files for the session that fires them on the owner's pack (Claude Cowork / chat: Higgsfield
+// gives its unlimited images only there, never to Claude Code). Twelve requests a file, the shape
+// generate_image_batch takes; every reference is a Higgsfield media id from docs/logbook/media.json
+// (imported from the repo with media_import_url). A job whose reference is not imported yet, or whose
+// approval has not been given, is held back and said so.
+//   node tools/logbook.cjs --batches approve [--only id,id]
+const bi = process.argv.indexOf('--batches');
+if (bi > 0) {
+  const stage = process.argv[bi + 1];
+  const MEDIA = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/logbook/media.json'), 'utf8'));
+  const oi = process.argv.indexOf('--only'); const only = oi > 0 ? new Set(process.argv[oi + 1].split(',')) : null;
+  const approved = fs.existsSync(path.join(ROOT, 'docs/logbook/approved.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/logbook/approved.json'), 'utf8')) : {};
+  const reqs = [], held = [];
+  for (const j of jobs.filter(x => x.stage === stage && (!only || only.has(x.char)))) {
+    let refs = j.refs.slice();
+    if (j.refsFromApproved) { const a = approved[j.char]; if (!a) { held.push(j.id + ' (not approved yet)'); continue; } refs = [a, ...refs]; }
+    const ids = refs.map(r => MEDIA[r] || (/^[0-9a-f-]{36}$/.test(r) ? r : null));
+    if (ids.includes(null)) { held.push(j.id + ' (reference not imported: ' + refs.filter(r => !MEDIA[r] && !/^[0-9a-f-]{36}$/.test(r)).join(', ') + ')'); continue; }
+    for (let t = 0; t < j.takes; t++) reqs.push({ job: j.id, take: t, params: {
+      model: j.model, prompt: j.prompt, aspect_ratio: j.aspect, quality: 'high', resolution: '2k', use_unlim: true,
+      ...(ids.length ? { medias: ids.map(v => ({ role: 'image_references', value: v })) } : {}),
+    } });
+  }
+  const dir = path.join(ROOT, 'docs/logbook/batches', stage);
+  fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  const files = [];
+  for (let i = 0; i < reqs.length; i += 12) {
+    const part = reqs.slice(i, i + 12);
+    const name = String(files.length + 1).padStart(2, '0') + '.json';
+    fs.writeFileSync(path.join(dir, name), JSON.stringify({ requests: part.map((r, k) => ({ index: i + k, params: r.params })), jobs: part.map((r, k) => ({ index: i + k, job: r.job, take: r.take })) }, null, 1));
+    files.push(name);
+  }
+  fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ stage, files, pictures: reqs.length, held }, null, 1));
+  console.log(stage + ':', reqs.length, 'pictures in', files.length, 'batch files;', held.length, 'held'); held.slice(0, 20).forEach(h => console.log('  held', h));
+  process.exit(0);
+}
 const by = {}; for (const j of jobs) by[j.stage] = (by[j.stage] || 0) + j.takes;
 const total = Object.values(by).reduce((a, b) => a + b, 0);
 if (process.argv.includes('--count')) { console.log(by, 'total', total, 'characters', R.characters.length); process.exit(0); }
