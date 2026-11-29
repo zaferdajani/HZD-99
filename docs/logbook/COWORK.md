@@ -13,22 +13,26 @@ generations are not available"). So the pictures are made like this:
    matched to the job by its exact prompt), archives them (`tools/logbook-take.cjs`) and posts them to
    the approval page. Approvals land in `docs/logbook/approved.json` and open the next stage.
 
-## The message to paste (stage: `approve`, then `turn`, `parts`, `pose`, `vfx`, `gear`)
+## The message to paste — first round: every approval picture, and the hero in her gear (140 pictures)
 
 ```
 Fire my CLAWBYTE logbook pictures on my Higgsfield unlimited image pack. Do not change any prompt.
 
-The list of batch files is:
-https://raw.githubusercontent.com/zaferdajani/HZD-99/main/docs/logbook/batches/approve/index.json
-Each file named in its "files" sits next to it (same folder).
+There are two folders of batch files:
+  A) https://raw.githubusercontent.com/zaferdajani/HZD-99/main/docs/logbook/batches/approve/
+  B) https://raw.githubusercontent.com/zaferdajani/HZD-99/main/docs/logbook/batches/gear/
+Each folder has an index.json whose "files" lists its batch files (01.json, 02.json, ...).
+Do folder A first, then folder B.
 
-For each file, in order:
-1. With sandbox_exec run: mkdir -p ~/logbook && curl -sSfL -o ~/logbook/approve_<NN>.json <folder>/<NN>.json
-2. Call generate_image_batch with requests = {"ref": "sandbox:~/logbook/approve_<NN>.json#/requests"}.
+For each batch file, in order:
+1. With sandbox_exec run:  mkdir -p ~/logbook && curl -sSfL -o ~/logbook/<folder>_<NN>.json <folder URL><NN>.json
+2. Call generate_image_batch with requests = {"ref": "sandbox:~/logbook/<folder>_<NN>.json#/requests"}.
    Every request already has use_unlim: true. Never spend credits: if Higgsfield refuses the
    unlimited pack, stop and tell me why.
 3. Wait for that batch with jobs_wait until every job is finished, then go to the next file.
 
-When all files are done, tell me how many pictures finished and which indices failed. Do not show
-the gallery for every batch; one count at the end is enough.
+Keep going without asking me between batches. When all files are done, tell me how many pictures
+finished and which batch files and indices failed. Do not show the gallery for every batch.
 ```
+
+Later rounds (after the approvals): the same message with the folders `turn/`, `parts/`, `pose/`, `vfx/`.

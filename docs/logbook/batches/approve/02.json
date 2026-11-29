@@ -1,0 +1,322 @@
+{
+ "requests": [
+  {
+   "index": 12,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). THE ALPHA, the wolf king: a big robot wolf of the pack breed, deeper chest, a fuller crest of plates down the neck, scarred armour. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). THE ALPHA, the wolf king: a big robot wolf of the pack breed, deeper chest, a fuller crest of plates down the neck, scarred armour. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). NULLFANG, the Meadow Sage: a great robot LION, heavy maned head of layered plates, powerful shoulders, long tail ending in a plated tuft. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "084736d0-5304-4063-ba01-a93843fccc0d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 15,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). NULLFANG, the Meadow Sage: a great robot LION, heavy maned head of layered plates, powerful shoulders, long tail ending in a plated tuft. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "084736d0-5304-4063-ba01-a93843fccc0d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 16,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). TALLYMAN, an agent of the Eye: a tall robed humanoid machine in a bone-grey robe, an abacus of counting beads across the chest, a long surveyor's staff. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "cc636c3b-bdd0-4f18-a488-fda487403545"
+     }
+    ]
+   }
+  },
+  {
+   "index": 17,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). TALLYMAN, an agent of the Eye: a tall robed humanoid machine in a bone-grey robe, an abacus of counting beads across the chest, a long surveyor's staff. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "cc636c3b-bdd0-4f18-a488-fda487403545"
+     }
+    ]
+   }
+  },
+  {
+   "index": 18,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). LEASH, an agent of the Eye: a tall robed humanoid machine in a dark red robe, heavy chains gathered in one hand, a collar ring hanging at its hip. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "abe32c99-a61b-4ba0-81b2-8d333b8b7fe6"
+     }
+    ]
+   }
+  },
+  {
+   "index": 19,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). LEASH, an agent of the Eye: a tall robed humanoid machine in a dark red robe, heavy chains gathered in one hand, a collar ring hanging at its hip. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "abe32c99-a61b-4ba0-81b2-8d333b8b7fe6"
+     }
+    ]
+   }
+  },
+  {
+   "index": 20,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). MONO the Oracle: an old robot whose head is a CRT monitor, standing on a shroud of dead cables in place of legs, a merchant's stature. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "3fb35324-f6c0-4dc5-8e76-d9a8a2dab6c1"
+     }
+    ]
+   }
+  },
+  {
+   "index": 21,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). MONO the Oracle: an old robot whose head is a CRT monitor, standing on a shroud of dead cables in place of legs, a merchant's stature. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "3fb35324-f6c0-4dc5-8e76-d9a8a2dab6c1"
+     }
+    ]
+   }
+  },
+  {
+   "index": 22,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). RIVET the pipe-smith: a squat rusty robot plumber in a diving helmet with a welding visor, a valve wheel on its chest, a big wrench, a gas tank on its back. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "1dfd2895-e80a-435b-83e0-764a8149bbd3"
+     }
+    ]
+   }
+  },
+  {
+   "index": 23,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). RIVET the pipe-smith: a squat rusty robot plumber in a diving helmet with a welding visor, a valve wheel on its chest, a big wrench, a gas tank on its back. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "1dfd2895-e80a-435b-83e0-764a8149bbd3"
+     }
+    ]
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "index": 12,
+   "job": "alpha.approve.plate",
+   "take": 0,
+   "sha": "2101d02b4cd4"
+  },
+  {
+   "index": 13,
+   "job": "alpha.approve.plate",
+   "take": 1,
+   "sha": "2101d02b4cd4"
+  },
+  {
+   "index": 14,
+   "job": "nullfang.approve.plate",
+   "take": 0,
+   "sha": "f0c96dd9535e"
+  },
+  {
+   "index": 15,
+   "job": "nullfang.approve.plate",
+   "take": 1,
+   "sha": "f0c96dd9535e"
+  },
+  {
+   "index": 16,
+   "job": "tallyman.approve.plate",
+   "take": 0,
+   "sha": "bec726ad934f"
+  },
+  {
+   "index": 17,
+   "job": "tallyman.approve.plate",
+   "take": 1,
+   "sha": "bec726ad934f"
+  },
+  {
+   "index": 18,
+   "job": "leash.approve.plate",
+   "take": 0,
+   "sha": "2d0b3b7f6b7f"
+  },
+  {
+   "index": 19,
+   "job": "leash.approve.plate",
+   "take": 1,
+   "sha": "2d0b3b7f6b7f"
+  },
+  {
+   "index": 20,
+   "job": "mono.approve.plate",
+   "take": 0,
+   "sha": "0aa6c804a70d"
+  },
+  {
+   "index": 21,
+   "job": "mono.approve.plate",
+   "take": 1,
+   "sha": "0aa6c804a70d"
+  },
+  {
+   "index": 22,
+   "job": "rivet.approve.plate",
+   "take": 0,
+   "sha": "45a8fd83de60"
+  },
+  {
+   "index": 23,
+   "job": "rivet.approve.plate",
+   "take": 1,
+   "sha": "45a8fd83de60"
+  }
+ ]
+}

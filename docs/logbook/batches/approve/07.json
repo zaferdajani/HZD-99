@@ -1,0 +1,290 @@
+{
+ "requests": [
+  {
+   "index": 72,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). PRISM PROWLER: a sleek robot PANTHER with a faceted crystal torso, prowling on a glowing turntable disc. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "ba8747b0-3410-4b74-a147-407475657e83"
+     }
+    ]
+   }
+  },
+  {
+   "index": 73,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. IMAGE 2 is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). PRISM PROWLER: a sleek robot PANTHER with a faceted crystal torso, prowling on a glowing turntable disc. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     },
+     {
+      "role": "image_references",
+      "value": "ba8747b0-3410-4b74-a147-407475657e83"
+     }
+    ]
+   }
+  },
+  {
+   "index": 74,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). WICK, an old wax-chandler robot who kept the hive's light. Friendly, soft cyan eye-lights. Short, round and stooped; ivory ceramic and brass, hardened wax drips on his shoulders, a leather apron, a belt of candle moulds and a ladle. On his head a small lamp: a warm flame inside a glass chimney (light inside the glass only). Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 75,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). WICK, an old wax-chandler robot who kept the hive's light. Friendly, soft cyan eye-lights. Short, round and stooped; ivory ceramic and brass, hardened wax drips on his shoulders, a leather apron, a belt of candle moulds and a ladle. On his head a small lamp: a warm flame inside a glass chimney (light inside the glass only). Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 76,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A small mechanical HONEYBEE: graphite and honey-ochre banded abdomen, a fuzzy-looking thorax of fine brass bristles, wings of opaque smoky-amber membrane in bronze frames, six legs. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 77,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A small mechanical HONEYBEE: graphite and honey-ochre banded abdomen, a fuzzy-looking thorax of fine brass bristles, wings of opaque smoky-amber membrane in bronze frames, six legs. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 78,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A slim mechanical WASP: long narrow body with a thin waist, yellow-ochre and black bands, opaque wings, a long straight sting. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 79,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A slim mechanical WASP: long narrow body with a thin waist, yellow-ochre and black bands, opaque wings, a long straight sting. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 80,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A mechanical bee LARVA: pale ivory segmented plates curled in a C, a small mouth plate at the front, lying in a hexagonal wax cell. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 81,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A mechanical bee LARVA: pale ivory segmented plates curled in a C, a small mouth plate at the front, lying in a hexagonal wax cell. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 82,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A rounder, softer mechanical NURSE BEE: honey and ivory plates, opaque wings, carrying a small wax pot in its front legs. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 83,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A rounder, softer mechanical NURSE BEE: honey and ivory plates, opaque wings, carrying a small wax pot in its front legs. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "index": 72,
+   "job": "prism.approve.plate",
+   "take": 0,
+   "sha": "4b167b791529"
+  },
+  {
+   "index": 73,
+   "job": "prism.approve.plate",
+   "take": 1,
+   "sha": "4b167b791529"
+  },
+  {
+   "index": 74,
+   "job": "wick.approve.plate",
+   "take": 0,
+   "sha": "237c6bee0c55"
+  },
+  {
+   "index": 75,
+   "job": "wick.approve.plate",
+   "take": 1,
+   "sha": "237c6bee0c55"
+  },
+  {
+   "index": 76,
+   "job": "worker.approve.plate",
+   "take": 0,
+   "sha": "c1b90d434fe6"
+  },
+  {
+   "index": 77,
+   "job": "worker.approve.plate",
+   "take": 1,
+   "sha": "c1b90d434fe6"
+  },
+  {
+   "index": 78,
+   "job": "lancer.approve.plate",
+   "take": 0,
+   "sha": "f4873f9b8fc2"
+  },
+  {
+   "index": 79,
+   "job": "lancer.approve.plate",
+   "take": 1,
+   "sha": "f4873f9b8fc2"
+  },
+  {
+   "index": 80,
+   "job": "grub.approve.plate",
+   "take": 0,
+   "sha": "59840d24222a"
+  },
+  {
+   "index": 81,
+   "job": "grub.approve.plate",
+   "take": 1,
+   "sha": "59840d24222a"
+  },
+  {
+   "index": 82,
+   "job": "nurse.approve.plate",
+   "take": 0,
+   "sha": "f95c1c1f9ec5"
+  },
+  {
+   "index": 83,
+   "job": "nurse.approve.plate",
+   "take": 1,
+   "sha": "f95c1c1f9ec5"
+  }
+ ]
+}
