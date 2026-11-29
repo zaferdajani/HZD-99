@@ -725,3 +725,12 @@ describe it.
   palm that we can jump on". `tools/palmcut.py` cuts and measures them into `tiles/platpalm_a.webp`
   (crown top, crown bottom, trunk centre and width, foot); `js/game.js` drawPlatPalm stands one or
   more on every meadow ledge, trunks down to the ground.
+
+## `hum/gpt/venomspire_plate.png` — VENOMSPIRE, the scorpion sage, one still (2026-11-29)
+
+- Fired by the owner in ChatGPT (OpenAI GPT Image) from `docs/ART_PROMPTS_GPT_HUM.md` request 1, with
+  `beasts/alpha2/green_plate.jpg` as style reference. 2172×800 on flat #FF00FF, archived byte-for-byte as
+  delivered (sha256 3cc263e4…ec9e). NOT shipped: the fight stays on its rig (`js/venomspire.js`) until
+  the parts sheet (request 2) is cut. The still is the design reference for that sheet. Read against the
+  rig: it shows nine feet on the ground (a scorpion shows eight) and six tail links (the rig draws five);
+  both are settled by the parts sheet, which carries one leg and one tail link.

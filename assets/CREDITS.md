@@ -76,6 +76,7 @@ plate can be traced back to the generation it came from.
 |---|---|---|
 | `characters/cover/clump_a.webp`, `clump_b.webp`, `leaf0-5.webp`, `source/nfcover/*` | Higgsfield, GPT Image 2.6 | NULLFANG's cover (2026-11-25): metal banana clumps and six single leaves, fired on transparent backgrounds against the meadow flora plate for material only; cut by `tools/nfcover.py`; jobs 1b8c70e7, 0e0fd4ee (clumps), b3f629ec, e4350f32 (leaves; the second sheet archived, not shipped) |
 | `characters/cover/clump_c.webp`, `clump_d.webp`, `clump_e.webp`, `source/nfcover/plants_c.webp` | Higgsfield, GPT Image 2.6 | three more shapes of NULLFANG's cover (2026-11-25): a tall weeping tree, a low wide thicket, a bent broken clump — one sheet on a transparent background, the arena's first clump given for material only; split by `tools/nfcover.py`; job 98264269 |
+| `source/hum/gpt/venomspire_plate.png` | OpenAI GPT Image (ChatGPT) | VENOMSPIRE, the Hum's scorpion sage (2026-11-29): one still on a #FF00FF field, 2172×800, fired by the owner in ChatGPT against `source/beasts/alpha2/green_plate.jpg` as style reference (prompt: docs/ART_PROMPTS_GPT_HUM.md §1). Archived as delivered; NOT shipped: the fight is drawn by its rig until a parts sheet lands |
 | `backgrounds/booth_front.png` | Higgsfield, Seedream 4.5 | Ratchet's kiosk (ART_QUEUE §2g); matted with Higgsfield `remove_background` |
 | `backgrounds/kerf_front.webp`, `source/kingdomX/kerf_front.png` | Higgsfield, GPT Image 2.5 | THE KERF — the Cutter's cloven stone, kingdom X's structure (ART_QUEUE §2aq); fired 2026-09-29 to the written brief, keyed with `tools/blackkey.cjs` |
 | `backgrounds/kerf_interior.jpg`, `source/kingdomX/kerf_interior.png` | Higgsfield, GPT Image 2.5 | V1B, the inside of the Kerf (ART_QUEUE §2aq): the cutting jig, the sawn back wall and the crystal that is the room's only light |
@@ -364,4 +365,4 @@ never generated or synthesised. The fights play them through `FIGHT_VOICE` (js/h
 | `sfx/hum/vs_dig.ogg`, `vs_emerge.ogg`, `vs_sweep.ogg` | the burrow, the burst up out of the sand, the sand-sweep | **"digging in sand" by DigPro120** — https://freesound.org/people/DigPro120/sounds/859916/ ; **"digging sand with hands.WAV" by schneidi67** — https://freesound.org/people/schneidi67/sounds/662864/ ; 855629 |
 
 The three insects themselves (WAXWARD, WIDOWLOOM, VENOMSPIRE) are drawn in code as stand-ins
-(`js/hum-rig.js`) until Higgsfield fires their parts sheets (docs/ART_QUEUE.md §2ci); no art was generated.
+(`js/hum-rig.js`) until their parts sheets land (docs/ART_QUEUE.md §2ci). VENOMSPIRE's look has one generated still, archived above, not yet shipped.
