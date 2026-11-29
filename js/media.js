@@ -326,6 +326,7 @@ const MEDIA_SRC = {
     // §1c the back-jet gear: the pack as equipment. The plume is procedural
     // additive light (§0.0).
     jetpack: 'assets/characters/gear/jetpack.webp',
+    bladeSingle: 'assets/characters/gear/blade_single.webp', bladeJoined: 'assets/characters/gear/blade_joined.webp',   // tools/bladecut.py
     // §2r the Tinker's bench — an object, not a vista.
     forgeTable: 'assets/backgrounds/forge_table.webp',
     // THE TOOLBOX on the den floor (owner, 2026-11-15): the box his battery is

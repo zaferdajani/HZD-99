@@ -220,3 +220,32 @@ Left to right: a CREST EMBLEM for a robot cat's claws (three claw marks inside a
 brass CARD FRAME, empty inside (fill the inside with the background colour); a REPAIR KIT; a COPPER
 COIL; a QUEST PARCEL wrapped in cloth and string. No letters.
 ```
+
+## HER GEAR, PAINTED TO HER (owner, 2026-11-29: "hero should change look according to gear")
+
+The Gear portrait (js/charmenu.js `cmWearLayers`) lays what she wears on her bare turnaround: the crystal
+blade(s) cut from the menu art (`tools/bladecut.py`), the Hide Shell, and the Dash Jets — the jets are a
+realistic render on a painted figure and read as pasted on, and her boots do not change at all. These
+replace them. Attach `assets/characters/hzd_8yaw_bare.webp` and say: "this is the character; image 2 is
+the gear's real design" (attach the matching `assets/characters/gear/` file).
+
+### 23. `gear_jets_painted.png`
+```
+The backpack thrusters from image 2, repainted in the exact painted style of the robot cat in image 1:
+twin rounded tanks on a small frame, the same ivory, graphite and brass colours, soft painted shading.
+Seen in THREE-QUARTER view from behind-left, as they would sit on her back in image 1's second figure.
+Sized for her: about one third of her height. Flat green background, no flame, no glow, nothing else.
+```
+### 24. `gear_boots_airjump.png`
+```
+A pair of AIR-JUMP BOOTS for the robot cat in image 1, in her exact painted style and at her size:
+small, round, ivory with brass rims and a tiny thruster nozzle at each heel, the design of image 2
+simplified to her chibi proportions. Seen in the same three-quarter view as her feet in image 1's
+second figure, standing, side by side. Flat green background, no flame, no glow, nothing else.
+```
+### 25. `gear_sword_painted.png`
+```
+The CRYSTAL SWORD of image 2 (a clear faceted crystal blade, a dark metal grip with one gold ring)
+repainted in the painted style of image 1, sized for her back: about three quarters of her height.
+Straight, vertical, tip up. Flat green background, no glow round it, no sparkles, nothing else.
+```
