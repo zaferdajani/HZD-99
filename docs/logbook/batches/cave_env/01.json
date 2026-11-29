@@ -1,0 +1,234 @@
+{
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY how a background in this game is painted (finish, haze, depth): take nothing of its place or subject. Background painting for a 2D side-scrolling game, painted, atmospheric, 3D-shaded, NOT cartoonish, in the style of IMAGE 1. No characters in front. The deepest plane of a vast gloomy spider cave inside the mountain a machine hive hangs from: black cavern depths, pillars of rock draped from roof to floor in sheets of old grey spider silk, funnel webs in the cracks, the faint shapes of huge webs strung between pillars far away, a cold dim blue-grey light from somewhere high, dust in the air. Dread, like Shelob's lair. The bottom third fades into black (the game draws the ground over it).",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "be4aa8eb-9698-47dc-8059-641afe533025"
+     }
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY how a background in this game is painted (finish, haze, depth): take nothing of its place or subject. Background painting for a 2D side-scrolling game, painted, atmospheric, 3D-shaded, NOT cartoonish, in the style of IMAGE 1. No characters in front. The deepest plane of a vast gloomy spider cave inside the mountain a machine hive hangs from: black cavern depths, pillars of rock draped from roof to floor in sheets of old grey spider silk, funnel webs in the cracks, the faint shapes of huge webs strung between pillars far away, a cold dim blue-grey light from somewhere high, dust in the air. Dread, like Shelob's lair. The bottom third fades into black (the game draws the ground over it).",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "be4aa8eb-9698-47dc-8059-641afe533025"
+     }
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY how a background in this game is painted (finish, haze, depth): take nothing of its place or subject. Background painting for a 2D side-scrolling game, painted, atmospheric, 3D-shaded, NOT cartoonish, in the style of IMAGE 1. No characters in front. The middle plane of the same gloomy spider cave: closer rock walls and hanging stalactites thick with tangled silk, torn webs hanging in rags, old cocooned shapes bound in silk hanging from threads, cold dim light. The TOP third and the BOTTOM third fade into black; the middle third holds the detail.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "be4aa8eb-9698-47dc-8059-641afe533025"
+     }
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY how a background in this game is painted (finish, haze, depth): take nothing of its place or subject. Background painting for a 2D side-scrolling game, painted, atmospheric, 3D-shaded, NOT cartoonish, in the style of IMAGE 1. No characters in front. The middle plane of the same gloomy spider cave: closer rock walls and hanging stalactites thick with tangled silk, torn webs hanging in rags, old cocooned shapes bound in silk hanging from threads, cold dim light. The TOP third and the BOTTOM third fade into black; the middle third holds the detail.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "be4aa8eb-9698-47dc-8059-641afe533025"
+     }
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "ONE large ORB WEB of a real spider, seen straight on: radial threads from a hub, a sticky spiral wound round them, slightly torn on one side and sagging, a few anchor lines running out to the edges. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+    "aspect_ratio": "1:1",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "ONE large ORB WEB of a real spider, seen straight on: radial threads from a hub, a sticky spiral wound round them, slightly torn on one side and sagging, a few anchor lines running out to the edges. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+    "aspect_ratio": "1:1",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "A SHEET and TANGLE web as a real spider spins it over the ground: a flat hammock of dense criss-crossed silk with a messy tangle of threads above it, seen from the side and a little above. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "A SHEET and TANGLE web as a real spider spins it over the ground: a flat hammock of dense criss-crossed silk with a messy tangle of threads above it, seen from the side and a little above. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "Curtains of OLD SILK hanging from a cave roof: long drooping strands and torn rags of web hanging straight down in clusters, some twisted into cables, some broken. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "Curtains of OLD SILK hanging from a cave roof: long drooping strands and torn rags of web hanging straight down in clusters, some twisted into cables, some broken. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "A FUNNEL WEB in a crack of rock: a dense silk sheet narrowing into a dark funnel opening, with trip lines fanning out from its mouth. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "A FUNNEL WEB in a crack of rock: a dense silk sheet narrowing into a dark funnel opening, with trip lines fanning out from its mouth. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "index": 0,
+   "job": "cave.env.cave_far",
+   "take": 0,
+   "sha": "8e7013d69f4f"
+  },
+  {
+   "index": 1,
+   "job": "cave.env.cave_far",
+   "take": 1,
+   "sha": "8e7013d69f4f"
+  },
+  {
+   "index": 2,
+   "job": "cave.env.cave_mid",
+   "take": 0,
+   "sha": "a92a367fa192"
+  },
+  {
+   "index": 3,
+   "job": "cave.env.cave_mid",
+   "take": 1,
+   "sha": "a92a367fa192"
+  },
+  {
+   "index": 4,
+   "job": "cave.env.web_orb",
+   "take": 0,
+   "sha": "82465cb16f08"
+  },
+  {
+   "index": 5,
+   "job": "cave.env.web_orb",
+   "take": 1,
+   "sha": "82465cb16f08"
+  },
+  {
+   "index": 6,
+   "job": "cave.env.web_sheet",
+   "take": 0,
+   "sha": "908323a9ae9e"
+  },
+  {
+   "index": 7,
+   "job": "cave.env.web_sheet",
+   "take": 1,
+   "sha": "908323a9ae9e"
+  },
+  {
+   "index": 8,
+   "job": "cave.env.web_drape",
+   "take": 0,
+   "sha": "48c530b50402"
+  },
+  {
+   "index": 9,
+   "job": "cave.env.web_drape",
+   "take": 1,
+   "sha": "48c530b50402"
+  },
+  {
+   "index": 10,
+   "job": "cave.env.web_funnel",
+   "take": 0,
+   "sha": "2b75b807cde4"
+  },
+  {
+   "index": 11,
+   "job": "cave.env.web_funnel",
+   "take": 1,
+   "sha": "2b75b807cde4"
+  }
+ ]
+}

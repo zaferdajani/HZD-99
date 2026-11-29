@@ -1,0 +1,224 @@
+{
+ "requests": [
+  {
+   "index": 12,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "A set of single silk STRANDS laid side by side horizontally, each a different kind: a fine single fibre, a thick cable of three twisted fibres, a strand beaded with dew, a broken strand curling back, an attachment disc where a strand fans out to hold rock. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "A set of single silk STRANDS laid side by side horizontally, each a different kind: a fine single fibre, a thick cable of three twisted fibres, a strand beaded with dew, a broken strand curling back, an attachment disc where a strand fans out to hold rock. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. A large mechanical cave SPIDER hanging head-down on its own thread, legs drawn in, true spider anatomy, side view. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no thread drawn, nothing else.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 15,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. A large mechanical cave SPIDER hanging head-down on its own thread, legs drawn in, true spider anatomy, side view. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no thread drawn, nothing else.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 16,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. A large mechanical cave SPIDER climbing UP a vertical thread, seen from behind and below, legs reaching up. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no thread drawn, nothing else.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 17,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. A large mechanical cave SPIDER climbing UP a vertical thread, seen from behind and below, legs reaching up. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no thread drawn, nothing else.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 18,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. A large mechanical cave SPIDER crawling across a web, seen from the side, legs spread mid-step. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no web drawn, nothing else.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 19,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. A large mechanical cave SPIDER crawling across a web, seen from the side, legs spread mid-step. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no web drawn, nothing else.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 20,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. A cluster of five small mechanical spiders scattered as if on a cave wall, each in a different pose, seen from the side and above. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, nothing else.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 21,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. A cluster of five small mechanical spiders scattered as if on a cave wall, each in a different pose, seen from the side and above. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, nothing else.",
+    "aspect_ratio": "16:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "index": 12,
+   "job": "cave.env.web_strand",
+   "take": 0,
+   "sha": "7202ede79e85"
+  },
+  {
+   "index": 13,
+   "job": "cave.env.web_strand",
+   "take": 1,
+   "sha": "7202ede79e85"
+  },
+  {
+   "index": 14,
+   "job": "cave.env.bgspider_hang",
+   "take": 0,
+   "sha": "bbdb8540a53a"
+  },
+  {
+   "index": 15,
+   "job": "cave.env.bgspider_hang",
+   "take": 1,
+   "sha": "bbdb8540a53a"
+  },
+  {
+   "index": 16,
+   "job": "cave.env.bgspider_climb",
+   "take": 0,
+   "sha": "6a54b5482d5b"
+  },
+  {
+   "index": 17,
+   "job": "cave.env.bgspider_climb",
+   "take": 1,
+   "sha": "6a54b5482d5b"
+  },
+  {
+   "index": 18,
+   "job": "cave.env.bgspider_crawl",
+   "take": 0,
+   "sha": "b2d92462232b"
+  },
+  {
+   "index": 19,
+   "job": "cave.env.bgspider_crawl",
+   "take": 1,
+   "sha": "b2d92462232b"
+  },
+  {
+   "index": 20,
+   "job": "cave.env.bgspider_cluster",
+   "take": 0,
+   "sha": "a136c0f1ff58"
+  },
+  {
+   "index": 21,
+   "job": "cave.env.bgspider_cluster",
+   "take": 1,
+   "sha": "a136c0f1ff58"
+  }
+ ]
+}

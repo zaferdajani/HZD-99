@@ -4,7 +4,7 @@ Every character in CLAWBYTE / NOSTOS, and every picture it needs, made by `node 
 
 **How it runs.** Each character's APPROVAL plate is made first, two takes, and lands on the logbook page for the owner to approve or send back. Only an approved plate opens the rest: its angles, its parts sheet and its moves are all drawn FROM that picture (it is attached as the reference), so they are the same character. Effects are drawn alone on black and added as light.
 
-**The count.** 63 characters; 124 approval pictures, 204 angles, 82 parts sheets, 603 poses, 76 effects, 16 hero-gear pictures — 1105 in all.
+**The count.** 67 characters; 132 approval pictures, 220 angles, 86 parts sheets, 631 poses, 76 effects, 16 hero-gear pictures — 1183 in all.
 
 **Smooth motion.** A pose here is a KEY pose. The game moves the parts between key poses every frame (skill `rig-animation`), which is what makes it smooth: a stack of separately generated frames never lines up and plays as a stutter (`tools/intake.cjs` exists because one did).
 
@@ -1229,6 +1229,86 @@ Weak point: the tail base and back while the stinger is stuck in stone
 | vfx | `sand_wave` | a low wave of thrown sand rolling along the ground |
 | vfx | `crack` | the ground bulging and cracking, dust spurting |
 | vfx | `venom` | a spray of bright green venom drops |
+
+### Jumping spider — enemy
+
+A mechanical JUMPING SPIDER: compact and stocky, a big squarish head-body with two huge forward-facing round eye-lenses and smaller eyes beside them, short strong legs, the front pair thicker, a fuzzy-looking coat of fine dark bristle-plates with pale bands, a rounded abdomen; true spider anatomy, eight legs from the front body part
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+| pose | `rest` | the jumping spider at rest, front legs raised a little, watching |
+| pose | `walk_a` | the spider stepping, alternate legs |
+| pose | `walk_b` | the other legs |
+| pose | `crouch` | the spider crouched low, body pulled back, about to leap |
+| pose | `leap` | the spider leaping forward, legs stretched out ahead |
+| pose | `land` | the spider landing, legs splayed |
+| pose | `hurt` | the spider flinching |
+| pose | `down` | the spider on its back, legs curled |
+
+### Trapdoor spider — enemy
+
+A mechanical TRAPDOOR SPIDER: heavy, glossy dark brown-black plates, thick legs, big downward fangs, a stout abdomen; true spider anatomy, eight legs from the front body part
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+| pose | `lid` | only a round hinged lid of earth and silk in the ground, slightly raised, two leg tips showing at the gap |
+| pose | `burst` | the spider bursting up out of its burrow, the lid flung open, fangs forward |
+| pose | `bite` | the spider lunging and biting, fangs driving down |
+| pose | `retreat` | the spider pulling back down into its burrow |
+| pose | `hurt` | the spider recoiling |
+| pose | `down` | the spider dead on its back |
+
+### Orb-weaver — enemy
+
+A mechanical ORB-WEAVER spider: a large bulbous abdomen patterned in pale ochre and dark bands, long thin banded legs, a small head-body; true spider anatomy, eight legs from the front body part
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+| pose | `sit` | the orb-weaver hanging head-down at the centre of its web, legs spread on the radials (draw NO web) |
+| pose | `flick` | the orb-weaver flicking silk from its spinnerets with its hind legs |
+| pose | `string` | the orb-weaver running along a line, legs reaching |
+| pose | `fall` | the orb-weaver dropping, legs flailing |
+| pose | `on_back` | the orb-weaver fallen on its back |
+| pose | `hurt` | the spider flinching |
+| pose | `down` | the spider curled up dead |
+
+### Huntsman — enemy
+
+A mechanical HUNTSMAN spider: flat and very wide, long crab-like legs spread sideways, mottled grey-brown plates, fast and low; true spider anatomy, eight legs from the front body part
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+| pose | `rest` | the huntsman flat and still, legs spread wide |
+| pose | `run_a` | the huntsman running fast, legs blurring forward |
+| pose | `run_b` | the other legs |
+| pose | `wall` | the huntsman clinging flat to a wall on its right, legs spread |
+| pose | `pounce` | the huntsman lunging forward low |
+| pose | `hurt` | the huntsman flinching |
+| pose | `down` | the huntsman dead on its back |
 
 ## The Underleaf
 

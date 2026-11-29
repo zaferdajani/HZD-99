@@ -291,6 +291,20 @@ add('F', { id: 'venomspire', name: 'VENOMSPIRE', role: 'boss', kind: 'robot scor
     R('purified', 'the scorpion purified, plates turned bronze-gold, tail lowered, at rest', { pure: true })],
   vfx: [fx('emerald', 'a sparkling green emerald flash with four-point glints'), fx('sand_wave', 'a low wave of thrown sand rolling along the ground'), fx('crack', 'the ground bulging and cracking, dust spurting'), fx('venom', 'a spray of bright green venom drops')] });
 
+// ---- THE SPIDER CAVE (owner, 2026-11-29: "Shelob's spider cave ... facing all types of spiders until I reach Black Widow") ----
+add('F', { id: 'jumper', name: 'Jumping spider', role: 'enemy', kind: 'robot jumping spider', plan: 'arachnid',
+  look: 'A mechanical JUMPING SPIDER: compact and stocky, a big squarish head-body with two huge forward-facing round eye-lenses and smaller eyes beside them, short strong legs, the front pair thicker, a fuzzy-looking coat of fine dark bristle-plates with pale bands, a rounded abdomen; true spider anatomy, eight legs from the front body part',
+  poses: [R('rest', 'the jumping spider at rest, front legs raised a little, watching'), R('walk_a', 'the spider stepping, alternate legs'), R('walk_b', 'the other legs'), R('crouch', 'the spider crouched low, body pulled back, about to leap'), R('leap', 'the spider leaping forward, legs stretched out ahead', AIR), R('land', 'the spider landing, legs splayed'), R('hurt', 'the spider flinching'), R('down', 'the spider on its back, legs curled')] });
+add('F', { id: 'trapdoor', name: 'Trapdoor spider', role: 'enemy', kind: 'robot trapdoor spider', plan: 'arachnid',
+  look: 'A mechanical TRAPDOOR SPIDER: heavy, glossy dark brown-black plates, thick legs, big downward fangs, a stout abdomen; true spider anatomy, eight legs from the front body part',
+  poses: [R('lid', 'only a round hinged lid of earth and silk in the ground, slightly raised, two leg tips showing at the gap'), R('burst', 'the spider bursting up out of its burrow, the lid flung open, fangs forward'), R('bite', 'the spider lunging and biting, fangs driving down'), R('retreat', 'the spider pulling back down into its burrow'), R('hurt', 'the spider recoiling'), R('down', 'the spider dead on its back')] });
+add('F', { id: 'weaver', name: 'Orb-weaver', role: 'enemy', kind: 'robot orb-weaver spider', plan: 'arachnid',
+  look: 'A mechanical ORB-WEAVER spider: a large bulbous abdomen patterned in pale ochre and dark bands, long thin banded legs, a small head-body; true spider anatomy, eight legs from the front body part',
+  poses: [R('sit', 'the orb-weaver hanging head-down at the centre of its web, legs spread on the radials (draw NO web)', AIR), R('flick', 'the orb-weaver flicking silk from its spinnerets with its hind legs', AIR), R('string', 'the orb-weaver running along a line, legs reaching', AIR), R('fall', 'the orb-weaver dropping, legs flailing', AIR), R('on_back', 'the orb-weaver fallen on its back'), R('hurt', 'the spider flinching', AIR), R('down', 'the spider curled up dead')] });
+add('F', { id: 'huntsman', name: 'Huntsman', role: 'enemy', kind: 'robot huntsman spider', plan: 'arachnid',
+  look: 'A mechanical HUNTSMAN spider: flat and very wide, long crab-like legs spread sideways, mottled grey-brown plates, fast and low; true spider anatomy, eight legs from the front body part',
+  poses: [R('rest', 'the huntsman flat and still, legs spread wide'), R('run_a', 'the huntsman running fast, legs blurring forward'), R('run_b', 'the other legs'), R('wall', 'the huntsman clinging flat to a wall on its right, legs spread'), R('pounce', 'the huntsman lunging forward low', AIR), R('hurt', 'the huntsman flinching'), R('down', 'the huntsman dead on its back')] });
+
 // ============================== THE UNDERLEAF (G) — designed, not yet in the game ==============================
 add('G', { id: 'mulch', name: 'Mulch', role: 'npc', kind: 'robot woodlouse', plan: 'insect', corrupt: false, turn: false,
   look: 'MULCH: a friendly robot WOODLOUSE, a dome of overlapping grey plates, many small legs, two antennae, soft cyan eye-lights', poses: npc('Mulch', 'sniffing the ground with its antennae', [R('curled', 'Mulch curled up into a ball, powered down')]) });
@@ -339,6 +353,24 @@ add('E', { id: 'motherv', name: 'MOTHER-V', role: 'boss', kind: 'radial machine 
 // ============================== IN SEVERAL KINGDOMS ==============================
 // (the leaping wolf and cat are the wolf's and the cheetah's own crouch and leap poses above)
 
+// ---- the spider cave's world art (not characters: backdrops, silk, the spiders that live far behind) ----
+const BG = 'Background painting for a 2D side-scrolling game, painted, atmospheric, 3D-shaded, NOT cartoonish, in the style of IMAGE 1. No characters in front.';
+const SILK = 'The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.';
+const FAR = 'Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it.';
+const envs = [
+  R('cave_far', `${BG} The deepest plane of a vast gloomy spider cave inside the mountain a machine hive hangs from: black cavern depths, pillars of rock draped from roof to floor in sheets of old grey spider silk, funnel webs in the cracks, the faint shapes of huge webs strung between pillars far away, a cold dim blue-grey light from somewhere high, dust in the air. Dread, like Shelob's lair. The bottom third fades into black (the game draws the ground over it).`, { aspect: '21:9', bg: 'art' }),
+  R('cave_mid', `${BG} The middle plane of the same gloomy spider cave: closer rock walls and hanging stalactites thick with tangled silk, torn webs hanging in rags, old cocooned shapes bound in silk hanging from threads, cold dim light. The TOP third and the BOTTOM third fade into black; the middle third holds the detail.`, { aspect: '21:9', bg: 'art' }),
+  R('web_orb', `ONE large ORB WEB of a real spider, seen straight on: radial threads from a hub, a sticky spiral wound round them, slightly torn on one side and sagging, a few anchor lines running out to the edges. ${SILK}`, { aspect: '1:1' }),
+  R('web_sheet', `A SHEET and TANGLE web as a real spider spins it over the ground: a flat hammock of dense criss-crossed silk with a messy tangle of threads above it, seen from the side and a little above. ${SILK}`, { aspect: '21:9' }),
+  R('web_drape', `Curtains of OLD SILK hanging from a cave roof: long drooping strands and torn rags of web hanging straight down in clusters, some twisted into cables, some broken. ${SILK}`, { aspect: '16:9' }),
+  R('web_funnel', `A FUNNEL WEB in a crack of rock: a dense silk sheet narrowing into a dark funnel opening, with trip lines fanning out from its mouth. ${SILK}`, { aspect: '16:9' }),
+  R('web_strand', `A set of single silk STRANDS laid side by side horizontally, each a different kind: a fine single fibre, a thick cable of three twisted fibres, a strand beaded with dew, a broken strand curling back, an attachment disc where a strand fans out to hold rock. ${SILK}`, { aspect: '21:9' }),
+  R('bgspider_hang', `A large mechanical cave SPIDER hanging head-down on its own thread, legs drawn in, true spider anatomy, side view. ${FAR} Flat pure green #00FF00 background, no thread drawn, nothing else.`, { aspect: '3:4', style: true }),
+  R('bgspider_climb', `A large mechanical cave SPIDER climbing UP a vertical thread, seen from behind and below, legs reaching up. ${FAR} Flat pure green #00FF00 background, no thread drawn, nothing else.`, { aspect: '3:4', style: true }),
+  R('bgspider_crawl', `A large mechanical cave SPIDER crawling across a web, seen from the side, legs spread mid-step. ${FAR} Flat pure green #00FF00 background, no web drawn, nothing else.`, { aspect: '16:9', style: true }),
+  R('bgspider_cluster', `A cluster of five small mechanical spiders scattered as if on a cave wall, each in a different pose, seen from the side and above. ${FAR} Flat pure green #00FF00 background, nothing else.`, { aspect: '16:9', style: true }),
+];
+
 // ---- the hero in her gear ----
 const heroLooks = [
   R('bare', 'nothing: her bare claws, no weapon, nothing on her back'),
@@ -351,5 +383,5 @@ const heroLooks = [
   R('full', 'all of it: the joined crystal blade across her back, the dash jets, the air-jump boots and the hide shirt', { refs: ['assets/characters/gear/blade_joined.webp', 'assets/characters/gear/jetpack.webp', 'assets/characters/gear/boots.webp'] }),
 ];
 
-fs.writeFileSync(path.join(ROOT, 'docs/logbook/roster.json'), JSON.stringify({ made: '2026-11-29', characters: C, heroLooks }, null, 1));
+fs.writeFileSync(path.join(ROOT, 'docs/logbook/roster.json'), JSON.stringify({ made: '2026-11-29', characters: C, heroLooks, envs }, null, 1));
 console.log('roster:', C.length, 'characters,', heroLooks.length, 'hero looks');
