@@ -16,7 +16,7 @@ something he has ALREADY corrected, in his words, and how often.
 |---|---|---|---|
 | 19× | **Motion looks like the real animal or machine** — never a slideshow, a tic, a flip or a slide; a new species gets art for every move first | "rotating as a simple paper leaf" · "you just made it like closing shut its mouth" · "I should freeze instead of glitching" · "roam around without... self-awareness" · "instead of becoming on it" | `frames` `enemygait` `turn-roar` `agent-rig` `glimpse` `pet-motion` `fight-seal` `tallyman` `hero-still` `purify-stage` `nf-phase2` `mirejaw` `species-moveset` `nf-ambush` `filmflow` `wolf-mind` `roar-hold` · skill `creature-motion-combat` |
 | 15× | **A boss is beaten by fighting it: no one move repeated, no place to hide, never easy, never long, built on its signature move and its weak point; its arena framed 15% in from whole, sliding sideways only** — sweep every boss with the bot that does it | "a easy hack" · "I can just simply hide where the crystal is" · "he was super easy to beat" · "a place where the lion goes inside and hide" · "the sword is weak" · "should not move with me" · "decrease zoom in with 15%" | `boss-skill` `gravehorn` `gravehorn-ground` `alpha-run` `fight-seal` `tallyman` `nf-dash` `nf-phase2` `mirejaw` `boss-ladder` `nf-ambush` `boss-cam` `hit-count` `alpha-reach` |
-| 11× | **A character looks like itself, at its own size, and holds only what it has yet — the crystal sword, generated from its plates**, in the game and in the comic | "more like a ninja, not like my hero" · "holding my sword when i dont have it yet" · "a very big, oversized lion instead of its actual size" · "the same size as the wolf I am summoning" · "wrong versions of the sword" · "This is a wrong art" | `fired-art` `artbible` `panels` `panel-continuity` `glimpse` `nf-break` `purify-stage` `weapon-canon` |
+| 12× | **A character looks like itself, at its own size, assembled as its plate, and holds only what it has yet — the crystal sword, generated from its plates**, in the game and in the comic | "more like a ninja, not like my hero" · "holding my sword when i dont have it yet" · "a very big, oversized lion instead of its actual size" · "the same size as the wolf I am summoning" · "wrong versions of the sword" · "This is a wrong art" · "failing at actually putting them together in a natural way" | `fired-art` `artbible` `panels` `panel-continuity` `glimpse` `nf-break` `purify-stage` `weapon-canon` `venomspire-art` |
 | 11× | **Terrain is shaped ground she stands on** — never squares, straight lines or decoration; a deck only where it is the way up, and solid; its grass painted, edgeless, bending under what walks in it | "No 90-degree elevation or walls in all game" · "instead of these green lines" · "squares stuck together" · "patches of square-shaped grasses stuck together" · "segments and fragments" · "missing the bottom segment" | `seam` `ring-pads` `fired-art` `grass` `palm-ledges` `ground-seamless` `palm-trunk` `arena-ground` · skill `terrain-doors` |
 | 8× | **A door is an object that leads somewhere new; in a floor, a hole in broken ground; one ring to a frame, nothing in it** | "neon doors?" · "pods... superimposed on doors" · "a hole in the ground" · "The city gate now is gone" | `ring-gate` `city-gate` `ring-pads` `ring-wake` `pod-door` `purify-stage` `sewer` |
 | 8× | **Tell the player what they have, where to go and why** | "I'm confused. I have no idea where I am" · "the arrow keeps directing me back to the gate entrance" · "no direct way that tells me how to switch" · "to direct the player to it" · "does not show any life" · "instead of these silly tags" | `shop-ask` `gear-how` `map-read` `route-arrow` `arm-lesson` `marble-glint` `foe-bar` `char-menu` |
@@ -69,10 +69,9 @@ He asked often: **"Be honest."** · "I'm looking for your honest description."
 - **Report what shipped** and what he must decide (`docs/ART_QUEUE.md`).
 - **One branch**: `claude/clawbyte-repo-migration-byhyl8`. Fetch before work.
   Verify, then push it and mirror the same commit to `main` (production) and
-  `odyssey`. Never force-push, never branch, never reset another author's work.
-  Built pages are never hand-merged: rebuild.
-- **Standing deployment authorization** (2026-09-07): completed, verified
-  updates may be published to `main` and mirrored to `odyssey`.
+  `odyssey` (standing deployment authorization, 2026-09-07). Never force-push,
+  never branch, never reset another author's work. Built pages are never
+  hand-merged: rebuild.
 - **Live:** https://zaferdajani.github.io/HZD-99/ — the only URL to quote.
 - **Story**: `docs/STORY_CANON.md` overrides older text. **Studio**: VibeSolutions,
   one constant `STUDIO` (js/game.js, build.cjs), never an i18n key.
@@ -85,11 +84,10 @@ He asked often: **"Be honest."** · "I'm looking for your honest description."
 ## Commands
 
 ```bash
-node build.cjs                 # build
-node tests/serve.cjs &         # tests use :8220
-node tests/run.cjs             # every harness (listed in it)
-node tests/run.cjs saw wake    # two
-npm run app:pack               # www/
+node build.cjs           # build
+node tests/serve.cjs &   # tests use :8220
+node tests/run.cjs       # every harness (listed in it)
+npm run app:pack         # www/
 ```
 
 What bites:

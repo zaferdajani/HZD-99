@@ -726,11 +726,23 @@ describe it.
   (crown top, crown bottom, trunk centre and width, foot); `js/game.js` drawPlatPalm stands one or
   more on every meadow ledge, trunks down to the ground.
 
+## `hum/venomspire_kit/` — VENOMSPIRE's articulated kit (the owner, 2026-11-29) — SHIPPED
+
+- From the owner, as one ZIP: `parts/` (twelve RGBA plates — head, back, tail_link, telson, claw_upper_arm,
+  claw_forearm, claw_palm, claw_upper_jaw, claw_lower_jaw, leg_upper, leg_lower, foot), the same twelve on one
+  #FF00FF row (`venomspire_articulated_parts.png`), the six-piece reference, his notes (`START_HERE_FOR_CLAUDE.md`,
+  `BOSS_FIGHT_COVERAGE.md`) and `SHA256SUMS.txt` (all verified on arrival). Its copy of the plate is the file
+  below, byte for byte, and is kept once, there.
+- `tools/vsparts.cjs` cuts them to `characters/hum/venomspire/` and measures each plate's ball and capped end
+  into `rig.json`. `js/venomspire.js` (vsDrawArt) lays them as his plate (below) is laid — every placement
+  measured off it — and `tests/venomspire-art.cjs` holds the drawing to it (its silhouette at rest overlaps the
+  plate's by 0.62 or more; the first assembly, which he called unnatural, measured 0.45).
+
 ## `hum/gpt/venomspire_plate.png` — VENOMSPIRE, the scorpion sage, one still (2026-11-29)
 
 - Fired by the owner in ChatGPT (OpenAI GPT Image) from `docs/ART_PROMPTS_GPT_HUM.md` request 1, with
   `beasts/alpha2/green_plate.jpg` as style reference. 2172×800 on flat #FF00FF, archived byte-for-byte as
-  delivered (sha256 3cc263e4…ec9e). NOT shipped: the fight stays on its rig (`js/venomspire.js`) until
-  the parts sheet (request 2) is cut. The still is the design reference for that sheet. Read against the
+  delivered (sha256 3cc263e4…ec9e). The design reference the kit above is laid to (`VS_PLATE` in
+  `js/venomspire.js`). The still is the design reference for that sheet. Read against the
   rig: it shows nine feet on the ground (a scorpion shows eight) and six tail links (the rig draws five);
   both are settled by the parts sheet, which carries one leg and one tail link.

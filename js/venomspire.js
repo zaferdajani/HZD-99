@@ -52,10 +52,14 @@ const VS = {
 };
 // the eight walking legs: low and splayed, the body carried close to the ground
 const VS_LEGS = (() => {
-  // (eight long jointed legs that stand the body up off the sand, knees high over it, splayed wide)
-  const out = [], hips = [26, 13, 0, -13], reach = [58, 20, -24, -66];
+  // THE OWNER'S PLATE (assets/source/hum/gpt/venomspire_plate.png) sets them (owner, 2026-11-29, of the first
+  // assembly: "you are failing at actually putting them together in a natural way"): four hips spread along
+  // the body's underside from behind the head to the tail's root (plate x 920, 1190, 1460, 1750 at y 525 ->
+  // body units through VS_PLATE), each foot planted a little out from its hip — the front ones forward, the
+  // hind ones back — so the legs splay along the whole body and stand it a third of its height off the sand
+  const out = [], hips = [42, 1, -39, -83], reach = [22, 8, -6, -19];
   for (let i = 0; i < 4; i++) for (const side of [1, -1])
-    out.push({ hx: hips[i], hy: 36, hz: side * 16, reach: reach[i], spread: 28, group: (i + (side > 0 ? 0 : 1)) % 2, l1: 46, l2: 46, i });
+    out.push({ hx: hips[i], hy: 32, hz: side * 16, reach: reach[i], spread: 28, group: (i + (side > 0 ? 0 : 1)) % 2, l1: 36, l2: 36, i });
   return out;
 })();
 const VS_COL = {
@@ -69,7 +73,10 @@ const VS_COL = {
 // tail chain targets (degrees, absolute in the body's frame: 0 forward, 90 up)
 const VS_TAIL = {
   // five segments (the metasoma) and the telson — the venom bulb and the stinger
-  rest:   [140, 112, 76, 40, 4, -40],
+  // at rest as in the owner's plate: up from the root at the rear, then forward over the whole back, high,
+  // the telson over the front with its point down (the plate's six links resampled onto the five segments:
+  // 75, 34, 14, 4.5, 4; the telson -32). It RISES from this to strike (raised, high): the tell is a shape.
+  rest:   [75, 34, 14, 4.5, 4, -32],
   raised: [104, 94, 80, 60, 30, -6],
   high:   [100, 94, 80, 58, 30, -10],
   low:    [176, 180, 184, 188, 192, 198],
@@ -398,6 +405,9 @@ HUM_DRAW.venomspire = function (c, b) {
     c.restore();
   }
   if (H.hidden) return;
+  // THE OWNER'S PARTS, once every plate is in (the drawing below is the stand-in until then — never a gap)
+  const art = vsArt();
+  if (art) { vsDrawArt(c, b, art, subdued, pureK); return; }
   const cosY = Math.cos(R.yaw), dirX = cosY >= 0 ? 1 : -1, wk = Math.max(0.62, Math.abs(cosY));
   const sinkPx = P.sink * 70 * S + subdued * 12;
   const rear = P.rear;
@@ -503,6 +513,241 @@ HUM_DRAW.venomspire = function (c, b) {
   }]);
   humDepthDraw(items);
 };
+
+// ---------------------------------------------------------------------------
+// THE SCORPION FROM ITS PARTS (owner's articulated kit, 2026-11-29: assets/source/hum/venomspire_kit).
+// Twelve plates, forty-three placed on the rig every frame: the head, the closed seven-band back, SIX tail
+// links and the telson, two claws of five pieces (upper arm, forearm, palm, the two jaws, each jaw on its
+// own hinge), eight legs of three (upper, lower, the foot). tools/vsparts.cjs cut them and measured, on
+// each, its bronze ball (the joint it hangs from) and its capped end (the joint it reaches); a plate is
+// laid ALONG A BONE: ball on the near joint, end on the far one, its painted top turned to the side the
+// animal's back is on. The fight is not touched: the sim's tail (vsTailPts: five segments and the telson)
+// is drawn as six links spread along the same curve, and the telson is fitted so its drawn point IS the
+// point the stab strikes (the stab's tip, tailstab) — what looks sharp cuts.
+// Variants are baked ONCE per plate when it lands (never a canvas read in the play loop): the far side
+// (in shadow, behind the body), the tell (the warning's amber, inside the plate only — crossfaded over it,
+// never a glow round it) and purified (the corruption's violet lights out, the plates the clean bronze-gold).
+// ---------------------------------------------------------------------------
+const VS_RIG = (typeof window !== 'undefined' && window.HUM_RIGS && window.HUM_RIGS.venomspire) || null;
+(function vsRegister() {
+  if (!VS_RIG || typeof MEDIA_SRC === 'undefined') return;
+  for (const p in VS_RIG.parts) MEDIA_SRC.images['vs_' + p] = 'assets/characters/hum/venomspire/' + p + '.webp';
+})();
+// art pixels -> world px: the body plates, the limbs (their bones are the art's own length at this scale),
+// the claws
+const VS_ARTC = { ready: null, tried: 0 };
+function vsArt() {
+  if (VS_ARTC.ready) return VS_ARTC.ready;
+  if (!VS_RIG || typeof MEDIA_IMG === 'undefined' || typeof document === 'undefined') return null;
+  if (typeof window !== 'undefined' && window.VS_STANDIN) return null;
+  const out = {};
+  for (const p in VS_RIG.parts) {
+    const im = MEDIA_IMG['vs_' + p];   // (asking is what fetches it: drawn only where the scorpion is)
+    if (!im || !im.naturalWidth) return null;
+    out[p] = { im, A: VS_RIG.parts[p] };
+  }
+  for (const p in out) vsBake(out[p]);
+  VS_ARTC.ready = out;
+  return out;
+}
+function vsBake(o) {
+  const im = o.im, W = im.naturalWidth, H = im.naturalHeight;
+  const mk = () => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'); x.drawImage(im, 0, 0); return [cv, x]; };
+  // the far side: in the body's shadow
+  const [far, fx] = mk(); fx.globalCompositeOperation = 'source-atop'; fx.fillStyle = 'rgba(18,8,10,0.42)'; fx.fillRect(0, 0, W, H);
+  // the tell: the warning's amber, filling the plate's own pixels (crossfaded over the plate as the tell rises)
+  const [tell, tx] = mk(); tx.globalCompositeOperation = 'source-atop'; tx.fillStyle = 'rgba(255,194,74,0.8)'; tx.fillRect(0, 0, W, H);
+  // the weak point bared (the tail's base joint, spent): the pale membrane under the plate, inside it
+  const [bare, bx] = mk(); bx.globalCompositeOperation = 'source-atop'; bx.fillStyle = 'rgba(232,206,176,0.62)'; bx.fillRect(0, 0, W, H);
+  // purified: every pixel moved onto the clean bronze-gold by its brightness; the violet lights go out
+  const [pure, px] = mk();
+  try {
+    const d = px.getImageData(0, 0, W, H), a = d.data;
+    for (let i = 0; i < a.length; i += 4) {
+      if (!a[i + 3]) continue;
+      const r = a[i], g = a[i + 1], bl = a[i + 2], L = (r * 0.3 + g * 0.55 + bl * 0.15) / 255;
+      const violet = bl > 140 && bl > r && g < 0.6 * bl;
+      const k = violet ? 0.35 : 1;
+      a[i] = Math.min(255, (70 + 200 * L) * k); a[i + 1] = Math.min(255, (46 + 168 * L) * k); a[i + 2] = Math.min(255, (22 + 128 * L) * k);
+    }
+    px.putImageData(d, 0, 0);
+  } catch (e) { /* a tainted canvas: purified keeps the plate's own colours */ }
+  o.far = far; o.tell = tell; o.pure = pure; o.bare = bare;
+}
+// one plate along a bone: its ball on (ax, ay), its capped end toward (bx, by). k: scale (art px -> world);
+// null fits the plate's own length to the bone. up: a screen vector the plate's painted top turns toward.
+// v: { far, tell, pure } (0..1). sub: draw children in the plate's own frame (the jaws on the palm).
+// kAlong: a rod that must reach (a shin to its ankle) keeps its thickness k and stretches along its length only
+function vsBone(c, o, ax, ay, bx, by, k, up, v, sub, reach) {
+  const A = o.A, ball = A.ball, end = A.end;
+  const th = Math.atan2(by - ay, bx - ax), ph = Math.atan2(end[1] - ball[1], end[0] - ball[0]);
+  const fit = Math.hypot(bx - ax, by - ay) / Math.max(1, Math.hypot(end[0] - ball[0], end[1] - ball[1]));
+  const s = k || fit, sl = reach ? Math.max(s, fit) : s;
+  // which way up: unmirrored, the plate's top (art -y) lands on (sin r, -cos r); mirror if that faces away
+  let r = th - ph, m = 1;
+  if (up && (Math.sin(r) * up[0] - Math.cos(r) * up[1]) < 0) { m = -1; r = th - (Math.PI - ph); }
+  c.save(); c.translate(ax, ay); c.rotate(r); c.scale(sl * m, s);
+  vsBlit(c, o, -ball[0], -ball[1], v);
+  if (sub) sub(s);
+  c.restore();
+}
+function vsBlit(c, o, x, y, v) {
+  v = v || {};
+  c.drawImage(v.far ? o.far : o.im, x, y);
+  if (v.pure > 0) { c.globalAlpha = Math.min(1, v.pure); c.drawImage(o.pure, x, y); c.globalAlpha = 1; }
+  if (v.bare > 0) { c.globalAlpha = Math.min(1, v.bare); c.drawImage(o.bare, x, y); c.globalAlpha = 1; }
+  if (v.tell > 0.02) { c.globalAlpha = Math.min(1, v.tell); c.drawImage(o.tell, x, y); c.globalAlpha = 1; }
+}
+// a whole plate (head, back): art point (px, py) on the screen point, turned by a, squeezed by sx in a turn
+function vsPlate(c, o, px, py, x, y, a, k, sx, flip, v) {
+  c.save(); c.translate(x, y); if (a) c.rotate(a); c.scale(k * sx * flip, k);
+  vsBlit(c, o, -px, -py, v); c.restore();
+}
+// THE ASSEMBLY IS THE OWNER'S PLATE. Every placement below is MEASURED off his plate (2172x800, the creature
+// facing left, the floor at y 740) and carried into the body's frame by one scale: VS_PLATE.g game px per plate
+// px, with plate x0 the body's root. That one scale is what the fight already was: the plate's tail base lands
+// on the sim's tail root (-96, 46 units), its stinger point on the sim's strike point at rest, and its far feet
+// on the sim's planted feet — so the plate is laid on the fight, not the fight bent to the plate.
+const VS_PLATE = {
+  g: 0.27, x0: 1199, floor: 740,
+  back: { c: [1350, 472], len: 1100, h: 255, tilt: 4.5 }, // the closed body behind the head: centre, length, height, the top's fall
+  head: { c: [730, 505], w: 260 },                      // the head, centre and width (its flat back under the body's front)
+  claw: {                                               // shoulder, wrist (the big ball), the palm's mouth
+    near: { sh: [630, 575], wr: [490, 605], tip: [300, 615] },
+    far:  { sh: [600, 530], wr: [460, 470], tip: [290, 440] },
+  },
+  palm: 160, jaw: 180,                                  // the palm, ball to mouth; the upper jaw, hinge to point
+  armK: 1.3,                                            // the arm's rods: plate px per art px (their thickness, 55 px)
+  leg: { up: 131, low: 75, footW: 140 },                // hip to knee, knee to ankle, the foot's width
+};
+// a plate point -> the body frame (px, x forward, y up from the floor), at this scorpion's scale
+function vsPP(x, y) { const k = VS_PLATE.g * VS.S / 1.8; return [(VS_PLATE.x0 - x) * k, (VS_PLATE.floor - y) * k]; }
+function vsDrawArt(c, b, art, subdued, pureK) {
+  const H = b.hum, R = H.R, P = H.P, S = VS.S, st = b.st, PL = VS_PLATE, g = PL.g * S / 1.8;
+  const cosY = Math.cos(R.yaw), dirX = cosY >= 0 ? 1 : -1, wk = Math.max(0.62, Math.abs(cosY));
+  const flip = -dirX;                                   // the art faces LEFT: facing right it is mirrored
+  const sinkPx = P.sink * 70 * S + subdued * 12, rear = P.rear;
+  const BW = (lx, ly) => { const lift = Math.max(0, lx + 40 * S) * rear * 0.55; return [R.x + lx * wk * dirX, R.gy - R.lift - ly - lift + sinkPx]; };
+  const rearA = -Math.atan(rear * 0.55) * dirX;         // rearing, the body pitches up about its hind legs
+  const items = [], V = (far, extra) => Object.assign({ far: far ? 1 : 0, pure: pureK }, extra || {});
+  const len = (o) => Math.hypot(o.A.end[0] - o.A.ball[0], o.A.end[1] - o.A.ball[1]);
+  // HALF IN THE SAND (the burrow, surfaced): what is under the floor is not drawn — the sand closes over it
+  if (sinkPx > 3) {
+    c.beginPath(); const x0 = R.x - 460, x1 = R.x + 460; c.moveTo(x0, R.gy - 900);
+    for (let x = x0; x <= x1; x += 10) c.lineTo(x, humGroundY(x, R.gy) + 3);
+    c.lineTo(x1, R.gy - 900); c.closePath(); c.clip();
+  }
+  // THE BACK: the closed seven-band body, stretched along to the plate's length (the kit's own words: its parts
+  // are "resized to approximate reference proportions")
+  const back = art.back, bc0 = vsPP(PL.back.c[0], PL.back.c[1]), bc = BW(bc0[0], bc0[1]);
+  const bsx = PL.back.len * g / back.A.w, bsy = PL.back.h * g / back.A.h;
+  // (his body is a wedge, highest over the front legs: its top falls 4.5 degrees toward the tail)
+  const wedge = -PL.back.tilt * Math.PI / 180 * dirX;
+  items.push([0, () => { c.save(); c.translate(bc[0], bc[1]); c.rotate(rearA + wedge); c.scale(bsx * wk * flip, bsy); vsBlit(c, back, -back.A.w / 2, -back.A.h / 2, V(0)); c.restore(); }]);
+  // THE HEAD, in front of the body's front, the eyes looking out
+  const head = art.head, hc0 = vsPP(PL.head.c[0], PL.head.c[1]), hp = BW(hc0[0], hc0[1]), hk = PL.head.w * g / head.A.w;
+  items.push([1, () => {
+    vsPlate(c, head, head.A.w / 2, head.A.h / 2, hp[0], hp[1], rearA, hk, wk, flip, V(0));
+    const ev = head.A.violet;
+    if (ev && typeof infEyeMark === 'function') {
+      c.save(); c.translate(hp[0], hp[1]); c.rotate(rearA); c.scale(hk * wk * flip, hk);
+      infEyeMark(c, ev[0] - head.A.w / 2, ev[1] - head.A.h / 2, b, 'eye'); c.restore();
+    }
+  }]);
+  // THE LEGS: hip on the body's underside, the knee by the plate's two bones (bowing out, as his do), the foot
+  // set flat where the gait planted it; the far four behind the body, in its shadow
+  const LU = art.leg_upper, LL = art.leg_lower, FT = art.foot;
+  const l1 = PL.leg.up * g, l2 = PL.leg.low * g, KU = l1 / len(LU), KF = PL.leg.footW * g / FT.A.w;
+  const footUp = (FT.A.sole - FT.A.ankle[1]) * KF;
+  R.legs.forEach((L, li) => {
+    const hip0 = humProject(R, L.hx, L.hy, L.hz), hip = [hip0[0], hip0[1] + sinkPx - Math.max(0, L.hx + 40 * S) * rear * 0.55];
+    let foot = humFootScreen(L);
+    if (sinkPx > 40) foot = [foot[0], foot[1] + Math.min(60, sinkPx - 40)];
+    const ank = [foot[0], foot[1] - footUp];
+    const knee = humKnee(hip[0], hip[1], ank[0], ank[1], l1, l2, 1);
+    const far = hip0[2] < 0, outv = [(knee[0] - R.x) * 0.3, -1];
+    (H.artFeet || (H.artFeet = []))[li] = { sole: [ank[0], ank[1] + footUp], at: foot, far };
+    items.push([hip0[2] - 1, () => {
+      vsPlate(c, FT, FT.A.ankle[0], FT.A.ankle[1], ank[0], ank[1], 0, KF, 1, flip, V(far));
+      // (the shin reaches the ankle whatever the stride — when the body outruns its feet it lengthens, never
+      // thickens, and is never short of the foot)
+      vsBone(c, LL, knee[0], knee[1], ank[0], ank[1], l2 / len(LL), outv, V(far), null, true);
+      vsBone(c, LU, hip[0], hip[1], knee[0], knee[1], KU, outv, V(far));
+    }]);
+  });
+  // THE CLAWS: from the plate's own pose — the near one held forward and a little down, the far one raised —
+  // and moved by the fight's own numbers (the stand-in's angles, as changes from its rest): the grab reaches,
+  // the sweep cuts low, the rear lifts them. The arm is the two rods, the palm on the wrist's ball, the jaws on
+  // their hinges at its mouth, opening with P.claw; amber rises in the palm and the jaws.
+  const UA = art.claw_upper_arm, FA = art.claw_forearm, PA = art.claw_palm, JU = art.claw_upper_jaw, JL = art.claw_lower_jaw;
+  const KP = PL.palm * g / len(PA), KJ = PL.jaw * g / len(JU) / KP;
+  const claws = (near) => {
+    const C = PL.claw[near ? 'near' : 'far'];
+    const s0 = vsPP(C.sh[0], C.sh[1]), w0 = vsPP(C.wr[0], C.wr[1]), t0 = vsPP(C.tip[0], C.tip[1]);
+    const armL = Math.hypot(w0[0] - s0[0], w0[1] - s0[1]), aRest = Math.atan2(w0[1] - s0[1], w0[0] - s0[0]), pRest = Math.atan2(t0[1] - w0[1], t0[0] - w0[0]);
+    const up = P.clawUp, reach = P.reach, swp = P.sweep * (near ? 1 : 0.2);
+    const sw1 = swp < 0 ? 0.53 * swp : -0.5 * swp, sw2 = swp < 0 ? -0.73 * swp : -0.27 * swp;
+    const d1 = up * 1.25 - reach * 0.35 + sw1, d2 = -up * 0.2 - reach * 0.4 + sw2;
+    const half = armL / 2 / Math.cos(0.14);
+    const sh = BW(s0[0], s0[1]);
+    const ua = aRest + 0.14 + d1, fa = aRest - 0.14 + d1 + d2;
+    const el = [sh[0] + Math.cos(ua) * half * dirX * wk, sh[1] - Math.sin(ua) * half];
+    const wr = [el[0] + Math.cos(fa) * half * dirX * wk, el[1] - Math.sin(fa) * half];
+    const pa = pRest + d1 + d2 + (reach > 0.5 ? -0.2 : 0);
+    const tip = [wr[0] + Math.cos(pa) * 60 * dirX * wk, wr[1] - Math.sin(pa) * 60];
+    const open = 0.06 + P.claw * 0.5, tv = V(!near, { tell: P.tell * 0.95 });
+    return () => {
+      // (the rods at the plate's thickness, not its length: each overlaps into the next ball, as his arm is one
+      // heavy limb between two great joints)
+      vsBone(c, UA, sh[0], sh[1], el[0], el[1], PL.armK * g, [0, -1], V(!near));
+      vsBone(c, FA, el[0], el[1], wr[0], wr[1], PL.armK * g, [0, -1], V(!near));
+      vsBone(c, PA, wr[0], wr[1], tip[0], tip[1], KP, [0, -1], tv, () => {
+        // the jaws in the palm's own frame: each ball on its hinge, the upper one lifting, the lower dropping
+        const tips = [];
+        const jaw = (o, hinge, a) => {
+          c.save(); c.translate(hinge[0] - PA.A.ball[0], hinge[1] - PA.A.ball[1]); c.rotate(a); c.scale(KJ, KJ);
+          vsBlit(c, o, -o.A.ball[0], -o.A.ball[1], tv);
+          // (where the drawn point went, in the frame's own pixels: what tests/venomspire-art.cjs measures)
+          const m = c.getTransform(), ex = o.A.end[0] - o.A.ball[0], ey = o.A.end[1] - o.A.ball[1]; tips.push([m.a * ex + m.c * ey + m.e, m.b * ex + m.d * ey + m.f]);
+          c.restore();
+        };
+        jaw(JL, PA.A.jawL, -open * 0.55);
+        jaw(JU, PA.A.jawU, open);
+        (H.artJaws || (H.artJaws = {}))[near ? 'near' : 'far'] = tips;
+      });
+    };
+  };
+  items.push([-3, claws(false)]);
+  items.push([4, claws(true)]);
+  // THE TAIL: the sim's five segments, drawn as six links spread evenly along the same curve, ball first from
+  // the body out (each ball covers the cap before it), and the telson fitted so its point is the stab's.
+  const T = vsTailPts(b), n = T.length - 1;
+  items.push([2, () => {
+    // (through the sim's own mapping, vsW — the one the stab's strike point is computed in — so the drawn
+    // tail and its point never part from where it strikes, rearing or turning)
+    const TW = (lx, ly) => { const w = vsW(b, lx, ly); return [w[0], w[1] + subdued * 12]; };
+    const pts = []; for (let i = 0; i < n; i++) pts.push(TW(T[i][0], T[i][1]));
+    const seg = []; let tot = 0; for (let i = 0; i < pts.length - 1; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); tot += d; }
+    const at = (u) => { let d = u * tot; for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const f = seg[i] ? Math.min(1, d / seg[i]) : 0; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; } d -= seg[i]; } return pts[pts.length - 1]; };
+    // the curl's inside is over the back: a link's painted top (its dorsal plate) turns toward it
+    const ctr = BW(-40 * S, 30 * S), LK = art.tail_link, KT = tot / 6 / len(LK) * 1.18;
+    for (let i = 0; i < 6; i++) {
+      const p0 = at(i / 6), p1 = at((i + 1) / 6), mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+      // THE BASE JOINT (the weak point) shows bare when the tail is spent: its links go the pale membrane
+      // (the two links from the root through the base joint: the reach a blow lands in, HUM_OPEN's nearJoint)
+      vsBone(c, LK, p0[0], p0[1], p1[0], p1[1], KT, [mid[0] - ctr[0], mid[1] - ctr[1]], V(0, { bare: i <= 1 && vsOpenNow(b) && st !== 'daze' ? 1 : 0 }));
+    }
+    // the telson at the links' own scale, its drawn point ON the point the stab strikes (q + (q - q0) * 0.2):
+    // its ball sits back along that line, over the last link's cap
+    const pv = TW(T[n - 1][0], T[n - 1][1]), e = TW(T[n][0], T[n][1]), TS = art.telson;
+    const hit = [pv[0] + (e[0] - pv[0]) * 1.2, pv[1] + (e[1] - pv[1]) * 1.2];
+    const tl = len(TS) * KT * 0.92, dl = Math.max(1, Math.hypot(hit[0] - pv[0], hit[1] - pv[1]));
+    const tb = [hit[0] - (hit[0] - pv[0]) / dl * tl, hit[1] - (hit[1] - pv[1]) / dl * tl], mid = [(tb[0] + hit[0]) / 2, (tb[1] + hit[1]) / 2];
+    H.artTip = hit;
+    vsBone(c, TS, tb[0], tb[1], hit[0], hit[1], null, [mid[0] - ctr[0], mid[1] - ctr[1]], V(0, { tell: P.stingTell * 0.95 }));
+  }]);
+  humDepthDraw(items);
+}
 
 // THE FREE CHAPTER'S LAST CARD COUNTS WHAT IS LEFT (tests/story-order.cjs): with the Hum's sage the full game
 // has one kingdom and one guardian more than it did (the robot world's line; its old text in js/i18n.js)
