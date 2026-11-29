@@ -14,7 +14,7 @@ something he has ALREADY corrected, in his words, and how often.
 
 | said | the rule | his words | held by |
 |---|---|---|---|
-| 20× | **Motion looks like the real animal or machine** — never a slideshow, a tic, a flip or a slide; a new species gets art for every move first | "rotating as a simple paper leaf" · "you just made it like closing shut its mouth" · "I should freeze instead of glitching" · "roam around without... self-awareness" · "instead of becoming on it" · "The motions are bad" | `frames` `enemygait` `turn-roar` `agent-rig` `glimpse` `pet-motion` `fight-seal` `tallyman` `hero-still` `purify-stage` `nf-phase2` `mirejaw` `species-moveset` `nf-ambush` `filmflow` `wolf-mind` `roar-hold` `venomspire-motion` · skill `creature-motion-combat` |
+| 21× | **Motion looks like the real animal or machine** — never a slideshow, a tic, a flip or a slide; a new species gets art for every move first | "rotating as a simple paper leaf" · "you just made it like closing shut its mouth" · "I should freeze instead of glitching" · "roam around without... self-awareness" · "instead of becoming on it" · "The motions are bad" · "the full length of the tail should reach in front of it" | `frames` `enemygait` `turn-roar` `agent-rig` `glimpse` `pet-motion` `fight-seal` `tallyman` `hero-still` `purify-stage` `nf-phase2` `mirejaw` `species-moveset` `nf-ambush` `filmflow` `wolf-mind` `roar-hold` `venomspire-motion` · skill `creature-motion-combat` |
 | 15× | **A boss is beaten by fighting it: no one move repeated, no place to hide, never easy, never long, built on its signature move and its weak point; its arena framed 15% in from whole, sliding sideways only** — sweep every boss with the bot that does it | "a easy hack" · "I can just simply hide where the crystal is" · "he was super easy to beat" · "a place where the lion goes inside and hide" · "the sword is weak" · "should not move with me" · "decrease zoom in with 15%" | `boss-skill` `gravehorn` `gravehorn-ground` `alpha-run` `fight-seal` `tallyman` `nf-dash` `nf-phase2` `mirejaw` `boss-ladder` `nf-ambush` `boss-cam` `hit-count` `alpha-reach` |
 | 13× | **A character looks like itself at its own size, assembled as its plate, holds only what it has and wears what it has on: the crystal sword from its plates** | "more like a ninja, not like my hero" · "holding my sword when i dont have it yet" · "a very big, oversized lion instead of its actual size" · "the same size as the wolf I am summoning" · "wrong versions of the sword" · "This is a wrong art" · "hero should change look according to gear" · "failing at actually putting them together in a natural way" | `fired-art` `artbible` `panels` `panel-continuity` `glimpse` `nf-break` `purify-stage` `weapon-canon` `gear-look` `venomspire-art` |
 | 11× | **Terrain is shaped ground she stands on** — never squares, straight lines or decoration; a deck only where it is the way up, and solid; its grass painted, edgeless, bending under what walks in it | "No 90-degree elevation or walls in all game" · "instead of these green lines" · "squares stuck together" · "patches of square-shaped grasses stuck together" · "segments and fragments" · "missing the bottom segment" | `seam` `ring-pads` `fired-art` `grass` `palm-ledges` `ground-seamless` `palm-trunk` `arena-ground` · skill `terrain-doors` |
@@ -27,7 +27,7 @@ something he has ALREADY corrected, in his words, and how often.
 | 4× | **Do not waste the player's time** — and no comic where a film already tells it | "don't waste the player's time" · "When there is a video no need for comic" · "one shot instead of multiple steps" · "go back inside... for no reason" | `campaign-ch1` `panels` `opening-order` `tutor` |
 | 4× | **An enemy is big enough, visibly alive or down, and comes for her once it sees her** (never through rock); her own wolf follows her and bites for real | "This enemy is so small" · "its standing still !!!" · "I don't want this small hero" · "once they see me, they come to me" · "The wolf is super weak" | `cheetah-hunt` `fired-art` `enemy-sight` `pack-bite` `pack-follow` |
 | 3× | **Few words to read — and a picture or film only at the key moments, never one per line** | "minimize all the text that we see" · "When I say pics I meant generated comics" · "Certain key moments require videos or images" | `text-budget` `campaign-ch1` |
-| 3× | **Do the whole job, and show it as it is: motion as a clip, never a sheet of stills; never recite what is left** | "You are not a kid that I need to keep monitoring." · "a series of duplicate images?" | no harness — check your report before sending it |
+| 3× | **Do the whole job, and show it as it is: motion as a clip, never a sheet of stills; never recite what is left** | "You are not a kid that I need to keep monitoring." · "a series of duplicate images?" | no harness — check your report |
 | 3× | **A kingdom is played, not walked through** — two mini-bosses that each give a piece and speak of its agent, its agent right before its sage; the six sages stay | "There is no game in the second kingdom" · "we do not change sages, but we add other bosses" · "It should be right before Nilfang" | `ch2-road` `story-order` `mirejaw` `boss-ladder` |
 | 3× | **Turning the phone brings the game up, plays smooth (low by default), every ✕ closes** — on a phone, upright first | "User stuck on rotate with nothing" · "Standard resolution should be low" · "Can't close" | `rotate` `qual-default` `menu-close` |
 | 2× | **Nothing opens or buys by surprise** | "And it happened again... suddenly the window opened" | `shop-ask` |
@@ -69,7 +69,7 @@ He asked often: **"Be honest."** · "I'm looking for your honest description."
 - **Report what shipped** and what he must decide (`docs/ART_QUEUE.md`).
 - **One branch**: `claude/clawbyte-repo-migration-byhyl8`. Fetch before work.
   Verify, then push it and mirror the same commit to `main` and `odyssey`
-  (standing deployment authorization, 2026-09-07: completed, verified updates).
+  (standing deployment authorization, 2026-09-07).
   Never force-push, never branch, never reset another author's work.
   Built pages: rebuild, never hand-merge.
 - **Live:** https://zaferdajani.github.io/HZD-99/ — the only URL to quote.
@@ -97,7 +97,7 @@ What bites:
 - **Nothing in code may name a file that is not on disk.** After art changes:
   `node tools/lowres.cjs`, `node tools/roomassets.cjs` (served), then build.
   New track or film: `node tools/faststart.cjs`.
-  After a new plate: `node tools/defringe.cjs --check` (cyan rims).
+  After a new plate: `node tools/defringe.cjs --check`.
 - **Never edit or rebuild in a tree a harness run is using.**
 
 ## Where the rest is — read it when the work touches it

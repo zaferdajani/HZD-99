@@ -39,7 +39,7 @@
 // ===========================================================================
 const VS = {
   S: 1.8, walk: 115,      // (the kingdom's sage: ~560 px claw to stinger, over NULLFANG's size)
-  tailWarn: 0.8, tailLock: 0.25, stab: 0.22, tipReach: 100, lunge: 260, venomR: 95, stuck: 1.15, stuck2: 1.0, stuck3: 1.3, pull: 0.4, tailRecover: 0.6,
+  tailWarn: 0.8, tailLock: 0.25, stab: 0.22, tipReach: 200, lunge: 160, venomR: 95, stuck: 0.85, stuck2: 0.75, stuck3: 1.0, pull: 0.4, tailRecover: 0.6,
   grabWarn: 0.6, grab: 0.2, grabSpent: 0.6, held: 1.6, heldMash: 0.13, grabReach: 120,
   sweepWarn: 0.5, sweep: 0.22, sweepSpent: 0.45,
   lashWarn: 0.5, lash: 0.2, lashSpent: 0.55,
@@ -73,17 +73,21 @@ const VS_COL = {
 // tail chain targets (degrees, absolute in the body's frame: 0 forward, 90 up)
 const VS_TAIL = {
   // five segments (the metasoma) and the telson — the venom bulb and the stinger
-  // at rest as in the owner's plate: up from the root at the rear, then forward over the whole back, high,
-  // the telson over the front with its point down (the plate's six links resampled onto the five segments:
-  // 75, 34, 14, 4.5, 4; the telson -32). It RISES from this to strike (raised, high): the tell is a shape.
-  rest:   [75, 34, 14, 4.5, 4, -32],
-  raised: [104, 94, 80, 60, 30, -6],
-  high:   [100, 94, 80, 58, 30, -10],
+  // at rest as in the owner's plate: up from the root at the rear, then forward over the back, high, the
+  // telson over the front with its point down — curled a little tighter than his plate's, because the tail
+  // is longer than his plate's (it must reach her). It COCKS from this to strike (raised, high): a tell is a shape.
+  rest:   [76, 40, 14, -4, -20, -42],
+  raised: [95, 75, 50, 20, -10, -50],   // cocked: risen at the root, curled forward, the point ready over the back
+  high:   [100, 85, 60, 30, 0, -40],
   low:    [176, 180, 184, 188, 192, 198],
   cocked: [150, 164, 176, 184, 190, 198],
   buried: [160, 172, 180, 186, 190, 194],
 };
-const VS_SEG = 26;             // body units per tail segment (the tail about the body's own length)
+// THE TAIL REACHES HER (owner, 2026-11-29: "the curve of the tail keeps it ready on top of the scorpion. But
+// the full length of the tail should reach in front of it when it's extended and hit me"): at rest it is
+// curled over the back; struck out full length it reaches past the head (tipReach), so the sting comes to her
+// from where it stands and the body lunges only the rest (lunge)
+const VS_SEG = 38;             // body units per tail segment
 HUM_INIT.venomspire = function (b) {
   const S = VS.S, R = { x: b.cx(), gy: humGroundY(b.cx(), b.y + b.h), yaw: Math.PI, vx: 0, lift: 0, pitch: 0, legSpan: 50 * S };
   humGaitInit(R, VS_LEGS.map(L => Object.assign({}, L, { hx: L.hx * S, hy: L.hy * S, hz: L.hz * S, reach: L.reach * S, spread: L.spread * S, l1: L.l1 * S, l2: L.l2 * S })), 34 * S);
@@ -136,10 +140,15 @@ HUM_OPEN.venomspire = function (b, x, y) {
   const open = /^(stuck|surfaced|lashspent|turn)$/.test(st);
   // (in a turn only the joint shows; spent or surfaced, the joint and the back behind the carapace)
   if (open && (nearJoint || (st !== 'turn' && local < 10 * S))) return 1;
-  // stuck, the tail's first three segments stretched over the back are open with the joint
+  // STUCK, THE WHOLE TAIL IS OPEN: struck out full length it lies stretched from the root over the back to
+  // the stinger in the stone in front of it (owner, 2026-11-29: "the full length of the tail should reach in
+  // front of it") — the part she can reach is the part she dodged, and it is drawn bared (vsDrawArt)
   if (st === 'stuck') {
     const T = vsTailPts(b);
-    for (let i = 1; i <= 3; i++) { const p = vsW(b, T[i][0], T[i][1]); if (Math.hypot(x - p[0], y - p[1]) < 30 * S) return 1; }
+    // (where it lies across its own pincers the pincers' armour stands: there a blow must land ON the tail,
+    // not beside it — the claws still ring off)
+    const overClaws = (x - R.x) * f > 72 * S && (x - R.x) * f < 170 * S && y > R.gy - 42 * S;
+    for (let i = 1; i < T.length; i++) { const p = vsW(b, T[i][0], T[i][1]); if (Math.hypot(x - p[0], y - p[1]) < (overClaws ? 14 : 30 * S)) return 1; }
   }
   // (the claws, the carapace, the plated back and the joint under its plate: they ring off — only its
   // weak moments are hurt, as the design says)
@@ -186,7 +195,8 @@ HB_STEP.venomspire = function (b, dt, pure) {
   b.t -= dt;
   const stabFrom = (lockX, next) => {
     // THE STAB: the body lunges to bring the stinger over the locked point, the tail arcs down onto it
-    // (its tail reaches ~VS.tipReach ahead of its middle at the ground: it lunges the rest, so the stinger
+    // (its tail, struck out full length, reaches ~VS.tipReach ahead of its middle at the ground — past its
+    // head: it lunges only the rest, so the stinger
     // comes down ON the point it locked — never short of it, onto someone who stepped inside)
     H.lockX = lockX;
     const need = clamp((lockX - R.x) * f - VS.tipReach, 0, VS.lunge);
@@ -250,7 +260,7 @@ HB_STEP.venomspire = function (b, dt, pure) {
       const tgt = [(H.lockX - R.x) * f, 4 * S];
       if (!H.stab0) { const T0 = vsTailPts(b), q = T0[T0.length - 1]; H.stab0 = [q[0], q[1]]; }
       const A0 = H.stab0, Cx = tgt[0] - 18 * S, Cy = Math.max(A0[1], tgt[1]) + 46 * S, w = Math.pow(k, 2.2), u = 1 - w;
-      vsTailIK(b, u * u * A0[0] + 2 * u * w * Cx + w * w * tgt[0], u * u * A0[1] + 2 * u * w * Cy + w * w * tgt[1], 3);
+      vsTailIK(b, u * u * A0[0] + 2 * u * w * Cx + w * w * tgt[0], u * u * A0[1] + 2 * u * w * Cy + w * w * tgt[1], 14);
       tailKey = null; want.stingTell = 1;
       if (b.t <= 0) {
         humVoice('vs_stab'); cam.shake = Math.max(cam.shake, 6);
@@ -271,10 +281,19 @@ HB_STEP.venomspire = function (b, dt, pure) {
       // THE STINGER IS IN THE STONE: the tail pulls at it; the base joint stands bare
       tailKey = null; want.tell = 0; want.claw = 0.2;
       if (H.tip) vsTailIK(b, (H.tip[0] - R.x) * f, 2 * S, 2);
-      if (b.t <= 0) { hbSet(b, 'pull', VS.pull); humVoice('vs_click2'); }
+      if (b.t <= 0) { hbSet(b, 'pull', VS.pull); H.hitPull = 0; humVoice('vs_click2'); }
       break;
     }
-    case 'pull': tailKey = 'raised'; tailRate = 10; if (b.t <= 0) decide(); break;
+    case 'pull': {
+      // THE STINGER CUTS COMING OUT TOO (the ledger: "the hit is the drawn shape, coming and going"): yanked
+      // free of the stone it whips back up — anyone still on it is cut (the click at the end of stuck says it)
+      tailKey = 'raised'; tailRate = 10;
+      if (!H.hitPull && b.t > VS.pull * 0.45 && player && !player.dead) {
+        const T = vsTailPts(b), q = T[T.length - 1], q0 = T[T.length - 2], tw = vsW(b, q[0] + (q[0] - q0[0]) * 0.2, q[1] + (q[1] - q0[1]) * 0.2);
+        if (Math.abs(her.px - tw[0]) < 26 + player.w / 2 && her.py > tw[1] - 60 && player.y < tw[1] + 20) { if (hbHurt(b, 1, tw[0], 'pull')) H.hitPull = 1; }
+      }
+      if (b.t <= 0) decide(); break;
+    }
     case 'tailrecover': tailKey = 'raised'; if (b.t <= 0) decide(); break;
     // ---- THE PINCER GRAB ----
     case 'grabwarn': { const k = humK(b); want.claw = 1; want.clawUp = 0.6 * k; want.reach = -0.4 * k; want.tell = k; tailKey = 'raised'; vx = -f * 30 * k;
@@ -662,11 +681,13 @@ const VS_PLATE = {
     far:  { sh: [600, 530], wr: [460, 470], tip: [290, 440] },
   },
   palm: 160, jaw: 180,                                  // the palm, ball to mouth; the upper jaw, hinge to point
+  link: 1.15,                                           // the tail's links: plate px per art px (his root link is 95 px deep)
   armK: 1.3,                                            // the arm's rods: plate px per art px (their thickness, 55 px)
   leg: { up: 131, low: 75, footW: 140 },                // hip to knee, knee to ankle, the foot's width
 };
 // a plate point -> the body frame (px, x forward, y up from the floor), at this scorpion's scale
 function vsPP(x, y) { const k = VS_PLATE.g * VS.S / 1.8; return [(VS_PLATE.x0 - x) * k, (VS_PLATE.floor - y) * k]; }
+const VS_TAPER = [1.12, 1.04, 0.97, 0.9, 0.84, 0.78];   // link scale, root to tip
 function vsDrawArt(c, b, art, subdued, pureK) {
   const H = b.hum, R = H.R, P = H.P, S = VS.S, st = b.st, PL = VS_PLATE, g = PL.g * S / 1.8;
   const cosY = Math.cos(R.yaw), dirX = cosY >= 0 ? 1 : -1, wk = Math.max(0.62, Math.abs(cosY));
@@ -784,25 +805,31 @@ function vsDrawArt(c, b, art, subdued, pureK) {
     // (through the sim's own mapping, vsW — the one the stab's strike point is computed in — so the drawn
     // tail and its point never part from where it strikes, rearing or turning)
     const TW = (lx, ly) => { const w = vsW(b, lx, ly); return [w[0], w[1] + subdued * 12]; };
+    // the telson first: its drawn point ON the point the stab strikes (q + (q - q0) * 0.2), at his plate's
+    // size (a bulb half again as deep as the slimmest link), its ball back along that line
+    const pv = TW(T[n - 1][0], T[n - 1][1]), e = TW(T[n][0], T[n][1]), TS = art.telson;
+    const hit = [pv[0] + (e[0] - pv[0]) * 1.2, pv[1] + (e[1] - pv[1]) * 1.2];
+    const KL0 = VS_PLATE.link * g, tl = len(TS) * KL0 * 0.86, dl = Math.max(1, Math.hypot(hit[0] - pv[0], hit[1] - pv[1]));
+    const tb = [hit[0] - (hit[0] - pv[0]) / dl * tl, hit[1] - (hit[1] - pv[1]) / dl * tl];
+    // the six links run from the root along the sim's curve to the telson's ball: no gap before the bulb
     const pts = []; for (let i = 0; i < n; i++) pts.push(TW(T[i][0], T[i][1]));
+    pts.push(tb);
     const seg = []; let tot = 0; for (let i = 0; i < pts.length - 1; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); tot += d; }
     const at = (u) => { let d = u * tot; for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const f = seg[i] ? Math.min(1, d / seg[i]) : 0; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; } d -= seg[i]; } return pts[pts.length - 1]; };
     // the curl's inside is over the back: a link's painted top (its dorsal plate) turns toward it
-    const ctr = BW(-40 * S, 30 * S), LK = art.tail_link, KT = tot / 6 / len(LK) * 1.18;
+    const ctr = BW(-40 * S, 30 * S), LK = art.tail_link;
     for (let i = 0; i < 6; i++) {
       const p0 = at(i / 6), p1 = at((i + 1) / 6), mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
       // THE BASE JOINT (the weak point) shows bare when the tail is spent: its links go the pale membrane
-      // (the two links from the root through the base joint: the reach a blow lands in, HUM_OPEN's nearJoint)
-      vsBone(c, LK, p0[0], p0[1], p1[0], p1[1], KT, [mid[0] - ctr[0], mid[1] - ctr[1]], V(0, { bare: i <= 1 && vsOpenNow(b) && st !== 'daze' ? 1 : 0 }));
+      // (the two links from the root through the base joint: the reach a blow lands in, HUM_OPEN's nearJoint;
+      // stuck, all six: the whole stretched tail is open)
+      // Each link is his plate's thickness, tapering root to tip, and spans its joints exactly (it lengthens
+      // along itself, never thickens), so the long tail is jointed, not swollen.
+      vsBone(c, LK, p0[0], p0[1], p1[0], p1[1], KL0 * VS_TAPER[i], [mid[0] - ctr[0], mid[1] - ctr[1]], V(0, { bare: (st === 'stuck' || (i <= 1 && vsOpenNow(b) && st !== 'daze')) ? 1 : 0 }), null, true);
     }
-    // the telson at the links' own scale, its drawn point ON the point the stab strikes (q + (q - q0) * 0.2):
-    // its ball sits back along that line, over the last link's cap
-    const pv = TW(T[n - 1][0], T[n - 1][1]), e = TW(T[n][0], T[n][1]), TS = art.telson;
-    const hit = [pv[0] + (e[0] - pv[0]) * 1.2, pv[1] + (e[1] - pv[1]) * 1.2];
-    const tl = len(TS) * KT * 0.92, dl = Math.max(1, Math.hypot(hit[0] - pv[0], hit[1] - pv[1]));
-    const tb = [hit[0] - (hit[0] - pv[0]) / dl * tl, hit[1] - (hit[1] - pv[1]) / dl * tl], mid = [(tb[0] + hit[0]) / 2, (tb[1] + hit[1]) / 2];
+    const tmid = [(tb[0] + hit[0]) / 2, (tb[1] + hit[1]) / 2];
     H.artTip = hit;
-    vsBone(c, TS, tb[0], tb[1], hit[0], hit[1], null, [mid[0] - ctr[0], mid[1] - ctr[1]], V(0, { tell: P.stingTell * 0.95 }));
+    vsBone(c, TS, tb[0], tb[1], hit[0], hit[1], null, [tmid[0] - ctr[0], tmid[1] - ctr[1]], V(0, { tell: P.stingTell * 0.95 }));
   }]);
   humDepthDraw(items);
 }

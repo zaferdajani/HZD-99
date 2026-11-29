@@ -7,6 +7,8 @@
 //   M2 THE STING whips (Coelho et al. 2017, filmed at 500 fps: the telson travels a C or O arc forward over the
 //      body, fastest at the end): its path bows up off the straight line to the point, and the last third of
 //      the strike covers more ground than the first
+//      — and it REACHES (owner: "the full length of the tail should reach in front of it when it's extended
+//      and hit me"): struck out, the tail runs past the head, near its full length, the body barely lunging
 //   M3 THE DIG: the first pairs of legs rake (Hadrurus, Pandinus filmed digging), the nose goes down, it sinks
 //      front first and never rises again mid-dig, sand is thrown mostly BEHIND it, and the ground trembles —
 //      a little — every frame of it
@@ -64,8 +66,19 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
     // M2: the strike's path
     player.x = H.R.x + b.face * 300 - player.w / 2; step(20);
     hbSet(b, 'tailwarn', VS.tailWarn);
-    const path = [];
-    step(200, () => { if (b.st === 'tailstab') { const T = vsTailPts(b), q = T[T.length - 1], q0 = T[T.length - 2]; path.push(vsW(b, q[0] + (q[0] - q0[0]) * 0.2, q[1] + (q[1] - q0[1]) * 0.2)); } if (/^(stuck|tailrecover)$/.test(b.st)) return false; });
+    const path = [], x0 = H.R.x;
+    let reach = null;
+    step(200, () => {
+      if (b.st === 'tailstab') {
+        const T = vsTailPts(b), q = T[T.length - 1], q0 = T[T.length - 2], tip = vsW(b, q[0] + (q[0] - q0[0]) * 0.2, q[1] + (q[1] - q0[1]) * 0.2);
+        path.push(tip);
+        // (at the strike: how far in front of its head the point is, and how straight the tail is struck out)
+        const base = vsW(b, T[0][0], T[0][1]), chain = VS_SEG * VS.S * (T.length - 2 + 1.2);
+        reach = { ahead: +(((tip[0] - H.R.x) * b.face) - vsPP(600, 505)[0]).toFixed(1), straight: +(Math.hypot(tip[0] - base[0], tip[1] - base[1]) / chain).toFixed(2), lunge: +Math.abs(H.R.x - x0).toFixed(1) };
+      }
+      if (/^(stuck|tailrecover)$/.test(b.st)) { if (reach && H.tip) reach.miss = +Math.abs(H.tip[0] - H.lockX).toFixed(1); return false; }
+    });
+    out.reach = reach;
     {
       const A = path[0], B = path[path.length - 1]; let bow = 0;
       for (const p of path) { const t = ((p[0] - A[0]) * (B[0] - A[0]) + (p[1] - A[1]) * (B[1] - A[1])) / Math.max(1, (B[0] - A[0]) ** 2 + (B[1] - A[1]) ** 2); const lx = A[0] + (B[0] - A[0]) * t, ly = A[1] + (B[1] - A[1]) * t; bow = Math.max(bow, ly - p[1]); }
@@ -112,6 +125,8 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('   ...and at least four feet are planted at every frame of it', R.M1.minPlanted >= 4, R.M1.minPlanted);
   check('M2 the sting whips: its path bows up off the straight line to the point (>= 20 px)', R.M2.frames >= 8 && R.M2.bow >= 20, R.M2);
   check('   ...and it is fastest at the end: the last third covers more than the first', R.M2.last > R.M2.first * 1.3, R.M2);
+  check('   ...and it REACHES her: struck out its tail runs past its head (the point >= 20 px in front of it), near its full length (>= 0.75 straight), the body lunging no more than its cap', R.reach && R.reach.ahead >= 20 && R.reach.straight >= 0.75 && R.reach.lunge <= 165, R.reach);
+  check('   ...and lands ON the point it locked (within 8 px): the long tail is never short of where it warned', R.reach && R.reach.miss <= 8, R.reach);
   check('M3 the dig: the ground trembles a little the whole time (shake 1.5..8)', R.M3.minShake >= 1.5, R.M3);
   check('   ...sand flies, mostly BEHIND it (thrown back by the raking legs)', R.M3.behind >= 40 && R.M3.behind > R.M3.ahead * 1.5, R.M3);
   check('   ...the nose goes down, it sinks and never rises mid-dig, and the front legs rake (>= 12 px)', R.M3.minRear <= -0.3 && R.M3.sinkUp === 0 && R.M3.rake >= 12 && R.M3.next === 'under', R.M3);

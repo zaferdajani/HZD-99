@@ -4,7 +4,8 @@
 //   neutral          -> a little beyond its claws, in its tail's band: make it strike
 //   tailwarn/furyNwarn -> stand still while it tracks (so its lock is where she stands), then, learned
 //                       from the rhythm, step well off the point as it locks
-//   stuck            -> THE WEAK POINT: over its head to its back and cut the joint and the back
+//   stuck            -> THE WEAK POINT: its tail lies stretched to the stinger in front of it, all of it open:
+//                       cut the nearest part she can reach (its back only if none is)
 //   grabwarn         -> up and away (the jaws of the claws close low)       held -> struggle
 //   sweepwarn / lash / the sand wave -> jump it
 //   burrow           -> keep moving; when the ground bulges, out of it; surfaced -> its back, cut
@@ -42,6 +43,16 @@ module.exports = { boss: 'venomspire', bot: `(bo, P, ctx) => {
     return;
   }
   if (st === 'tailstab') { if (ctx.dodgeT > 0) { ctx.dodgeT--; keys[ctx.dodgeDir > 0 ? 'ArrowRight' : 'ArrowLeft'] = 1; } return; }
+  // stuck: its tail lies stretched to the stinger in the stone, in front of it (learned: struck out, the whole
+  // tail is open) — cut the nearest part of the tail she can reach; its back only if no tail is in reach
+  if (st === 'stuck' && typeof vsTailPts === 'function') {
+    // (learned: how long it stays stuck in each stage, and that the stinger cuts coming out: off it before then)
+    const stuckFor = (typeof VS !== 'undefined' ? (bo.phase >= 3 ? VS.stuck3 : bo.phase >= 2 ? VS.stuck2 : VS.stuck) : 1.15) - 0.25;
+    if (since > stuckFor) { go(pc - dir * 120); return; }
+    let best = null; const T = vsTailPts(bo);
+    for (let i = 1; i < T.length; i++) { const w = vsW(bo, T[i][0], T[i][1]); const up = (P.y + P.h) - w[1]; if (up < -10 || up > 110) continue; const dd = Math.abs(w[0] - pc); if (!best || dd < best.d) best = { x: w[0], d: dd, up }; }
+    if (best) { const side = Math.sign(best.x - pc) || 1; if (best.d > 34) go(best.x - side * 26); else { if ((P.face || 1) !== side) keys[side > 0 ? 'ArrowRight' : 'ArrowLeft'] = 1; if (best.up > 60 && P.on) jump(14); keysP.KeyX = 1; } return; }
+  }
   if (st === 'stuck' || st === 'surfaced' || st === 'lashspent' || st === 'daze') { if (st === 'stuck' && since > 0.95) { go(pc - dir * 120); return; } strikeBack(); return; }
   if (st === 'turn') { if (since < 0.3) strikeBack(); return; }
   if (st === 'grabwarn' || st === 'grab') { if (front && ad < 340) { jump(28, away); keys[away] = 1; } return; }

@@ -16,7 +16,11 @@
 //      failing at actually putting them together in a natural way"): at rest, facing left as the plate does, its
 //      silhouette and the plate's (assets/source/hum/gpt/venomspire_plate.png, keyed) are fitted to one box and
 //      overlap by 0.62 or more, and are the same shape of box (long and low, not a tall curl); the first assembly
-//      measured 0.45 and 1.72 against the plate's 2.79
+//      measured 0.45 and 1.72 against the plate's 2.79. Since the owner ordered the tail LONGER than his plate's
+//      (to reach her when struck out, 2026-11-29), the plate governs everything below the body's top — body,
+//      legs, claws — and the tail is held to his words: curled on top at rest, the point over the front half.
+//      Measured on that lower part: laid to his plate 0.60-0.61; the code stand-in 0.47 — the bar, 0.56, is
+//      between the two.
 //   node tests/venomspire-art.cjs     (needs the repo served on :8220)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -137,10 +141,18 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
       const im = new Image(); await new Promise(r => { im.onload = r; im.src = plateSrc; });
       const pc = document.createElement('canvas'); pc.width = im.naturalWidth; pc.height = im.naturalHeight; const px = pc.getContext('2d'); px.drawImage(im, 0, 0);
       // (the plate keyed: not the magenta field, not the green venom drop)
-      const Pm = norm(px.getImageData(0, 0, pc.width, pc.height).data, pc.width, pc.height, (d, i) => !(d[i] > 180 && d[i + 2] > 180 && d[i + 1] < 110) && !(d[i + 1] > 150 && d[i] < 170 && d[i + 2] < 120));
+      // (his plate governs the body, legs and claws: everything below the body's top, plate y 345; the tail is
+      // the owner's later order — longer, to reach her — and is held separately below)
+      const PTOP = 345, pkeep = (d, i) => !(d[i] > 180 && d[i + 2] > 180 && d[i + 1] < 110) && !(d[i + 1] > 150 && d[i] < 170 && d[i + 2] < 120);
+      const Pm = norm(px.getImageData(0, 0, pc.width, pc.height).data, pc.width, pc.height, (d, i) => ((i / 4) / pc.width | 0) >= PTOP && pkeep(d, i));
       const cv = document.createElement('canvas'); cv.width = 1000; cv.height = 600; const c = cv.getContext('2d');
       c.translate(500 - H.R.x, 500 - H.R.gy); G.artProbe = 1; b.draw(c); G.artProbe = 0;
-      const Gm = norm(c.getImageData(0, 0, 1000, 600).data, 1000, 600, (d, i) => d[i + 3] > 100);
+      const gTop = 500 - vsPP(0, PTOP)[1];
+      const Gm = norm(c.getImageData(0, 0, 1000, 600).data, 1000, 600, (d, i) => ((i / 4) / 1000 | 0) >= gTop && d[i + 3] > 100);
+      // the tail at rest: curled ON TOP — its point above the body's top and over the body's front half, and
+      // the curl standing well over the back
+      const tip = H.artTip, T = vsTailPts(b); let top = 0; for (const q of T) top = Math.max(top, q[1]);
+      out.Itail = { tipAbove: +((H.R.gy - tip[1]) - vsPP(0, PTOP)[1]).toFixed(1), tipAhead: +((tip[0] - H.R.x) * b.face).toFixed(1), curl: +(top / vsPP(0, PTOP)[1]).toFixed(2) };
       let I = 0, U = 0; for (let k = 0; k < Pm.m.length; k++) { if (Pm.m[k] || Gm.m[k]) U++; if (Pm.m[k] && Gm.m[k]) I++; }
       out.I = { iou: +(I / U).toFixed(3), aspect: +Gm.aspect.toFixed(2), plate: +Pm.aspect.toFixed(2) };
     }
@@ -159,7 +171,8 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('E  the jaws open wide in the grab\'s wind-up and shut in the bite (tip gap)', R.E.open > R.E.shut + 12, R.E);
   check('F  stuck, the tail\'s base link goes the pale membrane (the weak point shows); walking it is plated', R.F.stuck - R.F.walk >= 25, R.F);
   check('G  purified, the violet lights go out', R.G.before > 200 && R.G.after < R.G.before * 0.05, R.G);
-  check('I  it looks like his plate: at rest its silhouette and the plate\'s overlap >= 0.62, the same long low box (aspect within 15%)', R.I.iou >= 0.62 && Math.abs(R.I.aspect / R.I.plate - 1) <= 0.15, R.I);
+  check('I  it looks like his plate: at rest its body, legs and claws (all below the body\'s top) overlap the plate\'s by >= 0.56, in the same long low box (aspect within 15%)', R.I.iou >= 0.56 && Math.abs(R.I.aspect / R.I.plate - 1) <= 0.15, R.I);
+  check('   ...and its tail is curled ON TOP at rest: the point above the body and over its front half, the curl standing over the back (>= 1.5x the body\'s height)', R.Itail.tipAbove > 0 && R.Itail.tipAhead > 0 && R.Itail.curl >= 1.5, R.Itail);
   check('H  before the plates land the stand-in draws: never a gap', pre.ink > 5000 && !pre.threw, { ink: pre.ink, threw: pre.threw });
   check('   no page errors', errs.length === 0, errs.slice(0, 3));
   await browser.close();
