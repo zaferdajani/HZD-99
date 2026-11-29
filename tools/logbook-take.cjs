@@ -4,7 +4,8 @@
 //   node tools/logbook-take.cjs --sheet <char>          contact sheet of everything one character has
 //
 // What it writes (assets/source/ is the archive rule: if it is not there, it did not happen):
-//   assets/source/logbook/<char>/<stage>_<label>_<take>.jpg   2048 wide, q0.92 — the master cut from later
+//   assets/source/logbook/<char>/<stage>_<label>_<take>.webp  at most 2048 wide, q90, its TRANSPARENCY KEPT
+//     (the website hands back cut-out PNGs: flattening them to jpg turned their backgrounds black)
 //   <scratch>/lb/<jobId>_<take>.jpg                          1024 wide — uploaded to the logbook page
 //   docs/logbook/takes.json                                  job → takes (file, higgsfield id, page asset)
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -34,9 +35,10 @@ const ext = (url.split('?')[0].match(/\.(png|jpe?g|webp)$/i) || [, 'png'])[1];
 const raw = path.join(dl, 'raw.' + ext);
 execFileSync('curl', ['-sSfL', '--retry', '3', '-o', raw, url]);
 const arch = path.join(ROOT, 'assets/source/logbook', char); fs.mkdirSync(arch, { recursive: true });
-const master = path.join(arch, `${stage}_${label}_${take}.jpg`);
+const master = path.join(arch, `${stage}_${label}_${take}.webp`);
 const page = path.join(SCRATCH, 'lb', `${jobId}_${take}.jpg`); fs.mkdirSync(path.dirname(page), { recursive: true });
-execFileSync('node', [path.join(ROOT, 'tools/img-crush.cjs'), '--batch', `${raw}:${master}:2048:0.92`, `${raw}:${page}:1024:0.86`], { stdio: 'inherit' });
+execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]); im.load(); im=im.convert("RGBA")\nw,h=im.size\nif w>2048: im=im.resize((2048, round(h*2048/w)), Image.LANCZOS)\nim.save(sys.argv[2], "WEBP", quality=90, method=6)', raw, master]);
+execFileSync('node', [path.join(ROOT, 'tools/img-crush.cjs'), raw, page, '1024', '0.86'], { stdio: 'inherit' });
 const t = load(); (t[jobId] = t[jobId] || [])[take] = { file: path.relative(ROOT, master), hf: hfid || null, page };
 save(t);
 console.log(JSON.stringify({ jobId, take, master: path.relative(ROOT, master), page }));

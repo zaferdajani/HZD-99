@@ -263,7 +263,7 @@
    "kind": "robot",
    "plan": "construct",
    "corrupt": false,
-   "ref": "assets/characters/npc/bust/servo.webp",
+   "ref": "assets/source/logbook/refs/servo_bust.jpg",
    "turn": false,
    "look": "OLD SERVO: a squat domed old robot on treads, amber rectangular eyes, a bent antenna, its lower half sunk into a big cable-winding drum",
    "poses": [
@@ -1034,7 +1034,7 @@
    "role": "enemy",
    "kind": "robot eagle",
    "plan": "bird",
-   "ref": "assets/characters/talon/perch.webp",
+   "ref": "assets/source/logbook/refs/talon_perch.jpg",
    "look": "A small ROBOT EAGLE of TALONHOST's flock: steel feather-plates, hooked beak, strong talons",
    "poses": [
     {
@@ -1460,7 +1460,7 @@
    "kind": "robot",
    "plan": "biped",
    "corrupt": false,
-   "ref": "assets/characters/npc/bust/patch.webp",
+   "ref": "assets/source/logbook/refs/patch_bust.jpg",
    "turn": false,
    "look": "PATCH-7: a robot in a copper diving helmet with green goggles, a leather apron, one arm ending in a welding torch",
    "poses": [
@@ -1871,7 +1871,7 @@
    "kind": "robot",
    "plan": "construct",
    "corrupt": false,
-   "ref": "assets/characters/npc/bust/sage.webp",
+   "ref": "assets/source/logbook/refs/sage_bust.jpg",
    "turn": false,
    "look": "THE NINE-LIVES SAGE, the Archivist: a porcelain orb inside slowly turning rings, on a segmented metal stalk",
    "poses": [
@@ -1909,7 +1909,7 @@
    "role": "enemy",
    "kind": "riot mech",
    "plan": "biped",
-   "ref": "assets/source/logbook/refs/guard_turn.jpg",
+   "ref": "assets/source/logbook/refs/guard_turn_fit.jpg",
    "look": "A SHIELD-WALKER: a squat two-legged riot mech behind a tall riveted steel door-shield with hazard stripes and a red sensor slit",
    "poses": [
     {
@@ -2198,7 +2198,7 @@
    "kind": "robot",
    "plan": "construct",
    "corrupt": false,
-   "ref": "assets/characters/npc/bust/kerf.webp",
+   "ref": "assets/source/logbook/refs/kerf_bust.jpg",
    "turn": false,
    "look": "KERF, the last cutter: a low, wide, heavy, deaf lapidary robot, a dark dome body on four short legs, no ears",
    "poses": [
@@ -3021,7 +3021,7 @@
    "role": "boss",
    "kind": "robot scorpion",
    "plan": "scorpion",
-   "ref": "assets/source/hum/gpt/venomspire_plate.png",
+   "ref": "assets/source/logbook/refs/venomspire_plate.jpg",
    "bg": "magenta",
    "aspect": "16:9",
    "look": "VENOMSPIRE, the Hum's sage: a giant mechanical SCORPION. Its body is ONE CONTINUOUS CURVE: the back rises from the head in a smooth arch that flows straight on into the tail, which curls up and forward over the back in a round, elegant arc — never a straight body with a tail stuck on. The tail's base is wide and tapers segment by segment to a HUGE bulbous stinger, bigger than its head, with a sparkling EMERALD set into it. Oxidised rust-red plates with ivory edges and bronze joints, two big crushing pincers held forward, eight walking legs under the front body, all planted",
@@ -3725,7 +3725,7 @@
    "kind": "robot",
    "plan": "biped",
    "corrupt": false,
-   "ref": "assets/characters/npc/bust/lumen.webp",
+   "ref": "assets/source/logbook/refs/lumen_bust.jpg",
    "turn": false,
    "look": "LUMEN, the lost nymph: a slender light-spirit robot wrapped in leaves, a petal skirt",
    "poses": [
@@ -3964,21 +3964,21 @@
    "k": "single",
    "d": "ONE crystal sword sheathed on her back, diagonal, hilt over her right shoulder (a clear faceted crystal blade, a dark metal grip with one gold ring)",
    "refs": [
-    "assets/characters/gear/blade_single.webp"
+    "assets/source/logbook/refs/blade_single.jpg"
    ]
   },
   {
    "k": "dual",
    "d": "TWO crystal swords crossed in an X on her back, hilts over both shoulders",
    "refs": [
-    "assets/characters/gear/blade_single.webp"
+    "assets/source/logbook/refs/blade_single.jpg"
    ]
   },
   {
    "k": "joined",
    "d": "the JOINED crystal blade — two crystal blades joined at the grip into one long double blade — slung across her back",
    "refs": [
-    "assets/characters/gear/blade_joined.webp"
+    "assets/source/logbook/refs/blade_joined.jpg"
    ]
   },
   {
@@ -4003,7 +4003,7 @@
    "k": "full",
    "d": "all of it: the joined crystal blade across her back, the dash jets, the air-jump boots and the hide shirt",
    "refs": [
-    "assets/characters/gear/blade_joined.webp",
+    "assets/source/logbook/refs/blade_joined.jpg",
     "assets/characters/gear/jetpack.webp",
     "assets/characters/gear/boots.webp"
    ]
