@@ -8,7 +8,8 @@
 //   C  every page draws under its medallions, with art in every medallion and no page error
 //   D  a tap on a medallion turns to that page; a tap on a socket round the crest selects a part seated in it
 //   E  the crest holds the blade she holds: the weapon in the ring's heart is her weapon mode, and her
-//      figure wears the single blade only when the single blade is hers (ledger: holds only what it has)
+//      figure carries the CRYSTAL blade on her back only when she holds it (ledger: holds only what it
+//      has, and never the old turnaround's steel sword) — the rest of what she wears: tests/gear-look.cjs
 //   F  Options closes it from every page
 //   G  its words are there in all five languages
 const { chromium } = require('playwright');
@@ -67,11 +68,11 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
     // E: the crest's heart and her figure
     const drawn = []; const W0 = window.cmWeaponArt, F0 = window.cmArt;
     window.cmWeaponArt = function (m) { drawn.push('weapon:' + m); return W0.apply(this, arguments); };
-    window.cmArt = function (k) { if (/^heroYaw/.test(k)) drawn.push('figure:' + k); return F0.apply(this, arguments); };
+    window.cmArt = function (k) { if (/^heroYaw/.test(k)) drawn.push('figure:' + k); if (/^blade/.test(k)) drawn.push('blade:' + k); return F0.apply(this, arguments); };
     out.wear = {};
     for (const m of ['single', 'claws']) {
       drawn.length = 0; equipWeapon(m); cmEnter('CREST'); draw(performance.now());
-      out.wear[m] = { heart: drawn.includes('weapon:' + m), figure: drawn.find(s => s.startsWith('figure:')) };
+      out.wear[m] = { heart: drawn.includes('weapon:' + m), figure: drawn.find(s => s.startsWith('figure:')), blade: drawn.find(s => s.startsWith('blade:')) || null };
     }
     window.cmWeaponArt = W0; window.cmArt = F0; equipWeapon('single');
     // F: Options closes from every page
@@ -97,7 +98,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('D  a tap on a medallion turns to its page', R.tapTab === 'BAG', R.tapTab);
   check('   ...a tap on a socket round the crest selects a part seated in it', R.tapSocket === 'gear_bootslot', R.tapSocket);
   check('E  the crest\'s heart holds the blade she holds', R.wear.single.heart && R.wear.claws.heart, R.wear);
-  check('   ...and her figure wears the single blade only when it is hers', R.wear.single.figure === 'figure:heroYaw' && R.wear.claws.figure === 'figure:heroYawBare', R.wear);
+  check('   ...and her figure carries the crystal blade only when she holds it, never the steel-sword turnaround', R.wear.single.figure === 'figure:heroYawBare' && R.wear.single.blade === 'blade:bladeSingle' && R.wear.claws.figure === 'figure:heroYawBare' && !R.wear.claws.blade, R.wear);
   check('F  Options closes it from every page', Object.values(R.closes).every(s => s === 'PLAY'), R.closes);
   check('G  its words are there in all five languages', Object.values(R.words).every(l => !l.length), R.words);
   check('   no page errors', errs.length === 0, errs.slice(0, 3));

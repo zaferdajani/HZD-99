@@ -448,10 +448,75 @@ function cmPartArt(r, x, y, s, a) {
   c.fillText(id === 'wall' ? '⟟' : id === 'emp' ? '◎' : id === 'key' ? '⚿' : id === 'shell' ? '⛨' : '◆', x, y + 1);
   c.restore();
 }
+// SHE WEARS WHAT SHE HAS ON (owner, 2026-11-29, on this screen: "hero should change look according
+// to gear"). The portrait is her BARE turnaround cell with each worn thing laid on it, so it changes
+// the moment a row is installed or taken off: the crystal blade(s) her Hands hold carried on her back
+// (never the steel sword the old armed turnaround carried: ledger, "wrong versions of the sword"),
+// the venom on them, the Hide Shell, the Dash Jets. Every layer goes BEHIND her: things on her back.
+// Positions are fractions of the three-quarter cell (cell 1 of hzd_8yaw_bare, before the mirror):
+// the pommel sits where the armed sheet's hilt sat; the blade is turned along that hilt's line.
+const CM_WEAR = {
+  // (lengths keep each tip hidden behind her body: a tip out by her knee read as a loose shard)
+  single: [{ px: 0.16, py: 0.35, ang: 145, len: 0.5 }],
+  dual: [{ px: 0.16, py: 0.35, ang: 145, len: 0.5 }, { px: 0.84, py: 0.33, ang: 215, len: 0.5 }],
+  joined: { cx: 0.5, cy: 0.5, ang: -50, len: 1.1 },
+  shell: { cx: 0.26, cy: 0.6, h: 0.4 },
+  jets: { cx: 0.3, cy: 0.46, h: 0.34 },
+};
+function cmWorn(save) {
+  save = save || G.save; const f = (save && save.flags) || {}, a = (save && save.abil) || {};
+  const m = typeof weaponMode === 'function' ? weaponMode(save) : 'claws';
+  return {
+    weapon: m,
+    venom: m !== 'claws' && !!(typeof venomOwned === 'function' && venomOwned(save) && f.venomOn),
+    shell: !!(f.shellOwned && f.shellOn),
+    jets: !!a.dash,
+  };
+}
+function cmWearLayers(fx, fy, fw, fh, flip) {
+  const W = cmWorn();
+  c.save();
+  if (flip) { c.translate(fx + fw / 2, 0); c.scale(-1, 1); c.translate(-(fx + fw / 2), 0); }
+  const at = (u, v) => [fx + u * fw, fy + v * fh];
+  const jets = W.jets && cmArt('jetpack'), shell = W.shell && cmArt('sewerShellSide');
+  if (jets) { const L = CM_WEAR.jets, h = L.h * fh, w = h * jets.naturalWidth / jets.naturalHeight, [cx, cy] = at(L.cx, L.cy); c.drawImage(jets, cx - w / 2, cy - h / 2, w, h); }
+  if (shell) { const L = CM_WEAR.shell, h = L.h * fh, w = h * shell.naturalWidth / shell.naturalHeight, [cx, cy] = at(L.cx, L.cy); c.drawImage(shell, cx - w / 2, cy - h / 2, w, h); }
+  const beads = (len, from, to) => {      // the venom, beading on the crystal and running off it
+    const now = performance.now() / 1000;
+    for (let i = 0; i < 4; i++) {
+      const k = ((now / (1.2 + i * 0.17) + i * 0.29) % 1), s = from + (to - from) * ((i * 0.37) % 1);
+      const r = Math.max(1, len * 0.012) * (1 - k * 0.4), drop = k > 0.5 ? (k - 0.5) * len * 0.12 : 0;
+      c.globalAlpha = 0.9 * (1 - Math.max(0, k - 0.7) / 0.3);
+      c.fillStyle = typeof VENOM !== 'undefined' ? VENOM.deep : '#3f7f1f';
+      c.beginPath(); c.ellipse(len * 0.03, -s * len + drop, r * 0.8, r * 1.2, 0, 0, 6.283); c.fill();
+      c.fillStyle = typeof VENOM !== 'undefined' ? VENOM.green : '#8fe04a';
+      c.beginPath(); c.ellipse(len * 0.03 - r * 0.15, -s * len + drop - r * 0.2, r * 0.5, r * 0.8, 0, 0, 6.283); c.fill();
+    }
+    c.globalAlpha = 1;
+  };
+  if (W.weapon === 'single' || W.weapon === 'dual') {
+    const bl = cmArt('bladeSingle');
+    if (bl) for (const L of CM_WEAR[W.weapon]) {
+      const len = L.len * fh, w = len * bl.naturalWidth / bl.naturalHeight, [px, py] = at(L.px, L.py);
+      c.save(); c.translate(px, py); c.rotate(L.ang * Math.PI / 180);
+      c.drawImage(bl, -w / 2, -len, w, len);           // pommel at the anchor, the tip along the line
+      if (W.venom) beads(len, 0.32, 0.6);
+      c.restore();
+    }
+  } else if (W.weapon === 'joined') {
+    const bl = cmArt('bladeJoined'), L = CM_WEAR.joined;
+    if (bl) {
+      const len = L.len * fw, h = len * bl.naturalHeight / bl.naturalWidth, [cx, cy] = at(L.cx, L.cy);
+      c.save(); c.translate(cx, cy); c.rotate(L.ang * Math.PI / 180);
+      c.drawImage(bl, -len / 2, -h / 2, len, h);
+      if (W.venom) { c.rotate(Math.PI / 2); beads(len, 0.25, 0.45); }
+      c.restore();
+    }
+  }
+  c.restore();
+}
 function cmHeroFigure(x, y, h) {
-  const m = typeof weaponMode === 'function' ? weaponMode() : 'claws';
-  // she wears what she holds: the single blade on her back only when it is the single blade
-  const im = cmArt(m === 'single' ? 'heroYaw' : 'heroYawBare');
+  const im = cmArt('heroYawBare');
   // the floor she stands on: a shadow, never a light
   c.save();
   const sg = c.createRadialGradient(x, y + h * 0.5, 4, x, y + h * 0.5, h * 0.34);
@@ -459,7 +524,9 @@ function cmHeroFigure(x, y, h) {
   c.fillStyle = sg; c.save(); c.translate(x, y + h * 0.5); c.scale(1, 0.22); c.beginPath(); c.arc(0, 0, h * 0.34, 0, 6.283); c.fill(); c.restore();
   if (im) {
     const cw = im.naturalWidth / 8, ch = im.naturalHeight;
-    // the three-quarter cell, turned toward the crest
+    // the three-quarter cell, turned toward the crest — what she wears on her back first, behind her
+    const k = Math.min(h * 0.84 / cw, h / ch), fw = cw * k, fh = ch * k;
+    cmWearLayers(x - fw / 2, y - h * 0.5 + (h - fh) / 2, fw, fh, true);
     cmFit(im, x - h * 0.42, y - h * 0.5, h * 0.84, h, null, 1, true, cw * 1, 0, cw, ch);
   } else ftxt(t('gear_loading'), x, y, 14, CM_DIM);
   c.restore();

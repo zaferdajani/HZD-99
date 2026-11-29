@@ -316,6 +316,8 @@ Masters (the public preview MP3s), the alternates and `SOURCES.json` with every 
 
 `ui/menu/swordSingle.webp`, `ui/menu/swordJoined.webp` — the crystal sword and the joined blade in the menu's weapon socket: the game's own canon plates (`source/crystal/crystal_single.jpg`, `crystal_double.jpg`, Higgsfield), cropped to the blade, nothing generated (registered in `source/weapons/canon.json`).
 
+`characters/gear/blade_single.webp`, `blade_joined.webp` — the same two blades cut out of those menu pictures by `tools/bladecut.py` (2026-11-29): the blade alone, no glow, carried on her back in the Gear portrait. Nothing generated.
+
 `fonts/cinzel-latin.woff2`, `fonts/cinzel-latin-ext.woff2` — **Cinzel** by Natanael Gama (The Cinzel Project Authors, https://github.com/NDISCOVER/Cinzel), **SIL Open Font License 1.1** (`fonts/Cinzel-OFL.txt`), the Google Fonts woff2 subsets, unmodified; the character menu's page names.
 
 
