@@ -40,6 +40,17 @@ game's own code and need art, in Higgsfield (0.12 credits left) or GPT, at the o
 3. **The wall cling's card**: not art — a room. No room has a clear wall with open floor before it that
    the reel can frame without the HUD; film it in the first room that does (`tools/skillreel.cjs`).
 
+## 2ck. THE MOVEMENT KIT ON HER ✱ WAITING ON THE OWNER'S EYE 2026-11-29 (his kit; nothing to fire)
+
+His three wearables (`assets/source/gear/movement_kit`) are fitted onto every hero cell the game draws in
+idle/walk/run, the air arc, air jump, land, dash, skid, wall, and most attack and reaction strips
+(`tools/gearfit.cjs`, `js/gearworn.js`), behind a switch that is OFF. The clip to judge it from:
+`gear_worn_preview.mp4`, sent to him 2026-11-29 and re-made by `tools/gearclip.cjs` (left as shipped, right with the kit). His
+calls, before it goes on: switch it on at all; the boots' size (one number, `FIT.bootK`); the pack's size
+and seat (`FIT.packH`, `packDX`, `packDY`); whether the hide shirt may also turn on the old hide-shirt
+band (registering his tile as `hideShirtTex` would switch on js/sewer.js's existing shirt in the live
+game — not done). Cells the fit cannot place draw the plain hero and are listed in `anchors.json`'s `log`.
+
 ## 2ch. THE INSECT KINGDOMS ✱ BLOCKED ON CREDITS 2026-11-28 (owner: "add insect kingdoms")
 
 Two new kingdoms on top of the six, THE HUM and THE UNDERLEAF; the whole design, cast and art list is

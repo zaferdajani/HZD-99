@@ -30,6 +30,7 @@ look at to answer "did that actually happen".
 | `roster/cycles/`, `talon/`, `bat/cycles/`, `sage/cycles/` | THE ROSTER WALKS (ART_QUEUE §2cc-iv…vii): the guard, blob, flying minion, bat and sage — green start plates, takes, the perch and exhale plates | 14 |
 | `flora/` | Alien plant life, two species per kingdom | 12 |
 | `gear/` | Thrust boots and the save pod, dormant + active; Ratchet's repair board, its cell, the wake-room lamp | 7 |
+| `gear/movement_kit/` | THE OWNER'S GEAR MOVEMENT KIT (2026-11-29): `yaw/{boots,jets,shirt}/` eight-yaw RGBA item sprites (order: front, front-right 3/4, right profile, back-right 3/4, back, back-left 3/4, left profile, front-left 3/4 — not the cat strip's order), `angle-sheets/` and `CLAWBYTE_Gear_8_Angles.png` (#00FF00), `original/` (the single items and `hide_shirt_tex.png`, the worn hide's seamless tile), `motion/` (his offline proof: `motion_anchors.json`, 38 hand-placed cells on 160 px review cells, the mp4 and its script), `pose-coverage.json`, his notes `START_HERE_FOR_CLAUDE.md`, `SHA256SUMS.txt`. The in-game clip to judge it from is made by `tools/gearclip.cjs` and sent to the owner, not kept here. The hero strips and bare turnaround the kit carried are the repo's own and are not copied | 41 |
 | `_sheets/` | Contact sheets and before/after comparisons | 18 |
 | `manhua/ch1/game/`, `manhua/ch1/clean/` | THE GAME'S CHAPTER-ONE PANELS (2026-10-10): the seventeen as-fired game-only panels (`*_asfired.jpg`) and the twelve unlettered page re-draws (`*_clean_asfired.jpg`), each folder with its `prompts.json` (exact prompts, refs, job ids) | 31 |
 | `manhua/ch1/game/ratchet-wake-2026-10-12.json`, `films/ratchet_wake_*` | THE WAKING (2026-10-12): the film's opening frame and as-fired take, the two after-panels `r_cell` / `r_marble` (`*_asfired.jpg`), every refused take with its reason | 4 |
@@ -737,8 +738,9 @@ describe it.
   into `rig.json`. `js/venomspire.js` (vsDrawArt) lays them as his plate (below) is laid — every placement
   measured off it — and `tests/venomspire-art.cjs` holds the drawing to it (its silhouette at rest overlaps the
   plate's by 0.62 or more; the first assembly, which he called unnatural, measured 0.45).
-- `review/venomspire_parts.mp4` (the assembly) and `review/venomspire_motion.mp4` (the motion reworked after
-  "The motions are bad": walk, claws, sting, dig, emergence), captured from the running game.
+- the clips shown to the owner (the assembly; the motion reworked after "The motions are bad": walk,
+  claws, sting, dig, emergence) were captured from the running game and sent, not kept here
+  (tests/archive-clean.cjs).
 
 ## `hum/gpt/venomspire_plate.png` — VENOMSPIRE, the scorpion sage, one still (2026-11-29)
 

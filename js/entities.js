@@ -4389,6 +4389,8 @@ class Player {
     // registration and foot-plant corrections above still apply to it
     if (HERO_CELL_MIRROR[st]) { c.scale(-1, 1); }
     c.drawImage(im, col * cw, 0, cw, ch, -dw / 2, dy, dw, dh);
+    // what she wears, on this cell too (the air jump is drawn here: js/gearworn.js, a preview, off)
+    if (typeof gearWornCell === 'function') gearWornCell(c, 'heroStates', col, -dw / 2, dy, dw, dh);
     if (HERO_CELL_MIRROR[st]) { c.scale(-1, 1); }
     this.drawHeroEyes(c, st, dw, dh, dy);
     c.restore();

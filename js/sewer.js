@@ -508,6 +508,9 @@ function swDressCell(ctx, key, im, sx, sw, sh, dx, dy, dw, dh) {
 }
 // in the game: over her body, in the transform her cell was drawn in (Player.draw)
 function swShirtOverlay(c2, pose) {
+  // (the gear preview, js/gearworn.js, lays the hide on her measured torso plate when it is on and
+  //  has this cell: then this band is not drawn twice. Off, nothing here changes.)
+  if (typeof gearWornShirtDone === 'function' && gearWornShirtDone(pose)) return;
   if (!pose || !swShellOn()) return;
   const im = typeof MEDIA_RAW !== 'undefined' && MEDIA_RAW[pose.key];
   if (!(im && im.naturalWidth)) return;

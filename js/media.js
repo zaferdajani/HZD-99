@@ -1767,6 +1767,8 @@ function drawStripCell(c, key, cell, cells, cx, base, h, flip, pure) {
   c.drawImage(im, i * cw, 0, cw, ch, -dw / 2, -h, dw, h);
   if (NPC_SHEEN.on) npcSheen(c, im, i * cw, 0, cw, ch, -dw / 2, -h, dw, h);
   infEyeArt(c, key, i, -dw / 2, -h, dw, h);             // the eyes in this cell, for the infection
+  // ...and, while it is HER body being drawn, what she wears on it (js/gearworn.js: a preview, off)
+  if (typeof HERO_ECHO !== 'undefined' && HERO_ECHO.rec && typeof gearWornCell === 'function') gearWornCell(c, key, i, -dw / 2, -h, dw, h);
   c.restore();
   return true;
 }
