@@ -78,9 +78,11 @@ const VS_TAIL = {
   // 75, 34, 14, 4.5, 4; the telson -32). It RISES from this to strike (raised, high): the tell is a shape.
   // (owner, 2026-11-29: "It's oval instead of rounded bend ... It's more of a round thing, lifted upward,
   // elegant": the rest is ONE round arc — every joint turns it by the same angle — lifted over the back)
-  rest:   [104, 76, 48, 20, -8, -36],
-  raised: [118, 92, 66, 40, 14, -12],   // (round too: a higher, wider arc than the rest, the bulb over the front)
-  high:   [112, 88, 64, 40, 16, -10],
+  rest:   [112, 84, 56, 28, 0, -28],
+  // raised, it leaves the body going BACK and up — the body's own rise carried on (the arch) — and curls over
+  // in one round C, every joint 32 degrees, the bulb over the front (owner: "a curve, continuous curve")
+  raised: [136, 104, 72, 40, 8, -24],
+  high:   [132, 100, 68, 36, 4, -26],
   // yanked out of the stone the stinger snaps UP and BACK over the body (never forward along the floor)
   yank:   [124, 118, 104, 84, 58, 24],
   low:    [176, 180, 184, 188, 192, 198],
@@ -100,6 +102,22 @@ const VS_STRETCH = { yank: 1.0, rest: 1.34, raised: 1.42, high: 1.42, low: 1.0, 
 // ...and it TAPERS: wide at the root, narrowing link by link to the venom bulb, which is wide again
 // (owner: "the base of the tail is wider ... than the end of the tail until it reaches the venom gland")
 const VS_TAPER = [1.32, 1.18, 1.06, 0.95, 0.86, 0.79];
+// THE BODY ARCHES WITH THE TAIL (owner, 2026-11-29: "when a scorpion attacks or moves, it actually lifts part
+// of its body alongside the tail. It's not a straight body and then a tail that moves. It is a curve,
+// continuous curve"): the back of the body rises into the tail's root — the hind legs straighten under it
+// (stilting, as real scorpions stand to strike) — so body and tail read as one curve. H.arch, 0..1, eased
+// toward the tail's pose (and full for the strike); it lifts the tail's root in the sim itself (vsTailPts),
+// so the hits stay where the drawing is.
+const VS_ARCH = { lift: 38, from: 10, to: -96, pose: { rest: 0.1, raised: 0.7, high: 0.8, cocked: 0.6, low: 0.2, yank: 0.6, buried: 0 } };
+function vsArchLift(b, lx) {   // body units * S: how far the body at lx is lifted by the arch
+  const S = VS.S, A = VS_ARCH, k = clamp((A.from * S - lx) / ((A.from - A.to) * S), 0, 1);
+  return k * (b.hum.arch || 0) * A.lift * S;
+}
+// THE STINGER IS BIG (owner: "the stinger is huge ... from the side looking bigger than the heights of the
+// body ... The bigger the stinger, the more dangerous the scorpion is"): the bulb is drawn this many times
+// the body's own height, and the sim's last link (the telson) is this much longer than a tail link, so the
+// bulb hangs from the last link and its point is still the point the stab strikes
+const VS_STING = { height: 1.4, seg: 1.5 };
 HUM_INIT.venomspire = function (b) {
   const S = VS.S, R = { x: b.cx(), gy: humGroundY(b.cx(), b.y + b.h), yaw: Math.PI, vx: 0, lift: 0, pitch: 0, legSpan: 50 * S };
   humGaitInit(R, VS_LEGS.map(L => Object.assign({}, L, { hx: L.hx * S, hy: L.hy * S, hz: L.hz * S, reach: L.reach * S, spread: L.spread * S, l1: L.l1 * S, l2: L.l2 * S })), 34 * S);
@@ -113,10 +131,10 @@ HUM_INIT.venomspire = function (b) {
 function vsFace(b) { return Math.cos(b.hum.R.yaw) >= 0 ? 1 : -1; }
 // the tail, in the body's frame: base joint, each joint, the stinger's tip (body units * S)
 function vsTailPts(b) {
-  const S = VS.S, base = [-96 * S, 46 * S], pts = [base];
+  const S = VS.S, base = [-96 * S, 46 * S + vsArchLift(b, -96 * S)], pts = [base];
   let x = base[0], y = base[1];
-  const L = VS_SEG * S * (b.hum.tailK || 1);
-  for (const a of b.hum.tail) { x += Math.cos(a) * L; y += Math.sin(a) * L; pts.push([x, y]); }
+  const L = VS_SEG * S * (b.hum.tailK || 1), T = b.hum.tail;
+  for (let i = 0; i < T.length; i++) { const l = i === T.length - 1 ? L * VS_STING.seg : L; x += Math.cos(T[i]) * l; y += Math.sin(T[i]) * l; pts.push([x, y]); }
   return pts;
 }
 // body frame -> world (ignores the yaw's depth: x along the facing; y up from the ground under the root)
@@ -137,6 +155,7 @@ function vsTailIK(b, tx, ty, passes) {
 function vsTailTo(b, key, dt, rate, sway) {
   const T = b.hum.tail, tgt = VS_TAIL[key], K = VS_STRETCH[key];
   if (K) b.hum.tailK = (b.hum.tailK || 1) + (K - (b.hum.tailK || 1)) * Math.min(1, dt * rate * 0.6);
+  const A = VS_ARCH.pose[key]; if (A != null) b.hum.archTo = A;
   for (let i = 0; i < T.length; i++) { const g = tgt[i] * Math.PI / 180 + (sway || 0) * (0.4 + i * 0.12); T[i] += (g - T[i]) * Math.min(1, dt * rate); }
 }
 function vsBox(b) {
@@ -442,6 +461,9 @@ HB_STEP.venomspire = function (b, dt, pure) {
   }
   // the pose
   if (tailKey) vsTailTo(b, tailKey, dt, tailRate, sway);
+  // the arch: full for the strike, raised a little more while it walks (it moves as one curve too)
+  { const tgt = b.st === 'tailstab' ? 0.6 : Math.min(1, (H.archTo != null ? H.archTo : 0.18) + (Math.abs(vx) > 1 ? 0.12 : 0));
+    H.arch = (H.arch || 0) + (tgt - (H.arch || 0)) * Math.min(1, dt * (b.st === 'tailstab' ? 14 : 5)); }
   const ek = Math.min(1, dt * 12);
   for (const k in want) P[k] += (want[k] - P[k]) * ek;
   R.vx = vx;
@@ -651,7 +673,20 @@ function vsBake(o) {
     }
     px.putImageData(d, 0, 0);
   } catch (e) { /* a tainted canvas: purified keeps the plate's own colours */ }
-  o.far = far; o.tell = tell; o.pure = pure; o.bare = bare;
+  // THE EMERALD in the stinger (owner, 2026-11-29: "Maybe it has a shiny emerald inserted into it that sparkle or
+  // shines whenever it's about to hit"): the plate's own green pixels, lifted toward white — crossfaded in with
+  // the strike's tell, inside the gem only (never a glow round the body). A plate with no emerald bakes nothing.
+  let gem = null;
+  try {
+    const [gc, gx] = mk(), d = gx.getImageData(0, 0, W, H), a = d.data; let n = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      const r = a[i], g = a[i + 1], bl = a[i + 2];
+      if (a[i + 3] > 40 && g > 90 && g > r * 1.35 && g > bl * 1.15) { a[i] = Math.min(255, r * 0.6 + 150); a[i + 1] = 255; a[i + 2] = Math.min(255, bl * 0.6 + 170); n++; }
+      else a[i + 3] = 0;
+    }
+    if (n > 30) { gx.putImageData(d, 0, 0); gem = gc; }
+  } catch (e) { /* a tainted canvas: no gem */ }
+  o.far = far; o.tell = tell; o.pure = pure; o.bare = bare; o.gem = gem;
 }
 // one plate along a bone: its ball on (ax, ay), its capped end toward (bx, by). k: scale (art px -> world);
 // null fits the plate's own length to the bone. up: a screen vector the plate's painted top turns toward.
@@ -676,6 +711,7 @@ function vsBlit(c, o, x, y, v) {
   if (v.pure > 0) { c.globalAlpha = Math.min(1, v.pure); c.drawImage(o.pure, x, y); c.globalAlpha = 1; }
   if (v.bare > 0) { c.globalAlpha = Math.min(1, v.bare); c.drawImage(o.bare, x, y); c.globalAlpha = 1; }
   if (v.tell > 0.02) { c.globalAlpha = Math.min(1, v.tell); c.drawImage(o.tell, x, y); c.globalAlpha = 1; }
+  if (v.gem > 0.02 && o.gem) { c.globalAlpha = Math.min(1, v.gem); c.drawImage(o.gem, x, y); c.globalAlpha = 1; }
 }
 // a whole plate (head, back): art point (px, py) on the screen point, turned by a, squeezed by sx in a turn
 function vsPlate(c, o, px, py, x, y, a, k, sx, flip, v) {
@@ -706,8 +742,10 @@ function vsDrawArt(c, b, art, subdued, pureK) {
   const cosY = Math.cos(R.yaw), dirX = cosY >= 0 ? 1 : -1, wk = Math.max(0.62, Math.abs(cosY));
   const flip = -dirX;                                   // the art faces LEFT: facing right it is mirrored
   const sinkPx = P.sink * 70 * S + subdued * 12, rear = P.rear;
-  const BW = (lx, ly) => { const lift = Math.max(0, lx + 40 * S) * rear * 0.55; return [R.x + lx * wk * dirX, R.gy - R.lift - ly - lift + sinkPx]; };
+  const BW = (lx, ly) => { const lift = Math.max(0, lx + 40 * S) * rear * 0.55 + vsArchLift(b, lx); return [R.x + lx * wk * dirX, R.gy - R.lift - ly - lift + sinkPx]; };
   const rearA = -Math.atan(rear * 0.55) * dirX;         // rearing, the body pitches up about its hind legs
+  // arching, its back end rises into the tail (vsArchLift): the back plate tips up toward the tail's root
+  const archA = Math.atan((H.arch || 0) * VS_ARCH.lift / (VS_ARCH.from - VS_ARCH.to)) * dirX;
   const items = [], V = (far, extra) => Object.assign({ far: far ? 1 : 0, pure: pureK }, extra || {});
   const len = (o) => Math.hypot(o.A.end[0] - o.A.ball[0], o.A.end[1] - o.A.ball[1]);
   // HALF IN THE SAND (the burrow, surfaced): what is under the floor is not drawn — the sand closes over it
@@ -722,7 +760,7 @@ function vsDrawArt(c, b, art, subdued, pureK) {
   const bsx = PL.back.len * g / back.A.w, bsy = PL.back.h * g / back.A.h;
   // (his body is a wedge, highest over the front legs: its top falls 4.5 degrees toward the tail)
   const wedge = -PL.back.tilt * Math.PI / 180 * dirX;
-  items.push([0, () => { c.save(); c.translate(bc[0], bc[1]); c.rotate(rearA + wedge); c.scale(bsx * wk * flip, bsy); vsBlit(c, back, -back.A.w / 2, -back.A.h / 2, V(0)); c.restore(); }]);
+  items.push([0, () => { c.save(); c.translate(bc[0], bc[1]); c.rotate(rearA + wedge + archA); c.scale(bsx * wk * flip, bsy); vsBlit(c, back, -back.A.w / 2, -back.A.h / 2, V(0)); c.restore(); }]);
   // THE HEAD, in front of the body's front, the eyes looking out
   const head = art.head, hc0 = vsPP(PL.head.c[0], PL.head.c[1]), hp = BW(hc0[0], hc0[1]), hk = PL.head.w * g / head.A.w;
   items.push([1, () => {
@@ -742,7 +780,7 @@ function vsDrawArt(c, b, art, subdued, pureK) {
   const l1 = PL.leg.up * g, l2 = PL.leg.low * g, KU = l1 / len(LU), KF = PL.leg.footW * g / FT.A.w;
   const footUp = (FT.A.sole - FT.A.ankle[1]) * KF;
   R.legs.forEach((L, li) => {
-    const hip0 = humProject(R, L.hx, L.hy, L.hz), hip = [hip0[0], hip0[1] + sinkPx - Math.max(0, L.hx + 40 * S) * rear * 0.55];
+    const hip0 = humProject(R, L.hx, L.hy, L.hz), hip = [hip0[0], hip0[1] + sinkPx - Math.max(0, L.hx + 40 * S) * rear * 0.55 - vsArchLift(b, L.hx)];
     let foot = humFootScreen(L);
     if (sinkPx > 40) foot = [foot[0], foot[1] + Math.min(60, sinkPx - 40)];
     // DIGGING, the first three pairs RAKE: each foot scratches back through the sand and lifts on the return,
@@ -829,7 +867,8 @@ function vsDrawArt(c, b, art, subdued, pureK) {
     // the telson (placed below): its drawn point ON the point the stab strikes, its ball back along that line
     const pv = TW(T[n - 1][0], T[n - 1][1]), e = TW(T[n][0], T[n][1]), TS = art.telson;
     const hit = [pv[0] + (e[0] - pv[0]) * 1.2, pv[1] + (e[1] - pv[1]) * 1.2];
-    const tl = len(TS) * KT * 0.92, dl = Math.max(1, Math.hypot(hit[0] - pv[0], hit[1] - pv[1]));
+    // (BIG: the bulb drawn VS_STING.height times the body's height, hung from the last link by its long sim segment)
+    const tl = len(TS) * VS_STING.height * PL.back.h * g / TS.A.h, dl = Math.max(1, Math.hypot(hit[0] - pv[0], hit[1] - pv[1]));
     const tb = [hit[0] - (hit[0] - pv[0]) / dl * tl, hit[1] - (hit[1] - pv[1]) / dl * tl], tmid = [(tb[0] + hit[0]) / 2, (tb[1] + hit[1]) / 2];
     if (K > 1.02) {
       // THE CABLE the links are strung on, behind them: dark steel with one bright strand
@@ -848,8 +887,8 @@ function vsDrawArt(c, b, art, subdued, pureK) {
     }
     // the telson at the links' own scale, its drawn point ON the point the stab strikes (q + (q - q0) * 0.2):
     // its ball sits back along that line, over the last link's cap
-    H.artTip = hit;
-    vsBone(c, TS, tb[0], tb[1], hit[0], hit[1], null, [tmid[0] - ctr[0], tmid[1] - ctr[1]], V(0, { tell: P.stingTell * 0.95 }));
+    H.artTip = hit; H.artStingL = tl;
+    vsBone(c, TS, tb[0], tb[1], hit[0], hit[1], null, [tmid[0] - ctr[0], tmid[1] - ctr[1]], V(0, { tell: P.stingTell * 0.95, gem: Math.pow(P.stingTell, 1.5) * (0.75 + 0.25 * Math.sin(simNow() * 31)) }));
   }]);
   humDepthDraw(items);
 }

@@ -283,3 +283,22 @@ rows of the back, the pebbled flanks, a hollow outline of the four legs and the 
 at the edges, dry and dull warm grey. NOT a piece of armour cut off the body, NOT a machine part: a
 real shed skin. No purple lights, no glow. Flat green background, nothing else.
 ```
+
+## VENOMSPIRE'S STINGER WITH ITS EMERALD (owner, 2026-11-29)
+
+"Notice how the stinger is huge ... The bigger the stinger, the more dangerous the scorpion is, which means
+that your stinger should be big. Maybe it has a shiny emerald inserted into it that sparkle or shines
+whenever it's about to hit using it." The game now draws the bulb taller than the body; the code that makes
+the emerald flash in the strike's warning (js/venomspire.js vsBake `gem`) lifts the plate's own green pixels,
+so the emerald must be in the painted plate. It replaces `assets/characters/hum/venomspire/telson.webp` and
+must keep its exact frame: attach that file as image 1.
+
+### 29. `telson_emerald.png` (same size and framing as image 1, flat MAGENTA #FF00FF background)
+```
+Repaint image 1, the stinger of a giant mechanical scorpion, EXACTLY as it is: the same size in the frame,
+the same angle, the same bronze ball joint at the right, the same curved black stinger ending at the bottom
+left, the same red armour panels and ivory plates. Change ONE thing: set a large cut EMERALD into the side
+of the bulb, in a bronze bezel, faceted and deep green, catching the light with one small bright glint —
+like a gem set into armour. No green anywhere else, no venom drop, no glow round the bulb, no outline, no
+shadow, no text. Flat magenta background.
+```

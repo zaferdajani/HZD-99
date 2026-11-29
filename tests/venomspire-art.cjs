@@ -110,7 +110,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
       const e = Math.hypot(a[0] - t[0], a[1] - t[1]); B.worst = Math.max(B.worst, e); B.frames++; B.states[b.st] = (B.states[b.st] || 0) + 1;
       let ink = 0; for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) if (A(d, a[0] + x, a[1] + y) > 60) ink++;
       if (ink) B.ink++;
-      if (b.st === 'tailwarn' && b.t < 0.15 && !out.Dtail) { const am = amberAt(d); out.Dtail = { n: am.n, x: am.x, telson: a[0], body: H.R.x }; }
+      if (b.st === 'tailwarn' && b.t < 0.15 && !out.Dtail) { const am = amberAt(d); out.Dtail = { n: am.n, x: am.x, telson: a[0], body: H.R.x, stingL: +(H.artStingL || 0).toFixed(1) }; }
       if (b.st === 'stuck' && out.F.stuck == null) out.F.stuck = pale(d);
     }
     out.B = B;
@@ -169,7 +169,9 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('   ...and there is ink at that point in every frame', R.B.ink === R.B.frames, { inked: R.B.ink, of: R.B.frames });
   check('C  its feet stand on the ground: under each near planted foot the lowest ink is the floor (+-5 px)', R.C.worst <= 5 && R.C.per.length >= 2, R.C);
   check('   ...and every planted foot\'s sole is drawn on its planted point (<= 1 px)', R.C.soleWorst <= 1, R.C.soleWorst);
-  check('D  the tail strike\'s amber is IN THE TELSON (its centre within 60 px of the drawn point)', R.Dtail && R.Dtail.n > 40 && Math.abs(R.Dtail.x - R.Dtail.telson) < 60, R.Dtail);
+  // (the bulb is drawn big — owner: "the stinger is huge" — so its centre lies further from its point: "in the
+  //  telson" is within three quarters of the bulb's own drawn length of the point, and never less than 60 px)
+  check('D  the tail strike\'s amber is IN THE TELSON (its centre within the bulb\'s length of the drawn point)', R.Dtail && R.Dtail.n > 40 && Math.abs(R.Dtail.x - R.Dtail.telson) < Math.max(60, 0.75 * R.Dtail.stingL), R.Dtail);
   check('   ...the grab\'s and the sweep\'s amber is in the claws, ahead of the body', ['Dgrabwarn', 'Dsweepwarn'].every(k => R[k].n > 40 && R[k].ahead > 60), { grab: R.Dgrabwarn, sweep: R.Dsweepwarn });
   check('   ...and nothing is drawn round the body that the body-only pass leaves empty', R.Dextra === 0, R.Dextra);
   check('E  the jaws open wide in the grab\'s wind-up and shut in the bite (tip gap)', R.E.open > R.E.shut + 12, R.E);
