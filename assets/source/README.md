@@ -737,6 +737,8 @@ describe it.
   into `rig.json`. `js/venomspire.js` (vsDrawArt) lays them as his plate (below) is laid — every placement
   measured off it — and `tests/venomspire-art.cjs` holds the drawing to it (its silhouette at rest overlaps the
   plate's by 0.62 or more; the first assembly, which he called unnatural, measured 0.45).
+- `review/venomspire_parts.mp4` (the assembly) and `review/venomspire_motion.mp4` (the motion reworked after
+  "The motions are bad": walk, claws, sting, dig, emergence), captured from the running game.
 
 ## `hum/gpt/venomspire_plate.png` — VENOMSPIRE, the scorpion sage, one still (2026-11-29)
 

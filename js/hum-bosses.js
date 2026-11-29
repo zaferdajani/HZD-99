@@ -661,7 +661,7 @@ HUM_DRAW.waxward = function (c, b) {
     for (const s of [-1, 1]) { c.beginPath(); c.moveTo(mx, my); c.quadraticCurveTo(mx + dirX * 12 * S, my + s * ma * 8 * S + 4 * S, mx + dirX * 4 * S, my + 9 * S + s * ma * 3 * S); c.lineTo(mx - dirX * 2, my + 4); c.fill(); }
     // antennae, elbowed, pointing ahead
     c.strokeStyle = 'rgb(40,32,24)'; c.lineWidth = 2;
-    const ax = Hd[0] + dirX * 6 * S, ay = Hd[1] - 16 * S, sw = Math.sin((G.time || 0) * 3) * 2;
+    const ax = Hd[0] + dirX * 6 * S, ay = Hd[1] - 16 * S, sw = Math.sin(simNow() * 3) * 2;
     c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax + dirX * 6 * S, ay - 14 * S); c.lineTo(ax + dirX * 22 * S, ay - 12 * S + sw); c.stroke();
   })]);
   humDepthDraw(items);

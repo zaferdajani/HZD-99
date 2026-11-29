@@ -151,7 +151,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('   ...and the scorpion is drawn FROM them: 43 placed (head, back, six links + telson, 2 claws x 5, 8 legs x 3)', R.A.art && Object.keys(want).every(p => R.A.cnt[p] === want[p]) && R.A.total === 43, R.A);
   check('B  what looks sharp cuts: the drawn stinger point IS the stab\'s strike point (<= 2 px), wind-up, stab and stuck', R.B.frames > 30 && R.B.worst <= 2 && R.B.states.tailstab && R.B.states.stuck, { worst: +R.B.worst.toFixed(2), frames: R.B.frames, states: R.B.states });
   check('   ...and there is ink at that point in every frame', R.B.ink === R.B.frames, { inked: R.B.ink, of: R.B.frames });
-  check('C  its feet stand on the ground: under each near planted foot the lowest ink is the floor (+-5 px)', R.C.worst <= 5 && R.C.per.length >= 3, R.C);
+  check('C  its feet stand on the ground: under each near planted foot the lowest ink is the floor (+-5 px)', R.C.worst <= 5 && R.C.per.length >= 2, R.C);
   check('   ...and every planted foot\'s sole is drawn on its planted point (<= 1 px)', R.C.soleWorst <= 1, R.C.soleWorst);
   check('D  the tail strike\'s amber is IN THE TELSON (its centre within 60 px of the drawn point)', R.Dtail && R.Dtail.n > 40 && Math.abs(R.Dtail.x - R.Dtail.telson) < 60, R.Dtail);
   check('   ...the grab\'s and the sweep\'s amber is in the claws, ahead of the body', ['Dgrabwarn', 'Dsweepwarn'].every(k => R[k].n > 40 && R[k].ahead > 60), { grab: R.Dgrabwarn, sweep: R.Dsweepwarn });

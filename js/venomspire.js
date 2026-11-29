@@ -45,7 +45,7 @@ const VS = {
   lashWarn: 0.5, lash: 0.2, lashSpent: 0.55,
   turn: 0.6, notice: 1.4, decide: [0.8, 1.1], decide2: [0.7, 0.95], decide3: [0.55, 0.8],
   breakT: 2.0, furyT: 1.7, awe2: 1.0, awe3: 0.8,
-  burrowWarn: 0.6, ripple: 280, under: 2.4, emergeWarn: 0.65, emerge: 0.28, emergeW: 72, surfaced: 1.05, digout: 0.4,
+  burrowWarn: 0.9, ripple: 280, under: 2.4, emergeWarn: 0.65, emerge: 0.28, emergeW: 72, surfaced: 1.05, digout: 0.4,
   fury1: 0.55, fury2: 0.55, fury3: 0.75, furyStab: 0.2,
   sandWarn: 0.6, sand: 0.3, sandSpent: 0.5, wave: 380, waveT: 1.3,
   dazeT: 1.8,
@@ -146,6 +146,24 @@ HUM_OPEN.venomspire = function (b, x, y) {
   return 0;
 };
 function vsOpenNow(b) { return /^(stuck|surfaced|lashspent|turn|daze)$/.test(b.st); }
+// SAND, THROWN: clods and dust in arcs that fall back under gravity (never light: no glow, no rim). dir -1/1
+// throws it that way (behind a digging scorpion), 0 all round; power scales speed and count.
+// (light sand against the dark hive floor, so it reads at game zoom; a few darker clods among it)
+const VS_DIRT = ['#e2c896', '#d4b47f', '#efdcb2', '#b48d5c', '#c9a46f', '#f3e6c4'];
+function vsDirt(x, y, n, dir, power) {
+  if (typeof addPart !== 'function' || (typeof G !== 'undefined' && G.artProbe)) return;
+  for (let i = 0; i < n; i++) {
+    const a = dir ? -Math.PI / 2 + dir * rnd(0.35, 1.25) : rnd(-Math.PI * 0.95, -Math.PI * 0.05);
+    const sp = rnd(140, 360) * (power || 1);
+    const big = Math.random() < 0.35;
+    addPart(x + rnd(-6, 6), y, Math.cos(a) * sp, Math.sin(a) * sp, rnd(0.5, 1.0), VS_DIRT[(Math.random() * VS_DIRT.length) | 0], big ? rnd(4.5, 7.5) : rnd(2.5, 4), 980, false);
+    // and dust: slow, broad, settling — the haze sand leaves in the air
+    if (i % 3 === 0) addPart(x + rnd(-14, 14), y - rnd(0, 8), (dir || rnd(-1, 1)) * rnd(20, 70), -rnd(20, 70), rnd(0.7, 1.2), '#cdb38a', rnd(6, 10), 40, false);
+  }
+}
+// UNDER THE SAND THE EYE IS NOT SEEN: its glow is not reported and the smoke it was laying is put out — a
+// sinking head would otherwise trail a straight purple thread up out of the ground
+function vsEyeUnder(b) { if (!b.hum.eyeUnder && typeof infEyeKillOwner === 'function') infEyeKillOwner(b); b.hum.eyeUnder = 1; }
 HB_STEP.venomspire = function (b, dt, pure) {
   const H = b.hum, R = H.R, P = H.P, S = VS.S;
   const want = { claw: 0, clawUp: 0, reach: 0, sweep: 0, rear: 0, tell: 0, stingTell: 0, sink: 0, curl: 0 };
@@ -173,7 +191,7 @@ HB_STEP.venomspire = function (b, dt, pure) {
     H.lockX = lockX;
     const need = clamp((lockX - R.x) * f - VS.tipReach, 0, VS.lunge);
     H.lungeTo = clamp(R.x + f * need, L0, R0);
-    H.after = next; H.hitStab = 0; hbSet(b, 'tailstab', VS.stab); humVoice('vs_click');
+    H.after = next; H.hitStab = 0; H.stab0 = null; hbSet(b, 'tailstab', VS.stab); humVoice('vs_click');
   };
   switch (b.st) {
     case 'dorm': {
@@ -189,7 +207,7 @@ HB_STEP.venomspire = function (b, dt, pure) {
       const goal = her.px - f * 250, d = goal - R.x;
       if (Math.abs(d) > 30) vx = Math.sign(d) * VS.walk;
       // THE MENACE AT REST: the claws held forward, opening and closing; the tail swaying over the back
-      const tt = G.time || 0; want.claw = 0.4 + 0.3 * Math.sin(tt * 2.3); tailKey = 'rest'; sway = Math.sin(tt * 1.4) * 0.07;   // (the tail curled over its back; it RISES only to strike)
+      const tt = simNow(); want.claw = 0.4 + 0.3 * Math.sin(tt * 2.3); tailKey = 'rest'; sway = Math.sin(tt * 1.4) * 0.07 - (R.vx || 0) * f / VS.walk * 0.07;   // (the tail curled over its back, trailing the body's motion; it RISES only to strike)
       if (b.t <= 0) {
         const headD = her.dx * f - 70 * S;   // her distance ahead of its head
         const close = headD < 150, mid = headD < 260;
@@ -224,9 +242,15 @@ HB_STEP.venomspire = function (b, dt, pure) {
       const k = humK(b), e = k * k;
       vx = (H.lungeTo - R.x) / Math.max(b.t, 1 / 60);
       vx = clamp(vx, -900, 900);
-      // the tail arcs down onto the point
+      // THE WHIP (a real scorpion's strike, filmed at 500 fps: the telson travels a C or O arc forward over
+      // the body and the fastest strikes are the open arcs, 1.3 m/s — Coelho et al. 2017, Functional Ecology):
+      // the stinger leaves from where it was raised, swings up and forward over the head and snaps down onto
+      // the locked point, slow at first and fastest at the end. Its last frame is the point itself (the hit
+      // is unchanged): only the path in is the animal's.
       const tgt = [(H.lockX - R.x) * f, 4 * S];
-      vsTailIK(b, tgt[0], tgt[1] + (1 - e) * 120 * S, 3);
+      if (!H.stab0) { const T0 = vsTailPts(b), q = T0[T0.length - 1]; H.stab0 = [q[0], q[1]]; }
+      const A0 = H.stab0, Cx = tgt[0] - 18 * S, Cy = Math.max(A0[1], tgt[1]) + 46 * S, w = Math.pow(k, 2.2), u = 1 - w;
+      vsTailIK(b, u * u * A0[0] + 2 * u * w * Cx + w * w * tgt[0], u * u * A0[1] + 2 * u * w * Cy + w * w * tgt[1], 3);
       tailKey = null; want.stingTell = 1;
       if (b.t <= 0) {
         humVoice('vs_stab'); cam.shake = Math.max(cam.shake, 6);
@@ -312,34 +336,54 @@ HB_STEP.venomspire = function (b, dt, pure) {
       break;
     }
     // ---- STAGE TWO: THE BURROW ----
-    case 'burrowwarn': { const k = humK(b); want.sink = 0.8 * k; tailKey = 'low'; want.claw = 0.4;
-      if (Math.random() < 0.5 && typeof burst === 'function') burst(R.x + rnd(-60, 60), R.gy - 4, 1, '#bfa27a', 160, 0.5, 400, 2, false);
-      if (b.t <= 0) { H.hidden = true; H.rip = { x: R.x, t: 0 }; hbSet(b, 'under', VS.under); }
+    case 'burrowwarn': {
+      // THE DIG, as a scorpion digs (Hadrurus and Pandinus filmed burrowing: the first two or three pairs of
+      // walking legs scratch and kick the sand back, the pincers brace, the tail stays arched): the nose goes
+      // down, the front legs rake (vsDrawArt), sand flies back past the tail, the ground trembles a little,
+      // and it sinks front first, the tail last
+      const k = humK(b);
+      want.sink = 0.85 * Math.pow(k, 1.4); want.rear = -0.5 * Math.min(1, k * 2.5); want.claw = 0.15; want.clawUp = -0.25 * Math.min(1, k * 3);
+      tailKey = 'rest'; sway = Math.sin(humIn(b) * 9) * 0.05;
+      cam.shake = Math.max(cam.shake, 2 + 1.5 * k);
+      vsDirt(R.x + f * 70 * S, humGroundY(R.x + f * 70 * S, R.gy) - 2, 5, -f, 1);
+      if (Math.random() < 0.35) vsDirt(R.x + rnd(-80, 80) * S * 0.5, R.gy - 2, 1, -f, 0.5);
+      if (b.t <= 0) { H.hidden = true; H.rip = { x: R.x, t: 0 }; hbSet(b, 'under', VS.under); cam.shake = Math.max(cam.shake, 5); vsDirt(R.x, R.gy - 4, 14, 0, 1.2); }
       break; }
     case 'under': {
       // under the sand: only the ripple, running at her
       want.sink = 1.2; tailKey = 'buried';
       const r = H.rip, d = her.px - r.x;
       r.x += Math.sign(d) * Math.min(Math.abs(d), VS.ripple * dt); r.t += dt;
+      // (the sand it moves through: tufts kicked up along the ripple, the floor trembling over it)
+      cam.shake = Math.max(cam.shake, 1.2);
+      if (Math.random() < 0.6) vsDirt(r.x + rnd(-30, 30), humGroundY(r.x, R.gy) - 2, 1, Math.sign(d) || 1, 0.45);
       if (Math.abs(d) < 26 || b.t <= 0) { H.emX = clamp(her.px, L0, R0); hbSet(b, 'emergewarn', VS.emergeWarn); humVoice('vs_dig'); }
       break;
     }
     case 'emergewarn': {
       want.sink = 1.2; tailKey = 'buried';
       // the ground bulges and cracks where it will come up (the tell)
-      if (typeof burst === 'function' && Math.random() < 0.6) burst(H.emX + rnd(-VS.emergeW, VS.emergeW), humGroundY(H.emX) - 2, 1, '#bfa27a', 120, 0.4, 500, 2, false);
+      if (Math.random() < 0.8) vsDirt(H.emX + rnd(-VS.emergeW, VS.emergeW), humGroundY(H.emX) - 2, 1, 0, 0.5);
+      cam.shake = Math.max(cam.shake, 1.5 + 3 * humK(b));   // (the ground heaving under her before it breaks)
       if (b.t <= 0) {
         R.x = H.emX - f * 40 * S; humGaitStep(R, 0, { snap: 1 });
         H.hidden = false; H.rip = null;
         hbSet(b, 'emerge', VS.emerge); humVoice('vs_emerge'); cam.shake = Math.max(cam.shake, 9);
         if (Math.abs(her.px - H.emX) < VS.emergeW + player.w / 2 && her.py > R.gy - 150) hbHurt(b, 1, H.emX, 'emerge');
-        if (typeof burst === 'function') burst(H.emX, R.gy - 10, 22, '#bfa27a', 300, 0.6, 500, 3, false);
+        // THE BREAK: the sand thrown up and out all round as it bursts through, clods and dust
+        vsDirt(H.emX, R.gy - 6, 46, 0, 1.6);
       }
       break;
     }
-    case 'emerge': { const k = humK(b); want.sink = 0.5 * (1 - k) + 0.45 * k; want.clawUp = 1 - k; want.claw = 1 - k; tailKey = 'raised'; if (b.t <= 0) hbSet(b, 'surfaced', VS.surfaced); break; }
+    case 'emerge': { const k = humK(b); want.sink = 0.5 * (1 - k) + 0.45 * k; want.clawUp = 1 - k; want.claw = 1 - k; want.rear = 0.45 * (1 - k); tailKey = 'raised';
+      cam.shake = Math.max(cam.shake, 3 * (1 - k));
+      if (Math.random() < 0.7) vsDirt(R.x + rnd(-90, 90) * S * 0.6, R.gy - 30 * S * (1 - k), 1, 0, 0.35);   // (sand sliding off its back)
+      if (b.t <= 0) hbSet(b, 'surfaced', VS.surfaced); break; }
     case 'surfaced': want.sink = 0.45; tailKey = 'buried'; if (b.t <= 0) { hbSet(b, 'digout', VS.digout); humVoice('vs_click2'); } break;
-    case 'digout': { const k = humK(b); want.sink = 0.45 * (1 - k); tailKey = 'raised'; if (b.t <= 0) decide(); break; }
+    case 'digout': { const k = humK(b); want.sink = 0.45 * (1 - k); tailKey = 'raised'; want.rear = 0.15 * Math.sin(k * Math.PI);
+      cam.shake = Math.max(cam.shake, 1.2);
+      if (Math.random() < 0.6) vsDirt(R.x + rnd(-90, 90) * S * 0.6, R.gy - 4, 1, -f, 0.6);   // (it climbs out, the legs kicking free)
+      if (b.t <= 0) decide(); break; }
     // ---- STAGE THREE: THE FURY ----
     case 'fury1warn': case 'fury2warn': case 'fury3warn': {
       // each wind-up tracks then locks; the third rises highest and sways widest — the one that sticks
@@ -368,7 +412,7 @@ HB_STEP.venomspire = function (b, dt, pure) {
   for (const k in want) P[k] += (want[k] - P[k]) * ek;
   R.vx = vx;
   R.x = clamp(R.x + vx * dt, L0, R0);
-  if (!H.hidden) humGaitStep(R, dt, { stepT: Math.abs(vx) > 300 ? 0.07 : 0.12, lift: 10, onPlant: () => { if (Math.random() < 0.25) humVoice('vs_step'); } });
+  if (!H.hidden) humGaitStep(R, dt, { wave: 0.3, stepT: Math.abs(vx) > 300 ? 0.07 : 0.12, lift: 10, onPlant: () => { if (Math.random() < 0.25) humVoice('vs_step'); } });
   H.openNow = vsOpenNow(b);
   // (lunging into the stab its body is no wall to her: it must never shove her back onto the point it locked)
   H.noWall = b.st === 'tailstab';
@@ -388,7 +432,7 @@ HUM_DRAW.venomspire = function (c, b) {
   if (H.rip) {
     const gy = humGroundY(H.rip.x);
     c.save(); c.fillStyle = 'rgba(176,146,104,0.9)';
-    c.beginPath(); c.ellipse(H.rip.x, gy + 2, 46, 9 + Math.sin((G.time || 0) * 14) * 2, 0, Math.PI, 0); c.fill(); c.restore();
+    c.beginPath(); c.ellipse(H.rip.x, gy + 2, 46, 9 + Math.sin(simNow() * 14) * 2, 0, Math.PI, 0); c.fill(); c.restore();
   }
   if (st === 'emergewarn') {
     const k = humK(b), gy = humGroundY(H.emX);
@@ -453,7 +497,8 @@ HUM_DRAW.venomspire = function (c, b) {
     c.fillStyle = 'rgba(16,10,8,0.95)';
     c.beginPath(); c.arc(hd[0] + dirX * 6 * S, hd[1] - 11 * S, 3.2 * S, 0, Math.PI * 2); c.arc(hd[0] + dirX * 13 * S, hd[1] - 9 * S, 2.4 * S, 0, Math.PI * 2); c.fill();
     // the Eye looks out through its median eyes - none once it is purified (infEyeClass)
-    if (typeof infEyeMark === 'function') infEyeMark(c, hd[0] + dirX * 6 * S, hd[1] - 11 * S, b, 'eye');
+    if (H.hidden || st === 'burrowwarn' || hd[1] - 11 * S > humGroundY(hd[0], R.gy) - 4) vsEyeUnder(b);
+    else { H.eyeUnder = 0; if (typeof infEyeMark === 'function') infEyeMark(c, hd[0] + dirX * 6 * S, hd[1] - 11 * S, b, 'eye'); }
   })]);
   // THE PINCERS: big armoured pedipalps held forward and open — shoulder, arm, forearm, the chela's palm and
   // its two fingers (the moving one opens with P.claw)
@@ -649,7 +694,10 @@ function vsDrawArt(c, b, art, subdued, pureK) {
   items.push([1, () => {
     vsPlate(c, head, head.A.w / 2, head.A.h / 2, hp[0], hp[1], rearA, hk, wk, flip, V(0));
     const ev = head.A.violet;
-    if (ev && typeof infEyeMark === 'function') {
+    // (from the first stroke of the dig the head is going under: its eye lays no thread down into the sand)
+    if (ev && (st === 'burrowwarn' || hp[1] + (ev[1] - head.A.h / 2) * hk > humGroundY(hp[0], R.gy) - 4)) vsEyeUnder(b);
+    else if (ev && typeof infEyeMark === 'function') {
+      H.eyeUnder = 0;
       c.save(); c.translate(hp[0], hp[1]); c.rotate(rearA); c.scale(hk * wk * flip, hk);
       infEyeMark(c, ev[0] - head.A.w / 2, ev[1] - head.A.h / 2, b, 'eye'); c.restore();
     }
@@ -663,6 +711,12 @@ function vsDrawArt(c, b, art, subdued, pureK) {
     const hip0 = humProject(R, L.hx, L.hy, L.hz), hip = [hip0[0], hip0[1] + sinkPx - Math.max(0, L.hx + 40 * S) * rear * 0.55];
     let foot = humFootScreen(L);
     if (sinkPx > 40) foot = [foot[0], foot[1] + Math.min(60, sinkPx - 40)];
+    // DIGGING, the first three pairs RAKE: each foot scratches back through the sand and lifts on the return,
+    // out of step with its neighbours (the hind pair stays braced)
+    if (st === 'burrowwarn' && L.i <= 2) {
+      const ph = simNow() * 21 + L.i * 1.9 + (L.hz > 0 ? 0 : 1.1);
+      foot = [foot[0] + Math.sin(ph) * 13 * g / 0.27 * dirX, foot[1] - Math.max(0, Math.cos(ph)) * 9 * g / 0.27];
+    }
     const ank = [foot[0], foot[1] - footUp];
     const knee = humKnee(hip[0], hip[1], ank[0], ank[1], l1, l2, 1);
     const far = hip0[2] < 0, outv = [(knee[0] - R.x) * 0.3, -1];
@@ -687,7 +741,9 @@ function vsDrawArt(c, b, art, subdued, pureK) {
     const armL = Math.hypot(w0[0] - s0[0], w0[1] - s0[1]), aRest = Math.atan2(w0[1] - s0[1], w0[0] - s0[0]), pRest = Math.atan2(t0[1] - w0[1], t0[0] - w0[0]);
     const up = P.clawUp, reach = P.reach, swp = P.sweep * (near ? 1 : 0.2);
     const sw1 = swp < 0 ? 0.53 * swp : -0.5 * swp, sw2 = swp < 0 ? -0.73 * swp : -0.27 * swp;
-    const d1 = up * 1.25 - reach * 0.35 + sw1, d2 = -up * 0.2 - reach * 0.4 + sw2;
+    // AT REST THE TWO CLAWS FEEL THE AIR, each on its own beat (never the two as one machine)
+    const tt = simNow(), calm = /^(walk|idle)$/.test(st) ? 1 : 0, beat = near ? 0 : 2.1;
+    const d1 = up * 1.25 - reach * 0.35 + sw1 + calm * Math.sin(tt * 1.6 + beat) * 0.09, d2 = -up * 0.2 - reach * 0.4 + sw2 + calm * Math.sin(tt * 2.2 + beat) * 0.06;
     const half = armL / 2 / Math.cos(0.14);
     const sh = BW(s0[0], s0[1]);
     const ua = aRest + 0.14 + d1, fa = aRest - 0.14 + d1 + d2;
@@ -695,7 +751,9 @@ function vsDrawArt(c, b, art, subdued, pureK) {
     const wr = [el[0] + Math.cos(fa) * half * dirX * wk, el[1] - Math.sin(fa) * half];
     const pa = pRest + d1 + d2 + (reach > 0.5 ? -0.2 : 0);
     const tip = [wr[0] + Math.cos(pa) * 60 * dirX * wk, wr[1] - Math.sin(pa) * 60];
-    const open = 0.06 + P.claw * 0.5, tv = V(!near, { tell: P.tell * 0.95 });
+    // (the far claw opens and closes on its own beat, most of a half-cycle off the near one's)
+    const clawK = near ? P.claw : P.claw * (1 - calm) + calm * (0.4 + 0.3 * Math.sin(tt * 2.3 + 2.6));
+    const open = 0.06 + Math.max(0, Math.min(1, clawK)) * 0.5, tv = V(!near, { tell: P.tell * 0.95 });
     return () => {
       // (the rods at the plate's thickness, not its length: each overlaps into the next ball, as his arm is one
       // heavy limb between two great joints)

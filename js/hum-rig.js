@@ -105,6 +105,7 @@ function humGaitStep(R, dt, opts) {
     if (L.fx == null || opts.snap) { L.fx = home[0]; L.fz = home[1]; L.fy = surf(L.fx, R.gy); L.k = 1; continue; }
     if (L.k < 1) {
       L.k = Math.min(1, L.k + dt / (opts.stepT || R.stepT));
+      if (L.k <= 0) continue;          // (waiting its turn in the wave: still planted)
       const e = L.k * L.k * (3 - 2 * L.k);
       L.fx = L.sx0 + (L.tx - L.sx0) * e; L.fz = L.sz0 + (L.tz - L.sz0) * e;
       const gy = surf(L.fx, R.gy);
@@ -115,7 +116,10 @@ function humGaitStep(R, dt, opts) {
     const d = Math.hypot(home[0] - L.fx, (home[1] - L.fz) * 0.6);
     if (d > R.stride * 0.5 && (stepping == null || stepping === L.group) && (R.turnG === L.group || stepping === L.group || d > R.stride * 1.1)) {
       stepping = L.group;
-      L.k = 0; L.sx0 = L.fx; L.sz0 = L.fz; L.sy0 = L.fy;
+      // THE WAVE (opts.wave, the scorpion's): within a set the legs do not lift as one — the hind leg goes
+      // first and the step ripples forward to the front, as an arachnid's alternating tetrapod walks
+      // (a leg's L.i: 0 the front pair .. 3 the hind)
+      L.k = opts.wave ? -opts.wave * (3 - (L.i || 0)) : 0; L.sx0 = L.fx; L.sz0 = L.fz; L.sy0 = L.fy;
       const dir = Math.sign(home[0] - L.fx) || 0;
       L.tx = home[0] + dir * R.stride * 0.3; L.tz = home[1];
     }

@@ -232,7 +232,7 @@ function webStrand(c, x1, y1, x2, y2, sag, q, t, alpha) {
 }
 function drawWebThreads(c) {
   if (!G.webs || !G.webs.length) return;
-  const t = (typeof G.time === 'number' ? G.time : performance.now() / 1000);
+  const t = simNow();
   c.save();
   for (const w of G.webs) {
     if (w.kind !== 'thread') continue;
@@ -254,7 +254,7 @@ function drawWebThreads(c) {
 }
 function drawWebFloors(c) {
   if (!G.webs || !G.webs.length) return;
-  const t = (typeof G.time === 'number' ? G.time : performance.now() / 1000), H = G.webHold;
+  const t = simNow(), H = G.webHold;
   c.save();
   for (const w of G.webs) {
     if (w.kind !== 'floor') continue;

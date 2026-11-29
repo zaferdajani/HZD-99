@@ -172,7 +172,7 @@ HB_STEP.widowloom = function (b, dt, pure) {
           drop: over ? 3.2 : 0.6,
           string: H.threads.length < WD.threadsMax ? 1.5 : 0,
           lay: H.sheets.length < WD.sheetsMax ? 1.3 : 0,
-          descend: p2 && (G.time || 0) > (H.boutEnd || 0) + 3 ? 2.2 : 0,
+          descend: p2 && simNow() > (H.boutEnd || 0) + 3 ? 2.2 : 0,
         };
         const mv = hbDraw(b, deck);
         if (mv === 'drop') { wdLine(b, R.x); hbSet(b, 'dropwarn', WD.dropWarn); }
@@ -242,7 +242,7 @@ HB_STEP.widowloom = function (b, dt, pure) {
       R.swing = (R.swing || 0) * Math.max(0, 1 - dt * 3);
       const roof = humRoofY(R.bx) + 46 * S;
       R.by = Math.max(roof, R.by - WD.climb * dt);
-      if (R.by <= roof + 1) { if (H.line) { webClear(w => w === H.line); H.line = null; } wdToRoof(b); H.boutEnd = G.time || 0; decide(); }
+      if (R.by <= roof + 1) { if (H.line) { webClear(w => w === H.line); H.line = null; } wdToRoof(b); H.boutEnd = simNow(); decide(); }
       break;
     }
     case 'fall': {
@@ -253,7 +253,7 @@ HB_STEP.widowloom = function (b, dt, pure) {
       break;
     }
     case 'winded': want.curl = 1; if (b.t <= 0) { hbSet(b, 'right', WD.right); } break;
-    case 'right': if (b.t <= 0) { wdLand(b); if (p2) { H.boutEnd = (G.time || 0) + rnd(WD.bout[0], WD.bout[1]); decide(); } else hbSet(b, 'lineup', WD.lineUp); } break;
+    case 'right': if (b.t <= 0) { wdLand(b); if (p2) { H.boutEnd = simNow() + rnd(WD.bout[0], WD.bout[1]); decide(); } else hbSet(b, 'lineup', WD.lineUp); } break;
     case 'lineup': {
       // a line shot up to the roof, and she climbs it
       want.spin = 1;
@@ -313,7 +313,7 @@ HB_STEP.widowloom = function (b, dt, pure) {
       const k = humK(b), to = wdFloorY(R.bx) - 46 * S;
       R.by = R.hangFrom + (to - R.hangFrom) * k;
       if (H.line) H.line.y2 = R.by - 30 * S;
-      if (b.t <= 0) { if (H.line) { webClear(w => w === H.line); H.line = null; } wdLand(b); H.boutEnd = (G.time || 0) + rnd(WD.bout[0], WD.bout[1]); decide(); }
+      if (b.t <= 0) { if (H.line) { webClear(w => w === H.line); H.line = null; } wdLand(b); H.boutEnd = simNow() + rnd(WD.bout[0], WD.bout[1]); decide(); }
       break;
     }
     case 'prowl': {
@@ -323,7 +323,7 @@ HB_STEP.widowloom = function (b, dt, pure) {
       const goal = her.px - f * 170, d = goal - R.x;
       if (Math.abs(d) > 20) vx = Math.sign(d) * WD.floorWalk;
       if (b.t <= 0) {
-        if ((G.time || 0) > H.boutEnd) { hbSet(b, 'lineup', WD.lineUp); break; }
+        if (simNow() > H.boutEnd) { hbSet(b, 'lineup', WD.lineUp); break; }
         const deck = { stab: her.ad < 260 ? 2.6 : 0.6, bite: her.ad < 170 ? 1.8 : 0.4, lay: H.sheets.length < WD.sheetsMax ? 0.8 : 0 };
         const mv = hbDraw(b, deck);
         if (mv === 'stab') hbSet(b, 'stabwarn', WD.stabWarn);
@@ -450,7 +450,7 @@ HUM_DRAW.widowloom = function (c, b) {
     // toward the thread; on her back, turned over
     const hangs = R.mode === 'hang' || R.mode === 'drop' || st === 'descend';
     const rot = onBack ? Math.PI : hangs ? (Math.PI / 2) * dirX + (R.swing || 0) * 0.004 : 0;
-    const t = (G.time || 0);
+    const t = simNow();
     const curl = clamp(P.curl, 0, 1), fold = onBack ? 0.55 + 0.25 * Math.max(0, Math.sin(t * 9)) : 0.25 * curl;
     // the legs radiate from the cephalothorax to both sides of the body axis: front pairs reach toward
     // the head, hind pairs back toward the abdomen; folded, they draw in over the belly
