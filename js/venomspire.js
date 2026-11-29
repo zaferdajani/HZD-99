@@ -777,6 +777,7 @@ function vsDrawArt(c, b, art, subdued, pureK) {
   const NB = 7, Lb = PL.back.len * g, Fx = bc0[0] + Lb / 2, Hd = PL.back.h * g, tilt = Math.tan(PL.back.tilt * Math.PI / 180);
   const spine = (u) => { const lx = Fx - u * Lb; return BW(lx, bc0[1] + (lx - bc0[0]) * tilt + VS_ARCH.hump * S * 4 * u * (1 - u)); };
   H.artSpine = { Fx, Lb };   // (the hips ride the same hump: vsHumpAt)
+  H.artSpinePts = [0, 0.25, 0.5, 0.75, 1].map(spine);   // (read by tests/venomspire-art.cjs K)
   items.push([0, () => {
     const W = back.A.w, sw = W / NB;
     for (let i = 0; i < NB; i++) {

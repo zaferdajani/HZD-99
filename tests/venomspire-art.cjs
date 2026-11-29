@@ -17,6 +17,9 @@
 //      silhouette and the plate's (assets/source/hum/gpt/venomspire_plate.png, keyed) are fitted to one box and
 //      overlap by 0.62 or more, and are the same shape of box (long and low, not a tall curl); the first assembly
 //      measured 0.45 and 1.72 against the plate's 2.79 — its BODY, below the top of its back: the tail is J
+//   K  ITS BODY IS CURVED (2026-11-29: "your error is that the body is not curved and so strait !"): its back is
+//      laid as its seven bands along a spine that humps over the middle and, arched, rises into the tail's root;
+//      I measures the plate's placements with that curve flattened
 //   J  ITS TAIL AS HE DESCRIBED IT (2026-11-29, of the plate's tail: "It's oval instead of rounded bend ... more
 //      of a round thing, lifted upward, elegant", "the base of the tail is wider ... until it reaches the venom
 //      gland", "we can stretch the tail further to the front, as these connectors hide metallic thread"): at
@@ -136,6 +139,16 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
     {
       // (standing: she is where it wants her, so it holds still and its feet settle home)
       H.R.yaw = Math.PI; player.x = H.R.x - 250 - player.w / 2; hbSet(b, 'idle', 99); step(120); b.t = 99; player.x = H.R.x - 250 - player.w / 2; step(60);
+      // K first, as it stands: THE BODY IS CURVED (owner: "your error is that the body is not curved and so strait !")
+      // — at rest the back humps above the chord from its front to its root; arched (the strike's warning) its
+      // root rises well above its front
+      { const cv0 = document.createElement('canvas'); cv0.width = 1000; cv0.height = 600; const c0 = cv0.getContext('2d');
+        c0.translate(500 - H.R.x, 500 - H.R.gy); b.draw(c0); const P0 = H.artSpinePts;
+        const hump = (P0[0][1] + P0[4][1]) / 2 - P0[2][1];
+        const a0 = H.arch; H.arch = 0.8; b.draw(c0); const P1 = H.artSpinePts; H.arch = a0;
+        out.K = { hump: +hump.toFixed(1), rise: +(P1[0][1] - P1[4][1]).toFixed(1), bodyH: +(VS_PLATE.back.h * VS_PLATE.g * VS.S / 1.8).toFixed(1) }; }
+      // ...then I against his plate, the body laid FLAT (no hump, no arch): every part placed where his plate has it
+      const hump0 = VS_ARCH.hump, arch0 = H.arch; VS_ARCH.hump = 0; H.arch = 0;
       const N = [240, 90];
       const norm = (d, Wd, Hd, keep) => { let x0 = Wd, y0 = Hd, x1 = 0, y1 = 0; for (let y = 0; y < Hd; y++) for (let x = 0; x < Wd; x++) if (keep(d, (y * Wd + x) * 4)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
         const m = new Uint8Array(N[0] * N[1]); for (let j = 0; j < N[1]; j++) for (let i = 0; i < N[0]; i++) { const x = Math.round(x0 + (i + 0.5) / N[0] * (x1 - x0)), y = Math.round(y0 + (j + 0.5) / N[1] * (y1 - y0)); m[j * N[0] + i] = keep(d, (y * Wd + x) * 4) ? 1 : 0; } return { m, aspect: (x1 - x0) / Math.max(1, y1 - y0) }; };
@@ -153,6 +166,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
       const Gm = norm(c.getImageData(0, 0, 1000, 600).data, 1000, 600, (d, i) => (i / 4 / 1000) >= cutG && d[i + 3] > 100);
       let I = 0, U = 0; for (let k = 0; k < Pm.m.length; k++) { if (Pm.m[k] || Gm.m[k]) U++; if (Pm.m[k] && Gm.m[k]) I++; }
       out.I = { iou: +(I / U).toFixed(3), aspect: +Gm.aspect.toFixed(2), plate: +Pm.aspect.toFixed(2) };
+      VS_ARCH.hump = hump0; H.arch = arch0;
       // J: the tail at rest, as he described it — one ROUND arc (every joint turns it by the same angle),
       // lifted over the back (its bulb high above the body), tapering from a wide root, strung out on its cable
       const T = H.tail.map(a => a * 180 / Math.PI), turns = T.slice(1, -1).map((a, i) => T[i] - a);
@@ -162,9 +176,10 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
     }
     return out;
   }, plateB64);
-  const want = { head: 1, back: 1, tail_link: 6, telson: 1, claw_upper_arm: 2, claw_forearm: 2, claw_palm: 2, claw_upper_jaw: 2, claw_lower_jaw: 2, leg_upper: 8, leg_lower: 8, foot: 8 };
+  const want = { head: 1, back: 7, tail_link: 6, telson: 1, claw_upper_arm: 2, claw_forearm: 2, claw_palm: 2, claw_upper_jaw: 2, claw_lower_jaw: 2, leg_upper: 8, leg_lower: 8, foot: 8 };
   check('A  every plate is on disk and registered', missing.length === 0 && Object.keys(rig.parts).every(p => pre.registered.includes('vs_' + p)), { missing, registered: pre.registered.length });
-  check('   ...and the scorpion is drawn FROM them: 43 placed (head, back, six links + telson, 2 claws x 5, 8 legs x 3)', R.A.art && Object.keys(want).every(p => R.A.cnt[p] === want[p]) && R.A.total === 43, R.A);
+  // (the back is laid as its seven painted bands along the curved spine: one plate, seven placements)
+  check('   ...and the scorpion is drawn FROM them: 43 placed (head, back as its 7 bands, six links + telson, 2 claws x 5, 8 legs x 3)', R.A.art && Object.keys(want).every(p => R.A.cnt[p] === want[p]) && R.A.total === 49, R.A);
   check('B  what looks sharp cuts: the drawn stinger point IS the stab\'s strike point (<= 2 px), wind-up, stab and stuck', R.B.frames > 30 && R.B.worst <= 2 && R.B.states.tailstab && R.B.states.stuck, { worst: +R.B.worst.toFixed(2), frames: R.B.frames, states: R.B.states });
   check('   ...and there is ink at that point in every frame', R.B.ink === R.B.frames, { inked: R.B.ink, of: R.B.frames });
   check('C  its feet stand on the ground: under each near planted foot the lowest ink is the floor (+-5 px)', R.C.worst <= 5 && R.C.per.length >= 2, R.C);
@@ -178,6 +193,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('F  stuck, the tail\'s base link goes the pale membrane (the weak point shows); walking it is plated', R.F.stuck - R.F.walk >= 25, R.F);
   check('G  purified, the violet lights go out', R.G.before > 200 && R.G.after < R.G.before * 0.05, R.G);
   check('I  it looks like his plate: at rest its body\'s silhouette and the plate\'s overlap >= 0.62, the same long low box (aspect within 15%)', R.I.iou >= 0.62 && Math.abs(R.I.aspect / R.I.plate - 1) <= 0.15, R.I);
+  check('K  its body is curved: at rest the back humps over its middle, arched its root rises into the tail', R.K && R.K.hump >= 0.15 * R.K.bodyH && R.K.rise >= 0.5 * R.K.bodyH, R.K);
   check('J  its tail at rest is one round arc lifted over its back, tapering from a wide root, strung out on its cable', R.J.spread <= 6 && R.J.turns.every(t => t > 15) && R.J.lift >= 2.2 && R.J.taper.every((w, i) => !i || w < R.J.taper[i - 1]) && R.J.K > 1.2, R.J);
   check('H  before the plates land the stand-in draws: never a gap', pre.ink > 5000 && !pre.threw, { ink: pre.ink, threw: pre.threw });
   check('   no page errors', errs.length === 0, errs.slice(0, 3));
