@@ -29,9 +29,9 @@ something he has ALREADY corrected, in his words, and how often.
 | 3× | **Few words to read — and a picture or film only at the key moments, never one per line** | "minimize all the text that we see" · "When I say pics I meant generated comics" · "Certain key moments require videos or images" | `text-budget` `campaign-ch1` |
 | 3× | **Do the whole job, and show it as it is: motion as a clip, never a sheet of stills; never recite what is left** | "You are not a kid that I need to keep monitoring." · "a series of duplicate images?" | no harness — check your report before sending it |
 | 3× | **A kingdom is played, not walked through** — two mini-bosses that each give a piece and speak of its agent, its agent right before its sage; the six sages stay | "There is no game in the second kingdom" · "we do not change sages, but we add other bosses" · "It should be right before Nilfang" | `ch2-road` `story-order` `mirejaw` `boss-ladder` |
+| 3× | **Turning the phone brings the game up, plays smooth (low by default), every ✕ closes** — on a phone, upright first | "User stuck on rotate with nothing" · "Standard resolution should be low" · "Can't close" | `rotate` `qual-default` `menu-close` |
 | 2× | **Nothing opens or buys by surprise** | "And it happened again... suddenly the window opened" | `shop-ask` |
 | 2× | **Lives are hard to get: one for each sage, one dear spare at Ratchet** | "extra lives should be only rewarded when you defeat a sage" · "Lives should not be easy to obtain" | `lives` |
-| 2× | **Turning the phone always brings the game up, and it plays smooth (low by default)** — test it on a phone, upright first | "User stuck on rotate with nothing" · "Standard resolution should be low" | `rotate` `qual-default` |
 | 1× | **The verb is PURIFY, never free; the robed ones are AGENTS, never sages** | "it should be purifying, not freeing" · "this is not a sage" | `pure-gift` `panels` |
 | 1× | **What looks sharp cuts: the hit is the drawn shape, coming and going** | "his flying horn is not hurting me when toutching them" | `gravehorn` `sharp` |
 

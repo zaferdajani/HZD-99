@@ -4008,6 +4008,15 @@ function updatePause() {
   if (inP('DOWN')) { G.pauseIdx = (G.pauseIdx + 1) % n; G.pauseConfirm = null; sfx('ui'); }
   if (inP('UP')) { G.pauseIdx = (G.pauseIdx + n - 1) % n; G.pauseConfirm = null; sfx('ui'); }
   if (inP('PAUSE')) { G.pauseConfirm = null; G.state = 'PLAY'; return; }
+  // BACK CLOSES IT TOO (owner, 2026-11-29, on a phone: "Can't close"). The
+  // round ✕ a phone shows over every menu presses BACK, and this was the one
+  // screen that answered only PAUSE — Esc is both on a keyboard, so it never
+  // showed at a desk. A waiting Restart/Quit confirm is cancelled first.
+  if (inP('BACK')) {
+    if (G.pauseConfirm) { G.pauseConfirm = null; sfx('ui'); return; }
+    if (typeof cmClose === 'function') cmClose(); else G.state = 'PLAY';
+    return;
+  }
   // in two columns, LEFT/RIGHT on a plain row crosses to the other column (a
   // dial row keeps them for its value)
   const cur0 = pm[G.pauseIdx] || pm[0];

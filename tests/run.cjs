@@ -288,6 +288,7 @@ const SUITE = [
   ['climbout',  'every floor she can land on she can leave, and every gate names its power'],
   ['cover',     'the platform she is standing on stops a shot, from either side'],
   ['tap',       'tap where a thing is drawn and that thing happens'],
+  ['menu-close', 'the phone\'s ✕ closes every menu screen — the System page too'],
   ['textreveal','words typed at a reading pace, paged, read before they turn, one overlay at a time'],
   ['text-rules', 'cards pause combat; one tap/press never reveals and dismisses; numbers stay immediate; five languages at phone width'],
   ['servo-presence', 'Old Servo stood beside, not inside: prompt before contact, talk stand-off, grounded, whole arc on desktop and phone'],
