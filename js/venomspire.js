@@ -108,10 +108,14 @@ const VS_TAPER = [1.32, 1.18, 1.06, 0.95, 0.86, 0.79];
 // (stilting, as real scorpions stand to strike) — so body and tail read as one curve. H.arch, 0..1, eased
 // toward the tail's pose (and full for the strike); it lifts the tail's root in the sim itself (vsTailPts),
 // so the hits stay where the drawing is.
-const VS_ARCH = { lift: 38, from: 10, to: -96, pose: { rest: 0.1, raised: 0.7, high: 0.8, cocked: 0.6, low: 0.2, yank: 0.6, buried: 0 } };
+const VS_ARCH = { lift: 46, hump: 11, from: 34, to: -96, pose: { rest: 0.35, raised: 0.7, high: 0.8, cocked: 0.6, low: 0.2, yank: 0.6, buried: 0 } };
+// the back's hump at lx (the hips are carried up with it, so the legs stay under the curved body)
+function vsHumpAt(b, lx) { const A = b.hum.artSpine; if (!A) return 0; const u = clamp((A.Fx - lx) / A.Lb, 0, 1); return VS_ARCH.hump * VS.S * 4 * u * (1 - u); }
 function vsArchLift(b, lx) {   // body units * S: how far the body at lx is lifted by the arch
   const S = VS.S, A = VS_ARCH, k = clamp((A.from * S - lx) / ((A.from - A.to) * S), 0, 1);
-  return k * (b.hum.arch || 0) * A.lift * S;
+  // (k squared: the lift grows smoothly from the front and steepest at the root, so the back CURVES up into the
+  //  tail instead of tilting as a plank — owner: "your error is that the body is not curved and so strait !")
+  return k * k * (b.hum.arch || 0) * A.lift * S;
 }
 // THE STINGER IS BIG (owner: "the stinger is huge ... from the side looking bigger than the heights of the
 // body ... The bigger the stinger, the more dangerous the scorpion is"): the bulb is drawn this many times
@@ -707,6 +711,15 @@ function vsBone(c, o, ax, ay, bx, by, k, up, v, sub, reach, thick) {
   if (sub) sub(s);
   c.restore();
 }
+// a vertical band of a plate (source x sx, width sw) into a rectangle, every baked variant with it
+function vsBlitPart(c, o, sx, sw, dx, dy, dw, dh, v) {
+  v = v || {}; const H = o.im.naturalHeight || o.im.height;
+  const one = (im, a) => { if (a != null) c.globalAlpha = Math.min(1, a); c.drawImage(im, sx, 0, sw, H, dx, dy, dw, dh); c.globalAlpha = 1; };
+  one(v.far ? o.far : o.im);
+  if (v.pure > 0) one(o.pure, v.pure);
+  if (v.bare > 0) one(o.bare, v.bare);
+  if (v.tell > 0.02) one(o.tell, v.tell);
+}
 function vsBlit(c, o, x, y, v) {
   v = v || {};
   c.drawImage(v.far ? o.far : o.im, x, y);
@@ -746,8 +759,6 @@ function vsDrawArt(c, b, art, subdued, pureK) {
   const sinkPx = P.sink * 70 * S + subdued * 12, rear = P.rear;
   const BW = (lx, ly) => { const lift = Math.max(0, lx + 40 * S) * rear * 0.55 + vsArchLift(b, lx); return [R.x + lx * wk * dirX, R.gy - R.lift - ly - lift + sinkPx]; };
   const rearA = -Math.atan(rear * 0.55) * dirX;         // rearing, the body pitches up about its hind legs
-  // arching, its back end rises into the tail (vsArchLift): the back plate tips up toward the tail's root
-  const archA = Math.atan((H.arch || 0) * VS_ARCH.lift / (VS_ARCH.from - VS_ARCH.to)) * dirX;
   const items = [], V = (far, extra) => Object.assign({ far: far ? 1 : 0, pure: pureK }, extra || {});
   const len = (o) => Math.hypot(o.A.end[0] - o.A.ball[0], o.A.end[1] - o.A.ball[1]);
   // HALF IN THE SAND (the burrow, surfaced): what is under the floor is not drawn — the sand closes over it
@@ -759,10 +770,22 @@ function vsDrawArt(c, b, art, subdued, pureK) {
   // THE BACK: the closed seven-band body, stretched along to the plate's length (the kit's own words: its parts
   // are "resized to approximate reference proportions")
   const back = art.back, bc0 = vsPP(PL.back.c[0], PL.back.c[1]), bc = BW(bc0[0], bc0[1]);
-  const bsx = PL.back.len * g / back.A.w, bsy = PL.back.h * g / back.A.h;
-  // (his body is a wedge, highest over the front legs: its top falls 4.5 degrees toward the tail)
-  const wedge = -PL.back.tilt * Math.PI / 180 * dirX;
-  items.push([0, () => { c.save(); c.translate(bc[0], bc[1]); c.rotate(rearA + wedge + archA); c.scale(bsx * wk * flip, bsy); vsBlit(c, back, -back.A.w / 2, -back.A.h / 2, V(0)); c.restore(); }]);
+  // THE BODY IS CURVED (owner, 2026-11-29: "your error is that the body is not curved and so strait !"): the back
+  // plate is laid as its seven painted bands along a SPINE — the plate's wedge (the top falling toward the tail),
+  // a gentle hump over the middle, and the arch (vsArchLift) curving the rear up into the tail's root, which the
+  // sim's tail root, the hips and the head all follow through BW — each band turned to the spine where it lies
+  const NB = 7, Lb = PL.back.len * g, Fx = bc0[0] + Lb / 2, Hd = PL.back.h * g, tilt = Math.tan(PL.back.tilt * Math.PI / 180);
+  const spine = (u) => { const lx = Fx - u * Lb; return BW(lx, bc0[1] + (lx - bc0[0]) * tilt + VS_ARCH.hump * S * 4 * u * (1 - u)); };
+  H.artSpine = { Fx, Lb };   // (the hips ride the same hump: vsHumpAt)
+  items.push([0, () => {
+    const W = back.A.w, sw = W / NB;
+    for (let i = 0; i < NB; i++) {
+      const p0 = spine(i / NB), p1 = spine((i + 1) / NB), L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), ov = 0.06;
+      c.save(); c.translate(p0[0], p0[1]); c.rotate(Math.atan2(p1[1] - p0[1], p1[0] - p0[0])); if (dirX > 0) c.scale(1, -1);
+      vsBlitPart(c, back, Math.max(0, i * sw - sw * ov / 2), Math.min(sw * (1 + ov), W - Math.max(0, i * sw - sw * ov / 2)), -L * ov / 2, -Hd / 2, L * (1 + ov), Hd, V(0));
+      c.restore();
+    }
+  }]);
   // THE HEAD, in front of the body's front, the eyes looking out
   const head = art.head, hc0 = vsPP(PL.head.c[0], PL.head.c[1]), hp = BW(hc0[0], hc0[1]), hk = PL.head.w * g / head.A.w;
   items.push([1, () => {
@@ -782,7 +805,7 @@ function vsDrawArt(c, b, art, subdued, pureK) {
   const l1 = PL.leg.up * g, l2 = PL.leg.low * g, KU = l1 / len(LU), KF = PL.leg.footW * g / FT.A.w;
   const footUp = (FT.A.sole - FT.A.ankle[1]) * KF;
   R.legs.forEach((L, li) => {
-    const hip0 = humProject(R, L.hx, L.hy, L.hz), hip = [hip0[0], hip0[1] + sinkPx - Math.max(0, L.hx + 40 * S) * rear * 0.55 - vsArchLift(b, L.hx)];
+    const hip0 = humProject(R, L.hx, L.hy, L.hz), hip = [hip0[0], hip0[1] + sinkPx - Math.max(0, L.hx + 40 * S) * rear * 0.55 - vsArchLift(b, L.hx) - vsHumpAt(b, L.hx)];
     let foot = humFootScreen(L);
     if (sinkPx > 40) foot = [foot[0], foot[1] + Math.min(60, sinkPx - 40)];
     // DIGGING, the first three pairs RAKE: each foot scratches back through the sand and lifts on the return,
