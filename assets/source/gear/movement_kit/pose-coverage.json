@@ -1,0 +1,361 @@
+{
+  "scope": "Source-derived coverage checklist, not a calibrated frame-anchor file",
+  "source_media_blob": "167ee37043f0921d5c7a602273a7531e76bc804a",
+  "source_move_test_blob": "8dfd36ae22e164b5cdae77bfd9345391a765a42e",
+  "frames": [
+    {
+      "family": "turn",
+      "key": "heroYawBare",
+      "source": "assets/characters/hzd_8yaw_bare.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "turn",
+      "key": "heroDeparture",
+      "source": "assets/characters/hero/swing/departure.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "turn",
+      "key": "transSkid",
+      "source": "assets/characters/hero/trans_skid.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "locomotion",
+      "key": "hzdIdle",
+      "source": "assets/characters/hero/idle.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "locomotion",
+      "key": "heroFidget",
+      "source": "assets/characters/hero/fidget.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "locomotion",
+      "key": "heroImpatient",
+      "source": "assets/characters/hero/impatient.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "locomotion",
+      "key": "gaitWalk",
+      "source": "assets/characters/hero/gait/walk.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "locomotion",
+      "key": "gaitRun",
+      "source": "assets/characters/hero/gait/run.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "locomotion",
+      "key": "heroBackA",
+      "source": "assets/characters/hero/backwalk_a.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "locomotion",
+      "key": "heroBackB",
+      "source": "assets/characters/hero/backwalk_b.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "locomotion",
+      "key": "heroBareBackA",
+      "source": "assets/characters/hero/bare_bwalk_a.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "locomotion",
+      "key": "heroBareBackB",
+      "source": "assets/characters/hero/bare_bwalk_b.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "air",
+      "key": "transTakeoff",
+      "source": "assets/characters/hero/trans_takeoff.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "air",
+      "key": "transAir",
+      "source": "assets/characters/hero/trans_air.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "air",
+      "key": "transLand",
+      "source": "assets/characters/hero/trans_land.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "air",
+      "key": "transDash",
+      "source": "assets/characters/hero/trans_dash.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "air",
+      "key": "transWall",
+      "source": "assets/characters/hero/trans_wall.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingClaw1",
+      "source": "assets/characters/hero/swing/claw_1.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingClawJab",
+      "source": "assets/characters/hero/swing/claw_jab.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingClawCharge",
+      "source": "assets/characters/hero/swing/claw_charge.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingClawChargeAlt",
+      "source": "assets/characters/hero/swing/claw_charge_alt.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingUppercut",
+      "source": "assets/characters/hero/swing/uppercut.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingAir",
+      "source": "assets/characters/hero/swing/air.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingDown",
+      "source": "assets/characters/hero/swing/down.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingDownSingle",
+      "source": "assets/characters/hero/swing/down_single.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingDownDual",
+      "source": "assets/characters/hero/swing/down_dual.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingDownJoined",
+      "source": "assets/characters/hero/swing/down_joined.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingSingle",
+      "source": "assets/characters/hero/swing/single.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingDual",
+      "source": "assets/characters/hero/swing/dual.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingJoined",
+      "source": "assets/characters/hero/swing/joined.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingSingleCharge",
+      "source": "assets/characters/hero/swing/single_charge.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "swingDualCharge",
+      "source": "assets/characters/hero/swing/dual_charge.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "combat",
+      "key": "heroJoinedThrow",
+      "source": "assets/characters/hero/swing/joined_throw.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "reaction",
+      "key": "hzdGuard",
+      "source": "assets/characters/hero/guard.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "reaction",
+      "key": "hzdHurt",
+      "source": "assets/characters/hero/hurt.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "reaction",
+      "key": "hzdHeal",
+      "source": "assets/characters/hero/heal.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "reaction",
+      "key": "hzdDeath",
+      "source": "assets/characters/hero/death.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "reaction",
+      "key": "heroRecharge",
+      "source": "assets/characters/hero/swing/recharge.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "reaction",
+      "key": "heroHeldBare",
+      "source": "assets/characters/hero/held_roll_bare.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "reaction",
+      "key": "heroHeldSingle",
+      "source": "assets/characters/hero/held_roll_single.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "reaction",
+      "key": "heroHeldDual",
+      "source": "assets/characters/hero/held_roll_dual.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "reaction",
+      "key": "heroHeldJoined",
+      "source": "assets/characters/hero/held_roll_joined.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroGateWalk",
+      "source": "assets/characters/hero/gate_walk.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroGateRun",
+      "source": "assets/characters/hero/gate_run.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroGateSingle",
+      "source": "assets/characters/hero/gate_walk_single.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroGateDual",
+      "source": "assets/characters/hero/gate_walk_dual.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroGateJoined",
+      "source": "assets/characters/hero/gate_walk_joined.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroClimbBare",
+      "source": "assets/characters/hero/gate_climb_bare.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroClimbSingle",
+      "source": "assets/characters/hero/gate_climb_single.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroClimbDual",
+      "source": "assets/characters/hero/gate_climb_dual.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroClimbJoined",
+      "source": "assets/characters/hero/gate_climb_joined.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroHatchBare",
+      "source": "assets/characters/hero/hatch_bare.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroHatchSingle",
+      "source": "assets/characters/hero/hatch_single.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroHatchDual",
+      "source": "assets/characters/hero/hatch_dual.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroHatchJoined",
+      "source": "assets/characters/hero/hatch_joined.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroHopBare",
+      "source": "assets/characters/hero/gate_hop_bare.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroHopSingle",
+      "source": "assets/characters/hero/gate_hop_single.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroHopDual",
+      "source": "assets/characters/hero/gate_hop_dual.webp",
+      "fit_status": "not_fitted_in_game"
+    },
+    {
+      "family": "traversal",
+      "key": "heroHopJoined",
+      "source": "assets/characters/hero/gate_hop_joined.webp",
+      "fit_status": "not_fitted_in_game"
+    }
+  ]
+}
