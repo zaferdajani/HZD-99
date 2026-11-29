@@ -117,7 +117,7 @@ function vsArchLift(b, lx) {   // body units * S: how far the body at lx is lift
 // body ... The bigger the stinger, the more dangerous the scorpion is"): the bulb is drawn this many times
 // the body's own height, and the sim's last link (the telson) is this much longer than a tail link, so the
 // bulb hangs from the last link and its point is still the point the stab strikes
-const VS_STING = { height: 1.4, seg: 1.5 };
+const VS_STING = { height: 1.4, seg: 1.0 };
 HUM_INIT.venomspire = function (b) {
   const S = VS.S, R = { x: b.cx(), gy: humGroundY(b.cx(), b.y + b.h), yaw: Math.PI, vx: 0, lift: 0, pitch: 0, legSpan: 50 * S };
   humGaitInit(R, VS_LEGS.map(L => Object.assign({}, L, { hx: L.hx * S, hy: L.hy * S, hz: L.hz * S, reach: L.reach * S, spread: L.spread * S, l1: L.l1 * S, l2: L.l2 * S })), 34 * S);
@@ -462,8 +462,9 @@ HB_STEP.venomspire = function (b, dt, pure) {
   // the pose
   if (tailKey) vsTailTo(b, tailKey, dt, tailRate, sway);
   // the arch: full for the strike, raised a little more while it walks (it moves as one curve too)
-  { const tgt = b.st === 'tailstab' ? 0.6 : Math.min(1, (H.archTo != null ? H.archTo : 0.18) + (Math.abs(vx) > 1 ? 0.12 : 0));
-    H.arch = (H.arch || 0) + (tgt - (H.arch || 0)) * Math.min(1, dt * (b.st === 'tailstab' ? 14 : 5)); }
+  // (the strike's arch is held while the stinger is in the stone and coming out: the root stays where it struck)
+  { const tgt = /^(tailstab|stuck|pull)$/.test(b.st) ? 0.6 : Math.min(1, (H.archTo != null ? H.archTo : 0.18) + (Math.abs(vx) > 1 ? 0.12 : 0));
+    H.arch = (H.arch || 0) + (tgt - (H.arch || 0)) * Math.min(1, dt * (/^(tailstab|stuck|pull)$/.test(b.st) ? 14 : 5)); }
   const ek = Math.min(1, dt * 12);
   for (const k in want) P[k] += (want[k] - P[k]) * ek;
   R.vx = vx;
