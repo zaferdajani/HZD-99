@@ -39,7 +39,7 @@ something he has ALREADY corrected, in his words, and how often.
 
 1. **Fix what he pointed at.**
 2. **Sweep.** Find every other place that breaks the same rule (enemies,
-   rooms, kingdoms, the comic, NOSTOS) and fix it in the same change. Never
+   rooms, kingdoms, the comic) and fix it in the same change. Never
    ask him what a line above already decides.
 3. **Put it in this table.** A new mistake is a new row with his words; one
    ALREADY a row gets its count raised and his new words added: the last fix

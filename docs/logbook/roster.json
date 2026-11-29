@@ -1,0 +1,3845 @@
+{
+ "made": "2026-11-29",
+ "characters": [
+  {
+   "kingdom": "The hero and her allies",
+   "korder": 0,
+   "id": "hero",
+   "name": "HZD-99",
+   "role": "hero",
+   "hero": true,
+   "kind": "robot cat",
+   "plan": "biped",
+   "bg": "magenta",
+   "approved": "assets/source/ref/hzd99_canon.jpg",
+   "turn": false,
+   "look": "HZD-99, a small robot cat standing on two legs, exactly as her element",
+   "parts": [
+    "HEAD with ears and visor (eyes dark: the game paints them)",
+    "TORSO with NO arms and NO legs, sockets closed",
+    "UPPER ARM",
+    "FOREARM with mitten paw",
+    "THIGH",
+    "SHIN with foot",
+    "SCARF and CAPE as one piece",
+    "EAR alone"
+   ],
+   "poses": [
+    {
+     "k": "idle",
+     "d": "standing at rest, paws relaxed at her sides, empty-handed"
+    },
+    {
+     "k": "walk_a",
+     "d": "walking: near foot forward, far arm swinging forward"
+    },
+    {
+     "k": "walk_b",
+     "d": "walking: the other step"
+    },
+    {
+     "k": "run_a",
+     "d": "running, extended stride, leaning forward",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "running, gathered stride, both feet under her",
+     "air": true
+    },
+    {
+     "k": "takeoff",
+     "d": "crouched and springing up into a jump, arms swinging up"
+    },
+    {
+     "k": "apex",
+     "d": "at the top of a jump, tucked, looking down",
+     "air": true
+    },
+    {
+     "k": "fall",
+     "d": "falling, legs reaching down for the ground, arms up for balance",
+     "air": true
+    },
+    {
+     "k": "land",
+     "d": "landing, knees deeply bent absorbing the fall"
+    },
+    {
+     "k": "wall",
+     "d": "clinging to a wall on her right, paws and feet pressed flat to it",
+     "air": true
+    },
+    {
+     "k": "dash",
+     "d": "dashing forward low and horizontal, body stretched, cape streaming back",
+     "air": true
+    },
+    {
+     "k": "claw_1",
+     "d": "claw swipe: right paw raking forward and down across her body, claws out"
+    },
+    {
+     "k": "claw_2",
+     "d": "second claw swipe: left paw raking up and forward"
+    },
+    {
+     "k": "claw_up",
+     "d": "uppercut with her claws straight overhead"
+    },
+    {
+     "k": "plunge",
+     "d": "diving straight down, both paws together below her, claws first",
+     "air": true
+    },
+    {
+     "k": "guard",
+     "d": "guarding: forearms crossed in front of her face, braced, feet apart"
+    },
+    {
+     "k": "parry",
+     "d": "parrying: one paw flicked out to knock a blow aside"
+    },
+    {
+     "k": "hurt",
+     "d": "hit and knocked back: head thrown back, arms out, one foot off the ground"
+    },
+    {
+     "k": "death",
+     "d": "collapsed on her back on the ground, limp"
+    },
+    {
+     "k": "heal",
+     "d": "kneeling, paws on her chest, head bowed, repairing herself"
+    },
+    {
+     "k": "song",
+     "d": "singing the Song: head raised, paws open at her sides, still"
+    },
+    {
+     "k": "call",
+     "d": "calling her wolf: paw raised to her mouth, leaning forward"
+    },
+    {
+     "k": "purify",
+     "d": "raising her crystal blade high overhead in both paws, ready to purify"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "claw_arc",
+     "d": "three bright cyan claw-rake arcs side by side, curved"
+    },
+    {
+     "k": "purify_flakes",
+     "d": "a soft shower of white light flakes swirling upward in a column"
+    },
+    {
+     "k": "heal",
+     "d": "a gentle ring of cyan repair light rising"
+    },
+    {
+     "k": "dash_trail",
+     "d": "a long cyan speed streak with soft ribbons"
+    }
+   ]
+  },
+  {
+   "kingdom": "The hero and her allies",
+   "korder": 0,
+   "id": "pack_wolf",
+   "name": "Her pack wolf",
+   "role": "pet",
+   "kind": "robot wolf",
+   "plan": "quadruped",
+   "corrupt": false,
+   "ref": "assets/source/beasts/wolf2/green_plate.jpg",
+   "look": "A small ROBOT WOLF of the graphite-and-ivory pack breed, friendly to the hero: lean, alert, ears up, tail level. Clear cyan eye-lights (not corrupted)",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the friendly wolf standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the friendly wolf walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the friendly wolf walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the friendly wolf running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the friendly wolf running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "bay",
+     "d": "the wolf at bay: head low, hackles up, snarling at an enemy in front"
+    },
+    {
+     "k": "lunge",
+     "d": "the wolf lunging and biting forward, jaws wide, body stretched",
+     "air": true
+    },
+    {
+     "k": "sit",
+     "d": "the wolf sitting beside her, tail curled, head up"
+    },
+    {
+     "k": "hurt",
+     "d": "the friendly wolf recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the friendly wolf dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the friendly wolf collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "bite",
+     "d": "a short bright bite flash, two curved fang arcs closing"
+    }
+   ]
+  },
+  {
+   "kingdom": "Scrap Meadows",
+   "korder": 1,
+   "id": "ratchet",
+   "name": "Ratchet",
+   "role": "npc",
+   "kind": "robot",
+   "plan": "biped",
+   "corrupt": false,
+   "ref": "assets/characters/npc/ratchet_resting.webp",
+   "turn": false,
+   "look": "RATCHET the tinker: an old, heavy, rusty humanoid robot smith twice the hero's size, broad shoulders, thick hands, a marble-stone necklace",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "Ratchet standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "Ratchet talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "Ratchet talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "Ratchet at work: hammering a glowing piece on his anvil, hammer raised"
+    },
+    {
+     "k": "work_b",
+     "d": "Ratchet at work, the other half of the motion: hammering a glowing piece on his anvil, hammer raised"
+    },
+    {
+     "k": "notice",
+     "d": "Ratchet noticing someone arrive: turning its head and shoulders toward the viewer"
+    },
+    {
+     "k": "powered_down",
+     "d": "Ratchet powered down: slumped forward, battery hatch open, lights out"
+    }
+   ]
+  },
+  {
+   "kingdom": "Scrap Meadows",
+   "korder": 1,
+   "id": "servo",
+   "name": "Old Servo",
+   "role": "npc",
+   "kind": "robot",
+   "plan": "construct",
+   "corrupt": false,
+   "ref": "assets/characters/npc/bust/servo.webp",
+   "turn": false,
+   "look": "OLD SERVO: a squat domed old robot on treads, amber rectangular eyes, a bent antenna, its lower half sunk into a big cable-winding drum",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "Old Servo standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "Old Servo talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "Old Servo talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "Old Servo at work: turning the crank of the cable drum"
+    },
+    {
+     "k": "work_b",
+     "d": "Old Servo at work, the other half of the motion: turning the crank of the cable drum"
+    },
+    {
+     "k": "notice",
+     "d": "Old Servo noticing someone arrive: turning its head and shoulders toward the viewer"
+    },
+    {
+     "k": "powered_down",
+     "d": "Old Servo switched off: eyes dark, antenna drooping"
+    }
+   ]
+  },
+  {
+   "kingdom": "Scrap Meadows",
+   "korder": 1,
+   "id": "pack_wolf_foe",
+   "name": "Pack wolf",
+   "role": "enemy",
+   "kind": "robot wolf",
+   "plan": "quadruped",
+   "ref": "assets/source/beasts/wolf2/green_plate.jpg",
+   "look": "A ROBOT WOLF of the graphite-and-ivory pack breed: lean, long-legged, armour plates over the shoulders and back, a crest of plates down the neck",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the wolf standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the wolf walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the wolf walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the wolf running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the wolf running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "snarl",
+     "d": "the wolf snarling: head low, lips back off steel fangs, hackles up"
+    },
+    {
+     "k": "coil",
+     "d": "the wolf coiled to lunge: weight back on its haunches, head low and forward"
+    },
+    {
+     "k": "lunge",
+     "d": "the wolf lunging, jaws wide, body stretched forward off the ground",
+     "air": true
+    },
+    {
+     "k": "crouch",
+     "d": "the wolf crouched flat to pounce"
+    },
+    {
+     "k": "leap",
+     "d": "the wolf in a high pounce, forelegs reaching, nose first",
+     "air": true
+    },
+    {
+     "k": "pure",
+     "d": "the wolf purified, sitting calmly",
+     "pure": true
+    },
+    {
+     "k": "hurt",
+     "d": "the wolf recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the wolf dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the wolf collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "bite",
+     "d": "a short bright bite flash, two curved fang arcs closing"
+    },
+    {
+     "k": "dust",
+     "d": "a low puff of dust kicked from the ground"
+    }
+   ]
+  },
+  {
+   "kingdom": "Scrap Meadows",
+   "korder": 1,
+   "id": "gravehorn",
+   "name": "GRAVEHORN",
+   "role": "mini",
+   "kind": "war-machine rhino",
+   "plan": "quadruped",
+   "ref": "assets/source/gravehorn/design.webp",
+   "aspect": "16:9",
+   "look": "GRAVEHORN, First Soldier of the Eye: a huge armoured war-machine RHINO of riveted gunmetal and blackened bronze, a hump twice the hero's height, a massive front horn and a smaller one behind it, thick pillar legs with hooves",
+   "weak": "the hump, bare when his horn is away",
+   "moves": "charge, horn toss, horn missile, rear kick, buck, falling rocks",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the rhino standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the rhino walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the rhino walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the rhino running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the rhino running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "charge_tell",
+     "d": "the rhino about to charge: head down to the floor, a forefoot scraping back"
+    },
+    {
+     "k": "charge",
+     "d": "the rhino charging full speed, head down, horn forward"
+    },
+    {
+     "k": "toss_tell",
+     "d": "the rhino lowest, weight back on its haunches, horn under, ready to toss"
+    },
+    {
+     "k": "toss",
+     "d": "the rhino tossing its horn up and over, head flung high"
+    },
+    {
+     "k": "missile_tell",
+     "d": "the rhino shaking its head, the horn's base glowing hot"
+    },
+    {
+     "k": "hornless",
+     "d": "the rhino WITHOUT its big front horn: an empty socket on the nose, the second horn still on"
+    },
+    {
+     "k": "kick",
+     "d": "the rhino kicking backwards with both hind legs, head down"
+    },
+    {
+     "k": "buck",
+     "d": "the rhino bucking: front legs planted, back arched high, hind legs off the ground",
+     "air": true
+    },
+    {
+     "k": "rage",
+     "d": "the rhino in rage: rearing its head up, bellowing"
+    },
+    {
+     "k": "kneel",
+     "d": "the rhino beaten: kneeling on its forelegs, head low"
+    },
+    {
+     "k": "hurt",
+     "d": "the rhino recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the rhino dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the rhino collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "horn_trail",
+     "d": "a hot orange spiralling trail behind a thrown horn"
+    },
+    {
+     "k": "floor_shock",
+     "d": "a low wide shockwave of dust and sparks along the ground, both ways"
+    },
+    {
+     "k": "rocks",
+     "d": "a few falling rocks with dust trails"
+    }
+   ]
+  },
+  {
+   "kingdom": "Scrap Meadows",
+   "korder": 1,
+   "id": "chime",
+   "name": "CHIME",
+   "role": "mini",
+   "kind": "machine construct",
+   "plan": "construct",
+   "ref": "assets/source/eye/chime.jpg",
+   "look": "CHIME, an Eye construct: a riveted iron bracket hanging from a chain, with a row of glass tuning tubes hanging under it like a wind chime",
+   "poses": [
+    {
+     "k": "hover_up",
+     "d": "the chime construct hovering, wings at the TOP of the beat, body level",
+     "air": true
+    },
+    {
+     "k": "hover_down",
+     "d": "the chime construct hovering, wings at the BOTTOM of the beat",
+     "air": true
+    },
+    {
+     "k": "ring_tell",
+     "d": "the chime's tubes swinging wide apart, ringing"
+    },
+    {
+     "k": "toll_tell",
+     "d": "the chime shivering, tubes pressed together, ready to drop"
+    },
+    {
+     "k": "toll",
+     "d": "the chime slammed down onto the ground, tubes splayed"
+    },
+    {
+     "k": "rest",
+     "d": "the chime sitting on the ground, tubes slack, open"
+    },
+    {
+     "k": "hurt",
+     "d": "the chime construct knocked back in the air by a blow, body tumbling, one wing crumpled",
+     "air": true
+    },
+    {
+     "k": "stun",
+     "d": "the chime construct dazed, dropping, wings fluttering weakly",
+     "air": true
+    },
+    {
+     "k": "down",
+     "d": "the chime construct fallen on the ground on its back, wings bent, still"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "note",
+     "d": "a ring of sound: a pale violet ripple ring with a bright shard at its centre"
+    },
+    {
+     "k": "burst",
+     "d": "a burst of glass-like violet shards"
+    }
+   ]
+  },
+  {
+   "kingdom": "Scrap Meadows",
+   "korder": 1,
+   "id": "alpha",
+   "name": "THE ALPHA",
+   "role": "mini",
+   "kind": "robot wolf",
+   "plan": "quadruped",
+   "ref": "assets/source/beasts/alpha2/green_plate.jpg",
+   "look": "THE ALPHA, the wolf king: a big robot wolf of the pack breed, deeper chest, a fuller crest of plates down the neck, scarred armour",
+   "weak": "its flank after a missed leap",
+   "moves": "howl, roar, corkscrew leap, claw rake, bite, clinch, rend, fury quake",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the Alpha standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the Alpha walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the Alpha walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the Alpha running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the Alpha running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "howl",
+     "d": "the Alpha howling, head thrown straight up, forelegs braced"
+    },
+    {
+     "k": "roar",
+     "d": "the Alpha roaring at the viewer's left, jaws wide, body leaning forward"
+    },
+    {
+     "k": "leap",
+     "d": "the Alpha in a corkscrew leap, body twisting in the air, claws out",
+     "air": true
+    },
+    {
+     "k": "claw",
+     "d": "the Alpha raking with one forepaw, claws spread wide"
+    },
+    {
+     "k": "bite",
+     "d": "the Alpha biting forward, jaws snapping"
+    },
+    {
+     "k": "clinch",
+     "d": "the Alpha shaking its head hard as if worrying something held in its jaws"
+    },
+    {
+     "k": "yield",
+     "d": "the Alpha yielding: bowing low, head to the ground, tail down",
+     "pure": true
+    },
+    {
+     "k": "ride",
+     "d": "the Alpha galloping with a small robot cat rider on its back — draw the wolf ONLY, a saddle-flat back",
+     "air": true
+    },
+    {
+     "k": "hurt",
+     "d": "the Alpha recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the Alpha dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the Alpha collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "bite",
+     "d": "two big curved fang arcs snapping closed, bright"
+    },
+    {
+     "k": "land",
+     "d": "a heavy landing burst of dust and sparks"
+    },
+    {
+     "k": "roar",
+     "d": "a round shockwave ring of sound pressure"
+    }
+   ]
+  },
+  {
+   "kingdom": "Scrap Meadows",
+   "korder": 1,
+   "id": "nullfang",
+   "name": "NULLFANG",
+   "role": "boss",
+   "kind": "robot lion",
+   "plan": "quadruped",
+   "ref": "assets/source/guardians/nullfang_walk.jpg",
+   "look": "NULLFANG, the Meadow Sage: a great robot LION, heavy maned head of layered plates, powerful shoulders, long tail ending in a plated tuft",
+   "weak": "his flank after a missed pounce",
+   "moves": "swipe, rake, pounce, rear, swat, bite, null bolts, floor shocks, roar, ambush from the leaves",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the lion standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the lion walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the lion walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the lion running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the lion running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "swipe_tell",
+     "d": "the lion raising one forepaw high, claws out, ready to swipe"
+    },
+    {
+     "k": "swipe",
+     "d": "the lion swiping its forepaw down across, claws raking"
+    },
+    {
+     "k": "crouch",
+     "d": "the lion crouched flat, haunches up, about to pounce"
+    },
+    {
+     "k": "pounce",
+     "d": "the lion pouncing, forelegs reaching, claws spread",
+     "air": true
+    },
+    {
+     "k": "rear",
+     "d": "the lion rearing up on its hind legs, forepaws high"
+    },
+    {
+     "k": "bite",
+     "d": "the lion biting forward, jaws wide"
+    },
+    {
+     "k": "spit",
+     "d": "the lion spitting a bolt: head thrust forward, jaws open, chest heaving"
+    },
+    {
+     "k": "roar",
+     "d": "the lion roaring, mane flared, head forward and up"
+    },
+    {
+     "k": "lurk",
+     "d": "the lion lurking low in cover, only head and shoulders raised, eyes fixed"
+    },
+    {
+     "k": "purified",
+     "d": "the lion purified, lying down calmly, head up",
+     "pure": true
+    },
+    {
+     "k": "hurt",
+     "d": "the lion recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the lion dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the lion collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "null_bolt",
+     "d": "a crackling violet energy bolt, spherical with a trailing tail"
+    },
+    {
+     "k": "shock",
+     "d": "a ground shockwave of violet light running along the floor"
+    },
+    {
+     "k": "claw",
+     "d": "three huge violet claw-rake arcs"
+    },
+    {
+     "k": "burst",
+     "d": "a violet burst of energy and leaves"
+    }
+   ]
+  },
+  {
+   "kingdom": "Scrap Meadows",
+   "korder": 1,
+   "id": "tallyman",
+   "name": "TALLYMAN",
+   "role": "agent",
+   "kind": "robed machine",
+   "plan": "robed",
+   "ref": "assets/characters/agents/tally/stand.webp",
+   "look": "TALLYMAN, an agent of the Eye: a tall robed humanoid machine in a bone-grey robe, an abacus of counting beads across the chest, a long surveyor's staff",
+   "poses": [
+    {
+     "k": "stand",
+     "d": "the robed agent standing tall and still, the surveyor's staff held upright"
+    },
+    {
+     "k": "walk_a",
+     "d": "the robed agent walking: near foot forward under the robe, robe swinging back"
+    },
+    {
+     "k": "walk_b",
+     "d": "the robed agent walking: the other foot forward, robe swinging the other way"
+    },
+    {
+     "k": "coil",
+     "d": "the robed agent winding up a lunge: body coiled low and back, the surveyor's staff drawn back, ember-red light gathering in the cloth"
+    },
+    {
+     "k": "lunge",
+     "d": "the robed agent lunging full length forward, the surveyor's staff thrust out ahead at arm's length, robe streaming back"
+    },
+    {
+     "k": "gather",
+     "d": "the robed agent gathering power: arms spread low, the surveyor's staff planted, crouched to send a ring along the ground"
+    },
+    {
+     "k": "exhale",
+     "d": "the robed agent spent after the attack: bowed forward, the surveyor's staff drooping, shoulders slack — open to a blow"
+    },
+    {
+     "k": "hit_high",
+     "d": "the robed agent struck high: head snapped back, arms flung up, stepping back"
+    },
+    {
+     "k": "hit_low",
+     "d": "the robed agent struck low: doubled over, one knee buckling"
+    },
+    {
+     "k": "lock",
+     "d": "the robed agent locked by the hero's song: kneeling on one knee, head bowed, frozen"
+    },
+    {
+     "k": "vault",
+     "d": "the agent vaulting high over the room on its staff, robe flying",
+     "air": true
+    },
+    {
+     "k": "plumb",
+     "d": "the agent sweeping its staff overhead in a wide arc"
+    },
+    {
+     "k": "pure",
+     "d": "the robed agent after the battle, purified: standing quietly, the surveyor's staff lowered, at peace",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "bolt",
+     "d": "a hot ember bolt of red-orange light"
+    },
+    {
+     "k": "ring",
+     "d": "a low expanding ring of ember fire along the ground"
+    },
+    {
+     "k": "pillar",
+     "d": "a column of red-orange fire erupting from the floor"
+    },
+    {
+     "k": "slash",
+     "d": "a wide curved red-orange slash arc"
+    }
+   ]
+  },
+  {
+   "kingdom": "Scrap Meadows",
+   "korder": 1,
+   "id": "leash",
+   "name": "LEASH",
+   "role": "agent",
+   "kind": "robed machine",
+   "plan": "robed",
+   "ref": "assets/characters/agents/leash/stand.webp",
+   "look": "LEASH, an agent of the Eye: a tall robed humanoid machine in a dark red robe, heavy chains gathered in one hand, a collar ring hanging at its hip",
+   "poses": [
+    {
+     "k": "stand",
+     "d": "the robed agent standing tall and still, the chains held upright"
+    },
+    {
+     "k": "walk_a",
+     "d": "the robed agent walking: near foot forward under the robe, robe swinging back"
+    },
+    {
+     "k": "walk_b",
+     "d": "the robed agent walking: the other foot forward, robe swinging the other way"
+    },
+    {
+     "k": "coil",
+     "d": "the robed agent winding up a lunge: body coiled low and back, the chains drawn back, ember-red light gathering in the cloth"
+    },
+    {
+     "k": "lunge",
+     "d": "the robed agent lunging full length forward, the chains thrust out ahead at arm's length, robe streaming back"
+    },
+    {
+     "k": "gather",
+     "d": "the robed agent gathering power: arms spread low, the chains planted, crouched to send a ring along the ground"
+    },
+    {
+     "k": "exhale",
+     "d": "the robed agent spent after the attack: bowed forward, the chains drooping, shoulders slack — open to a blow"
+    },
+    {
+     "k": "hit_high",
+     "d": "the robed agent struck high: head snapped back, arms flung up, stepping back"
+    },
+    {
+     "k": "hit_low",
+     "d": "the robed agent struck low: doubled over, one knee buckling"
+    },
+    {
+     "k": "lock",
+     "d": "the robed agent locked by the hero's song: kneeling on one knee, head bowed, frozen"
+    },
+    {
+     "k": "pure",
+     "d": "the robed agent after the battle, purified: standing quietly, the chains lowered, at peace",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "chain",
+     "d": "a whip-crack arc of red light following a chain"
+    }
+   ]
+  },
+  {
+   "kingdom": "Data Conduits",
+   "korder": 2,
+   "id": "mono",
+   "name": "Mono, the Oracle",
+   "role": "npc",
+   "kind": "robot",
+   "plan": "construct",
+   "corrupt": false,
+   "ref": "assets/characters/npc/mono/resting.webp",
+   "turn": false,
+   "look": "MONO the Oracle: an old robot whose head is a CRT monitor, standing on a shroud of dead cables in place of legs, a merchant's stature",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "Mono standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "Mono talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "Mono talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "Mono at work: reading a spool of tape held up to its screen"
+    },
+    {
+     "k": "work_b",
+     "d": "Mono at work, the other half of the motion: reading a spool of tape held up to its screen"
+    },
+    {
+     "k": "notice",
+     "d": "Mono noticing someone arrive: turning its head and shoulders toward the viewer"
+    },
+    {
+     "k": "powered_down",
+     "d": "Mono powered down: screen dead and grey, one tiny standby lamp"
+    }
+   ]
+  },
+  {
+   "kingdom": "Data Conduits",
+   "korder": 2,
+   "id": "rivet",
+   "name": "Rivet",
+   "role": "npc",
+   "kind": "robot",
+   "plan": "biped",
+   "corrupt": false,
+   "ref": "assets/characters/sewer/smith.webp",
+   "turn": false,
+   "look": "RIVET the pipe-smith: a squat rusty robot plumber in a diving helmet with a welding visor, a valve wheel on its chest, a big wrench, a gas tank on its back",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "Rivet standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "Rivet talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "Rivet talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "Rivet at work: hammering a pipe joint with the wrench"
+    },
+    {
+     "k": "work_b",
+     "d": "Rivet at work, the other half of the motion: hammering a pipe joint with the wrench"
+    },
+    {
+     "k": "notice",
+     "d": "Rivet noticing someone arrive: turning its head and shoulders toward the viewer"
+    }
+   ]
+  },
+  {
+   "kingdom": "Data Conduits",
+   "korder": 2,
+   "id": "bilge",
+   "name": "Bilge",
+   "role": "npc",
+   "kind": "robot frog",
+   "plan": "amphibian",
+   "corrupt": false,
+   "ref": "assets/characters/swamp/bilge.webp",
+   "turn": false,
+   "look": "BILGE the ferryman: an old robot FROG standing upright, a wide-brimmed hat, holding a long ferry pole",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "Bilge standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "Bilge talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "Bilge talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "Bilge at work: pushing the ferry pole down into the water"
+    },
+    {
+     "k": "work_b",
+     "d": "Bilge at work, the other half of the motion: pushing the ferry pole down into the water"
+    },
+    {
+     "k": "notice",
+     "d": "Bilge noticing someone arrive: turning its head and shoulders toward the viewer"
+    }
+   ]
+  },
+  {
+   "kingdom": "Data Conduits",
+   "korder": 2,
+   "id": "flier",
+   "name": "Iron eagle (flock)",
+   "role": "enemy",
+   "kind": "robot eagle",
+   "plan": "bird",
+   "ref": "assets/characters/talon/perch.webp",
+   "look": "A small ROBOT EAGLE of TALONHOST's flock: steel feather-plates, hooked beak, strong talons",
+   "poses": [
+    {
+     "k": "hover_up",
+     "d": "the small eagle hovering, wings at the TOP of the beat, body level",
+     "air": true
+    },
+    {
+     "k": "hover_down",
+     "d": "the small eagle hovering, wings at the BOTTOM of the beat",
+     "air": true
+    },
+    {
+     "k": "glide",
+     "d": "the eagle gliding, wings spread flat",
+     "air": true
+    },
+    {
+     "k": "tell",
+     "d": "the eagle holding in the air, wings thrown wide, talons forward",
+     "air": true
+    },
+    {
+     "k": "dive",
+     "d": "the eagle diving steeply, wings folded back, talons first",
+     "air": true
+    },
+    {
+     "k": "perch",
+     "d": "the eagle perched on a ledge, wings folded"
+    },
+    {
+     "k": "hurt",
+     "d": "the small eagle knocked back in the air by a blow, body tumbling, one wing crumpled",
+     "air": true
+    },
+    {
+     "k": "stun",
+     "d": "the small eagle dazed, dropping, wings fluttering weakly",
+     "air": true
+    },
+    {
+     "k": "down",
+     "d": "the small eagle fallen on the ground on its back, wings bent, still"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "feather",
+     "d": "a fan of sharp steel feathers flying, each with a short light streak"
+    }
+   ]
+  },
+  {
+   "kingdom": "Data Conduits",
+   "korder": 2,
+   "id": "turret",
+   "name": "Turret",
+   "role": "enemy",
+   "kind": "machine",
+   "plan": "construct",
+   "ref": "assets/source/roster/style_d/turret_0.jpg",
+   "look": "A bolted cannon TURRET emplacement: a squat armoured base, a rotating head with one barrel, purple coils around the breech",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the turret at rest, quiet, seams dim"
+    },
+    {
+     "k": "tell",
+     "d": "the turret WINDING UP: barrel locked on the target, coils charging"
+    },
+    {
+     "k": "attack",
+     "d": "the turret FIRING: recoiling from a shot, barrel kicked back"
+    },
+    {
+     "k": "spent",
+     "d": "the turret spent and open: barrel drooping, vents open steaming"
+    },
+    {
+     "k": "broken",
+     "d": "the turret broken: plates cracked and hanging, slumped, lights out"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "lock",
+     "d": "a thin red targeting beam"
+    },
+    {
+     "k": "shot",
+     "d": "a bright violet energy shell with a short trail"
+    },
+    {
+     "k": "muzzle",
+     "d": "a muzzle flash burst"
+    }
+   ]
+  },
+  {
+   "kingdom": "Data Conduits",
+   "korder": 2,
+   "id": "breaker",
+   "name": "The Breaker",
+   "role": "enemy",
+   "kind": "machine",
+   "plan": "construct",
+   "ref": "assets/characters/breaker/rest.webp",
+   "look": "THE BREAKER: a squat electrical breaker drum bolted to a conduit rail, cooling fins on top",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the breaker drum at rest, quiet, seams dim"
+    },
+    {
+     "k": "tell",
+     "d": "the breaker drum WINDING UP: fins rising, a charge window lighting up"
+    },
+    {
+     "k": "attack",
+     "d": "the breaker drum FIRING: releasing a charge, fins fully raised, sparks at the base"
+    },
+    {
+     "k": "spent",
+     "d": "the breaker drum spent and open: vented, fins flat, cooling"
+    },
+    {
+     "k": "broken",
+     "d": "the breaker drum broken: plates cracked and hanging, slumped, lights out"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "wave",
+     "d": "a crawling wave of electric charge running along the ground"
+    }
+   ]
+  },
+  {
+   "kingdom": "Data Conduits",
+   "korder": 2,
+   "id": "carrier",
+   "name": "CARRIER",
+   "role": "mini",
+   "kind": "machine construct",
+   "plan": "construct",
+   "ref": "assets/source/eye/carrier.jpg",
+   "look": "CARRIER, an Eye construct: a courier helicopter drone with twin rotors carrying a strapped parcel underneath",
+   "poses": [
+    {
+     "k": "hover_up",
+     "d": "the courier drone hovering, wings at the TOP of the beat, body level",
+     "air": true
+    },
+    {
+     "k": "hover_down",
+     "d": "the courier drone hovering, wings at the BOTTOM of the beat",
+     "air": true
+    },
+    {
+     "k": "toss_tell",
+     "d": "the drone swinging its parcel back to throw",
+     "air": true
+    },
+    {
+     "k": "toss",
+     "d": "the drone throwing the parcel forward",
+     "air": true
+    },
+    {
+     "k": "lunge",
+     "d": "the drone tilted steeply forward, rushing",
+     "air": true
+    },
+    {
+     "k": "rest",
+     "d": "the drone landed on the ground, rotors slowing"
+    },
+    {
+     "k": "hurt",
+     "d": "the courier drone knocked back in the air by a blow, body tumbling, one wing crumpled",
+     "air": true
+    },
+    {
+     "k": "stun",
+     "d": "the courier drone dazed, dropping, wings fluttering weakly",
+     "air": true
+    },
+    {
+     "k": "down",
+     "d": "the courier drone fallen on the ground on its back, wings bent, still"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "parcel_burst",
+     "d": "a burst of violet light and paper scraps"
+    }
+   ]
+  },
+  {
+   "kingdom": "Data Conduits",
+   "korder": 2,
+   "id": "mirejaw",
+   "name": "MIREJAW",
+   "role": "mini",
+   "kind": "robot crocodile",
+   "plan": "croc",
+   "ref": "assets/source/swamp/2026-11-21/croc_asfired.jpg",
+   "aspect": "21:9",
+   "look": "MIREJAW: a long armoured robot CROCODILE, about four times longer than tall, ridged back plates, a long heavy tail, powerful jaws",
+   "weak": "the open jaws in its threat gape",
+   "moves": "leap-bite out of the water, death roll, tail slam, bellow",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the crocodile lying low, belly on the ground"
+    },
+    {
+     "k": "walk_a",
+     "d": "the crocodile walking high on its legs, near foreleg forward"
+    },
+    {
+     "k": "walk_b",
+     "d": "the crocodile walking, the other step"
+    },
+    {
+     "k": "notice",
+     "d": "the crocodile raising its head, hissing"
+    },
+    {
+     "k": "gape",
+     "d": "the crocodile gaping its jaws wide open in threat"
+    },
+    {
+     "k": "leap",
+     "d": "the crocodile leaping up out of the water, jaws wide",
+     "air": true
+    },
+    {
+     "k": "roll",
+     "d": "the crocodile in a death roll, turned on its back mid-roll"
+    },
+    {
+     "k": "tail_tell",
+     "d": "the crocodile curling its tail round, ready to slam"
+    },
+    {
+     "k": "tail",
+     "d": "the crocodile slamming its tail sideways"
+    },
+    {
+     "k": "bellow",
+     "d": "the crocodile bellowing, head up, body raised"
+    },
+    {
+     "k": "hurt",
+     "d": "the crocodile recoiling, head thrown aside"
+    },
+    {
+     "k": "stun",
+     "d": "the crocodile dazed, jaws slack, head down"
+    },
+    {
+     "k": "down",
+     "d": "the crocodile turned on its side, still"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "splash",
+     "d": "a big splash of murky water thrown up and outward"
+    }
+   ]
+  },
+  {
+   "kingdom": "Data Conduits",
+   "korder": 2,
+   "id": "undertow",
+   "name": "UNDERTOW",
+   "role": "agent",
+   "kind": "robed machine",
+   "plan": "robed",
+   "ref": "assets/characters/agents/undertow/stand.webp",
+   "look": "UNDERTOW, an agent of the Eye: a tall robed humanoid machine in a drowned, dripping green robe hung with cable-weed",
+   "poses": [
+    {
+     "k": "stand",
+     "d": "the robed agent standing tall and still, its staff held upright"
+    },
+    {
+     "k": "walk_a",
+     "d": "the robed agent walking: near foot forward under the robe, robe swinging back"
+    },
+    {
+     "k": "walk_b",
+     "d": "the robed agent walking: the other foot forward, robe swinging the other way"
+    },
+    {
+     "k": "coil",
+     "d": "the robed agent winding up a lunge: body coiled low and back, its staff drawn back, ember-red light gathering in the cloth"
+    },
+    {
+     "k": "lunge",
+     "d": "the robed agent lunging full length forward, its staff thrust out ahead at arm's length, robe streaming back"
+    },
+    {
+     "k": "gather",
+     "d": "the robed agent gathering power: arms spread low, its staff planted, crouched to send a ring along the ground"
+    },
+    {
+     "k": "exhale",
+     "d": "the robed agent spent after the attack: bowed forward, its staff drooping, shoulders slack — open to a blow"
+    },
+    {
+     "k": "hit_high",
+     "d": "the robed agent struck high: head snapped back, arms flung up, stepping back"
+    },
+    {
+     "k": "hit_low",
+     "d": "the robed agent struck low: doubled over, one knee buckling"
+    },
+    {
+     "k": "lock",
+     "d": "the robed agent locked by the hero's song: kneeling on one knee, head bowed, frozen"
+    },
+    {
+     "k": "pure",
+     "d": "the robed agent after the battle, purified: standing quietly, its staff lowered, at peace",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "wave",
+     "d": "a rolling wave of dark green water"
+    }
+   ]
+  },
+  {
+   "kingdom": "Data Conduits",
+   "korder": 2,
+   "id": "talonhost",
+   "name": "TALONHOST",
+   "role": "boss",
+   "kind": "robot eagle",
+   "plan": "bird",
+   "ref": "assets/source/guardians/talonhost_glide.jpg",
+   "look": "TALONHOST, the Iron Eagle: a great ROBOT EAGLE, steel feather-plates, a huge wingspan, a strobing core in its chest, cruel talons",
+   "poses": [
+    {
+     "k": "hover_up",
+     "d": "the great eagle hovering, wings at the TOP of the beat, body level",
+     "air": true
+    },
+    {
+     "k": "hover_down",
+     "d": "the great eagle hovering, wings at the BOTTOM of the beat",
+     "air": true
+    },
+    {
+     "k": "perch",
+     "d": "the eagle hanging from its cable mount, wings folded"
+    },
+    {
+     "k": "volley",
+     "d": "the eagle flinging a fan of feathers forward with its wings",
+     "air": true
+    },
+    {
+     "k": "swoop_tell",
+     "d": "the eagle with talons splayed wide, ready to swoop",
+     "air": true
+    },
+    {
+     "k": "swoop",
+     "d": "the eagle swooping low, talons first",
+     "air": true
+    },
+    {
+     "k": "call",
+     "d": "the eagle with head thrown back, core strobing, calling",
+     "air": true
+    },
+    {
+     "k": "purified",
+     "d": "the eagle purified, perched calmly, watching",
+     "pure": true
+    },
+    {
+     "k": "hurt",
+     "d": "the great eagle knocked back in the air by a blow, body tumbling, one wing crumpled",
+     "air": true
+    },
+    {
+     "k": "stun",
+     "d": "the great eagle dazed, dropping, wings fluttering weakly",
+     "air": true
+    },
+    {
+     "k": "down",
+     "d": "the great eagle fallen on the ground on its back, wings bent, still"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "feathers",
+     "d": "a fan of steel feather projectiles with light streaks"
+    },
+    {
+     "k": "wind",
+     "d": "a gust of wind streaks"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Foundry",
+   "korder": 3,
+   "id": "patch",
+   "name": "Patch-7",
+   "role": "npc",
+   "kind": "robot",
+   "plan": "biped",
+   "corrupt": false,
+   "ref": "assets/characters/npc/bust/patch.webp",
+   "turn": false,
+   "look": "PATCH-7: a robot in a copper diving helmet with green goggles, a leather apron, one arm ending in a welding torch",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "Patch-7 standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "Patch-7 talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "Patch-7 talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "Patch-7 at work: welding with the torch arm, sparks at the tip"
+    },
+    {
+     "k": "work_b",
+     "d": "Patch-7 at work, the other half of the motion: welding with the torch arm, sparks at the tip"
+    },
+    {
+     "k": "notice",
+     "d": "Patch-7 noticing someone arrive: turning its head and shoulders toward the viewer"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Foundry",
+   "korder": 3,
+   "id": "cheetah",
+   "name": "Cave cat",
+   "role": "enemy",
+   "kind": "robot cheetah",
+   "plan": "quadruped",
+   "ref": "assets/source/beasts/cheetah.jpg",
+   "look": "A ROBOT CHEETAH: lean, long-legged, brushed gold and tan plates with a dark spine, a long balancing tail",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the cheetah standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the cheetah walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the cheetah walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the cheetah running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the cheetah running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "stalk",
+     "d": "the cheetah creeping low and slow, head down, frozen mid-step"
+    },
+    {
+     "k": "warn",
+     "d": "the cheetah crouched to pounce, haunches up"
+    },
+    {
+     "k": "pounce",
+     "d": "the cheetah pouncing, body stretched, claws out",
+     "air": true
+    },
+    {
+     "k": "skid",
+     "d": "the cheetah skidding to a stop, legs braced, dust kicked up"
+    },
+    {
+     "k": "winded",
+     "d": "the cheetah winded, panting, head low"
+    },
+    {
+     "k": "hurt",
+     "d": "the cheetah recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the cheetah dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the cheetah collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Foundry",
+   "korder": 3,
+   "id": "kiln",
+   "name": "The Kiln Vent",
+   "role": "enemy",
+   "kind": "machine",
+   "plan": "construct",
+   "ref": "assets/characters/kiln/rest.webp",
+   "look": "THE KILN VENT: a squat iron casting pot plumbed into the floor, a heavy lid",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the kiln vent at rest, quiet, seams dim"
+    },
+    {
+     "k": "tell",
+     "d": "the kiln vent WINDING UP: lid rattling, glowing orange from within"
+    },
+    {
+     "k": "attack",
+     "d": "the kiln vent FIRING: blasting a column of furnace heat straight up, lid thrown open"
+    },
+    {
+     "k": "spent",
+     "d": "the kiln vent spent and open: cooling, lid ajar, smoke curling"
+    },
+    {
+     "k": "broken",
+     "d": "the kiln vent broken: plates cracked and hanging, slumped, lights out"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "column",
+     "d": "a tall column of furnace heat and flame going straight up"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Foundry",
+   "korder": 3,
+   "id": "blob",
+   "name": "Slag crawler",
+   "role": "enemy",
+   "kind": "slag creature",
+   "plan": "construct",
+   "ref": "assets/source/roster/style_d/blob_0.jpg",
+   "look": "A SLAG CRAWLER: a mound of cooling molten slag with a red-hot core, walking on many stubby stone legs like a crab",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the slag crawler at rest"
+    },
+    {
+     "k": "crawl_a",
+     "d": "the slag crawler crawling, legs rippling"
+    },
+    {
+     "k": "crawl_b",
+     "d": "the slag crawler crawling, the other ripple"
+    },
+    {
+     "k": "drip",
+     "d": "the slag crawler dripping a pool of molten slag"
+    },
+    {
+     "k": "hurt",
+     "d": "the slag crawler cracked by a blow"
+    },
+    {
+     "k": "down",
+     "d": "the slag crawler cooled and broken, core dark"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "pool",
+     "d": "a flat pool of glowing molten slag on the ground"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Foundry",
+   "korder": 3,
+   "id": "kilnmoth",
+   "name": "KILN-MOTH",
+   "role": "mini",
+   "kind": "machine construct",
+   "plan": "flyer",
+   "ref": "assets/source/eye/moth.jpg",
+   "look": "KILN-MOTH, an Eye construct: a big moth of hammered sheet copper, wide scalloped wings, a furnace glow in its body",
+   "poses": [
+    {
+     "k": "hover_up",
+     "d": "the copper moth hovering, wings at the TOP of the beat, body level",
+     "air": true
+    },
+    {
+     "k": "hover_down",
+     "d": "the copper moth hovering, wings at the BOTTOM of the beat",
+     "air": true
+    },
+    {
+     "k": "cinder_tell",
+     "d": "the moth beating its wings hard, shaking cinders loose",
+     "air": true
+    },
+    {
+     "k": "drop_tell",
+     "d": "the moth folding its wings tight above the target",
+     "air": true
+    },
+    {
+     "k": "drop",
+     "d": "the moth dropping straight down",
+     "air": true
+    },
+    {
+     "k": "rest",
+     "d": "the moth resting on the ground, wings flat"
+    },
+    {
+     "k": "hurt",
+     "d": "the copper moth knocked back in the air by a blow, body tumbling, one wing crumpled",
+     "air": true
+    },
+    {
+     "k": "stun",
+     "d": "the copper moth dazed, dropping, wings fluttering weakly",
+     "air": true
+    },
+    {
+     "k": "down",
+     "d": "the copper moth fallen on the ground on its back, wings bent, still"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "cinder",
+     "d": "glowing cinders falling with short trails"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Foundry",
+   "korder": 3,
+   "id": "furnacechoir",
+   "name": "FURNACE CHOIR",
+   "role": "boss",
+   "kind": "mecha dragon",
+   "plan": "quadruped",
+   "ref": "assets/source/guardians/atlas_ingame.jpg",
+   "look": "FURNACE CHOIR: a corrupted mecha DRAGON whose furnace core glows in its chest, bells hung round the core, broad wings, a long tail",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the dragon standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the dragon walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the dragon walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the dragon running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the dragon running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "lob_tell",
+     "d": "the dragon with mouth glowing hot, head drawn back"
+    },
+    {
+     "k": "lob",
+     "d": "the dragon lobbing a fireball, head thrust forward"
+    },
+    {
+     "k": "tail_tell",
+     "d": "the dragon with its tail coiled high overhead"
+    },
+    {
+     "k": "tail",
+     "d": "the dragon slamming its tail down"
+    },
+    {
+     "k": "fly",
+     "d": "the dragon flying, wings spread wide",
+     "air": true
+    },
+    {
+     "k": "drop",
+     "d": "the dragon diving nose-down to slam the ground",
+     "air": true
+    },
+    {
+     "k": "breath",
+     "d": "the dragon breathing a blast through bellows in its chest"
+    },
+    {
+     "k": "purified",
+     "d": "the dragon purified, curled at rest",
+     "pure": true
+    },
+    {
+     "k": "hurt",
+     "d": "the dragon recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the dragon dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the dragon collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "fireball",
+     "d": "a molten fireball with a trail of embers"
+    },
+    {
+     "k": "heat_ring",
+     "d": "an expanding ring of heat shimmer and fire"
+    },
+    {
+     "k": "pour",
+     "d": "a white-hot pouring stream of molten metal"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Foundry",
+   "korder": 3,
+   "id": "slagfather",
+   "name": "SLAGFATHER",
+   "role": "agent",
+   "kind": "robed machine",
+   "plan": "robed",
+   "ref": "assets/characters/agents/slag/stand.webp",
+   "look": "SLAGFATHER, an agent of the Eye: a tall robed humanoid machine wearing a crusted iron apron, holding a big foundry ladle",
+   "poses": [
+    {
+     "k": "stand",
+     "d": "the robed agent standing tall and still, the ladle held upright"
+    },
+    {
+     "k": "walk_a",
+     "d": "the robed agent walking: near foot forward under the robe, robe swinging back"
+    },
+    {
+     "k": "walk_b",
+     "d": "the robed agent walking: the other foot forward, robe swinging the other way"
+    },
+    {
+     "k": "coil",
+     "d": "the robed agent winding up a lunge: body coiled low and back, the ladle drawn back, ember-red light gathering in the cloth"
+    },
+    {
+     "k": "lunge",
+     "d": "the robed agent lunging full length forward, the ladle thrust out ahead at arm's length, robe streaming back"
+    },
+    {
+     "k": "gather",
+     "d": "the robed agent gathering power: arms spread low, the ladle planted, crouched to send a ring along the ground"
+    },
+    {
+     "k": "exhale",
+     "d": "the robed agent spent after the attack: bowed forward, the ladle drooping, shoulders slack — open to a blow"
+    },
+    {
+     "k": "hit_high",
+     "d": "the robed agent struck high: head snapped back, arms flung up, stepping back"
+    },
+    {
+     "k": "hit_low",
+     "d": "the robed agent struck low: doubled over, one knee buckling"
+    },
+    {
+     "k": "lock",
+     "d": "the robed agent locked by the hero's song: kneeling on one knee, head bowed, frozen"
+    },
+    {
+     "k": "pure",
+     "d": "the robed agent after the battle, purified: standing quietly, the ladle lowered, at peace",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "splash",
+     "d": "a splash of molten slag"
+    }
+   ]
+  },
+  {
+   "kingdom": "Frozen Archives",
+   "korder": 4,
+   "id": "archivist",
+   "name": "The Nine-Lives Sage",
+   "role": "npc",
+   "kind": "robot",
+   "plan": "construct",
+   "corrupt": false,
+   "ref": "assets/characters/npc/bust/sage.webp",
+   "turn": false,
+   "look": "THE NINE-LIVES SAGE, the Archivist: a porcelain orb inside slowly turning rings, on a segmented metal stalk",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the Archivist standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "the Archivist talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "the Archivist talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "the Archivist at work: its rings turning as it reads"
+    },
+    {
+     "k": "work_b",
+     "d": "the Archivist at work, the other half of the motion: its rings turning as it reads"
+    },
+    {
+     "k": "notice",
+     "d": "the Archivist noticing someone arrive: turning its head and shoulders toward the viewer"
+    }
+   ]
+  },
+  {
+   "kingdom": "Frozen Archives",
+   "korder": 4,
+   "id": "guard",
+   "name": "Shield-walker",
+   "role": "enemy",
+   "kind": "riot mech",
+   "plan": "biped",
+   "ref": "assets/source/logbook/refs/guard_turn.jpg",
+   "look": "A SHIELD-WALKER: a squat two-legged riot mech behind a tall riveted steel door-shield with hazard stripes and a red sensor slit",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the shield-walker standing behind its shield"
+    },
+    {
+     "k": "walk_a",
+     "d": "the shield-walker stepping forward heavily"
+    },
+    {
+     "k": "walk_b",
+     "d": "the other heavy step"
+    },
+    {
+     "k": "coil",
+     "d": "the shield-walker drawing the shield back to bash"
+    },
+    {
+     "k": "bash",
+     "d": "the shield-walker bashing forward with the shield"
+    },
+    {
+     "k": "winded",
+     "d": "the shield-walker winded, shield lowered"
+    },
+    {
+     "k": "hurt",
+     "d": "the shield-walker knocked back"
+    },
+    {
+     "k": "down",
+     "d": "the shield-walker slumped behind its fallen shield"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "spark",
+     "d": "a bright clink spark of a blow turned on steel"
+    }
+   ]
+  },
+  {
+   "kingdom": "Frozen Archives",
+   "korder": 4,
+   "id": "rime",
+   "name": "The Rime Coil",
+   "role": "enemy",
+   "kind": "machine",
+   "plan": "construct",
+   "ref": "assets/characters/rime/rest.webp",
+   "look": "THE RIME COIL: a waisted condenser bobbin bolted to the floor, frosted",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the rime coil at rest, quiet, seams dim"
+    },
+    {
+     "k": "tell",
+     "d": "the rime coil WINDING UP: frost creeping up its coils, humming"
+    },
+    {
+     "k": "attack",
+     "d": "the rime coil FIRING: snapping out a frost ring"
+    },
+    {
+     "k": "spent",
+     "d": "the rime coil spent and open: dark, frost melting off"
+    },
+    {
+     "k": "broken",
+     "d": "the rime coil broken: plates cracked and hanging, slumped, lights out"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "frost_ring",
+     "d": "a ring of frost crystals growing outward on the ground"
+    }
+   ]
+  },
+  {
+   "kingdom": "Frozen Archives",
+   "korder": 4,
+   "id": "lattice",
+   "name": "LATTICE",
+   "role": "mini",
+   "kind": "machine construct",
+   "plan": "construct",
+   "ref": "assets/source/eye/lattice.jpg",
+   "look": "LATTICE, an Eye construct: a growing frost crystal shaped like a great snowflake lattice",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the frost lattice at rest, quiet, seams dim"
+    },
+    {
+     "k": "tell",
+     "d": "the frost lattice WINDING UP: arms growing longer, ice cracking"
+    },
+    {
+     "k": "attack",
+     "d": "the frost lattice FIRING: firing ice spikes"
+    },
+    {
+     "k": "spent",
+     "d": "the frost lattice spent and open: arms snapped short, dull"
+    },
+    {
+     "k": "broken",
+     "d": "the frost lattice broken: plates cracked and hanging, slumped, lights out"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "ice_column",
+     "d": "a jagged column of ice bursting up from the ground"
+    },
+    {
+     "k": "spike",
+     "d": "a flying ice spike with a frost trail"
+    }
+   ]
+  },
+  {
+   "kingdom": "Frozen Archives",
+   "korder": 4,
+   "id": "glaciere",
+   "name": "GLACIERE",
+   "role": "boss",
+   "kind": "void unicorn",
+   "plan": "quadruped",
+   "ref": "assets/source/guardians/glaciere_travel.jpg",
+   "look": "GLACIERE, the Frozen Purifier: a long, elegant corrupted void UNICORN of frosted plates, a long spiral horn, crystal spines along its back, floating hooves",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the unicorn standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the unicorn walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the unicorn walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the unicorn running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the unicorn running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "lance_tell",
+     "d": "the unicorn lowering its horn, light drawn into it"
+    },
+    {
+     "k": "lance",
+     "d": "the unicorn thrusting its horn forward"
+    },
+    {
+     "k": "shard_tell",
+     "d": "the unicorn with the crystals on its spine rising"
+    },
+    {
+     "k": "dash",
+     "d": "the unicorn dashing in a long flat bound",
+     "air": true
+    },
+    {
+     "k": "nova",
+     "d": "the unicorn rearing, crystals bursting outward"
+    },
+    {
+     "k": "purified",
+     "d": "the unicorn purified, standing at peace",
+     "pure": true
+    },
+    {
+     "k": "hurt",
+     "d": "the unicorn recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the unicorn dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the unicorn collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "lance",
+     "d": "a long beam of pale void light"
+    },
+    {
+     "k": "shards",
+     "d": "a fan of ice shards"
+    },
+    {
+     "k": "orb",
+     "d": "a dark void orb with a frost rim"
+    },
+    {
+     "k": "trail",
+     "d": "a trail of frost behind a dash"
+    }
+   ]
+  },
+  {
+   "kingdom": "Frozen Archives",
+   "korder": 4,
+   "id": "redactor",
+   "name": "REDACTOR",
+   "role": "agent",
+   "kind": "robed machine",
+   "plan": "robed",
+   "ref": "assets/characters/agents/redact/stand.webp",
+   "look": "REDACTOR, an agent of the Eye: a tall robed humanoid machine in a robe of paper marked with black redaction bars, a visor bar across its face, a stylus",
+   "poses": [
+    {
+     "k": "stand",
+     "d": "the robed agent standing tall and still, the stylus held upright"
+    },
+    {
+     "k": "walk_a",
+     "d": "the robed agent walking: near foot forward under the robe, robe swinging back"
+    },
+    {
+     "k": "walk_b",
+     "d": "the robed agent walking: the other foot forward, robe swinging the other way"
+    },
+    {
+     "k": "coil",
+     "d": "the robed agent winding up a lunge: body coiled low and back, the stylus drawn back, ember-red light gathering in the cloth"
+    },
+    {
+     "k": "lunge",
+     "d": "the robed agent lunging full length forward, the stylus thrust out ahead at arm's length, robe streaming back"
+    },
+    {
+     "k": "gather",
+     "d": "the robed agent gathering power: arms spread low, the stylus planted, crouched to send a ring along the ground"
+    },
+    {
+     "k": "exhale",
+     "d": "the robed agent spent after the attack: bowed forward, the stylus drooping, shoulders slack — open to a blow"
+    },
+    {
+     "k": "hit_high",
+     "d": "the robed agent struck high: head snapped back, arms flung up, stepping back"
+    },
+    {
+     "k": "hit_low",
+     "d": "the robed agent struck low: doubled over, one knee buckling"
+    },
+    {
+     "k": "lock",
+     "d": "the robed agent locked by the hero's song: kneeling on one knee, head bowed, frozen"
+    },
+    {
+     "k": "pure",
+     "d": "the robed agent after the battle, purified: standing quietly, the stylus lowered, at peace",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "bar",
+     "d": "a black redaction bar slamming down with a violet edge"
+    }
+   ]
+  },
+  {
+   "kingdom": "Crystal Cache",
+   "korder": 5,
+   "id": "kerf",
+   "name": "Kerf",
+   "role": "npc",
+   "kind": "robot",
+   "plan": "construct",
+   "corrupt": false,
+   "ref": "assets/characters/npc/bust/kerf.webp",
+   "turn": false,
+   "look": "KERF, the last cutter: a low, wide, heavy, deaf lapidary robot, a dark dome body on four short legs, no ears",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "Kerf standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "Kerf talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "Kerf talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "Kerf at work: drawing a wire-saw through a crystal"
+    },
+    {
+     "k": "work_b",
+     "d": "Kerf at work, the other half of the motion: drawing a wire-saw through a crystal"
+    },
+    {
+     "k": "notice",
+     "d": "Kerf noticing someone arrive: turning its head and shoulders toward the viewer"
+    }
+   ]
+  },
+  {
+   "kingdom": "Crystal Cache",
+   "korder": 5,
+   "id": "bat",
+   "name": "Robot bat",
+   "role": "enemy",
+   "kind": "robot bat",
+   "plan": "flyer",
+   "ref": "assets/source/bat/flap_up.jpg",
+   "look": "A ROBOT BAT: a riveted gunmetal barrel body, one amber optic, leathery metal wings",
+   "poses": [
+    {
+     "k": "hover_up",
+     "d": "the bat hovering, wings at the TOP of the beat, body level",
+     "air": true
+    },
+    {
+     "k": "hover_down",
+     "d": "the bat hovering, wings at the BOTTOM of the beat",
+     "air": true
+    },
+    {
+     "k": "hang",
+     "d": "the bat hanging upside down, wings wrapped"
+    },
+    {
+     "k": "shiver",
+     "d": "the bat shivering, amber light leaking from its seams"
+    },
+    {
+     "k": "dive",
+     "d": "the bat diving, wings swept back",
+     "air": true
+    },
+    {
+     "k": "hurt",
+     "d": "the bat knocked back in the air by a blow, body tumbling, one wing crumpled",
+     "air": true
+    },
+    {
+     "k": "stun",
+     "d": "the bat dazed, dropping, wings fluttering weakly",
+     "air": true
+    },
+    {
+     "k": "down",
+     "d": "the bat fallen on the ground on its back, wings bent, still"
+    }
+   ]
+  },
+  {
+   "kingdom": "Crystal Cache",
+   "korder": 5,
+   "id": "lapidary",
+   "name": "LAPIDARY",
+   "role": "agent",
+   "kind": "robed machine",
+   "plan": "robed",
+   "ref": "assets/characters/agents/lapid/stand.webp",
+   "look": "LAPIDARY, an agent of the Eye: a tall robed humanoid machine in a plum robe, cut-glass shoulders, a cutter's wheel",
+   "poses": [
+    {
+     "k": "stand",
+     "d": "the robed agent standing tall and still, the cutter's wheel held upright"
+    },
+    {
+     "k": "walk_a",
+     "d": "the robed agent walking: near foot forward under the robe, robe swinging back"
+    },
+    {
+     "k": "walk_b",
+     "d": "the robed agent walking: the other foot forward, robe swinging the other way"
+    },
+    {
+     "k": "coil",
+     "d": "the robed agent winding up a lunge: body coiled low and back, the cutter's wheel drawn back, ember-red light gathering in the cloth"
+    },
+    {
+     "k": "lunge",
+     "d": "the robed agent lunging full length forward, the cutter's wheel thrust out ahead at arm's length, robe streaming back"
+    },
+    {
+     "k": "gather",
+     "d": "the robed agent gathering power: arms spread low, the cutter's wheel planted, crouched to send a ring along the ground"
+    },
+    {
+     "k": "exhale",
+     "d": "the robed agent spent after the attack: bowed forward, the cutter's wheel drooping, shoulders slack — open to a blow"
+    },
+    {
+     "k": "hit_high",
+     "d": "the robed agent struck high: head snapped back, arms flung up, stepping back"
+    },
+    {
+     "k": "hit_low",
+     "d": "the robed agent struck low: doubled over, one knee buckling"
+    },
+    {
+     "k": "lock",
+     "d": "the robed agent locked by the hero's song: kneeling on one knee, head bowed, frozen"
+    },
+    {
+     "k": "pure",
+     "d": "the robed agent after the battle, purified: standing quietly, the cutter's wheel lowered, at peace",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "shards",
+     "d": "a spray of cut crystal shards"
+    }
+   ]
+  },
+  {
+   "kingdom": "Crystal Cache",
+   "korder": 5,
+   "id": "prism",
+   "name": "PRISM PROWLER",
+   "role": "boss",
+   "kind": "robot panther",
+   "plan": "quadruped",
+   "ref": "assets/source/guardians/prism_stalk.jpg",
+   "look": "PRISM PROWLER: a sleek robot PANTHER with a faceted crystal torso, prowling on a glowing turntable disc",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the panther standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the panther walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the panther walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the panther running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the panther running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "dash_tell",
+     "d": "the panther squared up low"
+    },
+    {
+     "k": "dash",
+     "d": "the panther dash-slashing past, claws out",
+     "air": true
+    },
+    {
+     "k": "pounce_tell",
+     "d": "the panther gathered high-hipped"
+    },
+    {
+     "k": "pounce",
+     "d": "the panther pouncing",
+     "air": true
+    },
+    {
+     "k": "vanish",
+     "d": "the panther splitting into light, half transparent"
+    },
+    {
+     "k": "purified",
+     "d": "the panther purified, lying calmly",
+     "pure": true
+    },
+    {
+     "k": "hurt",
+     "d": "the panther recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the panther dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the panther collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "beams",
+     "d": "refracted beams of rainbow-white light fanning out"
+    },
+    {
+     "k": "afterimage",
+     "d": "a glowing afterimage silhouette of a panther"
+    },
+    {
+     "k": "arc_storm",
+     "d": "a storm of electric arcs"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "wick",
+   "name": "Wick",
+   "role": "npc",
+   "kind": "robot",
+   "plan": "biped",
+   "corrupt": false,
+   "turn": false,
+   "look": "WICK, an old wax-chandler robot who kept the hive's light. Friendly, soft cyan eye-lights. Short, round and stooped; ivory ceramic and brass, hardened wax drips on his shoulders, a leather apron, a belt of candle moulds and a ladle. On his head a small lamp: a warm flame inside a glass chimney (light inside the glass only)",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "Wick standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "Wick talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "Wick talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "Wick at work: stirring a pot of wax with the ladle"
+    },
+    {
+     "k": "work_b",
+     "d": "Wick at work, the other half of the motion: stirring a pot of wax with the ladle"
+    },
+    {
+     "k": "notice",
+     "d": "Wick noticing someone arrive: turning its head and shoulders toward the viewer"
+    },
+    {
+     "k": "sealed",
+     "d": "Wick sealed inside a hexagonal cell of hardened wax, only his outline visible"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "worker",
+   "name": "Worker bee",
+   "role": "enemy",
+   "kind": "robot honeybee",
+   "plan": "insect",
+   "look": "A small mechanical HONEYBEE: graphite and honey-ochre banded abdomen, a fuzzy-looking thorax of fine brass bristles, wings of opaque smoky-amber membrane in bronze frames, six legs",
+   "poses": [
+    {
+     "k": "hover_up",
+     "d": "the bee hovering, wings at the TOP of the beat, body level",
+     "air": true
+    },
+    {
+     "k": "hover_down",
+     "d": "the bee hovering, wings at the BOTTOM of the beat",
+     "air": true
+    },
+    {
+     "k": "peel",
+     "d": "the bee dropping out of formation, head tilted",
+     "air": true
+    },
+    {
+     "k": "dart",
+     "d": "the bee darting straight forward, body stretched",
+     "air": true
+    },
+    {
+     "k": "spent",
+     "d": "the bee wheeling away, wings slow",
+     "air": true
+    },
+    {
+     "k": "hurt",
+     "d": "the bee knocked back in the air by a blow, body tumbling, one wing crumpled",
+     "air": true
+    },
+    {
+     "k": "stun",
+     "d": "the bee dazed, dropping, wings fluttering weakly",
+     "air": true
+    },
+    {
+     "k": "down",
+     "d": "the bee fallen on the ground on its back, wings bent, still"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "lancer",
+   "name": "Lancer wasp",
+   "role": "enemy",
+   "kind": "robot wasp",
+   "plan": "insect",
+   "look": "A slim mechanical WASP: long narrow body with a thin waist, yellow-ochre and black bands, opaque wings, a long straight sting",
+   "poses": [
+    {
+     "k": "hover_up",
+     "d": "the wasp hovering, wings at the TOP of the beat, body level",
+     "air": true
+    },
+    {
+     "k": "hover_down",
+     "d": "the wasp hovering, wings at the BOTTOM of the beat",
+     "air": true
+    },
+    {
+     "k": "aim",
+     "d": "the wasp stopped in the air, abdomen curled under to point its sting forward and down",
+     "air": true
+    },
+    {
+     "k": "dive",
+     "d": "the wasp diving sting-first",
+     "air": true
+    },
+    {
+     "k": "stuck",
+     "d": "the wasp stuck sting-first in the ground, wings thrashing"
+    },
+    {
+     "k": "hurt",
+     "d": "the wasp knocked back in the air by a blow, body tumbling, one wing crumpled",
+     "air": true
+    },
+    {
+     "k": "stun",
+     "d": "the wasp dazed, dropping, wings fluttering weakly",
+     "air": true
+    },
+    {
+     "k": "down",
+     "d": "the wasp fallen on the ground on its back, wings bent, still"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "grub",
+   "name": "Grub",
+   "role": "enemy",
+   "kind": "robot bee larva",
+   "plan": "serpent",
+   "look": "A mechanical bee LARVA: pale ivory segmented plates curled in a C, a small mouth plate at the front, lying in a hexagonal wax cell",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the larva curled in its cell"
+    },
+    {
+     "k": "rear",
+     "d": "the larva rearing up, head back"
+    },
+    {
+     "k": "spit",
+     "d": "the larva spitting forward"
+    },
+    {
+     "k": "sag",
+     "d": "the larva sagging over the lip of its cell"
+    },
+    {
+     "k": "hurt",
+     "d": "the larva flinching"
+    },
+    {
+     "k": "down",
+     "d": "the larva limp"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "glob",
+     "d": "a sticky glob of golden wax flying in an arc"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "nurse",
+   "name": "Nurse bee",
+   "role": "enemy",
+   "kind": "robot bee",
+   "plan": "insect",
+   "look": "A rounder, softer mechanical NURSE BEE: honey and ivory plates, opaque wings, carrying a small wax pot in its front legs",
+   "poses": [
+    {
+     "k": "hover_up",
+     "d": "the nurse bee hovering, wings at the TOP of the beat, body level",
+     "air": true
+    },
+    {
+     "k": "hover_down",
+     "d": "the nurse bee hovering, wings at the BOTTOM of the beat",
+     "air": true
+    },
+    {
+     "k": "mend",
+     "d": "the nurse bee pouring a stream from its wax pot downward",
+     "air": true
+    },
+    {
+     "k": "lift",
+     "d": "the nurse bee lifting with its legs, straining",
+     "air": true
+    },
+    {
+     "k": "hurt",
+     "d": "the nurse bee knocked back in the air by a blow, body tumbling, one wing crumpled",
+     "air": true
+    },
+    {
+     "k": "stun",
+     "d": "the nurse bee dazed, dropping, wings fluttering weakly",
+     "air": true
+    },
+    {
+     "k": "down",
+     "d": "the nurse bee fallen on the ground on its back, wings bent, still"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "mend",
+     "d": "a thin golden stream of wax light"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "dangler",
+   "name": "Dangler spider",
+   "role": "enemy",
+   "kind": "robot spider",
+   "plan": "arachnid",
+   "look": "A mechanical SPIDER: black and ivory plates, a round abdomen, eight jointed legs, fangs; the body is real-spider anatomy, two body parts, legs from the front part only",
+   "poses": [
+    {
+     "k": "hang",
+     "d": "the spider hanging upside down, legs half curled (no thread drawn)",
+     "air": true
+    },
+    {
+     "k": "pull",
+     "d": "the spider pulled up tight, legs drawn in",
+     "air": true
+    },
+    {
+     "k": "swing",
+     "d": "the spider swinging through, legs spread forward",
+     "air": true
+    },
+    {
+     "k": "on_back",
+     "d": "the spider fallen on its back, legs curled up"
+    },
+    {
+     "k": "walk_a",
+     "d": "the spider walking on the ground, alternating legs"
+    },
+    {
+     "k": "walk_b",
+     "d": "the spider walking, the other set of legs"
+    },
+    {
+     "k": "hurt",
+     "d": "the spider flinching"
+    },
+    {
+     "k": "down",
+     "d": "the spider dead on its back"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "spiderling",
+   "name": "Spiderling",
+   "role": "enemy",
+   "kind": "robot spider",
+   "plan": "arachnid",
+   "look": "A small mechanical SPIDERLING: black and ivory plates, low to the ground on eight legs",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the spiderling low on its legs"
+    },
+    {
+     "k": "scuttle_a",
+     "d": "the spiderling scuttling, alternate legs"
+    },
+    {
+     "k": "scuttle_b",
+     "d": "the other set of legs"
+    },
+    {
+     "k": "tell",
+     "d": "the spiderling crouched, front legs raised"
+    },
+    {
+     "k": "pounce",
+     "d": "the spiderling pouncing",
+     "air": true
+    },
+    {
+     "k": "splayed",
+     "d": "the spiderling landed splayed flat"
+    },
+    {
+     "k": "down",
+     "d": "the spiderling on its back"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "waxward",
+   "name": "WAXWARD",
+   "role": "mini",
+   "kind": "robot guard bee",
+   "plan": "insect",
+   "look": "WAXWARD, a large mechanical GUARD BEE that plugs the hive's door with its head: a heavy armoured head plate like a shield, mandibles closed, a dark graphite thorax, an abdomen banded honey-ochre and graphite with four wax glands closed on its underside, folded opaque smoky-amber wings in bronze frames, six legs standing",
+   "weak": "the wax glands on its abdomen, open while it builds a wall",
+   "moves": "ram, wax wall seal, backwards sting, head-butt, hover and slam",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the guard bee standing on six legs"
+    },
+    {
+     "k": "walk_a",
+     "d": "the bee walking: a tripod of three legs forward"
+    },
+    {
+     "k": "walk_b",
+     "d": "the bee walking: the other tripod forward"
+    },
+    {
+     "k": "ram_tell",
+     "d": "the bee lowering its armoured head, wings buzzing"
+    },
+    {
+     "k": "ram",
+     "d": "the bee ramming forward, head plate first, wings a blur"
+    },
+    {
+     "k": "seal",
+     "d": "the bee with its back turned, abdomen raised, glands OPEN, building a wall of wax"
+    },
+    {
+     "k": "sting_tell",
+     "d": "the bee curling its abdomen under"
+    },
+    {
+     "k": "sting",
+     "d": "the bee stinging backwards"
+    },
+    {
+     "k": "butt",
+     "d": "the bee head-butting"
+    },
+    {
+     "k": "lift",
+     "d": "the bee rising to hover, wings spread",
+     "air": true
+    },
+    {
+     "k": "slam",
+     "d": "the bee slamming down from the air",
+     "air": true
+    },
+    {
+     "k": "hurt",
+     "d": "the bee knocked back"
+    },
+    {
+     "k": "stun",
+     "d": "the bee dazed, head low"
+    },
+    {
+     "k": "down",
+     "d": "the bee beaten, crouched low, wings bent"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "wax_wall",
+     "d": "a rising wall of golden hexagonal wax"
+    },
+    {
+     "k": "slam",
+     "d": "a heavy slam of dust and wax chips"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "widowloom",
+   "name": "WIDOWLOOM",
+   "role": "mini",
+   "kind": "robot black widow",
+   "plan": "arachnid",
+   "aspect": "16:9",
+   "look": "WIDOWLOOM, a giant mechanical BLACK WIDOW spider: glossy black lacquered plates with ivory joint rings and bronze ball joints, a big glossy ROUND abdomen with a red hourglass on its underside, a smaller head-body in front with eight purple eye-lights and two short fangs, EIGHT long thin legs with high-arched knees all coming from the front body part — true spider anatomy, standing on the ground",
+   "weak": "its thread — cut it and she falls on her back",
+   "moves": "drop on the dragline to bite, swing, string webs, lay floor silk, wrap, foreleg stab",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the spider standing on eight legs, knees high"
+    },
+    {
+     "k": "walk_a",
+     "d": "the spider walking, alternating four legs"
+    },
+    {
+     "k": "walk_b",
+     "d": "the spider walking, the other four"
+    },
+    {
+     "k": "roof",
+     "d": "the spider walking UPSIDE DOWN along a ceiling (draw no ceiling)",
+     "air": true
+    },
+    {
+     "k": "drop",
+     "d": "the spider dropping head-down, legs gathered, fangs out (no thread drawn)",
+     "air": true
+    },
+    {
+     "k": "hang",
+     "d": "the spider hanging head-down, legs spread wide",
+     "air": true
+    },
+    {
+     "k": "bite",
+     "d": "the spider biting forward, fangs out"
+    },
+    {
+     "k": "stab_tell",
+     "d": "the spider raising its two front legs high"
+    },
+    {
+     "k": "stab",
+     "d": "the spider stabbing down with both front legs"
+    },
+    {
+     "k": "spin",
+     "d": "the spider spinning silk from its spinnerets, abdomen raised"
+    },
+    {
+     "k": "on_back",
+     "d": "the spider fallen on its back, hourglass up, legs curled"
+    },
+    {
+     "k": "hurt",
+     "d": "the spider flinching back"
+    },
+    {
+     "k": "stun",
+     "d": "the spider dazed, legs splayed"
+    },
+    {
+     "k": "down",
+     "d": "the spider beaten, legs folded under"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "silk",
+     "d": "a strand of glistening white silk"
+    },
+    {
+     "k": "web_sheet",
+     "d": "a flat sheet of sticky web on the ground"
+    },
+    {
+     "k": "cocoon",
+     "d": "a wrapped cocoon of silk"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "smoker",
+   "name": "SMOKER",
+   "role": "agent",
+   "kind": "robed machine",
+   "plan": "robed",
+   "aspect": "3:4",
+   "look": "SMOKER, an agent of the Eye who keeps the hive dull with smoke: a tall robed machine, a hood of layered wax-paper sheets in pale amber, a long soot-dark robe over a thin metal frame, one purple eye-light deep in the hood, one hand holding a chain with a brass censer with smoke holes (no smoke drawn)",
+   "poses": [
+    {
+     "k": "stand",
+     "d": "the robed agent standing tall and still, the censer on its chain held upright"
+    },
+    {
+     "k": "walk_a",
+     "d": "the robed agent walking: near foot forward under the robe, robe swinging back"
+    },
+    {
+     "k": "walk_b",
+     "d": "the robed agent walking: the other foot forward, robe swinging the other way"
+    },
+    {
+     "k": "coil",
+     "d": "the robed agent winding up a lunge: body coiled low and back, the censer on its chain drawn back, ember-red light gathering in the cloth"
+    },
+    {
+     "k": "lunge",
+     "d": "the robed agent lunging full length forward, the censer on its chain thrust out ahead at arm's length, robe streaming back"
+    },
+    {
+     "k": "gather",
+     "d": "the robed agent gathering power: arms spread low, the censer on its chain planted, crouched to send a ring along the ground"
+    },
+    {
+     "k": "exhale",
+     "d": "the robed agent spent after the attack: bowed forward, the censer on its chain drooping, shoulders slack — open to a blow"
+    },
+    {
+     "k": "hit_high",
+     "d": "the robed agent struck high: head snapped back, arms flung up, stepping back"
+    },
+    {
+     "k": "hit_low",
+     "d": "the robed agent struck low: doubled over, one knee buckling"
+    },
+    {
+     "k": "lock",
+     "d": "the robed agent locked by the hero's song: kneeling on one knee, head bowed, frozen"
+    },
+    {
+     "k": "whirl",
+     "d": "the agent whirling the censer round overhead on its chain"
+    },
+    {
+     "k": "lash",
+     "d": "the agent flinging the censer far forward on its full chain"
+    },
+    {
+     "k": "hook",
+     "d": "the agent bringing the censer down hard in front"
+    },
+    {
+     "k": "bared",
+     "d": "the agent knocked to one knee, censer out"
+    },
+    {
+     "k": "pure",
+     "d": "the robed agent after the battle, purified: standing quietly, the censer on its chain lowered, at peace",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "smoke",
+     "d": "a rolling bank of thick grey-violet smoke"
+    },
+    {
+     "k": "puff",
+     "d": "a burning cloud of smoke rolling along the ground"
+    },
+    {
+     "k": "embers",
+     "d": "a scatter of censer embers"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "venomspire",
+   "name": "VENOMSPIRE",
+   "role": "boss",
+   "kind": "robot scorpion",
+   "plan": "scorpion",
+   "ref": "assets/source/hum/gpt/venomspire_plate.png",
+   "bg": "magenta",
+   "aspect": "16:9",
+   "look": "VENOMSPIRE, the Hum's sage: a giant mechanical SCORPION. Its body is ONE CONTINUOUS CURVE: the back rises from the head in a smooth arch that flows straight on into the tail, which curls up and forward over the back in a round, elegant arc — never a straight body with a tail stuck on. The tail's base is wide and tapers segment by segment to a HUGE bulbous stinger, bigger than its head, with a sparkling EMERALD set into it. Oxidised rust-red plates with ivory edges and bronze joints, two big crushing pincers held forward, eight walking legs under the front body, all planted",
+   "weak": "the tail base and back while the stinger is stuck in stone",
+   "moves": "tail strike, pincer grab, claw sweep, rear lash, burrow and emerge, sand sweep, three-stab fury",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the scorpion at rest, tail curled over its back"
+    },
+    {
+     "k": "walk_a",
+     "d": "the scorpion walking: alternating legs, a ripple from back to front"
+    },
+    {
+     "k": "walk_b",
+     "d": "the scorpion walking, the other set"
+    },
+    {
+     "k": "tail_tell",
+     "d": "the scorpion lifting its body WITH its tail in one curve, the stinger drawn back high, the emerald flashing"
+    },
+    {
+     "k": "strike",
+     "d": "the scorpion striking: the tail whipping forward over its head, stinger driving down in front"
+    },
+    {
+     "k": "stuck",
+     "d": "the scorpion with its stinger stuck deep in the ground in front of it, tail stretched, straining"
+    },
+    {
+     "k": "grab_tell",
+     "d": "the scorpion with both pincers wide open, drawn back"
+    },
+    {
+     "k": "grab",
+     "d": "the scorpion closing both pincers forward"
+    },
+    {
+     "k": "sweep",
+     "d": "the scorpion sweeping one pincer low along the floor"
+    },
+    {
+     "k": "lash",
+     "d": "the scorpion lashing its tail behind it"
+    },
+    {
+     "k": "hiss",
+     "d": "the scorpion rearing, pincers high, hissing"
+    },
+    {
+     "k": "burrow",
+     "d": "the scorpion half sunk into sand, only the tail and back showing"
+    },
+    {
+     "k": "emerge",
+     "d": "the scorpion bursting up out of the ground claws first"
+    },
+    {
+     "k": "hurt",
+     "d": "the scorpion recoiling"
+    },
+    {
+     "k": "stun",
+     "d": "the scorpion dazed, tail drooping"
+    },
+    {
+     "k": "purified",
+     "d": "the scorpion purified, plates turned bronze-gold, tail lowered, at rest",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "emerald",
+     "d": "a sparkling green emerald flash with four-point glints"
+    },
+    {
+     "k": "sand_wave",
+     "d": "a low wave of thrown sand rolling along the ground"
+    },
+    {
+     "k": "crack",
+     "d": "the ground bulging and cracking, dust spurting"
+    },
+    {
+     "k": "venom",
+     "d": "a spray of bright green venom drops"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Underleaf",
+   "korder": 7,
+   "id": "mulch",
+   "name": "Mulch",
+   "role": "npc",
+   "kind": "robot woodlouse",
+   "plan": "insect",
+   "corrupt": false,
+   "turn": false,
+   "look": "MULCH: a friendly robot WOODLOUSE, a dome of overlapping grey plates, many small legs, two antennae, soft cyan eye-lights",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "Mulch standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "Mulch talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "Mulch talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "Mulch at work: sniffing the ground with its antennae"
+    },
+    {
+     "k": "work_b",
+     "d": "Mulch at work, the other half of the motion: sniffing the ground with its antennae"
+    },
+    {
+     "k": "notice",
+     "d": "Mulch noticing someone arrive: turning its head and shoulders toward the viewer"
+    },
+    {
+     "k": "curled",
+     "d": "Mulch curled up into a ball, powered down"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Underleaf",
+   "korder": 7,
+   "id": "hornback",
+   "name": "Hornback",
+   "role": "enemy",
+   "kind": "robot stag beetle",
+   "plan": "insect",
+   "look": "HORNBACK: a mechanical STAG BEETLE, a heavy armoured front, huge branched mandibles, a glossy dark brown-bronze shell",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the beetle standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the beetle walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the beetle walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the beetle running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the beetle running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "grapple",
+     "d": "the beetle seizing forward with its mandibles"
+    },
+    {
+     "k": "throw",
+     "d": "the beetle throwing its head up, mandibles open"
+    },
+    {
+     "k": "on_back",
+     "d": "the beetle tipped on its back, legs waving"
+    },
+    {
+     "k": "hurt",
+     "d": "the beetle recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the beetle dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the beetle collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Underleaf",
+   "korder": 7,
+   "id": "skipper",
+   "name": "Skipper",
+   "role": "enemy",
+   "kind": "robot cricket",
+   "plan": "insect",
+   "look": "SKIPPER: a mechanical CRICKET, long folded jumping hind legs, long antennae, green-bronze plates",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the cricket standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the cricket walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the cricket walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the cricket running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the cricket running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "chirp",
+     "d": "the cricket chirping, wings raised and rubbing"
+    },
+    {
+     "k": "leap",
+     "d": "the cricket in a long leap, hind legs kicked out",
+     "air": true
+    },
+    {
+     "k": "hurt",
+     "d": "the cricket recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the cricket dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the cricket collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Underleaf",
+   "korder": 7,
+   "id": "pill",
+   "name": "Pill",
+   "role": "enemy",
+   "kind": "robot pill bug",
+   "plan": "insect",
+   "look": "PILL: a mechanical PILL BUG, a dome of overlapping slate plates, many short legs",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the pill bug walking"
+    },
+    {
+     "k": "ball",
+     "d": "the pill bug rolled tight into an armoured ball"
+    },
+    {
+     "k": "peek",
+     "d": "the pill bug half uncurled, peeking"
+    },
+    {
+     "k": "hurt",
+     "d": "the pill bug flinching"
+    },
+    {
+     "k": "down",
+     "d": "the pill bug on its back"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Underleaf",
+   "korder": 7,
+   "id": "twigling",
+   "name": "Twigling",
+   "role": "enemy",
+   "kind": "robot stick insect",
+   "plan": "insect",
+   "look": "TWIGLING: a mechanical STICK INSECT, a long thin twig-like body of bark-brown plates, long thin legs",
+   "poses": [
+    {
+     "k": "twig",
+     "d": "the stick insect frozen still, looking like a twig"
+    },
+    {
+     "k": "sway",
+     "d": "the stick insect swaying"
+    },
+    {
+     "k": "strike",
+     "d": "the stick insect striking with its front legs"
+    },
+    {
+     "k": "walk_a",
+     "d": "walking"
+    },
+    {
+     "k": "walk_b",
+     "d": "walking, the other step"
+    },
+    {
+     "k": "down",
+     "d": "collapsed"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Underleaf",
+   "korder": 7,
+   "id": "pitmaw",
+   "name": "PITMAW",
+   "role": "mini",
+   "kind": "robot antlion",
+   "plan": "insect",
+   "look": "PITMAW: a giant mechanical ANTLION larva, a fat bristled body, a huge head with long curved sickle jaws",
+   "poses": [
+    {
+     "k": "lurk",
+     "d": "the antlion buried, only its jaws showing above sand"
+    },
+    {
+     "k": "flick",
+     "d": "the antlion flicking sand with its head"
+    },
+    {
+     "k": "surge",
+     "d": "the antlion surging up, head and throat out, jaws wide"
+    },
+    {
+     "k": "hurt",
+     "d": "the antlion recoiling"
+    },
+    {
+     "k": "down",
+     "d": "the antlion beaten"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "sand",
+     "d": "a spray of flicked sand"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Underleaf",
+   "korder": 7,
+   "id": "dungthrone",
+   "name": "DUNGTHRONE",
+   "role": "mini",
+   "kind": "robot dung beetle",
+   "plan": "insect",
+   "look": "DUNGTHRONE: a mechanical DUNG BEETLE with a broad shovel head, pushing a huge ball of compacted scrap twice the hero's size",
+   "poses": [
+    {
+     "k": "push",
+     "d": "the beetle pushing its scrap ball walking backwards, hind legs on the ball"
+    },
+    {
+     "k": "on_back",
+     "d": "the beetle thrown on its back"
+    },
+    {
+     "k": "walk_a",
+     "d": "walking"
+    },
+    {
+     "k": "walk_b",
+     "d": "walking, the other step"
+    },
+    {
+     "k": "hurt",
+     "d": "the beetle flinching"
+    },
+    {
+     "k": "down",
+     "d": "the beetle beaten"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Underleaf",
+   "korder": 7,
+   "id": "pinner",
+   "name": "PINNER",
+   "role": "agent",
+   "kind": "robed machine",
+   "plan": "robed",
+   "look": "PINNER, an agent of the Eye: a tall coated humanoid machine, its long coat lined inside with pinned insect specimens, a specimen case on its back, long pins in its fingers",
+   "poses": [
+    {
+     "k": "stand",
+     "d": "the coated agent standing tall and still, a fan of long pins held upright"
+    },
+    {
+     "k": "walk_a",
+     "d": "the coated agent walking: near foot forward under the robe, robe swinging back"
+    },
+    {
+     "k": "walk_b",
+     "d": "the coated agent walking: the other foot forward, robe swinging the other way"
+    },
+    {
+     "k": "coil",
+     "d": "the coated agent winding up a lunge: body coiled low and back, a fan of long pins drawn back, ember-red light gathering in the cloth"
+    },
+    {
+     "k": "lunge",
+     "d": "the coated agent lunging full length forward, a fan of long pins thrust out ahead at arm's length, robe streaming back"
+    },
+    {
+     "k": "gather",
+     "d": "the coated agent gathering power: arms spread low, a fan of long pins planted, crouched to send a ring along the ground"
+    },
+    {
+     "k": "exhale",
+     "d": "the coated agent spent after the attack: bowed forward, a fan of long pins drooping, shoulders slack — open to a blow"
+    },
+    {
+     "k": "hit_high",
+     "d": "the coated agent struck high: head snapped back, arms flung up, stepping back"
+    },
+    {
+     "k": "hit_low",
+     "d": "the coated agent struck low: doubled over, one knee buckling"
+    },
+    {
+     "k": "lock",
+     "d": "the coated agent locked by the hero's song: kneeling on one knee, head bowed, frozen"
+    },
+    {
+     "k": "throw",
+     "d": "the agent throwing a fan of pins"
+    },
+    {
+     "k": "reload",
+     "d": "the agent with the case on its back open, reaching into it"
+    },
+    {
+     "k": "pure",
+     "d": "the coated agent after the battle, purified: standing quietly, a fan of long pins lowered, at peace",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "pins",
+     "d": "a fan of long silver pins in flight"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Underleaf",
+   "korder": 7,
+   "id": "orchidscythe",
+   "name": "ORCHIDSCYTHE",
+   "role": "boss",
+   "kind": "robot orchid mantis",
+   "plan": "insect",
+   "look": "ORCHIDSCYTHE, the Underleaf's sage: a mechanical ORCHID MANTIS, petal-shaped pink-white plates on its legs, raptorial forelegs folded like scythes, a triangular head",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the mantis standing at rest, weight settled, breathing, head level"
+    },
+    {
+     "k": "walk_a",
+     "d": "the mantis walking: near foreleg reaching forward, far hind leg pushing back, body level"
+    },
+    {
+     "k": "walk_b",
+     "d": "the mantis walking, the opposite step: near foreleg planted under the chest, near hind leg reaching forward"
+    },
+    {
+     "k": "run_a",
+     "d": "the mantis running flat out, fully EXTENDED: forelegs reaching far forward, hind legs stretched far back, body low and long",
+     "air": true
+    },
+    {
+     "k": "run_b",
+     "d": "the mantis running flat out, fully GATHERED: all four legs bunched under the body, back arched up",
+     "air": true
+    },
+    {
+     "k": "sway",
+     "d": "the mantis swaying like a leaf"
+    },
+    {
+     "k": "snap",
+     "d": "the mantis snapping its scythe forelegs forward at full reach"
+    },
+    {
+     "k": "missed",
+     "d": "the mantis after a missed snap, elbows bare"
+    },
+    {
+     "k": "fly",
+     "d": "the mantis in flight, wings open",
+     "air": true
+    },
+    {
+     "k": "purified",
+     "d": "the mantis purified, still",
+     "pure": true
+    },
+    {
+     "k": "hurt",
+     "d": "the mantis recoiling from a blow to the head: head thrown up and back, body twisting away, one foreleg lifted, a plate knocked loose"
+    },
+    {
+     "k": "stun",
+     "d": "the mantis dazed: head hanging low and swaying, legs splayed wide to stay up, eye-lights flickering dim"
+    },
+    {
+     "k": "down",
+     "d": "the mantis collapsed on its side on the ground, legs limp, eye-lights faint"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Virus Nest",
+   "korder": 8,
+   "id": "lumen",
+   "name": "Lumen",
+   "role": "npc",
+   "kind": "robot",
+   "plan": "biped",
+   "corrupt": false,
+   "ref": "assets/characters/npc/bust/lumen.webp",
+   "turn": false,
+   "look": "LUMEN, the lost nymph: a slender light-spirit robot wrapped in leaves, a petal skirt",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "Lumen standing at rest, relaxed"
+    },
+    {
+     "k": "talk_a",
+     "d": "Lumen talking: head turned to the listener, one hand raised as it explains"
+    },
+    {
+     "k": "talk_b",
+     "d": "Lumen talking: the other gesture, hand open, head tilted"
+    },
+    {
+     "k": "work_a",
+     "d": "Lumen at work: cupping a small light in her hands"
+    },
+    {
+     "k": "work_b",
+     "d": "Lumen at work, the other half of the motion: cupping a small light in her hands"
+    },
+    {
+     "k": "notice",
+     "d": "Lumen noticing someone arrive: turning its head and shoulders toward the viewer"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Virus Nest",
+   "korder": 8,
+   "id": "snare",
+   "name": "The Nest Snare",
+   "role": "enemy",
+   "kind": "machine-flesh polyp",
+   "plan": "construct",
+   "ref": "assets/characters/snare/rest.webp",
+   "look": "THE NEST SNARE: a thorned polyp of machine and flesh rooted to the ground, tendrils",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the snare at rest, quiet, seams dim"
+    },
+    {
+     "k": "tell",
+     "d": "the snare WINDING UP: a tendril reaching forward"
+    },
+    {
+     "k": "attack",
+     "d": "the snare FIRING: latching a tendril and reeling it in"
+    },
+    {
+     "k": "spent",
+     "d": "the snare spent and open: limp tendrils"
+    },
+    {
+     "k": "broken",
+     "d": "the snare broken: plates cracked and hanging, slumped, lights out"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "tendril",
+     "d": "a lashing violet tendril"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Virus Nest",
+   "korder": 8,
+   "id": "lens",
+   "name": "THE LENS",
+   "role": "mini",
+   "kind": "machine construct",
+   "plan": "construct",
+   "ref": "assets/source/eye/lens.jpg",
+   "look": "THE LENS, an Eye construct: a gyroscopic optical lens in rings",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the lens at rest, quiet, seams dim"
+    },
+    {
+     "k": "tell",
+     "d": "the lens WINDING UP: focusing, rings aligning"
+    },
+    {
+     "k": "attack",
+     "d": "the lens FIRING: firing a beam"
+    },
+    {
+     "k": "spent",
+     "d": "the lens spent and open: rings spinning down"
+    },
+    {
+     "k": "broken",
+     "d": "the lens broken: plates cracked and hanging, slumped, lights out"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "beam",
+     "d": "a straight beam of violet light"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Virus Nest",
+   "korder": 8,
+   "id": "pupil",
+   "name": "PUPIL",
+   "role": "agent",
+   "kind": "robed machine",
+   "plan": "robed",
+   "ref": "assets/characters/agents/pupil/stand.webp",
+   "look": "PUPIL, the last agent of the Eye: a tall robed humanoid machine with one great lens where the hood opens",
+   "poses": [
+    {
+     "k": "stand",
+     "d": "the robed agent standing tall and still, its staff held upright"
+    },
+    {
+     "k": "walk_a",
+     "d": "the robed agent walking: near foot forward under the robe, robe swinging back"
+    },
+    {
+     "k": "walk_b",
+     "d": "the robed agent walking: the other foot forward, robe swinging the other way"
+    },
+    {
+     "k": "coil",
+     "d": "the robed agent winding up a lunge: body coiled low and back, its staff drawn back, ember-red light gathering in the cloth"
+    },
+    {
+     "k": "lunge",
+     "d": "the robed agent lunging full length forward, its staff thrust out ahead at arm's length, robe streaming back"
+    },
+    {
+     "k": "gather",
+     "d": "the robed agent gathering power: arms spread low, its staff planted, crouched to send a ring along the ground"
+    },
+    {
+     "k": "exhale",
+     "d": "the robed agent spent after the attack: bowed forward, its staff drooping, shoulders slack — open to a blow"
+    },
+    {
+     "k": "hit_high",
+     "d": "the robed agent struck high: head snapped back, arms flung up, stepping back"
+    },
+    {
+     "k": "hit_low",
+     "d": "the robed agent struck low: doubled over, one knee buckling"
+    },
+    {
+     "k": "lock",
+     "d": "the robed agent locked by the hero's song: kneeling on one knee, head bowed, frozen"
+    },
+    {
+     "k": "pure",
+     "d": "the robed agent after the battle, purified: standing quietly, its staff lowered, at peace",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "gaze",
+     "d": "a cone of violet gaze light"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Virus Nest",
+   "korder": 8,
+   "id": "motherv",
+   "name": "MOTHER-V",
+   "role": "boss",
+   "kind": "radial machine core",
+   "plan": "construct",
+   "ref": "assets/source/mother/plate.jpg",
+   "aspect": "1:1",
+   "look": "MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the core at rest, plates closed"
+    },
+    {
+     "k": "pulse",
+     "d": "the core with its plates opened, the core bright"
+    },
+    {
+     "k": "charge",
+     "d": "the core gone black, halo stopped"
+    },
+    {
+     "k": "grab",
+     "d": "a tendril rearing back to grab"
+    },
+    {
+     "k": "shed",
+     "d": "shell plates breaking away"
+    },
+    {
+     "k": "stun",
+     "d": "the core dim, plates sagging"
+    },
+    {
+     "k": "pure",
+     "d": "the core at peace, gold",
+     "pure": true
+    }
+   ],
+   "vfx": [
+    {
+     "k": "null_wave",
+     "d": "an expanding wave of dark void light"
+    },
+    {
+     "k": "beam",
+     "d": "a wide beam"
+    },
+    {
+     "k": "rings",
+     "d": "concentric rings of light"
+    }
+   ]
+  }
+ ],
+ "heroLooks": [
+  {
+   "k": "bare",
+   "d": "nothing: her bare claws, no weapon, nothing on her back"
+  },
+  {
+   "k": "single",
+   "d": "ONE crystal sword sheathed on her back, diagonal, hilt over her right shoulder (a clear faceted crystal blade, a dark metal grip with one gold ring)",
+   "refs": [
+    "assets/characters/gear/blade_single.webp"
+   ]
+  },
+  {
+   "k": "dual",
+   "d": "TWO crystal swords crossed in an X on her back, hilts over both shoulders",
+   "refs": [
+    "assets/characters/gear/blade_single.webp"
+   ]
+  },
+  {
+   "k": "joined",
+   "d": "the JOINED crystal blade — two crystal blades joined at the grip into one long double blade — slung across her back",
+   "refs": [
+    "assets/characters/gear/blade_joined.webp"
+   ]
+  },
+  {
+   "k": "jets",
+   "d": "the DASH JETS: twin small rounded thruster tanks on a small frame on her back, ivory, graphite and brass, no flame",
+   "refs": [
+    "assets/characters/gear/jetpack.webp"
+   ]
+  },
+  {
+   "k": "boots",
+   "d": "AIR-JUMP BOOTS: small round ivory boots with brass rims and a tiny thruster nozzle at each heel",
+   "refs": [
+    "assets/characters/gear/boots.webp"
+   ]
+  },
+  {
+   "k": "shirt",
+   "d": "the HIDE SHIRT: a close-fitting sleeveless shirt made from the crocodile MIREJAW's own armoured hide — dark olive-bronze scutes in neat rows like real crocodile leather, stitched, ending at her hips"
+  },
+  {
+   "k": "full",
+   "d": "all of it: the joined crystal blade across her back, the dash jets, the air-jump boots and the hide shirt",
+   "refs": [
+    "assets/characters/gear/blade_joined.webp",
+    "assets/characters/gear/jetpack.webp",
+    "assets/characters/gear/boots.webp"
+   ]
+  }
+ ]
+}

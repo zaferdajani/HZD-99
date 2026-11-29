@@ -1,0 +1,322 @@
+{
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: nothing: her bare claws, no weapon, nothing on her back. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     }
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: nothing: her bare claws, no weapon, nothing on her back. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     }
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. IMAGE 2 is the real design of what she wears. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: ONE crystal sword sheathed on her back, diagonal, hilt over her right shoulder (a clear faceted crystal blade, a dark metal grip with one gold ring). Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     },
+     {
+      "role": "image_references",
+      "value": "05d40ee8-c5e4-4ea8-9c99-a85be84f9c17"
+     }
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. IMAGE 2 is the real design of what she wears. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: ONE crystal sword sheathed on her back, diagonal, hilt over her right shoulder (a clear faceted crystal blade, a dark metal grip with one gold ring). Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     },
+     {
+      "role": "image_references",
+      "value": "05d40ee8-c5e4-4ea8-9c99-a85be84f9c17"
+     }
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. IMAGE 2 is the real design of what she wears. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: TWO crystal swords crossed in an X on her back, hilts over both shoulders. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     },
+     {
+      "role": "image_references",
+      "value": "05d40ee8-c5e4-4ea8-9c99-a85be84f9c17"
+     }
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. IMAGE 2 is the real design of what she wears. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: TWO crystal swords crossed in an X on her back, hilts over both shoulders. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     },
+     {
+      "role": "image_references",
+      "value": "05d40ee8-c5e4-4ea8-9c99-a85be84f9c17"
+     }
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. IMAGE 2 is the real design of what she wears. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: the JOINED crystal blade — two crystal blades joined at the grip into one long double blade — slung across her back. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     },
+     {
+      "role": "image_references",
+      "value": "f6e9fc78-5a73-480f-b90a-f3e384cb16f3"
+     }
+    ]
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. IMAGE 2 is the real design of what she wears. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: the JOINED crystal blade — two crystal blades joined at the grip into one long double blade — slung across her back. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     },
+     {
+      "role": "image_references",
+      "value": "f6e9fc78-5a73-480f-b90a-f3e384cb16f3"
+     }
+    ]
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. IMAGE 2 is the real design of what she wears. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: the DASH JETS: twin small rounded thruster tanks on a small frame on her back, ivory, graphite and brass, no flame. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     },
+     {
+      "role": "image_references",
+      "value": "7728834b-eb5a-4703-85bc-1ec16d37a8c7"
+     }
+    ]
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. IMAGE 2 is the real design of what she wears. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: the DASH JETS: twin small rounded thruster tanks on a small frame on her back, ivory, graphite and brass, no flame. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     },
+     {
+      "role": "image_references",
+      "value": "7728834b-eb5a-4703-85bc-1ec16d37a8c7"
+     }
+    ]
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. IMAGE 2 is the real design of what she wears. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: AIR-JUMP BOOTS: small round ivory boots with brass rims and a tiny thruster nozzle at each heel. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     },
+     {
+      "role": "image_references",
+      "value": "874d6dab-f99b-4611-b5b1-ad6a16f9c6e2"
+     }
+    ]
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is the hero herself. IMAGE 2 is the real design of what she wears. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: AIR-JUMP BOOTS: small round ivory boots with brass rims and a tiny thruster nozzle at each heel. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "3:4",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "d7a4417f-aba3-4199-9080-c78013087be6"
+     },
+     {
+      "role": "image_references",
+      "value": "874d6dab-f99b-4611-b5b1-ad6a16f9c6e2"
+     }
+    ]
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "index": 0,
+   "job": "hero.gear.bare",
+   "take": 0,
+   "sha": "81279b0acf9b"
+  },
+  {
+   "index": 1,
+   "job": "hero.gear.bare",
+   "take": 1,
+   "sha": "81279b0acf9b"
+  },
+  {
+   "index": 2,
+   "job": "hero.gear.single",
+   "take": 0,
+   "sha": "66142b4b7590"
+  },
+  {
+   "index": 3,
+   "job": "hero.gear.single",
+   "take": 1,
+   "sha": "66142b4b7590"
+  },
+  {
+   "index": 4,
+   "job": "hero.gear.dual",
+   "take": 0,
+   "sha": "2a52d26cc11e"
+  },
+  {
+   "index": 5,
+   "job": "hero.gear.dual",
+   "take": 1,
+   "sha": "2a52d26cc11e"
+  },
+  {
+   "index": 6,
+   "job": "hero.gear.joined",
+   "take": 0,
+   "sha": "9b9965c78104"
+  },
+  {
+   "index": 7,
+   "job": "hero.gear.joined",
+   "take": 1,
+   "sha": "9b9965c78104"
+  },
+  {
+   "index": 8,
+   "job": "hero.gear.jets",
+   "take": 0,
+   "sha": "599020e26223"
+  },
+  {
+   "index": 9,
+   "job": "hero.gear.jets",
+   "take": 1,
+   "sha": "599020e26223"
+  },
+  {
+   "index": 10,
+   "job": "hero.gear.boots",
+   "take": 0,
+   "sha": "46063b47885d"
+  },
+  {
+   "index": 11,
+   "job": "hero.gear.boots",
+   "take": 1,
+   "sha": "46063b47885d"
+  }
+ ]
+}
