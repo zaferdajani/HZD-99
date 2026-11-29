@@ -59,14 +59,14 @@ const jobs = [];
 const add = (c, stage, name, prompt, o) => jobs.push(Object.assign({
   id: `${c.id}.${stage}.${name}`, char: c.id, name: c.name, kingdom: c.kingdom, stage, label: name,
   model: 'gpt_image_2_6', aspect: c.aspect || '16:9', takes: stage === 'approve' ? 2 : 1,
-  after: stage === 'approve' ? null : `${c.id}.approve`, refs: refs(c), prompt,
+  after: stage === 'approve' ? null : `${c.id}.approve`, refs: stage === 'approve' ? refs(c) : (c.hero ? [] : [STYLE_REF]), prompt,
 }, o || {}));
 
 for (const c of R.characters) {
   const who = `${heroLead(c)}${look(c)}${tint(c)}`;
   const size = c.size ? ` Scale: ${c.size}.` : '';
-  // 1 APPROVE — the plate he says yes to; everything after is drawn FROM it
-  add(c, 'approve', 'plate', `${HOUSE} ${who}${size} Pose: ${c.rest || 'standing at rest, every foot planted, weight settled, alert'}. True side view, profile, facing LEFT. ${PLATE_RULES(bgOf(c))}`);
+  // 1 APPROVE — the plate he says yes to; everything after is drawn FROM it (the hero's is her canon)
+  if (!c.approved) add(c, 'approve', 'plate', `${HOUSE} ${who}${size} Pose: ${c.rest || 'standing at rest, every foot planted, weight settled, alert'}. True side view, profile, facing LEFT. ${PLATE_RULES(bgOf(c))}`);
   if (c.role === 'gear') continue;
   const SAME = `the SAME ${c.kind || 'character'} as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing.`;
   // 2 TURN — the angles a turn and a 3D read need
@@ -106,14 +106,24 @@ if (bi > 0) {
   const MEDIA = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/logbook/media.json'), 'utf8'));
   const oi = process.argv.indexOf('--only'); const only = oi > 0 ? new Set(process.argv[oi + 1].split(',')) : null;
   const approved = fs.existsSync(path.join(ROOT, 'docs/logbook/approved.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/logbook/approved.json'), 'utf8')) : {};
+  for (const c of R.characters) if (c.approved && !approved[c.id]) approved[c.id] = c.approved;
   const reqs = [], held = [];
   for (const j of jobs.filter(x => x.stage === stage && (!only || only.has(x.char)))) {
     let refs = j.refs.slice();
     if (j.refsFromApproved) { const a = approved[j.char]; if (!a) { held.push(j.id + ' (not approved yet)'); continue; } refs = [a, ...refs]; }
+    refs = [...new Set(refs)];
+    // say what each reference is FOR: a reference pulls style and subject alike unless told (skill art-prompts §1)
+    const ch = R.characters.find(c => c.id === j.char) || {};
+    const role = (r, n) => r === STYLE_REF ? `IMAGE ${n} shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape.`
+      : r === 'assets/source/ref/hzd99_canon.jpg' ? `IMAGE ${n} is the hero herself.`
+      : r === approved[j.char] ? `IMAGE ${n} is THIS character as approved: keep its design exactly.`
+      : r === ch.ref ? `IMAGE ${n} is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image.`
+      : `IMAGE ${n} is the real design of what she wears.`;
+    const lead = refs.map((r, i) => role(r, i + 1)).join(' ');
     const ids = refs.map(r => MEDIA[r] || (/^[0-9a-f-]{36}$/.test(r) ? r : null));
     if (ids.includes(null)) { held.push(j.id + ' (reference not imported: ' + refs.filter(r => !MEDIA[r] && !/^[0-9a-f-]{36}$/.test(r)).join(', ') + ')'); continue; }
     for (let t = 0; t < j.takes; t++) reqs.push({ job: j.id, take: t, params: {
-      model: j.model, prompt: j.prompt, aspect_ratio: j.aspect, quality: 'high', resolution: '2k', use_unlim: true,
+      model: j.model, prompt: (lead ? lead + ' ' : '') + j.prompt, aspect_ratio: j.aspect, quality: 'high', resolution: '2k', use_unlim: true,
       ...(ids.length ? { medias: ids.map(v => ({ role: 'image_references', value: v })) } : {}),
     } });
   }
@@ -123,7 +133,7 @@ if (bi > 0) {
   for (let i = 0; i < reqs.length; i += 12) {
     const part = reqs.slice(i, i + 12);
     const name = String(files.length + 1).padStart(2, '0') + '.json';
-    fs.writeFileSync(path.join(dir, name), JSON.stringify({ requests: part.map((r, k) => ({ index: i + k, params: r.params })), jobs: part.map((r, k) => ({ index: i + k, job: r.job, take: r.take })) }, null, 1));
+    fs.writeFileSync(path.join(dir, name), JSON.stringify({ requests: part.map((r, k) => ({ index: i + k, params: r.params })), jobs: part.map((r, k) => ({ index: i + k, job: r.job, take: r.take, sha: require('crypto').createHash('sha1').update(r.params.prompt).digest('hex').slice(0, 12) })) }, null, 1));
     files.push(name);
   }
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ stage, files, pictures: reqs.length, held }, null, 1));
