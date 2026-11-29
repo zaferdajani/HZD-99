@@ -83,6 +83,10 @@ const HUM_PAL = {
 };
 // the art that replaces a painter, kind -> { ready(), paint(c, pose, e) } (empty until fired)
 const HUM_ART = {};
+// MORE KINDS, FROM OTHER FILES (js/hum-spiders.js: the spider cave's jumper, trapdoor, orb-weaver
+// and huntsman): kind -> { init(e), hit(e) (a blow ended what it was doing), armour(e), hbox(e),
+// shadow(e) (does it cast one now) }; every hook optional, read where the six kinds are read.
+const HUM_EXT = {};
 
 // ---- the recordings -------------------------------------------------------
 // HOW LOUD EACH TAKE IS: its loudest tenth of a second, measured by tools/hum-audio.py
@@ -175,6 +179,7 @@ function humEnsure(e) {
   if (e.kind === 'dangler') humDanglerInit(e);
   if (e.kind === 'spiderling') { e.roamT = rnd(0.4, 1.4); e.pauseT = 0; }
   if (e.kind === 'nurse') { e.revN = 0; }
+  if (HUM_EXT[e.kind] && HUM_EXT[e.kind].init) HUM_EXT[e.kind].init(e);
 }
 
 // ---- the worker's flight -----------------------------------------------------
@@ -628,7 +633,7 @@ function humArmour(e) {
     case 'worker': return e.hs === 'wheel' || e.hs === 'peel' ? 1 : HUM.worker.armForm;
     case 'lancer': return e.hs === 'stuck' || (e.hs === 'rise' && e.hAge < 0.3) ? 1 : HUM.lancer.armAir;
     case 'dangler': return e.threaded && !e.disabled ? (e.hideB = HUM.dangler.armHang) : (e.hideB = 1);
-    default: return 1;
+    default: return HUM_EXT[e.kind] && HUM_EXT[e.kind].armour ? HUM_EXT[e.kind].armour(e) : 1;
   }
 }
 const HUM_STEP = { worker: humWorkerStep, lancer: humLancerStep, grub: humGrubStep, nurse: humNurseStep,
@@ -649,6 +654,7 @@ function humStep(e, dt) {
     else if (e.hs === 'rear') { humSet(e, 'sag', HUM.grub.sag); e.atkCD = rnd(1, 1.8); }
     else if (e.hs === 'crouch' || e.hs === 'pounce') humSet(e, 'recover', HUM.spider.recover);
     else if (e.hs === 'windprep' || e.hs === 'swing') humSet(e, 'back', HUM.dangler.back);
+    else if (HUM_EXT[e.kind] && HUM_EXT[e.kind].hit) HUM_EXT[e.kind].hit(e);
   }
   const px = player.x + player.w / 2, py = player.y + player.h / 2, cx = e.x + e.w / 2, cy = e.y + e.h / 2;
   HUM_STEP[e.kind](e, dt, px, py, cx, cy);
@@ -782,7 +788,7 @@ function humSpiderPose(e) {
     let foot, up = true;
     if (down) {                                     // on its back: legs curled up over the body
       const wig = e.hs === 'flipped' ? Math.sin(e.anim * 18 + i) * 3 : 0;
-      foot = R(hipX[j] + rest[j] * 0.55, 5 + (j % 2) * 3 + wig);
+      foot = R(hipX[j] * 0.5 + rest[j] * 0.14, 1.5 + (j % 2) * 1.5 + wig * 0.5);
     } else if (hung) {                              // spread, the front pair reaching (fangs up in the tell)
       const wind = e.hs === 'windprep' ? tell : e.hs === 'swing' ? 1 : 0;
       foot = R(rest[j] * 1.05 + (j < 2 ? wind * 6 : 0), 14 + (j < 2 ? -wind * 16 : 0) + Math.sin(e.anim * 2 + i) * 1.2 + (near ? 0 : -3));
@@ -802,10 +808,12 @@ function humSpiderPose(e) {
         foot = [fx, gy - lift * s];
       }
     }
-    const a = (big ? 18 : 17) * s, b = (big ? 22 : 21) * s;
+    // (curled on its back the legs fold toward us over the belly: they read shorter)
+    const fold = down ? 0.55 : 1, a = (big ? 18 : 17) * s * fold, b = (big ? 22 : 21) * s * fold;
     const k1 = humIK(hip[0], hip[1], foot[0], foot[1], a, b, true), k2 = humIK(hip[0], hip[1], foot[0], foot[1], a, b, false);
     // a spider's knees stand ABOVE its body; on its back they fold out to the side
-    const kk = down ? (Math.abs(k1[0] - cx) > Math.abs(k2[0] - cx) ? k1 : k2) : (k1[1] < k2[1] ? k1 : k2);
+    // (on its back they fold in, tight over the belly: the knee nearer the body; js/hum-spiders.js paints it)
+    const kk = down ? (Math.hypot(k1[0] - cx, k1[1] - cy) < Math.hypot(k2[0] - cx, k2[1] - cy) ? k1 : k2) : (k1[1] < k2[1] ? k1 : k2);
     legs.push({ near, hip, knee: [kk[0], kk[1]], foot: [kk[2], kk[3]], j });
   }
   return { kind: e.kind, f, s, ceph, cR: (big ? 7.5 : 6.5) * s, abd, aR: [(big ? 11.5 : 10) * s, (big ? 9.5 : 8) * s], rot, eye, fang,
@@ -960,7 +968,8 @@ function humDraw(c, e) {
   G.humPose = G.humPose || {}; G.humPose[e.kind] = p;          // the last pose drawn, for the harness
   // a body on the ground casts its shadow there; a flier casts nothing that floats under it
   const fam = HUM_KINDS[e.kind];
-  if (!G.artProbe && (fam === 'walk' || fam === 'lie' || (fam === 'hang' && !e.threaded) || e.disabled || e.hs === 'stuck') && (e.on || e.disabled || fam === 'lie'))
+  const X = HUM_EXT[e.kind];
+  if (!G.artProbe && (X && X.shadow ? X.shadow(e) : (fam === 'walk' || fam === 'lie' || (fam === 'hang' && !e.threaded) || e.disabled || e.hs === 'stuck') && (e.on || e.disabled || fam === 'lie')))
     contactShadow(c, e.x + e.w / 2, e.y + e.h, e.w * 0.55, 0.34);
   c.save();
   if (e.hurtT > 0 && !(typeof FOE_READ !== 'undefined' && FOE_READ.sil)) c.globalAlpha *= 0.75;
@@ -999,6 +1008,7 @@ function humDraw(c, e) {
     const _hb = hurtBoxOf;
     hurtBoxOf = function (e) {
       if (!humIs(e)) return _hb(e);
+      if (HUM_EXT[e.kind] && HUM_EXT[e.kind].hbox) { const xb = HUM_EXT[e.kind].hbox(e); if (xb) return xb; }
       const fam = HUM_KINDS[e.kind], cx = e.x + e.w / 2;
       if (fam === 'lie') { const up = e.hs === 'rear' ? 0.6 : 0.15; return { x: e.x - 4, y: e.y - e.h * up, w: e.w + 8, h: e.h * (1 + up) }; }
       const K = HUM_HB[fam === 'hang' && !e.threaded ? 'walk' : fam], w = e.w * K[0], h = e.h * K[1];

@@ -8259,6 +8259,13 @@ const EKIND = {
   nurse: { w: 34, h: 30, hp: 30, spd: 115 },
   dangler: { w: 40, h: 34, hp: 34, spd: 120 },
   spiderling: { w: 40, h: 30, hp: 16, spd: 120 },
+  // THE SPIDER CAVE's (js/hum-spiders.js; owner, 2026-11-29): the jumping spider, the trapdoor
+  // spider (under its lid in the floor), the orb-weaver (on its wheel across the way) and the
+  // huntsman (flat, on the roof). spd is the body's walk; the huntsman runs the roof faster.
+  jumper: { w: 64, h: 50, hp: 26, spd: 120 },
+  trapdoor: { w: 68, h: 48, hp: 30, spd: 110 },
+  orbweaver: { w: 52, h: 44, hp: 40, spd: 110 },
+  huntsman: { w: 72, h: 32, hp: 30, spd: 150 },
 };
 // Authored roles, never inferred from the sprite colour. Sages keep their
 // dedicated rescue encounter; industrial hazards contain no captive person.
@@ -8269,7 +8276,8 @@ const STORY_ACTOR_ROLES = Object.freeze({
   kiln: 'empty-construct', rime: 'empty-construct', snare: 'empty-construct',
   // the hive's (js/hum-foes.js): infected like the meadow's, bound by her blow, purified by the crystal
   worker: 'infected-person', lancer: 'infected-person', grub: 'infected-person', nurse: 'infected-person',
-  dangler: 'infected-person', spiderling: 'infected-person'
+  dangler: 'infected-person', spiderling: 'infected-person',
+  jumper: 'infected-person', trapdoor: 'infected-person', orbweaver: 'infected-person', huntsman: 'infected-person'
 });
 // ...and a STAGED body (the corridor meeting, the break: Boss.meet) is a
 // scene, not a fight — no blow lands on it, so nothing can free or fell the

@@ -28,7 +28,7 @@ const WEB = {
   hold: 2.0,         // a floor web holds her this long...
   mash: 0.2,         // ...less this much for every attack or jump press
   regrab: 0.9,       // freed, she cannot be caught again for this long (time to step out)
-  snap: 0.42,        // the parted halves recoil to their anchors
+  snap: 0.6,         // the parted halves recoil to their anchors, curling
   bead: 46,          // a dew bead every this many px along a strand
 };
 G.webs = G.webs || [];
@@ -39,9 +39,13 @@ function webAnchor(x, y) {
   const tx = Math.floor(x / TILE), ty = Math.floor(y / TILE), g = G.grid;
   const solid = (r, c) => g[r] && (g[r][c] === '#' || g[r][c] === 'B');
   if (solid(ty, tx)) {
-    // inside rock: come out to the face it is nearest (above, then below)
-    if (!solid(ty - 1, tx)) return [x, ty * TILE];
-    if (!solid(ty + 1, tx)) return [x, (ty + 1) * TILE];
+    // inside rock: come out to the face it is nearest (above, then below; a cave's roof is
+    // carved at a different height in every column, so look a few rows)
+    for (let k = 1; k < 9; k++) {
+      if (ty - k >= 0 && !solid(ty - k, tx) && solid(ty - k + 1, tx) && ty > g.length / 2) return [x, (ty - k + 1) * TILE];
+      if (g[ty + k] && !solid(ty + k, tx)) return [x, (ty + k) * TILE];
+      if (ty - k >= 0 && !solid(ty - k, tx)) return [x, (ty - k + 1) * TILE];
+    }
     return [x, y];
   }
   if (solid(ty + 1, tx) || solid(ty + 2, tx)) return [x, typeof humGroundY === 'function' ? humGroundY(x, y) : (solid(ty + 1, tx) ? ty + 1 : ty + 2) * TILE];
@@ -53,10 +57,23 @@ function webAnchor(x, y) {
 function webThread(x1, y1, x2, y2, opts) {
   opts = opts || {};
   const w = { id: ++WEB_ID, kind: 'thread', x1, y1, x2, y2, hp: opts.hp || 1, cut: 0, cutAt: 0.5, owner: opts.owner || null,
-              onCut: opts.onCut || null, guard: opts.guard || null, grow: opts.grow || 0, age: 0, quiver: 0, side: 0, tag: opts.tag || null };
+              onCut: opts.onCut || null, guard: opts.guard || null, grow: opts.grow || 0, age: 0, quiver: 0, side: 0, tag: opts.tag || null,
+              // how it is drawn: `cable` fibres twisted into one line (a strung thread is a cable of three),
+              // `nodraw` for a wall that is drawn as something else (the orb-weaver's wheel)
+              cable: opts.cable || 0, nodraw: !!opts.nodraw, seed: (WEB_ID * 37) % 101 };
   G.webs.push(w);
   if (!opts.silent && typeof sfx === 'function') sfx('web_twang');
   return w;
+}
+// AN ORB WEB, the wheel an orb-weaver hangs across the way (js/hum-spiders.js holds its walls and
+// moorings): drawn here, behind the bodies. { hx, hy, rx, ry } its hub and radii; `pull` 0..1 the
+// spider drawing it taut; `fallT` once it has torn loose (it falls and becomes a web on the floor)
+function webOrb(hx, hy, rx, ry, opts) {
+  opts = opts || {};
+  const o = { id: ++WEB_ID, kind: 'orb', hx, hy, rx, ry, owner: opts.owner || null, seed: opts.seed != null ? opts.seed : WEB_ID * 13,
+              age: 0, quiver: 0, pull: 0, fallT: 0, floorY: null, tag: opts.tag || 'orb', gone: 0 };
+  G.webs.push(o);
+  return o;
 }
 // A FLOOR WEB over [x, x + w] on the ground. opts: { owner, life (seconds; none = it stays), fall (it comes down from y0 first) }
 function webFloor(x, w, opts) {
@@ -82,7 +99,7 @@ function webFromRoom(def) {
     if (e[0] !== 'web') continue;
     if (e[3] === 'thread') {
       const a = webAnchor(e[1] * TILE + TILE / 2, e[2] * TILE + TILE / 2), b = webAnchor(e[4] * TILE + TILE / 2, e[5] * TILE + TILE / 2);
-      webThread(a[0], a[1], b[0], b[1], { silent: true, tag: 'room' });
+      webThread(a[0], a[1], b[0], b[1], { silent: true, tag: 'room', cable: 3 });
     } else if (e[3] === 'floor') {
       webFloor(e[1] * TILE, Math.max(1, e[4] || 2) * TILE, { tag: 'room' });
     }
@@ -207,76 +224,295 @@ function webStep(dt) {
     if (w.quiver > 0) w.quiver = Math.max(0, w.quiver - dt * 2.2);
     if (w.cut) w.cut += dt;
     if (w.kind === 'floor' && w.life && w.age > w.life) w.gone = (w.gone || 0) + dt;
+    // a torn-loose wheel falls for 0.6 s and lies on the floor as a web there
+    if (w.kind === 'orb' && w.fallT > 0 && !w.gone) {
+      w.fallT += dt;
+      if (w.fallT > 0.6) {
+        w.gone = 1;
+        const life = typeof HSP !== 'undefined' ? HSP.orb.fallLife : 9;
+        const f = webFloor(w.hx - w.rx - 24, w.rx * 2 + 48, { life, tag: 'orbfall', owner: w.owner });
+        f.fromOrb = 1;
+      }
+    }
   }
-  G.webs = G.webs.filter(w => !(w.cut > WEB.snap) && !(w.gone > 0.6));
+  G.webs = G.webs.filter(w => !(w.cut > WEB.snap) && !(w.gone > 0.6) && !(w.kind === 'orb' && w.gone));
 }
 
 // ---------------------------------------------------------------------------
-// THE SILK, DRAWN. A strand is a pale line with a thinner, brighter core and
-// dew beads: it catches the light faintly, and it is legible at a phone's size.
-// It sags a little between its anchors and quivers when it is touched.
-function webStrand(c, x1, y1, x2, y2, sag, q, t, alpha) {
-  const mx = (x1 + x2) / 2 + Math.sin(t * 31) * q * 4, my = (y1 + y2) / 2 + sag + Math.cos(t * 27) * q * 3;
-  c.globalAlpha = 0.5 * alpha; c.strokeStyle = '#c7ccd8'; c.lineWidth = 2.6; c.lineCap = 'round';
-  c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(mx, my, x2, y2); c.stroke();
-  c.globalAlpha = 0.85 * alpha; c.strokeStyle = '#f2f5fb'; c.lineWidth = 1.1;
-  c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(mx, my, x2, y2); c.stroke();
-  const len = Math.hypot(x2 - x1, y2 - y1), n = Math.floor(len / WEB.bead);
-  c.fillStyle = '#ffffff'; c.globalAlpha = 0.55 * alpha;
-  for (let i = 1; i < n; i++) {
-    const k = i / n, u = 1 - k;
-    const bx = u * u * x1 + 2 * u * k * mx + k * k * x2, by = u * u * y1 + 2 * u * k * my + k * k * y2;
-    c.beginPath(); c.arc(bx, by, 1.3, 0, Math.PI * 2); c.fill();
+// THE SILK, DRAWN (owner, 2026-11-29: "Make sure the webs are well made. They shouldn't be
+// cartoonish. It's a 3D work, so they should look more like Silk from Silksong, but forming webs
+// and threads"). A strand is FINE FIBRE, not a line: a slightly translucent pale body, a thin
+// bright core inside it, and a soft sheen that slides along it as it sways. It hangs in a
+// catenary between its anchors (sagging with gravity), sways slowly across its length and
+// quivers when touched. A strung thread is a CABLE of three fibres twisted round each other;
+// where a strand meets rock it fans out into an ATTACHMENT DISC; DEW sits on it in beads that
+// each hold a tiny highlight. A cut strand RECOILS to its anchors and CURLS. The wheel an orb-
+// weaver spins is radials and a sagging sticky spiral, torn here and there; the floor's webs are
+// SHEETS of tangled silk on a milky film. All of it fills and strokes at fixed widths that read
+// on a phone, and none of it is a light round a body.
+// ---------------------------------------------------------------------------
+const WEB_SILK = { body: '198,205,218', fibre: '221,226,235', core: '247,249,252', dew: '222,229,240' };
+function webRand(seed) { let s = ((seed * 2654435761) ^ 0x5bd1e995) >>> 0; return () => ((s = (Math.imul(s ^ (s >>> 15), 2246822519) + 0x9e3779b9) >>> 0) % 10007) / 10007; }
+// the points of a strand: a catenary's sag along gravity, a slow sway across it, a quiver
+function webSilkPts(x1, y1, x2, y2, sag, q, t, seed, n) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+  const N = n || Math.max(6, Math.min(34, Math.round(len / 16)));
+  const sw = Math.min(1, len / 260) * (1.5 + (q || 0) * 5), ph = (seed || 0) * 0.71;
+  const pts = new Array(N + 1);
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, b = 4 * u * (1 - u);
+    const off = (Math.sin(t * 1.1 + ph + u * 2.2) * sw + Math.sin(t * 29 + u * 11 + ph) * (q || 0) * 3.2) * b;
+    pts[i] = [x1 + dx * u + nx * off, y1 + dy * u + ny * off + (sag || 0) * b];
   }
-  c.globalAlpha = 1;
+  return pts;
+}
+function webPath(c, pts, i0, i1) {
+  i0 = i0 || 0; i1 = i1 == null ? pts.length - 1 : i1;
+  c.beginPath(); c.moveTo(pts[i0][0], pts[i0][1]);
+  for (let i = i0 + 1; i < i1; i++) c.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);
+  c.lineTo(pts[i1][0], pts[i1][1]);
+}
+function webAt(pts, u) {
+  const f = clamp(u, 0, 1) * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)), k = f - i;
+  return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k];
+}
+// THE LAYERS OF ONE STRAND, from its points. o: { w (thickness), cable (fibres), seed, sheen, dew, t }
+function webDrawPts(c, pts, alpha, o) {
+  if (!(alpha > 0.01) || pts.length < 2) return;
+  o = o || {};
+  const w = o.w || 1, N = pts.length - 1, t = o.t || 0, seed = o.seed || 0;
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  // the translucent body
+  c.strokeStyle = 'rgba(' + WEB_SILK.body + ',' + (0.16 * alpha).toFixed(3) + ')'; c.lineWidth = 3.6 * w;
+  webPath(c, pts); c.stroke();
+  // the fibres: a cable is two or three twisted round each other
+  const F = o.cable || 1;
+  c.strokeStyle = 'rgba(' + WEB_SILK.fibre + ',' + ((F > 1 ? 0.4 : 0.5) * alpha).toFixed(3) + ')';
+  if (F > 1) {
+    const L = Math.hypot(pts[N][0] - pts[0][0], pts[N][1] - pts[0][1]) || 1;
+    const nx = -(pts[N][1] - pts[0][1]) / L, ny = (pts[N][0] - pts[0][0]) / L, turns = L / 10;
+    c.lineWidth = 0.85 * w;
+    for (let k = 0; k < F; k++) {
+      const ph = k * Math.PI * 2 / F, q = pts.map((p, i) => { const u = i / N, a = Math.sin(u * turns + ph + seed) * 0.5 * w * Math.min(1, 8 * u * (1 - u) + 0.15); return [p[0] + nx * a, p[1] + ny * a]; });
+      webPath(c, q); c.stroke();
+    }
+  } else { c.lineWidth = 1.15 * w; webPath(c, pts); c.stroke(); }
+  // the bright core
+  c.strokeStyle = 'rgba(' + WEB_SILK.core + ',' + (0.8 * alpha).toFixed(3) + ')'; c.lineWidth = 0.5 * w;
+  webPath(c, pts); c.stroke();
+  // the sheen: a soft brighter run that slides along the strand
+  if (o.sheen !== 0 && N >= 4) {
+    const u0 = ((t * 0.17 + seed * 0.377) % 1.5) - 0.25, half = 0.1;
+    const i0 = Math.max(0, Math.floor((u0 - half) * N)), i1 = Math.min(N, Math.ceil((u0 + half) * N));
+    if (i1 - i0 >= 2) {
+      c.strokeStyle = 'rgba(255,255,255,' + (0.26 * alpha).toFixed(3) + ')'; c.lineWidth = 1.9 * w; webPath(c, pts, i0, i1); c.stroke();
+      const j0 = Math.max(i0, Math.floor(u0 * N) - 1), j1 = Math.min(i1, j0 + 2);
+      if (j1 > j0) { c.strokeStyle = 'rgba(255,255,255,' + (0.5 * alpha).toFixed(3) + ')'; c.lineWidth = 1.0 * w; webPath(c, pts, j0, j1); c.stroke(); }
+    }
+  }
+  // dew: beads at no regular pitch, each with its own pinpoint of light
+  if (o.dew !== 0) {
+    const R = webRand(seed * 7 + 11), L = Math.hypot(pts[N][0] - pts[0][0], pts[N][1] - pts[0][1]), n = Math.floor(L / 34);
+    for (let k = 0; k < n; k++) {
+      const u = 0.06 + R() * 0.88, r = (0.8 + R() * 1.1) * w, p = webAt(pts, u);
+      c.fillStyle = 'rgba(' + WEB_SILK.dew + ',' + (0.42 * alpha).toFixed(3) + ')';
+      c.beginPath(); c.ellipse(p[0], p[1] + r * 0.25, r, r * 1.15, 0, 0, 7); c.fill();
+      c.fillStyle = 'rgba(255,255,255,' + (0.85 * alpha).toFixed(3) + ')';
+      c.beginPath(); c.arc(p[0] - r * 0.35, p[1] - r * 0.2, Math.max(0.45, r * 0.32), 0, 7); c.fill();
+    }
+  }
+}
+// THE ATTACHMENT DISC: where a strand meets rock its fibres fan out over the surface and are
+// cemented there (a little milky patch, the fibres spread like the ribs of a fan)
+function webDisc(c, p, toward, w, alpha, seed) {
+  const dx = p[0] - toward[0], dy = p[1] - toward[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+  const px = -uy, py = ux, R = webRand(seed * 13 + 5), m = [p[0] - ux * 6 * w, p[1] - uy * 6 * w];
+  c.lineCap = 'round';
+  c.strokeStyle = 'rgba(' + WEB_SILK.fibre + ',' + (0.3 * alpha).toFixed(3) + ')'; c.lineWidth = 0.6 * w;
+  c.beginPath();
+  for (let k = 0; k < 7; k++) {
+    const o = (k / 6 - 0.5) * 2 * (3 + R() * 3.5) * w;
+    c.moveTo(m[0], m[1]); c.quadraticCurveTo(m[0] + ux * 5 * w + px * o * 0.3, m[1] + uy * 5 * w + py * o * 0.3, p[0] + px * o + ux * 1.5, p[1] + py * o + uy * 1.5);
+  }
+  c.stroke();
+  c.fillStyle = 'rgba(' + WEB_SILK.body + ',' + (0.14 * alpha).toFixed(3) + ')';
+  c.beginPath(); c.ellipse(p[0] + ux * 1.2, p[1] + uy * 1.2, 7 * w, 2 * w, Math.atan2(py, px), 0, 7); c.fill();
+}
+// ONE STRAND between two points (the signature every caller uses; `o` optional):
+//   sag  px it bellies along gravity at its middle   q  how hard it quivers (0..1)
+//   o: { w, cable, seed, sheen, dew, discs: 1 both ends | 'a' the first end only }
+function webStrand(c, x1, y1, x2, y2, sag, q, t, alpha, o) {
+  o = o || {};
+  const pts = webSilkPts(x1, y1, x2, y2, sag, q, t, o.seed || 0);
+  c.save();
+  webDrawPts(c, pts, alpha, { w: o.w || 1, cable: o.cable, seed: o.seed, sheen: o.sheen, dew: o.dew, t });
+  if (o.discs) { webDisc(c, pts[0], pts[1], o.w || 1, alpha, o.seed || 0); if (o.discs !== 'a') webDisc(c, pts[pts.length - 1], pts[pts.length - 2], o.w || 1, alpha, (o.seed || 0) + 3); }
+  c.restore();
+}
+// A PARTED HALF: it springs back toward its anchor, its free end curling up as it goes
+function webCurl(c, ax, ay, bx, by, k, t, alpha, o) {
+  const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1, e = 1 - (1 - k) * (1 - k);
+  const len = L * (1 - e * 0.82), N = Math.max(6, Math.min(18, Math.round(len / 12)));
+  let a = Math.atan2(dy, dx), x = ax, y = ay;
+  const turn = ((o && o.seed) || 0) % 2 ? 1 : -1, pts = [[x, y]];
+  for (let i = 1; i <= N; i++) {
+    const u = i / N;
+    a += turn * (0.05 + e * 3.4 * u * u) / N * 2.2;
+    x += Math.cos(a) * len / N; y += Math.sin(a) * len / N + u * u * 10 * e / N * 3;
+    pts.push([x, y]);
+  }
+  webDrawPts(c, pts, alpha, { w: (o && o.w) || 1, cable: (o && o.cable) || 1, seed: o && o.seed, sheen: 0, dew: 0, t });
 }
 function drawWebThreads(c) {
   if (!G.webs || !G.webs.length) return;
   const t = simNow();
   c.save();
   for (const w of G.webs) {
-    if (w.kind !== 'thread') continue;
-    const sag = Math.min(18, Math.hypot(w.x2 - w.x1, w.y2 - w.y1) * 0.03) * (Math.abs(w.y2 - w.y1) > Math.abs(w.x2 - w.x1) ? 0.3 : 1);
+    if (w.kind !== 'thread' || w.nodraw) continue;
+    const L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1);
+    const sag = Math.min(18, L * 0.03) * (Math.abs(w.y2 - w.y1) > Math.abs(w.x2 - w.x1) ? 0.3 : 1);
+    const o = { w: w.cable >= 3 ? 0.85 : 0.8, cable: w.cable || 2, seed: w.seed || (w.id % 97), discs: 1 };
     if (!w.cut) {
       // being strung: it runs out from its first anchor
       const g = w.grow > 0 ? Math.min(1, w.age / w.grow) : 1;
-      webStrand(c, w.x1, w.y1, w.x1 + (w.x2 - w.x1) * g, w.y1 + (w.y2 - w.y1) * g, sag * g, w.quiver, t, g < 1 ? 0.75 : 1);
+      if (g < 1) o.discs = 'a';
+      webStrand(c, w.x1, w.y1, w.x1 + (w.x2 - w.x1) * g, w.y1 + (w.y2 - w.y1) * g, sag * g, w.quiver, t, g < 1 ? 0.8 : 1, o);
       continue;
     }
     // PARTED: each half recoils to its own anchor, curling as it goes
-    const k = Math.min(1, w.cut / WEB.snap), e = 1 - (1 - k) * (1 - k);
-    const cx = w.x1 + (w.x2 - w.x1) * w.cutAt, cy = w.y1 + (w.y2 - w.y1) * w.cutAt;
-    const ax = cx + (w.x1 - cx) * e, ay = cy + (w.y1 - cy) * e, bx = cx + (w.x2 - cx) * e, by = cy + (w.y2 - cy) * e;
-    webStrand(c, w.x1, w.y1, ax, ay + 10 * (1 - e), 6 * (1 - e), 1 - k, t, 1 - k * 0.7);
-    webStrand(c, w.x2, w.y2, bx, by + 10 * (1 - e), 6 * (1 - e), 1 - k, t, 1 - k * 0.7);
+    const k = Math.min(1, w.cut / WEB.snap);
+    const cx = w.x1 + (w.x2 - w.x1) * w.cutAt, cy = w.y1 + (w.y2 - w.y1) * w.cutAt, a = 1 - k * 0.75;
+    webCurl(c, w.x1, w.y1, cx, cy, k, t, a, { w: o.w, cable: o.cable, seed: o.seed });
+    webCurl(c, w.x2, w.y2, cx, cy, k, t, a, { w: o.w, cable: o.cable, seed: o.seed + 1 });
+    webDisc(c, [w.x1, w.y1], [cx, cy], o.w, a, o.seed); webDisc(c, [w.x2, w.y2], [cx, cy], o.w, a, o.seed + 3);
   }
   c.restore();
+}
+// AN ORB WEB: radials from the hub out to an irregular frame, and the sticky spiral round them,
+// sagging between the radials, torn in a sector or two. Used for the orb-weaver's wheel and, faded,
+// in the cave's backdrop (js/spider-cave.js). o: { hx, hy, rx, ry, seed, pull, quiver, fallT, floorY }
+function webOrbDraw(c, o, t, alpha, opt) {
+  opt = opt || {};
+  const R = webRand(o.seed || 1), N = opt.radials || 21, K = opt.rings || 17;
+  const sway = Math.sin(t * 0.9 + (o.seed || 0)) * 1.6 + Math.sin(t * 27) * (o.quiver || 0) * 3, pull = o.pull || 0;
+  const hx = o.hx + sway, hy = o.hy, rx = o.rx * (1 - pull * 0.05), ry = o.ry * (1 - pull * 0.05);
+  const fk = o.fallT > 0 ? clamp(o.fallT / 0.6, 0, 1) : 0, drop = fk ? (o.floorY - hy) : 0;
+  const ang = [], rim = [];
+  for (let i = 0; i < N; i++) { ang.push(-Math.PI / 2 + Math.PI * 2 * i / N + (R() - 0.5) * 0.2); rim.push(0.88 + R() * 0.16); }
+  const P = (i, r) => {
+    const fi = ((i % N) + N) % N, i0 = Math.floor(fi), fr = fi - i0, a0 = ang[i0], a1 = ang[(i0 + 1) % N] + (i0 + 1 >= N ? Math.PI * 2 : 0), a = a0 + (a1 - a0) * fr;
+    let x = hx + Math.cos(a) * rx * r, y = hy + Math.sin(a) * ry * r + Math.max(0, Math.sin(a)) * r * 5 * (1 - pull);
+    if (fk) { const sink = fk * fk * drop * (0.75 + 0.25 * r); y = Math.min(o.floorY - 2 - (1 - r) * 10 * (1 - fk), y + sink); x = hx + (x - hx) * (1 - fk * 0.35); }
+    return [x, y];
+  };
+  // which sectors are torn (the spiral is gone there for its outer rings), and the broken radial
+  const torn = {}; for (let i = 0; i < N; i++) if (R() < (opt.torn != null ? opt.torn : 0.16)) torn[i] = 0.3 + R() * 0.5;
+  const broken = Math.floor(R() * N);
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  const layer = (wid, col, a) => { c.strokeStyle = 'rgba(' + col + ',' + (a * alpha).toFixed(3) + ')'; c.lineWidth = wid; c.stroke(); };
+  // the frame and the radials
+  c.beginPath();
+  for (let i = 0; i <= N; i++) { const p = P(i, rim[i % N]); if (i) { const q = P(i - 0.5, rim[(i - 1) % N] * 0.97); c.quadraticCurveTo(q[0], q[1], p[0], p[1]); } else c.moveTo(p[0], p[1]); }
+  for (let i = 0; i < N; i++) {
+    const p0 = P(i, 0.05), p1 = P(i, i === broken ? rim[i] * 0.62 : rim[i]);
+    c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]);
+  }
+  layer(1.6 * (opt.w || 1), WEB_SILK.body, 0.12); layer(0.75 * (opt.w || 1), WEB_SILK.fibre, 0.4); layer(0.35 * (opt.w || 1), WEB_SILK.core, 0.55);
+  // the broken radial's loose end, curled
+  if (!fk) { const p = P(broken, rim[broken] * 0.62); webCurl(c, p[0], p[1], p[0] + Math.cos(ang[broken] + 1.2) * 18, p[1] + 16, 0.6, t, alpha * 0.8, { w: 0.6, seed: o.seed }); }
+  // the sticky spiral: ring after ring, each run between two radials bellying in toward the hub
+  const sheenI = ((t * 1.6 + (o.seed || 0)) % N + N) % N;
+  const spiral = (filter) => {
+    c.beginPath();
+    for (let k = 0; k < K; k++) {
+      const r0 = 0.17 + (k / (K - 1)) * 0.7;
+      for (let i = 0; i < N; i++) {
+        if (torn[i] != null && r0 > torn[i]) continue;
+        if (filter && !filter(i)) continue;
+        const rr = r0 + (i / N) * (0.7 / (K - 1));                // a spiral, not rings
+        const ja = 1 + (tnoise(k * 37 + i, (o.seed || 1) + 5) - 0.5) * 0.05, jb = 1 + (tnoise(k * 37 + i + 1, (o.seed || 1) + 5) - 0.5) * 0.05;
+        const a = P(i, Math.min(rr * ja, rim[i] * 0.96)), b = P(i + 1, Math.min((rr + 0.7 / (K - 1) / N) * jb, rim[(i + 1) % N] * 0.96)), m = P(i + 0.5, Math.min(rr, 0.96) * 0.93);
+        c.moveTo(a[0], a[1]); c.quadraticCurveTo(m[0], m[1], b[0], b[1]);
+      }
+    }
+  };
+  spiral(null); layer(1.6 * (opt.w || 1), WEB_SILK.body, 0.1); layer(0.8 * (opt.w || 1), WEB_SILK.fibre, 0.55); layer(0.3 * (opt.w || 1), WEB_SILK.core, 0.5);
+  // the sheen running round the wheel as it sways
+  spiral((i) => Math.abs(((i - sheenI + N * 1.5) % N) - N / 2) > N / 2 - 1.6); layer(1.3 * (opt.w || 1), '255,255,255', 0.28);
+  // the hub: a small dense tangle
+  c.beginPath();
+  for (let k = 0; k < 4; k++) { const r = (2.5 + k * 2.2) / ry; for (let i = 0; i <= N; i += 2) { const p = P(i + k * 0.4, r * (0.8 + R() * 0.4)); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } }
+  layer(0.8, WEB_SILK.fibre, 0.4);
+  // dew on the spiral
+  if (opt.dew !== 0) {
+    for (let k = 0; k < 18; k++) {
+      const i = Math.floor(R() * N), r = 0.25 + R() * 0.6;
+      if (torn[i] != null && r > torn[i]) continue;
+      const p = P(i + 0.5, r * 0.97), d = 0.8 + R() * 1.0;
+      c.fillStyle = 'rgba(' + WEB_SILK.dew + ',' + (0.4 * alpha).toFixed(3) + ')'; c.beginPath(); c.ellipse(p[0], p[1] + 0.3, d, d * 1.15, 0, 0, 7); c.fill();
+      c.fillStyle = 'rgba(255,255,255,' + (0.8 * alpha).toFixed(3) + ')'; c.beginPath(); c.arc(p[0] - d * 0.35, p[1] - d * 0.2, Math.max(0.45, d * 0.3), 0, 7); c.fill();
+    }
+  }
+  c.restore();
+}
+// A SHEET OF SILK ON THE FLOOR: a milky film rising a little at its middle and a tangle of fine
+// strands through it, guyed down at its ends. Its still picture is baked once (it does not move);
+// what holds her is drawn live.
+function webSheetBake(w) {
+  const x0 = w.x - 22, x1 = w.x + w.w + 22, gy = (x) => (typeof humGroundY === 'function' ? humGroundY(x, w.y) : w.y);
+  let top = Infinity, bot = -Infinity;
+  for (let x = x0; x <= x1; x += 8) { const y = gy(x); top = Math.min(top, y); bot = Math.max(bot, y); }
+  const pad = 26, cv = document.createElement('canvas');
+  cv.width = Math.ceil(x1 - x0); cv.height = Math.ceil(bot - top + pad + 6);
+  const x = cv.getContext('2d'); x.translate(-x0, -(top - pad));
+  const R = webRand(w.id * 7 + 3), ga = w.x, gb = w.x + w.w, mh = (xx) => 3 + 9 * Math.sin(Math.PI * clamp((xx - ga) / w.w, 0, 1));
+  // the film
+  x.fillStyle = 'rgba(' + WEB_SILK.body + ',0.11)';
+  x.beginPath(); x.moveTo(ga, gy(ga));
+  for (let k = 0; k <= 12; k++) { const xx = ga + w.w * k / 12; x.lineTo(xx, gy(xx) - mh(xx) * (0.8 + 0.3 * R())); }
+  x.lineTo(gb, gy(gb)); x.closePath(); x.fill();
+  // the tangle
+  const n = Math.max(7, Math.round(w.w / 6));
+  for (let i = 0; i < n; i++) {
+    const xa = ga + R() * w.w, xb = clamp(xa + (R() - 0.5) * w.w * 0.8, ga, gb);
+    const ya = gy(xa) - R() * mh(xa), yb = gy(xb) - R() * mh(xb);
+    webDrawPts(x, webSilkPts(xa, ya, xb, yb, (R() - 0.3) * 3, 0, 0, i), 0.62, { w: 0.55, sheen: 0, dew: R() < 0.25 ? 1 : 0, seed: i });
+  }
+  // the guy lines at its ends, cemented to the floor
+  for (const [ea, eb] of [[ga - 16, ga + 6], [gb + 16, gb - 6]]) {
+    const pts = webSilkPts(ea, gy(ea), eb, gy(eb) - mh(eb) * 0.8, 0, 0, 0, 3);
+    webDrawPts(x, pts, 0.7, { w: 0.7, sheen: 0, dew: 0 }); webDisc(x, pts[0], pts[1], 0.6, 0.7, w.id);
+  }
+  w._cv = cv; w._cx = x0; w._cy = top - pad;
 }
 function drawWebFloors(c) {
   if (!G.webs || !G.webs.length) return;
   const t = simNow(), H = G.webHold;
   c.save();
+  // the wheels first, behind everything
+  for (const w of G.webs) if (w.kind === 'orb' && !w.gone) webOrbDraw(c, w, t, 1);
   for (const w of G.webs) {
     if (w.kind !== 'floor') continue;
     let a = w.gone ? Math.max(0, 1 - w.gone / 0.6) : 1;
-    // falling: the sheet comes down from above, opening as it falls
-    let y = w.y, spread = 1;
-    if (w.fall > 0 && w.age < w.fall) { const k = w.age / w.fall; y = w.y0 + (w.y - w.y0) * k * k; spread = 0.45 + 0.55 * k; a *= 0.85; }
-    const cx = w.x + w.w / 2, half = w.w / 2 * spread;
+    const falling = w.fall > 0 && w.age < w.fall;
     const held = H && H.web === w, hx = held ? player.x + player.w / 2 : 0, hy = held ? player.y + player.h - 6 : 0;
-    const gy = (x) => (w.fall > 0 && w.age < w.fall) ? y : (typeof humGroundY === 'function' ? humGroundY(x, w.y) : w.y);
-    // the sheet: strands criss-crossed between pegs along the ground, lifted a hair at their middles
-    const n = Math.max(3, Math.round(w.w / 22));
-    for (let i = 0; i < n; i++) {
-      const x0 = cx - half + (2 * half) * i / n, x1 = cx - half + (2 * half) * (i + 1) / n;
-      webStrand(c, x0, gy(x0) - 1, x1, gy(x1) - 1, -3, 0, t, a * 0.9);
-      if (i % 2 === 0) { const xm = (x0 + x1) / 2; webStrand(c, x0, gy(x0) - 1, x1 + (x1 - x0) * 0.6, gy(x1) - 9, -2, 0, t, a * 0.6); webStrand(c, xm, gy(xm) - 8, x1, gy(x1) - 1, 1, 0, t, a * 0.55); }
+    const gy = (x) => (typeof humGroundY === 'function' ? humGroundY(x, w.y) : w.y);
+    if (falling) {
+      // falling: the sheet comes down from above, opening as it falls (a few long strands, live)
+      const k = w.age / w.fall, y = w.y0 + (w.y - w.y0) * k * k, half = w.w / 2 * (0.45 + 0.55 * k), cx = w.x + w.w / 2;
+      for (let i = 0; i < 5; i++) { const x0 = cx - half + 2 * half * i / 5, x1 = x0 + 2 * half / 5 * 1.6; webStrand(c, x0, y + (i % 2) * 6, Math.min(cx + half, x1), y + ((i + 1) % 2) * 6, 4, 0.4, t, 0.8 * a, { w: 0.7, seed: i, dew: 0, cable: 1 }); }
+      continue;
     }
+    if (!w._cv) webSheetBake(w);
+    if (a < 1) c.globalAlpha = a;
+    c.drawImage(w._cv, w._cx, w._cy);
+    c.globalAlpha = 1;
     // holding her: the silk stretches up to her feet
-    if (held) for (const dx of [-10, -3, 4, 11]) webStrand(c, hx + dx * 2.2, gy(hx + dx * 2.2) - 1, hx + dx * 0.5, hy, 2, 0.3 + 0.4 * Math.abs(Math.sin(t * 9)), t, 0.9);
+    if (held) for (const dx of [-10, -3, 4, 11]) webStrand(c, hx + dx * 2.2, gy(hx + dx * 2.2) - 1, hx + dx * 0.5, hy, 2, 0.3 + 0.4 * Math.abs(Math.sin(t * 9)), t, 0.9, { w: 0.8, seed: dx + 20, dew: 0, cable: 1 });
   }
   c.restore();
 }
+
 
 // ---------------------------------------------------------------------------
 // THE HOOKS (no shared file edited: each wraps a function the game already calls)

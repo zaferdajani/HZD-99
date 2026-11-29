@@ -51,6 +51,31 @@ i18n.js. Add your files to `source-files.json` (after `charmenu`). Robot world o
 | statics | `['nectar', tx, ty, 'v1'|'v2'|'v3']` — vats in F4, F6, GF1T · `['npc', tx, ty, 'wick']` WICK in F2 (sealed in wax until struck) · `['seal', tx, ty]` the two-seal door to GF1 |
 | flags | `wickWoke` · `humSeal1` (WAXWARD) `humSeal2` (DRONEMASS) · `carrierNote` (SMOKER's fragment) · `stinger` (HUSHQUEEN's drop) · `nectar_v1/v2/v3` · `venomMade` `venomOn` |
 
+## THE SPIDER CAVE (owner, 2026-11-29)
+
+*"the spider arc or chapter should start with the spider cave. Think Lord of the Rings, Shelob's spider
+cave with spiders. It should be gloomy, full of threads, background with faded spider moving, sliding down
+or up or whatever. Facing all types of spiders until I reach Black Widow. Make sure the webs are well made.
+They shouldn't be cartoonish. It's a 3D work, so they should look more like Silk from Silksong, but forming
+webs and threads."*
+
+- THE ROOMS (js/hum-world.js): F3 WAXWARD → **F4 the cave mouth** (the hive's west end: vat v1, a wasp; the
+  roof comes down into the mountain; the danglers and spiderlings, the first threads and floor webs; the pod
+  kept) → **FS1 the silk throat** (the JUMPING SPIDER alone, then a TRAPDOOR alone, then the two) → **FS2 the
+  orb hall** (the ORB-WEAVER's wheel across the way, then the HUNTSMAN in a low gallery) → **FS3 the widow's
+  throat** (all of them at once, a second wheel, the POD one door before her; the roof lifts into her hall)
+  → F5 WIDOWLOOM. Cave rock carved by `hwCave` (no step of more than one tile, floor or roof).
+- THE SPIDERS (js/hum-spiders.js; tell → attack → opening, each ≥ 0.4 s of tell): jumper coil → leap → land
+  spent; trapdoor lid lifts → burst → out in the open → back under the lid (hidden, it is no target and no
+  wall); orb-weaver pluck → flick of sticky silk (holds her or lays a floor web) → mend; ITS WEAK POINT the
+  wheel's moorings (cut both on one side: the wheel falls, it drops on its back, then hunts on the floor; cut
+  one and it strings it again); huntsman upside down on the roof → poise over her → drop → sprawl → dash and
+  spring back up.
+- THE LOOK (js/spider-cave.js) and THE SILK (js/webs.js): colder, darker light; the cave's depths hung with
+  old silk and the faded spiders living in it; the roof's silk; foreground curtains; Silksong-like strands,
+  orb wheels and floor sheets. Art hooks waiting for Higgsfield: `docs/ART_QUEUE.md` §2cl.
+- `tests/spider-cave.cjs` holds all of it.
+
 ## The way through (the order that tests/story-order.cjs must hold)
 
 the ring into F1 (wakes when the kingdom before it is done) → F2: strike WICK's wax cell, he wakes

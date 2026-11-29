@@ -21,6 +21,32 @@ in `assets/source/`, wire it, photograph it, and run `node tests/run.cjs`.
 
 ---
 
+## 2cl. THE SPIDER CAVE — its depths and its four new spiders ✱ BLOCKED ON CREDITS 2026-11-29 (owner: "Think Lord of the Rings, Shelob's spider cave ... They shouldn't be cartoonish. It's a 3D work")
+
+The cave between WAXWARD and WIDOWLOOM (F4 the mouth, FS1-FS3, into F5) plays now with CODE-DRAWN
+STAND-INS (`js/hum-spiders.js`, `js/spider-cave.js`, the silk in `js/webs.js`). Each piece has a hook that
+takes a fired plate the moment it is on disk, without touching a fight; the hooks read
+`assets/characters/hum/<dir>/rig.json` (build.cjs hands it to the page as `window.HUM_RIGS`) and register
+`<part>.webp` beside it under a MEDIA key:
+- THE SPIDERS (one parts sheet each, the rig-animation brief: one row, wide gaps, limbs straight, a real
+  spider converted to plated machine, no outline, chroma field). Dirs `jumper`, `trapdoor`, `orbweaver`,
+  `huntsman` (and `dangler`, `spiderling`, which the same painter draws now). Parts, MEDIA keys
+  `hsp_<kind>_<part>`: `cephalothorax` (side view, eyes forward; the jumper's two great front eyes),
+  `abdomen` (side view: the jumper's pale chevrons, the trapdoor's glossy plain plate, the orb-weaver's
+  folium with its white cross, the huntsman's flat mottle), `femur`, `tibia`, `tarsus` (one leg, three
+  plates, root on the left, tip on the right: `a`/`b` in rig.json), `fang` (the chelicera). The pose is the
+  stand-in's own (`HUM_POSE`), painted by `hspArtPaint`.
+- THE DEPTHS (dir `spider_cave`, MEDIA keys `hsc_<part>`): `depths` (960x540, the cave going back into the
+  dark, cold, no light source), `rock_far` (a tileable band of columns and teeth, ~1500 wide), `webs_far`
+  (tileable: sheets of old web slung between the columns, funnel webs into black holes, torn wheels, drapes,
+  wrapped cocoons — soft, out of focus), `drapes_mid` (tileable, nearer, sharper), `curtain_fg` (a hank of
+  threads hanging into the top of the picture, transparent). The faded spiders that live in the far planes
+  are drawn by code over the plates (they move); their own takes can follow: a spider sliding down its
+  dragline and climbing it, one walking upside down under a strand.
+- THE SIGNATURE TAKES (15 credits each at 480p, a real-spider reference converted to metal): the jumping
+  spider's coil and leap; the trapdoor spider bursting from its lid; the orb-weaver plucking its web; the
+  huntsman dropping off a ceiling. Show the owner each as a clip with its sheet in.
+
 ## 2cj. THE NEURAL TREE'S LAST CODE-DRAWN PICTURES ✱ BLOCKED ON CREDITS 2026-11-29 (owner: "still using the linear circles and linear attacks")
 
 The tree's window and every node now play the move FILMED IN THE GAME (`tools/skillreel.cjs`,

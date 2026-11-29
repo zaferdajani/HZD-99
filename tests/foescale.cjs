@@ -81,6 +81,9 @@ const FLOOR = 0.5, CEIL = 1.0;
       // and the hit flash. This test asks how big the MACHINE is, and a line
       // pointing at the player is neither its body nor a constant.
       e.anim = 1.2; e.hurtT = 0; e.t = 1; e.lockT = 0;
+      // a body that hides (the spider cave's trapdoor under its lid) is measured as it STANDS, out of
+      // its hole: hidden, nothing of it is the body this law is about (js/hum-spiders.js HUM_EXT.measure)
+      if (typeof HUM_EXT !== 'undefined' && HUM_EXT[kind] && HUM_EXT[kind].measure) HUM_EXT[kind].measure(e);
       cx2.clearRect(0, 0, 400, 300);
       e.draw(cx2);
       out.drawn[kind] = height();

@@ -5803,6 +5803,17 @@ function paintFringe(x, W, H) {
         x.moveTo(bx - 3 - r1 * 3, gY + 2);
         x.quadraticCurveTo(bx, gY - hgt * 0.7, bx + 3 + r2 * 3, gY + 2);
         x.closePath(); x.fill();
+      } else if (kind === 'silk') {
+        // THE SPIDER CAVE'S FLOOR (js/spider-cave.js): old silk matted on the crest — a few fine
+        // pale fibres slung low from one root to the next, pooled where the ground dips, never a lawn
+        if (typeof fbm1 === 'function' && fbm1(bx, 653) < 0.4) { x.restore(); continue; }
+        x.strokeStyle = '#c9cfdb'; x.lineCap = 'round';
+        for (let k = 0; k < 2; k++) {
+          const ex = bx + (k ? -1 : 1) * (5 + r2 * 9), hh = 2 + r1 * Math.min(hgt, 7);
+          x.globalAlpha = 0.22 + r2 * 0.18; x.lineWidth = 0.6 + r1 * 0.4;
+          x.beginPath(); x.moveTo(bx, gY + 1); x.quadraticCurveTo((bx + ex) / 2, gY - hh, ex, gY + 2); x.stroke();
+        }
+        if (r1 > 0.85) { x.globalAlpha = 0.5; x.fillStyle = '#e3e8f0'; x.beginPath(); x.arc(bx + lean * 0.3, gY - 1, 0.9, 0, 7); x.fill(); }
       } else if (kind === 'frost') {
         // NOT TEETH. The first version drew rime as upward triangles in almost
         // exactly the spike palette, on a floor that elsewhere carries real

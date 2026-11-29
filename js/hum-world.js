@@ -13,7 +13,9 @@
 //
 //   GD1 (GLACIERE's grotto) --ring, wakes once GLACIERE is purified--> F1
 //   F1 the overhang road -> F2 the comb gallery (WICK, a pod) -> F3 WAXWARD's
-//   hall -> F4 the nectar channels (vat v1, a pod, the first threads) -> F5
+//   hall -> F4 the cave mouth (vat v1, a pod, the first threads) -> the SPIDER CAVE
+//   FS1 -> FS2 -> FS3 (every kind of spider, one at a time and then together; a pod
+//   one door before the widow; js/hum-spiders.js, js/spider-cave.js) -> F5
 //   WIDOWLOOM's hall --ring, dark until BOTH hive seals--> GF1 -> GF1T (a trial,
 //   vat v3) -> GF1D (SMOKER). SMOKER purified lifts the smoke off F5's far side
 //   -> F7 VENOMSPIRE's floor, whose east wall is hollow -> F6 the jelly gallery
@@ -80,6 +82,58 @@ function hwPlugShut(tx, ty) {
     && !(G.save && G.save.flags && G.save.flags.bossVenomspire);
 }
 
+// THE SPIDER CAVE'S ROCK (owner, 2026-11-29). A cave is carved, never framed: solid rock, then a
+// cavity whose roof follows control points [x, first open row, roughness] with two slow waves and
+// a little noise on top, quantised with hysteresis so it moves at most ONE tile a column (a
+// slope, never a wall: the ledger's no-90-degree rule) and hung with short rock teeth that widen
+// into cones for the same reason. The floor is the frame's (rows 15-16) and its rolls are
+// mound()s laid on after. At each edge the mouth is level for four columns and open from `L` /
+// `R` down to row 14, so the two rooms of a seam agree row for row (tests/seam.cjs): the cave's
+// own joins use HW_CAVE_TOP, the hive's frame rooms open from row 1.
+const HW_CAVE_TOP = 5;
+const HW_HEAD = 6;           // never less than this many rows between the roof and the floor
+function hwCave(g, seed, o) {
+  const W = g[0].length, H = g.length, pts = o.roof;
+  let sd = 0; for (let i = 0; i < seed.length; i++) sd = (sd * 31 + seed.charCodeAt(i)) >>> 0;
+  const ph = (sd % 997) / 97;
+  const raw = [];
+  for (let x = 0; x < W; x++) {
+    let k = 0; while (k < pts.length - 2 && x > pts[k + 1][0]) k++;
+    const a = pts[k], b = pts[k + 1] || a;
+    const u = b[0] > a[0] ? clamp((x - a[0]) / (b[0] - a[0]), 0, 1) : 0, s = u * u * (3 - 2 * u);
+    const row = a[1] + (b[1] - a[1]) * s, r = (a[2] || 0) + ((b[2] || 0) - (a[2] || 0)) * s;
+    raw.push(row + r * (0.55 * Math.sin(x * 0.41 + ph) + 0.35 * Math.sin(x * 1.13 + ph * 2.3)) + r * (tnoise(x, sd + 3) - 0.5) * 0.7);
+  }
+  const roof = []; let lv = Math.round(raw[0]);
+  for (let x = 0; x < W; x++) { if (raw[x] > lv + 0.7) lv++; else if (raw[x] < lv - 0.7) lv--; roof.push(lv); }
+  // the rock's teeth: a point two rows down with a row either side of it (a cone, not a block)
+  for (let x = 6; x < W - 6; x++) {
+    let rr = 0; for (let k = pts.length - 1; k >= 0; k--) if (x >= pts[k][0]) { rr = pts[k][2] || 0; break; }
+    if (rr > 0.5 && tnoise(x, sd + 11) < 0.11 && tnoise(x - 1, sd + 11) >= 0.11) { roof[x - 1] += 1; roof[x] += 2; roof[x + 1] += 1; x += 3; }
+  }
+  const fixed = (x) => x < 4 || x > W - 5;
+  for (let x = 0; x < 4; x++) roof[x] = o.L;
+  for (let x = W - 4; x < W; x++) roof[x] = o.R;
+  for (let x = 0; x < W; x++) roof[x] = clamp(roof[x], 1, H - 2 - HW_HEAD);
+  // ONE TILE A COLUMN: the higher roof wins (headroom is never taken away), except at a mouth
+  for (let pass = 0; pass < 24; pass++) {
+    let moved = false;
+    for (let x = 0; x < W - 1; x++) {
+      const a = roof[x], b = roof[x + 1];
+      if (Math.abs(a - b) <= 1) continue;
+      moved = true;
+      const hiX = a > b ? x : x + 1, loX = a > b ? x + 1 : x;
+      if (!fixed(hiX)) roof[hiX] = roof[loX] + 1;
+      else roof[loX] = roof[hiX] - 1;
+    }
+    if (!moved) break;
+  }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g[y][x] = '#';
+  for (let x = 0; x < W; x++) for (let y = roof[x]; y <= H - 3; y++) g[y][x] = '.';
+  g.hwRoof = roof;
+  return roof;
+}
+
 Object.assign(ROOMS, {
   // THE OVERHANG ROAD — the arrival. Open to the stone overhang the hive hangs
   // under (sky), the ring from the Archives at its west end, the road rolling
@@ -106,29 +160,76 @@ Object.assign(ROOMS, {
   F3: { zone: 'F', hum: 1, w: 48, h: 17, exits: { L: 'F2', R: 'F4' },
     ents: [['boss', 24, 15, 'waxward']],
     build(g) { frame(g); seamL(g); seamR(g); } },
-  // THE NECTAR CHANNELS — the first of the widow's halls. Her threads are
-  // strung roof to floor across the way (cut to go on), her old webs lie on
-  // the ground (stand in one and it holds), a spider comes down on its thread.
-  // The first royal vat at the west end, the pod by the door to her hall.
-  F4: { zone: 'F', hum: 1, w: 56, h: 17, exits: { L: 'F3', R: 'F5' },
-    ents: [['nectar', 7, 15, 'v1'],
-           ['web', 12, 1, 'thread', 12, 15], ['web', 29, 1, 'thread', 30, 15], ['web', 44, 1, 'thread', 44, 15],
-           ['web', 15, 15, 'floor', 2], ['web', 27, 15, 'floor', 2], ['web', 47, 15, 'floor', 2],
-           ['dangler', 21, 3], ['dangler', 37, 3],
-           ['spiderling', 28, 15], ['spiderling', 31, 15], ['lancer', 45, 8],
+  // THE CAVE MOUTH (it was the nectar channels; owner, 2026-11-29: "the spider arc or chapter
+  // should start with the spider cave. Think Lord of the Rings, Shelob's spider cave"). Its west
+  // end is still the hive (the first royal vat, a wasp), then the roof comes down into the
+  // mountain and the silk begins: her threads strung roof to floor across the way (cut to go
+  // on), her old webs on the ground (stand in one and it holds), a spider down on its thread.
+  // The pod stands at the mouth: the last rest under the hive's light (its meaning unchanged).
+  F4: { zone: 'F', hum: 1, silk: 0.55, silkFrom: 28, silkTo: 44, w: 56, h: 17, exits: { L: 'F3', R: 'FS1' },
+    ents: [['nectar', 7, 15, 'v1'], ['lancer', 10, 8],
+           ['web', 13, 1, 'thread', 13, 15], ['web', 29, 1, 'thread', 30, 15], ['web', 44, 4, 'thread', 44, 15],
+           ['web', 16, 15, 'floor', 2], ['web', 27, 15, 'floor', 2], ['web', 47, 15, 'floor', 2],
+           ['dangler', 21, 3], ['dangler', 37, 5],
+           ['spiderling', 28, 15], ['spiderling', 31, 15],
            ['scrap', 36, 12, 30],
            ['bench', 52, 15]],
     build(g) {
-      frame(g); seamL(g); seamR(g);
+      hwCave(g, 'F4', { L: 1, R: HW_CAVE_TOP, roof: [[0, 1, 0], [27, 1, 0], [33, 2, 0.6], [39, 4, 1.1], [47, 5, 1], [55, HW_CAVE_TOP, 0.3]] });
       mound(g, 18, 25, 2, 621);
       mound(g, 33, 40, 3, 622);
+    } },
+  // THE SPIDER CAVE: the mountain's throat between the mouth and the widow's hall, gloomy and
+  // strung with old silk. Every kind of spider is met here ONE AT A TIME and then together,
+  // before the black widow (tests/spider-cave.cjs):
+  //   FS1 the silk throat: the JUMPING SPIDER alone, then a TRAPDOOR's lid alone, then the two
+  //   FS2 the orb hall: the ORB-WEAVER in her wheel across the way (cut its moorings and it
+  //       drops), then the HUNTSMAN on the low roof
+  //   FS3 the widow's throat: all of them at once, a second wheel across the way, and the pod
+  //       one door before WIDOWLOOM, where the roof lifts into her hall
+  FS1: { zone: 'F', hum: 1, silk: 1, mus: 'silk', w: 48, h: 17, exits: { L: 'F4', R: 'FS2' },
+    ents: [['jumper', 13, 15],
+           ['web', 19, 4, 'thread', 20, 15], ['web', 22, 15, 'floor', 2],
+           ['trapdoor', 28, 15],
+           ['dangler', 33, 6], ['web', 31, 14, 'floor', 2],
+           ['trapdoor', 37, 15], ['jumper', 43, 15],
+           ['web', 40, 5, 'thread', 40, 15],
+           ['scrap', 25, 15, 30], ['scrap', 45, 15, 30]],
+    build(g) {
+      hwCave(g, 'FS1', { L: HW_CAVE_TOP, R: HW_CAVE_TOP, roof: [[0, HW_CAVE_TOP, 0.3], [9, 4, 1.1], [17, 5, 1.2], [26, 3, 1.2], [34, 5, 1], [42, 4, 1.1], [47, HW_CAVE_TOP, 0.3]] });
+      mound(g, 6, 10, 1, 651);
+      mound(g, 30, 35, 1, 652);
+    } },
+  FS2: { zone: 'F', hum: 1, silk: 1, mus: 'silk', w: 52, h: 17, exits: { L: 'FS1', R: 'FS3' },
+    ents: [['spiderling', 12, 15],
+           ['orbweaver', 22, 9],
+           ['web', 16, 15, 'floor', 2],
+           ['huntsman', 37, 6],
+           ['trapdoor', 45, 15],
+           ['web', 48, 5, 'thread', 48, 15],
+           ['scrap', 30, 15, 30], ['scrap', 41, 14, 30]],
+    build(g) {
+      hwCave(g, 'FS2', { L: HW_CAVE_TOP, R: HW_CAVE_TOP, roof: [[0, HW_CAVE_TOP, 0.3], [8, 4, 1], [15, 2, 0.7], [28, 2, 0.7], [33, 5, 0.6], [36, 8, 0.7], [45, 8, 0.7], [51, HW_CAVE_TOP, 0.3]] });
+      mound(g, 6, 10, 1, 661);
+      mound(g, 39, 43, 1, 662);
+    } },
+  FS3: { zone: 'F', hum: 1, silk: 1, mus: 'silk', w: 44, h: 17, exits: { L: 'FS2', R: 'F5' },
+    ents: [['huntsman', 8, 6], ['jumper', 13, 15], ['trapdoor', 18, 15],
+           ['dangler', 22, 5], ['spiderling', 24, 15], ['spiderling', 26, 15],
+           ['web', 20, 15, 'floor', 2],
+           ['orbweaver', 31, 9],
+           ['bench', 38, 15],
+           ['scrap', 10, 15, 30], ['scrap', 27, 15, 40]],
+    build(g) {
+      hwCave(g, 'FS3', { L: HW_CAVE_TOP, R: 1, roof: [[0, HW_CAVE_TOP, 0.3], [4, 7, 0.2], [7, 8, 0.7], [13, 8, 0.7], [17, 5, 1], [22, 4, 1.1], [27, 3, 1], [33, 2, 0.5], [38, 1, 0.2], [43, 1, 0]] });
+      mound(g, 14, 17, 1, 671);
     } },
   // WIDOWLOOM'S HALL — a broad floor under a high roof for her to hang from.
   // At its east end the ring into SMOKER's network stands dark until both hive
   // seals are hers; past it the smoke holds the way to VENOMSPIRE until SMOKER
-  // is purified.
-  F5: { zone: 'F', hum: 1, w: 48, h: 17,
-    exits: { L: 'F4', R: { to: 'F7', flag: 'sageTame_GF1D', why: 'hum_smoke_door' } },
+  // is purified. (The spider cave's gloom goes on into it: `silk`.)
+  F5: { zone: 'F', hum: 1, silk: 0.8, w: 48, h: 17,
+    exits: { L: 'FS3', R: { to: 'F7', flag: 'sageTame_GF1D', why: 'hum_smoke_door' } },
     ents: [['boss', 22, 15, 'widowloom']],
     build(g) { frame(g); seamL(g); seamR(g); } },
   // VENOMSPIRE'S FLOOR — a ground fight: broad sand-and-stone, two low swells
@@ -156,7 +257,7 @@ Object.assign(ROOMS, {
 // flag). The rows were turned into rooms by world.js before this file runs, so
 // the three rooms are built here in the same shape: the grotto (scrap, a
 // rest), the tunnel (a trial and the third vat), the deep chamber (the agent).
-const HW_GROTTO = ['GF1', 'GF1T', 'GF1D', 'F7', 'bossVenomspire', [21, 3], [22, 3], [23, 3]];
+const HW_GROTTO = ['GF1', 'GF1T', 'GF1D', 'F7', 'bossVenomspire', [26, 3], [27, 3], [28, 3]];
 GROTTOES.push(HW_GROTTO);
 ROOMS.GF1 = { zone: 'X', cave: 1, hum: 1, mus: 'F', w: 36, h: 17, exits: { R: 'GF1T' },
   ents: [['scrap', 8, 15, 40], ['scrap', 18, 7, 40], ['scrap', 28, 15, 60], ['bench', 32, 15]],
@@ -183,7 +284,8 @@ for (const id of ['GF1', 'GF1T', 'GF1D']) { CAVE_KINGDOM[id] = 'F'; SAGE_NET[id]
 // network a row under the widow's hall, whose ring leads into it
 Object.assign(MAPPOS, {
   F1: [16, 2, 1.5, 1], F2: [17.5, 2, 1.25, 1], F3: [18.75, 2, 1.5, 1], F4: [20.25, 2, 1.75, 1],
-  F5: [22, 2, 1.5, 1], F7: [23.5, 2, 1.75, 1], F6: [25.25, 2, 1, 1],
+  FS1: [22, 2, 1.5, 1], FS2: [23.5, 2, 1.625, 1], FS3: [25.125, 2, 1.375, 1],
+  F5: [26.5, 2, 1.5, 1], F7: [28, 2, 1.75, 1], F6: [29.75, 2, 1, 1],
   GF1: [HW_GROTTO[5][0], HW_GROTTO[5][1], 1, 1], GF1T: [HW_GROTTO[6][0], HW_GROTTO[6][1], 1, 1], GF1D: [HW_GROTTO[7][0], HW_GROTTO[7][1], 1, 1],
 });
 

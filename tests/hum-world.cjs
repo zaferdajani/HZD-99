@@ -9,7 +9,7 @@
 //      then it is woken in front of her and carries her into the Hum, and the Hum's ring
 //      carries her back — and NOSTOS has no such ring at all
 //   C  the critical path walked with her own body, holding RIGHT (and cutting what is strung
-//      across the way): F1 -> F2 -> F3 -> F4 -> F5, each crossing a real one; the widow's hall
+//      across the way): F1 -> F2 -> F3 -> F4 -> the spider cave FS1 -> FS2 -> FS3 -> F5, each crossing a real one; the widow's hall
 //      refuses its far side until SMOKER is purified and says why, then F5 -> F7
 //   D  the door to SMOKER needs BOTH hive seals: one is not enough, either one; both wake it
 //      and it carries her into his network
@@ -24,7 +24,7 @@ const { chromium } = require('playwright');
 const PORT = process.env.TEST_PORT || 8220;
 let bad = 0;
 const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') + n + (d != null ? '  ' + (typeof d === 'string' ? d : JSON.stringify(d)) : '')); if (!ok) bad++; };
-const HUM = ['F1', 'F2', 'F3', 'F4', 'F5', 'F7', 'F6', 'GF1', 'GF1T', 'GF1D'];
+const HUM = ['F1', 'F2', 'F3', 'F4', 'FS1', 'FS2', 'FS3', 'F5', 'F7', 'F6', 'GF1', 'GF1T', 'GF1D'];
 
 async function open(page) {
   await page.addInitScript(() => { localStorage.setItem('cb_intro_seen', '1'); window.requestAnimationFrame = () => 0; });
@@ -125,7 +125,7 @@ async function open(page) {
     };
     fresh({ bossZero: 1, bossWaxward: 1, humSeal1: 1, bossWidowloom: 1, humSeal2: 1, wickWoke: 1 });
     out.C = {};
-    for (const id of ['F1', 'F2', 'F3', 'F4']) out.C[id] = walk(id, 2400);
+    for (const id of ['F1', 'F2', 'F3', 'F4', 'FS1', 'FS2', 'FS3']) out.C[id] = walk(id, 2400);
     // the widow's hall: its far side is smoke until SMOKER is purified
     out.C.F5shut = walk('F5', 900);
     out.C.F5why = G.toasts && G.toasts.length ? G.toasts.map(q => q.text || q.msg || q.t || '').join('|') : '';
@@ -225,7 +225,7 @@ async function open(page) {
   check('   ...and carries her into the Hum, and the Hum\'s ring carries her back', B.accepted && B.arrived === 'F1' && B.back === 'GD1', B);
   check('   ...NOSTOS has no ring to the Hum, and no Hum seal on its Nest', H.hero && !H.gd1.includes('F1') && H.nestShut === false && herrs.length === 0, H);
   const C = R.C;
-  check('C  walked with her own body: F1 -> F2 -> F3 -> F4 -> F5', C.F1.to === 'F2' && C.F2.to === 'F3' && C.F3.to === 'F4' && C.F4.to === 'F5', C);
+  check('C  walked with her own body: F1 -> F2 -> F3 -> F4 -> FS1 -> FS2 -> FS3 -> F5', C.F1.to === 'F2' && C.F2.to === 'F3' && C.F3.to === 'F4' && C.F4.to === 'FS1' && C.FS1.to === 'FS2' && C.FS2.to === 'FS3' && C.FS3.to === 'F5', C);
   check('   ...the widow\'s hall holds its far side until SMOKER is purified, and says why', C.F5shut.to === 'F5' && C.F5whyKey === 'hum_smoke_door', { shut: C.F5shut, why: C.F5whyKey });
   check('   ...then she walks on to VENOMSPIRE\'s floor', C.F5open.to === 'F7', C.F5open);
   const D = R.D;
