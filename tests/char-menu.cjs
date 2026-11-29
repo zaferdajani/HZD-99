@@ -88,7 +88,9 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('   ...closes it, and opening again lands on the page she last had', R.closed === 'PLAY' && R.reopened === R.after2, { after2: R.after2, closed: R.closed, reopened: R.reopened });
   const tabs = R.tabs, n = tabs.length;
   const walk = R.order.every((s, i) => i === 0 || tabs.indexOf(s) === (tabs.indexOf(R.order[i - 1]) + 1) % n);
-  check('B  the right bumper turns every page in order and round (' + n + ' pages)', walk && n >= 6, R.order.join(' → '));
+  // (five pages: equipment, items, the Neural Tree, relics, System — the pack's tree is the Neural Tree's last
+  // branch now, forking into the howl and the ride, as the owner asked on 2026-11-29; the map's page joins once hers)
+  check('B  the right bumper turns every page in order and round (' + n + ' pages)', walk && n >= 5 && !tabs.includes('TREE'), R.order.join(' → '));
   const walkB = R.back.every((s, i) => i === 0 || tabs.indexOf(s) === (tabs.indexOf(R.back[i - 1]) + n - 1) % n);
   check('   ...the left one back', walkB, R.back.join(' → '));
   check('   ...and the pad\'s RB is the same turn', tabs.indexOf(R.padR[1]) === (tabs.indexOf(R.padR[0]) + 1) % n, R.padR);

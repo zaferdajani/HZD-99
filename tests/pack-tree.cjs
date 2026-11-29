@@ -1,19 +1,22 @@
 // HER SKILL TREES (owner, 2026-11-26: "when I get the wolf skill, there should be a new skill tree
-// opening that allows me to upgrade, showing at the end Alpha mount ... a better way to access my
-// skill tree, showing it in a nicer way that does not look like a mathematically generated AI
-// layout"). js/packtree.js drawTree / ptLayout / ptBoxes; G.state 'TREE'.
-//   A  it opens from the pause menu (its own row) and closes back to it
-//   B  it opens from play by its own key (O) and closes with it
-//   C  on a phone, opened UPRIGHT first: the rotate screen; turned, the game; the tree's own corner
-//      button (once the pack is hers) opens it with a tap, and ONE ✕ closes it — the touch layer's
-//      (the tree draws no second close button inside its frame)
-//   D  every node — the creature in its socket, its name and its state — is on the screen in a
-//      960x540 frame and inside the game's frame on the phone
-//   E  nothing on it overlaps (sockets, labels, the card, the hint), in every language
+// opening that allows me to upgrade, showing at the end Alpha mount ..."; and 2026-11-29: "you could
+// have added the rider skill here. It would have fit while forking at the end instead of dedicating the
+// whole rider section for the wolf"). The pack's ladder is the Neural Tree's last branch now, forking at
+// its end into the Alpha's howl and the ride (js/riddles.js SKILL_BRANCHES, js/charmenu.js cmDrawSkills);
+// every road that opened the old page (the System row, O, the phone's corner button) opens the Neural
+// Tree with the cursor on the pack's next rung (ptOpen).
+//   A  it opens from the System page's pack row and closes back to it
+//   B  it opens from play by its own key (O), on the pack's rung, and closes with it
+//   C  on a phone, opened UPRIGHT first: the rotate screen; turned, the game; the corner button opens
+//      it with a tap, and ONE ✕ closes it — the touch layer's (the page draws no close of its own)
+//   D  every node — the creature in its socket, its name — is on the screen in a 960x540 frame, and
+//      inside the game's frame on the phone
+//   E  nothing on it overlaps (sockets, names, branch plates, the card, the hint), in every language
 //   F  every rung says what it is now in few words: hers; for sale (price and WHERE); or shut —
 //      and then where it is got and what comes first; the ride names Patch-7 and the Foundry
 //   G  nothing is bought on it: OK on a rung for sale changes neither her shards nor her ladder
-//   H  it is drawn with its open-source frame, sockets and card (assets/ui/skilltree, CC0)
+//   H  the pack's rungs hang from the pack, and the ladder FORKS at its end: the howl and the ride
+//      both hang from Call the Alpha; each socket wears its open-source socket art (assets/ui/skilltree)
 //   I  no page errors
 const { chromium, devices } = require('playwright');
 const PORT = process.env.TEST_PORT || 8220;
@@ -28,7 +31,7 @@ const SETUP = async (lv) => {
   __step(5);
 };
 (async () => {
-  console.log('── pack-tree — her skill trees: the Pack, from the small wolf to the ride');
+  console.log('── pack-tree — the Pack on the Neural Tree, from the small wolf to the fork: the howl or the ride');
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
   const errs = [];
   // ---- desktop 960x540
@@ -40,17 +43,18 @@ const SETUP = async (lv) => {
   const R = await page.evaluate(async (SETUP) => {
     await (new Function('return (' + SETUP + ')')())(2);
     const out = {};
-    // A: pause row
+    // A: the System page's pack row
     G.state = 'PAUSE'; G.pauseIdx = pauseLayout().items.findIndex(i => i.id === 'tree');
     out.A = { row: G.pauseIdx };
     __step(2, (i) => { if (i === 0) keysP.Enter = 1; });
-    out.A.opened = G.state;
+    const onRung = () => { const q = skillLayout().pool[G.skillIdx | 0]; return q ? q.kind + ':' + q.id : null; };
+    out.A.opened = G.state; out.A.rung = onRung();
     __step(2, (i) => { if (i === 0) keysP.Escape = 1; });
     out.A.back = G.state;
     // B: its own key
     G.state = 'PLAY';
     __step(2, (i) => { if (i === 0) keysP.KeyO = 1; });
-    out.B = { opened: G.state };
+    out.B = { opened: G.state, rung: onRung() };
     __step(2, (i) => { if (i === 0) keysP.KeyO = 1; });
     out.B.back = G.state;
     // D/E: geometry, every language
@@ -60,10 +64,10 @@ const SETUP = async (lv) => {
     const keepLang = LANG;
     for (const lv of [1, 2, 3, 5]) for (const L of ['en', 'ar', 'tr', 'zh', 'ru']) {
       LANG = L; G.save.packLv = lv === 5 ? 3 : lv; G.save.flags.alphaRide = lv === 5 ? 1 : 0; G.save.flags.wolfMount = lv === 5 ? 1 : 0;
-      const B = ptBoxes();
+      const B = cmSkillBoxes();
       for (const b of B) if (!inside(b)) out.D.push(L + lv + ' ' + b.id);
       for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
-        if (B[i].id.split(':')[0] === B[j].id.split(':')[0]) continue;     // a node's label under its own socket
+        if (B[i].id.split(':')[0] === B[j].id.split(':')[0]) continue;     // a node's name under its own socket
         if (hit(B[i], B[j])) out.E.push(L + lv + ' ' + B[i].id + ' x ' + B[j].id);
       }
     }
@@ -75,17 +79,20 @@ const SETUP = async (lv) => {
     G.save.arms = []; out.F.noPack = ptState(ptNode('pack'));
     G.save.arms = ['pack'];
     // G: nothing buys
-    ptOpen('PLAY'); G.treeIdx = ptLayout().nodes.findIndex(q => q.n.id === 'packup');
-    G.save.packLv = 1; const sc = G.save.scrap;
+    ptOpen('PLAY'); G.save.packLv = 1;
+    G.skillIdx = skillLayout().pool.findIndex(q => q.id === 'packup');
+    const sc = G.save.scrap;
     __step(2, (i) => { if (i === 0) keysP.Enter = 1; });
     out.G = { scrap: sc - G.save.scrap, lv: G.save.packLv, state: G.state };
     G.save.packLv = 2;
-    // H: its art
+    // H: the branch and its fork, and its art
+    const P = skillLayout().pool, par = id => (P.find(q => q.id === id) || {}).parent;
+    out.H = { parents: ['packup', 'alcall', 'alhowl', 'alride'].map(par), forkY: ['alhowl', 'alride'].map(id => (P.find(q => q.id === id) || {}).y) };
     const drawn = new Set(); const keep = CanvasRenderingContext2D.prototype.drawImage;
-    CanvasRenderingContext2D.prototype.drawImage = function (im) { for (const k of ['ptFrame', 'ptSocket', 'ptCard']) if (im === MEDIA_RAW[k] || (typeof MEDIA_BMP !== 'undefined' && MEDIA_BMP[k] === im)) drawn.add(k); return keep.apply(this, arguments); };
-    G.state = 'TREE'; __step(2);
+    CanvasRenderingContext2D.prototype.drawImage = function (im) { for (const k of ['ptSocket']) if (im === MEDIA_RAW[k] || (typeof MEDIA_BMP !== 'undefined' && MEDIA_BMP[k] === im)) drawn.add(k); return keep.apply(this, arguments); };
+    G.state = 'SKILLS'; __step(2);
     CanvasRenderingContext2D.prototype.drawImage = keep;
-    out.H = { drawn: [...drawn], loaded: ['ptFrame', 'ptSocket', 'ptCard'].map(k => !!(MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth)) };
+    out.H.drawn = [...drawn]; out.H.loaded = !!(MEDIA_RAW.ptSocket && MEDIA_RAW.ptSocket.naturalWidth);
     return out;
   }, SETUP.toString());
   await page.close();
@@ -109,11 +116,11 @@ const SETUP = async (lv) => {
     return { portrait: TOUCH.portrait, button: b ? { x: b.x, y: b.y, shown: b.show() } : null };
   });
   if (C.button && C.button.shown) { await ph.touchscreen.tap(C.button.x, C.button.y); await ph.waitForTimeout(500); }
-  C.afterTap = await ph.evaluate(() => G.state);
+  C.afterTap = await ph.evaluate(() => G.state + ':' + ((skillLayout().pool[G.skillIdx | 0] || {}).kind));
   // D on the phone: every node's box, mapped through the game's frame, is inside the frame and the screen
   C.nodes = await ph.evaluate(() => {
     const r = cv.getBoundingClientRect(), k = r.width / 960, bad = [];
-    for (const b of ptBoxes()) {
+    for (const b of cmSkillBoxes()) {
       const x0 = r.left + b.x * k, y0 = r.top + b.y * (r.height / 540), x1 = x0 + b.w * k, y1 = y0 + b.h * (r.height / 540);
       if (x0 < r.left - 1 || y0 < r.top - 1 || x1 > r.right + 1 || y1 > r.bottom + 1 || x0 < 0 || y0 < 0 || x1 > innerWidth || y1 > innerHeight) bad.push(b.id);
     }
@@ -121,16 +128,16 @@ const SETUP = async (lv) => {
   });
   await ph.screenshot({ path: process.env.PT_SHOT || '/tmp/pack-tree-phone.png' });
   // ONE close control: the touch layer's own ✕ (BACK), top of the left gutter; the tree draws none of its own
-  C.treeCloses = await ph.evaluate(() => { const keep = window.ftxt; let n = 0; window.ftxt = function (str) { if (/✕|×/.test(String(str))) n++; return keep.apply(this, arguments); }; try { drawTree(); } finally { window.ftxt = keep; } return n; });
+  C.treeCloses = await ph.evaluate(() => { const keep = window.ftxt; let n = 0; window.ftxt = function (str) { if (/✕|×/.test(String(str))) n++; return keep.apply(this, arguments); }; try { cmDrawSkills(performance.now()); } finally { window.ftxt = keep; } return n; });
   const back = await ph.evaluate(() => ({ x: tLayout().lgx, y: 28 }));
   await ph.touchscreen.tap(back.x, back.y); await ph.waitForTimeout(400);
   C.afterClose = await ph.evaluate(() => G.state);
   await ctx.close();
 
-  check('A  it opens from the pause menu (its own row) and closes back to it', R.A.row >= 0 && R.A.opened === 'TREE' && R.A.back === 'PAUSE', R.A);
-  check('B  it opens from play by its own key (O) and closes with it', R.B.opened === 'TREE' && R.B.back === 'PLAY', R.B);
+  check('A  it opens from the System page\'s pack row, on the pack\'s next rung, and closes back to it', R.A.row >= 0 && R.A.opened === 'SKILLS' && R.A.rung === 'pack:alcall' && R.A.back === 'PAUSE', R.A);
+  check('B  it opens from play by its own key (O), on the pack\'s next rung, and closes with it', R.B.opened === 'SKILLS' && R.B.rung === 'pack:alcall' && R.B.back === 'PLAY', R.B);
   check('C  on a phone opened upright: the rotate screen; turned, the tree\'s corner button opens it with a tap; ONE ✕ (the touch layer\'s) closes it, the tree draws none of its own',
-    up.portrait === true && up.touch && C.portrait === false && C.button && C.button.shown && C.afterTap === 'TREE' && C.afterClose === 'PLAY' && C.treeCloses === 0, Object.assign({ up }, C, { nodes: undefined }));
+    up.portrait === true && up.touch && C.portrait === false && C.button && C.button.shown && C.afterTap === 'SKILLS:pack' && C.afterClose === 'PLAY' && C.treeCloses === 0, Object.assign({ up }, C, { nodes: undefined }));
   check('D  every node, its name and its state are on the screen at 960x540 (every language, every rung) and inside the game frame on the phone', R.D.length === 0 && C.nodes.bad.length === 0, { desk: R.D.slice(0, 6), phone: C.nodes });
   check('E  nothing on it overlaps, in every language and at every rung', R.E.length === 0, R.E.slice(0, 6));
   const F = R.F;
@@ -141,8 +148,9 @@ const SETUP = async (lv) => {
     && F.alride.k === 'lock' && /Patch-7, in the Foundry/.test(F.alride.line) && /Call the Alpha/.test(F.alride.why)
     && F.noPack.k === 'lock' && /Alpha/.test(F.noPack.line)
     && PACK_WORDS(F), F);
-  check('G  nothing is bought on it: OK on a rung for sale changes neither her shards nor her ladder', R.G.scrap === 0 && R.G.lv === 1 && R.G.state === 'TREE', R.G);
-  check('H  it is drawn with its open-source frame, sockets and card', R.H.loaded.every(Boolean) && ['ptFrame', 'ptSocket', 'ptCard'].every(k => R.H.drawn.includes(k)), R.H);
+  check('G  nothing is bought on it: OK on a rung for sale changes neither her shards nor her ladder', R.G.scrap === 0 && R.G.lv === 1 && R.G.state === 'SKILLS', R.G);
+  check('H  the pack hangs in a line from the pack and FORKS at its end (the howl and the ride both from Call the Alpha, side by side); its sockets wear their open-source art',
+    R.H.parents.join() === 'pack,packup,alcall,alcall' && R.H.forkY[0] === R.H.forkY[1] && R.H.loaded && R.H.drawn.includes('ptSocket'), R.H);
   check('I  no page errors', errs.length === 0, errs.slice(0, 3));
   await browser.close();
   if (bad) { console.log('\nFAILED: ' + bad); process.exit(1); }

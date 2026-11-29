@@ -1083,7 +1083,8 @@ const ATK_MOD = {
 const ATTACKS = {
   slash:     { mult: 1, feral: 1, wield: 1, purity: 1, crit: 1, crest: 1,
                kb: 310, kbV: 220, kbUp: 120, kbT: 0.26, freeze: 0.05, freezeBig: 0.06, recoil: 62 },
-  finisher:  { mult: 1.35, skill: ['calc', 1.55], feral: 1, wield: 1, purity: 1, crit: 1, crest: 1,
+  finisher:  { mult: 1.35, skill: [['reach', 'calc'], 1.55],   // (Long Rake: Combat Calculus folded into it)
+              feral: 1, wield: 1, purity: 1, crit: 1, crest: 1,
                kb: 465, kbV: 220, kbUp: 120, kbT: 0.30, freeze: 0.085, recoil: 130 },
   risecut:   { mult: 1, kbUp: 430, kbT: 0.4, lift: 300 },   // rides on the slash it launches from
   plunge:    { mult: 0.6, kb: 260, kbUp: 180, kbT: 0.3 },
@@ -2220,7 +2221,7 @@ class Player {
   attackDmg(id, ctx) {
     const A = ATTACKS[id], c = ctx || {};
     if (A.flat) return A.flat;          // a fixed blow: no stat, no factor, no crit
-    let dm = this.dmg() * (A.skill && hasSkill(A.skill[0]) ? A.skill[1] : A.mult);
+    let dm = this.dmg() * (A.skill && (Array.isArray(A.skill[0]) ? A.skill[0].some(hasSkill) : hasSkill(A.skill[0])) ? A.skill[1] : A.mult);
     if (A.feral && c.clawT > 0) dm *= ATK_MOD.feral;
     if (A.wield && c.wield) dm *= ATK_MOD.wield[c.wield];
     dm = Math.max(A.floor, Math.round(dm));
@@ -2758,8 +2759,9 @@ class Player {
       this.startScratchWake(this.swingVis);
       if (hasSkill('wave')) {
         const wn = Math.hypot(ax, ay) || 1;
-        G.projs.push(new Proj(this.x + this.w / 2 + ax / wn * 22, this.y + this.h / 2 - 2 + ay / wn * 22,
-          ax / wn * 430, ay / wn * 430, true, Math.round(8 * DF().pdmg), 7, PAL[G.roomDef.zone].glow, 0, 0.34));
+        const wv = new Proj(this.x + this.w / 2 + ax / wn * 22, this.y + this.h / 2 - 2 + ay / wn * 22,
+          ax / wn * 430, ay / wn * 430, true, Math.round(8 * DF().pdmg), CLAW_WAVE.r, PAL[G.roomDef.zone].glow, 0, 0.34);
+        wv.clawWave = 1; G.projs.push(wv);
       }
       // EVERY grounded swing steps into the strike. Only the finisher used to
       // move her, so the first two hits felt like swiping at air from a standstill.
@@ -3550,8 +3552,9 @@ class Player {
     if (hasSkill('wave')) {
       for (let k = 0; k < 8; k++) {
         const a = k / 8 * Math.PI * 2;
-        G.projs.push(new Proj(cx + Math.cos(a) * 24, cy + Math.sin(a) * 24,
-          Math.cos(a) * 430, Math.sin(a) * 430, true, Math.round(8 * DF().pdmg), 7, PAL[G.roomDef.zone].glow, 0, 0.34));
+        const wv = new Proj(cx + Math.cos(a) * 24, cy + Math.sin(a) * 24,
+          Math.cos(a) * 430, Math.sin(a) * 430, true, Math.round(8 * DF().pdmg), CLAW_WAVE.r, PAL[G.roomDef.zone].glow, 0, 0.34);
+        wv.clawWave = 1; G.projs.push(wv);
       }
       sfx('wave');
     }
@@ -6406,6 +6409,8 @@ class Proj {
     if (this.feather && typeof drawFeather === 'function' && drawFeather(c, this)) return;
     // GLACIERE's void lance and ice shards wear hers
     if (this.glcFx && typeof drawGlcProj === 'function' && drawGlcProj(c, this)) return;
+    // QUANTUM CLAW's wave wears her own claw-light (drawClawWave)
+    if (this.clawWave && drawClawWave(c, this)) return;
     // a boss's shot that wears a generated strip (js/bossvfx.js): nose first along its flight
     if (this.vfx && typeof drawBossVfxLoop === 'function'
       && drawBossVfxLoop(c, this.vfx, (G.time || 0) + this.x * 0.013, this.x, this.y, this.r * 5.2, false, Math.atan2(this.vy, this.vx), 1)) return;
@@ -12241,6 +12246,28 @@ function drawCrestEdge(c, pl, pass) {
   c.lineWidth = Math.max(1.2, lw * 0.4); c.globalAlpha *= 0.6;
   c.beginPath(); c.arc(0, 0, Math.max(4, rad - lw * 1.4), -span * 0.8, -span * 0.8 + span * 1.6 * open); c.stroke();
   c.filter = 'none';
+  c.restore();
+  return true;
+}
+// QUANTUM CLAW'S WAVE IS HER CLAW, THROWN (owner, 2026-11-29, of the Neural Tree: "still using the
+// linear circles ... It does not show any flashy effect"). The wave the skill throws off every cut was a
+// seven-pixel dot of the zone's glow; it now wears the fired claw-light of the slash sheet (RAKE.rake2,
+// the same art her second cut leaves in the air), stood across its flight and carried along it, opening
+// as it leaves and thinning as it spends. Its hit is the drawn crescent (CLAW_WAVE.r): what looks sharp cuts.
+const CLAW_WAVE = { r: 11, h: 30, life: 0.34 };
+function drawClawWave(c, p) {
+  const im = (typeof MEDIA_IMG !== 'undefined') ? MEDIA_IMG.slashFx : null;
+  if (!im || !im.naturalWidth) return false;
+  const r = RAKE.rake2, k = clamp(1 - p.life / CLAW_WAVE.life, 0, 1);
+  const h = CLAW_WAVE.h * (0.8 + k * 0.35), w = r[2] / r[3] * h;
+  const a = k < 0.15 ? k / 0.15 : Math.pow(1 - (k - 0.15) / 0.85, 1.2);
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  c.globalAlpha *= 0.95 * a;
+  c.translate(p.x, p.y); c.rotate(Math.atan2(p.vy, p.vx));
+  // the art arcs from upper-left to lower-right: a quarter turn stands it across the flight, bowed forward
+  c.rotate(-Math.PI / 4);
+  c.drawImage(im, r[0], r[1], r[2], r[3], -w * 0.62, -h / 2, w, h);
   c.restore();
   return true;
 }

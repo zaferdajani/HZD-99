@@ -449,9 +449,11 @@ function tapMenu(x, y) {
     // purifier branch grown every node past the second column selected the
     // wrong skill on a phone.
     const SL = skillLayout();
+    // (a tap SELECTS — the card says what it is and how it is got; a second tap on the same node learns it:
+    // nothing buys by surprise)
     for (let i = 0; i < SL.pool.length; i++) {
       const p2 = SL.pos(i);
-      if (Math.hypot(x - p2.x, y - p2.y) < 40) { G.skillIdx = i; tPress('VOK'); break; }
+      if (Math.hypot(x - p2.x, y - p2.y) < 36) { if (G.skillIdx === i) tPress('VOK'); else { G.skillIdx = i; if (typeof sfx === 'function') sfx('ui'); } break; }
     }
   } else if (st === 'TRIAL') {
     if (TRI.st === 'menu') {

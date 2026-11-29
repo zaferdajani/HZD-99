@@ -297,7 +297,19 @@ function ptLayout() {
     frame: { x: 30, y: 8, w: 900, h: 524 },
   };
 }
+// THE PACK IS THE NEURAL TREE'S LAST BRANCH (owner, 2026-11-29: "you could have added the rider skill here. It
+// would have fit while forking at the end instead of dedicating the whole rider section for the wolf"): every
+// way in that opened this page — its key, the pause row, Ratchet's shelf — opens the tree on the pack's next
+// rung. (drawTree and the rest stay for what reads them; G.state 'TREE' is not entered any more.)
 function ptOpen(from) {
+  if (typeof skillLayout === 'function') {
+    G.state = 'SKILLS'; G.skillBack = from || 'PLAY';
+    const N = skillLayout().pool, j = N.findIndex(q => q.kind === 'pack' && !ptHas(q.id)), k = N.findIndex(q => q.kind === 'pack');
+    G.skillIdx = j >= 0 ? j : Math.max(0, k);
+    if (typeof mediaFetch === 'function') for (const key of ['ptSocket', 'wolfIdle6', 'alRest', 'alRideGallop']) mediaFetch(key, 1);
+    if (typeof sfx === 'function') sfx('ui');
+    return;
+  }
   G.treeBack = from || 'PLAY'; G.state = 'TREE';
   const L = ptLayout();
   // the cursor starts on the next thing she can get

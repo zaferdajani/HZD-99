@@ -6,36 +6,96 @@
 // which could not be translated honestly because a pun does not survive the
 // journey. Mind Nodes now hand out one interactive puzzle each (NODES in
 // trials.js): remember the lights, read the cubes, weigh the objects.
-// Neural Tree — skills unlocked with accumulated IQ
+// THE NEURAL TREE — what she can learn, as a TREE (owner, 2026-11-29, of the old screen: "this tree is
+// unclear. The purpose is unclear. The skills are unclear ... it does not tell how to unlock it ... there are
+// similar things in it. Also, you could have added the rider skill here. It would have fit while forking at
+// the end instead of dedicating the whole rider section for the wolf.")
+//
+// It was a grid in list order with a line drawn from each cell to the one above it, and a node opened by HOW
+// MANY she had learned — a tree in name only. Now it is one: SHARP MIND is the root; each branch hangs from
+// it and each node opens when the node above it is hers; the pack's ladder (js/packtree.js — bought from
+// Ratchet and the Tinker, never here) is the last branch, and it FORKS at its end: the Alpha's howl, or the
+// ride. "Combat Calculus" (the finisher, harder) and "Long Rake" (the finisher, longer) were the same blow
+// twice: they are one node, Long Rake, that does both (a save that held either keeps it: migrateSkills).
+// Every node says how it is got, in its card: IQ (won from Mind Nodes) for her moves, Ratchet's shards or the
+// Tinker's task for the pack's rungs.
 const SKILLS = [
-  { id: 'mind', cost: 10, tier: 0 },    // +1 crest socket
-  { id: 'calc', cost: 20, tier: 0 },    // stronger combo finisher
-  { id: 'reflex', cost: 30, tier: 1 },  // longer invincibility after hits
-  { id: 'router', cost: 40, tier: 1 },  // cheaper EMP
-  { id: 'reach', cost: 50, tier: 1 },   // the finisher becomes the long rake
-  { id: 'triple', cost: 60, tier: 2 },  // third jump
-  { id: 'wave', cost: 80, tier: 2 },    // slashes fire an energy wave
-  // ---- THE PURIFIER BRANCH -----------------------------------------------
-  // A new tree grows when the crystal does (the owner's ruling: the sword is
-  // "a new fighting skill, a new finding mood... a new tree will appear in
-  // the skills"). `need` names the save flag that makes a node EXIST — not
-  // merely locked but absent, so a player without the crystal never sees a
-  // tree for a weapon they have not met. The teaching order follows
-  // combat-education §5: each node is a verb, and no verb is required the
-  // room after it is learned.
-  { id: 'purity', cost: 30, tier: 1, need: 'crystal' },    // slashes cleanse the infected
-  { id: 'risecut', cost: 45, tier: 1, need: 'crystal' },   // the up-slash becomes a launcher
-  { id: 'plunge', cost: 60, tier: 2, need: 'crystal' },    // the down-slash lands a shockwave
-  { id: 'boomer', cost: 90, tier: 2, need: 'connector' },  // strengthens the connector's returning throw
+  { id: 'mind', cost: 10 },                       // THE ROOT: +1 crest socket
+  { id: 'reach', cost: 40 },                      // the finisher opens into the full claw arc, and hits harder
+  { id: 'wave', cost: 70 },                       // slashes fire an energy wave
+  { id: 'reflex', cost: 30 },                     // longer invincibility after a hit
+  { id: 'router', cost: 40 },                     // cheaper EMP
+  { id: 'triple', cost: 60 },                     // a third jump
+  // ---- THE PURIFIER BRANCH: it exists once she holds the crystal (a player without it never sees a tree for
+  // a weapon she has not met); the returning blade only with the connector
+  { id: 'purity', cost: 30, need: 'crystal' },
+  { id: 'risecut', cost: 45, need: 'crystal' },
+  { id: 'plunge', cost: 60, need: 'crystal' },
+  { id: 'boomer', cost: 90, need: 'connector' },
 ];
-// The tree as SHE sees it: only nodes whose weapon she holds. Every reader of
-// SKILLS — the screen, the HUD nudge, the affordable/next pair — goes through
-// here, so the four can never disagree about what exists.
+const SKILL_ROOT = 'mind';
+// the branches, left to right, each read top to bottom; an array in a branch is a FORK (two ends)
+const SKILL_BRANCHES = [
+  { id: 'claws', nodes: ['reach', 'wave'] },
+  { id: 'body', nodes: ['reflex', 'router', 'triple'] },
+  { id: 'crystal', need: 'crystal', nodes: ['purity', 'risecut', 'plunge', 'boomer'] },
+  { id: 'pack', pack: 1, nodes: ['pack', 'packup', 'alcall', ['alhowl', 'alride']] },
+];
+function skillSk(id) { return SKILLS.find(s => s.id === id) || null; }
+// The tree as SHE sees it: only nodes whose weapon she holds. Every reader of SKILLS — the screen, the HUD
+// nudge, the affordable/next pair — goes through here, so they can never disagree about what exists.
 function skillPool() {
   const f = (typeof G !== 'undefined' && G.save && G.save.flags) || {};
   return SKILLS.filter(sk => !sk.need || f[sk.need]);
 }
-function tierOpen(tier, unlocked) { return tier === 0 || (tier === 1 && unlocked >= 1) || (tier === 2 && unlocked >= 3); }
+function skillOwned(id) {
+  if (skillSk(id)) return !!(G.save && G.save.skills && G.save.skills.indexOf(id) >= 0);
+  return typeof ptHas === 'function' && ptHas(id);
+}
+// the node a node hangs from (the root's is none; a branch's first hangs from the root, the pack's from nothing:
+// its first rung is the Wolf King's gift)
+function skillParent(id) {
+  if (id === SKILL_ROOT) return null;
+  for (const B of SKILL_BRANCHES) {
+    const flat = []; B.nodes.forEach((n, d) => (Array.isArray(n) ? n : [n]).forEach(q => flat.push([q, d])));
+    const hit = flat.find(q => q[0] === id); if (!hit) continue;
+    if (hit[1] === 0) return B.pack ? null : SKILL_ROOT;
+    const up = B.nodes[hit[1] - 1]; return Array.isArray(up) ? up[0] : up;
+  }
+  return null;
+}
+// a node is OPEN when the one it hangs from is hers
+function skillOpen(id) { const p = skillParent(id); return !p || skillOwned(p); }
+// (kept for old readers: the tree no longer opens by count)
+function tierOpen() { return true; }
+// a save that bought Combat Calculus keeps the harder finisher, now Long Rake's: it gets Long Rake
+// Combat Calculus (20 IQ, a harder finisher) and Long Rake (50 IQ, a longer one) were two nodes for one
+// blow; Long Rake (40) carries both now. A save that held Calculus holds Long Rake; one that had bought
+// both is given back the 20 it spent on the half that is gone. Once: 'calc' leaves the save.
+function migrateSkills(save) {
+  const s = save && save.skills, i = s ? s.indexOf('calc') : -1;
+  if (i < 0) return;
+  s.splice(i, 1);
+  if (s.indexOf('reach') >= 0) save.iq = (save.iq | 0) + 20; else s.push('reach');
+}
+// THE TREE'S GEOMETRY, read by the drawing, the keys and the taps alike
+function skillNodes() {
+  const f = (typeof G !== 'undefined' && G.save && G.save.flags) || {};
+  const packOn = typeof ptButtonShown === 'function' && ptButtonShown();
+  const out = [{ id: SKILL_ROOT, kind: 'iq', branch: null, depth: -1, slot: 0 }];
+  for (const B of SKILL_BRANCHES) {
+    if (B.need && !f[B.need]) continue;
+    if (B.pack && !packOn) continue;
+    B.nodes.forEach((n, d) => {
+      const ids = Array.isArray(n) ? n : [n];
+      ids.forEach((id, k) => {
+        if (!B.pack) { const sk = skillSk(id); if (sk && sk.need && !f[sk.need]) return; }
+        out.push({ id, kind: B.pack ? 'pack' : 'iq', branch: B.id, depth: d, slot: ids.length > 1 ? (k ? 1 : -1) : 0 });
+      });
+    });
+  }
+  return out;
+}
 
 // Relics — bonus items: 'drop' from enemy wrecks, boss trophies, or hidden glimmers
 const RELIC_DROPS = ['bell', 'lens', 'coolant', 'spring'];
@@ -88,23 +148,23 @@ function demoCell(c, st, cx, base, h, flip) {
 
 // --- the vocabulary of light the scripts draw with -------------------------
 function demoGlow(c, x, y, r, col, a) {
-  c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = a;
+  c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= a;
   const g = c.createRadialGradient(x, y, 1, x, y, r);
   g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
   c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
-  c.restore(); c.globalAlpha = 1;
+  c.restore();
 }
 function demoArc(c, x, y, r, a0, a1, col, w, a) {
-  c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = a;
+  c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= a;
   c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
   c.beginPath(); c.arc(x, y, r, a0, a1); c.stroke();
-  c.restore(); c.globalAlpha = 1;
+  c.restore();
 }
 function demoRing(c, x, y, r, col, w, a) {
-  c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = a;
+  c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= a;
   c.strokeStyle = col; c.lineWidth = w;
   c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke();
-  c.restore(); c.globalAlpha = 1;
+  c.restore();
 }
 
 // --- one script per verb ---------------------------------------------------
@@ -136,10 +196,10 @@ const SKILL_DEMO = {
   router: [['idle', 1.5, (c, cx, base, h, k) => {
     const r = h * 0.2 + k * h * 0.7;
     demoRing(c, cx, base - h * 0.45, r, '#b48cff', 3 * (1 - k), 0.8 * (1 - k));
-    c.save(); c.globalAlpha = 0.9; c.fillStyle = 'rgba(60,72,90,0.9)';
+    c.save(); c.globalAlpha *= 0.9; c.fillStyle = 'rgba(60,72,90,0.9)';
     c.fillRect(cx - 26, base + 10, 52, 5);
     c.fillStyle = '#b48cff'; c.fillRect(cx - 26, base + 10, 52 * 0.82, 5);
-    c.restore(); c.globalAlpha = 1;
+    c.restore();
   }]],
   // the long rake: the finisher, reaching much further than the combo did
   reach: [['claw_2', 0.22], ['finisher', 0.9, (c, cx, base, h, k) => {
@@ -177,11 +237,11 @@ const SKILL_DEMO = {
     // out and back, which is the whole point of the move
     const s = Math.sin(k * Math.PI);
     const x = cx + h * 1.25 * s;
-    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.95;
+    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.95;
     c.translate(x, base - h * 0.45); c.rotate(k * 26);
     c.strokeStyle = '#eaf6ff'; c.lineWidth = 3; c.lineCap = 'round';
     c.beginPath(); c.moveTo(-h * 0.22, 0); c.lineTo(h * 0.22, 0); c.stroke();
-    c.restore(); c.globalAlpha = 1;
+    c.restore();
   }]],
 };
 
@@ -220,6 +280,49 @@ function demoDur(sc) {
   return d;
 }
 
+// THE SKILL REELS (owner, 2026-11-29: "The graphics does not show the actual special move ... still
+// using the linear circles and linear attacks"). The scripts above are a promise drawn by hand: one
+// still cell and a circle of code light. A reel is the promise KEPT — the move filmed in the real game
+// by tools/skillreel.cjs (her fired strips, the slash sheet, the foe it lands on), 18 frames at 12 a
+// second in a 6-column sheet. Frames are addressed as fractions of the sheet, so the quarter-scale
+// copy (tools/lowres.cjs) slices the same. `peak` is the frame a tree node shows; `f` is where, in that
+// frame, the move happens (fractions), so a node's small window is cut round the action.
+const SKILL_REEL = {
+  reach:   { peak: 11, f: [0.42, 0.58] }, wave:   { peak: 3, f: [0.36, 0.62] },
+  reflex:  { peak: 5,  f: [0.36, 0.58] }, router: { peak: 3, f: [0.32, 0.62] },
+  triple:  { peak: 6,  f: [0.55, 0.42] }, purity: { peak: 6, f: [0.46, 0.6] },
+  risecut: { peak: 3,  f: [0.5, 0.42] },  plunge: { peak: 3, f: [0.46, 0.45] },
+  boomer:  { peak: 9,  f: [0.3, 0.62] },
+  // the powers a guardian hands over (grantMod's card): the dash, the jets' second jump, and the EMP
+  // bolt — the same shot Overvolt Router's reel already films
+  dash:    { peak: 4,  f: [0.5, 0.62] },  djump:  { peak: 6, f: [0.5, 0.45] },
+  emp:     { peak: 3,  f: [0.32, 0.62], src: 'router' },
+};
+const SKILL_REEL_N = 18, SKILL_REEL_COLS = 6, SKILL_REEL_FPS = 12;
+function skillReelImg(id) {
+  if (!SKILL_REEL[id] || typeof MEDIA_IMG === 'undefined') return null;
+  const key = 'skReel_' + (SKILL_REEL[id].src || id);
+  if (typeof mediaFetch === 'function') mediaFetch(key, 1);
+  const im = MEDIA_IMG[key];
+  return im && (im.naturalWidth || im.width) ? im : null;
+}
+// one frame of a reel into a box; `crop` (0..1) cuts a square of that fraction of the frame's height
+// round the action point instead of the whole frame
+function drawSkillReel(c2, id, frame, x, y, w, h, crop) {
+  const im = skillReelImg(id); if (!im) return false;
+  const R = SKILL_REEL[id], W = im.naturalWidth || im.width, H = im.naturalHeight || im.height;
+  const rows = Math.ceil(SKILL_REEL_N / SKILL_REEL_COLS);
+  const fw = W / SKILL_REEL_COLS, fh = H / rows, i = ((frame % SKILL_REEL_N) + SKILL_REEL_N) % SKILL_REEL_N;
+  let sx = (i % SKILL_REEL_COLS) * fw, sy = Math.floor(i / SKILL_REEL_COLS) * fh, sw = fw, sh = fh;
+  if (crop) {
+    const side = fh * crop, ax = R.f[0] * fw, ay = R.f[1] * fh;
+    const cx = Math.max(0, Math.min(fw - side, ax - side / 2)), cy = Math.max(0, Math.min(fh - side, ay - side / 2));
+    sx += cx; sy += cy; sw = side; sh = side;
+  }
+  c2.drawImage(im, sx, sy, sw, sh, x, y, w, h);
+  return true;
+}
+
 // THE WINDOW. Drawn wherever the caller wants it, at whatever size; everything
 // inside is derived from the box so one component serves a tree node's popout
 // and a boss reward card without either knowing about the other.
@@ -233,6 +336,12 @@ function drawSkillDemo(c2, x, y, w, h2, id, tSec) {
   rr(c2, x, y, w, h2, 10); c2.stroke();
   // clip, so an effect that travels cannot escape into the tree behind it
   c2.beginPath(); rr(c2, x + 1, y + 1, w - 2, h2 - 2, 9); c2.clip();
+  // the move as it plays in the game, when it has been filmed
+  if (drawSkillReel(c2, id, Math.floor(tSec * SKILL_REEL_FPS), x, y, w, h2, 0)) {
+    c2.restore();
+    c2.save(); c2.strokeStyle = 'rgba(180,140,255,0.45)'; c2.lineWidth = 1.5; rr(c2, x, y, w, h2, 10); c2.stroke(); c2.restore();
+    return;
+  }
   const base = y + h2 - Math.round(h2 * 0.18);
   const cx = x + w * 0.42;
   const bodyH = Math.round(h2 * 0.52);
@@ -256,3 +365,66 @@ function drawSkillDemo(c2, x, y, w, h2, id, tSec) {
   if (fx) { try { fx(c2, cx, base, bodyH, k); } catch (e) {} }
   c2.restore();
 }
+
+// THE TREE'S WORDS (owner, 2026-11-29: "The purpose is unclear ... it does not tell how to unlock it"): one line
+// of purpose, the branches' names, and for every node how it is got. Long Rake now carries Combat Calculus.
+if (typeof TEXT_LAYERS !== 'undefined') TEXT_LAYERS.push({
+  en: { sk_purpose: 'IQ from Mind Nodes teaches her new moves. Each opens the one below it.',
+        skb_claws: 'CLAWS', skb_body: 'BODY', skb_crystal: 'CRYSTAL', skb_pack: 'THE PACK',
+        sk_first: 'Learn %s first.', sk_cost: 'Costs %s IQ', sk_ready: 'Ready — learn it for %s IQ',
+        sk_need: 'Needs %s IQ — you have %h', sk_iqwhere: 'Solve Mind Nodes for IQ.', sk_have: 'Learned',
+        sk_reach: 'Long Rake', sk_reachd: 'The finishing blow opens into a full-length claw arc, and hits harder.' },
+  ar: { sk_purpose: 'الذكاء من عُقد العقل يعلّمها حركات جديدة. كلّ مهارة تفتح التي تحتها.',
+        skb_claws: 'المخالب', skb_body: 'الجسد', skb_crystal: 'البلّورة', skb_pack: 'القطيع',
+        sk_first: 'تعلّمي %s أولًا.', sk_cost: 'الكلفة %s ذكاء', sk_ready: 'جاهزة — تعلّميها بـ %s ذكاء',
+        sk_need: 'تحتاج %s ذكاء — لديكِ %h', sk_iqwhere: 'حُلّي عُقد العقل لتكسبي الذكاء.', sk_have: 'تعلّمتِها',
+        sk_reach: 'الخدش الطويل', sk_reachd: 'الضربة الختامية تنفتح قوسَ مخلب كاملًا، وتضرب أقوى.' },
+  tr: { sk_purpose: 'Zihin Düğümlerinden gelen IQ ona yeni hareketler öğretir. Her biri altındakini açar.',
+        skb_claws: 'PENÇELER', skb_body: 'BEDEN', skb_crystal: 'KRİSTAL', skb_pack: 'SÜRÜ',
+        sk_first: 'Önce %s öğren.', sk_cost: 'Bedeli %s IQ', sk_ready: 'Hazır — %s IQ ile öğren',
+        sk_need: '%s IQ gerekir — sende %h var', sk_iqwhere: 'IQ için Zihin Düğümlerini çöz.', sk_have: 'Öğrenildi',
+        sk_reach: 'Uzun Tırmık', sk_reachd: 'Bitirici darbe tam boy bir pençe yayına açılır ve daha sert vurur.' },
+  zh: { sk_purpose: '心智节点赢得的智商教她新招式。每一招都会开启它下面那一招。',
+        skb_claws: '利爪', skb_body: '身体', skb_crystal: '水晶', skb_pack: '狼群',
+        sk_first: '先学会%s。', sk_cost: '需要 %s 智商', sk_ready: '可以学习 —— 花 %s 智商',
+        sk_need: '需要 %s 智商 —— 你有 %h', sk_iqwhere: '解开心智节点获得智商。', sk_have: '已学会',
+        sk_reach: '长耙', sk_reachd: '终结一击化作完整的爪弧，而且更重。' },
+  ru: { sk_purpose: 'IQ из Узлов Разума учит её новым приёмам. Каждый открывает тот, что под ним.',
+        skb_claws: 'КОГТИ', skb_body: 'ТЕЛО', skb_crystal: 'КРИСТАЛЛ', skb_pack: 'СТАЯ',
+        sk_first: 'Сначала изучи «%s».', sk_cost: 'Стоит %s IQ', sk_ready: 'Готово — изучить за %s IQ',
+        sk_need: 'Нужно %s IQ — у тебя %h', sk_iqwhere: 'Решай Узлы Разума ради IQ.', sk_have: 'Изучено',
+        sk_reach: 'Длинные грабли', sk_reachd: 'Добивающий удар раскрывается во всю длину когтя и бьёт сильнее.' },
+});
+// The skills' names and words in all five languages (Turkish, Chinese and Russian had fallen back to
+// English). The robot world only: the hero world wears its own names (js/theme.js).
+if (typeof TEXT_LAYERS !== 'undefined') TEXT_LAYERS.push({ robo: true,
+  en: { sk_mind: 'Sharp Mind', sk_reflex: 'Predictive Reflex', sk_reflexd: 'Longer invincibility after taking a hit.', sk_router: 'Overvolt Router', sk_routerd: 'EMP pulse costs 18 volts instead of 26.', sk_triple: 'Triple Thruster', sk_tripled: 'A third jump in mid-air.', sk_wave: 'Quantum Claw', sk_waved: 'Every slash releases a short energy wave.', sk_purity: 'Purity Edge', sk_purityd: 'The crystal cleanses what it cuts — deeper wounds against the Eye\'s corrupted machines.', sk_risecut: 'Rising Cut', sk_risecutd: 'The up-slash becomes a launcher: enemies lift into the air, and a grounded cut carries you up after them.', sk_plunge: 'Purifier Plunge', sk_plunged: 'The down-slash slams a ring of light into the floor around where you land.', sk_boomer: 'The Returning Blade', sk_boomerd: 'Strengthens the joined blade’s returning throw. Hold ATTACK, then release; it cuts outward and on its return.' },
+  ar: { sk_mind: 'عقل حاد', sk_reflex: 'رد فعل تنبّئي', sk_reflexd: 'مناعة أطول بعد تلقّي ضربة.', sk_router: 'موجّه الجهد الفائق', sk_routerd: 'النبضة الكهرومغناطيسية تكلف 18 فولتًا بدل 26.', sk_triple: 'الدافع الثلاثي', sk_tripled: 'قفزة ثالثة في الهواء.', sk_wave: 'المخلب الكمّي', sk_waved: 'كل ضربة تطلق موجة طاقة قصيرة.', sk_purity: 'حدّ الطهارة', sk_purityd: 'البلّورة تُطهّر ما تقطعه — جروح أعمق في آلات العين الفاسدة.', sk_risecut: 'الضربة الصاعدة', sk_risecutd: 'الضربة للأعلى تصبح قاذفة: يرتفع الأعداء في الهواء، والضربة الأرضية ترفعك خلفهم.', sk_plunge: 'غطسة المُطهّر', sk_plunged: 'الضربة للأسفل تصفع حلقة من الضوء في الأرض حول مكان هبوطك.', sk_boomer: 'النصل العائد', sk_boomerd: 'يقوّي رمية النصل الموصول العائدة. اضغط مطولاً للهجوم ثم أفلت؛ يضرب في الذهاب والعودة.' },
+  tr: {
+        sk_mind: 'Keskin Zihin', sk_reflex: 'Öngörülü Refleks', sk_reflexd: 'Darbe aldıktan sonra daha uzun dokunulmazlık.',
+        sk_router: 'Aşırı Voltaj Yönlendirici', sk_routerd: 'EMP 26 yerine 18 volta mal olur.', sk_triple: 'Üçlü İtici', sk_tripled: 'Havada üçüncü bir zıplama.',
+        sk_wave: 'Kuantum Pençe', sk_waved: 'Her pençe darbesi kısa bir enerji dalgası fırlatır.',
+        sk_purity: 'Arınma Kenarı', sk_purityd: 'Kristal kestiğini arındırır — Göz’ün yaratıklarına daha derin yaralar.',
+        sk_risecut: 'Yükselen Kesik', sk_risecutd: 'Yukarı kesik fırlatıcı olur: düşmanlar havaya kalkar, yerden bir kesik seni de peşlerinden taşır.',
+        sk_plunge: 'Arındırıcı Dalış', sk_plunged: 'Aşağı kesik, indiğin yerde yere bir ışık halkası çarpar.',
+        sk_boomer: 'Dönen Kılıç', sk_boomerd: 'Birleşik kılıcın geri dönen atışını güçlendirir. SALDIRI’yı tut, sonra bırak; gidişte ve dönüşte keser.',
+  },
+  zh: {
+        sk_mind: '敏锐心智', sk_reflex: '预判反射', sk_reflexd: '受击后的无敌时间更长。',
+        sk_router: '过载路由器', sk_routerd: 'EMP 只需 18 伏，而非 26 伏。', sk_triple: '三段推进', sk_tripled: '空中的第三次跳跃。',
+        sk_wave: '量子爪', sk_waved: '每一次挥爪都会射出一道短促的能量波。',
+        sk_purity: '净化之刃', sk_purityd: '水晶净化它所斩之物——对“眼”的造物伤害更深。',
+        sk_risecut: '升龙斩', sk_risecutd: '上挑变成挑空：敌人被抛上空中，地面上的一击会带你一起追上去。',
+        sk_plunge: '净化坠击', sk_plunged: '下劈落地时，在你着地处砸出一圈光环。',
+        sk_boomer: '回旋之刃', sk_boomerd: '强化合体之刃的回旋投掷。按住攻击再松开；它去时斩，回时也斩。',
+  },
+  ru: {
+        sk_mind: 'Острый ум', sk_reflex: 'Предвидящий рефлекс', sk_reflexd: 'Дольше неуязвима после удара.',
+        sk_router: 'Сверхвольт-узел', sk_routerd: 'ЭМИ стоит 18 вольт вместо 26.', sk_triple: 'Тройной ускоритель', sk_tripled: 'Третий прыжок в воздухе.',
+        sk_wave: 'Квантовый коготь', sk_waved: 'Каждый удар когтем выпускает короткую энергетическую волну.',
+        sk_purity: 'Чистый клинок', sk_purityd: 'Кристалл очищает то, что рассекает, — глубже ранит созданий Ока.',
+        sk_risecut: 'Восходящий удар', sk_risecutd: 'Удар вверх подбрасывает врагов в воздух, а удар с земли поднимает тебя следом.',
+        sk_plunge: 'Очищающее пике', sk_plunged: 'Удар вниз бьёт в пол кольцом света там, где ты приземляешься.',
+        sk_boomer: 'Возвращающийся клинок', sk_boomerd: 'Усиливает бросок соединённого клинка. Удерживай АТАКУ и отпусти: он режет и в полёте, и на возврате.',
+  },
+});

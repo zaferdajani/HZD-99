@@ -640,6 +640,14 @@ const MEDIA_SRC = {
     // HZD-99's claw arc, painted as glowing light on pure black so it can be
     // composited additively with no alpha channel to cut
     slashFx: 'assets/fx/slash.webp',
+    // THE SKILL REELS: each IQ skill of the Neural Tree, filmed in the real game by tools/skillreel.cjs
+    // (js/riddles.js SKILL_REEL) — the window plays it, the node shows its peak frame
+    skReel_reach: 'assets/ui/skills/reach.webp', skReel_wave: 'assets/ui/skills/wave.webp',
+    skReel_reflex: 'assets/ui/skills/reflex.webp', skReel_router: 'assets/ui/skills/router.webp',
+    skReel_triple: 'assets/ui/skills/triple.webp', skReel_purity: 'assets/ui/skills/purity.webp',
+    skReel_risecut: 'assets/ui/skills/risecut.webp', skReel_plunge: 'assets/ui/skills/plunge.webp',
+    skReel_boomer: 'assets/ui/skills/boomer.webp',
+    skReel_dash: 'assets/ui/skills/dash.webp', skReel_djump: 'assets/ui/skills/djump.webp',
     // THE GRASS: a CC0 painted card (para, OpenGameArt), tinted per kingdom by tools/grasstint.py,
     // drawn as columns that bend when a body walks through them (js/grass.js)
     grassMeadow: 'assets/fx/grass/grass_meadow.webp',

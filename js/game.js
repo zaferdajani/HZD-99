@@ -1668,7 +1668,7 @@ function skillAffordable() {
   let best = null;
   for (const sk of skillPool()) {
     if (own.indexOf(sk.id) >= 0) continue;
-    if (typeof tierOpen === 'function' && !tierOpen(sk.tier, unlocked)) continue;
+    if (typeof skillOpen === 'function' && !skillOpen(sk.id)) continue;
     if ((G.save.iq || 0) < sk.cost) continue;
     if (!best || sk.cost < best.cost) best = sk;
   }
@@ -1683,7 +1683,7 @@ function skillNext() {
   let best = null;
   for (const sk of skillPool()) {
     if (own.indexOf(sk.id) >= 0) continue;
-    if (typeof tierOpen === 'function' && !tierOpen(sk.tier, unlocked)) continue;
+    if (typeof skillOpen === 'function' && !skillOpen(sk.id)) continue;
     if (!best || sk.cost < best.cost) best = sk;
   }
   return best;
@@ -1730,6 +1730,7 @@ function startGame(save) {
   G.coreFlash = null; G.coresFullT = 0; G.bolt = null;
   cam.shake = 0;
   migrateWeapons(save);
+  if (typeof migrateSkills === 'function') migrateSkills(save);
   if (typeof questMigrate === 'function') questMigrate(save);   // MIS-01: the survey errand's old visit residue
   save.iq = save.iq || 0; save.skills = save.skills || []; save.relics = save.relics || [];
   G.save = save;
@@ -4352,15 +4353,32 @@ function shopSold(it) {
 }
 function effSlots() { return G.save.slots + (G.save.skills && G.save.skills.indexOf('mind') >= 0 ? 1 : 0); }
 function updateSkills() {
-  if (inP('SKILL') || inP('BACK')) { G.state = 'PLAY'; sfx('ui'); return; }
-  const pool = skillPool(), n = pool.length;
-  G.skillIdx = Math.min(G.skillIdx, n - 1);
-  if (inP('DOWN') || inP('RIGHT')) { G.skillIdx = (G.skillIdx + 1) % n; sfx('ui'); }
-  if (inP('UP') || inP('LEFT')) { G.skillIdx = (G.skillIdx + n - 1) % n; sfx('ui'); }
+  // its own keys close it (the pack's, O, too: it opens on the pack's branch); opened from the System
+  // page's pack row, it goes back there
+  if (inP('SKILL') || inP('BACK') || inP('TREE')) { G.state = G.skillBack === 'PAUSE' ? 'PAUSE' : 'PLAY'; G.skillBack = null; sfx('ui'); return; }
+  const L = skillLayout(), N = L.pool, n = N.length;
+  let i = Math.max(0, Math.min(G.skillIdx | 0, n - 1));
+  const cur = N[i];
+  // THE KEYS WALK THE TREE AS IT IS DRAWN: up to the node it hangs from, down to the next one on its branch
+  // (from the root, into the first branch), left and right to the nearest node of the next branch
+  const pick = (j) => { if (j >= 0 && j !== i) { G.skillIdx = j; sfx('ui'); } };
+  if (inP('UP')) { const p = cur.parent; pick(N.findIndex(q => q.id === p)); }
+  else if (inP('DOWN')) {
+    let j = N.findIndex(q => q.parent === cur.id && q.branch === cur.branch && q.depth === cur.depth + 1);
+    if (j < 0) j = N.findIndex(q => q.parent === cur.id);
+    pick(j);
+  } else if (inP('LEFT') || inP('RIGHT')) {
+    const s2 = inP('RIGHT') ? 1 : -1; let best = -1, bd = 1e9;
+    N.forEach((q, j) => { const dx = (q.x - cur.x) * s2; if (dx <= 8) return; const d = dx + Math.abs(q.y - cur.y) * 2.2; if (d < bd) { bd = d; best = j; } });
+    pick(best);
+  }
   if (inP('OK')) {
-    const sk = pool[G.skillIdx];
+    const node = N[G.skillIdx | 0];
+    // the pack's rungs are bought where they are sold (nothing buys by surprise): OK says where
+    if (node.kind === 'pack') { const st = typeof ptState === 'function' ? ptState(ptNode(node.id)) : null; if (st) G.toast(st.why || st.line); sfx(st && st.k === 'own' ? 'ui' : 'no'); return; }
+    const sk = skillSk(node.id);
     if (G.save.skills.indexOf(sk.id) >= 0) { sfx('no'); return; }
-    if (!tierOpen(sk.tier, G.save.skills.length)) { G.toast(t('sk_locked')); sfx('no'); return; }
+    if (!skillOpen(sk.id)) { G.toast(t('sk_first').replace('%s', t('sk_' + skillParent(sk.id)))); sfx('no'); return; }
     if (G.save.iq < sk.cost) { G.toast(t('sk_poor')); sfx('no'); return; }
     G.save.iq -= sk.cost; G.save.skills.push(sk.id);
     sfx('win'); persist();
@@ -4376,61 +4394,28 @@ function updateSkills() {
 // It also makes room. The preview window is a column of its own now, and the
 // tree slides left to give it one rather than being drawn over.
 function skillLayout() {
-  const pool = skillPool();
-  const cols = pool.length > 8 ? 3 : 2;
-  const pos = cols === 2
-    ? i => ({ x: 250 + (i % 2) * 290, y: 150 + Math.floor(i / 2) * 105 })
-    : i => ({ x: 165 + (i % 3) * 225, y: 138 + Math.floor(i / 3) * 88 });
-  return { pool, cols, pos, demo: { x: 706, y: 148, w: 228, h: 176 } };
+  const nodes = skillNodes();
+  const brs = []; nodes.forEach(q => { if (q.branch && brs.indexOf(q.branch) < 0) brs.push(q.branch); });
+  // four columns hang from the root; a branch's rungs go down it 72 apart; a FORK at a branch's end
+  // keeps one tine straight down and lays the other beside it (slot > 0), so the pack's last rung reads
+  // as a choice between the Alpha's howl and riding him
+  const X0 = 100, X1 = 540, nb = brs.length;
+  const colX = k => nb <= 1 ? (X0 + X1) / 2 : X0 + (X1 - X0) * k / (nb - 1);
+  const root = { x: 320, y: 168 };
+  for (const q of nodes) {
+    if (!q.branch) { q.x = root.x; q.y = root.y; q.parent = null; continue; }
+    q.x = colX(brs.indexOf(q.branch)) + (q.slot > 0 ? 100 : 0);
+    q.y = 246 + q.depth * 72;
+    q.parent = skillParent(q.id);
+  }
+  // (pool[i] is a node: { id, kind, branch, depth, x, y, parent }; pos(i) its point)
+  return { pool: nodes, pos: i => nodes[i], branches: brs.map(b => ({ id: b, x: colX(brs.indexOf(b)) })), root, demo: { x: 706, y: 148, w: 228, h: 176 } };
 }
 function drawSkills() {
+  // (outside her character menu — the hero build — the same tree, drawn by the one painter: js/charmenu.js)
   c.fillStyle = 'rgba(4,7,12,0.88)'; c.fillRect(0, 0, 960, 540);
   ftxt(t('sk_title'), 480, 46, 28, '#eef3fa', 'center', '#b48cff');
-  ftxt(t('sk_iq') + '  ' + G.save.iq, 480, 82, 17, '#b48cff');
-  // the tree BREATHES when the crystal branch appears: two columns while she
-  // is claws-only (the layout every save so far has known), three once the
-  // pool outgrows it, with the rows squeezed to keep the description clear
-  const L = skillLayout();
-  const pool = L.pool, cols = L.cols, pos = L.pos;
-  c.strokeStyle = 'rgba(180,140,255,0.3)'; c.lineWidth = 2;
-  for (let i = cols; i < pool.length; i++) {
-    const a = pos(i - cols), b = pos(i);
-    c.beginPath(); c.moveTo(a.x, a.y + 26); c.lineTo(b.x, b.y - 26); c.stroke();
-  }
-  pool.forEach((sk, i) => {
-    const p2 = pos(i), owned = G.save.skills.indexOf(sk.id) >= 0;
-    const open = tierOpen(sk.tier, G.save.skills.length);
-    const afford = open && !owned && G.save.iq >= sk.cost;
-    const sel = i === G.skillIdx;
-    const cry = !!sk.need;   // the purifier branch shows its colour
-    c.beginPath(); c.arc(p2.x, p2.y, 26, 0, 7);
-    c.fillStyle = owned ? 'rgba(125,232,160,0.25)'
-      : afford ? (cry ? 'rgba(235,245,255,' : 'rgba(180,140,255,') + (0.16 + Math.sin(performance.now() / 300) * 0.08) + ')'
-      : 'rgba(40,50,66,0.6)';
-    c.fill();
-    c.lineWidth = sel ? 3 : 1.5;
-    c.strokeStyle = sel ? '#ffffff' : owned ? '#7de8a0' : afford ? (cry ? '#e8f4ff' : '#b48cff') : '#44586b';
-    c.stroke();
-    ftxt(owned ? '✓' : (open ? String(sk.cost) : '🔒'), p2.x, p2.y, owned ? 18 : 13, owned ? '#7de8a0' : open ? '#dbe7f2' : '#607386');
-    ftxt(t('sk_' + sk.id), p2.x, p2.y + 44, 14, sel ? '#eef3fa' : '#8aa2b5');
-  });
-  const cur = pool[Math.min(G.skillIdx, pool.length - 1)];
-  // ...AND THE WINDOW THAT SHOWS THE VERB (owner: "it should open a window next
-  // to it showing me the character doing it in a mini screen"). A tree that
-  // sells moves has to show the move; the description under it is a promise,
-  // and this is the thing itself, played out of her own sheet. See
-  // js/riddles.js drawSkillDemo.
-  //
-  // It sits on the side of the frame the selected node is NOT on, so the window
-  // never covers the thing you are looking at.
-  if (typeof drawSkillDemo === 'function') {
-    const d = L.demo;
-    drawSkillDemo(c, d.x, d.y, d.w, d.h, cur.id, performance.now() / 1000);
-    ftxt(t('sk_' + cur.id), d.x + d.w / 2, d.y - 14, 14, '#cbb6ff');
-  }
-  // the description keeps clear of the window's column
-  wrapText(t('sk_' + cur.id + 'd'), 440, 14).forEach((ln, i) => ftxt(ln, 420, 474 + i * 19, 14, '#9fb8c8'));
-  ftxt(t('sk_hint'), 420, 518, 12, '#7d93a8');
+  if (typeof cmDrawSkills === 'function') cmDrawSkills(performance.now());
 }
 
 // ---------- drawing ----------
@@ -18890,7 +18875,7 @@ function draw(tms) {
       // component, same scripts (js/riddles.js), so a power reads the same way
       // wherever the game offers it.
       if (d.demo && typeof drawSkillDemo === 'function' && typeof demoScript === 'function'
-          && demoScript(d.demo)) {
+          && (demoScript(d.demo) || (typeof SKILL_REEL !== 'undefined' && SKILL_REEL[d.demo]))) {
         drawSkillDemo(c, px - 4, by + 8, 132, 100, d.demo, performance.now() / 1000);
         bustDrawn = true;
       } else if (d.art) {

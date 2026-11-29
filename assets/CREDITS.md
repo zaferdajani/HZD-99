@@ -171,6 +171,12 @@ could be pulled.
 has a line here and its as-fired original is in `assets/source/`, both in the
 same commit as the asset itself.
 
+## ui/skills/ — the skill reels (derived, 2026-11-29)
+
+`ui/skills/*.webp` are not new art: each is the shipped game FILMED by `tools/skillreel.cjs` — her
+fired strips, the slash sheet, the meadow and the wolf, all credited above — cropped round a move and
+packed 6x3. Re-derived by the tool whenever a move changes (RULE ZERO).
+
 ## Integration notes
 
 - The playable single-file build (`play.html`) still uses the procedural

@@ -21,6 +21,25 @@ in `assets/source/`, wire it, photograph it, and run `node tests/run.cjs`.
 
 ---
 
+## 2cj. THE NEURAL TREE'S LAST CODE-DRAWN PICTURES ✱ BLOCKED ON CREDITS 2026-11-29 (owner: "still using the linear circles and linear attacks")
+
+The tree's window and every node now play the move FILMED IN THE GAME (`tools/skillreel.cjs`,
+`assets/ui/skills/`), and Quantum Claw's wave wears the fired slash sheet. Three pictures are still the
+game's own code and need art, in Higgsfield (0.12 credits left) or GPT, at the owner's word:
+
+1. **The EMP bolt** (Overvolt Router's reel, and every EMP in play): today a cyan orb. Brief — *a single
+   travelling bolt of electric-cyan energy shot from a small robot cat's paw: a bright white-hot core the
+   size of a fist, three to five forked lightning filaments trailing behind it, a faint ring of static at
+   its nose; side view, flying left to right; 6 frames in one row on pure black, each frame the same
+   bolt flickering (filaments re-strike, core pulses); no ground, no character, no text, no outline.*
+   Cut with `tools/fxstrip.cjs`; draw it in `Proj.draw` for the EMP shot as `drawClawWave` does.
+2. **Sharp Mind's node** (the tree's root): her standing still with three crest sockets lighting —
+   a UI emblem. Brief — *a hexagonal emblem: a small white robot cat's helmeted head in profile, a
+   faint violet circuit pattern inside the skull, three diamond-shaped sockets in an arc above it, two
+   lit electric-cyan and one dark; flat dark navy ground, soft inner glow, game-UI icon, no text.*
+3. **The wall cling's card**: not art — a room. No room has a clear wall with open floor before it that
+   the reel can frame without the HUD; film it in the first room that does (`tools/skillreel.cjs`).
+
 ## 2ch. THE INSECT KINGDOMS ✱ BLOCKED ON CREDITS 2026-11-28 (owner: "add insect kingdoms")
 
 Two new kingdoms on top of the six, THE HUM and THE UNDERLEAF; the whole design, cast and art list is

@@ -36,7 +36,6 @@ const CM_TABS = [
   { st: 'CREST', key: 'crest_title', icon: 'gear' },
   { st: 'BAG', key: 'pm_bag', icon: 'bag' },
   { st: 'SKILLS', key: 'pm_skills', icon: 'mind' },
-  { st: 'TREE', key: 'pk_menu', icon: 'pack' },
   { st: 'RELICS', key: 'pm_relics', icon: 'relic' },
   { st: 'CMAP', key: 'pm_map', icon: 'map', when: () => typeof mapUnlocked !== 'function' || mapUnlocked() },
   { st: 'PAUSE', key: 'cm_system', icon: 'sys' },
@@ -173,11 +172,11 @@ function cmOn() {
 }
 function cmEnter(st) {
   // each page as its own key always opened it
-  if (st === 'TREE' && typeof ptOpen === 'function') { ptOpen('PLAY'); return; }
+  if (st === 'TREE') st = 'SKILLS';   // (the pack's ladder is the Neural Tree's last branch now)
   G.state = st;
   if (st === 'CREST') G.crestIdx = 0;
   else if (st === 'BAG') G.bagIdx = 0;
-  else if (st === 'SKILLS') G.skillIdx = 0;
+  else if (st === 'SKILLS') { G.skillIdx = 0; G.skillBack = null; }
   else if (st === 'PAUSE') { G.pauseIdx = 0; G.pauseConfirm = null; }
   else if (st === 'RELICS') CM.relIdx = 0;
 }
@@ -222,12 +221,15 @@ function cmUpdate(dt) {
   if (inP('PAUSE')) {
     // (a page opened from a System row goes back to that page: the pack tree's own rule, ptClose)
     if (G.state === 'TREE' && G.treeBack === 'PAUSE') return false;
+    // (so does the Neural Tree, when the System page's pack row opened it on the pack's branch)
+    if (G.state === 'SKILLS' && G.skillBack === 'PAUSE') { G.skillBack = null; G.state = 'PAUSE'; if (typeof sfx === 'function') sfx('ui'); return true; }
     cmClose(); return true;
   }
   // a page's own key from another page turns to it
   if (G.state !== 'CREST' && inP('CREST')) { cmGo('CREST'); return true; }
   if (G.state !== 'SKILLS' && inP('SKILL')) { cmGo('SKILLS'); return true; }
-  if (G.state !== 'TREE' && inP('TREE')) { cmGo('TREE'); return true; }
+  // (the pack's key, O, turns to the Neural Tree with the cursor on the pack's next rung; on that page it closes it)
+  if (G.state !== 'SKILLS' && inP('TREE') && typeof ptOpen === 'function') { ptOpen('PLAY'); return true; }
   if (G.state === 'BAG') { cmUpdateBag(); return true; }
   if (G.state === 'RELICS') { cmUpdateRelics(); return true; }
   if (G.state === 'CMAP') { cmUpdateMap(); return true; }
@@ -763,39 +765,133 @@ function cmDrawBag(now) {
 function cmHexPath(x, y, r) {
   c.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.9); } c.closePath();
 }
+// THE NEURAL TREE, DRAWN AS A TREE (js/riddles.js SKILL_BRANCHES): the root at the top, each branch hanging
+// from it under its name, the pack's ladder last and forking at its end. A node shows what it IS — her own
+// cell doing the move, or the creature the rung brings — never a padlock in an empty hexagon; its state is a
+// badge on that picture. The card says, for the node in hand, what it does and EXACTLY how it is got.
+function cmSkillPose(id) {
+  const sc = typeof demoScript === 'function' && demoScript(id);
+  if (!sc) return 'idle';
+  for (let i = sc.length - 1; i >= 0; i--) if (sc[i][2]) return sc[i][0];
+  return sc[sc.length - 1][0];
+}
+function cmPackStrip(art) { const A = typeof PT_ART !== 'undefined' && PT_ART[art]; if (!A) return null; const im = typeof ptArt === 'function' ? ptArt(A[0]) : null; return im ? { im: typeof pureArt === 'function' ? pureArt(im) : im, n: A[1] } : null; }
+function cmPackCell(c2, art, cx, base, h, frame, dim) {
+  const S = cmPackStrip(art); if (!S) return false;
+  const W = S.im.naturalWidth || S.im.width, Hh = S.im.naturalHeight || S.im.height, cw = W / S.n, k = h / Hh;
+  c2.save(); if (dim) c2.globalAlpha *= 0.45;
+  c2.translate(cx, base); c2.scale(-1, 1);   // (the strips face left; the tree reads to the right)
+  c2.drawImage(S.im, (frame % S.n) * cw, 0, cw, Hh, -cw * k / 2, -Hh * k, cw * k, Hh * k);
+  c2.restore(); return true;
+}
+function cmSkillState(q) {
+  if (q.kind === 'pack') {
+    const st = typeof ptState === 'function' ? ptState(ptNode(q.id)) : { k: 'lock', line: '' };
+    return { own: st.k === 'own', ready: false, open: st.k !== 'lock', lines: st.k === 'own' ? [[t('pk_own'), '#7de8a0']] : [[st.line, '#e8d29a']].concat(st.why ? [[st.why, '#9fb3c2']] : []) };
+  }
+  const sk = skillSk(q.id), own = skillOwned(q.id), open = skillOpen(q.id), iq = (G.save && G.save.iq) | 0;
+  if (own) return { own, ready: false, open, lines: [[t('sk_have'), '#7de8a0']] };
+  if (!open) return { own, ready: false, open, lines: [[t('sk_first').replace('%s', t('sk_' + skillParent(q.id))), '#9fb3c2'], [t('sk_cost').replace('%s', sk.cost), '#7d93a8']] };
+  if (iq >= sk.cost) return { own, ready: true, open, lines: [[t('sk_ready').replace('%s', sk.cost), '#ffd76a']] };
+  return { own, ready: false, open, lines: [[t('sk_need').replace('%s', sk.cost).replace('%h', iq), '#e8bb86'], [t('sk_iqwhere'), '#9fb3c2']] };
+}
+// a name under a node, shrunk to fit its room rather than run into its neighbour
+function cmFitTxt(txt, x, y, maxW, size, col, align) {
+  c.save(); c.font = '700 ' + size + 'px ' + (typeof UI_FONT !== 'undefined' ? UI_FONT : 'system-ui, sans-serif');
+  const w = c.measureText(txt).width; c.restore();
+  ftxt(txt, x, y, w > maxW ? Math.max(8, size * maxW / w) : size, col, align || 'center', null, '700');
+}
+const CM_SK_R = 23;
+// every box the Neural Tree draws, for the harnesses (tests/neural-tree.cjs, tests/pack-tree.cjs): a
+// node's socket and its name (`<id>` and `<id>:name`), the branch plates, the header lines and the card
+function cmSkillBoxes() {
+  const L = skillLayout(), R = CM_SK_R, out = [];
+  const tw = (txt, size) => { c.save(); c.font = '700 ' + size + 'px ' + (typeof UI_FONT !== 'undefined' ? UI_FONT : 'system-ui, sans-serif'); const w = c.measureText(txt).width; c.restore(); return w; };
+  for (const q of L.pool) {
+    out.push({ id: q.id, x: q.x - 29, y: q.y - 27, w: 58, h: 53 });
+    const nm = q.kind === 'pack' ? t('pk_n_' + q.id) : t('sk_' + q.id);
+    if (!q.branch) { const w = Math.min(200, tw(nm, 12)); out.push({ id: q.id + ':name', x: q.x + R + 10, y: q.y - 6, w, h: 14 }); }
+    else { const w = Math.min(q.slot ? 96 : 132, tw(nm, 11)); out.push({ id: q.id + ':name', x: q.x - w / 2, y: q.y + R + 5, w, h: 13 }); }
+  }
+  for (const B of L.branches) { const w = tw(t('skb_' + B.id), 11) + 14; out.push({ id: 'branch:' + B.id, x: B.x - w / 2, y: 199, w, h: 17 }); }
+  out.push({ id: 'head:iq', x: 34, y: 92, w: tw('◆ ' + t('sk_iq') + '  ' + ((G.save && G.save.iq) | 0), 15), h: 18 });
+  out.push({ id: 'head:purpose', x: 34, y: 117, w: tw(t('sk_purpose'), 11), h: 13 });
+  const d = L.demo; out.push({ id: 'card', x: d.x - 16, y: d.y - 40, w: d.w + 32, h: 360 });
+  out.push({ id: 'hints', x: 360, y: 512, w: 240, h: 22 });
+  return out;
+}
 function cmDrawSkills(now) {
-  const L = skillLayout(), pool = L.pool, cols = L.cols, pos = L.pos;
-  ftxt('◆ ' + t('sk_iq') + '  ' + ((G.save && G.save.iq) | 0), 34, 116, 15, '#c9b2ff', 'left', null, '800');
-  // the cables between the rungs, lit where she has climbed
-  for (let i = cols; i < pool.length; i++) {
-    const a = pos(i - cols), b = pos(i), lit = G.save.skills.indexOf(pool[i].id) >= 0;
+  const L = skillLayout(), N = L.pool, T = now / 1000, R = CM_SK_R;
+  // what this page is FOR, in one line
+  ftxt('◆ ' + t('sk_iq') + '  ' + ((G.save && G.save.iq) | 0), 34, 104, 15, '#c9b2ff', 'left', null, '800');
+  ftxt(t('sk_purpose'), 34, 124, 11, '#8aa2b5', 'left', null, '600');
+  // the cables: each node hangs from its parent, from under the parent's name to the top of its socket;
+  // a fork's side tine leaves from the parent's flank. Lit where she has climbed.
+  for (const q of N) {
+    if (!q.parent) continue;
+    const p = N.find(r => r.id === q.parent); if (!p) continue;
+    const lit = skillOwned(q.id), side = Math.abs(q.x - p.x) > 60 && p.branch === q.branch;
+    const x0 = side ? p.x + R + 4 : p.x, y0 = side ? p.y : p.y + (p.branch ? R + 18 : R + 4), y1 = q.y - R - 3;
     c.save(); c.lineCap = 'round';
-    c.strokeStyle = '#06090d'; c.lineWidth = 8; c.beginPath(); c.moveTo(a.x, a.y + 28); c.lineTo(b.x, b.y - 28); c.stroke();
-    c.strokeStyle = lit ? '#b48cff' : 'rgba(110,120,150,0.55)'; c.lineWidth = lit ? 3 : 2; if (!lit) c.setLineDash([5, 6]);
-    c.beginPath(); c.moveTo(a.x, a.y + 28); c.lineTo(b.x, b.y - 28); c.stroke(); c.restore();
+    const path = () => { c.beginPath(); c.moveTo(x0, y0);
+      if (side) c.bezierCurveTo(q.x, y0, q.x, y0, q.x, y1); else c.bezierCurveTo(x0, (y0 + y1) / 2, q.x, (y0 + y1) / 2, q.x, y1); };
+    path(); c.strokeStyle = '#06090d'; c.lineWidth = 7; c.stroke();
+    path(); c.strokeStyle = lit ? (q.kind === 'pack' ? '#e8a46a' : '#b48cff') : 'rgba(110,120,150,0.5)'; c.lineWidth = lit ? 3 : 2; if (!lit) c.setLineDash([4, 6]); c.stroke();
+    c.restore();
+  }
+  // the branches' names, over their first rung, on a dark plate so a cable under them never cuts a letter
+  for (const B of L.branches) {
+    const nm = t('skb_' + B.id);
+    c.save(); c.font = '800 11px system-ui, sans-serif'; const w = c.measureText(nm).width + 14; c.restore();
+    c.save(); c.fillStyle = 'rgba(6,9,14,0.92)'; rr(c, B.x - w / 2, 199, w, 17, 8); c.fill(); c.restore();
+    ftxt(nm, B.x, 208, 11, B.id === 'pack' ? '#e8b48a' : B.id === 'crystal' ? '#e8f4ff' : '#b8a2f0', 'center', null, '800');
   }
   const sock = cmArt('ptSocket');
-  pool.forEach((sk, i) => {
-    const p = pos(i), owned = G.save.skills.indexOf(sk.id) >= 0, open = tierOpen(sk.tier, G.save.skills.length);
-    const afford = open && !owned && G.save.iq >= sk.cost, sel = i === G.skillIdx, cry = !!sk.need;
-    if (sock) c.drawImage(sock, p.x - 36, p.y - 32, 72, 64);
-    else { cmHexPath(p.x, p.y, 32); c.fillStyle = '#121c26'; c.fill(); }
-    cmHexPath(p.x, p.y, 26);
-    c.fillStyle = owned ? 'rgba(125,232,160,0.22)' : afford ? (cry ? 'rgba(235,245,255,' : 'rgba(180,140,255,') + (0.16 + Math.sin(now / 300) * 0.08).toFixed(3) + ')' : 'rgba(20,26,36,0.7)';
-    c.fill();
-    c.lineWidth = sel ? 2.6 : 1.4; c.strokeStyle = sel ? '#ffffff' : owned ? '#7de8a0' : afford ? (cry ? '#e8f4ff' : '#b48cff') : '#44586b'; c.stroke();
-    if (sel) { cmHexPath(p.x, p.y, 38); c.strokeStyle = 'rgba(238,243,250,' + (0.4 + 0.3 * Math.sin(now / 220)).toFixed(2) + ')'; c.lineWidth = 1.4; c.stroke(); }
-    ftxt(owned ? '✓' : (open ? String(sk.cost) : '🔒'), p.x, p.y + 1, owned ? 18 : 13, owned ? '#7de8a0' : open ? '#dbe7f2' : '#607386', 'center', null, '800');
-    ftxt(t('sk_' + sk.id), p.x, p.y + 44, 12, sel ? '#ffffff' : '#8aa2b5', 'center', null, '700');
+  N.forEach((q, i) => {
+    const S = cmSkillState(q), sel = i === G.skillIdx, x = q.x, y = q.y;
+    if (sock) c.drawImage(sock, x - 29, y - 27, 58, 53);
+    else { cmHexPath(x, y, R + 4); c.fillStyle = '#121c26'; c.fill(); }
+    // WHAT IT IS: the move at its peak, filmed in the game (SKILL_REEL), or the creature the rung brings
+    c.save(); cmHexPath(x, y, R); c.clip();
+    c.fillStyle = 'rgba(8,12,18,0.9)'; c.fillRect(x - R, y - R, 2 * R, 2 * R);
+    if (!S.open && !S.own) c.globalAlpha *= 0.45;
+    let drew = false;
+    if (q.kind === 'pack') drew = cmPackCell(c, ptNode(q.id).art, x, y + R - 2, R * 1.45, 0, false);
+    else if (typeof drawSkillReel === 'function' && drawSkillReel(c, q.id, (SKILL_REEL[q.id] || {}).peak | 0, x - R, y - R, 2 * R, 2 * R, 0.82)) drew = true;
+    else if (typeof demoCell === 'function') drew = demoCell(c, cmSkillPose(q.id), x, y + R - 1, R * 1.7);
+    c.restore();
+    // THE STATE, as a badge on the picture: hers; ready to learn (gold, breathing); open (its price); shut (a lock)
+    cmHexPath(x, y, R); c.lineWidth = sel ? 2.6 : 1.4;
+    c.strokeStyle = sel ? '#ffffff' : S.own ? '#7de8a0' : S.ready ? 'rgba(255,215,106,' + (0.65 + 0.35 * Math.sin(now / 260)).toFixed(2) + ')' : S.open ? '#8c7cc8' : '#3a4a5c';
+    c.stroke();
+    if (sel) { cmHexPath(x, y, R + 8); c.strokeStyle = 'rgba(238,243,250,' + (0.4 + 0.3 * Math.sin(now / 220)).toFixed(2) + ')'; c.lineWidth = 1.4; c.stroke(); }
+    const bx = x + R * 0.8, by = y + R * 0.62;
+    const badge = S.own ? ['✓', '#7de8a0'] : S.ready ? ['!', '#ffd76a'] : (!S.open ? ['🔒', '#7d93a8'] : q.kind === 'iq' ? [String(skillSk(q.id).cost), '#dbe7f2'] : ['⬢', '#e8d29a']);
+    c.beginPath(); c.arc(bx, by, 9.5, 0, 6.283); c.fillStyle = 'rgba(6,9,14,0.92)'; c.fill();
+    ftxt(badge[0], bx, by + 1, badge[0].length > 2 ? 8 : 10, badge[1], 'center', null, '800');
+    const nm = q.kind === 'pack' ? t('pk_n_' + q.id) : t('sk_' + q.id), nc = sel ? '#ffffff' : S.own ? '#a8e8bf' : '#8aa2b5';
+    // the root's name sits beside it (the branch names are under it); every other name under its socket
+    if (!q.branch) cmFitTxt(nm, x + R + 10, y + 4, 200, 12, nc, 'left');
+    else cmFitTxt(nm, x, y + R + 12, q.slot ? 96 : 132, 11, nc);
   });
-  // the window that shows the move, played out of her own sheet (js/riddles.js drawSkillDemo)
-  const cur = pool[Math.min(G.skillIdx, pool.length - 1)], d = L.demo;
-  cmCard(d.x - 16, d.y - 40, d.w + 32, 352);
-  cmTitle(t('sk_' + cur.id), d.x + d.w / 2, d.y - 16, 13, '#d9c8ff', 'center', 2);
-  if (typeof drawSkillDemo === 'function') drawSkillDemo(c, d.x, d.y, d.w, d.h, cur.id, now / 1000);
-  wrapText(t('sk_' + cur.id + 'd'), d.w - 6, 12).slice(0, 5).forEach((ln, i) => ftxt(ln, d.x + d.w / 2, d.y + d.h + 22 + i * 16, 12, '#b8cad8', 'center', null, '600'));
-  const owned = G.save.skills.indexOf(cur.id) >= 0;
-  cmHints([owned ? null : [cmOkCap(), t('cm_learn')], [cmBumperLabel(-1) + ' ' + cmBumperLabel(1), t('cm_tabs')], [cmBackCap(), t('cm_close')]]);
+  // THE CARD: the move, played; what it does; how it is got
+  const q = N[Math.min(G.skillIdx | 0, N.length - 1)], d = L.demo, S = cmSkillState(q);
+  const desc = q.kind === 'pack' ? t('pk_n_' + q.id + 'd') : t('sk_' + q.id + 'd');
+  const dl = wrapText(desc, d.w - 6, 12).slice(0, 4), hl = [];
+  for (const [txt, col] of S.lines) for (const ln of wrapText(txt, d.w - 6, 12).slice(0, 2)) hl.push([ln, col]);
+  // the card is as tall as what it says
+  cmCard(d.x - 16, d.y - 40, d.w + 32, 40 + d.h + 26 + dl.length * 16 + hl.length * 16 + 18);
+  cmTitle(q.kind === 'pack' ? t('pk_n_' + q.id) : t('sk_' + q.id), d.x + d.w / 2, d.y - 16, 13, '#d9c8ff', 'center', 2);
+  if (q.kind === 'pack') {
+    c.save(); c.fillStyle = 'rgba(8,13,20,0.92)'; rr(c, d.x, d.y, d.w, d.h, 10); c.fill(); c.beginPath(); rr(c, d.x + 1, d.y + 1, d.w - 2, d.h - 2, 9); c.clip();
+    cmPackCell(c, ptNode(q.id).art, d.x + d.w / 2, d.y + d.h - 18, d.h * 0.74, Math.floor(T * 10), false);
+    c.restore();
+  } else if (typeof drawSkillDemo === 'function') drawSkillDemo(c, d.x, d.y, d.w, d.h, q.id, T);
+  let ly = d.y + d.h + 20;
+  dl.forEach(ln => { ftxt(ln, d.x + d.w / 2, ly, 12, '#b8cad8', 'center', null, '600'); ly += 16; });
+  ly += 6; cmRule(d.x + 20, d.x + d.w - 20, ly - 8, 'rgba(233,226,208,0.25)');
+  for (const [ln, col] of hl) { ftxt(ln, d.x + d.w / 2, ly + 6, 12, col, 'center', null, '700'); ly += 16; }
+  cmHints([S.ready ? [cmOkCap(), t('cm_learn')] : null, [cmBumperLabel(-1) + ' ' + cmBumperLabel(1), t('cm_tabs')], [cmBackCap(), t('cm_close')]]);
 }
 
 // ---------- SKILL TREES: the pack's ladder, framed ----------------------------------------------
