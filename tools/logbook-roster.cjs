@@ -1,6 +1,6 @@
 // The logbook's roster: every character, what it looks like, what it does, what it needs drawn.
 // Written from the census of the built game (all 94 rooms' spawn lists, every move in js/) taken
-// 2026-11-29; NOSTOS is not here (its look is not decided — see docs/CHARACTER_LOGBOOK.md).
+// 2026-11-29. CLAWBYTE only: NOSTOS is a retired legacy game (owner, 2026-11-29).
 //   node tools/logbook-roster.cjs   → docs/logbook/roster.json   (then node tools/logbook.cjs)
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

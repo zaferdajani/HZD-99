@@ -378,3 +378,15 @@ the proof (~38). Higgsfield held 0.12 credits that day, so nothing is in the gam
   from wasp, we can make it from a scorpion ... Make it epic. Write the code for it. Wait for
   [Higgsfield]."* → WIDOWLOOM (mini-boss), the webs, the dangler and spiderling, VENOMSPIRE the
   scorpion sage (docs/HUM_BUILD.md).
+
+## 2026-11-29 — the character logbook; NOSTOS is retired
+
+- **The logbook:** *"generate every single NPC, character, boss, enemies, mini bosses for all kingdoms
+  ... their attack, defense, stun, death, defeat, special moves ... the gear ... First, you need the
+  separate parts, and then you need the full body ... generate an image first ... for me to approve,
+  and then use it as a reference ... from different angles."* → tools/logbook-roster.cjs,
+  tools/logbook.cjs, docs/CHARACTER_LOGBOOK.md, the approval page (docs/logbook/approve.html). Fired
+  from Claude Cowork: Higgsfield's unlimited packs refuse Claude Code (docs/logbook/COWORK.md).
+- **NOSTOS is not our game any more:** *"Nostros is an old legacy game that I started alongside
+  Clobite. I'm not working on it anymore. Do not confuse it with Clobite. We are working on a cat
+  hero robot in a robot world."* — no art, sweep or plan for NOSTOS; the work is CLAWBYTE only.
