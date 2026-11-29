@@ -20,7 +20,8 @@ The live public build was inspected at a 1363×767 gameplay canvas. Its title co
 | Previous review | `origin/codex/studio-review-2026-11-28` at `c72483f6815e2d1748ba2bc541986c6fc502ff3b` | Compared semantically; never merged wholesale |
 | Previous reviewed source | `f8ddc16597a1fb5f2f8ce0c5fc8d90de6960bfd0` | Source of bounded safeguards only |
 | Common base | `35e954ea186f2075b7a86a3891a19db0baf8b43c` | Previous review is 2 commits left while current `main` is 28 commits right |
-| Exact audited source | `f37c05bce4f5ef67f8568d5553616a90255d7ef7` / `871adee50e3ed8c58f2967f1248cdea33c771c13` | Clean source checkpoint |
+| Exact local audited source | `f37c05bce4f5ef67f8568d5553616a90255d7ef7` / `871adee50e3ed8c58f2967f1248cdea33c771c13` | Clean source checkpoint used by the audit |
+| Remote bounded source | `acf7ef476795cdf032e2b7ea656732816e41abb8` / `871adee50e3ed8c58f2967f1248cdea33c771c13` | Same exact audited tree, re-materialized through the repository API because shell Git credentials were unavailable |
 | Review branch | `codex/studio-review-2026-11-29` | Push only; no merge/deploy |
 
 The review preserves current hero, Alpha/rider, wolf, NULLFANG, MIREJAW, crystal, manhwa, and Hum assets. **No image, video, or audio asset was regenerated.** The only asset-tree edits are bounded metadata corrections in `assets/eyes.json` and `assets/roomassets.json`.

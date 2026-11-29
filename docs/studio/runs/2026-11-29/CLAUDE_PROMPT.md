@@ -7,7 +7,8 @@ You are the senior integration owner for zaferdajani/HZD-99. Integrate the 2026-
 
 SOURCE OF TRUTH
 - Review branch: codex/studio-review-2026-11-29
-- Bounded audited source commit: f37c05bce4f5ef67f8568d5553616a90255d7ef7
+- Remote bounded source commit: acf7ef476795cdf032e2b7ea656732816e41abb8
+- Exact locally audited checkpoint: f37c05bce4f5ef67f8568d5553616a90255d7ef7 (same tree 871adee50e3ed8c58f2967f1248cdea33c771c13)
 - Full report: docs/studio/runs/2026-11-29/REPORT.md
 - Machine evidence: docs/studio/runs/2026-11-29/automated/results.json and automated/AUTOMATED.md
 - Intake main: 7f7231775b24dc4081a9a3f1d95f3e291ef585d6
@@ -15,7 +16,7 @@ SOURCE OF TRUTH
 FIRST, fetch every remote and confirm the branch/commit identities above. Read AGENTS.md, CLAUDE.md, docs/studio/PIPELINE.md, docs/studio/roles.json, docs/DEVELOPMENT_AUTHORITY.md, docs/STORY_CANON.md, docs/OWNER_ORDERS.md, the entire 2026-11-29 report, and the prior 2026-11-28 report. Preserve all newer Hum, combat, audio, camera, UI, cave, and artwork changes on main. Do not regenerate or replace approved hero, Alpha/rider, wolf, NULLFANG/lion, MIREJAW, crystal, sword, manhwa, video, or audio assets.
 
 INTEGRATE THE BOUNDED REVIEW CHANGES
-Semantically port or cherry-pick f37c05b only if its parent relationship is clean. Preserve and verify: atomic forge/harness quest payment with rollback/recovery; Alpha offer only after purified NULLFANG in every path; versioned Pack migration; same-summon wolf stamina persistence; Alpha bow persistence; clean Alpha/Eye-construct infection authority with red common and purple infected-boss finite trails; all 30 NULLFANG rear eye anchors; private NULLFANG cover RNG; all three rider-take preloads; fail-closed browser audit classification; Hum authority WAXWARD→WIDOWLOOM→SMOKER→VENOMSPIRE; producer story mandate Forge→GRAVEHORN→CHIME→TALLYMAN→NULLFANG; generated page rebuilds; and all six contract tests plus audit unit tests. Resolve conflicts in favor of current production features plus these invariants. Never replace whole generated/game files with an older copy.
+Semantically port or cherry-pick acf7ef476795cdf032e2b7ea656732816e41abb8 only if its parent relationship is clean. Its tree must equal the audited tree 871adee50e3ed8c58f2967f1248cdea33c771c13 before integration. Preserve and verify: atomic forge/harness quest payment with rollback/recovery; Alpha offer only after purified NULLFANG in every path; versioned Pack migration; same-summon wolf stamina persistence; Alpha bow persistence; clean Alpha/Eye-construct infection authority with red common and purple infected-boss finite trails; all 30 NULLFANG rear eye anchors; private NULLFANG cover RNG; all three rider-take preloads; fail-closed browser audit classification; Hum authority WAXWARD→WIDOWLOOM→SMOKER→VENOMSPIRE; producer story mandate Forge→GRAVEHORN→CHIME→TALLYMAN→NULLFANG; generated page rebuilds; and all six contract tests plus audit unit tests. Resolve conflicts in favor of current production features plus these invariants. Never replace whole generated/game files with an older copy.
 
 THEN FIX THE OPEN P1S IN THIS ORDER
 1. Establish one machine-readable campaign graph and make objectives, dialogue, panels, docs, roles, and tests agree on Forge→GRAVEHORN→CHIME→TALLYMAN→NULLFANG and the Hum route. Treat the currently passing obsolete script-route test as a bug to rewrite.
