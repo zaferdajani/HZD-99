@@ -418,7 +418,7 @@ function wdDrawBody(c, b, cx, cy, rot, dirX, wk, inv) {
 }
 HUM_DRAW.widowloom = function (c, b) {
   const H = b.hum, R = H.R, P = H.P, S = WD.S, st = b.st;
-  if (H.hidden) return;
+  if (b.st === 'dorm') return;   // the state decides, not a flag the last step left behind
   if (b.fade != null && b.fade < 1) c.globalAlpha = Math.max(0, b.fade);
   const items = [];
   if (R.mode === 'roof' || R.mode === 'floor') {

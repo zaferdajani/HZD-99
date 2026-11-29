@@ -153,6 +153,13 @@ const dEhex = (a, b) => { const A = labOfHex(a), B = labOfHex(b); return Math.hy
       const dead = player.dead; player.dead = true;
       cam.shake = 0;
       updateCam(body.x + body.w / 2, body.y + body.h / 2, G.roomDef.w * TILE, G.roomDef.h * TILE, 1);
+      // a guardian up in its hall's roof (WIDOWLOOM) is out of the exploration frame, which cannot rise
+      // to a roof; the player only ever sees it in its FIGHT's frame (engine.js bossFit: the arena whole,
+      // 15% in), so it is measured in that one. Every other body keeps the frame it always had.
+      if (body.fightFrame) {
+        player.dead = false;
+        updateCam(player.x + player.w / 2, player.y + player.h / 2, G.roomDef.w * TILE, G.roomDef.h * TILE, 1);
+      }
       cam.shakeX = 0; cam.shakeY = 0;
       player.dead = dead;
     };
@@ -273,7 +280,9 @@ const dEhex = (a, b) => { const A = labOfHex(a), B = labOfHex(b); return Math.hy
       for (let i = 0; i < 3; i++) { aim(body); qFrame(c); c.clearRect(0, 0, 960, 540); drawWorldFrame(); await new Promise(r => setTimeout(r, 30)); }
       await settle();
       body = place(cc);
-      out.push(Object.assign(measure(body), cc, { waiting: waiting().length }));
+      let m = measure(body);
+      if (m.err && /^mask/.test(m.err) && body instanceof Boss) { body.fightFrame = 1; m = measure(body); m.frame = 'fight'; }
+      out.push(Object.assign(m, cc, { waiting: waiting().length }));
     }
     mediaFetch = realFetch;
     return { out, dumped };
