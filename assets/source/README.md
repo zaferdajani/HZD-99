@@ -750,3 +750,13 @@ describe it.
   `js/venomspire.js`). The still is the design reference for that sheet. Read against the
   rig: it shows nine feet on the ground (a scorpion shows eight) and six tail links (the rig draws five);
   both are settled by the parts sheet, which carries one leg and one tail link.
+
+## `logbook/` — the character logbook, round one (2026-11-29) — NOT SHIPPED
+Every CLAWBYTE character's approval picture (two takes each, `<char>/approve_plate_<n>.webp`) and the
+hero in each of her eight gear looks (`hero/gear_<look>_<n>.webp`): 141 pictures made on the Higgsfield
+website (GPT Image 2.6, the owner's unlimited image pack, typed by a browser agent from
+`docs/logbook/web/round1.md`). They came back cut out (transparent PNG) and are kept transparent, 1280
+wide. `docs/logbook/takes.json` maps each to its Higgsfield id. The owner approves on the logbook page;
+an approved one is the reference every later picture of that character is drawn from.
+`logbook/refs/` holds reference copies resized to what Higgsfield accepts (at least 640 px, aspect
+0.5–2.3), and `guard_turn.jpg`, the shield-walker's row cut from `characters/npc_6yaw.webp`.
