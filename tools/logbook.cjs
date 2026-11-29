@@ -85,6 +85,12 @@ for (const c of R.characters) {
   for (const v of c.vfx || []) add(c, 'vfx', v.k, `Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: ${v.d}. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text.`, { refs: [], aspect: v.aspect || '16:9', takes: 1 });
 }
 
+// the world art: the spider cave's backdrops, its silk, the spiders that live far behind
+for (const e of R.envs || []) jobs.push({
+  id: `cave.env.${e.k}`, char: 'cave', name: 'The spider cave', kingdom: 'The Hum', stage: 'env', label: e.k, model: 'gpt_image_2_6',
+  aspect: e.aspect || '16:9', takes: 2, after: null, refs: e.bg === 'art' ? ['assets/backgrounds/swamp_far.jpg'] : e.style ? [STYLE_REF] : [], prompt: e.d,
+});
+
 // the hero in each look her gear gives her, and the gear's own pictures
 for (const g of R.heroLooks || []) jobs.push({
   id: `hero.gear.${g.k}`, char: 'hero', name: 'HZD-99', kingdom: 'The hero', stage: 'gear', label: g.k, model: 'gpt_image_2_6',
@@ -114,7 +120,8 @@ if (bi > 0) {
     refs = [...new Set(refs)];
     // say what each reference is FOR: a reference pulls style and subject alike unless told (skill art-prompts §1)
     const ch = R.characters.find(c => c.id === j.char) || {};
-    const role = (r, n) => r === STYLE_REF ? `IMAGE ${n} shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape.`
+    const role = (r, n) => r === 'assets/backgrounds/swamp_far.jpg' ? `IMAGE ${n} shows ONLY how a background in this game is painted (finish, haze, depth): take nothing of its place or subject.`
+      : r === STYLE_REF ? `IMAGE ${n} shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape.`
       : r === 'assets/source/ref/hzd99_canon.jpg' ? `IMAGE ${n} is the hero herself.`
       : r === approved[j.char] ? `IMAGE ${n} is THIS character as approved: keep its design exactly.`
       : r === ch.ref ? `IMAGE ${n} is this character's current design: keep its shapes, plates, colours and markings, and paint it at the finish of the style image.`
@@ -127,7 +134,8 @@ if (bi > 0) {
       ...(ids.length ? { medias: ids.map(v => ({ role: 'image_references', value: v })) } : {}),
     } });
   }
-  const dir = path.join(ROOT, 'docs/logbook/batches', stage);
+  const di = process.argv.indexOf('--dir');
+  const dir = path.join(ROOT, 'docs/logbook/batches', di > 0 ? process.argv[di + 1] : stage);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const files = [];
   for (let i = 0; i < reqs.length; i += 12) {

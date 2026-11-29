@@ -88,7 +88,7 @@ add('hero', { id: 'pack_wolf', name: 'Her pack wolf', role: 'pet', kind: 'robot 
 add('A', { id: 'ratchet', name: 'Ratchet', role: 'npc', kind: 'robot', plan: 'biped', corrupt: false, ref: REF('assets/characters/npc/ratchet_resting.webp'), turn: false,
   look: 'RATCHET the tinker: an old, heavy, rusty humanoid robot smith twice the hero\'s size, broad shoulders, thick hands, a marble-stone necklace',
   poses: npc('Ratchet', 'hammering a glowing piece on his anvil, hammer raised', [R('powered_down', 'Ratchet powered down: slumped forward, battery hatch open, lights out')]) });
-add('A', { id: 'servo', name: 'Old Servo', role: 'npc', kind: 'robot', plan: 'construct', corrupt: false, ref: REF('assets/characters/npc/bust/servo.webp'), turn: false,
+add('A', { id: 'servo', name: 'Old Servo', role: 'npc', kind: 'robot', plan: 'construct', corrupt: false, ref: REF('assets/source/logbook/refs/servo_bust.jpg'), turn: false,
   look: 'OLD SERVO: a squat domed old robot on treads, amber rectangular eyes, a bent antenna, its lower half sunk into a big cable-winding drum',
   poses: npc('Old Servo', 'turning the crank of the cable drum', [R('powered_down', 'Old Servo switched off: eyes dark, antenna drooping')]) });
 add('A', { id: 'pack_wolf_foe', name: 'Pack wolf', role: 'enemy', kind: 'robot wolf', plan: 'quadruped', ref: REF('assets/source/beasts/wolf2/green_plate.jpg'),
@@ -149,7 +149,7 @@ add('B', { id: 'rivet', name: 'Rivet', role: 'npc', kind: 'robot', plan: 'biped'
 add('B', { id: 'bilge', name: 'Bilge', role: 'npc', kind: 'robot frog', plan: 'amphibian', corrupt: false, ref: REF('assets/characters/swamp/bilge.webp'), turn: false,
   look: 'BILGE the ferryman: an old robot FROG standing upright, a wide-brimmed hat, holding a long ferry pole',
   poses: npc('Bilge', 'pushing the ferry pole down into the water') });
-add('B', { id: 'flier', name: 'Iron eagle (flock)', role: 'enemy', kind: 'robot eagle', plan: 'bird', ref: REF('assets/characters/talon/perch.webp'),
+add('B', { id: 'flier', name: 'Iron eagle (flock)', role: 'enemy', kind: 'robot eagle', plan: 'bird', ref: REF('assets/source/logbook/refs/talon_perch.jpg'),
   look: 'A small ROBOT EAGLE of TALONHOST\'s flock: steel feather-plates, hooked beak, strong talons',
   poses: flyer('the small eagle', [R('glide', 'the eagle gliding, wings spread flat', AIR), R('tell', 'the eagle holding in the air, wings thrown wide, talons forward', AIR), R('dive', 'the eagle diving steeply, wings folded back, talons first', AIR), R('perch', 'the eagle perched on a ledge, wings folded')]),
   vfx: [fx('feather', 'a fan of sharp steel feathers flying, each with a short light streak')] });
@@ -181,7 +181,7 @@ add('B', { id: 'talonhost', name: 'TALONHOST', role: 'boss', kind: 'robot eagle'
   vfx: [fx('feathers', 'a fan of steel feather projectiles with light streaks'), fx('wind', 'a gust of wind streaks')] });
 
 // ============================== THE FOUNDRY (C) ==============================
-add('C', { id: 'patch', name: 'Patch-7', role: 'npc', kind: 'robot', plan: 'biped', corrupt: false, ref: REF('assets/characters/npc/bust/patch.webp'), turn: false,
+add('C', { id: 'patch', name: 'Patch-7', role: 'npc', kind: 'robot', plan: 'biped', corrupt: false, ref: REF('assets/source/logbook/refs/patch_bust.jpg'), turn: false,
   look: 'PATCH-7: a robot in a copper diving helmet with green goggles, a leather apron, one arm ending in a welding torch', poses: npc('Patch-7', 'welding with the torch arm, sparks at the tip') });
 add('C', { id: 'cheetah', name: 'Cave cat', role: 'enemy', kind: 'robot cheetah', plan: 'quadruped', ref: REF('assets/source/beasts/cheetah.jpg'),
   look: 'A ROBOT CHEETAH: lean, long-legged, brushed gold and tan plates with a dark spine, a long balancing tail',
@@ -205,9 +205,9 @@ add('C', { id: 'slagfather', name: 'SLAGFATHER', role: 'agent', kind: 'robed mac
   look: 'SLAGFATHER, an agent of the Eye: a tall robed humanoid machine wearing a crusted iron apron, holding a big foundry ladle', poses: agent('the robed agent', 'the ladle', []), vfx: [fx('splash', 'a splash of molten slag')] });
 
 // ============================== FROZEN ARCHIVES (D) ==============================
-add('D', { id: 'archivist', name: 'The Nine-Lives Sage', role: 'npc', kind: 'robot', plan: 'construct', corrupt: false, ref: REF('assets/characters/npc/bust/sage.webp'), turn: false,
+add('D', { id: 'archivist', name: 'The Nine-Lives Sage', role: 'npc', kind: 'robot', plan: 'construct', corrupt: false, ref: REF('assets/source/logbook/refs/sage_bust.jpg'), turn: false,
   look: 'THE NINE-LIVES SAGE, the Archivist: a porcelain orb inside slowly turning rings, on a segmented metal stalk', poses: npc('the Archivist', 'its rings turning as it reads') });
-add('D', { id: 'guard', name: 'Shield-walker', role: 'enemy', kind: 'riot mech', plan: 'biped', ref: REF('assets/source/logbook/refs/guard_turn.jpg'),
+add('D', { id: 'guard', name: 'Shield-walker', role: 'enemy', kind: 'riot mech', plan: 'biped', ref: REF('assets/source/logbook/refs/guard_turn_fit.jpg'),
   look: 'A SHIELD-WALKER: a squat two-legged riot mech behind a tall riveted steel door-shield with hazard stripes and a red sensor slit',
   poses: [R('rest', 'the shield-walker standing behind its shield'), R('walk_a', 'the shield-walker stepping forward heavily'), R('walk_b', 'the other heavy step'), R('coil', 'the shield-walker drawing the shield back to bash'), R('bash', 'the shield-walker bashing forward with the shield'), R('winded', 'the shield-walker winded, shield lowered'), R('hurt', 'the shield-walker knocked back'), R('down', 'the shield-walker slumped behind its fallen shield')],
   vfx: [fx('spark', 'a bright clink spark of a blow turned on steel')] });
@@ -225,7 +225,7 @@ add('D', { id: 'redactor', name: 'REDACTOR', role: 'agent', kind: 'robed machine
   look: 'REDACTOR, an agent of the Eye: a tall robed humanoid machine in a robe of paper marked with black redaction bars, a visor bar across its face, a stylus', poses: agent('the robed agent', 'the stylus', []), vfx: [fx('bar', 'a black redaction bar slamming down with a violet edge')] });
 
 // ============================== CRYSTAL CACHE (X) ==============================
-add('X', { id: 'kerf', name: 'Kerf', role: 'npc', kind: 'robot', plan: 'construct', corrupt: false, ref: REF('assets/characters/npc/bust/kerf.webp'), turn: false,
+add('X', { id: 'kerf', name: 'Kerf', role: 'npc', kind: 'robot', plan: 'construct', corrupt: false, ref: REF('assets/source/logbook/refs/kerf_bust.jpg'), turn: false,
   look: 'KERF, the last cutter: a low, wide, heavy, deaf lapidary robot, a dark dome body on four short legs, no ears', poses: npc('Kerf', 'drawing a wire-saw through a crystal') });
 add('X', { id: 'bat', name: 'Robot bat', role: 'enemy', kind: 'robot bat', plan: 'flyer', ref: REF('assets/source/bat/flap_up.jpg'),
   look: 'A ROBOT BAT: a riveted gunmetal barrel body, one amber optic, leathery metal wings',
@@ -280,7 +280,7 @@ add('F', { id: 'smoker', name: 'SMOKER', role: 'agent', kind: 'robed machine', p
   look: 'SMOKER, an agent of the Eye who keeps the hive dull with smoke: a tall robed machine, a hood of layered wax-paper sheets in pale amber, a long soot-dark robe over a thin metal frame, one purple eye-light deep in the hood, one hand holding a chain with a brass censer with smoke holes (no smoke drawn)',
   poses: agent('the robed agent', 'the censer on its chain', [R('whirl', 'the agent whirling the censer round overhead on its chain'), R('lash', 'the agent flinging the censer far forward on its full chain'), R('hook', 'the agent bringing the censer down hard in front'), R('bared', 'the agent knocked to one knee, censer out')]),
   vfx: [fx('smoke', 'a rolling bank of thick grey-violet smoke'), fx('puff', 'a burning cloud of smoke rolling along the ground'), fx('embers', 'a scatter of censer embers')] });
-add('F', { id: 'venomspire', name: 'VENOMSPIRE', role: 'boss', kind: 'robot scorpion', plan: 'scorpion', ref: REF('assets/source/hum/gpt/venomspire_plate.png'), bg: 'magenta', aspect: '16:9',
+add('F', { id: 'venomspire', name: 'VENOMSPIRE', role: 'boss', kind: 'robot scorpion', plan: 'scorpion', ref: REF('assets/source/logbook/refs/venomspire_plate.jpg'), bg: 'magenta', aspect: '16:9',
   look: 'VENOMSPIRE, the Hum\'s sage: a giant mechanical SCORPION. Its body is ONE CONTINUOUS CURVE: the back rises from the head in a smooth arch that flows straight on into the tail, which curls up and forward over the back in a round, elegant arc — never a straight body with a tail stuck on. The tail\'s base is wide and tapers segment by segment to a HUGE bulbous stinger, bigger than its head, with a sparkling EMERALD set into it. Oxidised rust-red plates with ivory edges and bronze joints, two big crushing pincers held forward, eight walking legs under the front body, all planted',
   weak: 'the tail base and back while the stinger is stuck in stone', moves: 'tail strike, pincer grab, claw sweep, rear lash, burrow and emerge, sand sweep, three-stab fury',
   poses: [R('rest', 'the scorpion at rest, tail curled over its back'), R('walk_a', 'the scorpion walking: alternating legs, a ripple from back to front'), R('walk_b', 'the scorpion walking, the other set'),
@@ -290,6 +290,20 @@ add('F', { id: 'venomspire', name: 'VENOMSPIRE', role: 'boss', kind: 'robot scor
     R('burrow', 'the scorpion half sunk into sand, only the tail and back showing'), R('emerge', 'the scorpion bursting up out of the ground claws first'), R('hurt', 'the scorpion recoiling'), R('stun', 'the scorpion dazed, tail drooping'),
     R('purified', 'the scorpion purified, plates turned bronze-gold, tail lowered, at rest', { pure: true })],
   vfx: [fx('emerald', 'a sparkling green emerald flash with four-point glints'), fx('sand_wave', 'a low wave of thrown sand rolling along the ground'), fx('crack', 'the ground bulging and cracking, dust spurting'), fx('venom', 'a spray of bright green venom drops')] });
+
+// ---- THE SPIDER CAVE (owner, 2026-11-29: "Shelob's spider cave ... facing all types of spiders until I reach Black Widow") ----
+add('F', { id: 'jumper', name: 'Jumping spider', role: 'enemy', kind: 'robot jumping spider', plan: 'arachnid',
+  look: 'A mechanical JUMPING SPIDER: compact and stocky, a big squarish head-body with two huge forward-facing round eye-lenses and smaller eyes beside them, short strong legs, the front pair thicker, a fuzzy-looking coat of fine dark bristle-plates with pale bands, a rounded abdomen; true spider anatomy, eight legs from the front body part',
+  poses: [R('rest', 'the jumping spider at rest, front legs raised a little, watching'), R('walk_a', 'the spider stepping, alternate legs'), R('walk_b', 'the other legs'), R('crouch', 'the spider crouched low, body pulled back, about to leap'), R('leap', 'the spider leaping forward, legs stretched out ahead', AIR), R('land', 'the spider landing, legs splayed'), R('hurt', 'the spider flinching'), R('down', 'the spider on its back, legs curled')] });
+add('F', { id: 'trapdoor', name: 'Trapdoor spider', role: 'enemy', kind: 'robot trapdoor spider', plan: 'arachnid',
+  look: 'A mechanical TRAPDOOR SPIDER: heavy, glossy dark brown-black plates, thick legs, big downward fangs, a stout abdomen; true spider anatomy, eight legs from the front body part',
+  poses: [R('lid', 'only a round hinged lid of earth and silk in the ground, slightly raised, two leg tips showing at the gap'), R('burst', 'the spider bursting up out of its burrow, the lid flung open, fangs forward'), R('bite', 'the spider lunging and biting, fangs driving down'), R('retreat', 'the spider pulling back down into its burrow'), R('hurt', 'the spider recoiling'), R('down', 'the spider dead on its back')] });
+add('F', { id: 'weaver', name: 'Orb-weaver', role: 'enemy', kind: 'robot orb-weaver spider', plan: 'arachnid',
+  look: 'A mechanical ORB-WEAVER spider: a large bulbous abdomen patterned in pale ochre and dark bands, long thin banded legs, a small head-body; true spider anatomy, eight legs from the front body part',
+  poses: [R('sit', 'the orb-weaver hanging head-down at the centre of its web, legs spread on the radials (draw NO web)', AIR), R('flick', 'the orb-weaver flicking silk from its spinnerets with its hind legs', AIR), R('string', 'the orb-weaver running along a line, legs reaching', AIR), R('fall', 'the orb-weaver dropping, legs flailing', AIR), R('on_back', 'the orb-weaver fallen on its back'), R('hurt', 'the spider flinching', AIR), R('down', 'the spider curled up dead')] });
+add('F', { id: 'huntsman', name: 'Huntsman', role: 'enemy', kind: 'robot huntsman spider', plan: 'arachnid',
+  look: 'A mechanical HUNTSMAN spider: flat and very wide, long crab-like legs spread sideways, mottled grey-brown plates, fast and low; true spider anatomy, eight legs from the front body part',
+  poses: [R('rest', 'the huntsman flat and still, legs spread wide'), R('run_a', 'the huntsman running fast, legs blurring forward'), R('run_b', 'the other legs'), R('wall', 'the huntsman clinging flat to a wall on its right, legs spread'), R('pounce', 'the huntsman lunging forward low', AIR), R('hurt', 'the huntsman flinching'), R('down', 'the huntsman dead on its back')] });
 
 // ============================== THE UNDERLEAF (G) — designed, not yet in the game ==============================
 add('G', { id: 'mulch', name: 'Mulch', role: 'npc', kind: 'robot woodlouse', plan: 'insect', corrupt: false, turn: false,
@@ -321,7 +335,7 @@ add('G', { id: 'orchidscythe', name: 'ORCHIDSCYTHE', role: 'boss', kind: 'robot 
   poses: beast('the mantis', [R('sway', 'the mantis swaying like a leaf'), R('snap', 'the mantis snapping its scythe forelegs forward at full reach'), R('missed', 'the mantis after a missed snap, elbows bare'), R('fly', 'the mantis in flight, wings open', AIR), R('purified', 'the mantis purified, still', { pure: true })]) });
 
 // ============================== THE VIRUS NEST (E) ==============================
-add('E', { id: 'lumen', name: 'Lumen', role: 'npc', kind: 'robot', plan: 'biped', corrupt: false, ref: REF('assets/characters/npc/bust/lumen.webp'), turn: false,
+add('E', { id: 'lumen', name: 'Lumen', role: 'npc', kind: 'robot', plan: 'biped', corrupt: false, ref: REF('assets/source/logbook/refs/lumen_bust.jpg'), turn: false,
   look: 'LUMEN, the lost nymph: a slender light-spirit robot wrapped in leaves, a petal skirt', poses: npc('Lumen', 'cupping a small light in her hands') });
 add('E', { id: 'snare', name: 'The Nest Snare', role: 'enemy', kind: 'machine-flesh polyp', plan: 'construct', ref: REF('assets/characters/snare/rest.webp'),
   look: 'THE NEST SNARE: a thorned polyp of machine and flesh rooted to the ground, tendrils', poses: machine('the snare', 'a tendril reaching forward', 'latching a tendril and reeling it in', 'limp tendrils'),
@@ -339,17 +353,35 @@ add('E', { id: 'motherv', name: 'MOTHER-V', role: 'boss', kind: 'radial machine 
 // ============================== IN SEVERAL KINGDOMS ==============================
 // (the leaping wolf and cat are the wolf's and the cheetah's own crouch and leap poses above)
 
+// ---- the spider cave's world art (not characters: backdrops, silk, the spiders that live far behind) ----
+const BG = 'Background painting for a 2D side-scrolling game, painted, atmospheric, 3D-shaded, NOT cartoonish, in the style of IMAGE 1. No characters in front.';
+const SILK = 'The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.';
+const FAR = 'Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it.';
+const envs = [
+  R('cave_far', `${BG} The deepest plane of a vast gloomy spider cave inside the mountain a machine hive hangs from: black cavern depths, pillars of rock draped from roof to floor in sheets of old grey spider silk, funnel webs in the cracks, the faint shapes of huge webs strung between pillars far away, a cold dim blue-grey light from somewhere high, dust in the air. Dread, like Shelob's lair. The bottom third fades into black (the game draws the ground over it).`, { aspect: '21:9', bg: 'art' }),
+  R('cave_mid', `${BG} The middle plane of the same gloomy spider cave: closer rock walls and hanging stalactites thick with tangled silk, torn webs hanging in rags, old cocooned shapes bound in silk hanging from threads, cold dim light. The TOP third and the BOTTOM third fade into black; the middle third holds the detail.`, { aspect: '21:9', bg: 'art' }),
+  R('web_orb', `ONE large ORB WEB of a real spider, seen straight on: radial threads from a hub, a sticky spiral wound round them, slightly torn on one side and sagging, a few anchor lines running out to the edges. ${SILK}`, { aspect: '1:1' }),
+  R('web_sheet', `A SHEET and TANGLE web as a real spider spins it over the ground: a flat hammock of dense criss-crossed silk with a messy tangle of threads above it, seen from the side and a little above. ${SILK}`, { aspect: '21:9' }),
+  R('web_drape', `Curtains of OLD SILK hanging from a cave roof: long drooping strands and torn rags of web hanging straight down in clusters, some twisted into cables, some broken. ${SILK}`, { aspect: '16:9' }),
+  R('web_funnel', `A FUNNEL WEB in a crack of rock: a dense silk sheet narrowing into a dark funnel opening, with trip lines fanning out from its mouth. ${SILK}`, { aspect: '16:9' }),
+  R('web_strand', `A set of single silk STRANDS laid side by side horizontally, each a different kind: a fine single fibre, a thick cable of three twisted fibres, a strand beaded with dew, a broken strand curling back, an attachment disc where a strand fans out to hold rock. ${SILK}`, { aspect: '21:9' }),
+  R('bgspider_hang', `A large mechanical cave SPIDER hanging head-down on its own thread, legs drawn in, true spider anatomy, side view. ${FAR} Flat pure green #00FF00 background, no thread drawn, nothing else.`, { aspect: '3:4', style: true }),
+  R('bgspider_climb', `A large mechanical cave SPIDER climbing UP a vertical thread, seen from behind and below, legs reaching up. ${FAR} Flat pure green #00FF00 background, no thread drawn, nothing else.`, { aspect: '3:4', style: true }),
+  R('bgspider_crawl', `A large mechanical cave SPIDER crawling across a web, seen from the side, legs spread mid-step. ${FAR} Flat pure green #00FF00 background, no web drawn, nothing else.`, { aspect: '16:9', style: true }),
+  R('bgspider_cluster', `A cluster of five small mechanical spiders scattered as if on a cave wall, each in a different pose, seen from the side and above. ${FAR} Flat pure green #00FF00 background, nothing else.`, { aspect: '16:9', style: true }),
+];
+
 // ---- the hero in her gear ----
 const heroLooks = [
   R('bare', 'nothing: her bare claws, no weapon, nothing on her back'),
-  R('single', 'ONE crystal sword sheathed on her back, diagonal, hilt over her right shoulder (a clear faceted crystal blade, a dark metal grip with one gold ring)', { refs: ['assets/characters/gear/blade_single.webp'] }),
-  R('dual', 'TWO crystal swords crossed in an X on her back, hilts over both shoulders', { refs: ['assets/characters/gear/blade_single.webp'] }),
-  R('joined', 'the JOINED crystal blade — two crystal blades joined at the grip into one long double blade — slung across her back', { refs: ['assets/characters/gear/blade_joined.webp'] }),
+  R('single', 'ONE crystal sword sheathed on her back, diagonal, hilt over her right shoulder (a clear faceted crystal blade, a dark metal grip with one gold ring)', { refs: ['assets/source/logbook/refs/blade_single.jpg'] }),
+  R('dual', 'TWO crystal swords crossed in an X on her back, hilts over both shoulders', { refs: ['assets/source/logbook/refs/blade_single.jpg'] }),
+  R('joined', 'the JOINED crystal blade — two crystal blades joined at the grip into one long double blade — slung across her back', { refs: ['assets/source/logbook/refs/blade_joined.jpg'] }),
   R('jets', 'the DASH JETS: twin small rounded thruster tanks on a small frame on her back, ivory, graphite and brass, no flame', { refs: ['assets/characters/gear/jetpack.webp'] }),
   R('boots', 'AIR-JUMP BOOTS: small round ivory boots with brass rims and a tiny thruster nozzle at each heel', { refs: ['assets/characters/gear/boots.webp'] }),
   R('shirt', 'the HIDE SHIRT: a close-fitting sleeveless shirt made from the crocodile MIREJAW\'s own armoured hide — dark olive-bronze scutes in neat rows like real crocodile leather, stitched, ending at her hips', {}),
-  R('full', 'all of it: the joined crystal blade across her back, the dash jets, the air-jump boots and the hide shirt', { refs: ['assets/characters/gear/blade_joined.webp', 'assets/characters/gear/jetpack.webp', 'assets/characters/gear/boots.webp'] }),
+  R('full', 'all of it: the joined crystal blade across her back, the dash jets, the air-jump boots and the hide shirt', { refs: ['assets/source/logbook/refs/blade_joined.jpg', 'assets/characters/gear/jetpack.webp', 'assets/characters/gear/boots.webp'] }),
 ];
 
-fs.writeFileSync(path.join(ROOT, 'docs/logbook/roster.json'), JSON.stringify({ made: '2026-11-29', characters: C, heroLooks }, null, 1));
+fs.writeFileSync(path.join(ROOT, 'docs/logbook/roster.json'), JSON.stringify({ made: '2026-11-29', characters: C, heroLooks, envs }, null, 1));
 console.log('roster:', C.length, 'characters,', heroLooks.length, 'hero looks');

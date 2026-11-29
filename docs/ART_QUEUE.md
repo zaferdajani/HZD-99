@@ -68,14 +68,18 @@ game's own code and need art, in Higgsfield (0.12 credits left) or GPT, at the o
 
 ## 2ck. THE MOVEMENT KIT ON HER ✱ WAITING ON THE OWNER'S EYE 2026-11-29 (his kit; nothing to fire)
 
-His three wearables (`assets/source/gear/movement_kit`) are fitted onto every hero cell the game draws in
-idle/walk/run, the air arc, air jump, land, dash, skid, wall, and most attack and reaction strips
-(`tools/gearfit.cjs`, `js/gearworn.js`), behind a switch that is OFF. The clip to judge it from:
-`gear_worn_preview.mp4`, sent to him 2026-11-29 and re-made by `tools/gearclip.cjs` (left as shipped, right with the kit). His
-calls, before it goes on: switch it on at all; the boots' size (one number, `FIT.bootK`); the pack's size
-and seat (`FIT.packH`, `packDX`, `packDY`); whether the hide shirt may also turn on the old hide-shirt
-band (registering his tile as `hideShirtTex` would switch on js/sewer.js's existing shirt in the live
-game — not done). Cells the fit cannot place draw the plain hero and are listed in `anchors.json`'s `log`.
+His three wearables (`assets/source/gear/movement_kit`) now REPLACE the part of her each covers (his order of
+2026-11-29, of the first cut laid over her: "Instead of wearing the boots should actually replace the parts it
+is covering"): her foot is cut out from the ankle down and the boot fills that space, the hide is her torso
+plate, the pack is whatever of her back and cape it covers (`tools/gearfit.cjs`, `js/gearworn.js`; held by
+`tests/gear-worn.cjs`), behind a switch that is OFF. Re-made clip: `tools/gearclip.cjs` (left as shipped, right
+with the kit). What he must judge: to cover her round chibi foot whole, the kit's tall boot has to be drawn
+about a third of her height — knee-high in profile, up to her hip seen from the front; a cell where no boot of
+that size covers her foot draws its strip's nearest fitted cell instead (a held frame; counted in
+`anchors.json` `carried`, listed in its `log`). His calls: switch it on at all; whether boots that size are
+right, or the boot wants a lower, rounder shape fired for her foot; the pack's size and seat (`FIT.packH`,
+`packDX`, `packDY`); whether his tile may also go in as `hideShirtTex` (that would switch on js/sewer.js's
+shirt in the live game — not done).
 
 ## 2ch. THE INSECT KINGDOMS ✱ BLOCKED ON CREDITS 2026-11-28 (owner: "add insect kingdoms")
 

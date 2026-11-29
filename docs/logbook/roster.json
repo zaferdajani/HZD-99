@@ -263,7 +263,7 @@
    "kind": "robot",
    "plan": "construct",
    "corrupt": false,
-   "ref": "assets/characters/npc/bust/servo.webp",
+   "ref": "assets/source/logbook/refs/servo_bust.jpg",
    "turn": false,
    "look": "OLD SERVO: a squat domed old robot on treads, amber rectangular eyes, a bent antenna, its lower half sunk into a big cable-winding drum",
    "poses": [
@@ -1034,7 +1034,7 @@
    "role": "enemy",
    "kind": "robot eagle",
    "plan": "bird",
-   "ref": "assets/characters/talon/perch.webp",
+   "ref": "assets/source/logbook/refs/talon_perch.jpg",
    "look": "A small ROBOT EAGLE of TALONHOST's flock: steel feather-plates, hooked beak, strong talons",
    "poses": [
     {
@@ -1460,7 +1460,7 @@
    "kind": "robot",
    "plan": "biped",
    "corrupt": false,
-   "ref": "assets/characters/npc/bust/patch.webp",
+   "ref": "assets/source/logbook/refs/patch_bust.jpg",
    "turn": false,
    "look": "PATCH-7: a robot in a copper diving helmet with green goggles, a leather apron, one arm ending in a welding torch",
    "poses": [
@@ -1871,7 +1871,7 @@
    "kind": "robot",
    "plan": "construct",
    "corrupt": false,
-   "ref": "assets/characters/npc/bust/sage.webp",
+   "ref": "assets/source/logbook/refs/sage_bust.jpg",
    "turn": false,
    "look": "THE NINE-LIVES SAGE, the Archivist: a porcelain orb inside slowly turning rings, on a segmented metal stalk",
    "poses": [
@@ -1909,7 +1909,7 @@
    "role": "enemy",
    "kind": "riot mech",
    "plan": "biped",
-   "ref": "assets/source/logbook/refs/guard_turn.jpg",
+   "ref": "assets/source/logbook/refs/guard_turn_fit.jpg",
    "look": "A SHIELD-WALKER: a squat two-legged riot mech behind a tall riveted steel door-shield with hazard stripes and a red sensor slit",
    "poses": [
     {
@@ -2198,7 +2198,7 @@
    "kind": "robot",
    "plan": "construct",
    "corrupt": false,
-   "ref": "assets/characters/npc/bust/kerf.webp",
+   "ref": "assets/source/logbook/refs/kerf_bust.jpg",
    "turn": false,
    "look": "KERF, the last cutter: a low, wide, heavy, deaf lapidary robot, a dark dome body on four short legs, no ears",
    "poses": [
@@ -3021,7 +3021,7 @@
    "role": "boss",
    "kind": "robot scorpion",
    "plan": "scorpion",
-   "ref": "assets/source/hum/gpt/venomspire_plate.png",
+   "ref": "assets/source/logbook/refs/venomspire_plate.jpg",
    "bg": "magenta",
    "aspect": "16:9",
    "look": "VENOMSPIRE, the Hum's sage: a giant mechanical SCORPION. Its body is ONE CONTINUOUS CURVE: the back rises from the head in a smooth arch that flows straight on into the tail, which curls up and forward over the back in a round, elegant arc — never a straight body with a tail stuck on. The tail's base is wide and tapers segment by segment to a HUGE bulbous stinger, bigger than its head, with a sparkling EMERALD set into it. Oxidised rust-red plates with ivory edges and bronze joints, two big crushing pincers held forward, eight walking legs under the front body, all planted",
@@ -3110,6 +3110,173 @@
     {
      "k": "venom",
      "d": "a spray of bright green venom drops"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "jumper",
+   "name": "Jumping spider",
+   "role": "enemy",
+   "kind": "robot jumping spider",
+   "plan": "arachnid",
+   "look": "A mechanical JUMPING SPIDER: compact and stocky, a big squarish head-body with two huge forward-facing round eye-lenses and smaller eyes beside them, short strong legs, the front pair thicker, a fuzzy-looking coat of fine dark bristle-plates with pale bands, a rounded abdomen; true spider anatomy, eight legs from the front body part",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the jumping spider at rest, front legs raised a little, watching"
+    },
+    {
+     "k": "walk_a",
+     "d": "the spider stepping, alternate legs"
+    },
+    {
+     "k": "walk_b",
+     "d": "the other legs"
+    },
+    {
+     "k": "crouch",
+     "d": "the spider crouched low, body pulled back, about to leap"
+    },
+    {
+     "k": "leap",
+     "d": "the spider leaping forward, legs stretched out ahead",
+     "air": true
+    },
+    {
+     "k": "land",
+     "d": "the spider landing, legs splayed"
+    },
+    {
+     "k": "hurt",
+     "d": "the spider flinching"
+    },
+    {
+     "k": "down",
+     "d": "the spider on its back, legs curled"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "trapdoor",
+   "name": "Trapdoor spider",
+   "role": "enemy",
+   "kind": "robot trapdoor spider",
+   "plan": "arachnid",
+   "look": "A mechanical TRAPDOOR SPIDER: heavy, glossy dark brown-black plates, thick legs, big downward fangs, a stout abdomen; true spider anatomy, eight legs from the front body part",
+   "poses": [
+    {
+     "k": "lid",
+     "d": "only a round hinged lid of earth and silk in the ground, slightly raised, two leg tips showing at the gap"
+    },
+    {
+     "k": "burst",
+     "d": "the spider bursting up out of its burrow, the lid flung open, fangs forward"
+    },
+    {
+     "k": "bite",
+     "d": "the spider lunging and biting, fangs driving down"
+    },
+    {
+     "k": "retreat",
+     "d": "the spider pulling back down into its burrow"
+    },
+    {
+     "k": "hurt",
+     "d": "the spider recoiling"
+    },
+    {
+     "k": "down",
+     "d": "the spider dead on its back"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "weaver",
+   "name": "Orb-weaver",
+   "role": "enemy",
+   "kind": "robot orb-weaver spider",
+   "plan": "arachnid",
+   "look": "A mechanical ORB-WEAVER spider: a large bulbous abdomen patterned in pale ochre and dark bands, long thin banded legs, a small head-body; true spider anatomy, eight legs from the front body part",
+   "poses": [
+    {
+     "k": "sit",
+     "d": "the orb-weaver hanging head-down at the centre of its web, legs spread on the radials (draw NO web)",
+     "air": true
+    },
+    {
+     "k": "flick",
+     "d": "the orb-weaver flicking silk from its spinnerets with its hind legs",
+     "air": true
+    },
+    {
+     "k": "string",
+     "d": "the orb-weaver running along a line, legs reaching",
+     "air": true
+    },
+    {
+     "k": "fall",
+     "d": "the orb-weaver dropping, legs flailing",
+     "air": true
+    },
+    {
+     "k": "on_back",
+     "d": "the orb-weaver fallen on its back"
+    },
+    {
+     "k": "hurt",
+     "d": "the spider flinching",
+     "air": true
+    },
+    {
+     "k": "down",
+     "d": "the spider curled up dead"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Hum",
+   "korder": 6,
+   "id": "huntsman",
+   "name": "Huntsman",
+   "role": "enemy",
+   "kind": "robot huntsman spider",
+   "plan": "arachnid",
+   "look": "A mechanical HUNTSMAN spider: flat and very wide, long crab-like legs spread sideways, mottled grey-brown plates, fast and low; true spider anatomy, eight legs from the front body part",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "the huntsman flat and still, legs spread wide"
+    },
+    {
+     "k": "run_a",
+     "d": "the huntsman running fast, legs blurring forward"
+    },
+    {
+     "k": "run_b",
+     "d": "the other legs"
+    },
+    {
+     "k": "wall",
+     "d": "the huntsman clinging flat to a wall on its right, legs spread"
+    },
+    {
+     "k": "pounce",
+     "d": "the huntsman lunging forward low",
+     "air": true
+    },
+    {
+     "k": "hurt",
+     "d": "the huntsman flinching"
+    },
+    {
+     "k": "down",
+     "d": "the huntsman dead on its back"
     }
    ]
   },
@@ -3558,7 +3725,7 @@
    "kind": "robot",
    "plan": "biped",
    "corrupt": false,
-   "ref": "assets/characters/npc/bust/lumen.webp",
+   "ref": "assets/source/logbook/refs/lumen_bust.jpg",
    "turn": false,
    "look": "LUMEN, the lost nymph: a slender light-spirit robot wrapped in leaves, a petal skirt",
    "poses": [
@@ -3797,21 +3964,21 @@
    "k": "single",
    "d": "ONE crystal sword sheathed on her back, diagonal, hilt over her right shoulder (a clear faceted crystal blade, a dark metal grip with one gold ring)",
    "refs": [
-    "assets/characters/gear/blade_single.webp"
+    "assets/source/logbook/refs/blade_single.jpg"
    ]
   },
   {
    "k": "dual",
    "d": "TWO crystal swords crossed in an X on her back, hilts over both shoulders",
    "refs": [
-    "assets/characters/gear/blade_single.webp"
+    "assets/source/logbook/refs/blade_single.jpg"
    ]
   },
   {
    "k": "joined",
    "d": "the JOINED crystal blade — two crystal blades joined at the grip into one long double blade — slung across her back",
    "refs": [
-    "assets/characters/gear/blade_joined.webp"
+    "assets/source/logbook/refs/blade_joined.jpg"
    ]
   },
   {
@@ -3836,10 +4003,73 @@
    "k": "full",
    "d": "all of it: the joined crystal blade across her back, the dash jets, the air-jump boots and the hide shirt",
    "refs": [
-    "assets/characters/gear/blade_joined.webp",
+    "assets/source/logbook/refs/blade_joined.jpg",
     "assets/characters/gear/jetpack.webp",
     "assets/characters/gear/boots.webp"
    ]
+  }
+ ],
+ "envs": [
+  {
+   "k": "cave_far",
+   "d": "Background painting for a 2D side-scrolling game, painted, atmospheric, 3D-shaded, NOT cartoonish, in the style of IMAGE 1. No characters in front. The deepest plane of a vast gloomy spider cave inside the mountain a machine hive hangs from: black cavern depths, pillars of rock draped from roof to floor in sheets of old grey spider silk, funnel webs in the cracks, the faint shapes of huge webs strung between pillars far away, a cold dim blue-grey light from somewhere high, dust in the air. Dread, like Shelob's lair. The bottom third fades into black (the game draws the ground over it).",
+   "aspect": "21:9",
+   "bg": "art"
+  },
+  {
+   "k": "cave_mid",
+   "d": "Background painting for a 2D side-scrolling game, painted, atmospheric, 3D-shaded, NOT cartoonish, in the style of IMAGE 1. No characters in front. The middle plane of the same gloomy spider cave: closer rock walls and hanging stalactites thick with tangled silk, torn webs hanging in rags, old cocooned shapes bound in silk hanging from threads, cold dim light. The TOP third and the BOTTOM third fade into black; the middle third holds the detail.",
+   "aspect": "21:9",
+   "bg": "art"
+  },
+  {
+   "k": "web_orb",
+   "d": "ONE large ORB WEB of a real spider, seen straight on: radial threads from a hub, a sticky spiral wound round them, slightly torn on one side and sagging, a few anchor lines running out to the edges. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+   "aspect": "1:1"
+  },
+  {
+   "k": "web_sheet",
+   "d": "A SHEET and TANGLE web as a real spider spins it over the ground: a flat hammock of dense criss-crossed silk with a messy tangle of threads above it, seen from the side and a little above. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+   "aspect": "21:9"
+  },
+  {
+   "k": "web_drape",
+   "d": "Curtains of OLD SILK hanging from a cave roof: long drooping strands and torn rags of web hanging straight down in clusters, some twisted into cables, some broken. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+   "aspect": "16:9"
+  },
+  {
+   "k": "web_funnel",
+   "d": "A FUNNEL WEB in a crack of rock: a dense silk sheet narrowing into a dark funnel opening, with trip lines fanning out from its mouth. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+   "aspect": "16:9"
+  },
+  {
+   "k": "web_strand",
+   "d": "A set of single silk STRANDS laid side by side horizontally, each a different kind: a fine single fibre, a thick cable of three twisted fibres, a strand beaded with dew, a broken strand curling back, an attachment disc where a strand fans out to hold rock. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text.",
+   "aspect": "21:9"
+  },
+  {
+   "k": "bgspider_hang",
+   "d": "A large mechanical cave SPIDER hanging head-down on its own thread, legs drawn in, true spider anatomy, side view. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no thread drawn, nothing else.",
+   "aspect": "3:4",
+   "style": true
+  },
+  {
+   "k": "bgspider_climb",
+   "d": "A large mechanical cave SPIDER climbing UP a vertical thread, seen from behind and below, legs reaching up. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no thread drawn, nothing else.",
+   "aspect": "3:4",
+   "style": true
+  },
+  {
+   "k": "bgspider_crawl",
+   "d": "A large mechanical cave SPIDER crawling across a web, seen from the side, legs spread mid-step. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no web drawn, nothing else.",
+   "aspect": "16:9",
+   "style": true
+  },
+  {
+   "k": "bgspider_cluster",
+   "d": "A cluster of five small mechanical spiders scattered as if on a cave wall, each in a different pose, seen from the side and above. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, nothing else.",
+   "aspect": "16:9",
+   "style": true
   }
  ]
 }

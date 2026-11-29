@@ -445,7 +445,11 @@ let SW_MEAS = null;
 // own hide is laid over her torso, cut to her silhouette frame by frame, so it follows every pose of
 // every strip (arms crossing it read as its sleeves), from a painted, seamless hide texture
 // (`hideShirtTex`, docs/ART_PROMPTS_GPT_HUM.md §26). Drawn ON her, never round her (no rim, no glow).
-const SW_SHIRT = { band: [0.47, 0.8], feather: 0.04, alpha: 0.92 };
+// AND IT REPLACES WHAT IT COVERS (owner, 2026-11-29, of the gear laid over her: "Instead of wearing the
+// boots should actually replace the parts it is covering"): inside the band, where she is, it is the
+// hide at full strength — no feathered hem blending her plate through it, no see-through alpha. The
+// same rule as the gear preview's shirt (js/gearworn.js), which lays it on her measured torso plate.
+const SW_SHIRT = { band: [0.47, 0.8], feather: 0, alpha: 1 };
 let SW_SHIRT_CV = null, SW_SHIRT_MASK = null;
 // where her torso is in a cell, as fractions of the cell's height: her silhouette's top and bottom,
 // measured once per cell (the same small canvas as her back)

@@ -884,7 +884,7 @@
    "after": null,
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg",
-    "assets/characters/npc/bust/servo.webp"
+    "assets/source/logbook/refs/servo_bust.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). OLD SERVO: a squat domed old robot on treads, amber rectangular eyes, a bent antenna, its lower half sunk into a big cable-winding drum. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -4159,7 +4159,7 @@
    "after": null,
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg",
-    "assets/characters/talon/perch.webp"
+    "assets/source/logbook/refs/talon_perch.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A small ROBOT EAGLE of TALONHOST's flock: steel feather-plates, hooked beak, strong talons. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -6152,7 +6152,7 @@
    "after": null,
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg",
-    "assets/characters/npc/bust/patch.webp"
+    "assets/source/logbook/refs/patch_bust.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). PATCH-7: a robot in a copper diving helmet with green goggles, a leather apron, one arm ending in a welding torch. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -8052,7 +8052,7 @@
    "after": null,
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg",
-    "assets/characters/npc/bust/sage.webp"
+    "assets/source/logbook/refs/sage_bust.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). THE NINE-LIVES SAGE, the Archivist: a porcelain orb inside slowly turning rings, on a segmented metal stalk. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -8171,7 +8171,7 @@
    "after": null,
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg",
-    "assets/source/logbook/refs/guard_turn.jpg"
+    "assets/source/logbook/refs/guard_turn_fit.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A SHIELD-WALKER: a squat two-legged riot mech behind a tall riveted steel door-shield with hazard stripes and a red sensor slit. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -9589,7 +9589,7 @@
    "after": null,
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg",
-    "assets/characters/npc/bust/kerf.webp"
+    "assets/source/logbook/refs/kerf_bust.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). KERF, the last cutter: a low, wide, heavy, deaf lapidary robot, a dark dome body on four short legs, no ears. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -13379,7 +13379,7 @@
    "after": null,
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg",
-    "assets/source/hum/gpt/venomspire_plate.png"
+    "assets/source/logbook/refs/venomspire_plate.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). VENOMSPIRE, the Hum's sage: a giant mechanical SCORPION. Its body is ONE CONTINUOUS CURVE: the back rises from the head in a smooth arch that flows straight on into the tail, which curls up and forward over the back in a round, elegant arc — never a straight body with a tail stuck on. The tail's base is wide and tapers segment by segment to a HUGE bulbous stinger, bigger than its head, with a sparkling EMERALD set into it. Oxidised rust-red plates with ivory edges and bronze joints, two big crushing pincers held forward, eight walking legs under the front body, all planted. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -13812,6 +13812,886 @@
    "after": "venomspire.approve",
    "refs": [],
    "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: a spray of bright green venom drops. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
+  },
+  {
+   "id": "jumper.approve.plate",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "approve",
+   "label": "plate",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A mechanical JUMPING SPIDER: compact and stocky, a big squarish head-body with two huge forward-facing round eye-lenses and smaller eyes beside them, short strong legs, the front pair thicker, a fuzzy-looking coat of fine dark bristle-plates with pale bands, a rounded abdomen; true spider anatomy, eight legs from the front body part. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
+  },
+  {
+   "id": "jumper.turn.q_front",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "q_front",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.turn.front",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "front",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight FRONT view, facing the viewer, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.turn.q_back",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "q_back",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.turn.back",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "back",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight BACK view, seen from behind, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.parts.side",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "parts",
+   "label": "side",
+   "model": "gpt_image_2_6",
+   "aspect": "21:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 HEAD-BODY (cephalothorax) with eyes and fangs, no legs, sockets closed; 2 ABDOMEN; 3 FANG pair; 4 LEG upper segment; 5 LEG middle segment; 6 LEG lower segment with tip; 7 SPINNERETS. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.pose.rest",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "rest",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the jumping spider at rest, front legs raised a little, watching. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.pose.walk_a",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "walk_a",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider stepping, alternate legs. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.pose.walk_b",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "walk_b",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the other legs. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.pose.crouch",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "crouch",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider crouched low, body pulled back, about to leap. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.pose.leap",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "leap",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider leaping forward, legs stretched out ahead. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, in the air. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.pose.land",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "land",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider landing, legs splayed. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.pose.hurt",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "hurt",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider flinching. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "jumper.pose.down",
+   "char": "jumper",
+   "name": "Jumping spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "down",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "jumper.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider on its back, legs curled. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.approve.plate",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "approve",
+   "label": "plate",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A mechanical TRAPDOOR SPIDER: heavy, glossy dark brown-black plates, thick legs, big downward fangs, a stout abdomen; true spider anatomy, eight legs from the front body part. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
+  },
+  {
+   "id": "trapdoor.turn.q_front",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "q_front",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.turn.front",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "front",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight FRONT view, facing the viewer, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.turn.q_back",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "q_back",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.turn.back",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "back",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight BACK view, seen from behind, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.parts.side",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "parts",
+   "label": "side",
+   "model": "gpt_image_2_6",
+   "aspect": "21:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 HEAD-BODY (cephalothorax) with eyes and fangs, no legs, sockets closed; 2 ABDOMEN; 3 FANG pair; 4 LEG upper segment; 5 LEG middle segment; 6 LEG lower segment with tip; 7 SPINNERETS. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.pose.lid",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "lid",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: only a round hinged lid of earth and silk in the ground, slightly raised, two leg tips showing at the gap. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.pose.burst",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "burst",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider bursting up out of its burrow, the lid flung open, fangs forward. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.pose.bite",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "bite",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider lunging and biting, fangs driving down. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.pose.retreat",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "retreat",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider pulling back down into its burrow. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.pose.hurt",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "hurt",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider recoiling. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "trapdoor.pose.down",
+   "char": "trapdoor",
+   "name": "Trapdoor spider",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "down",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "trapdoor.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider dead on its back. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.approve.plate",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "approve",
+   "label": "plate",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A mechanical ORB-WEAVER spider: a large bulbous abdomen patterned in pale ochre and dark bands, long thin banded legs, a small head-body; true spider anatomy, eight legs from the front body part. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
+  },
+  {
+   "id": "weaver.turn.q_front",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "q_front",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.turn.front",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "front",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight FRONT view, facing the viewer, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.turn.q_back",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "q_back",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.turn.back",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "back",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight BACK view, seen from behind, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.parts.side",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "parts",
+   "label": "side",
+   "model": "gpt_image_2_6",
+   "aspect": "21:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 HEAD-BODY (cephalothorax) with eyes and fangs, no legs, sockets closed; 2 ABDOMEN; 3 FANG pair; 4 LEG upper segment; 5 LEG middle segment; 6 LEG lower segment with tip; 7 SPINNERETS. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.pose.sit",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "sit",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the orb-weaver hanging head-down at the centre of its web, legs spread on the radials (draw NO web). It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, in the air. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.pose.flick",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "flick",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the orb-weaver flicking silk from its spinnerets with its hind legs. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, in the air. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.pose.string",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "string",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the orb-weaver running along a line, legs reaching. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, in the air. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.pose.fall",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "fall",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the orb-weaver dropping, legs flailing. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, in the air. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.pose.on_back",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "on_back",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the orb-weaver fallen on its back. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.pose.hurt",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "hurt",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider flinching. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, in the air. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "weaver.pose.down",
+   "char": "weaver",
+   "name": "Orb-weaver",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "down",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "weaver.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the spider curled up dead. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.approve.plate",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "approve",
+   "label": "plate",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). A mechanical HUNTSMAN spider: flat and very wide, long crab-like legs spread sideways, mottled grey-brown plates, fast and low; true spider anatomy, eight legs from the front body part. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
+  },
+  {
+   "id": "huntsman.turn.q_front",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "q_front",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.turn.front",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "front",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight FRONT view, facing the viewer, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.turn.q_back",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "q_back",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.turn.back",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "turn",
+   "label": "back",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight BACK view, seen from behind, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.parts.side",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "parts",
+   "label": "side",
+   "model": "gpt_image_2_6",
+   "aspect": "21:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 HEAD-BODY (cephalothorax) with eyes and fangs, no legs, sockets closed; 2 ABDOMEN; 3 FANG pair; 4 LEG upper segment; 5 LEG middle segment; 6 LEG lower segment with tip; 7 SPINNERETS. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.pose.rest",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "rest",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the huntsman flat and still, legs spread wide. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.pose.run_a",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "run_a",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the huntsman running fast, legs blurring forward. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.pose.run_b",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "run_b",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the other legs. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.pose.wall",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "wall",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the huntsman clinging flat to a wall on its right, legs spread. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.pose.pounce",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "pounce",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the huntsman lunging forward low. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, in the air. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.pose.hurt",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "hurt",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the huntsman flinching. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "huntsman.pose.down",
+   "char": "huntsman",
+   "name": "Huntsman",
+   "kingdom": "The Hum",
+   "stage": "pose",
+   "label": "down",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "huntsman.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the huntsman dead on its back. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
   },
   {
    "id": "mulch.approve.plate",
@@ -16038,7 +16918,7 @@
    "after": null,
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg",
-    "assets/characters/npc/bust/lumen.webp"
+    "assets/source/logbook/refs/lumen_bust.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). LUMEN, the lost nymph: a slender light-spirit robot wrapped in leaves, a petal skirt. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -17164,6 +18044,172 @@
    "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: concentric rings of light. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
   },
   {
+   "id": "cave.env.cave_far",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "cave_far",
+   "model": "gpt_image_2_6",
+   "aspect": "21:9",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/backgrounds/swamp_far.jpg"
+   ],
+   "prompt": "Background painting for a 2D side-scrolling game, painted, atmospheric, 3D-shaded, NOT cartoonish, in the style of IMAGE 1. No characters in front. The deepest plane of a vast gloomy spider cave inside the mountain a machine hive hangs from: black cavern depths, pillars of rock draped from roof to floor in sheets of old grey spider silk, funnel webs in the cracks, the faint shapes of huge webs strung between pillars far away, a cold dim blue-grey light from somewhere high, dust in the air. Dread, like Shelob's lair. The bottom third fades into black (the game draws the ground over it)."
+  },
+  {
+   "id": "cave.env.cave_mid",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "cave_mid",
+   "model": "gpt_image_2_6",
+   "aspect": "21:9",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/backgrounds/swamp_far.jpg"
+   ],
+   "prompt": "Background painting for a 2D side-scrolling game, painted, atmospheric, 3D-shaded, NOT cartoonish, in the style of IMAGE 1. No characters in front. The middle plane of the same gloomy spider cave: closer rock walls and hanging stalactites thick with tangled silk, torn webs hanging in rags, old cocooned shapes bound in silk hanging from threads, cold dim light. The TOP third and the BOTTOM third fade into black; the middle third holds the detail."
+  },
+  {
+   "id": "cave.env.web_orb",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "web_orb",
+   "model": "gpt_image_2_6",
+   "aspect": "1:1",
+   "takes": 2,
+   "after": null,
+   "refs": [],
+   "prompt": "ONE large ORB WEB of a real spider, seen straight on: radial threads from a hub, a sticky spiral wound round them, slightly torn on one side and sagging, a few anchor lines running out to the edges. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text."
+  },
+  {
+   "id": "cave.env.web_sheet",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "web_sheet",
+   "model": "gpt_image_2_6",
+   "aspect": "21:9",
+   "takes": 2,
+   "after": null,
+   "refs": [],
+   "prompt": "A SHEET and TANGLE web as a real spider spins it over the ground: a flat hammock of dense criss-crossed silk with a messy tangle of threads above it, seen from the side and a little above. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text."
+  },
+  {
+   "id": "cave.env.web_drape",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "web_drape",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 2,
+   "after": null,
+   "refs": [],
+   "prompt": "Curtains of OLD SILK hanging from a cave roof: long drooping strands and torn rags of web hanging straight down in clusters, some twisted into cables, some broken. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text."
+  },
+  {
+   "id": "cave.env.web_funnel",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "web_funnel",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 2,
+   "after": null,
+   "refs": [],
+   "prompt": "A FUNNEL WEB in a crack of rock: a dense silk sheet narrowing into a dark funnel opening, with trip lines fanning out from its mouth. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text."
+  },
+  {
+   "id": "cave.env.web_strand",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "web_strand",
+   "model": "gpt_image_2_6",
+   "aspect": "21:9",
+   "takes": 2,
+   "after": null,
+   "refs": [],
+   "prompt": "A set of single silk STRANDS laid side by side horizontally, each a different kind: a fine single fibre, a thick cable of three twisted fibres, a strand beaded with dew, a broken strand curling back, an attachment disc where a strand fans out to hold rock. The silk is REAL spider silk: fine translucent fibres with a thin bright core, catching a faint cold light along their length, dew beads glinting, sagging naturally under their own weight; not cartoon lines, not neon, no glow halo. Drawn ALONE on ONE flat pure BLACK background #000000, edge to edge, nothing else. No text."
+  },
+  {
+   "id": "cave.env.bgspider_hang",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "bgspider_hang",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "A large mechanical cave SPIDER hanging head-down on its own thread, legs drawn in, true spider anatomy, side view. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no thread drawn, nothing else."
+  },
+  {
+   "id": "cave.env.bgspider_climb",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "bgspider_climb",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "A large mechanical cave SPIDER climbing UP a vertical thread, seen from behind and below, legs reaching up. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no thread drawn, nothing else."
+  },
+  {
+   "id": "cave.env.bgspider_crawl",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "bgspider_crawl",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "A large mechanical cave SPIDER crawling across a web, seen from the side, legs spread mid-step. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, no web drawn, nothing else."
+  },
+  {
+   "id": "cave.env.bgspider_cluster",
+   "char": "cave",
+   "name": "The spider cave",
+   "kingdom": "The Hum",
+   "stage": "env",
+   "label": "bgspider_cluster",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "A cluster of five small mechanical spiders scattered as if on a cave wall, each in a different pose, seen from the side and above. Seen far away and dim, in deep shadow, desaturated dark grey-brown, almost a silhouette, no eye-lights glowing, no light round it. Flat pure green #00FF00 background, nothing else."
+  },
+  {
    "id": "hero.gear.bare",
    "char": "hero",
    "name": "HZD-99",
@@ -17192,7 +18238,7 @@
    "after": null,
    "refs": [
     "assets/source/ref/hzd99_canon.jpg",
-    "assets/characters/gear/blade_single.webp"
+    "assets/source/logbook/refs/blade_single.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: ONE crystal sword sheathed on her back, diagonal, hilt over her right shoulder (a clear faceted crystal blade, a dark metal grip with one gold ring). Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -17209,7 +18255,7 @@
    "after": null,
    "refs": [
     "assets/source/ref/hzd99_canon.jpg",
-    "assets/characters/gear/blade_single.webp"
+    "assets/source/logbook/refs/blade_single.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: TWO crystal swords crossed in an X on her back, hilts over both shoulders. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -17226,7 +18272,7 @@
    "after": null,
    "refs": [
     "assets/source/ref/hzd99_canon.jpg",
-    "assets/characters/gear/blade_joined.webp"
+    "assets/source/logbook/refs/blade_joined.jpg"
    ],
    "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). <<<467c8e08-8161-483f-a4cf-439875ff04e2>>> The hero, exactly as this element: same head, ears, eyes, body, scarf and colours. She WEARS: the JOINED crystal blade — two crystal blades joined at the grip into one long double blade — slung across her back. Nothing else on her that is not listed. Standing at rest, true side view facing LEFT. Background: ONE flat pure magenta #FF00FF, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
@@ -17293,7 +18339,7 @@
    "after": null,
    "refs": [
     "assets/source/ref/hzd99_canon.jpg",
-    "assets/characters/gear/blade_joined.webp",
+    "assets/source/logbook/refs/blade_joined.jpg",
     "assets/characters/gear/jetpack.webp",
     "assets/characters/gear/boots.webp"
    ],

@@ -376,3 +376,5 @@ never generated or synthesised. The fights play them through `FIGHT_VOICE` (js/h
 
 WAXWARD and WIDOWLOOM are drawn in code as stand-ins (`js/hum-rig.js`) until their parts sheets land
 (docs/ART_QUEUE.md §2ci). VENOMSPIRE is drawn from the owner's articulated kit (below).
+
+`source/logbook/**` — the character logbook (2026-11-29): original images generated for this game on Higgsfield (GPT Image 2.6) from the game's own plates as references; not shipped until the owner approves and they are cut into the game.

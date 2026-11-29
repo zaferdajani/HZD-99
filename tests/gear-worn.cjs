@@ -1,14 +1,22 @@
-// THE GEAR SHE WEARS, ON HER, IN EVERY MOVE — a PREVIEW behind a switch (owner's movement kit,
-// 2026-11-29; js/gearworn.js, tools/gearfit.cjs). Held here, before he ever sees it switched on:
-//   A  the table: every cell of idle/walk/run is fitted; every other cell of the moves it covers is
-//      fitted or written in the table's log (a cell it cannot fit draws the plain hero, never a gap)
-//   B  a boot's sole is on the ground where her foot is planted (±3 px: the boot drawn alone by the game
-//      against the lowest of her round that foot's middle, on the ground moves only; measured on
-//      the drawn pixels, at the cell's own size)
-//   C  the far boot is BEHIND her: drawn before the near one, and nothing of her that is in front of
-//      it changes where it is drawn
+// THE GEAR SHE WEARS, IN PLACE OF WHAT IT COVERS, IN EVERY MOVE — a PREVIEW behind a switch (owner's
+// movement kit, 2026-11-29; js/gearworn.js, tools/gearfit.cjs). The owner, of the first cut that laid
+// the gear OVER her: "Instead of wearing the boots should actually replace the parts it is covering.
+// That's the only way you can fit it in the game without glitching like now." Held here, so that laying
+// over cannot come back:
+//   A  the table: every cell of idle/walk/run is fitted; a cell it cannot fit draws the nearest fitted
+//      cell of its strip (never a pop), and every one is written in its log
+//   R  REPLACED, NOT OVERLAID, measured on the composed cell at its own pixels against her plain cell:
+//      each boot alone — not one pixel of her own foot below the ankle shows (it is boot, or taken away
+//      with the foot at its rim); no hole where her foot was (only her outermost rim may go clear);
+//      nothing of her outside what the boot takes is changed (the far boot is BEHIND her: where the far
+//      leg passes behind the near, the near is untouched)
+//      the shirt alone — every pixel of her torso plate is the hide (not her plate through it), and
+//      nothing outside the plate changes
+//      the pack alone — wherever the pack shows, it is the pack (no cape through it), and outside it
+//      nothing changes
+//   B  a boot's sole is on the ground where her foot is planted (±3 px of the lowest of her round that
+//      foot's middle; on the ground moves only)
 //   D  the pack is never drawn when she faces us (front views and her standing strips)
-//   E  the shirt is laid only on her torso plate: no pixel of it outside the measured mask
 //   F  switched OFF she is drawn exactly as the code without the gear draws her (pixel for pixel), in
 //      every move sampled, both ways
 //   G  switched ON nothing she does changes: her box, where she is, her hitbox, frame by frame
@@ -20,19 +28,26 @@ const PORT = process.env.TEST_PORT || 8220;
 let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') + n + (d != null ? '  ' + (typeof d === 'string' ? d : JSON.stringify(d)) : '')); if (!ok) bad++; };
 const A = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets/characters/hero/gear/anchors.json'), 'utf8'));
 (async () => {
-  console.log('── gear-worn — the kit on her, in motion, behind its switch');
+  console.log('── gear-worn — the kit in place of what it covers, in motion, behind its switch');
   // ---- A: the table ----------------------------------------------------------------------------
   const famA = ['hzdIdle', 'gaitWalk', 'gaitRun'];
   const famB = ['transTakeoff', 'transAir', 'transLand', 'transDash', 'transSkid', 'transWall', 'heroStates'];
   const unfitA = famA.map(k => A.strips[k].frames.map((f, i) => f.ok ? null : k + ':' + i)).flat().filter(Boolean);
-  check('A  every idle, walk and run cell is fitted', !unfitA.length, unfitA);
-  const unlogged = [];
-  for (const k of Object.keys(A.strips)) A.strips[k].frames.forEach((f, i) => { if (!f.ok && !A.log.some(l => l.startsWith(k + ' ') && new RegExp('\\b' + i + ':').test(l))) unlogged.push(k + ':' + i); });
-  check('   every cell it cannot fit is written in its log (it draws the plain hero)', !unlogged.length, unlogged);
+  // (a cell the fit cannot place without leaving her foot bare draws its neighbour — said, and counted)
+  check('A  every idle, walk and run cell is fitted, or draws its nearest fitted neighbour', famA.every(k => A.strips[k].frames.every(f => f.ok || (f.use != null && A.strips[k].frames[f.use].ok))), { carried: unfitA });
+  const unlogged = [], popped = [];
+  let carried = 0;
+  for (const k of Object.keys(A.strips)) A.strips[k].frames.forEach((f, i) => {
+    if (f.ok) return;
+    if (!A.log.some(l => l.startsWith(k + ' ') && new RegExp('\\b' + i + ':').test(l))) unlogged.push(k + ':' + i);
+    if (f.use == null || !A.strips[k].frames[f.use] || !A.strips[k].frames[f.use].ok) popped.push(k + ':' + i); else carried++;
+  });
+  check('   every cell it cannot fit is written in its log', !unlogged.length, unlogged);
+  check('   ...and draws the nearest fitted cell of its strip, never a pop to the plain hero', !popped.length, { carried, popped });
   const fitB = famB.map(k => A.strips[k].frames.filter(f => f.ok).length + '/' + A.strips[k].cells).join(' ');
-  check('   the air, dash, skid and wall moves are fitted', famB.every(k => A.strips[k].frames.filter(f => f.ok).length >= A.strips[k].cells - 1), fitB);
-  const badFit = []; for (const k in A.strips) A.strips[k].frames.forEach((f, i) => { if (f.ok && !(f.boots && f.boots.length && f.torso && f.torso.rle)) badFit.push(k + ':' + i); });
-  check('   a fitted cell has a boot and a torso', !badFit.length, badFit);
+  check('   the air, dash, skid and wall moves are fitted', famB.every(k => A.strips[k].frames.filter(f => f.ok).length >= A.strips[k].cells - 1) || famB.every(k => A.strips[k].frames.every(f => f.ok || f.use != null)), fitB);
+  const badFit = []; for (const k in A.strips) A.strips[k].frames.forEach((f, i) => { if (f.ok && !(f.boots && f.boots.length && f.torso && f.torso.rle && f.boots.every(B => B.cut && B.foot && B.miss === 0))) badFit.push(k + ':' + i); });
+  check('   a fitted cell has a boot covering all of each foot, a cut and a torso', !badFit.length, badFit);
   // ---- D (from the table) ----------------------------------------------------------------------
   const packFront = []; for (const k in A.strips) A.strips[k].frames.forEach((f, i) => { if (f.ok && f.pack && (f.view === 'front' || ['hzdIdle', 'hzdHeal', 'heroFidget', 'heroImpatient'].includes(k))) packFront.push(k + ':' + i); });
   check('D  no pack on a cell where she faces us, or on her standing strips', !packFront.length, packFront);
@@ -53,48 +68,110 @@ const A = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets/characte
     G.state = 'PLAY'; G.dialog = G.cut = G.meet = G.wake = G.tut = null; G.enemies = []; G.boss = null;
     out.offByDefault = !gearWornOn();
     G.gearWorn = true; gearWornLoad();
-    await wait(() => GEAR_WORN.fit, 15000);
+    await wait(() => GEAR_WORN.fit, 20000);
     out.fit = !!GEAR_WORN.fit;
-    const keys = [...famA, ...famB.filter(k => k !== 'heroStates'), 'swingClaw1', 'hzdHurt'];
-    for (const k of keys) mediaFetch(k, 1);
-    for (const k in window.GEAR_FIT.images) mediaFetch(k, 1);
-    await wait(() => keys.every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth && MEDIA_LOW[k] !== 2) && Object.keys(window.GEAR_FIT.images).every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth), 20000);
-    player.dashT = 0; player.boostT = 0;
-    // one cell, at its own size (1 px = 1 cell px), on a clean canvas, as Player.draw has it drawn
     const fit = GEAR_WORN.fit;
-    const shot = (key, f, only, flip) => {
-      const St = fit.strips[key], cv = document.createElement('canvas'); cv.width = St.cw; cv.height = St.ch;
-      const x = cv.getContext('2d', { willReadFrequently: true });
-      G.gearWornOnly = only || null;
-      HERO_ECHO.rec = true; drawStripCell(x, key, f, St.cells, St.cw / 2, St.ch, St.ch, !!flip); HERO_ECHO.rec = false;
-      G.gearWornOnly = null;
-      return { d: x.getImageData(0, 0, St.cw, St.ch).data, drawn: GEAR_WORN.drawn };
-    };
-    const unpack = (b64, W, H) => { const m = new Uint8Array(W * H), s = atob(b64); for (let k = 0; k < s.length;) { const y = s.charCodeAt(k), n = s.charCodeAt(k + 1); k += 2; for (let r = 0; r < n; r++, k += 2) for (let yy = y * 2; yy < y * 2 + 2 && yy < H; yy++) for (let xx = s.charCodeAt(k) * 2; xx < (s.charCodeAt(k) + s.charCodeAt(k + 1)) * 2 && xx < W; xx++) m[yy * W + xx] = 1; } return m; };
-    const plainOf = (key, f) => { G.gearWorn = false; const s = shot(key, f); G.gearWorn = true; return s.d; };
+    const STRIPS = Object.keys(fit.strips);
+    for (const k of STRIPS) mediaFetch(k, 1);
+    for (const k in window.GEAR_FIT.images) mediaFetch(k, 1);
+    await wait(() => STRIPS.every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth && MEDIA_LOW[k] !== 2) && Object.keys(window.GEAR_FIT.images).every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth), 30000);
+    player.dashT = 0; player.boostT = 0;
+    // a cell at its own size (1 px = 1 cell px) on a clean canvas: plain, or composed by the game with
+    // one item alone
+    const cellCv = (St) => { const cv = document.createElement('canvas'); cv.width = St.cw; cv.height = St.ch; return cv.getContext('2d', { willReadFrequently: true }); };
+    const plainOf = (key, f) => { const St = fit.strips[key], x = cellCv(St), im = MEDIA_RAW[key], cw = im.naturalWidth / St.cells; x.drawImage(im, f * cw, 0, cw, im.naturalHeight, 0, 0, St.cw, St.ch); return x.getImageData(0, 0, St.cw, St.ch).data; };
+    const gearOf = (key, f, only) => { const St = fit.strips[key], x = cellCv(St); G.gearWornOnly = only; const ok = gearWornDrawCell(x, key, f, St.cells, MEDIA_RAW[key], 0, 0, St.cw, St.ch); G.gearWornOnly = null; return ok ? x.getImageData(0, 0, St.cw, St.ch).data : null; };
+    // an item alone at its placement (the boot, the pack), on a clean canvas
+    const itemOf = (St, item, P) => { const x = cellCv(St); gearWornSprite(x, item, P); return x.getImageData(0, 0, St.cw, St.ch).data; };
+    const unpack = (b64, W, H) => { const m = new Uint8Array(W * H), s = atob(b64), w = k => s.charCodeAt(2 * k) | (s.charCodeAt(2 * k + 1) << 8); for (let k = 0; k < s.length >> 1;) { const y = w(k), n = w(k + 1); k += 2; for (let r = 0; r < n; r++, k += 2) for (let xx = w(k); xx < w(k) + w(k + 1); xx++) m[y * W + xx] = 1; } return m; };
+    const diff = (a, b, q) => Math.abs(a[q] - b[q]) + Math.abs(a[q + 1] - b[q + 1]) + Math.abs(a[q + 2] - b[q + 2]) + Math.abs(a[q + 3] - b[q + 3]);
+    // ---- R: replaced, not overlaid ----
+    const rep = { boots: 0, herShows: [], holes: [], changedOutside: [], shirt: 0, shirtBad: [], pack: 0, packBad: [], bare: [] };
+    for (const key of STRIPS) {
+      const St = fit.strips[key], W = St.cw, H = St.ch;
+      St.frames.forEach((F, f) => {
+        if (!F.ok) return;
+        const plain = plainOf(key, f);
+        // each class of boot alone (the near ones — both, seen from the front — then the far one)
+        for (const near of [true, false]) {
+          const Bs = F.boots.filter(B => B.near === near); if (!Bs.length) continue;
+          const g = gearOf(key, f, near ? 'bootNear' : 'bootFar'); if (!g) { rep.herShows.push(key + ':' + f + ' not drawn'); continue; }
+          const bx = cellCv(St); for (const B of Bs) gearWornSprite(bx, 'boots', B); const boot = bx.getImageData(0, 0, W, H).data;
+          const foot = new Uint8Array(W * H), cut = new Uint8Array(W * H), drop = new Uint8Array(W * H);
+          for (const B of Bs) { const a = unpack(B.foot, W, H), b = unpack(B.cut, W, H), c = B.drop ? unpack(B.drop, W, H) : null; for (let j = 0; j < W * H; j++) { foot[j] |= a[j]; cut[j] |= b[j]; if (c) drop[j] |= c[j]; } }
+          let shows = 0, holes = 0, outside = 0;
+          for (let j = 0; j < W * H; j++) {
+            const q = j * 4;
+            if (foot[j]) {
+              // her own pixel still there: unchanged, where the boot alone would have been something else
+              if (diff(g, plain, q) < 12 && g[q + 3] > 100 && diff(g, boot, q) > 12 && (boot[q + 3] <= 128 || diff(boot, plain, q) > 40)) shows++;   // (a boot pixel that happens to look like hers is the boot)
+              // a hole: clear where her foot was, other than her outermost rim
+              if (g[q + 3] < 160 && plain[q + 3] >= 250 && !drop[j]) holes++;   // (a boot's soft edge over her soft cut is never under 75%)
+            } else if (!cut[j] && !drop[j] && plain[q + 3] >= 254 && diff(g, plain, q) > 24) {
+              // outside what the boot takes, she is untouched — except where a near boot is drawn over her
+              if (!(near && boot[q + 3] > 0)) outside++;
+            }
+          }
+          rep.boots += Bs.length;
+          if (shows) rep.herShows.push(key + ':' + f + (near ? 'n' : 'f') + ' ' + shows);
+          if (holes) rep.holes.push(key + ':' + f + (near ? 'n' : 'f') + ' ' + holes);
+          if (outside) rep.changedOutside.push(key + ':' + f + (near ? 'n' : 'f') + ' ' + outside);
+        }
+        // NO BARE FOOT ANYWHERE: with both boots on, of her own pixels in the lowest band of her figure
+        // (where her feet are when she stands on them), hardly any is left as it was — a foot the fit
+        // never found would be all there
+        if (F.boots.some(B => B.planted) && [...famA, ...famB].includes(key)) {   // (her moves on her feet: an attack's blade or a fall's body lies in that band too)
+          const g = gearOf(key, f, 'boots');
+          let floor = 0; for (let j = 0; j < W * H; j++) { const q = j * 4; if (plain[q + 3] > 100 && !(plain[q] > plain[q + 1] * 1.35 && plain[q] > plain[q + 2] * 1.35)) floor = Math.max(floor, (j / W) | 0); }
+          const top = floor - Math.round(18 * H / 320);             // (a foot standing is about 18 px of a 320 px cell tall)
+          let left = 0;
+          for (let y = Math.max(0, top); y <= floor; y++) for (let x = 0; x < W; x++) { const q = (y * W + x) * 4, lum = (plain[q] * 2 + plain[q + 1] * 5 + plain[q + 2]) / 8; if (plain[q + 3] > 200 && lum >= 95 && !(plain[q] > plain[q + 1] * 1.35 && plain[q] > plain[q + 2] * 1.35) && plain[q] >= plain[q + 2] - 10 && diff(g, plain, q) < 12) left++; }   // (her plates, not an outline, the contact shadow or a light)
+          rep.bare.push([key + ':' + f, left]);
+        }
+        // the shirt: inside the plate it is the hide alone; outside, nothing changes
+        {
+          const g = gearOf(key, f, 'shirt'), m = unpack(F.torso.rle, W, H);
+          const tex = MEDIA_RAW.gearShirtTex, x = cellCv(St), pat = x.createPattern(tex, 'repeat');
+          pat.setTransform(new DOMMatrix().translate(F.torso.c[0], F.torso.c[1]).scale(fit.fit.shirtTile * H / tex.naturalHeight));
+          x.fillStyle = pat; x.fillRect(0, 0, W, H); const hide = x.getImageData(0, 0, W, H).data;
+          let inBad = 0, outBad = 0;
+          for (let j = 0; j < W * H; j++) { const q = j * 4; if (m[j]) { if (diff(g, hide, q) > 30) inBad++; } else if (diff(g, plain, q) > 8) outBad++; }   // (the hide sampled twice, a few levels apart)
+          rep.shirt++;
+          if (inBad || outBad) rep.shirtBad.push(key + ':' + f + ' in ' + inBad + ' out ' + outBad);
+        }
+        // the pack: where it shows it is the pack; elsewhere, nothing changes
+        if (F.pack) {
+          const g = gearOf(key, f, 'jets'), pk = itemOf(St, 'jets', F.pack), occ = unpack(F.pack.occ, W, H);
+          let through = 0, outBad = 0;
+          for (let j = 0; j < W * H; j++) {
+            const q = j * 4;
+            if (!occ[j] && pk[q + 3] >= 250) { if (diff(g, pk, q) > 8) through++; }
+            else if (!occ[j] && pk[q + 3] > 0) { /* the pack's own soft edge over what was there */ }
+            else if (diff(g, plain, q) > 8) outBad++;
+          }
+          rep.pack++;
+          if (through || outBad) rep.packBad.push(key + ':' + f + ' through ' + through + ' out ' + outBad);
+        }
+      });
+    }
+    out.rep = rep;
     // ---- B: soles on the ground ----
     const ground = [], groundBad = [];
     // (on the GROUND: not the air arc, not the wall)
     for (const key of [...famA, ...famB.filter(k => !['heroStates', 'transAir', 'transWall'].includes(k))]) {
-      const St = fit.strips[key];
+      const St = fit.strips[key], W = St.cw, H = St.ch;
       St.frames.forEach((F, f) => {
         if (!F.ok) return;
+        const plain = plainOf(key, f);
         for (const B of F.boots) {
           if (!B.planted) continue;
-          const plain = plainOf(key, f), W = St.cw, H = St.ch;
-          // the boot ALONE, on an empty canvas, as the game places it on this cell (its dark sole over her
-          // dark sole would not show as a change), all of it (no occluder): its lowest drawn row
-          const bc = document.createElement('canvas'); bc.width = W; bc.height = H; const bx = bc.getContext('2d', { willReadFrequently: true });
-          GEAR_WORN.noClip = true; G.gearWornOnly = B.near ? 'bootNear' : 'bootFar';
-          gearWornCell(bx, key, f, 0, 0, W, H);
-          GEAR_WORN.noClip = false; G.gearWornOnly = null;
-          const bd = bx.getImageData(0, 0, W, H).data;
+          const bd = itemOf(St, 'boots', B);
           let boot = -1; const x0 = Math.max(0, B.box[0]), x1 = Math.min(W - 1, B.box[2]);
           for (let x = x0; x <= x1; x++) for (let y = H - 1; y > boot; y--) if (bd[(y * W + x) * 4 + 3] > 100) { boot = y; break; }
-          // her ground under THIS foot: the lowest of her (the cape aside) in the columns round the foot's
-          // middle (B.x) — not the other foot's, not a shin's
-          let hers = -1;
-          for (let x = Math.max(0, Math.round(B.x) - 10); x <= Math.min(W - 1, Math.round(B.x) + 10); x++)
+          // her ground under THIS foot: the lowest of her (the cape aside) round the foot's middle
+          let hers = -1; const fm = unpack(B.foot, W, H); let sx = 0, n = 0; for (let j = 0; j < W * H; j++) if (fm[j]) { sx += j % W; n++; }
+          const mx = n ? Math.round(sx / n) : Math.round(B.x);
+          for (let x = Math.max(0, mx - 10); x <= Math.min(W - 1, mx + 10); x++)
             for (let y = H - 1; y > hers; y--) { const j = (y * W + x) * 4; if (plain[j + 3] > 100 && !(plain[j] > plain[j + 1] * 1.35 && plain[j] > plain[j + 2] * 1.35)) { hers = y; break; } }
           const dy = boot - hers; ground.push(dy);
           if (!(Math.abs(dy) <= 3)) groundBad.push(key + ':' + f + (B.near ? 'n' : 'f') + ' ' + dy);
@@ -102,34 +179,6 @@ const A = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets/characte
       });
     }
     out.ground = { n: ground.length, bad: groundBad };
-    // ---- C: the far boot behind her ----
-    let farChecked = 0; const farBad = [];
-    for (const key of [...famA, ...famB.filter(k => k !== 'heroStates')]) {
-      const St = fit.strips[key];
-      St.frames.forEach((F, f) => {
-        const B = F.ok && F.boots.find(b => !b.near); if (!B || !B.occ) return;
-        const plain = plainOf(key, f), far = shot(key, f, 'bootFar').d, occ = unpack(B.occ, St.cw, St.ch);
-        let n = 0, changed = 0;
-        for (let j = 0; j < St.cw * St.ch; j++) if (occ[j]) { n++; const q = j * 4; if (Math.abs(far[q] - plain[q]) + Math.abs(far[q + 1] - plain[q + 1]) + Math.abs(far[q + 2] - plain[q + 2]) > 24) changed++; }
-        if (n > 20) { farChecked++; if (changed > 0) farBad.push(key + ':' + f + ' ' + changed + '/' + n); }
-      });
-    }
-    out.far = { checked: farChecked, bad: farBad };
-    // ---- E: the shirt only on her torso plate ----
-    let shirtChecked = 0; const shirtBad = [];
-    for (const key of [...famA, ...famB.filter(k => k !== 'heroStates'), 'swingClaw1', 'hzdHurt']) {
-      const St = fit.strips[key];
-      St.frames.forEach((F, f) => {
-        if (!F.ok) return;
-        const plain = plainOf(key, f), sh = shot(key, f, 'shirt'), m = unpack(F.torso.rle, St.cw, St.ch);
-        if (!(sh.drawn && sh.drawn.items.includes('shirt'))) { shirtBad.push(key + ':' + f + ' not drawn'); return; }
-        shirtChecked++;
-        let out1 = 0;
-        for (let j = 0; j < St.cw * St.ch; j++) { const q = j * 4; if (Math.abs(sh.d[q] - plain[q]) + Math.abs(sh.d[q + 1] - plain[q + 1]) + Math.abs(sh.d[q + 2] - plain[q + 2]) + Math.abs(sh.d[q + 3] - plain[q + 3]) > 8 && !m[j]) out1++; }
-        if (out1) shirtBad.push(key + ':' + f + ' ' + out1);
-      });
-    }
-    out.shirt = { checked: shirtChecked, bad: shirtBad };
     // ---- F: OFF is the old hero, pixel for pixel (and G: ON changes nothing she does) ----
     // driven through the game's own update/draw with the clock held, the same inputs twice from the
     // same start: once OFF, once with the gear code removed from the page, once ON
@@ -147,7 +196,7 @@ const A = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets/characte
     };
     const snap = () => { const s = {}; for (const k of Object.keys(player)) { const v = player[k]; s[k] = Array.isArray(v) ? v.slice() : (v && typeof v === 'object' && !(v instanceof HTMLElement)) ? Object.assign(Object.create(Object.getPrototypeOf(v)), v) : v; } return s; };
     const restore = (s) => { for (const k of Object.keys(s)) { const v = s[k]; player[k] = Array.isArray(v) ? v.slice() : (v && typeof v === 'object' && !(v instanceof HTMLElement)) ? Object.assign(Object.create(Object.getPrototypeOf(v)), v) : v; } };
-    const keep = { cell: window.gearWornCell, done: window.gearWornShirtDone };
+    const keep = { cell: window.gearWornDrawCell, done: window.gearWornShirtDone };
     const runSeq = (mode, compare) => {
       let clk = 100000, seed = 7;
       performance.now = () => clk; Math.random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -165,9 +214,9 @@ const A = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets/characte
         trace.push([player.x, player.y, player.w, player.h, (player.swing ? JSON.stringify(player.hitbox()) : '-')].join(','));
         if (compare && i % 3 === 0) {
           const s = snap(), g0 = G.gearWorn;
-          window.gearWornCell = undefined; window.gearWornShirtDone = undefined;
+          window.gearWornDrawCell = undefined; window.gearWornShirtDone = undefined;
           const a = herHash(); restore(s); const a2 = herHash(); restore(s);          // the code without the gear, twice
-          window.gearWornCell = keep.cell; window.gearWornShirtDone = keep.done;
+          window.gearWornDrawCell = keep.cell; window.gearWornShirtDone = keep.done;
           G.gearWorn = false; const b = herHash(); restore(s);                          // the gear code, OFF
           G.gearWorn = true; const c = herHash(); restore(s);                           // ...and ON
           G.gearWorn = g0;
@@ -215,8 +264,15 @@ const A = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets/characte
   check('   switched off by default (no URL flag, no save option)', R.offByDefault);
   check('   the table loads when it is switched on', R.fit);
   check('B  a planted boot\'s sole is on the ground within 3 px of her own', R.ground.n > 20 && !R.ground.bad.length, { checked: R.ground.n, bad: R.ground.bad });
-  check('C  the far boot never draws over what of her is in front of it', R.far.checked > 10 && !R.far.bad.length, { checked: R.far.checked, bad: R.far.bad.slice(0, 8) });
-  check('E  the shirt: no pixel outside her torso plate', R.shirt.checked > 30 && !R.shirt.bad.length, { checked: R.shirt.checked, bad: R.shirt.bad.slice(0, 8) });
+  const r = R.rep;
+  check('R  each boot REPLACES her foot: not one pixel of her own foot below the ankle shows', r.boots > 100 && !r.herShows.length, { boots: r.boots, bad: r.herShows.slice(0, 8), n: r.herShows.length });
+  check('   ...and leaves no hole where her foot was (only its outermost rim may go clear)', !r.holes.length, { bad: r.holes.slice(0, 8), n: r.holes.length });
+  check('   ...and changes nothing of her outside what it takes (the far boot behind her, the near leg whole)', !r.changedOutside.length, { bad: r.changedOutside.slice(0, 8), n: r.changedOutside.length });
+  check('   the shirt REPLACES her torso plate: inside it every pixel is the hide, outside nothing changes', r.shirt > 100 && !r.shirtBad.length, { cells: r.shirt, bad: r.shirtBad.slice(0, 8), n: r.shirtBad.length });
+  { const worst = r.bare.slice().sort((p, q) => q[1] - p[1]);
+    console.log('     (her own pixels left in the lowest band, booted, worst: ' + worst.slice(0, 10).map(w => w.join(' ')).join(', ') + ')');
+    check('   ...and no foot of hers is left bare: in the lowest band of a standing cell at most ' + 60 + ' of her pixels stay as they were', r.bare.length > 40 && worst[0][1] <= 60, { cells: r.bare.length, worst: worst.slice(0, 6) }); }
+  check('   the pack REPLACES what it covers: where it shows no cape or plate of hers comes through, elsewhere nothing changes', r.pack > 50 && !r.packBad.length, { cells: r.pack, bad: r.packBad.slice(0, 8), n: r.packBad.length });
   check('F  OFF draws her exactly as the code without the gear draws her (every 3rd frame of 150: run, jump, air jump, dash, turn, attack)', R.offPix.n > 40 && R.offPix.ctrl === 0 && R.offPix.off === 0, R.offPix);
   check('   (the same drawing twice is identical, and ON does differ: F compares something)', R.offPix.ctrl === 0 && R.offPix.on > 0, R.offPix);
   check('G  ON changes nothing she does: her box and hitbox frame by frame', R.trace.same, R.trace);
