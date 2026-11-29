@@ -31,7 +31,7 @@ const HUM_ATK = 1.95;
 const HUM_B = {
   waxward:    { hp: 400, scrap: 120, mus: [['mus_eye', 0.6], ['mus_boss', 0.6]] },
   widowloom:  { hp: 400, scrap: 120, mus: [['mus_eye', 0.6], ['mus_boss', 0.6]] },
-  venomspire: { hp: 300, scrap: 220, mus: [['mus_prism', 0.62], ['mus_boss', 0.6]] },
+  venomspire: { hp: 400, scrap: 220, mus: [['mus_prism', 0.62], ['mus_boss', 0.6]] },
 };
 // THE VOICES — recordings cut by tools/hum-boss-audio.py (assets/CREDITS.md, THE HUM).
 // cue -> takes [file, level, rate, (rate it climbs to)], played through FIGHT_VOICE

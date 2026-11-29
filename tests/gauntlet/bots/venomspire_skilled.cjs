@@ -47,8 +47,11 @@ module.exports = { boss: 'venomspire', bot: `(bo, P, ctx) => {
   // tail is open) — cut the nearest part of the tail she can reach; its back only if no tail is in reach
   if (st === 'stuck' && typeof vsTailPts === 'function') {
     // (learned: how long it stays stuck in each stage, and that the stinger cuts coming out: off it before then)
+    // (a reader leaves on the click — she sees it 250 ms late, as everything here, so she is still at the
+    // stinger as it yanks some of the time: that is what this opening costs)
     const stuckFor = (typeof VS !== 'undefined' ? (bo.phase >= 3 ? VS.stuck3 : bo.phase >= 2 ? VS.stuck2 : VS.stuck) : 1.15) - 0.25;
-    if (since > stuckFor) { go(pc - dir * 120); return; }
+    // (and off it AWAY FROM THE STINGER, which yanks up out of the stone — never back across it)
+    if (since > stuckFor) { const T0 = vsTailPts(bo), q = T0[T0.length - 1], tipX = vsW(bo, q[0], q[1])[0], side = Math.sign(pc - tipX) || -dir; go(pc + side * 120); return; }
     let best = null; const T = vsTailPts(bo);
     for (let i = 1; i < T.length; i++) { const w = vsW(bo, T[i][0], T[i][1]); const up = (P.y + P.h) - w[1]; if (up < -10 || up > 110) continue; const dd = Math.abs(w[0] - pc); if (!best || dd < best.d) best = { x: w[0], d: dd, up }; }
     if (best) { const side = Math.sign(best.x - pc) || 1; if (best.d > 34) go(best.x - side * 26); else { if ((P.face || 1) !== side) keys[side > 0 ? 'ArrowRight' : 'ArrowLeft'] = 1; if (best.up > 60 && P.on) jump(14); keysP.KeyX = 1; } return; }
