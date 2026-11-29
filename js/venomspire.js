@@ -81,8 +81,8 @@ const VS_TAIL = {
   rest:   [112, 84, 56, 28, 0, -28],
   // raised, it leaves the body going BACK and up — the body's own rise carried on (the arch) — and curls over
   // in one round C, every joint 32 degrees, the bulb over the front (owner: "a curve, continuous curve")
-  raised: [136, 104, 72, 40, 8, -24],
-  high:   [132, 100, 68, 36, 4, -26],
+  raised: [124, 96, 68, 40, 12, -16],
+  high:   [120, 92, 64, 36, 8, -20],
   // yanked out of the stone the stinger snaps UP and BACK over the body (never forward along the floor)
   yank:   [124, 118, 104, 84, 58, 24],
   low:    [176, 180, 184, 188, 192, 198],
@@ -462,8 +462,9 @@ HB_STEP.venomspire = function (b, dt, pure) {
   // the pose
   if (tailKey) vsTailTo(b, tailKey, dt, tailRate, sway);
   // the arch: full for the strike, raised a little more while it walks (it moves as one curve too)
-  // (the strike's arch is held while the stinger is in the stone and coming out: the root stays where it struck)
-  { const tgt = /^(tailstab|stuck|pull)$/.test(b.st) ? 0.6 : Math.min(1, (H.archTo != null ? H.archTo : 0.18) + (Math.abs(vx) > 1 ? 0.12 : 0));
+  // (raised in the warning, the body drops INTO the strike as the tail whips over — a scorpion lunges forward and
+  //  down to sting — and holds there while the stinger is in the stone and coming out: the root stays put)
+  { const tgt = /^(tailstab|stuck|pull)$/.test(b.st) ? 0.12 : Math.min(1, (H.archTo != null ? H.archTo : 0.18) + (Math.abs(vx) > 1 ? 0.12 : 0));
     H.arch = (H.arch || 0) + (tgt - (H.arch || 0)) * Math.min(1, dt * (/^(tailstab|stuck|pull)$/.test(b.st) ? 14 : 5)); }
   const ek = Math.min(1, dt * 12);
   for (const k in want) P[k] += (want[k] - P[k]) * ek;
