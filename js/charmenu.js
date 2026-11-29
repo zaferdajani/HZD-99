@@ -478,7 +478,7 @@ function cmWearLayers(fx, fy, fw, fh, flip) {
   c.save();
   if (flip) { c.translate(fx + fw / 2, 0); c.scale(-1, 1); c.translate(-(fx + fw / 2), 0); }
   const at = (u, v) => [fx + u * fw, fy + v * fh];
-  const jets = W.jets && cmArt('jetpack'), shell = W.shell && cmArt('sewerShellSide');
+  const jets = W.jets && cmArt('jetpack'), shell = null;   // (the Hide Shirt is worn ON her: cmHeroFigure)
   if (jets) { const L = CM_WEAR.jets, h = L.h * fh, w = h * jets.naturalWidth / jets.naturalHeight, [cx, cy] = at(L.cx, L.cy); c.drawImage(jets, cx - w / 2, cy - h / 2, w, h); }
   if (shell) { const L = CM_WEAR.shell, h = L.h * fh, w = h * shell.naturalWidth / shell.naturalHeight, [cx, cy] = at(L.cx, L.cy); c.drawImage(shell, cx - w / 2, cy - h / 2, w, h); }
   const beads = (len, from, to) => {      // the venom, beading on the crystal and running off it
@@ -528,6 +528,12 @@ function cmHeroFigure(x, y, h) {
     const k = Math.min(h * 0.84 / cw, h / ch), fw = cw * k, fh = ch * k;
     cmWearLayers(x - fw / 2, y - h * 0.5 + (h - fh) / 2, fw, fh, true);
     cmFit(im, x - h * 0.42, y - h * 0.5, h * 0.84, h, null, 1, true, cw * 1, 0, cw, ch);
+    // ...and what she wears ON her body over her: the Hide Shirt (js/sewer.js swDressCell)
+    if (cmWorn().shell && typeof swDressCell === 'function') {
+      c.save(); c.translate(x, 0); c.scale(-1, 1);
+      swDressCell(c, 'heroYawBare', im, cw, cw, ch, -fw / 2, y - h * 0.5 + (h - fh) / 2, fw, fh);
+      c.restore();
+    }
   } else ftxt(t('gear_loading'), x, y, 14, CM_DIM);
   c.restore();
 }

@@ -399,7 +399,7 @@ function swForgeStep(dt) {
     cam.shake = Math.max(cam.shake, 2);
     F.n++;
   }
-  if (F.t >= 1.1) { SW.forge = null; showItem(t('sw_shell'), t('sw_shell_card'), 'sewerShellBack'); }
+  if (F.t >= 1.1) { SW.forge = null; showItem(t('sw_shell'), t('sw_shell_card'), 'sewerSkin'); }   // (the shirt's own picture: §27)
 }
 // MIREJAW's gift (game.js onBossDead): the skin he sheds, for Rivet's forge
 function swSkinDrop() {
@@ -435,61 +435,87 @@ function swShellTurn(p, fromX, src) {
   return true;
 }
 function swShellCut(d) { return swShellOn() && d >= 2 ? d - 1 : d; }
-// Where her back is in each cell she is drawn with, measured once off the cell
-// itself (the strips are many and keep growing; a table would go stale). One
-// small software canvas, read once per cell, never per frame and never the
-// screen's own canvas.
+// one small software canvas her cells are measured on, read once per cell, never per frame
 let SW_MEAS = null;
-function swBackOf(key, cell, cells) {
-  const id = key + ':' + cell;
+
+// ---- THE HIDE SHIRT ------------------------------------------------------------
+// Owner, 2026-11-29: "I don't like the backpack looking shield. Create a new ... shirt ... That is made
+// of the skin of the crocodile. Replace this one with a shirt shield that he can put on." What Rivet
+// makes of MIREJAW's skin is a SHIRT she wears over her body, not a dome on her back: the crocodile's
+// own hide is laid over her torso, cut to her silhouette frame by frame, so it follows every pose of
+// every strip (arms crossing it read as its sleeves), from a painted, seamless hide texture
+// (`hideShirtTex`, docs/ART_PROMPTS_GPT_HUM.md §26). Drawn ON her, never round her (no rim, no glow).
+const SW_SHIRT = { band: [0.47, 0.8], feather: 0.04, alpha: 0.92 };
+let SW_SHIRT_CV = null, SW_SHIRT_MASK = null;
+// where her torso is in a cell, as fractions of the cell's height: her silhouette's top and bottom,
+// measured once per cell (the same small canvas as her back)
+function swTorsoOf(key, im, sx, sw, sh) {
+  const id = 'torso:' + key + ':' + sx;
   const hit = SW.backCache[id];
   if (hit !== undefined) return hit;
-  const im = typeof MEDIA_RAW !== 'undefined' && MEDIA_RAW[key];
-  if (!(im && im.naturalWidth)) return null;
   if (!SW_MEAS) { const cv = document.createElement('canvas'); cv.width = cv.height = 64; SW_MEAS = cv.getContext('2d', { willReadFrequently: true }); }
-  const cw = im.naturalWidth / cells, ch = im.naturalHeight, N = 64;
-  SW_MEAS.clearRect(0, 0, N, N);
-  SW_MEAS.drawImage(im, cell * cw, 0, cw, ch, 0, 0, N, N);
+  const N = 64; SW_MEAS.clearRect(0, 0, N, N); SW_MEAS.drawImage(im, sx, 0, sw, sh, 0, 0, N, N);
   let d; try { d = SW_MEAS.getImageData(0, 0, N, N).data; } catch (e) { SW.backCache[id] = false; return false; }
-  const A = (x, y) => d[(y * N + x) * 4 + 3] > 70;
-  const red = (x, y) => { const o = (y * N + x) * 4; return d[o] > 110 && d[o] > d[o + 1] * 1.6 && d[o] > d[o + 2] * 1.6; };
   let top = N, bot = -1;
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (A(x, y)) { if (y < top) top = y; if (y > bot) bot = y; }
-  if (bot < 0) { SW.backCache[id] = false; return false; }
-  // the back: two fifths of the way up from her soles (the head is most of her)
-  const yT = Math.round(bot - (bot - top) * 0.40);
-  // the middle of her body on that row, then out to her back through anything
-  // that is her (a cape stops it: the shell sits over the cape, at the back)
-  let sum = 0, n = 0;
-  for (let y = yT - 2; y <= yT + 2; y++) for (let x = 0; x < N; x++) if (A(x, y) && !red(x, y)) { sum += x; n++; }
-  if (!n) { SW.backCache[id] = false; return false; }
-  let x = Math.round(sum / n), gap = 0, back = x;
-  for (; x >= 0; x--) {
-    if (A(x, yT) && !red(x, yT)) { back = x; gap = 0; } else if (++gap > 2) break;
-  }
-  const out = { ax: (back + 1.5) / N, ay: yT / N, s: (bot - top) / N };
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (d[(y * N + x) * 4 + 3] > 70) { if (y < top) top = y; if (y > bot) bot = y; }
+  const out = bot < 0 ? false : { top: top / N, bot: (bot + 1) / N };
   SW.backCache[id] = out;
   return out;
 }
-// in the transform her cell is drawn in (Player.draw), from the cell of the
-// frame before — a frame's lag nobody can see, and it lets the shell go BEHIND her
-function swShellOverlay(c2, pose) {
+function swShirtPattern(ctx, scale) {
+  // ONLY the crocodile's hide, painted as hide (owner, 2026-11-29, of a stand-in cut from the skin's
+  // picture: "This is absolutely not a crocodile skin ... like a cut scene from the crocodile instead
+  // of actually using its skin in a nice visual way"). Until `hideShirtTex` is in the media table and
+  // on disk, nothing is drawn: no stand-in.
+  if (!(typeof MEDIA_SRC !== 'undefined' && MEDIA_SRC.images && MEDIA_SRC.images.hideShirtTex)) return null;
+  mediaFetch('hideShirtTex');
+  const src = MEDIA_RAW.hideShirtTex;
+  if (!(src && src.naturalWidth)) return null;
+  const p = ctx.createPattern(src, 'repeat');
+  if (p && p.setTransform && typeof DOMMatrix !== 'undefined') p.setTransform(new DOMMatrix().scale(scale / src.naturalHeight));
+  return p;
+}
+// the shirt over one drawn cell: `im` cell (sx, 0, sw, sh) drawn at (dx, dy, dw, dh) in ctx's current space
+function swDressCell(ctx, key, im, sx, sw, sh, dx, dy, dw, dh) {
+  const T = swTorsoOf(key, im, sx, sw, sh);
+  if (!T) return false;
+  const W = Math.max(2, Math.ceil(dw)), H = Math.max(2, Math.ceil(dh));
+  if (!SW_SHIRT_CV) { SW_SHIRT_CV = document.createElement('canvas'); SW_SHIRT_MASK = document.createElement('canvas'); }
+  const o = SW_SHIRT_CV, m = SW_SHIRT_MASK;
+  if (o.width < W || o.height < H) { o.width = m.width = Math.max(o.width, W); o.height = m.height = Math.max(o.height, H); }
+  const ox = o.getContext('2d'), mx = m.getContext('2d');
+  const pat = swShirtPattern(mx, dh * 0.18);
+  if (!pat) return false;
+  const span = T.bot - T.top, y0 = (T.top + span * SW_SHIRT.band[0]) * H, y1 = (T.top + span * SW_SHIRT.band[1]) * H, f = SW_SHIRT.feather * H;
+  // the hide over the band of her body where the shirt is, its hem and collar soft
+  mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalCompositeOperation = 'source-over'; mx.globalAlpha = 1;
+  mx.clearRect(0, 0, m.width, m.height);
+  mx.fillStyle = pat; mx.fillRect(0, y0 - f, W, y1 - y0 + 2 * f);
+  const g = mx.createLinearGradient(0, y0 - f, 0, y1 + f);
+  const k = f / (y1 - y0 + 2 * f);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(Math.min(0.49, k * 2), 'rgba(0,0,0,1)');
+  g.addColorStop(Math.max(0.51, 1 - k * 2), 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  mx.globalCompositeOperation = 'destination-in'; mx.fillStyle = g; mx.fillRect(0, y0 - f, W, y1 - y0 + 2 * f);
+  // ...cut to her: only where she is
+  ox.setTransform(1, 0, 0, 1, 0, 0); ox.globalCompositeOperation = 'source-over'; ox.globalAlpha = 1;
+  ox.clearRect(0, 0, o.width, o.height);
+  ox.drawImage(im, sx, 0, sw, sh, 0, 0, W, H);
+  ox.globalCompositeOperation = 'source-in'; ox.drawImage(m, 0, 0, W, H, 0, 0, W, H);
+  ctx.save(); ctx.globalAlpha *= SW_SHIRT.alpha;
+  ctx.drawImage(o, 0, 0, W, H, dx, dy, dw, dh);
+  ctx.restore();
+  return true;
+}
+// in the game: over her body, in the transform her cell was drawn in (Player.draw)
+function swShirtOverlay(c2, pose) {
   if (!pose || !swShellOn()) return;
-  const b = swBackOf(pose.key, pose.f, pose.cells);
-  if (!b) return;
-  if (typeof mediaFetch === 'function') mediaFetch('sewerShellSide');
-  const im = typeof MEDIA_IMG !== 'undefined' && MEDIA_IMG.sewerShellSide;
+  const im = typeof MEDIA_RAW !== 'undefined' && MEDIA_RAW[pose.key];
   if (!(im && im.naturalWidth)) return;
-  const raw = MEDIA_RAW[pose.key];
-  const cw = raw.naturalWidth / pose.cells, chh = raw.naturalHeight, h = pose.height, dw = h * (cw / chh);
-  const px = -dw / 2 + b.ax * dw, py = -h + b.ay * h;
-  const sh = Math.max(18, b.s * h * 0.5), sw = sh * (im.naturalWidth / im.naturalHeight);
+  const cw = im.naturalWidth / pose.cells, ch = im.naturalHeight, h = pose.height, dw = h * (cw / ch);
   c2.save();
   c2.translate(pose.cx, pose.base);
   if (pose.flip) c2.scale(-1, 1);
-  // drawn BEHIND her (Player.draw calls this before her body): the dome stands
-  // out past her back, its top behind her shoulders, its straps hidden by her
-  c2.drawImage(im, px - sw * 0.62, py - sh * 0.62, sw, sh);
+  swDressCell(c2, pose.key, im, pose.f * cw, cw, ch, -dw / 2, -h, dw, h);
   c2.restore();
 }
 
@@ -502,17 +528,17 @@ TEXT_LAYERS.push({
     n_swsmith: 'Rivet',
     sw_hatch_rusted: 'The hatch is rusted shut.',
     sw_smith_1: 'Watch the channels. I am Rivet. I mend what the water eats.',
-    sw_smith_2: 'You are thin plate for what waits in the cistern. I could forge you a shell, if I had a hide to forge.',
+    sw_smith_2: 'You are thin plate for what waits in the cistern. I could make you a shirt of hide, if I had a hide to work.',
     sw_smith_3: 'The crocodile in the Mire sheds his skin. Bring it to me.',
-    sw_smith_remind: 'No skin, no shell. The crocodile is in the Mire.',
+    sw_smith_remind: 'No skin, no shirt. The crocodile is in the Mire.',
     sw_smith_craft: 'His skin! Hold still.',
     sw_smith_after: 'It slows you down. It also turns what comes from behind.',
-    sw_smith_wait: 'Rivet will not let you into the tunnel without a shell.',
+    sw_smith_wait: 'Rivet will not let you into the tunnel without a hide shirt.',
     sw_skin: "MIREJAW's Shed Skin", sw_skind: 'Take it to Rivet in the sewer.',
     i_mjSkin: "MIREJAW's Shed Skin", i_mjSkind: 'For Rivet the pipe-smith, in the sewer.',
-    sw_shell: 'Hide Shell', sw_shelld: 'Worn on your back: blows from behind are turned, heavy blows are lighter. You run slower.',
+    sw_shell: 'Hide Shirt', sw_shelld: 'Worn over your body: blows from behind are turned, heavy blows are lighter. You run slower.',
     sw_shell_card: 'Blows from behind are turned. You run slower. Wear it or take it off in Gear.',
-    sw_backslot: 'Back',
+    sw_backslot: 'Armour',
     pg_goal_sewer: 'Open the hatch in the relay gallery',
     pg_goal_smith: 'Take the skin to Rivet',
   },
@@ -520,17 +546,17 @@ TEXT_LAYERS.push({
     n_swsmith: 'ريفِت',
     sw_hatch_rusted: 'الفتحة مغلقة بالصدأ.',
     sw_smith_1: 'انتبهي للقنوات. أنا ريفِت. أصلح ما يأكله الماء.',
-    sw_smith_2: 'دروعك رقيقة لما ينتظرك في الخزان. أستطيع أن أصنع لك درعًا لو كان عندي جلد.',
+    sw_smith_2: 'دروعك رقيقة لما ينتظرك في الخزان. أستطيع أن أصنع لك قميصًا من الجلد لو كان عندي جلد.',
     sw_smith_3: 'تمساح المستنقع ينسلخ من جلده. أحضريه لي.',
-    sw_smith_remind: 'لا جلد، لا درع. التمساح في المستنقع.',
+    sw_smith_remind: 'لا جلد، لا قميص. التمساح في المستنقع.',
     sw_smith_craft: 'جلده! اثبتي.',
     sw_smith_after: 'يبطئك. ويصدّ ما يأتي من خلفك.',
-    sw_smith_wait: 'ريفِت لن يدعك تدخلين النفق بلا درع.',
+    sw_smith_wait: 'ريفِت لن يدعك تدخلين النفق بلا قميص الجلد.',
     sw_skin: 'جلد مايرجو المنسلخ', sw_skind: 'خذيه إلى ريفِت في المجاري.',
     i_mjSkin: 'جلد مايرجو المنسلخ', i_mjSkind: 'لريفِت صانع الأنابيب في المجاري.',
-    sw_shell: 'درع الجلد', sw_shelld: 'على ظهرك: يصدّ الضربات من الخلف ويخفف الثقيلة. تجرين أبطأ.',
+    sw_shell: 'قميص الجلد', sw_shelld: 'تلبسينه على جسدك: يصدّ الضربات من الخلف ويخفف الثقيلة. تجرين أبطأ.',
     sw_shell_card: 'يصدّ الضربات من الخلف. تجرين أبطأ. البسيه أو اخلعيه من العتاد.',
-    sw_backslot: 'الظهر',
+    sw_backslot: 'الدرع',
     pg_goal_sewer: 'افتحي الفتحة في رواق المرحّلات',
     pg_goal_smith: 'خذي الجلد إلى ريفِت',
   },
@@ -538,17 +564,17 @@ TEXT_LAYERS.push({
     n_swsmith: 'Rivet',
     sw_hatch_rusted: 'Kapak paslanıp kapanmış.',
     sw_smith_1: 'Kanallara dikkat. Ben Rivet. Suyun yediğini onarırım.',
-    sw_smith_2: 'Sarnıçta seni bekleyen için zırhın ince. Bir deri olsa sana bir kabuk döverdim.',
+    sw_smith_2: 'Sarnıçta seni bekleyen için zırhın ince. Bir deri olsa sana deriden bir gömlek yapardım.',
     sw_smith_3: 'Bataklıktaki timsah derisini döker. Onu bana getir.',
-    sw_smith_remind: 'Deri yoksa kabuk yok. Timsah bataklıkta.',
+    sw_smith_remind: 'Deri yoksa gömlek yok. Timsah bataklıkta.',
     sw_smith_craft: 'Derisi! Kımıldama.',
     sw_smith_after: 'Seni yavaşlatır. Arkadan geleni de savuşturur.',
-    sw_smith_wait: 'Rivet seni kabuksuz tünele sokmaz.',
+    sw_smith_wait: 'Rivet seni deri gömlek olmadan tünele sokmaz.',
     sw_skin: "MIREJAW'ın Dökülen Derisi", sw_skind: "Onu kanalizasyondaki Rivet'e götür.",
     i_mjSkin: "MIREJAW'ın Dökülen Derisi", i_mjSkind: 'Kanalizasyondaki boru ustası Rivet için.',
-    sw_shell: 'Deri Kabuk', sw_shelld: 'Sırtında: arkadan gelen darbeler savuşur, ağır darbeler hafifler. Daha yavaş koşarsın.',
+    sw_shell: 'Deri Gömlek', sw_shelld: 'Üstünde: arkadan gelen darbeler savuşur, ağır darbeler hafifler. Daha yavaş koşarsın.',
     sw_shell_card: 'Arkadan gelen darbeler savuşur. Daha yavaş koşarsın. Teçhizattan giy ya da çıkar.',
-    sw_backslot: 'Sırt',
+    sw_backslot: 'Gövde',
     pg_goal_sewer: 'Röle galerisindeki kapağı aç',
     pg_goal_smith: "Deriyi Rivet'e götür",
   },
@@ -556,17 +582,17 @@ TEXT_LAYERS.push({
     n_swsmith: '铆钉',
     sw_hatch_rusted: '舱盖锈死了。',
     sw_smith_1: '小心水渠。我是铆钉，修补被水啃坏的东西。',
-    sw_smith_2: '你这层薄甲挡不住蓄水池里等着你的东西。要是有张皮，我能给你锻一副壳。',
+    sw_smith_2: '你这层薄甲挡不住蓄水池里等着你的东西。要是有张皮，我能给你做一件皮甲衫。',
     sw_smith_3: '泥沼里的鳄鱼会蜕皮。把皮带来给我。',
-    sw_smith_remind: '没有皮，就没有壳。鳄鱼在泥沼里。',
+    sw_smith_remind: '没有皮，就没有甲衫。鳄鱼在泥沼里。',
     sw_smith_craft: '是它的皮！别动。',
     sw_smith_after: '它会让你变慢，但能挡住背后的攻击。',
-    sw_smith_wait: '铆钉不会让你不带壳进隧道。',
+    sw_smith_wait: '铆钉不会让你不穿皮甲衫进隧道。',
     sw_skin: 'MIREJAW蜕下的皮', sw_skind: '把它带给下水道里的铆钉。',
     i_mjSkin: 'MIREJAW蜕下的皮', i_mjSkind: '交给下水道里的管匠铆钉。',
-    sw_shell: '皮壳', sw_shelld: '背在身后：挡住背后的攻击，重击减轻。跑得更慢。',
+    sw_shell: '皮甲衫', sw_shelld: '穿在身上：挡住背后的攻击，重击减轻。跑得更慢。',
     sw_shell_card: '挡住背后的攻击。跑得更慢。在装备里穿上或卸下。',
-    sw_backslot: '背部',
+    sw_backslot: '护甲',
     pg_goal_sewer: '打开中继长廊里的舱盖',
     pg_goal_smith: '把皮带给铆钉',
   },
@@ -574,17 +600,17 @@ TEXT_LAYERS.push({
     n_swsmith: 'Заклёпка',
     sw_hatch_rusted: 'Люк заржавел намертво.',
     sw_smith_1: 'Осторожно, каналы. Я Заклёпка. Чиню то, что съедает вода.',
-    sw_smith_2: 'Твоя броня тонковата для того, что ждёт в цистерне. Я выковал бы тебе панцирь, будь у меня шкура.',
+    sw_smith_2: 'Твоя броня тонковата для того, что ждёт в цистерне. Я сшил бы тебе рубаху из шкуры, будь у меня шкура.',
     sw_smith_3: 'Крокодил в Трясине сбрасывает шкуру. Принеси её мне.',
-    sw_smith_remind: 'Нет шкуры, нет панциря. Крокодил в Трясине.',
+    sw_smith_remind: 'Нет шкуры, нет рубахи. Крокодил в Трясине.',
     sw_smith_craft: 'Его шкура! Не двигайся.',
-    sw_smith_after: 'Он замедляет. Зато отбивает удары сзади.',
-    sw_smith_wait: 'Заклёпка не пустит тебя в туннель без панциря.',
+    sw_smith_after: 'Она замедляет. Зато отбивает удары сзади.',
+    sw_smith_wait: 'Заклёпка не пустит тебя в туннель без рубахи из шкуры.',
     sw_skin: 'Сброшенная шкура MIREJAW', sw_skind: 'Отнеси её Заклёпке в канализацию.',
     i_mjSkin: 'Сброшенная шкура MIREJAW', i_mjSkind: 'Для Заклёпки, мастера труб, в канализации.',
-    sw_shell: 'Панцирь из шкуры', sw_shelld: 'На спине: отбивает удары сзади, тяжёлые удары слабее. Бегаешь медленнее.',
+    sw_shell: 'Рубаха из шкуры', sw_shelld: 'Надета на тебе: отбивает удары сзади, тяжёлые удары слабее. Бегаешь медленнее.',
     sw_shell_card: 'Отбивает удары сзади. Бегаешь медленнее. Надень или сними в снаряжении.',
-    sw_backslot: 'Спина',
+    sw_backslot: 'Броня',
     pg_goal_sewer: 'Открой люк в галерее реле',
     pg_goal_smith: 'Отнеси шкуру Заклёпке',
   },

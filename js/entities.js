@@ -4945,11 +4945,11 @@ class Player {
     // OUTSIDE the guard and draw either way.
     // (the cell that draws her this frame is remembered — whichever drawer it
     // came through, a stride or a swing — so a dash can leave HER behind it)
-    // the hide shell on her back goes behind her body (js/sewer.js)
-    if (typeof swShellOverlay === 'function') swShellOverlay(c, this._echoPose);
     HERO_ECHO.rec = true; HERO_ECHO.last = null;
     const _plate = this.drawRoboPlate(c, run);
     HERO_ECHO.rec = false; this._echoPose = HERO_ECHO.last;
+    // the hide shirt is worn ON her body, over this very cell (js/sewer.js)
+    if (_plate && typeof swShirtOverlay === 'function') swShirtOverlay(c, this._echoPose);
     if (!_plate) {
     if (hero && evo >= 2) {
       // crimson war-cloak flowing behind

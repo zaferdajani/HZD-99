@@ -249,3 +249,37 @@ The CRYSTAL SWORD of image 2 (a clear faceted crystal blade, a dark metal grip w
 repainted in the painted style of image 1, sized for her back: about three quarters of her height.
 Straight, vertical, tip up. Flat green background, no glow round it, no sparkles, nothing else.
 ```
+
+## THE HIDE SHIRT — MIREJAW's skin, worn (owner, 2026-11-29)
+
+"I don't like the backpack looking shield ... Shirt is better. That is made of the skin of the crocodile."
+Then, of a stand-in cut from the skin's own item picture: "This is absolutely not a crocodile skin. It is
+somewhat like a cut scene from the crocodile instead of actually using its skin in a nice visual way."
+The game lays a seamless hide texture over her body, cut to her silhouette in every frame
+(js/sewer.js `swDressCell`), so the TEXTURE is what makes the shirt. Attach MIREJAW's plate
+(`assets/source/swamp/` — his idle frame) as image 2 for the hide's real design.
+
+### 26. `hide_shirt_tex.png` (square, SEAMLESS)
+```
+A seamless, tileable texture of a crocodile's back hide, taken from the mechanical crocodile in image 2:
+rows of raised oblong armour scutes (osteoderms) in warm grey-taupe metal, each scute with a low
+ridge down its middle, darker leathery seams between the rows, small pebbled scales filling the gaps.
+Seen flat from straight above, even soft light from the upper left, no perspective, no shadow cast
+off the edge. NO purple lights, NO glow (the skin is shed and dead). The left edge must continue
+seamlessly into the right edge, and the top into the bottom. Fill the whole square, no background.
+```
+### 27. `hide_shirt.png` (square, flat green background)
+```
+A SHIRT made from the crocodile hide of image 2, for the small robot cat in image 1: a short
+sleeveless tunic of crocodile scutes stitched together with leather laces down the sides, a soft
+leather collar, the scute rows running across the chest like a real crocodile's back. Sized for her
+chibi body. Front three-quarter view, laid as an object, nobody wearing it. Painted in image 1's style.
+Flat green background, no glow, no outline, nothing else.
+```
+### 28. `mirejaw_skin.png` (square, flat green background)
+```
+The SHED SKIN of the crocodile in image 2: the whole sloughed hide lying flat and empty, the scute
+rows of the back, the pebbled flanks, a hollow outline of the four legs and the tail, slightly curled
+at the edges, dry and dull warm grey. NOT a piece of armour cut off the body, NOT a machine part: a
+real shed skin. No purple lights, no glow. Flat green background, nothing else.
+```

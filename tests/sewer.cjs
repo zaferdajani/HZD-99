@@ -9,7 +9,7 @@
 const { chromium } = require('playwright');
 const fails = [];
 const check = (name, ok, info) => { console.log('  ' + (ok ? 'ok   ' : 'FAIL ') + name + (info == null ? '' : '  ' + info)); if (!ok) fails.push(name); };
-console.log('── sewer — the hatch, the drop, Rivet, the skin and the shell');
+console.log('── sewer — the hatch, the drop, Rivet, the skin and the hide shirt');
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const p = await b.newPage({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' });
@@ -153,22 +153,23 @@ console.log('── sewer — the hatch, the drop, Rivet, the skin and the shell
     out.gearRow = !!row && row.installed;
     G.crestIdx = gearRows(G.save).findIndex(r => r.id === 'shell'); gearActivate(); out.gearOff = !G.save.flags.shellOn;
     G.crestIdx = gearRows(G.save).findIndex(r => r.id === 'shell'); gearActivate(); out.gearOn = !!G.save.flags.shellOn;
-    // ---- it is drawn, ON HER BACK, behind her ---------------------------------
-    mediaFetch('sewerShellSide', 1);
-    for (let i = 0; i < 60 && !(MEDIA_IMG.sewerShellSide && MEDIA_IMG.sewerShellSide.naturalWidth); i++) await new Promise(r => setTimeout(r, 50));
+    // ---- it is a SHIRT, worn ON her (owner, 2026-11-29: "I don't like the backpack looking shield ...
+    // Replace this one with a shirt shield that he can put on"): the old dome is never drawn; the hide is
+    // laid over her body AFTER it (js/sewer.js swShirtOverlay), from the painted hide texture alone —
+    // no stand-in cut from the skin's picture ("This is absolutely not a crocodile skin")
     const cv = document.createElement('canvas'); cv.width = 400; cv.height = 400; const cc = cv.getContext('2d');
     const order = []; const d0i = cc.drawImage.bind(cc);
-    cc.drawImage = function (im) { order.push(im === MEDIA_IMG.sewerShellSide ? 'shell' : 'x'); return d0i.apply(cc, arguments); };
+    const dome = [MEDIA_RAW.sewerShellSide, MEDIA_RAW.sewerShellBack, MEDIA_IMG.sewerShellSide, MEDIA_IMG.sewerShellBack].filter(Boolean);
+    cc.drawImage = function (im) { order.push(dome.includes(im) ? 'dome' : (typeof SW_SHIRT_CV !== 'undefined' && im === SW_SHIRT_CV) ? 'shirt' : 'x'); return d0i.apply(cc, arguments); };
     const sides = [];
+    const texOn = !!(MEDIA_SRC.images && MEDIA_SRC.images.hideShirtTex);
     for (const face of [1, -1]) {
       player.face = player.faceVis = face; player.vx = 0;
       player.draw(cc); order.length = 0;
       cc.setTransform(1, 0, 0, 1, 0, 0); cc.clearRect(0, 0, 400, 400);
       cc.translate(200 - (player.x + player.w / 2), 320 - (player.y + player.h));
       player.draw(cc);
-      const pose = player._echoPose, bb = pose && swBackOf(pose.key, pose.f, pose.cells);
-      // where the shell's middle sits against her middle, in her facing
-      if (bb) sides.push({ face, back: bb.ax < 0.5 === !pose.flip, first: order.indexOf('shell') >= 0 && order.indexOf('shell') < order.lastIndexOf('x') });
+      sides.push({ face, dome: order.includes('dome'), shirt: order.includes('shirt'), afterBody: order.lastIndexOf('shirt') > order.indexOf('x'), texOn });
     }
     out.sides = sides;
     // ---- the channels are water: in, and she is pulled out --------------------
@@ -218,7 +219,8 @@ G.rescue = null; player.cores = player.maxCores();
   check('a heavy blow from the front comes through one core lighter', R.front2 === 1, R.front2);
   check('taken off, it turns nothing and costs no speed', R.offBehind === 1);
   check('the gear screen lists it, takes it off and puts it back on', R.gearRow && R.gearOff && R.gearOn, R.gearOff + ' ' + R.gearOn);
-  check('it is drawn behind her body, on her BACK, whichever way she faces', R.sides.length === 2 && R.sides.every(s => s.back && s.first), JSON.stringify(R.sides));
+  check('it is a shirt worn ON her: the old dome is never drawn, whichever way she faces', R.sides.length === 2 && R.sides.every(s => !s.dome), JSON.stringify(R.sides));
+  check('   ...the hide is laid over her body when its painted texture is there, and nothing stands in for it before', R.sides.every(s => s.texOn ? (s.shirt && s.afterBody) : !s.shirt), JSON.stringify(R.sides));
   check('a channel is water: in it she is hurt and pulled out where she went in', R.water.hurt === 1 && R.water.rescue, JSON.stringify(R.water));
   check('every word in all five languages', R.missing.length === 0, R.missing.slice(0, 6).join(' '));
   check('no "free" in its words (the verb is purify)', !R.freeVerb);

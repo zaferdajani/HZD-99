@@ -5,7 +5,7 @@
 //   A  bare claws: nothing on her back, and never the old armed turnaround (its steel sword is not her
 //      sword: ledger, "wrong versions of the sword")
 //   B  each worn thing changes the portrait's pixels against the bare one — the crystal blade, two
-//      crossed, the joined blade, the venom on a blade, the Hide Shell, the Dash Jets
+//      crossed, the joined blade, the venom on a blade, the Dash Jets — and the Hide Shirt once its hide is painted
 //   C  each weapon is drawn with its own crystal art (blade_single for one and two, blade_joined)
 //   D  taking a thing off takes it off: the portrait goes back to the bare one exactly
 //   E  no page error
@@ -21,7 +21,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   await page.goto('http://127.0.0.1:' + PORT + '/index.html', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => typeof startGame === 'function', { timeout: 30000 });
   const R = await page.evaluate(async () => {
-    const KEYS = ['heroYawBare', 'heroYaw', 'bladeSingle', 'bladeJoined', 'jetpack', 'sewerShellSide'];
+    const KEYS = ['heroYawBare', 'heroYaw', 'bladeSingle', 'bladeJoined', 'jetpack'];
     for (const k of KEYS) mediaFetch(k, 1);
     for (let i = 0; i < 100 && !KEYS.every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth); i++) await new Promise(r => setTimeout(r, 100));
     const out = { missing: KEYS.filter(k => !(MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth)), shots: {}, art: {} };
@@ -61,6 +61,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
     out.diff = {};
     for (const n of ['single', 'dual', 'joined', 'shell', 'jets', 'bare2']) out.diff[n] = diff(out.shots[n], out.shots.bare);
     out.diff.venomVsSingle = diff(out.shots.venom, out.shots.single);
+    out.shirtTex = !!(MEDIA_SRC.images && MEDIA_SRC.images.hideShirtTex);
     out.diff.dualVsSingle = diff(out.shots.dual, out.shots.single);
     delete out.shots;
     return out;
@@ -73,7 +74,9 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('   ...two crossed blades change her again', R.diff.dual > MIN && R.diff.dualVsSingle > MIN, [R.diff.dual, R.diff.dualVsSingle]);
   check('   ...the joined blade changes her', R.diff.joined > MIN, R.diff.joined);
   check('   ...the venom shows on the blade', R.diff.venomVsSingle > 8, R.diff.venomVsSingle);
-  check('   ...the Hide Shell on her back changes her', R.diff.shell > MIN, R.diff.shell);
+  // (the Hide Shirt: worn ON her from its painted hide texture alone — until that lands nothing is drawn,
+  //  and the rejected dome never is: tests/sewer.cjs)
+  check('   ...the Hide Shirt changes her once its hide is painted, and nothing stands in for it before', R.shirtTex ? R.diff.shell > MIN : R.diff.shell === 0, { tex: R.shirtTex, diff: R.diff.shell });
   check('   ...the Dash Jets on her back change her', R.diff.jets > MIN, R.diff.jets);
   check('C  each weapon is drawn with its own crystal art',
     R.art.single.includes('bladeSingle') && R.art.dual.includes('bladeSingle') && R.art.joined.includes('bladeJoined') && !R.art.joined.includes('bladeSingle'), { single: R.art.single, dual: R.art.dual, joined: R.art.joined });
