@@ -44,19 +44,19 @@ i18n.js. Add your files to `source-files.json` (after `charmenu`). Robot world o
 | thing | id |
 |---|---|
 | zone | `F` (`z_F`: "The Hum") |
-| rooms | `F1` overhang road (arrival) · `F2` comb gallery (WICK's cell, a pod) · `F3` WAXWARD's hall · `F4` nectar channels · `F5` swarm hall (DRONEMASS) · `F6` jelly gallery (hidden: behind a hollow wall, a pod) · `GF1`/`GF1T`/`GF1D` SMOKER's network (a `GROTTOES` row, lair `F7`, flag `bossHushqueen`) · `F7` the queen's chamber |
+| rooms | `F1` overhang road (arrival) · `F2` comb gallery (WICK's cell, a pod) · `F3` WAXWARD's hall · `F4` nectar channels · `F5` web hall (WIDOWLOOM) · `F6` jelly gallery (hidden: behind a hollow wall, a pod) · `GF1`/`GF1T`/`GF1D` SMOKER's network (a `GROTTOES` row, lair `F7`, flag `bossVenomspire`) · `F7` VENOMSPIRE's chamber |
 | enemy kinds | `worker` (honeybee, flies in threes) · `lancer` (wasp, sting-dive, stuck after a miss) · `grub` (larva, floor cell, spits sticking wax) · `nurse` (mends others, keeps away) |
-| boss kinds | `waxward` (F3) · `dronemass` (F5) · `hushqueen` (F7) — `Boss` kinds, flags `bossWaxward` `bossDronemass` `bossHushqueen` |
+| boss kinds | `waxward` (F3) · `widowloom` (F5) · `venomspire` (F7) — `Boss` kinds, flags `bossWaxward` `bossWidowloom` `bossVenomspire` |
 | the agent | SMOKER, in `GF1D`: an `AGENT_ART`/duel row like the others; purified → `sageTame_GF1D` |
 | statics | `['nectar', tx, ty, 'v1'|'v2'|'v3']` — vats in F4, F6, GF1T · `['npc', tx, ty, 'wick']` WICK in F2 (sealed in wax until struck) · `['seal', tx, ty]` the two-seal door to GF1 |
-| flags | `wickWoke` · `humSeal1` (WAXWARD) `humSeal2` (DRONEMASS) · `carrierNote` (SMOKER's fragment) · `stinger` (HUSHQUEEN's drop) · `nectar_v1/v2/v3` · `venomMade` `venomOn` |
+| flags | `wickWoke` · `humSeal1` (WAXWARD) `humSeal2` (WIDOWLOOM) · `carrierNote` (SMOKER's fragment) · `stinger` (VENOMSPIRE's drop) · `nectar_v1/v2/v3` · `venomMade` `venomOn` |
 
 ## The way through (the order that tests/story-order.cjs must hold)
 
 the ring into F1 (wakes when the kingdom before it is done) → F2: strike WICK's wax cell, he wakes
-(`wickWoke`) and keeps the hive's shop → F3 WAXWARD (`humSeal1`) → F4 → F5 DRONEMASS (`humSeal2`)
+(`wickWoke`) and keeps the hive's shop → F3 WAXWARD (`humSeal1`) → F4 → F5 WIDOWLOOM (`humSeal2`)
 → both seals open the door to GF1 → GF1T (a trial and vat v3) → GF1D SMOKER (`carrierNote`: the
-map shows the hidden rooms, F6 among them) → F7 HUSHQUEEN (`bossHushqueen`, she drops the
+map shows the hidden rooms, F6 among them) → F7 VENOMSPIRE (`bossVenomspire`, he drops the
 `stinger`, a life for the sage) → THE VENOM FORGE: WICK distils it from the stinger and three
 royal nectars (v1, v2, v3) → `venomMade`, `venomOn` → the way on (the Underleaf is not built:
 F7's far ring stays dormant, a short card says so).
@@ -66,8 +66,8 @@ F7's far ring stays dormant, a short card says so).
 | builder | owns (new files) | shared edits allowed |
 |---|---|---|
 | **WORLD** (helper) | `js/hum-world.js`: the rooms (added to `ROOMS`), the `GROTTOES` row, zone-F rows in every `ZONE_*` table, the map cells, the stand-in LOOK of the zone drawn in code (comb backdrop, wax-and-stone ground plate, hanging comb decks only where they are the way up), the music (an existing track until the hive's own), the door in and its gating | `js/world.js` / `js/game.js` / `js/entities.js` only to register zone F where a table needs it; the gate that leads in |
-| **BOSSES** (helper) | `js/hum-bosses.js` (+ one file each if large): WAXWARD, DRONEMASS, HUSHQUEEN — fights, code-drawn stand-in bodies (plated insect rigs posed by code), their recorded CC0 sounds, `bossScrap`, the stinger drop | `BSTAT`/boss tables in entities.js; `tests/boss-ladder.cjs` rows |
-| **FOES** (helper) | `js/hum-foes.js`: worker, lancer, grub, nurse — and SMOKER's duel row and code-drawn plates | the Enemy kind tables; `AGENT_ART` |
+| **BOSSES** (helper) | `js/hum-bosses.js`, `js/widowloom.js`, `js/venomspire.js`: WAXWARD, WIDOWLOOM, VENOMSPIRE — fights, code-drawn stand-in bodies (plated insect rigs posed by code), their recorded CC0 sounds, `bossScrap`, the stinger drop | `BSTAT`/boss tables in entities.js; `tests/boss-ladder.cjs` rows |
+| **FOES** (helper) | `js/hum-foes.js`, `js/smoker.js`: worker, lancer, grub, nurse, dangler, spiderling — and SMOKER's duel row and code-drawn plates | the Enemy kind tables; `AGENT_ART` |
 | **ROAD** (main session) | `js/venom.js` (the venom on the blade), `js/hum-road.js` (WICK, the seals, the nectar, the forge, the carrier note's map, the order), WICK's stand-in drawing | `js/gear.js` (the Venom row), `js/charmenu.js` |
 
 ## Rules every builder checks before saying done (CLAUDE.md ledger)
