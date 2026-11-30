@@ -58,30 +58,54 @@ const HSP = Object.freeze({
   huntsman: { roofV: 270, run: [0.45, 0.9], stop: [0.5, 1.1], over: 30, poise: 0.5, lock: 0.3, g: 2200, sprawl: 0.8,
     dash: 0.65, dashV: 330, climb: 11 * 32, cd: [1.1, 1.9], arm: 0.55, armRun: 0.7 },
 });
-// what each body is, in its own units (x forward from the body's centre, y down; `u` units are the
-// body box's height): the two plates [x, y, rx, ry], the four hips (on the cephalothorax), each
-// leg's foot in stance (x from the centre), the body centre's height over the ground, its stride,
-// how high a foot lifts, each leg's thickness, how high its knees arch (leg length / reach)
+// WHAT EACH BODY IS (owner, 2026-11-30, of the first stand-ins: "Widow looks like an ant !!!!").
+// An ant is three beads on a thin waist with its legs under it; a spider is not. A spider is a
+// SMALL front body (the cephalothorax) joined straight to a BIG round abdomen, with no waist to
+// see, and EIGHT long legs that all leave the front body, each FEMUR rising steeply to a knee
+// that stands HIGH over the body, the tibia and metatarsus coming back down to a foot far out in
+// front of or behind it, so the body is slung low between them. Matched to each kind's generated
+// picture (assets/source/logbook/<kind>/approve_plate_0.webp): the colours, the bands, the
+// proportions — the jumper stocky with its great front eyes, the huntsman flat with its legs flung
+// wide, the orb-weaver's abdomen a huge banded globe over a small head.
+//
+// In body units (`u` units are the body box's height; x forward from the body's centre, y down):
+// the two plates [x, y, rx, ry] (the abdomen also its tilt, its tail lifted), the four hips (x, on
+// the cephalothorax's underside), each leg's foot in stance (x), how high each knee stands over its
+// hip and where along the leg (kx), the body centre's height over the ground, its stride, how high a
+// foot lifts, each femur's thickness.
 const HSP_BODY = {
-  jumper: { u: 22, ceph: [5, -4.4, 8.4, 6.6], abd: [-9.5, -4.8, 7.6, 6.2], hips: [8, 5.6, 3.2, 0.8], rest: [25, 12, -8, -21],
-    hc: 8.5, stride: 11, lift: 5, legW: [2.7, 2.0, 1.9, 2.2], arch: 1.38, palpW: 1.6 },
-  trapdoor: { u: 22, ceph: [5, -4.2, 8.2, 6.0], abd: [-10.5, -4.6, 10, 8.0], hips: [7.6, 5.2, 2.4, -0.4], rest: [25, 12, -8.5, -22],
-    hc: 8.5, stride: 10, lift: 4, legW: [2.9, 2.5, 2.4, 2.6], arch: 1.34, palpW: 1.9 },
-  huntsman: { u: 22, ceph: [4.5, -2.4, 8.4, 4.4], abd: [-9.5, -2.2, 9.2, 5.0], hips: [7, 4, 1, -2], rest: [36, 15, -11, -32],
-    hc: 6, stride: 16, lift: 5, legW: [2.0, 1.8, 1.8, 1.9], arch: 1.24, palpW: 1.3 },
-  orbweaver: { u: 20, ceph: [6, -3.6, 6.4, 5.2], abd: [-9.5, -8.6, 11.4, 10.4], hips: [7, 4.5, 2, -0.5], rest: [29, 12, -8, -23],
-    hc: 9.5, stride: 13, lift: 6, legW: [1.9, 1.6, 1.5, 1.8], arch: 1.5, palpW: 1.2 },
-  // the two the hive already had, drawn by the same painter (their own pose, js/hum-foes.js)
-  dangler: {}, spiderling: {},
+  dangler: { u: 26, ceph: [6.5, -2.4, 5.8, 4.4], abd: [-8.5, -8.5, 11.2, 10, -0.25], hips: [9, 7, 4.8, 2.6], rest: [27, 13, -10, -27],
+    knee: [22, 21, 21, 22], kx: [0.36, 0.3, 0.28, 0.34], hc: 10, stride: 12, lift: 6, legW: [2.5, 2.2, 2.2, 2.4], palpW: 1.5 },
+  spiderling: { u: 22, ceph: [5.5, -2.6, 6.2, 4.8], abd: [-8, -6.8, 9.6, 8.2, -0.15], hips: [8, 6, 4, 2], rest: [21, 10, -8, -21],
+    knee: [18, 17, 17, 18], kx: [0.36, 0.3, 0.28, 0.34], hc: 8.5, stride: 10, lift: 5, legW: [2.7, 2.4, 2.4, 2.6], palpW: 1.7 },
+  jumper: { u: 22, ceph: [5.5, -4.2, 8.6, 6.8], abd: [-9.5, -5.2, 9.8, 8.4, -0.1], hips: [8.5, 6.5, 4, 1.5], rest: [20, 10, -8, -20],
+    knee: [16, 15, 15, 16], kx: [0.36, 0.3, 0.28, 0.34], hc: 8.5, stride: 10, lift: 5, legW: [3.4, 2.9, 2.9, 3.2], palpW: 2.2 },
+  trapdoor: { u: 22, ceph: [5.5, -3.4, 7, 5.4], abd: [-10, -5.6, 11.4, 8.8, -0.12], hips: [8, 6, 3.5, 1], rest: [23, 11, -9, -23],
+    knee: [14, 13, 13, 14], kx: [0.36, 0.3, 0.28, 0.34], hc: 8.5, stride: 10, lift: 4, legW: [3.5, 3.1, 3.1, 3.3], palpW: 2.2 },
+  orbweaver: { u: 20, ceph: [6, -1.8, 5.6, 4.2], abd: [-7.5, -9.5, 11, 10.5, -0.35], hips: [8, 6, 4, 2], rest: [25, 11, -9, -24],
+    knee: [19, 17, 17, 19], kx: [0.36, 0.3, 0.28, 0.34], hc: 9.5, stride: 12, lift: 6, legW: [2.1, 1.9, 1.9, 2.0], palpW: 1.3 },
+  huntsman: { u: 22, ceph: [5, -1.6, 8.2, 3.9], abd: [-9.5, -2, 9.6, 4.6, -0.05], hips: [7.5, 5.5, 3, 0.5], rest: [36, 15, -12, -34],
+    knee: [12, 11, 11, 12], kx: [0.42, 0.36, 0.34, 0.42], hc: 5.5, stride: 15, lift: 5, legW: [2.4, 2.2, 2.2, 2.3], palpW: 1.4 },
 };
-// the colours (pigment, not light): carapace, its lit top, its shade, abdomen, its pattern, legs, leg bands
+// THE COLOURS, off the pictures (pigment, not light): the plate, its lit top, its shade; the banding
+// laid over it (bone-cream on the gunmetal ones); the seams between the plates (the Hum's violet);
+// each leg segment's colour (femur, tibia, metatarsus) and the bronze of the ball joints; the lenses.
+// Per kind: how the abdomen is striped (`bands`, `wide`) or armoured over its top (`saddle`: the
+// cream plates the dangler and spiderling wear), whether the head wears a pale brow plate, whether
+// the legs are two-tone armour (`face`: the cream face on a dark plate).
 const HSP_PAL = {
-  jumper: { ceph: '#1f1c19', hi: '#4f463b', dk: '#0a0807', abd: '#1c1815', pat: '#7d7465', leg: '#1d1916', band: '#463f34', hair: 0, palp: '#6d6558' },
-  trapdoor: { ceph: '#21170f', hi: '#544132', dk: '#0a0604', abd: '#1e140d', pat: '#2c1f16', leg: '#1e150e', band: null, hair: 1, gloss: 1, palp: '#2e2119' },
-  huntsman: { ceph: '#43352a', hi: '#6e5a44', dk: '#1a130c', abd: '#3f3123', pat: '#261c13', leg: '#3a2d20', band: '#211810', hair: 1, palp: '#5e4a33' },
-  orbweaver: { ceph: '#3f3022', hi: '#6a5640', dk: '#160f08', abd: '#4e3d28', pat: '#2a1e12', dots: '#9c917c', leg: '#33281b', band: '#5a4a34', hair: 0, palp: '#5a4530' },
-  dangler: { ceph: '#34313b', hi: '#6c6a7e', dk: '#141218', abd: '#2a2830', pat: '#7a2626', leg: '#26232c', band: null, hair: 0, gloss: 1, palp: '#34313b' },
-  spiderling: { ceph: '#35302a', hi: '#615749', dk: '#141210', abd: '#312b25', pat: '#4f321e', leg: '#221e19', band: '#3a342b', hair: 0, palp: '#4a4238' },
+  dangler: { plate: '#36343c', hi: '#8a8698', dk: '#0e0d12', band: '#d6caae', seam: '#9a55ff', legs: ['#34323a', '#34323a', '#27252c'], face: '#d4c8aa', joint: '#8c6b45',
+    lens: '#8f45ff', saddle: [0.42, -0.18], brow: 1, fang: '#d6caae', gloss: 1 },
+  spiderling: { plate: '#38363e', hi: '#8a8698', dk: '#0e0d12', band: '#d8cbab', seam: '#9a55ff', legs: ['#36343b', '#36343b', '#28262d'], face: '#d6c9aa', joint: '#8c6b45',
+    lens: '#9a52ff', saddle: [0.3, -0.3], brow: 1, fang: '#d8cbab', gloss: 1 },
+  jumper: { plate: '#1d1c20', hi: '#5c5866', dk: '#08080a', band: '#d9d1bd', seam: '#8a4dff', legs: ['#d4ccb6', '#222126', '#cfc6af'], joint: '#7d6143',
+    lens: '#7a2fe0', bands: [0.38, -0.32], wide: 1, fur: 1, fang: '#3a3540' },
+  trapdoor: { plate: '#4b3a2d', hi: '#9a7c5e', dk: '#150e09', band: null, seam: '#8a4dff', legs: ['#4f3d2f', '#5a4635', '#3a2c21'], joint: '#a17a4c',
+    lens: '#8f45ff', plates: 1, fang: '#2a1d14', gloss: 1 },
+  orbweaver: { plate: '#232226', hi: '#6a6672', dk: '#09090b', band: '#dccfae', seam: '#9a55ff', legs: ['#d6caa9', '#262529', '#cfc2a1'], joint: '#8c6b45',
+    lens: '#9a52ff', bands: [0.55, 0.0, -0.55], wide: 1, brow: 1, fang: '#d6caa9', gloss: 1 },
+  huntsman: { plate: '#5f5244', hi: '#a8967c', dk: '#211a13', band: '#3a3027', seam: '#8a4dff', legs: ['#7a6a57', '#5c4f41', '#3b3229'], joint: '#a07b4e',
+    lens: '#8f45ff', mottle: 1, fang: '#2d241b' },
 };
 const HSP_TELLS = { coil: 1, lift: 1, pluck: 1, poise: 1, crouch: 1, windprep: 1 };
 function hspIs(e) { return !!e && !!HSP_KINDS[e.kind]; }
@@ -529,17 +553,21 @@ const HSP_INIT = {
 // timer). A spider seen from the side, on the floor or upside down under the roof.
 // ===========================================================================
 function hspTellK(e) {
-  const T = { coil: HSP.jumper.coil, lift: HSP.trapdoor.lift, pluck: HSP.orb.pluck, poise: HSP.huntsman.poise, crouch: HUM.spider.crouch }[e.hs];
+  const T = { coil: HSP.jumper.coil, lift: HSP.trapdoor.lift, pluck: HSP.orb.pluck, poise: HSP.huntsman.poise, crouch: HUM.spider.crouch, windprep: HUM.dangler.wind }[e.hs];
   return T ? clamp(e.hAge / T, 0, 1) : 0;
 }
-// a body's leg lengths, from how far each foot must reach (so a foot in stance is always ON the ground)
+// a body's leg lengths, from its standing pose: the femur from the hip up to a knee that stands
+// HIGH over it, the lower leg from the knee down to the foot in stance — so a foot in stance is
+// always ON the ground and the knee is where a spider's knee is
+const HSP_HIPY = 1.2;
 const HSP_LEGS = {};
 function hspLegs(kind) {
   if (HSP_LEGS[kind]) return HSP_LEGS[kind];
   const B = HSP_BODY[kind], out = [];
   for (let j = 0; j < 4; j++) {
-    const reach = Math.hypot(Math.abs(B.rest[j] - B.hips[j]) + B.stride * 0.6, B.hc + 1.5) * B.arch;
-    out.push({ a: reach * 0.47, b: reach * 0.53 });
+    const hx = B.hips[j], hy = HSP_HIPY, fx = B.rest[j], fy = B.hc;
+    const kx = hx + (fx - hx) * B.kx[j], ky = hy - B.knee[j];
+    out.push({ a: Math.hypot(kx - hx, ky - hy), b: Math.hypot(fx - kx, fy - ky) });
   }
   return (HSP_LEGS[kind] = out);
 }
@@ -548,19 +576,23 @@ function hspSidePose(e) {
   const tell = hspTellK(e);
   const down = !!e.disabled || e.hs === 'flipped';
   const inHole = kind === 'trapdoor' && (hspTrapHidden(e) || e.hs === 'lift' || (e.disabled && e.inHole));
+  // the dangler on its thread: hung from its spinnerets, tipped with the swing, legs spread
+  const hung = kind === 'dangler' && e.threaded && !e.disabled;
   // 1 upright on the floor .. -1 upside down under the roof (it turns over through 0 as it drops)
   let fl = e.flip == null ? 1 : e.flip;
   if (down) fl = 1;
   const inv = fl < 0;
-  const air = !down && !inv && !e.on && !inHole && (e.hs === 'leap' || e.hs === 'drop' || e.hs === 'fall' || e.hs === 'spring' || e.hs === 'pounce');
+  const air = !hung && !down && !inv && !e.on && !inHole && /^(leap|drop|fall|spring|pounce)$/.test(e.hs);
   const coil = e.hs === 'coil' || e.hs === 'crouch' ? tell : 0;
-  const splay = e.hs === 'land' || e.hs === 'sprawl' || e.hs === 'recover' ? 1 - clamp(e.hAge / (HSP.jumper.land), 0, 1) * 0.6 : 0;
+  const splay = /^(land|sprawl|recover)$/.test(e.hs) ? 1 - clamp(e.hAge / (HSP.jumper.land), 0, 1) * 0.6 : 0;
   const pose = e.hs === 'poise' ? tell : 0;
+  const wind = hung ? (e.hs === 'windprep' ? tell : e.hs === 'swing' ? 1 : 0) : 0;
   // the surface line under (or over) it, and the body centre on it
   const feetY = e.y + e.h, roofY = e.y;
   let cy = inv ? roofY + B.hc * s : feetY - B.hc * s;
   cy += coil * 3.2 * s + splay * 2.6 * s;
   if (inv) cy += pose * 3 * s;
+  if (hung) cy = e.y + e.h * 0.55;
   let sink = 0;
   if (kind === 'trapdoor') {
     if (hspTrapHidden(e)) sink = 1;
@@ -571,56 +603,65 @@ function hspSidePose(e) {
   }
   if (down && !(kind === 'trapdoor' && e.inHole)) cy = feetY - B.abd[3] * 0.8 * s;
   const fy = down ? -1 : (inv ? -1 : 1) * Math.max(0.15, Math.abs(fl));
-  // body-local -> world: x forward along the facing, y down (mirrored upside down / on its back)
-  const R = (lx, ly) => [cx + f * lx * s, cy + ly * fy * s];
-  const ceph = R(B.ceph[0], B.ceph[1]), abd = R(B.abd[0], B.abd[1]);
-  // the abdomen: heavy ones hang a little; the jumper's lifts as it coils
+  // hung, the body tips so its back faces the anchor (nose-down, in its own facing)
+  const rot = hung ? -(e.th || 0) * f * 0.8 : 0;
+  // body-local -> world: x forward along the facing, y down (mirrored upside down / on its back), turned by rot
+  const cr = Math.cos(rot), sr = Math.sin(rot);
+  const R = (lx, ly) => { const X = f * lx * s, Y = ly * fy * s; return [cx + X * cr - Y * sr, cy + X * sr + Y * cr]; };
+  const ceph = R(B.ceph[0], B.ceph[1]);
+  // the abdomen: the jumper's lifts as it coils
   const abdLift = kind === 'jumper' ? -coil * 2 : 0;
-  abd[1] += abdLift * s * fy;
+  const abd = R(B.abd[0], B.abd[1] + abdLift);
   const legs = [];
   const gd = (e.walkD || 0) / (2 * B.stride * s);
   const surf = (x) => inv ? hspRoofAt(x) : hspGroundY(x, feetY);
+  // how far along the body's own DOWN a point is (so a knee is chosen away from the surface it walks)
+  const downOf = (x, y) => ((x - cx) * -sr + (y - cy) * cr) * (fy < 0 ? -1 : 1);
   for (let i = 0; i < 8; i++) {
     const near = i < 4, j = i % 4;
-    const hip = R(B.hips[j], near ? 1.2 : -0.6);
+    const hip = R(B.hips[j], HSP_HIPY + (near ? 0.4 : -0.8));
     let foot;
     if (down) {                                       // on its back: legs curled in over the belly
       const wig = e.hs === 'flipped' ? Math.sin((e.anim || 0) * 18 + i) * 2.5 : 0;
       foot = R(B.hips[j] * 0.5 + B.rest[j] * 0.12, 1.5 + (j % 2) * 1.2 + wig * 0.5);
+    } else if (hung) {                                // spread round it, the front pair reaching (and lifting in the pull-back)
+      foot = R(B.rest[j] * 0.95 + (j < 2 ? wind * 6 : 0), B.hc * 1.15 + (j < 2 ? -wind * 18 : 0) + Math.sin((e.anim || 0) * 2 + i) * 1.2 + (near ? 0 : -3));
     } else if (inHole && sink > 0.3) {                // in its burrow: legs folded under it, the forelegs at the rim
       if (j < 2 && e.hs === 'lift') foot = [e.holeX + f * (14 + j * 5 + tell * 8) * s, e.gy - 1];
       else if (j === 0 && hspTrapHidden(e)) foot = [e.holeX + f * 9 * s, e.gy + 1];
       else foot = R(B.rest[j] * 0.6, B.hc * 0.8);
     } else if (air) {                                 // in the air: the front pair reach ahead, the rest trail
-      foot = j < 2 ? R(B.rest[j] * 1.15 + 4, 1 + j * 2) : R(B.rest[j] * 1.15, B.hc * 0.7 + j);
-      if (e.hs === 'drop' || e.hs === 'fall') foot = R(B.rest[j] * 1.25, B.hc * 0.9);
+      foot = j < 2 ? R(B.rest[j] * 1.05 + 4, B.hc * 0.3 + j * 2) : R(B.rest[j] * 1.05, B.hc * 0.8 + j);
+      if (e.hs === 'drop' || e.hs === 'fall') foot = R(B.rest[j] * 1.1, B.hc * 0.95);
     } else {
       // the gait: (L1 R2 L3 R4) and (R1 L2 R3 L4) half a cycle apart; duty 0.6
       const off = ((j + (near ? 0 : 1)) % 2) * 0.5, ph = ((gd + off) % 1 + 1) % 1;
       let dx, lift = 0;
       if (ph < 0.6) dx = B.stride * (0.5 - ph / 0.6);
       else { const v = (ph - 0.6) / 0.4; dx = -B.stride / 2 + B.stride * v; lift = Math.sin(Math.PI * v) * B.lift; }
-      let fxl = (B.rest[j] + dx) * (1 + splay * 0.22 + pose * 0.25) + (near ? 0 : 1.5);
-      if (coil && j === 0) foot = R(B.rest[j] * 0.75, -9 - 6 * coil);                      // the front pair raised
+      const fxl = (B.rest[j] + dx) * (1 + splay * 0.16 + pose * 0.18) + (near ? 0 : 1.5);
+      if (coil && j === 0) foot = R(B.rest[j] * 0.8, -B.knee[0] * 0.5 - 5 * coil);           // the front pair raised
       else if (coil && j === 1) foot = R(B.rest[j] * 1.05, B.hc * (1 - coil * 0.15));
       if (!foot) { const fx = cx + f * fxl * s; foot = [fx, surf(fx) + (inv ? 1 : -1) * lift * s]; }
     }
     const fold = down ? 0.55 : 1, a = LL[j].a * s * fold, b = LL[j].b * s * fold;   // (curled on its back, the legs fold toward us: shorter)
     const k1 = humIK(hip[0], hip[1], foot[0], foot[1], a, b, true), k2 = humIK(hip[0], hip[1], foot[0], foot[1], a, b, false);
-    // the knees stand away from the surface (above the body on the floor, below it on the roof);
-    // on its back they fold out to the side
-    // (on its back they fold in, tight over the belly: the knee nearer the body)
-    const kk = down ? (Math.hypot(k1[0] - cx, k1[1] - cy) < Math.hypot(k2[0] - cx, k2[1] - cy) ? k1 : k2) : ((k1[1] < k2[1]) !== inv ? k1 : k2);
+    // the knees stand away from the surface (high over the body on the floor, below it on the roof; hung,
+    // up toward the thread); on its back they fold in, tight over the belly: the knee nearer the body
+    const kk = down ? (Math.hypot(k1[0] - cx, k1[1] - cy) < Math.hypot(k2[0] - cx, k2[1] - cy) ? k1 : k2)
+      : (downOf(k1[0], k1[1]) < downOf(k2[0], k2[1]) ? k1 : k2);
     legs.push({ near, j, hip, knee: [kk[0], kk[1]], foot: [kk[2], kk[3]] });
   }
-  const fangHot = e.hs === 'coil' ? tell : e.hs === 'leap' ? 1 : e.hs === 'lift' ? tell : e.hs === 'burst' ? 1 : e.hs === 'poise' ? tell : e.hs === 'drop' ? 1 : e.hs === 'crouch' ? tell : 0;
-  const legHot = e.hs === 'coil' ? tell : e.hs === 'lift' ? tell : e.hs === 'poise' ? tell * 0.6 : 0;
-  const eye = R(B.ceph[0] + B.ceph[2] * 0.72, B.ceph[1] - B.ceph[3] * 0.25);
+  const fangHot = /^(leap|burst|drop|swing|pounce)$/.test(e.hs) ? 1 : /^(coil|lift|poise|crouch|windprep)$/.test(e.hs) ? tell : 0;
+  const legHot = e.hs === 'coil' ? tell : e.hs === 'lift' ? tell : e.hs === 'poise' ? tell * 0.6 : e.hs === 'windprep' ? tell * 0.8 : e.hs === 'crouch' ? tell * 0.6 : 0;
+  const eye = R(B.ceph[0] + B.ceph[2] * 0.7, B.ceph[1] - B.ceph[3] * 0.35);
   const P = {
-    kind, f, s, fy, inv, down, air, ceph, cephR: [B.ceph[2] * s, B.ceph[3] * s], abd, abdR: [B.abd[2] * s, B.abd[3] * s],
-    rot: 0, eye, fang: R(B.ceph[0] + B.ceph[2] * 0.82, B.ceph[1] + B.ceph[3] * 0.7), legs, tell, fangHot, legHot, palpW: B.palpW * s,
-    sink, hole: kind === 'trapdoor' ? { x: e.holeX, y: e.gy, lid: hspLidAngle(e), side: -f } : null,
+    kind, f, s, fy, inv, down, air, hung, rot, ceph, cephR: [B.ceph[2] * s, B.ceph[3] * s], abd, abdR: [B.abd[2] * s, B.abd[3] * s], abdTilt: B.abd[4] || 0,
+    eye, fang: R(B.ceph[0] + B.ceph[2] * 0.8, B.ceph[1] + B.ceph[3] * 0.85), legs, tell, fangHot, legHot, palpW: B.palpW * s,
+    spinHot: 0, sink, hole: kind === 'trapdoor' ? { x: e.holeX, y: e.gy, lid: hspLidAngle(e), side: -f } : null,
     line: kind === 'jumper' && e.hs === 'leap' && e.leapFrom ? { x: e.leapFrom.x, y: e.leapFrom.y, bx: abd[0], by: abd[1] } : null,
+    thread: kind === 'dangler' ? (hung && e._placed ? { ax: e.ax, ay: e.ay, bx: abd[0], by: abd[1] - B.abd[3] * 0.6 * s }
+      : !e.threaded && e.stub && !e.disabled ? { ax: e.ax, ay: e.ay, bx: e.ax + Math.sin((e.anim || 0) * 2) * 4, by: e.ay + e.stub, loose: 1 } : null) : null,
     anim: e.anim || 0,
   };
   return P;
@@ -672,165 +713,199 @@ function hspSeg(c, a, b, wa, wb) {
   const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
   c.beginPath();
   c.moveTo(a[0] + nx * wa, a[1] + ny * wa); c.lineTo(b[0] + nx * wb, b[1] + ny * wb);
-  c.arc(b[0], b[1], wb, Math.atan2(ny, nx), Math.atan2(ny, nx) + Math.PI, false);
+  c.arc(b[0], b[1], wb, Math.atan2(ny, nx), Math.atan2(ny, nx) + Math.PI, true);
   c.lineTo(a[0] - nx * wa, a[1] - ny * wa);
-  c.arc(a[0], a[1], wa, Math.atan2(-ny, -nx), Math.atan2(-ny, -nx) + Math.PI, false);
+  c.arc(a[0], a[1], wa, Math.atan2(-ny, -nx), Math.atan2(-ny, -nx) + Math.PI, true);
   c.closePath(); c.fill();
 }
-// one leg: femur hip->knee, tibia knee->ankle, metatarsus+tarsus ankle->foot, the ankle bowed on
-// along the arch the knee began
-function hspLeg(c, L, w, col, C, hot, kneeSide) {
+// a bronze ball joint (pigment: a dark rim inside it, its own lit cap)
+function hspJoint(c, x, y, r, col) {
+  c.fillStyle = hspMix(col, '#000000', 0.45); c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  c.fillStyle = col; c.beginPath(); c.arc(x - r * 0.12, y - r * 0.12, r * 0.78, 0, 7); c.fill();
+  c.fillStyle = hspMix(col, '#ffffff', 0.45); c.beginPath(); c.arc(x - r * 0.32, y - r * 0.34, r * 0.28, 0, 7); c.fill();
+}
+// ONE LEG, as the pictures have it: the femur (hip -> knee, the knee the highest point), the tibia
+// down and out to the ankle, the metatarsus and tarsus down to the foot; the lower leg bowed AWAY
+// from the body (a spider's leg is an arch, not a stick); bronze balls at the knee and the ankle;
+// each segment its own colour. `dim` darkens the far side's legs; `hot` warms the acting pair amber.
+function hspLeg(c, L, w, C, dim, hot) {
   const h = L.hip, k = L.knee, f = L.foot;
   const lx = f[0] - k[0], ly = f[1] - k[1], ll = Math.hypot(lx, ly) || 1;
   let nx = -ly / ll, ny = lx / ll;
-  // bow toward the side the knee stands on (so the leg is one arch)
-  const kx = k[0] - (h[0] + f[0]) / 2, ky = k[1] - (h[1] + f[1]) / 2;
-  if (nx * kx + ny * ky < 0) { nx = -nx; ny = -ny; }
-  const an = [k[0] + lx * 0.58 + nx * ll * 0.07, k[1] + ly * 0.58 + ny * ll * 0.07];
-  const tip = hspMix(col, '#000000', 0.3);
-  c.fillStyle = col;
-  hspSeg(c, h, k, w * 0.56, w * 0.44);
-  hspSeg(c, k, an, w * 0.4, w * 0.3);
-  c.fillStyle = tip;
-  hspSeg(c, an, f, w * 0.27, w * 0.11);
-  // its round: a lighter run along the upper side of each segment (the light on a tube, inside it)
-  if (C.lit !== 0 && w > 1.2) {
-    c.fillStyle = hspMix(col, C.hi || '#888888', 0.5); c.globalAlpha *= 0.55;
-    for (const [a, b, wa] of [[h, k, w * 0.2], [k, an, w * 0.15]]) {
+  const mx = k[0] + lx * 0.5, my = k[1] + ly * 0.5;
+  if (nx * (mx - h[0]) + ny * (my - h[1]) < 0) { nx = -nx; ny = -ny; }
+  const an = [mx + nx * ll * 0.07 - lx * 0.04, my + ny * ll * 0.07 - ly * 0.04];
+  const col = (i) => { let v = C.legs[i]; if (hot > 0 && i < 2) v = hspMix(v, TELL_COL, hot * 0.85); return dim ? hspMix(v, '#000000', dim) : v; };
+  c.fillStyle = col(0); hspSeg(c, h, k, w * 0.55, w * 0.46);
+  c.fillStyle = col(1); hspSeg(c, k, an, w * 0.44, w * 0.34);
+  c.fillStyle = col(2); hspSeg(c, an, f, w * 0.32, w * 0.12);
+  // two-tone armour (the dangler's, the spiderling's): the bone-cream face of each plate on its upper side
+  if (C.face) {
+    let fc = C.face; if (hot > 0) fc = hspMix(fc, TELL_COL, hot * 0.85); if (dim) fc = hspMix(fc, '#000000', dim);
+    c.fillStyle = fc;
+    for (const [a, b, wa, wb] of [[h, k, w * 0.3, w * 0.25], [k, an, w * 0.25, w * 0.19]]) {
       const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
       let ox = -dy / d, oy = dx / d; if (oy > 0) { ox = -ox; oy = -oy; }
-      const o = w * 0.22;
-      hspSeg(c, [a[0] + ox * o + dx * 0.12, a[1] + oy * o + dy * 0.12], [b[0] + ox * o - dx * 0.12, b[1] + oy * o - dy * 0.12], wa, wa * 0.8);
+      hspSeg(c, [a[0] + ox * w * 0.16 + dx * 0.1, a[1] + oy * w * 0.16 + dy * 0.1], [b[0] + ox * w * 0.16 - dx * 0.1, b[1] + oy * w * 0.16 - dy * 0.1], wa, wb);
     }
-    c.globalAlpha /= 0.55;
   }
-  if (C.band) {                                       // the ring at the knee and the ankle: pigment
-    c.fillStyle = hot > 0 ? hspMix(C.band, TELL_COL, hot) : C.band;
-    hspSeg(c, [k[0] + (an[0] - k[0]) * 0.06, k[1] + (an[1] - k[1]) * 0.06], [k[0] + (an[0] - k[0]) * 0.2, k[1] + (an[1] - k[1]) * 0.2], w * 0.38, w * 0.35);
-    hspSeg(c, [an[0] + (f[0] - an[0]) * 0.05, an[1] + (f[1] - an[1]) * 0.05], [an[0] + (f[0] - an[0]) * 0.18, an[1] + (f[1] - an[1]) * 0.18], w * 0.26, w * 0.24);
-  } else if (hot > 0) {
-    c.fillStyle = hspMix(col, TELL_COL, hot * 0.8);
-    hspSeg(c, k, an, w * 0.36, w * 0.27);
-  }
-  if (C.hair && w > 1.6) {                            // a few fine spines on the tibia (the huntsman's, the trapdoor's)
-    c.strokeStyle = hspMix(col, '#000000', 0.2); c.lineWidth = Math.max(0.5, w * 0.1); c.lineCap = 'round';
-    c.globalAlpha *= 0.7;
-    c.beginPath();
-    const dx = an[0] - k[0], dy = an[1] - k[1], d = Math.hypot(dx, dy) || 1, px2 = -dy / d, py2 = dx / d;
-    for (let q = 1; q <= 3; q++) {
-      const u = q / 4, x = k[0] + dx * u, y = k[1] + dy * u, sgn = q % 2 ? 1 : -1;
-      c.moveTo(x + px2 * w * 0.3 * sgn, y + py2 * w * 0.3 * sgn);
-      c.lineTo(x + px2 * w * 0.75 * sgn + dx / d * w * 0.9, y + py2 * w * 0.75 * sgn + dy / d * w * 0.9);
+  // the round of each tube: a lit run along its upper side (inside it)
+  if (w > 1.4) {
+    c.globalAlpha *= 0.4;
+    for (const [a, b, wa, i] of [[h, k, w * 0.16, 0], [k, an, w * 0.12, 1]]) {
+      const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
+      let ox = -dy / d, oy = dx / d; if (oy > 0) { ox = -ox; oy = -oy; }
+      c.fillStyle = hspMix(col(i), '#ffffff', 0.5);
+      hspSeg(c, [a[0] + ox * w * 0.2 + dx * 0.15, a[1] + oy * w * 0.2 + dy * 0.15], [b[0] + ox * w * 0.2 - dx * 0.15, b[1] + oy * w * 0.2 - dy * 0.15], wa, wa * 0.8);
     }
-    c.stroke(); c.globalAlpha /= 0.7;
+    c.globalAlpha /= 0.4;
   }
+  const jc = dim ? hspMix(C.joint, '#000000', dim) : C.joint;
+  hspJoint(c, k[0], k[1], w * 0.46, jc);
+  hspJoint(c, an[0], an[1], w * 0.36, jc);
 }
-// a plate: an ellipse shaded from its own lit top to its dark underside — no line round it
-function hspPlate(c, x, y, rx, ry, a, col, hi, dk, fy) {
+// one band wrapping round a globe: the crescent inside one ellipse and outside the same one moved
+// back by `bw` of the radius (the fill is in the current fillStyle; the caller clips to the globe)
+function hspBand(c, x0, rx, ry, bw) {
+  c.save();
+  c.beginPath(); c.ellipse(x0 + rx * 0.62, 0, rx * 0.74, ry * 1.5, 0, 0, 7); c.clip();
+  c.beginPath(); c.rect(-rx * 3, -ry * 3, rx * 6, ry * 6); c.ellipse(x0 + rx * 0.62 + rx * bw, 0, rx * 0.74, ry * 1.5, 0, 0, 7);
+  c.fill('evenodd');
+  c.restore();
+}
+// a plate: an ellipse shaded from its lit top-front to its dark underside — no line round it
+function hspPlate(c, x, y, rx, ry, a, col, hi, dk) {
   c.save(); c.translate(x, y); c.rotate(a || 0);
-  const up = (fy || 1) >= 0 ? 1 : -1;
-  const g = c.createRadialGradient(-rx * 0.18, -ry * 0.42 * up, Math.min(rx, ry) * 0.1, 0, 0, Math.max(rx, ry) * 1.05);
-  g.addColorStop(0, hi); g.addColorStop(0.45, col); g.addColorStop(1, dk);
+  const g = c.createRadialGradient(rx * 0.22, -ry * 0.48, Math.min(rx, ry) * 0.08, 0, 0, Math.max(rx, ry) * 1.04);
+  g.addColorStop(0, hi); g.addColorStop(0.42, col); g.addColorStop(1, dk);
   c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, 7); c.fill();
   c.restore();
 }
-function hspPaintAbd(c, p, C) {
-  const [ax, ay] = p.abd, [rx, ry] = p.abdR, f = p.f, up = p.fy >= 0 ? 1 : -1, s = p.s;
-  hspPlate(c, ax, ay, rx, ry, p.rot ? (p.f > 0 ? p.rot : -p.rot) : 0, C.abd, hspMix(C.abd, C.hi, 0.55), C.dk, p.fy);
-  // the spinnerets at its tail (amber as an orb-weaver loads its flick)
-  c.fillStyle = p.spinHot > 0 ? hspMix(C.dk, TELL_COL, p.spinHot) : C.dk;
-  c.beginPath(); c.ellipse(ax - f * rx * 0.94, ay + up * ry * 0.18, rx * 0.16, ry * 0.12, 0, 0, 7); c.fill();
-  c.save(); c.beginPath(); c.ellipse(ax, ay, rx, ry, 0, 0, 7); c.clip();
-  switch (p.kind) {
-    case 'jumper': {                                  // pale chevrons down its back
-      c.fillStyle = C.pat;
-      for (let k = 0; k < 3; k++) {
-        const x0 = ax + f * rx * (0.35 - k * 0.38), y0 = ay - up * ry * 0.55;
-        c.beginPath(); c.moveTo(x0 + f * 2.2 * s, y0); c.lineTo(x0 - f * 1.4 * s, y0 + up * ry * 0.32); c.lineTo(x0 - f * 3.4 * s, y0 + up * ry * 0.22);
-        c.lineTo(x0, y0 - up * 0.4 * s); c.closePath(); c.globalAlpha = 0.8 - k * 0.18; c.fill();
-      }
-      c.globalAlpha = 1;
-      c.fillStyle = C.pat; c.globalAlpha = 0.5;
-      c.beginPath(); c.ellipse(ax + f * rx * 0.82, ay - up * ry * 0.1, rx * 0.16, ry * 0.7, 0, 0, 7); c.fill(); c.globalAlpha = 1;
-      break;
-    }
-    case 'huntsman': {                                // mottled, dark spots
-      c.fillStyle = C.pat;
-      for (let k = 0; k < 6; k++) { const u = (k % 3) / 2 - 0.5, v = k < 3 ? -0.35 : 0.2;
-        c.globalAlpha = 0.55; c.beginPath(); c.ellipse(ax + u * rx * 1.2, ay + v * ry * up, rx * 0.12, ry * 0.18, 0, 0, 7); c.fill(); }
-      c.globalAlpha = 1; break;
-    }
-    case 'orbweaver': {                               // the folium: a dark leaf down its back, and the cross of pale dots
-      c.fillStyle = C.pat; c.globalAlpha = 0.75;
-      c.beginPath(); c.ellipse(ax - f * rx * 0.1, ay - up * ry * 0.35, rx * 0.8, ry * 0.42, 0, 0, 7); c.fill();
-      c.globalAlpha = 1; c.fillStyle = C.dots;
-      for (const [u, v] of [[0.3, -0.62], [0, -0.68], [-0.3, -0.6], [0.02, -0.38], [0.02, -0.86]]) { c.beginPath(); c.arc(ax + f * u * rx, ay + up * v * ry, 0.7 * s, 0, 7); c.fill(); }
-      break;
-    }
-    case 'dangler': {                                 // a widow's kin: the red mark under its glossy black
-      c.fillStyle = C.pat; c.beginPath(); c.ellipse(ax, ay + up * ry * 0.5, rx * 0.32, ry * 0.22, 0, 0, 7); c.fill();
-      break;
-    }
-    case 'spiderling': {
-      c.fillStyle = C.pat; c.globalAlpha = 0.7; c.beginPath(); c.ellipse(ax, ay - up * ry * 0.4, rx * 0.5, ry * 0.25, 0, 0, 7); c.fill(); c.globalAlpha = 1;
-      break;
-    }
+// THE ABDOMEN (in body units, the body's own frame: x forward, y down): the big round plate, its
+// bands wrapping round it, the seams between its plates, its round shading, its gloss; the
+// spinnerets at its tail
+function hspPaintAbd(c, p, C, B) {
+  const [ax, ay, rx, ry] = B.abd, tilt = -(B.abd[4] || 0);
+  c.save(); c.translate(ax, ay); c.rotate(tilt);
+  hspPlate(c, 0, 0, rx, ry, 0, C.plate, C.hi, C.dk);
+  c.save(); c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, 7); c.clip();
+  // the bands: crescents wrapping round the globe, the bone-cream the pictures have on gunmetal
+  if (C.bands && C.band) {
+    c.fillStyle = C.band;
+    const bw = C.wide ? 0.3 : 0.22;
+    for (const u of C.bands) hspBand(c, u * rx, rx, ry, bw);
   }
-  if (C.gloss) {                                      // a glossy plate catches a soft sheen ON it (inside the body)
-    const g = c.createRadialGradient(ax + f * rx * 0.2, ay - up * ry * 0.45, 0.5, ax + f * rx * 0.2, ay - up * ry * 0.45, rx * 0.55);
-    g.addColorStop(0, 'rgba(210,205,220,0.22)'); g.addColorStop(1, 'rgba(210,205,220,0)');
-    c.fillStyle = g; c.fillRect(ax - rx, ay - ry, rx * 2, ry * 2);
+  // THE SADDLE (the dangler's, the spiderling's): bone-cream armour plates over the top of the globe,
+  // a dark gap between each, a violet seam along their lower edge — as their pictures wear them
+  if (C.saddle && C.band) {
+    c.save();
+    c.beginPath(); c.ellipse(rx * 0.1, -ry * 1.2, rx * 1.2, ry * 1.02, 0.12, 0, 7); c.clip();
+    c.fillStyle = C.band; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+    c.fillStyle = hspMix(C.plate, '#000000', 0.25);
+    for (const u of C.saddle) hspBand(c, u * rx, rx, ry, 0.09);
+    c.restore();
+    c.strokeStyle = C.seam; c.lineWidth = 0.55; c.globalAlpha = 0.85;
+    c.beginPath(); c.ellipse(rx * 0.1, -ry * 1.2, rx * 1.2, ry * 1.02, 0.12, Math.PI * 0.12, Math.PI * 0.92); c.stroke();
+    c.globalAlpha = 1;
+  }
+  if (C.mottle) {                                     // the huntsman's: dark blotches down its back
+    c.fillStyle = C.band; c.globalAlpha = 0.6;
+    for (let k = 0; k < 7; k++) { const u = (k % 4) / 3 - 0.5, v = k < 4 ? -0.4 : 0.1; c.beginPath(); c.ellipse(u * rx * 1.3, v * ry, rx * 0.11, ry * 0.2, 0.3, 0, 7); c.fill(); }
+    c.globalAlpha = 1;
+  }
+  if (C.fur) {                                        // the jumper's coat: short dark hairs over the plate
+    c.strokeStyle = hspMix(C.plate, '#000000', 0.5); c.lineWidth = 0.35; c.globalAlpha = 0.55;
+    c.beginPath();
+    for (let k = 0; k < 46; k++) { const t = k * 2.399, r = Math.sqrt((k + 0.5) / 46); const x = Math.cos(t) * rx * r, y = Math.sin(t) * ry * r; c.moveTo(x, y); c.lineTo(x - 1.1, y + 0.6); }
+    c.stroke(); c.globalAlpha = 1;
+  }
+  // the seams between the plates: the Hum's violet, inside the body
+  c.strokeStyle = C.seam; c.lineWidth = 0.4; c.globalAlpha = 0.75; c.lineCap = 'round';
+  c.beginPath(); c.ellipse(-rx * 0.05, ry * 0.05, rx * 0.8, ry * 0.78, 0, Math.PI * 1.08, Math.PI * 1.72); c.stroke();
+  c.beginPath(); c.moveTo(rx * 0.35, -ry * 0.86); c.quadraticCurveTo(rx * 0.12, 0, rx * 0.32, ry * 0.8); c.stroke();
+  if (C.plates) {                                     // the trapdoor's armour: its plates, a rivet at each
+    c.strokeStyle = hspMix(C.plate, '#000000', 0.55); c.globalAlpha = 0.9; c.lineWidth = 0.5;
+    for (const u of [0.42, -0.08, -0.55]) { c.beginPath(); c.ellipse(u * rx + rx * 0.6, 0, rx * 0.7, ry * 1.4, 0, Math.PI * 0.62, Math.PI * 1.38); c.stroke(); }
+    c.fillStyle = C.joint; for (const [u, v] of [[0.3, -0.7], [-0.2, -0.82], [-0.65, -0.55]]) { c.beginPath(); c.arc(u * rx, v * ry, 0.55, 0, 7); c.fill(); }
+  }
+  c.globalAlpha = 1;
+  // its roundness over the bands: the underside falls into shade
+  const sh = c.createLinearGradient(0, -ry, 0, ry);
+  sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.55, 'rgba(0,0,0,0.08)'); sh.addColorStop(1, 'rgba(0,0,0,0.55)');
+  c.fillStyle = sh; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+  if (C.gloss) {                                      // a glossy plate catches a sheen ON it
+    const g = c.createRadialGradient(rx * 0.18, -ry * 0.55, 0.2, rx * 0.18, -ry * 0.55, rx * 0.45);
+    g.addColorStop(0, 'rgba(235,232,245,0.42)'); g.addColorStop(1, 'rgba(235,232,245,0)');
+    c.fillStyle = g; c.fillRect(-rx, -ry, rx * 2, ry * 2);
   }
   c.restore();
+  // the spinnerets at its tail (amber as an orb-weaver loads its flick)
+  c.fillStyle = p.spinHot > 0 ? hspMix(C.dk, TELL_COL, p.spinHot) : hspMix(C.plate, '#000000', 0.3);
+  c.beginPath(); c.ellipse(-rx * 0.96, ry * 0.18, rx * 0.12, ry * 0.1, 0.4, 0, 7); c.fill();
+  c.restore();
 }
-function hspPaintCeph(c, p, C, e) {
-  const [x, y] = p.ceph, [rx, ry] = p.cephR, f = p.f, up = p.fy >= 0 ? 1 : -1, s = p.s;
-  const hot = p.fangHot || 0;
-  // the waist (pedicel): a short dark stalk
-  c.fillStyle = C.dk;
-  c.beginPath(); c.ellipse((x + p.abd[0]) / 2 + f * 1 * s, (y + p.abd[1]) / 2, Math.abs(x - p.abd[0]) * 0.22, ry * 0.3, 0, 0, 7); c.fill();
-  // the chelicerae and fangs under the front
-  const ch = [x + f * rx * 0.72, y + up * ry * 0.62];
-  hspPlate(c, ch[0], ch[1], rx * 0.26, ry * 0.36, 0, hspMix(C.ceph, C.dk, 0.3), C.ceph, C.dk, p.fy);
-  c.fillStyle = hot > 0 ? hspMix(C.dk, TELL_COL, hot) : C.dk;
-  c.beginPath(); c.moveTo(ch[0] - f * rx * 0.12, ch[1] + up * ry * 0.2); c.quadraticCurveTo(ch[0] + f * rx * 0.2, ch[1] + up * ry * 0.55, ch[0] - f * rx * 0.05, ch[1] + up * ry * 0.75);
-  c.lineTo(ch[0] - f * rx * 0.2, ch[1] + up * ry * 0.35); c.closePath(); c.fill();
-  // the pedipalps: two short feelers at the front
-  c.fillStyle = C.palp;
-  const pw = p.palpW || 1.4 * s, pa = [x + f * rx * 0.75, y + up * ry * 0.25], pb = [pa[0] + f * rx * 0.45, pa[1] + up * ry * 0.45], pc = [pb[0] + f * rx * 0.28, pb[1] + up * ry * 0.1];
-  hspSeg(c, pa, pb, pw * 0.55, pw * 0.45); hspSeg(c, pb, pc, pw * 0.45, pw * 0.55);
+// THE FRONT BODY: the small carapace (its brow plate, its seams, its gloss), the eyes at its front,
+// the chelicerae and fangs under it, the palps before it
+function hspPaintCeph(c, p, C, B, e) {
+  const [x, y, rx, ry] = B.ceph, hot = p.fangHot || 0, jump = p.kind === 'jumper';
+  // the chelicerae and fangs, under the front
+  const chx = x + rx * 0.72, chy = y + ry * 0.55;
+  hspPlate(c, chx, chy, rx * 0.24, ry * 0.42, 0.15, hspMix(C.plate, C.dk, 0.2), C.hi, C.dk);
+  c.fillStyle = hot > 0 ? hspMix(C.fang, TELL_COL, hot) : C.fang;
+  c.beginPath(); c.moveTo(chx - rx * 0.12, chy + ry * 0.2);
+  c.quadraticCurveTo(chx + rx * 0.24, chy + ry * 0.55, chx + rx * 0.02, chy + ry * 0.95);
+  c.quadraticCurveTo(chx + rx * 0.0, chy + ry * 0.55, chx - rx * 0.2, chy + ry * 0.35); c.closePath(); c.fill();
+  // the pedipalps: two short feelers before the face
+  c.fillStyle = C.legs[0];
+  const pw = (B.palpW || 1.4) * 0.6, pa = [x + rx * 0.8, y + ry * 0.2], pb = [pa[0] + rx * 0.4, pa[1] + ry * 0.4], pc = [pb[0] + rx * 0.22, pb[1] + ry * 0.35];
+  hspSeg(c, pa, pb, pw * 0.55, pw * 0.45); hspSeg(c, pb, pc, pw * 0.45, pw * 0.5);
   // the carapace
-  hspPlate(c, x, y, rx, ry, p.rot ? (p.f > 0 ? p.rot : -p.rot) : 0, C.ceph, C.hi, C.dk, p.fy);
-  // the grooves from the fovea, inside the plate
-  c.strokeStyle = hspMix(C.ceph, C.dk, 0.55); c.lineWidth = Math.max(0.6, 0.45 * s); c.lineCap = 'round'; c.globalAlpha = 0.7;
-  c.beginPath();
-  const fx0 = x - f * rx * 0.12, fy0 = y - up * ry * 0.35;
-  for (const a of [-0.7, -0.2, 0.35]) { c.moveTo(fx0, fy0); c.lineTo(fx0 + f * Math.cos(a) * rx * 0.55, fy0 + up * Math.sin(a + 0.9) * ry * 0.45); }
-  c.stroke(); c.globalAlpha = 1;
-  // the eyes: the jumper's two great forward eyes, the rest a small cluster on the head
-  if (p.kind === 'jumper') {
-    const ex = x + f * rx * 0.86, ey = y - up * ry * 0.08;
-    c.fillStyle = '#07080a'; c.beginPath(); c.ellipse(ex, ey, 2.3 * s, 2.6 * s, 0, 0, 7); c.fill();
-    c.beginPath(); c.ellipse(ex - f * 1.6 * s, ey - up * 2.6 * s, 1.1 * s, 1.1 * s, 0, 0, 7); c.fill();
-    c.beginPath(); c.ellipse(x + f * rx * 0.1, y - up * ry * 0.78, 0.9 * s, 0.9 * s, 0, 0, 7); c.fill();
-    if (!p.down) c.fillStyle = 'rgba(200,210,220,0.55)', c.beginPath(), c.arc(ex + f * 0.6 * s, ey - up * 0.9 * s, 0.6 * s, 0, 7), c.fill();
-    if (!p.down && typeof infEyeMark === 'function') infEyeMark(c, ex, ey, e, 'hum');
-  } else {
-    c.fillStyle = '#0a090b';
-    const ex = p.eye[0], ey = p.eye[1];
-    for (const [u, v, r] of [[0, 0, 1.4], [-1.9, -0.9, 1.0], [-0.6, -1.9, 0.9], [-2.8, 0.4, 0.8]]) { c.beginPath(); c.arc(ex + f * u * s, ey + up * v * s, r * s, 0, 7); c.fill(); }
-    if (!p.down && typeof infEyeMark === 'function') infEyeMark(c, ex, ey, e, 'hum');
+  hspPlate(c, x, y, rx, ry, 0.06, C.plate, C.hi, C.dk);
+  c.save(); c.beginPath(); c.ellipse(x, y, rx, ry, 0.06, 0, 7); c.clip();
+  if (C.brow && C.band) {                             // the pale brow plate the pictures give the head
+    c.fillStyle = C.band; c.beginPath(); c.ellipse(x + rx * 0.25, y - ry * 0.62, rx * 0.72, ry * 0.5, 0.08, 0, 7); c.fill();
+    c.fillStyle = hspMix(C.band, '#000000', 0.35); c.beginPath(); c.ellipse(x + rx * 0.25, y - ry * 0.2, rx * 0.72, ry * 0.12, 0.08, 0, 7); c.fill();
   }
+  if (jump && C.band) {                               // the jumper's pale face fringe round its great eyes
+    c.fillStyle = C.band; c.beginPath(); c.ellipse(x + rx * 0.62, y + ry * 0.05, rx * 0.36, ry * 0.75, 0, 0, 7); c.fill();
+  }
+  c.strokeStyle = C.seam; c.lineWidth = 0.4; c.globalAlpha = 0.75;
+  c.beginPath(); c.moveTo(x - rx * 0.7, y - ry * 0.2); c.quadraticCurveTo(x, y + ry * 0.15, x + rx * 0.55, y - ry * 0.05); c.stroke();
+  c.globalAlpha = 1;
+  const sh = c.createLinearGradient(0, y - ry, 0, y + ry);
+  sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.5)');
+  c.fillStyle = sh; c.fillRect(x - rx, y - ry, rx * 2, ry * 2);
+  if (C.gloss) {
+    const g = c.createRadialGradient(x + rx * 0.05, y - ry * 0.55, 0.2, x + rx * 0.05, y - ry * 0.55, rx * 0.5);
+    g.addColorStop(0, 'rgba(235,232,245,0.36)'); g.addColorStop(1, 'rgba(235,232,245,0)');
+    c.fillStyle = g; c.fillRect(x - rx, y - ry, rx * 2, ry * 2);
+  }
+  c.restore();
+  // the eyes: dark lenses with the Hum's violet in them (pigment in glass: nothing round the body)
+  const lens = (ex, ey, r) => {
+    const g = c.createRadialGradient(ex + r * 0.25, ey - r * 0.25, r * 0.1, ex, ey, r);
+    g.addColorStop(0, C.lens); g.addColorStop(0.7, hspMix(C.lens, '#000000', 0.55)); g.addColorStop(1, '#050408');
+    c.fillStyle = g; c.beginPath(); c.arc(ex, ey, r, 0, 7); c.fill();
+    if (!p.down && r > 0.7) { c.fillStyle = 'rgba(240,236,255,0.75)'; c.beginPath(); c.arc(ex + r * 0.3, ey - r * 0.32, r * 0.22, 0, 7); c.fill(); }
+  };
+  let ex, ey;
+  if (jump) {                                         // the jumper's two great forward eyes
+    ex = x + rx * 0.84; ey = y + ry * 0.02;
+    lens(ex - 0.9, ey - 0.4, ry * 0.36);
+    lens(ex, ey, ry * 0.42);
+    lens(x + rx * 0.35, y - ry * 0.62, ry * 0.14); lens(x - rx * 0.1, y - ry * 0.75, ry * 0.12);
+  } else {
+    ex = x + rx * 0.72; ey = y - ry * 0.34;
+    for (const [u, v, r] of [[0, 0, 0.2], [-0.18, -0.28, 0.15], [0.12, 0.32, 0.13], [-0.36, 0.05, 0.12]]) lens(ex + u * rx, ey + v * ry, r * ry);
+  }
+  if (!p.down && typeof infEyeMark === 'function') infEyeMark(c, ex, ey, e, 'hum');
 }
 function hspPaintSide(c, p, e) {
   hspAdapt(p);
-  const C = HSP_PAL[p.kind] || HSP_PAL.spiderling, s = p.s, sil = typeof FOE_READ !== 'undefined' && FOE_READ.sil;
-  // (thin legs: a spider's are long and fine, not a toy's)
-  const W = HSP_BODY[p.kind] && HSP_BODY[p.kind].legW ? HSP_BODY[p.kind].legW.map(v => v * s * 0.7) : [1.55 * s, 1.4 * s, 1.35 * s, 1.5 * s];
+  const C = HSP_PAL[p.kind] || HSP_PAL.spiderling, B = HSP_BODY[p.kind] || HSP_BODY.spiderling, s = p.s, sil = typeof FOE_READ !== 'undefined' && FOE_READ.sil;
+  const W = B.legW.map(v => v * s * 0.62);
   // a dangler's thread into its back (its own line; the room's silk is js/webs.js's)
-  if (p.thread && !sil) {
-    if (typeof webStrand === 'function') webStrand(c, p.thread.ax, p.thread.ay, p.thread.bx, p.thread.by, 0, p.thread.loose ? 0.6 : 0.15, simNow(), p.thread.loose ? 0.6 : 0.9, { seed: 3, discs: 1, w: 0.8 });
-  }
+  if (p.thread && !sil && typeof webStrand === 'function') webStrand(c, p.thread.ax, p.thread.ay, p.thread.bx, p.thread.by, 0, p.thread.loose ? 0.6 : 0.15, simNow(), p.thread.loose ? 0.6 : 0.9, { seed: 3, discs: 1, w: 0.8 });
   // a jumper's safety line, paid out behind it as it leaps
   if (p.line && !sil && typeof webStrand === 'function') webStrand(c, p.line.x, p.line.y, p.line.bx, p.line.by, 6, 0, simNow(), 0.7, { seed: 9, w: 0.6, discs: 1 });
   // a trapdoor: the burrow's dark mouth and its lid (the lid behind the body when thrown open)
@@ -838,10 +913,17 @@ function hspPaintSide(c, p, e) {
   if (H) hspPaintHole(c, p, H, 0);
   const clip = H && p.sink > 0.02;
   if (clip) { c.save(); c.beginPath(); c.rect(H.x - 200, H.y - 400, 400, 400 + 1.5); c.clip(); }
-  for (const L of p.legs) if (!L.near) hspLeg(c, L, W[L.j] * 0.92, hspMix(C.leg, '#000000', 0.38), Object.assign({}, C, { band: C.band ? hspMix(C.band, '#000000', 0.35) : null }), (L.j < 2 ? p.legHot : 0) || 0);
-  hspPaintAbd(c, p, C);
-  hspPaintCeph(c, p, C, e);
-  for (const L of p.legs) if (L.near) hspLeg(c, L, W[L.j], C.leg, C, (L.j < 2 ? p.legHot : 0) || 0);
+  for (const L of p.legs) if (!L.near) hspLeg(c, L, W[L.j] * 0.9, C, 0.62, (L.j < 2 ? p.legHot : 0) || 0);
+  // the body, in its own frame and units: the abdomen behind, the front body over its front
+  c.save();
+  c.translate(p.abd[0], p.abd[1]); c.rotate(p.rot || 0); c.scale(p.f * s, p.fy * s); c.translate(-B.abd[0], -B.abd[1]);
+  hspPaintAbd(c, p, C, B);
+  c.restore();
+  c.save();
+  c.translate(p.ceph[0], p.ceph[1]); c.rotate(p.rot || 0); c.scale(p.f * s, p.fy * s); c.translate(-B.ceph[0], -B.ceph[1]);
+  hspPaintCeph(c, p, C, B, e);
+  c.restore();
+  for (const L of p.legs) if (L.near) hspLeg(c, L, W[L.j], C, 0, (L.j < 2 ? p.legHot : 0) || 0);
   if (clip) c.restore();
   if (H) hspPaintHole(c, p, H, 1);
 }
@@ -869,33 +951,42 @@ function hspPaintHole(c, p, H, front) {
 }
 function hspPaintDorsal(c, p, e) {
   const C = HSP_PAL.orbweaver, s = p.s;
-  const W = [1.3 * s, 1.15 * s, 1.0 * s, 1.2 * s];
-  for (const L of p.legs) hspLeg(c, L, W[L.j], C.leg, C, 0);
-  // the abdomen from above: round, the folium and its cross of pale dots
+  const W = [1.5 * s, 1.35 * s, 1.2 * s, 1.4 * s];
+  for (const L of p.legs) hspLeg(c, L, W[L.j], C, L.near ? 0 : 0.12, 0);
+  // the abdomen from its back: the great banded globe (the picture's stripes, seen from above)
   const [ax, ay] = p.abd, [rx, ry] = p.abdR;
-  hspPlate(c, ax, ay, rx, ry, 0, C.abd, hspMix(C.abd, C.hi, 0.5), C.dk, 1);
+  hspPlate(c, ax, ay, rx, ry, 0, C.plate, C.hi, C.dk);
   c.save(); c.beginPath(); c.ellipse(ax, ay, rx, ry, 0, 0, 7); c.clip();
-  c.fillStyle = C.pat; c.globalAlpha = 0.7;
-  c.beginPath(); c.moveTo(ax, ay - ry * 1.05);
-  for (let k = 0; k <= 6; k++) { const v = k / 6, w = Math.sin(v * Math.PI) * rx * 0.55 * (1 + 0.18 * Math.sin(v * 14)); c.lineTo(ax + w, ay - ry + v * ry * 2); }
-  for (let k = 6; k >= 0; k--) { const v = k / 6, w = Math.sin(v * Math.PI) * rx * 0.55 * (1 + 0.18 * Math.sin(v * 14)); c.lineTo(ax - w, ay - ry + v * ry * 2); }
-  c.closePath(); c.fill(); c.globalAlpha = 1;
-  c.fillStyle = C.dots;
-  for (const [u, v] of [[0, -0.45], [0, -0.15], [0, 0.15], [-0.28, -0.15], [0.28, -0.15]]) { c.beginPath(); c.arc(ax + u * rx, ay + v * ry, 0.75 * s, 0, 7); c.fill(); }
+  c.fillStyle = C.band;
+  // (seen from its back the bands run across it: the side view's band turned a quarter)
+  for (const v of C.bands) { c.save(); c.translate(ax, ay); c.rotate(-Math.PI / 2); hspBand(c, v * ry, ry, rx, 0.26); c.restore(); }
+  c.strokeStyle = C.seam; c.lineWidth = 0.45 * s; c.globalAlpha = 0.75;
+  c.beginPath(); c.moveTo(ax, ay - ry * 0.95); c.lineTo(ax, ay + ry * 0.95); c.stroke();
+  c.globalAlpha = 1;
+  const sh = c.createRadialGradient(ax - rx * 0.2, ay - ry * 0.3, rx * 0.2, ax, ay, rx * 1.1);
+  sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.5)');
+  c.fillStyle = sh; c.fillRect(ax - rx, ay - ry, rx * 2, ry * 2);
+  const g = c.createRadialGradient(ax + rx * 0.25, ay - ry * 0.45, 0.2, ax + rx * 0.25, ay - ry * 0.45, rx * 0.45);
+  g.addColorStop(0, 'rgba(235,232,245,0.4)'); g.addColorStop(1, 'rgba(235,232,245,0)');
+  c.fillStyle = g; c.fillRect(ax - rx, ay - ry, rx * 2, ry * 2);
   c.restore();
   // the spinnerets at its top end (amber as it loads the flick)
-  c.fillStyle = p.spinHot > 0 ? hspMix(C.dk, TELL_COL, p.spinHot) : C.dk;
+  c.fillStyle = p.spinHot > 0 ? hspMix(C.dk, TELL_COL, p.spinHot) : hspMix(C.plate, '#000000', 0.3);
   c.beginPath(); c.ellipse(ax, ay - ry * 0.98, 2.2 * s, 1.6 * s, 0, 0, 7); c.fill();
-  // waist, carapace, fangs and palps at the bottom end (head down)
+  // carapace, fangs and palps at the bottom end (head down)
   const [x, y] = p.ceph, [crx, cry] = p.cephR;
-  c.fillStyle = C.dk; c.beginPath(); c.ellipse(x, (y + ay + ry) / 2 - 1 * s, 2 * s, 2.4 * s, 0, 0, 7); c.fill();
-  c.fillStyle = C.palp;
+  c.fillStyle = C.legs[0];
   for (const sd of [-1, 1]) hspSeg(c, [x + sd * 2.6 * s, y + cry * 0.6], [x + sd * 4.6 * s, y + cry * 1.25], 0.9 * s, 0.8 * s);
-  c.fillStyle = p.fangHot > 0 ? hspMix(C.dk, TELL_COL, p.fangHot) : C.dk;
+  c.fillStyle = p.fangHot > 0 ? hspMix(C.fang, TELL_COL, p.fangHot) : C.fang;
   for (const sd of [-1, 1]) { c.beginPath(); c.ellipse(x + sd * 1.4 * s, y + cry * 0.95, 1.2 * s, 2 * s, sd * 0.25, 0, 7); c.fill(); }
-  hspPlate(c, x, y, crx, cry, 0, C.ceph, C.hi, C.dk, 1);
-  c.fillStyle = '#0a090b';
-  for (const [u, v, r] of [[-1.3, 3.6, 0.9], [1.3, 3.6, 0.9], [-2.4, 2.6, 0.7], [2.4, 2.6, 0.7]]) { c.beginPath(); c.arc(x + u * s, y + v * s, r * s, 0, 7); c.fill(); }
+  hspPlate(c, x, y, crx, cry, 0, C.plate, C.hi, C.dk);
+  c.save(); c.beginPath(); c.ellipse(x, y, crx, cry, 0, 0, 7); c.clip();
+  c.fillStyle = C.band; c.beginPath(); c.ellipse(x, y - cry * 0.45, crx * 0.75, cry * 0.5, 0, 0, 7); c.fill();
+  c.restore();
+  for (const [u, v, r] of [[-1.3, 3.6, 0.9], [1.3, 3.6, 0.9], [-2.4, 2.6, 0.7], [2.4, 2.6, 0.7]]) {
+    c.fillStyle = '#050408'; c.beginPath(); c.arc(x + u * s, y + v * s, r * s, 0, 7); c.fill();
+    c.fillStyle = C.lens; c.beginPath(); c.arc(x + u * s + 0.15 * s, y + v * s - 0.15 * s, r * 0.6 * s, 0, 7); c.fill();
+  }
   if (typeof infEyeMark === 'function') infEyeMark(c, p.eye[0], p.eye[1], e, 'hum');
 }
 function hspPaint(c, p, e) { if (p.dorsal) return hspPaintDorsal(c, p, e); return hspPaintSide(c, p, e); }
@@ -909,40 +1000,52 @@ const HSP_ART_PARTS = ['cephalothorax', 'abdomen', 'femur', 'tibia', 'tarsus', '
 const HSP_ART = {};
 (function hspArtInstall() {
   const RIGS = (typeof window !== 'undefined' && window.HUM_RIGS) || {};
-  for (const kind of Object.keys(HSP_BODY)) {
+  // (WIDOWLOOM's pieces too: js/widowloom.js paints her from them when they are in, wdArtReady)
+  for (const kind of Object.keys(HSP_BODY).concat(['widowloom'])) {
     const rig = RIGS[kind];
     if (!rig || !rig.parts || typeof MEDIA_SRC === 'undefined') continue;
-    for (const part of Object.keys(rig.parts)) MEDIA_SRC.images['hsp_' + kind + '_' + part] = 'assets/characters/hum/' + kind + '/' + part + '.webp';
+    for (const part of Object.keys(rig.parts)) if (HSP_ART_PARTS.includes(part)) MEDIA_SRC.images['hsp_' + kind + '_' + part] = 'assets/characters/hum/' + kind + '/' + part + '.webp';
     HSP_ART[kind] = { rig, ready: null };
-    HUM_ART[kind] = { ready: () => hspArtReady(kind), paint: hspArtPaint };
+    if (HSP_BODY[kind]) HUM_ART[kind] = { ready: () => hspArtReady(kind), paint: hspArtPaint };
   }
 })();
 function hspArtReady(kind) {
   const A = HSP_ART[kind]; if (!A) return false;
   if (A.ready) return true;
   if (typeof MEDIA_IMG === 'undefined') return false;
-  for (const part of Object.keys(A.rig.parts)) { const im = MEDIA_IMG['hsp_' + kind + '_' + part]; if (!im || !im.naturalWidth) return false; }
+  for (const part of HSP_ART_PARTS) { if (!A.rig.parts[part]) return false; const im = MEDIA_IMG['hsp_' + kind + '_' + part]; if (!im || !im.naturalWidth) return false; }
   A.ready = 1; return true;
 }
 function hspArtPaint(c, p, e) {
-  const A = HSP_ART[p.kind], P = A.rig.parts, im = (k) => MEDIA_IMG['hsp_' + p.kind + '_' + k];
-  const bone = (k, a, b) => {
-    const R = P[k]; if (!R) return; const I = im(k), ra = R.a || [0, R.h / 2], rb = R.b || [R.w, R.h / 2];
-    const L = Math.hypot(rb[0] - ra[0], rb[1] - ra[1]) || 1, d = Math.hypot(b[0] - a[0], b[1] - a[1]), k2 = d / L;
-    c.save(); c.translate(a[0], a[1]); c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.atan2(rb[1] - ra[1], rb[0] - ra[0]));
-    c.scale(k2, k2 * (p.fy < 0 ? -1 : 1)); c.drawImage(I, -ra[0], -ra[1]); c.restore();
-  };
-  const plate = (k, at, r) => {
-    const R = P[k]; if (!R) return; const I = im(k);
-    c.save(); c.translate(at[0], at[1]); c.scale(p.f * r[0] * 2 / R.w, (p.fy < 0 ? -1 : 1) * r[1] * 2 / R.h); c.drawImage(I, -R.w / 2, -R.h / 2); c.restore();
-  };
-  const leg = (L) => { const an = [L.knee[0] + (L.foot[0] - L.knee[0]) * 0.58, L.knee[1] + (L.foot[1] - L.knee[1]) * 0.58]; bone('femur', L.hip, L.knee); bone('tibia', L.knee, an); bone('tarsus', an, L.foot); };
-  for (const L of p.legs) if (!L.near) leg(L);
-  plate('abdomen', p.abd, p.abdR || p.aR);
-  plate('cephalothorax', p.ceph, p.cephR || [p.cR * 1.15, p.cR]);
-  if (P.fang && p.fang) plate('fang', p.fang, [p.s * 2, p.s * 3]);
-  for (const L of p.legs) if (L.near) leg(L);
+  const k = p.kind, flip = p.fy < 0;
+  for (const L of p.legs) if (!L.near) hspArtLeg(c, k, L, flip);
+  hspArtPlate(c, k, 'abdomen', p.abd, p.abdR || p.aR, p.f, p.fy, (p.rot || 0) - p.f * (p.abdTilt || 0));
+  hspArtPlate(c, k, 'cephalothorax', p.ceph, p.cephR || [p.cR * 1.15, p.cR], p.f, p.fy, p.rot || 0);
+  if (p.fang) hspArtPlate(c, k, 'fang', p.fang, [p.s * 1.6, p.s * 3], p.f, p.fy, p.rot || 0);
+  for (const L of p.legs) if (L.near) hspArtLeg(c, k, L, flip);
   if (!p.down && typeof infEyeMark === 'function') infEyeMark(c, p.eye[0], p.eye[1], e, 'hum');
+}
+// a leg piece laid along its bone: its `a` (the thicker end, nearer the body) on joint a, its `b` on joint b
+function hspArtBone(c, kind, part, a, b, flip) {
+  const A = HSP_ART[kind], R = A && A.rig.parts[part], I = MEDIA_IMG['hsp_' + kind + '_' + part];
+  if (!R || !I) return;
+  const ra = R.a || [0, R.h / 2], rb = R.b || [R.w, R.h / 2];
+  const L = Math.hypot(rb[0] - ra[0], rb[1] - ra[1]) || 1, d = Math.hypot(b[0] - a[0], b[1] - a[1]), k2 = d / L;
+  c.save(); c.translate(a[0], a[1]); c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.atan2(rb[1] - ra[1], rb[0] - ra[0]));
+  c.scale(k2, k2 * (flip ? -1 : 1)); c.drawImage(I, -ra[0], -ra[1]); c.restore();
+}
+// a body plate centred where the stand-in's is and scaled to its radii; the sheet faces LEFT (rig.faces -1),
+// so a body facing right (f 1) draws it mirrored
+function hspArtPlate(c, kind, part, at, r, f, fy, rot) {
+  const A = HSP_ART[kind], R = A && A.rig.parts[part], I = MEDIA_IMG['hsp_' + kind + '_' + part];
+  if (!R || !I || !r) return;
+  const fc = A.rig.faces || 1;
+  c.save(); c.translate(at[0], at[1]); if (rot) c.rotate(rot);
+  c.scale(f * fc * r[0] * 2 / R.w, (fy < 0 ? -1 : 1) * r[1] * 2 / R.h); c.drawImage(I, -R.w / 2, -R.h / 2); c.restore();
+}
+function hspArtLeg(c, kind, L, flip) {
+  const an = [L.knee[0] + (L.foot[0] - L.knee[0]) * 0.55, L.knee[1] + (L.foot[1] - L.knee[1]) * 0.55];
+  hspArtBone(c, kind, 'femur', L.hip, L.knee, flip); hspArtBone(c, kind, 'tibia', L.knee, an, flip); hspArtBone(c, kind, 'tarsus', an, L.foot, flip);
 }
 
 // ---- the recordings: the Hum's own CC0 takes, cut and levelled (js/hum-foes.js HUM_RMS) -------
@@ -975,6 +1078,8 @@ const HSP_VOICE = {
   }
   // the hive's two spiders take the same anatomy
   HUM_PAINT.dangler = hspPaint; HUM_PAINT.spiderling = hspPaint;
+  // ...and the same body: a small front body on a big abdomen, the knees high (its own pose's states)
+  HUM_POSE.dangler = hspSidePose; HUM_POSE.spiderling = hspSidePose;
   Object.assign(HUM_VOICE, HSP_VOICE);
   if (typeof FIGHT_VOICE !== 'undefined') Object.assign(FIGHT_VOICE, HSP_VOICE);
   if (typeof SIGHT_CUE !== 'undefined') Object.assign(SIGHT_CUE, { jumper: 'hum_skit', trapdoor: 'hum_lid', orbweaver: 'hum_silk', huntsman: 'hum_run' });

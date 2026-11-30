@@ -42,7 +42,7 @@ const WD = {
 };
 const WD_LEGS = (() => {
   // eight legs, alternating tetrapod: L1 R2 L3 R4 step together, then R1 L2 R3 L4
-  const out = [], hips = [16, 10, 3, -4], reach = [96, 44, -30, -86], l1 = [54, 46, 44, 56], l2 = [64, 52, 50, 66];
+  const out = [], hips = [16, 10, 3, -4], reach = [96, 44, -30, -86], l1 = [72, 64, 62, 74], l2 = [80, 66, 64, 84];   // (long: her knees stand high over her back)
   for (let i = 0; i < 4; i++) for (const side of [1, -1])
     out.push({ hx: hips[i], hy: 46, hz: side * 10, reach: reach[i], spread: 26, group: (i + (side > 0 ? 0 : 1)) % 2, l1: l1[i], l2: l2[i], i });
   return out;
@@ -380,39 +380,91 @@ HB_STEP.widowloom = function (b, dt, pure) {
 };
 
 // ---------------------------------------------------------------------------
-// THE WIDOW, DRAWN (the stand-in; HUM_SHEET.widowloom takes over when fired)
+// THE WIDOW, DRAWN (the stand-in; HUM_SHEET.widowloom takes over when fired). Owner, 2026-11-30:
+// "Widow looks like an ant !!!!" — her legs were near-black strokes on a near-black cave and did not
+// read at all, so what was left was a head and a ball. She is drawn now as her picture
+// (assets/source/logbook/widowloom/approve_plate_0.webp): a GREAT glossy black abdomen, the red
+// hourglass on its underside, the small head joined straight to it under its front (no waist), the
+// Hum's violet in her seams and eyes, and eight long glossy legs, each femur rising to a knee high
+// over her back, bronze balls at the knees and ankles (hspLeg, js/hum-spiders.js).
+const WD_LEGC = { legs: ['#4a4357', '#3e3849', '#2c2835'], joint: '#9a774c' };
+function wdArtReady() { return typeof hspArtReady === 'function' && hspArtReady('widowloom'); }
+function wdGloss(c, x, y, rx, ry, a) {
+  const g = c.createRadialGradient(x, y, 0.5, x, y, rx);
+  g.addColorStop(0, 'rgba(236,232,250,' + a + ')'); g.addColorStop(1, 'rgba(236,232,250,0)');
+  c.fillStyle = g; c.beginPath(); c.ellipse(x, y, rx, ry, -0.2, 0, Math.PI * 2); c.fill();
+}
 function wdDrawBody(c, b, cx, cy, rot, dirX, wk, inv) {
   // in her own frame: x forward, y DOWN on the screen; the abdomen behind, the head ahead
   const P = b.hum.P, S = WD.S;
   c.save(); c.translate(cx, cy); if (inv) c.scale(1, -1); c.rotate(rot); c.scale(dirX, 1);
   const tell = P.tell;
-  // the abdomen: a glossy black globe; the red hourglass on its underside
-  const ax = -34 * S * wk, ay = -6 * S - P.abd * 10 * S;
-  humPart(c, 'widowloom', 'abdomen', ax, ay, 0, 80 * S, 70 * S, () => {
-    hbPlate(c, ax, ay, 38 * S * Math.max(0.7, wk), 33 * S, -0.15 - P.abd * 0.4, WD_COL.body, {});
+  // the abdomen: a great glossy black globe, its tail lifted; the red hourglass on its underside
+  const ax = -36 * S * wk, ay = -12 * S - P.abd * 10 * S, arx = 42 * S * Math.max(0.7, wk), ary = 37 * S, aa = -0.2 - P.abd * 0.4;
+  // HER PARTS SHEET, once it is cut (tools/spiderparts.cjs widowloom): the same placements, her own plates
+  if (wdArtReady()) {
+    hspArtPlate(c, 'widowloom', 'abdomen', [ax, ay], [arx, ary], 1, 1, aa);
+    hspArtPlate(c, 'widowloom', 'cephalothorax', [14 * S, 1 * S], [21 * S * Math.max(0.75, wk), 13.5 * S], 1, 1, 0.08);
+    hspArtPlate(c, 'widowloom', 'fang', [31 * S, 10 * S], [3 * S, 6 * S + 2 * S * P.fang], 1, 1, 0.2 + P.fang * 0.4);
+    if (typeof infEyeMark === 'function') infEyeMark(c, 29 * S, -5 * S, b, 'eye');
+    c.restore();
+    return;
+  }
+  humPart(c, 'widowloom', 'abdomen', ax, ay, 0, 84 * S, 76 * S, () => {
+    c.save(); c.translate(ax, ay); c.rotate(aa);
+    const g = c.createRadialGradient(arx * 0.2, -ary * 0.5, arx * 0.05, 0, 0, arx * 1.05);
+    g.addColorStop(0, 'rgb(112,102,138)'); g.addColorStop(0.35, 'rgb(34,29,44)'); g.addColorStop(1, 'rgb(5,4,8)');
+    c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, arx, ary, 0, 0, Math.PI * 2); c.fill();
+    c.save(); c.clip();
+    // the seams between her plates: the Hum's violet, inside her
+    c.strokeStyle = 'rgba(150,80,255,0.8)'; c.lineWidth = 1.1 * S; c.lineCap = 'round';
+    c.beginPath(); c.ellipse(-arx * 0.05, ary * 0.04, arx * 0.8, ary * 0.78, 0, Math.PI * 1.08, Math.PI * 1.75); c.stroke();
+    c.beginPath(); c.moveTo(arx * 0.38, -ary * 0.9); c.quadraticCurveTo(arx * 0.1, 0, arx * 0.3, ary * 0.86); c.stroke();
     // the hourglass: two red triangles tip to tip, on the belly
     c.fillStyle = WD_COL.red;
-    const hx = ax + 2 * S, hy = ay + 24 * S;
-    c.beginPath(); c.moveTo(hx - 9 * S, hy - 5 * S); c.lineTo(hx + 9 * S, hy - 5 * S); c.lineTo(hx, hy + 1 * S); c.closePath(); c.fill();
-    c.beginPath(); c.moveTo(hx - 8 * S, hy + 8 * S); c.lineTo(hx + 8 * S, hy + 8 * S); c.lineTo(hx, hy + 2 * S); c.closePath(); c.fill();
+    const hx = arx * 0.05, hy = ary * 0.66;
+    c.beginPath(); c.moveTo(hx - 10 * S, hy - 9 * S); c.lineTo(hx + 10 * S, hy - 9 * S); c.lineTo(hx, hy - 1 * S); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(hx - 9 * S, hy + 7 * S); c.lineTo(hx + 9 * S, hy + 7 * S); c.lineTo(hx, hy); c.closePath(); c.fill();
+    // her roundness: the underside falls into shade; the gloss sits on her back
+    const sh = c.createLinearGradient(0, -ary, 0, ary);
+    sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.6, 'rgba(0,0,0,0.1)'); sh.addColorStop(1, 'rgba(0,0,0,0.55)');
+    c.fillStyle = sh; c.fillRect(-arx, -ary, arx * 2, ary * 2);
+    wdGloss(c, arx * 0.12, -ary * 0.55, arx * 0.42, ary * 0.2, 0.55);
+    wdGloss(c, arx * 0.55, -ary * 0.2, arx * 0.12, ary * 0.1, 0.4);
+    c.restore();
+    c.restore();
     // the spinnerets at the tip: warm when she spins (or winds up)
-    hbPlate(c, ax - 35 * S, ay + 9 * S, 9 * S, 7 * S, 0, [[44, 38, 44], [12, 10, 14], [90, 86, 100]], { tell: Math.max(tell, P.spin * 0.7), tellK: 1, matte: 1 });
+    hbPlate(c, ax - 40 * S, ay + 6 * S, 8 * S, 6.5 * S, 0, [[44, 38, 44], [12, 10, 14], [90, 86, 100]], { tell: Math.max(tell, P.spin * 0.7), tellK: 1, matte: 1 });
   });
-  // the cephalothorax and head
-  humPart(c, 'widowloom', 'head', 12 * S, 4 * S, 0, 46 * S, 34 * S, () => {
-    hbPlate(c, 12 * S, 2 * S, 22 * S * Math.max(0.75, wk), 15 * S, 0.05, WD_COL.head, {});
-    // eyes: a cluster of small dark lenses
-    c.fillStyle = 'rgba(150,20,28,0.85)';
-    for (const e of [[26, -6], [30, -3], [23, -9]]) { c.beginPath(); c.arc(e[0] * S, e[1] * S, 2 * S, 0, Math.PI * 2); c.fill(); }
-    if (typeof infEyeMark === 'function') infEyeMark(c, 26 * S, -6 * S, b, 'eye');   // the Eye's mark, at her eyes
-    // THE FANGS: the chelicerae, spreading with P.fang, amber-warm in the tell
-    const fx = 32 * S, fy = 8 * S, sp = P.fang;
+  // the cephalothorax and head: small, glossy, joined straight to the abdomen's front
+  humPart(c, 'widowloom', 'head', 14 * S, 2 * S, 0, 46 * S, 32 * S, () => {
+    const hx = 14 * S, hy = 1 * S, rx = 21 * S * Math.max(0.75, wk), ry = 13.5 * S;
+    // THE FANGS: the chelicerae, spreading with P.fang, amber-warm in the tell (under the head's front)
+    const fx = 30 * S, fy = 8 * S, sp = P.fang;
     c.fillStyle = hbMix(WD_COL.fang, HUM_TELL_RGB, tell);
     for (const s of [-1, 1]) {
       c.beginPath(); c.moveTo(fx - 3 * S, fy - 3 * S * s);
       c.quadraticCurveTo(fx + (8 + 6 * sp) * S, fy + s * (2 + 6 * sp) * S, fx + (4 + 8 * sp) * S, fy + (9 + 4 * sp) * S);
       c.lineTo(fx + 1 * S, fy + 2 * S); c.fill();
     }
+    c.save(); c.translate(hx, hy); c.rotate(0.08);
+    const g = c.createRadialGradient(rx * 0.15, -ry * 0.55, rx * 0.05, 0, 0, rx * 1.05);
+    g.addColorStop(0, 'rgb(108,98,132)'); g.addColorStop(0.4, 'rgb(36,31,46)'); g.addColorStop(1, 'rgb(6,5,9)');
+    c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); c.fill();
+    c.save(); c.clip();
+    c.strokeStyle = 'rgba(150,80,255,0.8)'; c.lineWidth = 1 * S;
+    c.beginPath(); c.moveTo(-rx * 0.75, -ry * 0.1); c.quadraticCurveTo(0, ry * 0.25, rx * 0.6, -ry * 0.05); c.stroke();
+    wdGloss(c, -rx * 0.05, -ry * 0.55, rx * 0.5, ry * 0.22, 0.45);
+    c.restore();
+    // her eyes: a cluster of lenses at the front of the head, the Hum's violet in the glass
+    for (const [ex, ey, r] of [[0.72, -0.42, 2.4], [0.86, -0.18, 2.1], [0.6, -0.62, 1.8], [0.5, -0.3, 1.6], [0.9, -0.5, 1.5]]) {
+      const x = ex * rx, y = ey * ry, rr = r * S;
+      const lg = c.createRadialGradient(x + rr * 0.25, y - rr * 0.25, rr * 0.1, x, y, rr);
+      lg.addColorStop(0, '#a35cff'); lg.addColorStop(0.7, '#3c1670'); lg.addColorStop(1, '#07040c');
+      c.fillStyle = lg; c.beginPath(); c.arc(x, y, rr, 0, Math.PI * 2); c.fill();
+    }
+    if (typeof infEyeMark === 'function') infEyeMark(c, 0.72 * rx, -0.42 * ry, b, 'eye');   // the Eye's mark, at her eyes
+    c.restore();
   });
   c.restore();
 }
@@ -436,7 +488,8 @@ HUM_DRAW.widowloom = function (c, b) {
         const tip = st === 'stabwarn' ? [hip[0] + dirX * 40 * S, hip[1] - 90 * S * k] : [hip[0] + dirX * WD.stabReach * S * 0.8, R.gy];
         ff = tip; kk = [hip[0] + dirX * 30 * S, hip[1] - (60 + 30 * up) * S];
       }
-      items.push([hip[2] - 2, () => humLeg(c, hip, kk, ff, 2.6 * S, 2 * S, near ? WD_COL.leg : WD_COL.legFar, WD_COL.joint)]);
+      const hot = L.i === 0 && st === 'stabwarn' ? humK(b) : 0;
+      items.push([hip[2] - 2, () => wdArtReady() ? hspArtLeg(c, 'widowloom', { hip, knee: kk, foot: ff }, !!R.inv) : hspLeg(c, { hip, knee: kk, foot: ff }, 8 * S, WD_LEGC, near ? 0 : 0.4, hot)]);
     }
     const ctr = pr(0, 46 * S, 0);
     // the drop's tell: on the roof she tips head-down toward her prey before she lets go
@@ -466,7 +519,8 @@ HUM_DRAW.widowloom = function (c, b) {
       const near = side > 0;
       items.push([near ? 1 : -1, () => {
         c.save(); c.translate(cx, cy); c.rotate(rot); c.scale(dirX, 1);
-        humLeg(c, [ox, oy], [kxl, kyl], [fxl, fyl], 2.6 * S, 2 * S, near ? WD_COL.leg : WD_COL.legFar, WD_COL.joint);
+        const L3 = { hip: [ox, oy], knee: [kxl, kyl], foot: [fxl, fyl] };
+        if (wdArtReady()) hspArtLeg(c, 'widowloom', L3, false); else hspLeg(c, L3, 7 * S, WD_LEGC, near ? 0 : 0.4, 0);
         c.restore();
       }]);
     }

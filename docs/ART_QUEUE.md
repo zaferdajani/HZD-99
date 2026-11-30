@@ -35,7 +35,13 @@ takes a fired plate the moment it is on disk, without touching a fight; the hook
   `abdomen` (side view: the jumper's pale chevrons, the trapdoor's glossy plain plate, the orb-weaver's
   folium with its white cross, the huntsman's flat mottle), `femur`, `tibia`, `tarsus` (one leg, three
   plates, root on the left, tip on the right: `a`/`b` in rig.json), `fang` (the chelicera). The pose is the
-  stand-in's own (`HUM_POSE`), painted by `hspArtPaint`.
+  stand-in's own (`HUM_POSE`), painted by `hspArtPaint`. WHEN A SHEET COMES BACK (the logbook's
+  `spiderparts` batch, one row on #00FF00 or transparent): `node tools/spiderparts.cjs <sheet> <kind>`
+  cuts it by its pixels into `assets/characters/hum/<kind>/<part>.webp` + `rig.json` (the `a` of each leg
+  piece is its thick end, wherever it lay), then `node tools/lowres.cjs && node build.cjs` — no code
+  change; `widowloom` is cut the same way and drives WIDOWLOOM (`wdArtReady`). `tests/spiderparts.cjs`.
+  Until then the stand-ins were remade 2026-11-30 after "Widow looks like an ant !!!!": a small front body
+  on a big abdomen, the knees high, matched to each picture's colours.
 - THE DEPTHS AND THE SILK — SHIPPED 2026-11-30 from the logbook's cave set (`assets/source/logbook/cave/`,
   GPT Image 2.6, two takes each): `tools/spidercave-art.cjs` derives `assets/backgrounds/cave/*.webp`
   (MEDIA keys `hsc_*` in js/media.js, no rig.json): the depths and the middle plane of rock (mirrored
