@@ -1229,7 +1229,7 @@ function sfx(n) {
 // (the yelp, the spit) and for a recording that has not arrived yet.
 const HIT_BANK = {
   hit: ['metal_light', 0.62], hit_housing: ['plate_medium', 0.7], hit_robe: ['punch_medium', 0.75],
-  hit_wolf: ['plate_light', 0.5, 1], hit_cat: ['tin_medium', 0.5, 1],   // (B[2]: its own voice rides over it — fightVoice) hit_ice: ['glass_light', 0.6],
+  hit_wolf: ['plate_light', 0.62, 1], hit_cat: ['tin_medium', 0.72, 1],   // (B[2]: its own voice rides over it — fightVoice; the levels measured over the score, tests/juice.cjs E) hit_ice: ['glass_light', 0.6],
   hit_soft: ['soft_medium', 0.55], hit_wing: ['generic_light', 0.6], hit_spark: ['metal_light', 0.55],
   bosshit: ['metal_heavy', 0.75], bosshit_glitch: ['metal_heavy', 0.8], bosshit_horn: ['plate_heavy', 0.8],
   bosshit_alpha: ['plate_heavy', 0.75], bosshit_brood: ['metal_medium', 0.75], bosshit_zero: ['glass_heavy', 0.7],
@@ -1410,12 +1410,15 @@ function sfxPlain(n) {
   // below stays the floor under all of them.
   if (n === 'step' || n === 'stepice') {
     const rd = (typeof G !== 'undefined' && G.roomDef) || {};
-    const surf = (n === 'stepice' || rd.ice) ? 'ice'
+    // (the ground under her feet decides, js/juice.js juiceSurface: the deck, the silk, the sand, the
+    // slag, the snow, the nest, the rock, the grass, the metal city — its own pair of recordings)
+    const surf = n === 'stepice' ? 'ice' : typeof juiceSurface === 'function' ? juiceSurface()
+      : rd.ice ? 'ice'
       : (rd.cave || rd.zone === 'X') ? 'rock'
       : (rd.zone === 'A' && !rd.indoor) ? 'grass'
       : rd.zone === 'E' ? 'org' : 'metal';
     HZST = !HZST;
-    const pair = { ice: ['hz_stepice1', 'hz_stepice2'], rock: ['hz_steprock1', 'hz_steprock2'],
+    const pair = typeof juiceStepPair === 'function' ? juiceStepPair(surf) : { ice: ['hz_stepice1', 'hz_stepice2'], rock: ['hz_steprock1', 'hz_steprock2'],
                    grass: ['hz_stepgrass1', 'hz_stepgrass2'], org: ['hz_steporg1', 'hz_steporg2'],
                    metal: ['hz_step1', 'hz_step2'] }[surf];
     // (recorded or silent: a footstep never falls to the synth tick — 2026-11-27, tests/fight-foley.cjs)

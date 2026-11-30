@@ -1496,7 +1496,8 @@ function ghDown(b) {
   G.ghHold = true;
   G.hitStop = Math.max(G.hitStop, 0.16); cam.shake = Math.max(cam.shake, 12);
   sfx('slam'); sfx('bosshit');
-  burst(b.cx(), b.y + 40, 26, '#ffffff', 340, 0.6, 200, 4, true);
+  // (his own plate thrown off him, never a white flash: js/juice.js juiceBreakCol)
+  burst(b.cx(), b.y + 40, 26, typeof juiceBreakCol === 'function' ? juiceBreakCol(b) : '#ffffff', 340, 0.6, 200, 4, true);
   if (typeof padRumble === 'function') padRumble(0.9, 0.7, 400);
   if (b.phase !== 2) ghSet(b, 'kneel', GH.kneel);
   else ghSet(b, 'beaten', GH.beaten);

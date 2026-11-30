@@ -150,7 +150,7 @@ function nfRearStart(b) {
 }
 function nfPace(b, running) { return running ? (b.fury ? 330 : 300) : (b.fury ? 240 : b.phase === 2 ? 210 : 180); }
 function foeHitSound(e, big) {
-  // (each guardian rings in its own metal: audio.js HIT_BANK)
+  // (each guardian rings in its own metal: audio.js HIT_BANK; each body its own recording: js/juice.js wraps this)
   if (big) return e && e.kind ? 'bosshit_' + e.kind : 'bosshit';
   if (!e) return 'hit';
   if (typeof isCheetah === 'function' && isCheetah(e)) return 'hit_cat';
@@ -2613,6 +2613,8 @@ class Player {
           cam.shake = Math.max(cam.shake, 2.5);
         }
         this.healT = 0; sfx('dash');
+        // from the ground, the ground is scuffed and thrown behind her (js/juice.js)
+        if (this.on && typeof juiceFeet === 'function') { juiceFeet('dash'); juiceDust('dash', this.x + this.w / 2, this.y + this.h, ddx || this.face, 1); }
         if (typeof padRumble === 'function') padRumble(0.10, 0.22, 45);
       }
     }
@@ -2987,15 +2989,21 @@ class Player {
         this.landT = wasFalling > 700 ? 0.22 : 0.12; this.land0 = this.landT; sfx('land');
         if (typeof padRumble === 'function')
           padRumble(wasFalling > 700 ? 0.5 : 0.2, wasFalling > 700 ? 0.35 : 0.3, wasFalling > 700 ? 140 : 80);
-        burst(this.x + this.w / 2, this.y + this.h, wasFalling > 700 ? 14 : 6, '#9fb8c8', wasFalling > 700 ? 150 : 90, 0.35, 500, 2);
+        // the ground she lands on, thrown up and heard (js/juice.js): grass, grit, slag, snow, silk, sand
+        // (the burst keeps its dice — a seeded fight sees the same rolls — and takes the ground's colour)
+        burst(this.x + this.w / 2, this.y + this.h, wasFalling > 700 ? 14 : 6, typeof juiceDustCol === 'function' ? juiceDustCol() : '#9fb8c8', wasFalling > 700 ? 150 : 90, 0.35, 500, 2);
+        if (typeof juiceDust === 'function') juiceDust('land', this.x + this.w / 2, this.y + this.h, this.face, wasFalling > 700 ? 1 : 0.45);
+        if (typeof juiceFeet === 'function') juiceFeet('land');
       }
       this.on = true; this.coyote = 0.1;
       this.airJumps = hasMod('djump') ? (hasSkill('triple') ? 2 : 1) : 0;
     } else { this.on = false; this.coyote -= dt; }
     const contact = Math.floor((this.stridePh || 0) / 2);
     if (this.on && Math.abs(this.vx) > 70 && this.dashT <= 0 && !this.swingVis) {
-      if (this.stepContact != null && this.stepContact !== contact)
+      if (this.stepContact != null && this.stepContact !== contact) {
         sfx((G.roomDef.ice || (G.iceT || 0) > 0) ? 'stepice' : 'step');
+        if (typeof juiceDust === 'function') juiceDust('step', this.x + this.w / 2 - Math.sign(this.vx) * 6, this.y + this.h, Math.sign(this.vx) || this.face, 0.3);
+      }
       this.stepContact = contact;
     } else this.stepContact = null;
     // hazard tiles. The GROUNDING CREST is the one piece of kit that lets her
@@ -9940,7 +9948,11 @@ class Enemy {
     if (this.firstFoe && G.save && G.save.flags && !G.save.flags.firstKill) { G.save.flags.firstKill = 1; if (typeof persist === 'function') persist(); }
     const cx = this.x + this.w / 2, cy = this.y + this.h / 2;
     // an animal cries out as it goes down; a machine comes apart in metal (audio.js FIGHT_VOICE)
-    sfx(typeof isWolf === 'function' && isWolf(this) ? 'wolf_die' : typeof isCheetah === 'function' && isCheetah(this) ? 'cat_die' : 'edie');
+    // (its own recorded fall, js/juice.js; the shared ones before that file is here)
+    const jdie0 = typeof isWolf === 'function' && isWolf(this) ? 'wolf_die' : typeof isCheetah === 'function' && isCheetah(this) ? 'cat_die' : 'edie';
+    const jdc = typeof juiceDieCue === 'function' ? juiceDieCue(this) : null;
+    if (jdc) { this._juiceSaid = 1; juiceDryCue(jdie0); }     // (the fall it replaces still rolls its dice: js/juice.js juiceDry)
+    sfx(jdc || jdie0);
     player.gainVolts(8);
     burst(cx, cy, 10, PAL[G.roomDef.zone].glow, 200, 0.4, 400, 3, true);
     // a slag blob does not die clean: it bursts into two small blobs
@@ -16006,7 +16018,8 @@ class Boss {
       return;
     }
     this.deathAnimT = Math.max(this.deathAnimT || 0, 1.6);
-    burst(this.cx(), this.cy(), 60, '#ffffff', 420, 1.1, 200, 5, true);
+    // (its own stuff, not a white flash: THE LEDGER — js/juice.js juiceBreakCol)
+    burst(this.cx(), this.cy(), 60, typeof juiceBreakCol === 'function' ? juiceBreakCol(this) : '#ffffff', 420, 1.1, 200, 5, true);
     burst(this.cx(), this.cy(), 40, PAL[G.roomDef.zone].glow, 300, 1.4, 100, 4, true);
     cam.shake = 16; sfx('wreckbig'); sfx('win'); sfx('winSting');
     if (typeof checkEvo === 'function') checkEvo(1, true);

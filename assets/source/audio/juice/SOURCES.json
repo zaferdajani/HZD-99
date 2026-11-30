@@ -1,0 +1,454 @@
+{
+ "note": "THE JUICE (owner, 2026-11-30): every body's own hit, fall and wind-up, and her feet on every dry surface. All Freesound files are the public HQ preview MP3s (128 kbps), not the originals (those need a login), archived unchanged. Every licence was read on the sound's own page (licence link http://creativecommons.org/publicdomain/zero/1.0/). Fetched by tools/juice-fetch.py, cut by tools/juice-audio.py (cuts.json). The cuts also use recordings already archived: assets/source/audio/hum (squelches, sand, cockroach), assets/source/audio/fight (gravel steps, rock jump, cloth, yelps, metal scratch) and the Kenney impact takes (assets/sfx/hits).",
+ "files": [
+  {
+   "file": "glass_neon_shatter_kyles_453499.mp3",
+   "used_for": "crystal and glass bodies: hits, the break (prism, lens, lattice)",
+   "title": "neon tube smash explode shatter glass debris.flac",
+   "author": "kyles",
+   "page": "https://freesound.org/s/453499/",
+   "download": "https://cdn.freesound.org/previews/453/453499_612689-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:04.863",
+   "tags": [
+    "debris",
+    "explode",
+    "glass",
+    "neon",
+    "shatter",
+    "smash",
+    "tube"
+   ]
+  },
+  {
+   "file": "icicles_breaking_augustsandberg_677717.mp3",
+   "used_for": "ice: the rime coil and GLACIERE struck and broken",
+   "title": "Breaking icicles 3",
+   "author": "AugustSandberg",
+   "page": "https://freesound.org/s/677717/",
+   "download": "https://cdn.freesound.org/previews/677/677717_1934171-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:13.111",
+   "tags": [
+    "break",
+    "breaking",
+    "crack",
+    "crash",
+    "crush",
+    "ice",
+    "icicle",
+    "shatter",
+    "smash"
+   ]
+  },
+  {
+   "file": "ice_crackles_wigglesworth_838106.mp3",
+   "used_for": "GLACIERE's wind-up; the rime coil's hit",
+   "title": "Ice crackles under pressure",
+   "author": "Wigglesworth",
+   "page": "https://freesound.org/s/838106/",
+   "download": "https://cdn.freesound.org/previews/838/838106_6775466-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:02.359",
+   "tags": [
+    "crackle",
+    "creak",
+    "crush",
+    "ice",
+    "pressure"
+   ]
+  },
+  {
+   "file": "nut_shells_breaking_craigsmith_481915.mp3",
+   "used_for": "chitin: the hive and the spiders struck and broken",
+   "title": "R21-39-Nut Shells Breaking.wav",
+   "author": "craigsmith",
+   "page": "https://freesound.org/s/481915/",
+   "download": "https://cdn.freesound.org/previews/481/481915_2524442-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "1:47.438",
+   "tags": [
+    "Cracks",
+    "Foley",
+    "Nuts"
+   ]
+  },
+  {
+   "file": "egg_shell_crunching_greenlinker_757512.mp3",
+   "used_for": "chitin: a shell crushed (the spiders, the hive)",
+   "title": "Egg shell crunching",
+   "author": "greenlinker",
+   "page": "https://freesound.org/s/757512/",
+   "download": "https://cdn.freesound.org/previews/757/757512_6812548-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:26.650",
+   "tags": [
+    "crack",
+    "crunch",
+    "crunchy",
+    "crush",
+    "egg",
+    "eggshell"
+   ]
+  },
+  {
+   "file": "slug_splat_breviceps_447929.mp3",
+   "used_for": "ichor: the nest struck; her step on the nest",
+   "title": "Step on a slug (Splat!) 1",
+   "author": "Breviceps",
+   "page": "https://freesound.org/s/447929/",
+   "download": "https://cdn.freesound.org/previews/447/447929_9159316-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:01.350",
+   "tags": [
+    "boots",
+    "gross",
+    "mud",
+    "ooze",
+    "slime",
+    "slug",
+    "splat",
+    "squish",
+    "wet"
+   ]
+  },
+  {
+   "file": "mud_splat_breviceps_445109.mp3",
+   "used_for": "ichor: the nest burst",
+   "title": "Mud Splat",
+   "author": "Breviceps",
+   "page": "https://freesound.org/s/445109/",
+   "download": "https://cdn.freesound.org/previews/445/445109_9159316-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:00.363",
+   "tags": [
+    "clay",
+    "gross",
+    "mud",
+    "ooze",
+    "slime",
+    "splat",
+    "splatter",
+    "squish",
+    "wet"
+   ]
+  },
+  {
+   "file": "muddy_boots_breviceps_447928.mp3",
+   "used_for": "her landing and dash on the nest",
+   "title": "Muddy Boots",
+   "author": "Breviceps",
+   "page": "https://freesound.org/s/447928/",
+   "download": "https://cdn.freesound.org/previews/447/447928_9159316-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:00.694",
+   "tags": [
+    "boots",
+    "gross",
+    "mud",
+    "muddy",
+    "ooze",
+    "slime",
+    "splat",
+    "squish",
+    "wet"
+   ]
+  },
+  {
+   "file": "combust_grimgrum_412558.mp3",
+   "used_for": "slag and embers: a foundry body bursts",
+   "title": "Combust.wav",
+   "author": "GrimGrum",
+   "page": "https://freesound.org/s/412558/",
+   "download": "https://cdn.freesound.org/previews/412/412558_6031117-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:02.972",
+   "tags": [
+    "Fire",
+    "Flame",
+    "Whoosh"
+   ]
+  },
+  {
+   "file": "embers_sizzle_bassimat_870180.mp3",
+   "used_for": "slag: a blow on hot slag hisses",
+   "title": "Water Poured onto a Burning Fireplace - Hissing Steam and Sizzling Embers",
+   "author": "bassimat",
+   "page": "https://freesound.org/s/870180/",
+   "download": "https://cdn.freesound.org/previews/870/870180_15636277-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:15.401",
+   "tags": [
+    "burning",
+    "crackling",
+    "embers",
+    "fire",
+    "hiss",
+    "hot",
+    "sizzling",
+    "steam"
+   ]
+  },
+  {
+   "file": "rocks_crumbling_allanz10d_155934.mp3",
+   "used_for": "slag and rock: a body crumbles",
+   "title": "Rocks Crumbling from room or cave",
+   "author": "ALLANZ10D",
+   "page": "https://freesound.org/s/155934/",
+   "download": "https://cdn.freesound.org/previews/155/155934_2425857-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:38.645",
+   "tags": [
+    "rocks",
+    "rocks-crumble",
+    "cave",
+    "crack"
+   ]
+  },
+  {
+   "file": "scrap_metal_crash_samsterbirdies_587443.mp3",
+   "used_for": "metal: a machine comes apart",
+   "title": "Scrap metal dropping / crashing",
+   "author": "SamsterBirdies",
+   "page": "https://freesound.org/s/587443/",
+   "download": "https://cdn.freesound.org/previews/587/587443_5487341-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:17.693",
+   "tags": [
+    "armor",
+    "break",
+    "crash",
+    "destroy",
+    "drop",
+    "impact",
+    "metal",
+    "scrap"
+   ]
+  },
+  {
+   "file": "welding_bursts_ivolipa_385993.mp3",
+   "used_for": "the breaker (surge): its sparks, struck and shorted out",
+   "title": "Welding_1_short_bursts.wav",
+   "author": "ivolipa",
+   "page": "https://freesound.org/s/385993/",
+   "download": "https://cdn.freesound.org/previews/385/385993_3474310-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:16.242",
+   "tags": [
+    "electric",
+    "electrode",
+    "metal",
+    "spark",
+    "weld",
+    "welding"
+   ]
+  },
+  {
+   "file": "snow_crunch_jrwentertainment_614137.mp3",
+   "used_for": "her landing and dash on ice and snow",
+   "title": "Snow Footsteps Crunch 1 Mono.wav",
+   "author": "JRWEntertainment",
+   "page": "https://freesound.org/s/614137/",
+   "download": "https://cdn.freesound.org/previews/614/614137_11322941-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:16.187",
+   "tags": [
+    "Footsteps",
+    "Ice",
+    "Snow",
+    "Walking",
+    "Foley"
+   ]
+  },
+  {
+   "file": "sand_steps_felixblume_705743.mp3",
+   "used_for": "her steps and landing on sand",
+   "title": "Footsteps wearing sneakers and jeans walking on dry sand in the desert",
+   "author": "felix.blume",
+   "page": "https://freesound.org/s/705743/",
+   "download": "https://cdn.freesound.org/previews/705/705743_1661766-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "4:58.115",
+   "tags": [
+    "desert",
+    "dry",
+    "footsteps",
+    "sand",
+    "steps",
+    "walking"
+   ]
+  },
+  {
+   "file": "grass_steps_chloepieterse_764531.mp3",
+   "used_for": "her landing on grass",
+   "title": "Footsteps on grass",
+   "author": "ChloePieterse",
+   "page": "https://freesound.org/s/764531/",
+   "download": "https://cdn.freesound.org/previews/764/764531_15688677-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:15.259",
+   "tags": [
+    "foot",
+    "footsteps",
+    "grass",
+    "step",
+    "walk"
+   ]
+  },
+  {
+   "file": "grass_gravel_scuff_danilosfx_672743.mp3",
+   "used_for": "her dash scuffing grass",
+   "title": "Footsteps and Scuffing Grass and Gravel",
+   "author": "DaniloSFX",
+   "page": "https://freesound.org/s/672743/",
+   "download": "https://cdn.freesound.org/previews/672/672743_1357949-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:22.079",
+   "tags": [
+    "footsteps",
+    "grass",
+    "gravel",
+    "scuff",
+    "scuffing"
+   ]
+  },
+  {
+   "file": "metal_steps_ienba_834029.mp3",
+   "used_for": "her landing and dash on a metal deck",
+   "title": "Footsteps On Metal",
+   "author": "IENBA",
+   "page": "https://freesound.org/s/834029/",
+   "download": "https://cdn.freesound.org/previews/834/834029_9616576-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:05.414",
+   "tags": [
+    "footsteps",
+    "grate",
+    "iron",
+    "metal",
+    "step"
+   ]
+  },
+  {
+   "file": "gravel_jump_land_deqsterslab_819656.mp3",
+   "used_for": "her landing and dash on rock and slag",
+   "title": "Human jumping down to gravel w/ impact",
+   "author": "DeqstersLab",
+   "page": "https://freesound.org/s/819656/",
+   "download": "https://cdn.freesound.org/previews/819/819656_189858-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:02.004",
+   "tags": [
+    "gravel",
+    "impact",
+    "jump",
+    "land",
+    "pebbles",
+    "scrape",
+    "slide",
+    "thud"
+   ]
+  },
+  {
+   "file": "tape_peel_jarebear1223_618541.mp3",
+   "used_for": "her feet on silk: sticky, peeling",
+   "title": "Peeling and Ripping Off Tape",
+   "author": "Jarebear1223",
+   "page": "https://freesound.org/s/618541/",
+   "download": "https://cdn.freesound.org/previews/618/618541_11526892-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:04.160",
+   "tags": [
+    "peel",
+    "rip",
+    "tape"
+   ]
+  },
+  {
+   "file": "lion_mad_brazilio123_663856.mp3",
+   "used_for": "NULLFANG's wind-up (a slowed bear growl, per its page)",
+   "title": "lion_mad.wav",
+   "author": "Brazilio123",
+   "page": "https://freesound.org/s/663856/",
+   "download": "https://cdn.freesound.org/previews/663/663856_14509684-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:17.728",
+   "tags": [
+    "growl",
+    "lion",
+    "monster"
+   ]
+  },
+  {
+   "file": "hawk_denalwa_582183.mp3",
+   "used_for": "TALONHOST's wind-up",
+   "title": "hawk.wav",
+   "author": "denalwa",
+   "page": "https://freesound.org/s/582183/",
+   "download": "https://cdn.freesound.org/previews/582/582183_723384-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "1:06.742",
+   "tags": [
+    "field-recording",
+    "hawk",
+    "screech"
+   ]
+  },
+  {
+   "file": "bonsho_bell_vurca_397352.mp3",
+   "used_for": "FURNACE CHOIR's wind-up; CHIME's break",
+   "title": "Montbell (Bonsho) von Japan",
+   "author": "Vurca",
+   "page": "https://freesound.org/s/397352/",
+   "download": "https://cdn.freesound.org/previews/397/397352_3200265-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:29.489",
+   "tags": [
+    "bell",
+    "bong",
+    "clang",
+    "gong",
+    "hit",
+    "iron",
+    "metal",
+    "ring",
+    "strike"
+   ]
+  },
+  {
+   "file": "wine_glass_rub_animusic_198403.mp3",
+   "used_for": "PRISM's wind-up",
+   "title": "ANI - Wine glass - Rubbing 1a",
+   "author": "ani_music",
+   "page": "https://freesound.org/s/198403/",
+   "download": "https://cdn.freesound.org/previews/198/198403_3008343-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:03.149",
+   "tags": [
+    "glass",
+    "rim",
+    "ring",
+    "rub",
+    "wine-glass"
+   ]
+  },
+  {
+   "file": "slime_monster_qubodup_200279.mp3",
+   "used_for": "MOTHER's wind-up; the nest's bodies",
+   "title": "Icky Worm Slime Monster",
+   "author": "qubodup",
+   "page": "https://freesound.org/s/200279/",
+   "download": "https://cdn.freesound.org/previews/200/200279_71257-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "1:01.039",
+   "tags": [
+    "creature",
+    "growl",
+    "monster",
+    "slime",
+    "slimy",
+    "squish"
+   ]
+  }
+ ]
+}

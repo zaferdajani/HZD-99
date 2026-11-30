@@ -7259,3 +7259,22 @@ not on disk).
 4. **The weir's fall** (SW8): a looped strip of the canal pouring through the broken sill.
 5. **Recorded already** (no work owed): the bites, fin, leap and the school's chatter are CC0
    recordings cut by `tools/piranha-audio.py` (`assets/CREDITS.md`).
+
+## THE JUICE — impact bursts, breaks and her footstep dust — on THE FIRING LIST (2026-11-30)
+
+Built (owner, 2026-11-30: "I need juice to be in the game for all kingdoms and enemies"): every enemy and
+boss of every kingdom now answers a blow in its own material and falls in it, and her feet answer every dry
+surface (`js/juice.js`, `tests/juice.cjs`). The SOUND is recorded and done (CC0, `assets/CREDITS.md`). The
+PICTURES are small code-drawn debris today (metal shards and screws, glass slivers, ice chips, slag clods
+with glowing cracks, ichor drops that splat, chitin flakes, wax flakes, cloth fibres; grass blades, grit,
+cinders, snow puffs, nest drops, silk fibres, sand puffs) and are owed as fired art:
+
+1. **One IMPACT burst and one BREAK per material** (8-frame 4×2 sheets on pure black, played as light):
+   metal, heavy plate, electric (the breaker), crystal/glass, ice, slag and embers, the nest's ichor,
+   chitin, wax, cloth (the agents' robes) — 20 sheets.
+2. **Her footstep dust per surface** (a step, a landing, a dash's scuff in one sheet): grass, metal deck,
+   rock, slag, ice and snow, the nest, silk, sand — 8 sheets.
+
+The prompts, ready for the browser agent: `docs/logbook/web/juicefx.md` (GPT Image 2.6, Unlimited pack,
+16:9, 2 images each, the style reference `assets/source/logbook/refs/slash_style.jpg`). Nothing is wired to
+these names yet: they land as the approved sheets are cut, the code stand-in staying until then.

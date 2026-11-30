@@ -285,7 +285,7 @@ function foeDraw(c, e) {
   const span = e.impactAt ? e.impactUntil - e.impactAt : 0;
   const ph = span > 0 ? (nowMs - e.impactAt) / span : 0;
   if ((e.impactUntil || 0) > nowMs && !(ph > 0.5 && ph < 0.72) && !e.rescued && !e.tame && e.st !== 'purified') {
-    T.globalCompositeOperation = 'source-in'; T.fillStyle = '#ffffff'; T.fillRect(0, 0, w, h);
+    T.globalCompositeOperation = 'source-in'; T.fillStyle = typeof juiceFlashCol === 'function' ? juiceFlashCol(e) : '#ffffff'; T.fillRect(0, 0, w, h);   // (its own tint: js/juice.js)
     T.globalCompositeOperation = 'source-over';
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = ph >= 0.72 ? 0.66 : 0.92;
     c.drawImage(FR_T, 0, 0, w, h, ox, oy, w / q, h / q); c.restore();
