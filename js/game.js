@@ -9103,6 +9103,35 @@ function buildSurfaceCurve() {
   // THE KINGDOMS AFTER THE MEADOW SWELL INTO ROLLING GROUND (js/kingdom-ground.js): before the
   // pads, so a ring still stands level
   if (typeof kgRelief === 'function') kgRelief(raw, out, soft, N);
+  // A BODY HAS ROOM UNDER A LOW ROOF. Where rock hangs a tile or two over the floor (C5's pour column,
+  // a crawlway), the roll the curve lays over the tiles took the room out of the gap: thirty-odd px of
+  // headroom less up to twenty-six of swell, and a walker's head met the rock it was meant to pass
+  // under — the Foundry's cat stood at the column's foot and never came (tests/juice.cjs). Under a
+  // roof the surface stays low enough for a body (CRAWL_ROOM px under the rock), easing back to the
+  // roll over a few samples either side so the floor keeps no lip.
+  {
+    const CRAWL_ROOM = 42, lim = new Float32Array(N).fill(-1e9), lim2 = new Float32Array(N).fill(-1e9);
+    for (let i = 0; i < N; i++) {
+      if (isNaN(raw[i]) || isNaN(out[i]) || soft[i]) continue;
+      const tx = Math.floor((i * SURF_STEP) / TILE), ty = Math.round(raw[i] / TILE);
+      // (this column's roof, or the roof of the gap beside it on the same floor: the curve reads the
+      // TOP of a hanging mass as that column's ground, so the floor under it has no curve of its own
+      // and the rise is at its MOUTH — where a walker's centre still is while its head goes under)
+      for (const nx of [tx, tx - 1, tx + 1]) {
+        if (!solidAt(nx, ty)) continue;
+        for (let k = ty - 2; k >= Math.max(0, ty - 4); k--) if (solidAt(nx, k)) {
+          let open = true; for (let r = k + 1; r < ty; r++) if (solidAt(nx, r)) open = false;
+          if (open) lim[i] = Math.max(lim[i], Math.min(raw[i], (k + 1) * TILE + CRAWL_ROOM));
+          break;
+        }
+      }
+    }
+    // (level for a body's half-width out from under the roof's edge — a walker's centre stands there
+    // while its front is already under the rock — then 3 px a sample back up to the roll)
+    const R = 16, FLAT = 7;
+    for (let i = 0; i < N; i++) { let v = -1e9; for (let d = -R; d <= R; d++) { const j = i + d; if (j >= 0 && j < N && !isNaN(raw[j]) && Math.abs(raw[j] - raw[i]) < TILE) v = Math.max(v, lim[j] - Math.max(0, Math.abs(d) - FLAT) * 3); } lim2[i] = v; }
+    for (let i = 0; i < N; i++) if (!isNaN(out[i]) && !soft[i] && !isNaN(raw[i]) && lim2[i] > out[i]) out[i] = Math.min(raw[i], lim2[i]);
+  }
   if (typeof doorPadCols === 'function' && typeof DOOR_PAD !== 'undefined') {
     for (const c0 of doorPadCols(G.roomId)) {
       // (flat across the RING'S OWN FOOT — 236 px — and no wider. The tile pad
