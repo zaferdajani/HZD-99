@@ -1,0 +1,101 @@
+{
+ "source": "../../../tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/sp/jumper.parts.side.0.png",
+ "cut": "tools/spiderparts.cjs",
+ "faces": -1,
+ "sheet": {
+  "w": 2688,
+  "h": 1152,
+  "field": "transparent"
+ },
+ "parts": {
+  "cephalothorax": {
+   "w": 776,
+   "h": 563,
+   "at": [
+    72,
+    292
+   ]
+  },
+  "abdomen": {
+   "w": 657,
+   "h": 586,
+   "at": [
+    921,
+    269
+   ]
+  },
+  "femur": {
+   "w": 275,
+   "h": 429,
+   "at": [
+    1647,
+    395
+   ],
+   "a": [
+    36.7,
+    11.7
+   ],
+   "b": [
+    242.2,
+    421.9
+   ],
+   "len": 458.8,
+   "wid": 138.2
+  },
+  "tibia": {
+   "w": 142,
+   "h": 368,
+   "at": [
+    1990,
+    434
+   ],
+   "a": [
+    49.1,
+    3
+   ],
+   "b": [
+    103.7,
+    364.2
+   ],
+   "len": 365.3,
+   "wid": 109.6
+  },
+  "tarsus": {
+   "w": 130,
+   "h": 316,
+   "at": [
+    2250,
+    486
+   ],
+   "a": [
+    55.7,
+    2.6
+   ],
+   "b": [
+    73.9,
+    310.5
+   ],
+   "len": 308.4,
+   "wid": 125.4,
+   "note": "a/b swapped by hand: the foot block at the tip is thicker than the knee joint"
+  },
+  "fang": {
+   "w": 139,
+   "h": 225,
+   "at": [
+    2476,
+    520
+   ],
+   "a": [
+    84.5,
+    5.8
+   ],
+   "b": [
+    22.6,
+    211.5
+   ],
+   "len": 214.9,
+   "wid": 117.9
+  }
+ }
+}
