@@ -28,6 +28,15 @@ const { chromium } = require('playwright');
     sv.bench = { room: 'W1', x: 3 * 32, y: 13 * 32 };
     sv.flags = sv.flags || {}; sv.flags.woke = 1;
     startGame(sv);
+    // EVERY STEP THE WALK ENTERS, in order (tutEnter runs once per step). Since the owner's order of
+    // 2026-11-26 (commit f027e220: "the system still requires me to go back inside after I go outside
+    // for no reason") the robot world's 'atk' and 'pack' lessons — the old purchase — pass wherever
+    // she is once Ratchet's thanks has put the pack in her hands, and 'heal' passes at once when she
+    // is whole: the three are entered and learned inside the pod's own frames, so a poll between
+    // drives never lands on them. What the walk ENTERED is the record, plus what the polls saw.
+    window.__tutEntered = [];
+    const te0 = window.tutEnter;
+    window.tutEnter = function (st) { if (st && st.id && window.__tutEntered[window.__tutEntered.length - 1] !== st.id) window.__tutEntered.push(st.id); return te0.apply(this, arguments); };
   });
   await p.waitForTimeout(900);
 
@@ -178,9 +187,6 @@ const { chromium } = require('playwright');
   const before = await p.evaluate(() => ({ cores: player.cores, max: player.maxCores(), scrap: G.save.scrap }));
   now = await drive('atk', new Function(`const e = (${toWinch})(); if (!e) return; if (player.iT > 0.2) { update(1 / 60); return; } keysP.KeyX = 1; keys.KeyX = 1; update(1 / 60); keys.KeyX = 0; keysP.KeyX = 0; for (let i = 0; i < 26; i++) update(1 / 60);`));
   await record(now);
-  const winchCalm = await p.evaluate(() => { const e = G.enemies.find(x => x && x.mechanism === 'winch'); return e ? { calm: !!e.calm, phase: e.phase } : null; });
-  const bit = await p.evaluate(() => ({ flag: !!G.save.flags.winchBit, cores: player.cores, max: player.maxCores(), knocks: G.save.flags.winchKnock | 0, dead: !!player.dead,
-    winch: (() => { const e = G.enemies.find(x => x && x.mechanism === 'winch'); return e ? { hp: e.hp, disabled: !!e.disabled } : null; })() }));
   // ...back through the booth door to him
   const toRatchet = () => {
     if (G.gateWalk) { for (let i = 0; i < 80 && G.gateWalk; i++) update(1 / 10); return false; }
@@ -224,6 +230,16 @@ const { chromium } = require('playwright');
     G.save.flags.heal = had; G.save.flags.tut = tut;
     return { locked, had: !!had };
   });
+  // THE CLAWS ONLY SCRATCH THE WINCH, AND IT STAYS CALM WHILE SHE IS TAUGHT. These were measured by
+  // the 'atk' drive, which has nothing to drive since 2026-11-26 (its step passes with the pack in her
+  // hands): so she walks out to the winch now, before the burst lesson, and claws it three times with
+  // the real key — the same blows the old step asked for.
+  await p.evaluate(new Function(`for (let n = 0; n < 40; n++) { const e = (${toWinch})(); if (e && G.roomId === 'A0' && G.state === 'PLAY' && !G.gateWalk) break; if (G.state === 'DIALOG') { (${page})(); } update(1 / 60); }
+    for (let k = 0, guard = 0; k < 3 && guard < 300; guard++) { const e = (${toWinch})(); if (!e) { update(1 / 60); continue; } if (player.iT > 0.2) { update(1 / 60); continue; }
+      keysP.KeyX = 1; keys.KeyX = 1; update(1 / 60); keys.KeyX = 0; keysP.KeyX = 0; for (let i = 0; i < 26; i++) update(1 / 60); k++; }`));
+  const winchCalm = await p.evaluate(() => { const e = G.enemies.find(x => x && x.mechanism === 'winch'); return e ? { calm: !!e.calm, phase: e.phase } : null; });
+  const bit = await p.evaluate(() => ({ flag: !!G.save.flags.winchBit, cores: player.cores, max: player.maxCores(), knocks: G.save.flags.winchKnock | 0, dead: !!player.dead,
+    winch: (() => { const e = G.enemies.find(x => x && x.mechanism === 'winch'); return e ? { hp: e.hp, disabled: !!e.disabled } : null; })() }));
   now = await drive('burst', new Function(`
     if (G.save.flags.opBurst) { update(1 / 60); return; }
     const e = (${toWinch})(); if (!e) return;
@@ -238,6 +254,8 @@ const { chromium } = require('playwright');
     if (n) { player.x = n.x + n.w / 2 - player.w / 2; player.vx = 0; player.on = true; update(1 / 60); doInteract(n); }
   });
   await record(now);
+  // (the walk is over: what it entered is read now, before the blocks below stage steps by hand)
+  const entered = await p.evaluate(() => window.__tutEntered.slice());
 
   // ---- THE WALK CANNOT BE SKIPPED BY LEAVING THE ROOM --------------------
   //
@@ -324,6 +342,7 @@ const { chromium } = require('playwright');
 
   await b.close();
 
+  console.log('steps entered: ' + entered.join(' -> '));
   console.log('reload mid-walk: ' + JSON.stringify(resume));
   console.log('steps reached: ' + seen.join(' -> '));
   console.log('Ratchet woke: ' + JSON.stringify(woke) + '   pod: ' + JSON.stringify(saved));
@@ -339,7 +358,11 @@ const { chromium } = require('playwright');
 
   const want = ['move', 'out', 'jump', 'claw', 'gate', 'booth', 'note', 'drawer', 'repair', 'pod', 'atk', 'pack', 'heal', 'burst', 'node', 'go'];
   const fails = [];
-  for (const w of want) if (!seen.includes(w)) fails.push('never reached the "' + w + '" step (got ' + seen.join(',') + ')');
+  const walked = [...new Set([...entered, ...seen])];
+  for (const w of want) if (!walked.includes(w)) fails.push('never reached the "' + w + '" step (got ' + walked.join(',') + ')');
+  // ...and in the owner's order: the walk never enters a step before one that comes ahead of it
+  const order = entered.filter(id => want.includes(id)).map(id => want.indexOf(id));
+  if (order.some((v, i) => i && v < order[i - 1])) fails.push('the steps were entered out of order: ' + entered.join(','));
   if (!letterRead) fails.push('the letter was not what the first E read');
   if (!woke.live || woke.spare !== 1 || woke.kit !== 0 || woke.quest !== 'active') fails.push('the repair did not wake him with the spare named and the errand given: ' + JSON.stringify(woke));
   if (saved.bench !== 'A0B' || saved.stored !== 'A0B') fails.push('the pod did not move the save point to the den: ' + JSON.stringify(saved));

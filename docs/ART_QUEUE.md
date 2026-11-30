@@ -375,7 +375,7 @@ the canon hero element and NULLFANG's studio plates. What is wrong, by panel:
 | `fight_a` | the hero off model; NULLFANG lilac | **RE-FIRED 2026-11-17**, installed |
 | `break_a` | NULLFANG drawn WHITE | **RE-FIRED 2026-11-17**, installed |
 | `f_walk` | NULLFANG ice-blue | **RE-FIRED 2026-11-17**, installed |
-| `m_down` | NULLFANG lilac | **RE-FIRED 2026-11-17**, installed |
+| `m_down` | NULLFANG lilac | **RE-FIRED 2026-11-17**; **deleted 2026-11-30**: the meeting no longer touches her, so the panel of her in the scrap went with the swipe |
 | the keeper's kneeling panel | captioned and drawn as "the sage": he is the Eye's AGENT (see STORY_CANON) | **RE-FIRED 2026-11-17** as TALLYMAN, with the three panels after it |
 
 Brief for each: the panel's own composition kept (use the existing panel as the

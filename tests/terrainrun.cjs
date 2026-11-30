@@ -53,6 +53,11 @@ const check = (name, ok, detail) => {
   const r = await page.evaluate(async () => {
     const sv = newSave(1); sv.time = 99; sv.flags.tut = 1; sv.flags.woke = 1;
     sv.abil = { dash: 1, djump: 1, wall: 1, emp: 1, key: 1 };
+    // NULLFANG HAS ALREADY MET HER. The meeting comes the first frame she has A2 (owner, 2026-11-30,
+    // commit a27a4f08: "the moment I enter the room, he appears. He roars") and his roar holds her
+    // where she stands (playerAwe) — a halt in front of no step, which is the scene and not the
+    // floor. Every walk she takes in A2 with control comes after it, so the room is walked met.
+    sv.flags.nfMeet = 1;
     startGame(sv);
     const rest = async n => { for (let i = 0; i < n; i++) await new Promise(k => requestAnimationFrame(k)); };
     await rest(40);

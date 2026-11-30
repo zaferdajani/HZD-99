@@ -100,6 +100,15 @@ const { chromium } = require('playwright');
             const shift = (A[i+1] - A[i]) - (B[i+1] - B[i]);
             if (shift > 6) veinTeal++; else if (shift < -6) veinPurple++;
           }
+          // COUNTED IN SCREEN PIXELS, not in the canvas buffer's. A new player starts on the LOW tier
+          // (owner, 2026-11-27: "Standard resolution should be low", commit 24be58e7; ledger row
+          // `qual-default`), whose buffer is 0.7 x 0.7 of the screen it fills: the same lion letting
+          // go changed 1474 buffer pixels on the old default (buffer = screen) and 738 on low. The
+          // rule is about what the player sees, so the counts are scaled to the screen area the
+          // canvas is shown at — on the old default that scale is 1 and the 1200 floor is unchanged.
+          const box = cv.getBoundingClientRect();
+          const area = (cv.width * cv.height) / Math.max(1, box.width * box.height);
+          veinPixels = Math.round(veinPixels / area); veinTeal = Math.round(veinTeal / area); veinPurple = Math.round(veinPurple / area);
         }
         G.break = null; G.boss = null;
       }

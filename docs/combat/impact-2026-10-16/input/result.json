@@ -3,7 +3,7 @@
   "normal": {
     "events": [
       {
-        "time": 99.7,
+        "time": 99.933,
         "room": "A1",
         "target": "crawler",
         "move": "slash",
@@ -22,11 +22,11 @@
     ],
     "enemyVx": 310
   },
-  "charge": 0.8998666666666675,
+  "charge": 0.8664333333333339,
   "special": {
     "events": [
       {
-        "time": 100.366,
+        "time": 100.4,
         "room": "A1",
         "target": "crawler",
         "move": "slash",
@@ -38,7 +38,7 @@
         "weapon": "claws"
       },
       {
-        "time": 101.333,
+        "time": 101.383,
         "room": "A1",
         "target": "crawler",
         "move": "burst",
@@ -60,8 +60,8 @@
       "clash",
       "bosshit"
     ],
-    "enemyVx": 716.0180076033377,
-    "build": "56b7825ef12a"
+    "enemyVx": 716.0231021174388,
+    "build": "88c9999076d7"
   },
   "expired": 0,
   "errors": []
