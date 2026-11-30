@@ -21,6 +21,18 @@ in `assets/source/`, wire it, photograph it, and run `node tests/run.cjs`.
 
 ---
 
+## 2cm. THE WATER'S EFFECTS AND THE FOUNDRY'S MELT ✱ WATER SHIPPED FROM THE PLATES 2026-11-30, SEQUENCES WAITING (owner: "water that has lines in it instead of actual water texture with water effects, maybe some waves" · "splashing sounds, ripple in the water ... I need juice to be in the game for all kingdoms")
+
+Every liquid is drawn from the owner's surface plates now (`js/water.js`, cut by `tools/waterfx.py`). Two
+things are stand-ins until fired: the SPLASH is one still per take grown and thinned into eight frames,
+and the FOUNDRY'S MELT is the water plates gradient-mapped to molten iron. The six blocks are written for the
+browser agent on `docs/logbook/web/waterfx.md` (GPT Image 2.6, Unlimited pack, 8-frame 4x2 sheets on black):
+a splash sequence, a wading ripple and wake, a droplet spray, a surface sparkle, the molten surface plate and
+a molten splash. When they land: archive in `assets/source/logbook/water/`, cut in `tools/waterfx.py` (the
+splash strips keep their 8 frames; the melt plate replaces `melt()`'s derivation), `node tests/run.cjs water`.
+
+---
+
 ## 2cl. THE SPIDER CAVE — its depths and its four new spiders ✱ DEPTHS SHIPPED 2026-11-30, SPIDER BODIES BLOCKED ON CREDITS 2026-11-29 (owner: "Think Lord of the Rings, Shelob's spider cave ... They shouldn't be cartoonish. It's a 3D work")
 
 The cave between WAXWARD and WIDOWLOOM (F4 the mouth, FS1-FS3, into F5) plays now with CODE-DRAWN

@@ -1,0 +1,137 @@
+{
+ "note": "THE WATER AND THE MELT (owner, 2026-11-30: \"splashing sounds, ripple in the water when I walk on, or splashes, all of that\"). Freesound files are the public HQ preview MP3s (~128 kbps), archived unchanged; each licence was read on its own page (2026-11-30) and is CC0 1.0 (http://creativecommons.org/publicdomain/zero/1.0/). Durations measured with ffprobe on the downloaded files. Cut by tools/water-audio.py; the cuts and their measured loudness in cuts.json. Also used, already archived in ../swamp/: lunge_splash_dive_bruno_529794.mp3 and tail_slap_kyles_637974.mp3.",
+ "files": [
+  {
+   "file": "wade_shallow_ryansitz_342932.mp3",
+   "category": "wading",
+   "title": "Wading in Shallow Water.wav",
+   "author": "ryansitz",
+   "page": "https://freesound.org/people/ryansitz/sounds/342932/",
+   "download": "https://cdn.freesound.org/previews/342/342932_5800259-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 26.45,
+   "sounds_like": "Feet lifted out of and put back into shallow water, H4N Zoom with a directional mic; four of its strokes are the wade"
+  },
+  {
+   "file": "wade_puddle_christopherjngs_861369.mp3",
+   "category": "wading",
+   "title": "Splashing Footsteps Shallow Water",
+   "author": "ChristopherJngs",
+   "page": "https://freesound.org/people/ChristopherJngs/sounds/861369/",
+   "download": "https://cdn.freesound.org/previews/861/861369_8154783-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 8.91,
+   "sounds_like": "Wading into and out of a puddle outside (field recording); one step is the fifth wade take"
+  },
+  {
+   "file": "jump_in_water_noxsound_585744.mp3",
+   "category": "splash in",
+   "title": "Foley_Natural_Water_Jump_Mono.wav",
+   "author": "Nox_Sound",
+   "page": "https://freesound.org/people/Nox_Sound/sounds/585744/",
+   "download": "https://cdn.freesound.org/previews/585/585744_9250976-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 14.5,
+   "sounds_like": "Three jumps into water (x3), Tascam DR-05, 48 kHz mono; each is a fall-in take"
+  },
+  {
+   "file": "step_out_pool_kyles_637948.mp3",
+   "category": "splash out",
+   "title": "water movement body step out of pool splash drips.flac",
+   "author": "kyles",
+   "page": "https://freesound.org/people/kyles/sounds/637948/",
+   "download": "https://cdn.freesound.org/previews/637/637948_612689-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 4.8,
+   "sounds_like": "A body stepping out of a pool, the water moving and dripping off it"
+  },
+  {
+   "file": "fish_jump_paulprit_507092.mp3",
+   "category": "fish breach",
+   "title": "Fish Jumping Splash 1.wav",
+   "author": "paulprit",
+   "page": "https://freesound.org/people/paulprit/sounds/507092/",
+   "download": "https://cdn.freesound.org/previews/507/507092_8682843-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 2.45,
+   "sounds_like": "A fish jumping out of the water and landing back in it"
+  },
+  {
+   "file": "fish_jump2_paulprit_507091.mp3",
+   "category": "fish breach",
+   "title": "Fish Jumping Splash 2.wav",
+   "author": "paulprit",
+   "page": "https://freesound.org/people/paulprit/sounds/507091/",
+   "download": "https://cdn.freesound.org/previews/507/507091_8682843-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 5.23,
+   "sounds_like": "A fish jumping and landing back, repeated splashes"
+  },
+  {
+   "file": "hull_laps_kyles_637206.mp3",
+   "category": "float bob",
+   "title": "boat knocks fiberglass water laps on hull.flac",
+   "author": "kyles",
+   "page": "https://freesound.org/people/kyles/sounds/637206/",
+   "download": "https://cdn.freesound.org/previews/637/637206_612689-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 41.93,
+   "sounds_like": "A boat's hull knocked, water lapping and slapping on it; three knocks are a float taking her weight"
+  },
+  {
+   "file": "lap_under_dock_trp_574869.mp3",
+   "category": "ambient lapping",
+   "title": "Water lapping gurgling under dock 05.mp3",
+   "author": "TRP",
+   "page": "https://freesound.org/people/TRP/sounds/574869/",
+   "download": "https://cdn.freesound.org/previews/574/574869_97550-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 45.02,
+   "sounds_like": "Lake water lapping and gurgling under a small dock (MiniDisc, Sony ECM-DS70P); 16 s of it looped near the water"
+  },
+  {
+   "file": "underwater_noxsound_482116.mp3",
+   "category": "underwater",
+   "title": "Ambiance_Underwater_Stereo.wav",
+   "author": "Nox_Sound",
+   "page": "https://freesound.org/people/Nox_Sound/sounds/482116/",
+   "download": "https://cdn.freesound.org/previews/482/482116_9250976-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 45.02,
+   "sounds_like": "Underwater ambience, Zoom H2N field recording; 12 s low-passed and looped while she is in the water"
+  },
+  {
+   "file": "mud_bubbling_breviceps_456806.mp3",
+   "category": "melt bubbling",
+   "title": "Hot Bubbling Mud",
+   "author": "Breviceps",
+   "page": "https://freesound.org/people/Breviceps/sounds/456806/",
+   "download": "https://cdn.freesound.org/previews/456/456806_9159316-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 12.8,
+   "sounds_like": "A hot bubbling mud pool, Thermal Wonderland, New Zealand: the melt's boil (looped) and its three bubbles"
+  },
+  {
+   "file": "shovel_sizzle_rabban625_436470.mp3",
+   "category": "melt sizzle",
+   "title": "ShovelSizzle8_mod.MP3",
+   "author": "rabban625",
+   "page": "https://freesound.org/people/rabban625/sounds/436470/",
+   "download": "https://cdn.freesound.org/previews/436/436470_2988281-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 3.94,
+   "sounds_like": "Live recording of a hot metal shovel put into water to cool: the sizzle of what touches the melt"
+  },
+  {
+   "file": "fire_whoosh_hnhnh_244926.mp3",
+   "category": "melt fire splash",
+   "title": "fire-whoosh.wav",
+   "author": "hnhnh",
+   "page": "https://freesound.org/people/hnhnh/sounds/244926/",
+   "download": "https://cdn.freesound.org/previews/244/244926_3983630-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link",
+   "duration_s": 3.89,
+   "sounds_like": "Diesel thrown on a fire (pitched and EQ'd by the author); with a splash pitched down under it, the fire the melt throws up"
+  }
+ ]
+}

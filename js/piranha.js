@@ -400,12 +400,8 @@ function pirDrawFin(c2, f, sc) {
   const rise = f.st === 'hold' ? 1 : clamp(f.t / PIR.tell, 0.35, 1);
   const H = 36 * k * rise, dir = f.face;
   c2.save();
-  // the wake: two lines opening behind it
-  c2.strokeStyle = 'rgba(225,255,250,0.75)'; c2.lineWidth = 1.6;
-  for (const sd of [-1, 1]) {
-    c2.beginPath(); c2.moveTo(x + dir * 6, y + 1);
-    c2.quadraticCurveTo(x - dir * 22, y + 2 + sd * 2, x - dir * 46, y + 2 + sd * 6); c2.stroke();
-  }
+  // the wake: the surface displaced behind it (js/water.js aqRipple), never drawn lines
+  if (typeof aqRipple === 'function' && (f._wake = (f._wake || 0) - (typeof DC !== 'undefined' ? DC.dt : 1 / 60)) <= 0) { f._wake = 0.13; aqRipple(x - dir * 10, s.surf, 0.4); }
   // the fin: riveted plate, notched trailing edge, a little water sheeting off it
   c2.translate(x, y);
   c2.scale(dir, 1);

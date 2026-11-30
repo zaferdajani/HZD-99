@@ -24,12 +24,13 @@
 //     at the whirl; a pipe on two chains that swings across the last water.
 //     Every one is a platform like Bilge's raft: the same x/y/w/h and per-frame
 //     delta the player's carry reads (entities.js platRide).
-//   THE LOOK. A surface that moves (two wave trains and the rings of whatever
-//     broke it), the light caught on it, the floats' reflections under it, the
-//     current's streaks, the whirl, the boil, a splash for everything that goes
-//     in; the colour deep and saturated (owner, 2026-11-29: "color saturation and
-//     contrast is horrible" — no grey). The fish are drawn into it, as dark
-//     bodies under the line.
+//   THE LOOK is js/water.js's (owner, 2026-11-30: "water that has lines in it
+//     instead of actual water texture"): the generated plate's body in two
+//     drifting layers and its shafts, a surface cut from the plate's waves on a
+//     sum of travelling waves, ripples that displace it, the generated splash for
+//     everything that goes in; the current is the texture moving and flotsam on
+//     it, the boil and the whirl are the surface heaving and pulled down. The
+//     fish are drawn into it, between its layers.
 //
 // Every float and the swing are code-drawn stand-ins until fired art lands:
 // a plate named for its kind in assets/characters/swamp/water/ (drum, crate,
@@ -105,22 +106,21 @@ function dcWaterAt(x) {
   for (const s of dcSpans()) if (x >= s.X0 && x < s.X1 && dcDepth(s, x) > 4) return s;
   return null;
 }
-// the moving line itself (two wave trains), used by the drawing and the floats
+// the moving line the floats ride (js/water.js aqWaveBase: the same travelling
+// waves the surface is drawn on, carried by the room's current). Not the
+// ripples: what she does to the water shows on it, but does not move what she
+// stands on or where a fish reads her flight from.
 function dcWave(s, x, t) {
+  if (typeof aqWaveBase === 'function') { const L = typeof AQ_LOOK !== 'undefined' ? AQ_LOOK[AQ_ROOM[G.roomId]] : null; return aqWaveBase(x, typeof AQ !== 'undefined' ? AQ.t : t, L ? L.amp : 1, s.cur); }
   return Math.sin(x * 0.045 + t * 2.1) * 1.6 + Math.sin(x * 0.11 - t * 3.3) * 0.9 + Math.sin(x * 0.019 - t * 0.8) * 1.2;
 }
-function dcRing(x, y, big) { DC.rings.push({ x, y, t: 0, T: big ? 1.1 : 0.8, r: big ? 46 : 26 }); if (DC.rings.length > 24) DC.rings.shift(); }
-// a splash: drops thrown up and out, a ring on the surface, foam where it went in
+// a ring where something broke the surface is DISPLACEMENT of it (js/water.js
+// aqRipple), never a drawn ring of light
+function dcRing(x, y, big) { if (typeof aqRipple === 'function') aqRipple(x, y, big ? 1 : 0.45); }
+// a splash: the generated splash on the line, the drops it throws, the ripple
 function dcSplash(x, y, size) {
   const k = size || 1;
-  dcRing(x, y, k > 0.9);
-  if (typeof addPart === 'function') {
-    const n = Math.round(10 * k);
-    for (let i = 0; i < n; i++)
-      addPart(x + rnd(-10, 10) * k, y - 2, rnd(-150, 150) * k, rnd(-380, -140) * k, rnd(0.35, 0.7), i % 3 ? '#bff6ff' : '#ffffff', rnd(1.6, 3.2), 1500, false);
-  }
-  DC.fx.push({ kind: 'foam', x, y, t: 0, T: 0.9, k });
-  if (DC.fx.length > 40) DC.fx.shift();
+  if (typeof aqSplash === 'function') aqSplash(x, y, k);
 }
 
 // ---- what floats ---------------------------------------------------------
@@ -422,10 +422,6 @@ function dcStep(dt) {
     if ((DC.boilT -= dt) <= 0) { DC.boilT = DC_PLANK.spawn; dcPlank(run, DC_PLANK.boil * TILE, true); }
     for (let i = G.plats.length - 1; i >= 0; i--) if (G.plats[i].dc && G.plats[i].gone && G.plats[i].gone()) G.plats.splice(i, 1);
   }
-  for (const r of DC.rings) r.t += dt;
-  DC.rings = DC.rings.filter(r => r.t < r.T);
-  for (const f of DC.fx) f.t += dt;
-  DC.fx = DC.fx.filter(f => f.t < f.T);
 }
 function dcPlank(s, x, fresh) {
   const p = new DcFloat('plank', x - DC_FLOAT.plank.w / 2, s);
@@ -451,10 +447,8 @@ function dcSwim(p, dt) {
     const w = DC.wet;
     DC.in = w && w.s === s ? { t: w.t, s, bitten: w.bitten } : { t: 0, s, bitten: 0 };
     DC.wet = null;
-    if (!w) {
-      dcSplash(cx, s.surf, Math.min(1.3, 0.6 + Math.abs(p.vy) / 900));
-      if (typeof playBuf === 'function') playBuf('k2_splash', 0.6, 0.95 + Math.random() * 0.1);
-    }
+    // (the take for it is js/water.js aqStep's aq_in, heard as she breaks the surface)
+    if (!w) dcSplash(cx, s.surf, Math.min(1.3, 0.6 + Math.abs(p.vy) / 900));
   }
   const I = DC.in; I.t += dt; I.s = s;
   // she floats with her head out: a spring toward treading depth, unless she
@@ -480,7 +474,6 @@ function dcSwim(p, dt) {
   // in the water she can always jump: the jump is how she gets out
   p.coyote = 0.12;
   p.airJumps = typeof hasMod === 'function' && hasMod('djump') ? (typeof hasSkill === 'function' && hasSkill('triple') ? 2 : 1) : 0;
-  if (Math.random() < dt * 9) dcRing(cx + rnd(-10, 10), s.surf, false);
   // FIRST TIME: say it, few words
   if (!(G.save.flags.pirIn)) { G.save.flags.pirIn = 1; if (typeof G.toast === 'function') G.toast(t('pir_in')); }
   // the water gives her back to the bank before it is a pit
@@ -495,139 +488,72 @@ function dcDrawFront(c2) {
   if (!spans.length) return false;
   if (G.roomId === 'SW1') return false;          // the Outfall keeps its own water (conduits-road.js), with the fish in it
   const t = DC.t;
+  if (typeof aqDrawFlot === 'function') aqDrawFlot(c2);   // SW7's flotsam, IN the water: drawn before it
   for (const s of spans) dcDrawWater(c2, s, t);
   if (typeof pirDrawAbove === 'function') pirDrawAbove(c2);
+  for (const s of spans) dcDrawRings(c2, s);
   return true;
 }
 function dcDrawWater(c2, s, t) {
-  // the line, sampled every 8 px; the body under it reaches down to the bed
-  // of each column (a shoulder of the bank is under a little water, the open
-  // run down to the frame's foot), so the water meets its banks on a slope
-  const pts = [], bed = [];
+  // the body under the line reaches down to the bed of each column (a shoulder
+  // of the bank is under a little water, the open run down to the frame's
+  // foot), eased between columns so the water meets its banks on a slope
   const B = s.bottom;
   const H2 = (G.grid.length - 2) * TILE;
-  const bedAt = (x) => {
+  const bedCol = (x) => {
     const d = dcDepth(s, x);
     if (d <= 0) return s.surf;
     return s.surf + d >= H2 - 1 ? B : s.surf + d;
   };
-  for (let x = s.X0; x <= s.X1; x += 8) {
-    pts.push([x, s.surf + dcWave(s, x, t) + dcRingLift(x, t)]);
-    // the bed, eased between columns so the edge is a slope, not a face
-    const a = bedAt(x - 12), b = bedAt(x + 12);
-    bed.push([x, Math.max(s.surf, (a + b) / 2)]);
+  const bedAt = (x) => Math.max(s.surf, (bedCol(x - 12) + bedCol(x + 12)) / 2);
+  // THE WATER IS THE GENERATED PLATE (js/water.js): its body in two drifting
+  // layers, its shafts, its surface a band of the plate's waves on the moving line
+  const look = typeof AQ_LOOK !== 'undefined' ? AQ_LOOK[AQ_ROOM[G.roomId]] || AQ_LOOK.canal : null;
+  const under = (cc) => { if (typeof pirDrawUnder === 'function') pirDrawUnder(cc, s); };
+  if (look && aqDrawBody(c2, { X0: s.X0, X1: s.X1, surf: s.surf, B, bed: bedAt, look, cur: s.cur, under })) {
+    dcRunEnds(s, t);
+    return;
   }
-  // where the line meets a bank it stops (no water drawn over the dry ground)
+  // ...until the plate has arrived: the body alone, the fish in it (no lines)
+  const pts = [], bed = [];
+  for (let x = s.X0; x <= s.X1; x += 8) { pts.push([x, s.surf + dcWave(s, x, t)]); bed.push([x, bedAt(x)]); }
   let i0 = 0, i1 = pts.length - 1;
   while (i0 < i1 && bed[i0][1] <= s.surf + 1) i0++;
   while (i1 > i0 && bed[i1][1] <= s.surf + 1) i1--;
   i0 = Math.max(0, i0 - 1); i1 = Math.min(pts.length - 1, i1 + 1);
   const P = pts.slice(i0, i1 + 1), Q = bed.slice(i0, i1 + 1);
   c2.save();
-  // the body: deep, green-blue and saturated, darkening fast with depth; what
-  // is in it is IN it (her legs, the floats' hulls, the fish)
   c2.beginPath();
   c2.moveTo(P[0][0], P[0][1]);
   for (const q of P) c2.lineTo(q[0], q[1]);
   for (let k = Q.length - 1; k >= 0; k--) c2.lineTo(Q[k][0], Q[k][1]);
   c2.closePath();
-  c2.save(); c2.clip();
+  c2.clip();
   const g = c2.createLinearGradient(0, s.surf - 4, 0, Math.min(B, s.surf + 110));
   g.addColorStop(0, 'rgba(18,150,148,0.62)');
   g.addColorStop(0.18, 'rgba(8,96,110,0.78)');
   g.addColorStop(0.6, 'rgba(4,44,70,0.92)');
   g.addColorStop(1, 'rgba(2,16,34,0.97)');
   c2.fillStyle = g; c2.fillRect(s.X0, s.surf - 8, s.X1 - s.X0, B - s.surf + 8);
-  // the fish under the line: dark bodies the water lies over
-  if (typeof pirDrawUnder === 'function') pirDrawUnder(c2, s);
-  // the light: slow caustic bands near the top, added
-  c2.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < 6; i++) {
-    const y0 = s.surf + 10 + i * 9;
-    c2.strokeStyle = 'rgba(70,230,210,' + (0.10 - i * 0.013).toFixed(3) + ')'; c2.lineWidth = 3 - i * 0.3;
-    c2.beginPath();
-    for (let x = s.X0; x <= s.X1; x += 16) {
-      const y = y0 + Math.sin(x * 0.03 + t * (1.2 + i * 0.2) + i) * 4 + Math.sin(x * 0.071 - t * 1.7) * 2;
-      if (x === s.X0) c2.moveTo(x, y); else c2.lineTo(x, y);
-    }
-    c2.stroke();
-  }
-  // the floats' reflections, broken by the waves: their colour under the line
-  for (const pl of G.plats || []) {
-    if (!pl.dc || pl.x + pl.w < s.X0 || pl.x > s.X1) continue;
-    const ry = s.surf + 4;
-    for (let k = 0; k < 4; k++) {
-      const w = pl.w * (0.9 - k * 0.15), sx = Math.sin(t * 3 + k * 1.7 + pl.x * 0.05) * 3;
-      c2.fillStyle = pl.kind === 'buoy' ? 'rgba(255,70,80,0.16)' : pl.kind === 'crate' ? 'rgba(90,220,255,0.14)' : 'rgba(255,150,70,0.14)';
-      c2.fillRect(pl.x + pl.w / 2 - w / 2 + sx, ry + k * 4, w, 2);
-    }
-  }
-  // the current: streaks drifting with it
-  if (s.cur) {
-    c2.strokeStyle = 'rgba(190,255,250,0.22)'; c2.lineWidth = 1.4;
-    for (let i = 0; i < 14; i++) {
-      const L = s.X1 - s.X0, x = s.X0 + ((i * 97 + t * s.cur * 1.3) % L), y = s.surf + 6 + (i * 13) % 34;
-      c2.beginPath(); c2.moveTo(x, y); c2.lineTo(x + 18 + (i % 3) * 8, y + Math.sin(t * 2 + i)); c2.stroke();
-    }
-  }
-  c2.restore();   // (the clip)
-  // the surface: a dark line under a bright one, and the sky caught on it
-  c2.strokeStyle = 'rgba(2,40,52,0.85)'; c2.lineWidth = 3;
-  c2.beginPath(); P.forEach((q, i) => i ? c2.lineTo(q[0], q[1] + 2.5) : c2.moveTo(q[0], q[1] + 2.5)); c2.stroke();
-  c2.strokeStyle = 'rgba(160,255,240,0.85)'; c2.lineWidth = 1.6;
-  c2.beginPath(); P.forEach((q, i) => i ? c2.lineTo(q[0], q[1]) : c2.moveTo(q[0], q[1])); c2.stroke();
-  // glints: short bright dashes riding the crests
-  c2.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < P.length; i += 3) {
-    const [x, y] = P[i], k = Math.sin(x * 0.07 + t * 2.6) * Math.sin(x * 0.013 - t * 0.9);
-    if (k < 0.45) continue;
-    c2.fillStyle = 'rgba(255,255,240,' + (0.65 * (k - 0.45) / 0.55).toFixed(3) + ')';
-    c2.fillRect(x - 5, y - 1, 10, 1.6);
-  }
-  c2.globalCompositeOperation = 'source-over';
-  dcDrawRings(c2, s);
-  // the culvert run's head and foot: the boil where the planks come up, the whirl where they go under
-  if (s.cur) {
-    const bx = DC_PLANK.boil * TILE, wx = DC_PLANK.whirl * TILE + 18;
-    for (let i = 0; i < 7; i++) {
-      const ph = (t * 1.4 + i / 7) % 1;
-      c2.fillStyle = 'rgba(220,255,250,' + (0.55 * (1 - ph)).toFixed(3) + ')';
-      c2.beginPath(); c2.arc(bx + Math.sin(i * 2.3) * 22, s.surf + 2 - ph * 3, 2 + ph * 3, 0, 7); c2.fill();
-    }
-    c2.save(); c2.translate(wx, s.surf + 2);
-    for (let i = 0; i < 4; i++) {
-      c2.strokeStyle = 'rgba(200,255,250,' + (0.5 - i * 0.1).toFixed(3) + ')'; c2.lineWidth = 2;
-      c2.beginPath(); c2.ellipse(0, 0, 34 - i * 8, 5 - i, 0, t * (3 + i) % 6.283, (t * (3 + i) % 6.283) + 4.2); c2.stroke();
-    }
-    c2.restore();
-  }
+  under(c2);
   c2.restore();
 }
-// rings where something broke the surface, foam where it went in
-function dcDrawRings(c2, s) {
-  // rings: where something broke the surface
-  for (const r of DC.rings) {
-    if (r.x < s.X0 - 40 || r.x > s.X1 + 40) continue;
-    const k = r.t / r.T;
-    c2.strokeStyle = 'rgba(220,255,250,' + (0.6 * (1 - k)).toFixed(3) + ')'; c2.lineWidth = 1.6;
-    c2.beginPath(); c2.ellipse(r.x, s.surf + 1, 6 + k * r.r, 1.5 + k * 4, 0, 0, 7); c2.stroke();
-  }
-  // foam where something went in
-  for (const f of DC.fx) {
-    if (f.kind !== 'foam' || f.x < s.X0 - 40 || f.x > s.X1 + 40) continue;
-    const k = f.t / f.T;
-    c2.fillStyle = 'rgba(240,255,255,' + (0.7 * (1 - k)).toFixed(3) + ')';
-    for (let i = 0; i < 6; i++) { c2.beginPath(); c2.ellipse(f.x + (i - 2.5) * 7 * f.k * (1 + k), s.surf + 1, 5 * f.k, 2.2, 0, 0, 7); c2.fill(); }
-  }
+// the culvert run's head and foot: the BOIL where the planks come up (the surface
+// heaving and bubbles breaking), the WHIRL where they go under (the surface
+// pulled down in turning ripples) — displacement and water, never drawn rings
+function dcRunEnds(s, t) {
+  if (!s.cur || typeof aqRipple !== 'function') return;
+  DC.endT = (DC.endT || 0) - DC.dt;
+  if (DC.endT > 0) return;
+  DC.endT = 0.16;
+  const bx = DC_PLANK.boil * TILE, wx = DC_PLANK.whirl * TILE + 18;
+  aqRipple(bx + rnd(-26, 26), s.surf, rnd(0.35, 0.7));
+  if (typeof addPart === 'function') addPart(bx + rnd(-22, 22), s.surf - 1, rnd(-15, 15), rnd(-50, -20), 0.3, '#dcfbf4', rnd(1.4, 2.4), 300, false);
+  aqRipple(wx + Math.cos(t * 4) * 22, s.surf, 0.4);
 }
-// a ring lifts the line a little where it passes
-function dcRingLift(x, t) {
-  let y = 0;
-  for (const r of DC.rings) {
-    const d = Math.abs(x - r.x), front = 6 + (r.t / r.T) * r.r;
-    if (Math.abs(d - front) < 10) y -= (1 - r.t / r.T) * 2.2 * Math.cos((d - front) / 10 * 1.57);
-  }
-  return y;
+// splashes over the line (the rings are the surface itself now: js/water.js)
+function dcDrawRings(c2, s) {
+  if (typeof aqDrawSplashes === 'function') aqDrawSplashes(c2, f => !f.melt && f.x > s.X0 - 60 && f.x < s.X1 + 60);
 }
 // THE WEIR HEAD: the canal runs on under the bank and pours out of its broken
 // face into the wallow below (SW8): a falling sheet, curving out as it drops,
@@ -637,7 +563,9 @@ function dcDrawWeir(c2) {
   const t = DC.t, top = 12 * TILE + 10, x0 = 16 * TILE, H = G.grid.length * TILE;
   c2.save();
   const edge = (y, k) => x0 + 2 + Math.pow(Math.max(0, y - top) / (H - top), 0.6) * 46 * k;
-  for (const [k, w, a] of [[1, 30, 0.55], [0.85, 18, 0.75]]) {
+  // the sheet is the canal's own water running down (js/water.js), its shafts the fall's streaks
+  const art = typeof aqDrawWeir === 'function' && aqDrawWeir(c2, edge, top, x0, H);
+  if (!art) for (const [k, w, a] of [[1, 30, 0.55], [0.85, 18, 0.75]]) {
     c2.beginPath();
     for (let y = top; y <= H; y += 8) c2.lineTo(edge(y, k) + Math.sin(y * 0.09 - t * 9) * 1.2, y);
     for (let y = H; y >= top; y -= 8) c2.lineTo(edge(y, k) + w + Math.sin(y * 0.07 - t * 8) * 1.5, y);
@@ -647,7 +575,7 @@ function dcDrawWeir(c2) {
     c2.fillStyle = g; c2.fill();
   }
   c2.strokeStyle = 'rgba(235,255,255,0.6)'; c2.lineWidth = 1.6;
-  for (let i = 0; i < 10; i++) {
+  if (!art) for (let i = 0; i < 10; i++) {
     const y = top + ((t * 380 + i * 41) % (H - top)), x = edge(y, 0.95) + 3 + (i % 5) * 5;
     c2.beginPath(); c2.moveTo(x, y); c2.lineTo(edge(y + 24, 0.95) + 3 + (i % 5) * 5, y + 24); c2.stroke();
   }

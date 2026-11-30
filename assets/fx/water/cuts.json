@@ -1,0 +1,122 @@
+{
+ "source": "assets/source/logbook/water",
+ "frames": {
+  "n": 8,
+  "w": 320,
+  "h": 181
+ },
+ "out": {
+  "body_a": {
+   "file": "assets/fx/water/body_a.webp",
+   "size": [
+    1024,
+    421
+   ],
+   "bytes": 4946
+  },
+  "body_b": {
+   "file": "assets/fx/water/body_b.webp",
+   "size": [
+    1024,
+    352
+   ],
+   "bytes": 3730
+  },
+  "shafts": {
+   "file": "assets/fx/water/shafts.webp",
+   "size": [
+    1024,
+    421
+   ],
+   "bytes": 13614
+  },
+  "surf": {
+   "file": "assets/fx/water/surf.webp",
+   "size": [
+    1024,
+    48
+   ],
+   "bytes": 4654
+  },
+  "splash_0": {
+   "file": "assets/fx/water/splash_0.webp",
+   "size": [
+    2560,
+    181
+   ],
+   "bytes": 218468
+  },
+  "splash_1": {
+   "file": "assets/fx/water/splash_1.webp",
+   "size": [
+    2560,
+    181
+   ],
+   "bytes": 207066
+  },
+  "melt_body": {
+   "file": "assets/fx/water/melt_body.webp",
+   "size": [
+    1024,
+    421
+   ],
+   "bytes": 20438
+  },
+  "melt_surf": {
+   "file": "assets/fx/water/melt_surf.webp",
+   "size": [
+    1024,
+    48
+   ],
+   "bytes": 4970
+  },
+  "flot_drum": {
+   "file": "assets/fx/water/flot_drum.webp",
+   "size": [
+    160,
+    109
+   ],
+   "bytes": 7026
+  },
+  "flot_lid": {
+   "file": "assets/fx/water/flot_lid.webp",
+   "size": [
+    160,
+    54
+   ],
+   "bytes": 4052
+  },
+  "flot_crate": {
+   "file": "assets/fx/water/flot_crate.webp",
+   "size": [
+    160,
+    142
+   ],
+   "bytes": 8974
+  },
+  "flot_buoy": {
+   "file": "assets/fx/water/flot_buoy.webp",
+   "size": [
+    160,
+    207
+   ],
+   "bytes": 10452
+  },
+  "flot_elbow": {
+   "file": "assets/fx/water/flot_elbow.webp",
+   "size": [
+    160,
+    91
+   ],
+   "bytes": 4962
+  },
+  "flot_plank": {
+   "file": "assets/fx/water/flot_plank.webp",
+   "size": [
+    160,
+    65
+   ],
+   "bytes": 5072
+  }
+ }
+}

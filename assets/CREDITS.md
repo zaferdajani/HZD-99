@@ -303,6 +303,32 @@ anyway. Licence: `source/audio/kenney-impact/License.txt`.
 
 Masters (the public preview MP3s) and `SOURCES.json` with every page and licence are in `source/audio/swamp/`. Real recordings, never oscillators.
 
+## The water and the melt — every liquid in the game (2026-11-30)
+
+The owner: "water that has lines in it instead of actual water texture with water effects" and "splashing
+sounds, ripple in the water when I walk on, or splashes, all of that. I need juice to be in the game for
+all kingdoms." Drawn by `js/water.js`.
+
+| file | source | what |
+|---|---|---|
+| `fx/water/body_a.webp`, `body_b.webp`, `shafts.webp`, `surf.webp` | Higgsfield, GPT Image 2.6 (the owner's run, 2K) — `source/logbook/water/env_surface_0.webp`, `env_surface_1.webp` | the water's two drifting body layers, its light shafts and the band of waves its surface is drawn from; cut, made seamless and sized by `tools/waterfx.py` (scale, fade and alpha only) |
+| `fx/water/splash_0.webp`, `splash_1.webp` | Higgsfield, GPT Image 2.6 — `source/logbook/water/vfx_splash_0.webp`, `vfx_splash_1.webp` | each splash still keyed off its black and cut into eight frames (thrown up from its foot, then thinning and falling back) by `tools/waterfx.py`; a stand-in until the sequences on `docs/logbook/web/waterfx.md` are fired |
+| `fx/water/flot_{drum,lid,crate,buoy,elbow,plank}.webp` | Higgsfield, GPT Image 2.6 — `source/logbook/water/env_flotsam_0.webp` | the flotsam on SW7's current, each object cut out on its own alpha |
+| `fx/water/melt_body.webp`, `melt_surf.webp` | derived from the same surface plates | the Foundry's melt: the plates' structure gradient-mapped to molten iron by `tools/waterfx.py`, a stand-in until the molten plate on `docs/logbook/web/waterfx.md` is fired |
+| `sfx/water/aq_wade1-4.ogg`, `aq_wade5.ogg` | **"Wading in Shallow Water.wav" by ryansitz** — https://freesound.org/people/ryansitz/sounds/342932/ ; **"Splashing Footsteps Shallow Water" by ChristopherJngs** — https://freesound.org/people/ChristopherJngs/sounds/861369/ | **CC0 1.0**. Her strokes in the water |
+| `sfx/water/aq_in1-3.ogg`, `aq_in4.ogg` | **"Foley_Natural_Water_Jump_Mono.wav" by Nox_Sound** — https://freesound.org/people/Nox_Sound/sounds/585744/ ; **"5 meters dive" by bruno.auzet** — https://freesound.org/people/bruno.auzet/sounds/529794/ | **CC0 1.0**. Her falling in |
+| `sfx/water/aq_out1-3.ogg` | **"water movement body step out of pool splash drips" by kyles** — https://freesound.org/people/kyles/sounds/637948/ (the third with a lap of 637206 under it) | **CC0 1.0**. Her climbing out |
+| `sfx/water/aq_breach1-3.ogg` | **"Fish Jumping Splash 1.wav"** and **"Fish Jumping Splash 2.wav" by paulprit** — https://freesound.org/people/paulprit/sounds/507092/ , https://freesound.org/people/paulprit/sounds/507091/ | **CC0 1.0**. A fish breaking the surface (among the piranhas' leap takes) |
+| `sfx/water/aq_bob1-3.ogg` | **"boat knocks fiberglass water laps on hull" by kyles** — https://freesound.org/people/kyles/sounds/637206/ | **CC0 1.0**. A float taking her weight |
+| `sfx/water/aq_strike1-2.ogg` | **"water splashes big hand slaps spray and wave" by kyles** — https://freesound.org/people/kyles/sounds/637974/ | **CC0 1.0**. Her blade into the water |
+| `sfx/water/amb_aqlap.ogg` | **"Water lapping gurgling under dock 05" by TRP** — https://freesound.org/people/TRP/sounds/574869/ | **CC0 1.0**. Looped near the water |
+| `sfx/water/amb_aqunder.ogg` | **"Ambiance_Underwater_Stereo.wav" by Nox_Sound** — https://freesound.org/people/Nox_Sound/sounds/482116/ | **CC0 1.0**. Looped, low-passed, while she is in it (the score steps back) |
+| `sfx/water/aq_bubble1-3.ogg`, `amb_aqmelt.ogg` | **"Hot Bubbling Mud" by Breviceps** — https://freesound.org/people/Breviceps/sounds/456806/ | **CC0 1.0**. The melt's boil and its bubbles |
+| `sfx/water/aq_sizzle1-2.ogg` | **"ShovelSizzle8_mod.MP3" by rabban625** — https://freesound.org/people/rabban625/sounds/436470/ | **CC0 1.0**. What touches the melt |
+| `sfx/water/aq_fire1-2.ogg` | **"fire-whoosh.wav" by hnhnh** — https://freesound.org/people/hnhnh/sounds/244926/ with 585744 / 529794 pitched down under it | **CC0 1.0**. The fire the melt throws up |
+
+Masters (the public preview MP3s, unchanged) and `SOURCES.json` with every page and licence are in `source/audio/water/`; the cuts and each one's measured loudness in `source/audio/water/cuts.json` (`tools/water-audio.py`). Real recordings, never oscillators.
+
 ## The sewer — UNDERTOW's caves in the robot world (2026-11-24)
 
 | file | source | what |
