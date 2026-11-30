@@ -1,0 +1,251 @@
+{
+ "aq_wade1": {
+  "out": "assets/sfx/water/aq_wade1.ogg",
+  "layers": [
+   "assets/source/audio/water/wade_shallow_ryansitz_342932.mp3"
+  ],
+  "seconds": 0.5,
+  "loudest_100ms_rms": 0.217
+ },
+ "aq_wade2": {
+  "out": "assets/sfx/water/aq_wade2.ogg",
+  "layers": [
+   "assets/source/audio/water/wade_shallow_ryansitz_342932.mp3"
+  ],
+  "seconds": 0.5,
+  "loudest_100ms_rms": 0.215
+ },
+ "aq_wade3": {
+  "out": "assets/sfx/water/aq_wade3.ogg",
+  "layers": [
+   "assets/source/audio/water/wade_shallow_ryansitz_342932.mp3"
+  ],
+  "seconds": 0.523,
+  "loudest_100ms_rms": 0.201
+ },
+ "aq_wade4": {
+  "out": "assets/sfx/water/aq_wade4.ogg",
+  "layers": [
+   "assets/source/audio/water/wade_shallow_ryansitz_342932.mp3"
+  ],
+  "seconds": 0.561,
+  "loudest_100ms_rms": 0.226
+ },
+ "aq_wade5": {
+  "out": "assets/sfx/water/aq_wade5.ogg",
+  "layers": [
+   "assets/source/audio/water/wade_puddle_christopherjngs_861369.mp3"
+  ],
+  "seconds": 0.55,
+  "loudest_100ms_rms": 0.208
+ },
+ "aq_in1": {
+  "out": "assets/sfx/water/aq_in1.ogg",
+  "layers": [
+   "assets/source/audio/water/jump_in_water_noxsound_585744.mp3"
+  ],
+  "seconds": 1.35,
+  "loudest_100ms_rms": 0.248
+ },
+ "aq_in2": {
+  "out": "assets/sfx/water/aq_in2.ogg",
+  "layers": [
+   "assets/source/audio/water/jump_in_water_noxsound_585744.mp3"
+  ],
+  "seconds": 1.405,
+  "loudest_100ms_rms": 0.216
+ },
+ "aq_in3": {
+  "out": "assets/sfx/water/aq_in3.ogg",
+  "layers": [
+   "assets/source/audio/water/jump_in_water_noxsound_585744.mp3"
+  ],
+  "seconds": 1.522,
+  "loudest_100ms_rms": 0.247
+ },
+ "aq_in4": {
+  "out": "assets/sfx/water/aq_in4.ogg",
+  "layers": [
+   "assets/source/audio/swamp/lunge_splash_dive_bruno_529794.mp3"
+  ],
+  "seconds": 1.42,
+  "loudest_100ms_rms": 0.24
+ },
+ "aq_out1": {
+  "out": "assets/sfx/water/aq_out1.ogg",
+  "layers": [
+   "assets/source/audio/water/step_out_pool_kyles_637948.mp3"
+  ],
+  "seconds": 1.5,
+  "loudest_100ms_rms": 0.174
+ },
+ "aq_out2": {
+  "out": "assets/sfx/water/aq_out2.ogg",
+  "layers": [
+   "assets/source/audio/water/step_out_pool_kyles_637948.mp3"
+  ],
+  "seconds": 1.555,
+  "loudest_100ms_rms": 0.237
+ },
+ "aq_out3": {
+  "out": "assets/sfx/water/aq_out3.ogg",
+  "layers": [
+   "assets/source/audio/water/step_out_pool_kyles_637948.mp3",
+   "assets/source/audio/water/hull_laps_kyles_637206.mp3"
+  ],
+  "seconds": 1.604,
+  "loudest_100ms_rms": 0.217
+ },
+ "aq_breach1": {
+  "out": "assets/sfx/water/aq_breach1.ogg",
+  "layers": [
+   "assets/source/audio/water/fish_jump_paulprit_507092.mp3"
+  ],
+  "seconds": 1.555,
+  "loudest_100ms_rms": 0.225
+ },
+ "aq_breach2": {
+  "out": "assets/sfx/water/aq_breach2.ogg",
+  "layers": [
+   "assets/source/audio/water/fish_jump2_paulprit_507091.mp3"
+  ],
+  "seconds": 0.805,
+  "loudest_100ms_rms": 0.222
+ },
+ "aq_breach3": {
+  "out": "assets/sfx/water/aq_breach3.ogg",
+  "layers": [
+   "assets/source/audio/water/fish_jump2_paulprit_507091.mp3"
+  ],
+  "seconds": 0.841,
+  "loudest_100ms_rms": 0.206
+ },
+ "aq_bob1": {
+  "out": "assets/sfx/water/aq_bob1.ogg",
+  "layers": [
+   "assets/source/audio/water/hull_laps_kyles_637206.mp3"
+  ],
+  "seconds": 0.6,
+  "loudest_100ms_rms": 0.225
+ },
+ "aq_bob2": {
+  "out": "assets/sfx/water/aq_bob2.ogg",
+  "layers": [
+   "assets/source/audio/water/hull_laps_kyles_637206.mp3"
+  ],
+  "seconds": 0.622,
+  "loudest_100ms_rms": 0.221
+ },
+ "aq_bob3": {
+  "out": "assets/sfx/water/aq_bob3.ogg",
+  "layers": [
+   "assets/source/audio/water/hull_laps_kyles_637206.mp3"
+  ],
+  "seconds": 0.68,
+  "loudest_100ms_rms": 0.21
+ },
+ "aq_strike1": {
+  "out": "assets/sfx/water/aq_strike1.ogg",
+  "layers": [
+   "assets/source/audio/swamp/tail_slap_kyles_637974.mp3"
+  ],
+  "seconds": 0.585,
+  "loudest_100ms_rms": 0.216
+ },
+ "aq_strike2": {
+  "out": "assets/sfx/water/aq_strike2.ogg",
+  "layers": [
+   "assets/source/audio/swamp/tail_slap_kyles_637974.mp3"
+  ],
+  "seconds": 0.662,
+  "loudest_100ms_rms": 0.201
+ },
+ "aq_bubble1": {
+  "out": "assets/sfx/water/aq_bubble1.ogg",
+  "layers": [
+   "assets/source/audio/water/mud_bubbling_breviceps_456806.mp3"
+  ],
+  "seconds": 0.538,
+  "loudest_100ms_rms": 0.249
+ },
+ "aq_bubble2": {
+  "out": "assets/sfx/water/aq_bubble2.ogg",
+  "layers": [
+   "assets/source/audio/water/mud_bubbling_breviceps_456806.mp3"
+  ],
+  "seconds": 0.538,
+  "loudest_100ms_rms": 0.297
+ },
+ "aq_bubble3": {
+  "out": "assets/sfx/water/aq_bubble3.ogg",
+  "layers": [
+   "assets/source/audio/water/mud_bubbling_breviceps_456806.mp3"
+  ],
+  "seconds": 0.538,
+  "loudest_100ms_rms": 0.216
+ },
+ "aq_sizzle1": {
+  "out": "assets/sfx/water/aq_sizzle1.ogg",
+  "layers": [
+   "assets/source/audio/water/shovel_sizzle_rabban625_436470.mp3"
+  ],
+  "seconds": 1.4,
+  "loudest_100ms_rms": 0.209
+ },
+ "aq_sizzle2": {
+  "out": "assets/sfx/water/aq_sizzle2.ogg",
+  "layers": [
+   "assets/source/audio/water/shovel_sizzle_rabban625_436470.mp3"
+  ],
+  "seconds": 1.604,
+  "loudest_100ms_rms": 0.254
+ },
+ "aq_fire1": {
+  "out": "assets/sfx/water/aq_fire1.ogg",
+  "layers": [
+   "assets/source/audio/water/fire_whoosh_hnhnh_244926.mp3",
+   "assets/source/audio/water/jump_in_water_noxsound_585744.mp3"
+  ],
+  "seconds": 1.52,
+  "loudest_100ms_rms": 0.207
+ },
+ "aq_fire2": {
+  "out": "assets/sfx/water/aq_fire2.ogg",
+  "layers": [
+   "assets/source/audio/water/fire_whoosh_hnhnh_244926.mp3",
+   "assets/source/audio/swamp/lunge_splash_dive_bruno_529794.mp3"
+  ],
+  "seconds": 1.893,
+  "loudest_100ms_rms": 0.231
+ },
+ "amb_aqlap": {
+  "out": "assets/sfx/water/amb_aqlap.ogg",
+  "layers": [
+   "assets/source/audio/water/lap_under_dock_trp_574869.mp3"
+  ],
+  "seconds": 16.0,
+  "loop": true,
+  "loudest_100ms_rms": 0.11,
+  "mean_rms": 0.027
+ },
+ "amb_aqunder": {
+  "out": "assets/sfx/water/amb_aqunder.ogg",
+  "layers": [
+   "assets/source/audio/water/underwater_noxsound_482116.mp3"
+  ],
+  "seconds": 12.0,
+  "loop": true,
+  "loudest_100ms_rms": 0.227,
+  "mean_rms": 0.139
+ },
+ "amb_aqmelt": {
+  "out": "assets/sfx/water/amb_aqmelt.ogg",
+  "layers": [
+   "assets/source/audio/water/mud_bubbling_breviceps_456806.mp3"
+  ],
+  "seconds": 11.063,
+  "loop": true,
+  "loudest_100ms_rms": 0.249,
+  "mean_rms": 0.052
+ }
+}

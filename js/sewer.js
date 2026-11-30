@@ -314,7 +314,8 @@ function swUpdate(dt) {
     const feet = player.y + player.h, cx = player.x + player.w / 2;
     for (const [x0, x1, row] of W) {
       if (cx > x0 * TILE && cx < (x1 + 1) * TILE && feet > row * TILE + 14) {
-        if (typeof playBuf === 'function') playBuf('k2_splash', 0.6);
+        if (typeof aqSplash === 'function') { aqSplash(cx, row * TILE + 6, 0.9); aqCue('aq_in'); }
+        else if (typeof playBuf === 'function') playBuf('k2_splash', 0.6);
         player.hurt(1, player.x, 'sewer.water');   // (her own x: water has no side)
         if (!player.dead && typeof hazardRescue === 'function') hazardRescue(player);
         break;
@@ -329,6 +330,13 @@ function swDrawFront(c2) {
   if (!W) return;
   for (const [x0, x1, row] of W) {
     const X0 = x0 * TILE, X1 = (x1 + 1) * TILE, Y = row * TILE + 6, B = (row + 1) * TILE + 8;
+    // the channel's water is the generated plate, murked (js/water.js); one tile
+    // deep, soft at its banks (the bed rises into each end)
+    if (typeof aqDrawBody === 'function' && aqDrawBody(c2, { X0: X0 - 6, X1: X1 + 6, surf: Y, B, look: AQ_LOOK.sewer,
+      bed: (x) => x < X0 + 10 ? Y + (B - Y) * Math.max(0, (x - X0 + 6) / 16) : x > X1 - 10 ? Y + (B - Y) * Math.max(0, (X1 + 6 - x) / 16) : B })) {
+      if (typeof aqDrawSplashes === 'function') aqDrawSplashes(c2, f => !f.melt && f.x > X0 - 60 && f.x < X1 + 60);
+      continue;
+    }
     // one tile deep and soft at its banks: water lying in a cut, never a block
     c2.save();
     c2.beginPath();

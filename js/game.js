@@ -7595,6 +7595,12 @@ function* drawTilesSteps(P) {
         // resembles a place to stand.
         const lt = performance.now() / 1000;
         const cr = rkMix(P.dark, '#000000', 0.55);
+        // THE MELT IS LIVE (js/water.js): this layer is BAKED, so whatever moved
+        // here was frozen at the bake's instant. Its body, surface, heat and
+        // splashes are drawn every frame in the front pass; the bake keeps only
+        // the crust UNDER its waves (a crust to the tile's top would be a
+        // straight dark edge over the moving surface)
+        if (ch === '^' && typeof aqMeltLive === 'function' && aqMeltLive()) { c.fillStyle = cr; c.fillRect(X, Y + 9, TILE, TILE - 9); c.restore(); continue; }
         c.fillStyle = cr; c.fillRect(X, Y, TILE, TILE);
         // the surface, as a wave: two slow sines out of phase, sampled across
         // the tile, so neighbouring tiles join into one continuous swell
@@ -16768,6 +16774,8 @@ function drawWorldFrame() {
   drawBreakHint();
   for (const p of G.pickups) p.draw(c);
   if (G.pools) for (const q of G.pools) {
+    // a spill is the same liquid as the kingdom's (js/water.js): molten iron or acid, textured and moving
+    if (typeof aqDrawPool === 'function' && aqDrawPool(c, q)) continue;
     const a = Math.min(1, q.t / 0.8) * 0.55;
     c.save();
     c.globalAlpha = a;

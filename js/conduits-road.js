@@ -197,7 +197,9 @@ function k2Update(dt) {
     const feet = player.y + player.h, cx = player.x + player.w / 2;
     for (const [x0, x1, row] of W) {
       if (cx > x0 * TILE && cx < (x1 + 1) * TILE && feet > row * TILE + 14) {
-        if (typeof playBuf === 'function') playBuf('k2_splash', 0.6);
+        // she goes in: the splash and the recorded plunge (js/water.js)
+        if (typeof aqSplash === 'function') { aqSplash(cx, row * TILE + 6, 1.1); aqCue('aq_in'); }
+        else if (typeof playBuf === 'function') playBuf('k2_splash', 0.6);
         player.hurt(1, player.x, 'swamp.water');
         if (!player.dead && typeof hazardRescue === 'function') hazardRescue(player);
         break;
@@ -296,6 +298,31 @@ function k2DrawFront(c2) {
   const W = own ? null : k2Water(id);
   if (W) for (const [x0, x1, row] of W) {
     const X0 = x0 * TILE, X1 = (x1 + 1) * TILE, Y = row * TILE + 6, B = (ROOMS[id].h) * TILE;
+    // THE WATER IS THE GENERATED PLATE (js/water.js): the Outfall's murk, the
+    // wallow's; the raft's deck kept out of it; the school under it; what breaks
+    // it (the raft's drums, MIREJAW coming up) a ripple — displacement, not a ring
+    if (typeof aqDrawBody === 'function') {
+      const rf0 = k2Raft();
+      const S0 = typeof dcSpans === 'function' && dcOwns(id) ? dcSpans().find(q => q.x0 === x0) : null;
+      const drawn = aqDrawBody(c2, {
+        X0, X1, surf: Y, B, look: AQ_LOOK[AQ_ROOM[id]] || AQ_LOOK.wallow,
+        hole: rf0 ? [rf0.x - 4, rf0.y - 14, rf0.w + 8, 26] : null,
+        under: S0 && typeof pirDrawUnder === 'function' ? (cc) => pirDrawUnder(cc, S0) : null,
+      });
+      if (drawn) {
+        if ((K2.ripT = (K2.ripT || 0) - 1 / 60) <= 0) {
+          K2.ripT = 0.45;
+          if (rf0 && rf0.x + rf0.w > X0 && rf0.x < X1) { aqRipple(rf0.x + 18, Y, rf0.st === 'go' ? 0.7 : 0.35); aqRipple(rf0.x + rf0.w - 18, Y, rf0.st === 'go' ? 0.7 : 0.35); }
+          if (G.boss && G.boss.kind === 'mirejaw' && typeof mjSurfaceX === 'function') {
+            const sx = mjSurfaceX(G.boss);
+            if (sx != null && sx > X0 && sx < X1) { aqRipple(sx, Y, 0.9); aqRipple(sx + 40, Y, 0.6); }
+          }
+        }
+        // (the Outfall's splashes are drawn with its fish, below)
+        if (!S0 && typeof aqDrawSplashes === 'function') aqDrawSplashes(c2, f => !f.melt && f.x > X0 - 60 && f.x < X1 + 60);
+        continue;
+      }
+    }
     // the body of the water: dark, green, and only half clear, so what stands
     // in it is IN it
     const g = c2.createLinearGradient(0, Y, 0, B);
