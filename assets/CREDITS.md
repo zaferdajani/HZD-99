@@ -385,3 +385,40 @@ WAXWARD and WIDOWLOOM are drawn in code as stand-ins (`js/hum-rig.js`) until the
 (docs/ART_QUEUE.md §2ci). VENOMSPIRE is drawn from the owner's articulated kit (below).
 
 `source/logbook/**` — the character logbook (2026-11-29): original images generated for this game on Higgsfield (GPT Image 2.6) from the game's own plates as references; not shipped until the owner approves and they are cut into the game.
+
+## THE JUICE — every body's own hit, fall and wind-up; her feet on every dry ground (2026-11-30)
+
+The owner: "I need juice to be in the game for all kingdoms and enemies." Every take in `sfx/juice/` is cut by
+`tools/juice-audio.py` (layers, cut points and rates in the script; `source/audio/juice/cuts.json`, with each
+take's measured loudness) from **CC0 1.0** recordings on Freesound, archived unchanged (the public HQ preview MP3s)
+in `source/audio/juice/` with `SOURCES.json` — every page, author and licence, each licence read on the sound's own
+page (fetched by `tools/juice-fetch.py`). Real recordings, never oscillators. `js/juice.js` plays them through
+`FIGHT_VOICE`, at the level each take's measured loudness asks for. Some takes also layer recordings already
+archived and credited above (the hive's squelches, sand and cockroach; the fight's yelping dog, gravel steps, rock
+jump, cloth, plate scratch and body fall) and the Kenney impacts (`sfx/hits/`).
+
+| file | what | source (all **CC0 1.0**) |
+|---|---|---|
+| `sfx/juice/jg_*.ogg` | glass and crystal struck and shattered (PRISM, LENS, LATTICE) | **"neon tube smash explode shatter glass debris.flac" by kyles** — https://freesound.org/people/kyles/sounds/453499/ |
+| `sfx/juice/ji_*.ogg` | ice struck and shattered (the rime coil, GLACIERE) | **"Breaking icicles 3" by AugustSandberg** — https://freesound.org/people/AugustSandberg/sounds/677717/ ; **"Ice crackles under pressure" by Wigglesworth** — https://freesound.org/people/Wigglesworth/sounds/838106/ |
+| `sfx/juice/jc_*.ogg` | chitin: the hive's and the spiders' shells cracking | **"R21-39-Nut Shells Breaking.wav" by craigsmith** — https://freesound.org/people/craigsmith/sounds/481915/ ; **"Egg shell crunching" by greenlinker** — https://freesound.org/people/greenlinker/sounds/757512/ |
+| `sfx/juice/jo_*.ogg` | the nest's ichor (the snare, MOTHER, the grub) | **"Step on a slug (Splat!) 1"**, **"Mud Splat"** by Breviceps — https://freesound.org/people/Breviceps/sounds/447929/ , https://freesound.org/people/Breviceps/sounds/445109/ ; **"Icky Worm Slime Monster" by qubodup** — https://freesound.org/people/qubodup/sounds/200279/ |
+| `sfx/juice/js_*.ogg` | slag and embers (the blob, the kiln vent, FURNACE CHOIR, the moth) | **"Combust.wav" by GrimGrum** — https://freesound.org/people/GrimGrum/sounds/412558/ ; **"Water Poured onto a Burning Fireplace – Hissing Steam and Sizzling Embers" by bassimat** — https://freesound.org/people/bassimat/sounds/870180/ ; **"Rocks Crumbling from room or cave" by ALLANZ10D** — https://freesound.org/people/ALLANZ10D/sounds/155934/ |
+| `sfx/juice/jm_*.ogg` | a machine coming apart; the breaker's sparks | **"Scrap metal dropping / crashing" by SamsterBirdies** — https://freesound.org/people/SamsterBirdies/sounds/587443/ ; **"Welding_1_short_bursts.wav" by ivolipa** — https://freesound.org/people/ivolipa/sounds/385993/ |
+| `sfx/juice/jb_*.ogg`, `fz_tbell.ogg` | CHIME's break; FURNACE CHOIR's wind-up | **"Montbell (Bonshō) von Japan" by Vurca** — https://freesound.org/people/Vurca/sounds/397352/ |
+| `sfx/juice/fz_tlion.ogg` | NULLFANG's wind-up | **"lion_mad.wav" by Brazilio123** — https://freesound.org/people/Brazilio123/sounds/663856/ |
+| `sfx/juice/fz_thawk.ogg` | TALONHOST's wind-up | **"hawk.wav" by denalwa** — https://freesound.org/people/denalwa/sounds/582183/ |
+| `sfx/juice/fz_tglass.ogg`, `fz_tice.ogg` | PRISM's wind-up; GLACIERE's (a frost ring under icicles cracking) | **"ANI - Wine glass - Rubbing 1a" by ani_music** — https://freesound.org/people/ani_music/sounds/198403/ ; 677717, as above |
+| `sfx/juice/fz_tslime.ogg` | MOTHER's wind-up | 200279, as above |
+| `sfx/juice/al_yelp2.ogg`, `al_fall.ogg`, `jx_*.ogg` | a wolf going down; a heavy body falling; an agent's robe | the fight's archived **"Dog Yelping" by unfa** (160478), **body fall** by leonelmail (504626), **cloth rustle** by brandondelehoy (494797) — `source/audio/fight/` |
+| `sfx/juice/jf_grass_*.ogg` | her landing and dash on grass | **"Footsteps on grass" by ChloePieterse** — https://freesound.org/people/ChloePieterse/sounds/764531/ ; **"Footsteps and Scuffing Grass and Gravel" by DaniloSFX** — https://freesound.org/people/DaniloSFX/sounds/672743/ |
+| `sfx/juice/jf_metal_*.ogg` | her landing and dash on a metal deck | **"Footsteps On Metal" by IENBA** — https://freesound.org/people/IENBA/sounds/834029/ ; the fight's plate scratch (707638) |
+| `sfx/juice/jf_rock_*.ogg`, `jf_slag_*.ogg` | her landing, dash and (slag) steps on rock and cinder | **"Human jumping down to gravel w/ impact" by DeqstersLab** — https://freesound.org/people/DeqstersLab/sounds/819656/ ; the fight's gravel steps (679108) and rock jump (558477); 870180 |
+| `sfx/juice/jf_ice_*.ogg` | her landing and dash on ice and snow | **"Snow Footsteps Crunch 1 Mono.wav" by JRWEntertainment** — https://freesound.org/people/JRWEntertainment/sounds/614137/ |
+| `sfx/juice/jf_org_*.ogg` | her landing and dash on the nest | **"Muddy Boots" by Breviceps** — https://freesound.org/people/Breviceps/sounds/447928/ ; 447929 ; the hive's squelch (649982) |
+| `sfx/juice/jf_silk_*.ogg` | her feet in the spider cave's silk | **"Peeling and Ripping Off Tape" by Jarebear1223** — https://freesound.org/people/Jarebear1223/sounds/618541/ |
+| `sfx/juice/jf_sand_*.ogg` | her steps, landing and dash on sand | **"Footsteps wearing sneakers and jeans walking on dry sand in the desert" by felix.blume** — https://freesound.org/people/felix.blume/sounds/705743/ ; the hive's sand digging (859916, 662864) |
+
+The debris that flies off a struck body and the dust her feet throw up are small code-drawn pieces (as the
+game's sparks and scrap always were); the bigger impact and break pictures wait on the generator
+(`docs/logbook/web/juicefx.md`).

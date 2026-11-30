@@ -873,13 +873,19 @@ function camSX() { return cam.x+(cam.shakeX||0); }
 function camSY() { return cam.y+(cam.shakeY||0); }
 
 let parts = [];
+// THE JUICE'S OWN PIECES (js/juice.js: the accent off a struck body, a fall's debris, her dust) live in a
+// list of their own, under a budget of their own, drawn and stepped with the rest. They must not take
+// room in `parts`: a burst that finds the budget full draws fewer dice (metalBurst rolls a piece's spin
+// only when the piece exists), and the fights replay on seeded dice (tests/gauntlet/lib.cjs).
+let partsFx = [], PARTS_FX = false;
 function addPart(x, y, vx, vy, life, color, size, grav, glow) {
   if (typeof FOE_READ !== 'undefined' && FOE_READ.sil) return;   // a rim's stencil pass lays nothing (js/foeread.js)
   // the budget is the device's, not the effect's — every burst in the game asks
   // for as many as it wants and gets as many as this machine can draw
-  if (parts.length >= (typeof QUAL !== 'undefined' ? QUAL.parts : 600)) return;
+  const L = PARTS_FX ? partsFx : parts;
+  if (L.length >= (typeof QUAL !== 'undefined' ? QUAL.parts : 600) * (PARTS_FX ? 0.5 : 1)) return;
   const p = { x, y, vx, vy, life, life0: life, color, size: size || 3, grav: grav == null ? 600 : grav, glow: !!glow };
-  parts.push(p); return p;
+  L.push(p); return p;
 }
 // Tiny cosmetic hardware, never pickups or lost robot limbs. Shares the
 // existing particle budget, room cleanup and clock; no new unbounded emitter.
@@ -887,11 +893,23 @@ function addPart(x, y, vx, vy, life, color, size, grav, glow) {
 // struck plate the way the blow was going — three pieces in four — and the
 // rest kicks back toward the striker, which is what makes it read as a hit and
 // not as a leak.
-function metalBurst(x, y, count, heavy, away) {
-  let available = Math.max(0, 80 - parts.filter(p => p.metal).length);
+// `mat` (optional, js/juice.js JUICE_MAT): the pieces are what the struck body is made of — glass
+// slivers, ice chips, slag clods, ichor drops that splat, chitin flakes, cloth fibres — in its colours,
+// falling as that stuff falls. The COUNT is the blow's, whatever the material (tests/combat-impact-*).
+function metalBurst(x, y, count, heavy, away, mat, e) {
+  let available = Math.max(0, 80 - (PARTS_FX ? partsFx : parts).filter(p => p.metal).length);
+  const M = mat && typeof JUICE_MAT !== 'undefined' ? JUICE_MAT[mat] : null;
+  const cols = M ? (typeof juiceBits === 'function' ? juiceBits(e, mat) : M.bits) : null;
   for (let i = 0; i < Math.min(count, available); i++) {
     const side = away ? (i % 4 === 3 ? -away * 0.5 : away) : 0;
     const vx = side ? side * rnd(0.25, 1) * (heavy ? 320 : 230) : rnd(-1, 1) * (heavy ? 210 : 130);
+    if (M) {
+      const shape = M.shape[i % M.shape.length];
+      const p = addPart(x, y, vx * (shape === 'fibre' ? 0.5 : 1), rnd(-260, -70) * (shape === 'fibre' ? 0.5 : 1),
+        rnd(0.32, 0.7), cols[i % cols.length], away ? rnd(3, 5.5) : rnd(2, 4), M.grav, false);
+      if (p) Object.assign(p, { metal: shape, mat, angle: rnd(0, Math.PI), spin: rnd(-14, 14), bounced: false, splat: shape === 'drop' });
+      continue;
+    }
     const p = addPart(x, y, vx, rnd(-260, -70),
       rnd(0.32, 0.65), i % 2 ? '#aeb9c8' : '#e6edf4', away ? rnd(3, 5.5) : rnd(2, 4), 680, false);
     if (p) Object.assign(p, { metal: i % 2 ? 'shard' : 'screw', angle: rnd(0, Math.PI), spin: rnd(-14, 14), bounced: false });
@@ -908,17 +926,23 @@ function updateParts(dt) {
   // advances its sparks (and slows them, through a hit-stop), it advances these
   if (typeof fxglUpdate === 'function') fxglUpdate(dt);
   if (typeof rippleUpdate === 'function') rippleUpdate(dt);
-  for (let i = parts.length - 1; i >= 0; i--) {
-    const p = parts[i];
+  for (const L of [parts, partsFx]) for (let i = L.length - 1; i >= 0; i--) {
+    const p = L[i];
     p.life -= dt;
-    if (p.life <= 0) { parts.splice(i, 1); continue; }
+    if (p.life <= 0) { L.splice(i, 1); continue; }
     const oldY = p.y;
     p.vy += p.grav * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.fx && p.spin) p.angle += p.spin * dt;
     if (p.metal) {
       p.angle += p.spin * dt;
       if (!p.bounced && p.vy > 0 && typeof solidAt === 'function' && typeof G !== 'undefined' && G.grid) {
         const tx = Math.floor(p.x / TILE), ty = Math.floor(p.y / TILE);
-        if (oldY <= ty * TILE && solidAt(tx, ty)) { p.y = ty * TILE - 1; p.vy *= -0.3; p.vx *= 0.55; p.bounced = true; }
+        if (oldY <= ty * TILE && solidAt(tx, ty)) {
+          p.y = ty * TILE - 1; p.bounced = true;
+          // a drop does not bounce: it splats where it lands and is gone soon after
+          if (p.splat) { p.vy = 0; p.vx = 0; p.spin = 0; p.angle = 0; p.flat = 1; p.grav = 0; p.life = Math.min(p.life, 0.3); }
+          else { p.vy *= -0.3; p.vx *= 0.55; }
+        }
       }
     }
   }
@@ -927,7 +951,7 @@ function drawParts(c) {
   // Canvas2D shadowBlur is a per-draw blur with no batching. Six hundred glowing
   // particles is six hundred blurs, and on a phone that alone is the frame.
   const glowOK = typeof QUAL === 'undefined' || QUAL.glow;
-  for (const p of parts) {
+  for (const p of (partsFx.length ? parts.concat(partsFx) : parts)) {
     c.globalAlpha = Math.max(0, p.life / p.life0);
     // A SPARK IS A STREAK. A glowing particle was a square with a shadowBlur:
     // a blurred dot that looks the same at any speed, and one Canvas blur each.
@@ -949,10 +973,38 @@ function drawParts(c) {
     c.fillStyle = p.color;
     if (p.metal) {
       c.save(); c.translate(p.x, p.y); c.rotate(p.angle);
+      const z = p.size;
       if (p.metal === 'screw') {
-        c.fillRect(-p.size * 0.25, -p.size, p.size * 0.5, p.size * 2);
-        c.fillRect(-p.size * 0.7, -p.size, p.size * 1.4, p.size * 0.55);
-      } else { c.beginPath(); c.moveTo(-p.size, p.size * 0.5); c.lineTo(0, -p.size); c.lineTo(p.size, 0); c.closePath(); c.fill(); }
+        c.fillRect(-z * 0.25, -z, z * 0.5, z * 2);
+        c.fillRect(-z * 0.7, -z, z * 1.4, z * 0.55);
+      } else if (p.metal === 'glass') {
+        // a long thin sliver with a lit edge: glass catches the light as it turns
+        c.beginPath(); c.moveTo(-z * 0.3, z * 1.2); c.lineTo(z * 0.35, -z * 1.3); c.lineTo(z * 0.1, z * 0.9); c.closePath(); c.fill();
+        c.globalAlpha *= 0.8; c.fillStyle = '#ffffff'; c.fillRect(-z * 0.05, -z * 0.9, z * 0.16, z * 1.4);
+      } else if (p.metal === 'chip') {
+        c.beginPath(); c.moveTo(-z * 0.8, -z * 0.3); c.lineTo(-z * 0.1, -z * 0.9); c.lineTo(z * 0.8, -z * 0.1); c.lineTo(z * 0.2, z * 0.8); c.closePath(); c.fill();
+      } else if (p.metal === 'clod') {
+        c.beginPath(); c.moveTo(-z * 0.9, 0); c.lineTo(-z * 0.4, -z * 0.8); c.lineTo(z * 0.5, -z * 0.7); c.lineTo(z * 0.9, z * 0.2); c.lineTo(z * 0.1, z * 0.8); c.closePath(); c.fill();
+        // a clod of slag still glows in its cracks
+        c.fillStyle = '#ff8a30'; c.globalAlpha *= 0.7; c.fillRect(-z * 0.3, -z * 0.1, z * 0.6, z * 0.22);
+      } else if (p.metal === 'drop') {
+        if (p.flat) { c.beginPath(); c.ellipse(0, 0, z * 1.4, z * 0.35, 0, 0, 7); c.fill(); }
+        else { c.beginPath(); c.ellipse(0, 0, z * 0.55, z * 0.8, 0, 0, 7); c.fill(); }
+      } else if (p.metal === 'flake') {
+        // a curved scale of shell: a lens with a darker spine
+        c.beginPath(); c.moveTo(-z, 0); c.quadraticCurveTo(0, -z * 1.1, z, 0); c.quadraticCurveTo(0, -z * 0.3, -z, 0); c.fill();
+      } else if (p.metal === 'fibre') {
+        c.strokeStyle = p.color; c.lineWidth = Math.max(0.8, z * 0.3); c.beginPath(); c.moveTo(-z * 1.4, 0); c.quadraticCurveTo(0, -z * 0.6, z * 1.4, z * 0.2); c.stroke();
+      } else { c.beginPath(); c.moveTo(-z, z * 0.5); c.lineTo(0, -z); c.lineTo(z, 0); c.closePath(); c.fill(); }
+      c.restore();
+    } else if (p.fx) {
+      // what her feet kick up (js/juice.js juiceDust): a blade of grass, grit, a puff, a drop, a fibre
+      const z = p.size; c.save(); c.translate(p.x, p.y); c.rotate(p.angle || 0);
+      if (p.fx === 'blade') { c.fillRect(-z * 0.2, -z * 1.2, z * 0.4, z * 2.2); }
+      else if (p.fx === 'puff') { c.globalAlpha *= 0.55; c.beginPath(); c.arc(0, 0, z * (1.6 - 0.8 * Math.max(0, p.life / p.life0)), 0, 7); c.fill(); }
+      else if (p.fx === 'drop') { c.beginPath(); c.ellipse(0, 0, z * 0.5, z * 0.75, 0, 0, 7); c.fill(); }
+      else if (p.fx === 'fibre') { c.strokeStyle = p.color; c.lineWidth = 0.9; c.beginPath(); c.moveTo(-z * 2, 0); c.quadraticCurveTo(0, -z, z * 2, z * 0.3); c.stroke(); }
+      else c.fillRect(-z / 2, -z / 2, z, z * 0.8);
       c.restore();
     } else c.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
     c.shadowBlur = 0;

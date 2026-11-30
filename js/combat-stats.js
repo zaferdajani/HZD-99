@@ -112,7 +112,7 @@ function combatImpact(e, x, y, move) {
   // which way the blow was travelling: from her, through the body
   const from = typeof player !== 'undefined' && player ? player.x + (player.w || 0) / 2 : NaN;
   const away = Math.sign(e.x + (e.w || 0) / 2 - from) || (typeof player !== 'undefined' && player && player.face) || 1;
-  if (typeof metalBurst === 'function') metalBurst(x, y, reduced ? 2 : p.fragments, charged, away);
+  if (typeof metalBurst === 'function') metalBurst(x, y, reduced ? 2 : p.fragments, charged, away, typeof juiceMatOf === 'function' ? juiceMatOf(e) : null, e);
   if (!reduced) {
     // SPARKS OFF THE PLATE, thrown the way the scrap goes: hot, fast, gone in a
     // quarter of a second (they draw as streaks — js/engine.js drawParts)
