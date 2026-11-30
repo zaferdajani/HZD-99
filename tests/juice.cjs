@@ -173,13 +173,24 @@ const NOT_FALL = '^(win|winSting|powerUp|heal|chargeReady|evoSting|purr|pick|phi
           if (f && f % 120 === 0 && !e2.dead && !e2.disabled) {
             const air = ['dangler', 'huntsman', 'bat', 'flier', 'worker', 'lancer', 'nurse'].includes(kind);
             const ddx = player.x + player.w / 2 - (e2.x + e2.w / 2), ddy = player.y + player.h - (e2.y + e2.h);
-            if (air ? Math.abs(ddx) > 60 : (Math.abs(ddx) > 200 || Math.abs(ddy) > 40)) {
+            // (a walker can only come for her over ground it would walk: never across molten iron or a
+            // spike bed it holds at the edge of — js/entities.js groundAhead — nor through a wall. Stood on
+            // the far side of one, a body that would come is measured as one that never winds up.)
+            const reach = (fx) => { const bx = { x: e2.x, y: e2.y, w: e2.w, h: e2.h }, dir = Math.sign(fx - (e2.x + e2.w / 2)) || 1;
+              for (let n = 0; n < 40 && Math.abs(bx.x + bx.w / 2 - fx) > bx.w / 2 + 4; n++) {
+                if (!groundAhead(bx, dir)) return false;
+                const ftx = Math.floor((dir > 0 ? bx.x + bx.w + 3 : bx.x - 3) / TILE), fty = Math.floor((bx.y + bx.h - 6) / TILE);
+                if (solidAt(ftx, fty) && solidAt(ftx, fty - 1)) return false;
+                bx.x += dir * TILE / 2;
+              }
+              return true; };
+            if (air ? Math.abs(ddx) > 60 : (Math.abs(ddx) > 200 || Math.abs(ddy) > 40 || !reach(player.x + player.w / 2))) {
               // the nearest ground at its own level, in front of it first, then behind, nearer each time
               const fwd = e2.dir || e2.faceTo || 1, feet = e2.y + e2.h; let put = null;
               if (air) put = e2.x + e2.w / 2 + 12;
               else for (const d of [150 * fwd, -150 * fwd, 110 * fwd, -110 * fwd, 80 * fwd, -80 * fwd, 60 * fwd]) {
                 const fx = e2.x + e2.w / 2 + d, tx = Math.floor(fx / TILE), ty = Math.floor((feet + 4) / TILE);
-                if (!solidAt(tx, ty - 1) && !solidAt(tx, ty - 2) && !solidAt(tx, ty - 3)) { put = fx; break; }   // (room for her; she falls to whatever ground is there)
+                if (!solidAt(tx, ty - 1) && !solidAt(tx, ty - 2) && !solidAt(tx, ty - 3) && reach(fx)) { put = fx; break; }   // (room for her, on ground it can cross to her)
               }
               if (put != null) { player.x = put - player.w / 2; if (!air) player.y = feet - player.h - 4; player.vx = player.vy = 0; }
             }
