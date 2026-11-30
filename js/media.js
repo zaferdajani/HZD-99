@@ -672,6 +672,7 @@ const MEDIA_SRC = {
     // drawn as columns that bend when a body walks through them (js/grass.js)
     grassMeadow: 'assets/fx/grass/grass_meadow.webp',
     grassFrond: 'assets/fx/grass/grass_frond.webp',
+    grassReed: 'assets/fx/grass/grass_reed.webp',   // the swamp's reeds on wet stone (tools/grasstint.py)
     // THE SMALL LIFE: one generated picture per insect (js/insects.js; masters in assets/source/insects/)
     bugButterfly: 'assets/fx/insects/butterfly.webp',
     bugDragonfly: 'assets/fx/insects/dragonfly.webp',

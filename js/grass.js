@@ -22,7 +22,7 @@
 //
 // Drawn where the fringe was drawn (js/game.js drawFringe, over the cast), so the last pixels of a
 // body's feet still pass behind the grass — the depth trick the fringe was built for.
-const GRASS_ART = { grass: 'grassMeadow', frond: 'grassFrond' };
+const GRASS_ART = { grass: 'grassMeadow', frond: 'grassFrond', reed: 'grassReed' };
 const GRASS_H0 = 24;                // the card's nominal drawn height, px (its source scale)
 const GRASS_CROP = 0.8;             // the part of the card's height that is drawn (from its tips)
 const GRASS_ROOT = 0.45;            // the stems below the card's own foot, as a share of its height (grassCard): they lie in the soil
