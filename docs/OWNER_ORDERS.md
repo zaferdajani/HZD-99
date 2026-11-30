@@ -102,6 +102,28 @@ heavy blow; Gear puts it on and takes it off. The sewer's enemies are the bats
 and hopper the caves already had — a new sewer species would need its whole
 move set first (the rule below).
 
+## THE PIRANHAS' WATER (owner, 2026-11-30)
+
+**"As for the second kingdom, where there is water, the theme is water, so there should be
+a watery challenge or passage or chapter in the kingdom that has piranha, fish inside water,
+so if you fall down, you get hit."**
+
+What it is (`js/drowned.js`, `js/piranha.js`, `tests/piranha.cjs`): three rooms on the
+required road between the reedbank and MIREJAW — SW6 the drowned canal, SW7 the culvert run,
+SW8 the weir head (its pod, and the broken sill she drops through into the wallow, which is
+now reached only this way; the reedbank's old rotten drop is gone). Bobbing flotsam that dips
+under her, a buoy that rides deep, a rusted lid that sinks, waterlogged planks drifting on a
+current under a sagging vault that forbids a high jump, a pipe swinging on chains over the
+last water. The schools follow her shadow; a LOW jump over their water brings a fin up (the
+tell, 0.42 s, heard) and then a leap at her she can strike in the air; a high jump is never
+followed. Falling in: she floats with her head out, slowed, and the school bites — a core a
+bite at her flinch pace — until she jumps out, or after a few seconds the water gives her
+back to the bank (never a pit). The Outfall under Bilge's raft has a school too (off the raft
+you are bitten, then pulled out, as before); MIREJAW's wallow has none (his fight stays his).
+Not a free swim (his "swimming not yet" of 2026-11-24 stands): she cannot dive or cross by
+swimming. The fish, the flotsam, the swing and the vault are code stand-ins on THE FIRING LIST
+(`docs/ART_QUEUE.md`, the drowned canal) until their art is fired.
+
 ## A NEW SPECIES GETS ITS WHOLE MOVE SET (owner's rule, 2026-11-22)
 
 **"From now on, when you create a new species enemy, it all needs to have complete

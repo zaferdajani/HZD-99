@@ -7202,3 +7202,32 @@ The cover itself LANDED (metal banana clumps and six leaves, `assets/source/nfco
 - **`beastStudioLurk` — him crouched low, sliding into cover** (the same session, one take): the
   last metre of the leap in, the shoulders dropping and the body going flat. Today the body sinks
   over 0.18 s behind the leaves.
+
+## THE DROWNED CANAL AND ITS PIRANHAS — on THE FIRING LIST (2026-11-30)
+
+Built (owner, 2026-11-30: "a watery challenge or passage or chapter in the kingdom that has
+piranha"): SW6 the drowned canal, SW7 the culvert run, SW8 the weir head, between the reedbank
+and MIREJAW (`js/drowned.js`, `js/piranha.js`, `tests/piranha.cjs`). Everything below is a
+CODE STAND-IN today and is owed as fired art. The hook is one folder: a `.webp` dropped into
+`assets/characters/swamp/water/` under the name given here replaces its stand-in on the next
+`node build.cjs` (build.cjs hands the page `window.SWAMP_WATER_ART`; nothing is named that is
+not on disk).
+
+1. **THE MACHINE PIRANHA — its whole move set first** (the rule of 2026-11-22,
+   `docs/SPECIES_MOVESET.md`; a real red-bellied piranha's deep short body, blunt head, the
+   UNDERBITE with a row of triangular teeth, forked tail — built of riveted gunmetal plate, a red
+   belly, the infection's red eye; side view facing right, on black, square cells):
+   `piranha_swim` (8, loop: tail-driven, never sliding), `piranha_leap` (6: bursting the surface,
+   body arched, jaws opening), `piranha_bite` (4: the jaws snapping shut), plus for the template:
+   the fin breaking the surface (its tell), hurt/broken in the air, sinking dead. Higgsfield
+   design still first (GPT Image 2.6), then takes (Kling 3.0 Turbo) of a real piranha school.
+2. **Flotsam plates** (one each, the deck line at a quarter of the plate's height): `drum` (a
+   rusted oil drum on its side), `crate` (a riveted machine crate), `buoy` (a red-and-white
+   channel buoy), `lid` (a rusted round hatch lid, the sinking pad), `plank` (a waterlogged
+   plank, moss on its back), `pipe` (a length of rusted conduit, flanged, for the swing; its
+   chains stay code).
+3. **The culvert run's sagging vault** (SW7): a plate of the collapsed roof with the reedbank's
+   roots through it, to replace `DcRoof`'s drawn mass (its collision stays the room's tiles).
+4. **The weir's fall** (SW8): a looped strip of the canal pouring through the broken sill.
+5. **Recorded already** (no work owed): the bites, fin, leap and the school's chatter are CC0
+   recordings cut by `tools/piranha-audio.py` (`assets/CREDITS.md`).
