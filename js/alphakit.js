@@ -263,7 +263,8 @@ function alphaWitStates(b, dt, px, py) {
       // (only a counter that reaches her: ALPHA_REACH, wolves.js — out of both, it rests)
       const R = typeof alphaReach === 'function' ? alphaReach(b) : null, ad = Math.abs(px - b.cx());
       if (R && ad > R.rend) { b.st = 'rest'; b.t = bossRest(b, 0.6); }
-      else if (!b.midAlt || (R && ad > R.leap)) alphaRendBegin(b);
+      // (of the two, the one thrown longer ago; on a tie, turn about — js/wolves.js THE DECK REMEMBERS)
+      else if ((typeof alphaStarvedOf === 'function' ? alphaStarvedOf(b, 'rend', 'leap', !b.midAlt) : !b.midAlt) || (R && ad > R.leap)) alphaRendBegin(b);
       else {
         b.st = 'coil'; b.t = TELL_SWIPE;
         if (b.fury) { b.quakeX = alphaLeapMark(b); const qy = typeof fxSurfaceY === 'function' ? fxSurfaceY(b.quakeX, b.y + b.h, 60) : NaN; b.quakeY = qy === qy ? qy : b.y + b.h; } else b.quakeX = null;

@@ -866,6 +866,35 @@ function alphaHold(b, dt) {
   }
 }
 
+// THE DECK REMEMBERS (ledger, the boss row: "no one move repeated", and a fight built on its signature
+// move). The band rotation below decides most of what the king throws, and two things in it are pure
+// alternation: the middle band's leap-or-rend, and the counter a spring lands into. A spring's counter
+// toggles the same switch, so a run of springs could hand the middle band the rend again and again and
+// leave the LEAP — his own move — unthrown for sixteen seconds (tests/boss-skill.cjs, the second seed,
+// after the arena frame of 2026-11-28 moved the seeded draw). So the deck keeps the time each move was
+// last begun, wherever it was begun from (alphaDeckSee, every step), and:
+//   - where it has two answers, the one it has not thrown for longer comes (ties keep the alternation);
+//   - a move left unthrown past ALPHA_STARVE seconds pulls the next band to its own band, once, until
+//     it is thrown. It still has to reach her (ALPHA_REACH): starved is a weight, never a free blow.
+const ALPHA_STARVE = 8;
+const ALPHA_DECK_ST = { coil: 'leap', rendwarn: 'rend', clawwarn: 'claw', bitewarn: 'claw', roarwarn: 'roar', broodcall: 'howl' };
+const ALPHA_DECK_BAND = { claw: 0, leap: 1, rend: 1, roar: 2 };
+function alphaDeckSee(b, dt) {
+  b.deckT = (b.deckT || 0) + dt;
+  if (b.st !== b._deckSt) { b._deckSt = b.st; const m = ALPHA_DECK_ST[b.st]; if (m) (b.moveAt || (b.moveAt = {}))[m] = b.deckT; }
+}
+// seconds since the move was last begun (a move never thrown: the whole fight so far)
+function alphaAgo(b, m) { const a = b.moveAt && b.moveAt[m]; return (b.deckT || 0) - (a == null ? 0 : a); }
+// of two answers, the one thrown longer ago; on a tie, the alternation decides (true = the first)
+function alphaStarvedOf(b, m1, m2, alt) { const d = alphaAgo(b, m1) - alphaAgo(b, m2); return Math.abs(d) < 0.05 ? alt : d > 0; }
+// the band of the move left unthrown longest, if it has been left past ALPHA_STARVE; else null
+function alphaStarvedBand(b) {
+  if (!b.moveAt) return null;                 // (the memory starts with the first move he throws)
+  let best = null, ago = ALPHA_STARVE;
+  for (const m in ALPHA_DECK_BAND) { const a = alphaAgo(b, m); if (a > ago) { ago = a; best = m; } }
+  return best == null ? null : ALPHA_DECK_BAND[best];
+}
+
 function alphaSummon(b) {
   const live = G.enemies.filter(e => !e.dead && isWolf(e)).length;
   const want = Math.min(2, ALPHA_KIT.packMax - live);
@@ -894,6 +923,7 @@ function alphaSummon(b) {
 function alphaStep(b, dt, px, py) {
   const dist = px - b.cx(), adist = Math.abs(dist);
   b.t -= dt;
+  alphaDeckSee(b, dt);
   // its waves run on whatever it is doing by now; and at half health, from
   // open time only, the fight changes (js/alphakit.js)
   if (typeof alphaRendStep === 'function') { alphaRendStep(b, dt); alphaFuryAura(b, dt); if (alphaFuryDue(b)) alphaFuryBegin(b); }
@@ -922,6 +952,8 @@ function alphaStep(b, dt, px, py) {
       // still decides the move; the Alpha just decides the distance, which is
       // what a predator circling something actually does.
       b.band = ((b.band == null ? -1 : b.band) + 1) % 3;
+      // ...unless a move has gone unthrown too long: its band comes next (THE DECK REMEMBERS, above)
+      { const sb = alphaStarvedBand(b); if (sb != null && b.called) b.band = sb; }
       b.fired = false; b._tellDur = 0;
       // IT OPENS BY CALLING THEM. The first thing the king does in its own den
       // is put its head back — the fight used to open on a claw from wherever
@@ -980,8 +1012,9 @@ function alphaStep(b, dt, px, py) {
         // THE MIDDLE DISTANCE HAS TWO ANSWERS NOW: the leap, and the REND —
         // turn about, the leap first. One comes at her through the air and
         // the other along the floor, so the read is which, not whether.
+        // (the one thrown longer ago comes; on a tie, turn about as before — THE DECK REMEMBERS)
         b.midAlt = !b.midAlt;
-        if (!b.midAlt) rend(); else leap();
+        if (alphaStarvedOf(b, 'rend', 'leap', !b.midAlt)) rend(); else leap();
       }
       else if (b.band === 2 && b.alphaAlt && packRoom) { b.st = 'broodcall'; b.t = TELL_HEAVY; }   // the howl calls the pack: its reach is the room
       else if (b.band === 2 && adist <= R.roar) roar();

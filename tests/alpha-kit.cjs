@@ -41,7 +41,10 @@ const { chromium } = require('playwright');
       const put = (dx) => { const side = (b.cx() > G.roomDef.w * TILE / 2) ? -1 : 1; player.x = b.cx() + side * dx - player.w / 2; player.y = floorY - player.h; player.vx = player.vy = 0; return side; };
       const run = (n, each) => { for (let i = 0; i < n; i++) { if (each && each(i) === false) return i; update(1 / 60); G.hitStop = 0; } return n; };
       // ask for the next move from a band: the selection itself is left to choose
-      const ask = (band, mid) => { b.st = 'rest'; b.t = 0; b.band = (band + 2) % 3; b.reposN = 0; b.denied = 0; b.midAlt = mid; b.vx = 0; b.struckN = 0; b.plungedT = 0; b.overT = 0; b.chainN = 9; };
+      // (from a fresh deck: since the deck remembers what it last threw — js/wolves.js THE DECK REMEMBERS —
+      // a staged ask clears that memory with the rest of the state it sets, so the band and the
+      // alternation asked for are what it chooses from, not a starvation left over from the last staging)
+      const ask = (band, mid) => { b.st = 'rest'; b.t = 0; b.band = (band + 2) % 3; b.reposN = 0; b.denied = 0; b.midAlt = mid; b.vx = 0; b.struckN = 0; b.plungedT = 0; b.overT = 0; b.chainN = 9; b.moveAt = null; b.deckT = 0; };
     `;
 
     // ---- A. THE REND -----------------------------------------------------------
