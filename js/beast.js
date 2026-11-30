@@ -1634,9 +1634,12 @@ function drawBeast(c, b) {
       // the veins go amber IMMEDIATELY and then deepen — the recolour is the
       // cheapest, largest-area part of the surge, so holding it back until the
       // wind-up is half over throws away the half that matters most
-      BEAST_LIVE.charge = 0.32 + 0.68 * k;
+      // (the first meeting's crouch is a RETREAT gathering, not a strike's wind-up: it
+      // carries no tell — no amber, no surge, no flash; owner's ledger: no light round a body)
+      const tell = !b.meet;
+      BEAST_LIVE.charge = tell ? 0.32 + 0.68 * k : 0;
       if (!beastStrip(c, b)) beastDraw(c, b, beastPose(b));
-      if (!G.artProbe) beastCoilFx(c, b, k);   // see G.artProbe in entities.js
+      if (tell && !G.artProbe) beastCoilFx(c, b, k);   // see G.artProbe in entities.js
       // THE FLASH. The last beat before it goes: one white pop over the whole
       // animal, so the cue to move is a single unmissable event rather than a
       // ramp the eye can sit through. It fires with just over a fifth of a
@@ -1645,7 +1648,7 @@ function drawBeast(c, b) {
       // room is fog: it has no centre, no edge, and no direction. It is a
       // gradient bloom now — a hot core that falls off, which is what light
       // does and what makes the eye call this an event instead of weather.
-      if (k > 0.80) {
+      if (tell && k > 0.80) {
         const f = Math.min(1, (k - 0.80) / 0.14);
         const pulse = Math.sin(Math.PI * Math.min(1, (k - .8) / .2));
         c.save();

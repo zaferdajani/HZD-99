@@ -1014,11 +1014,12 @@ mission('servo', s => s.flags.includes('servoMet'), async s => {
   if (s.room !== 'A1') { await goRoom(s, 'A1'); return; }
   await talkTo(s, 'servo', 'wake him with the spare Power Cell');
 });
-// The existing quarry hatch is locked until the nonlethal A2 meeting.
-// Walk to its trigger with normal input before attempting the cave route.
+// The existing quarry hatch is locked until the nonlethal A2 meeting, and the
+// meeting is the room itself (owner, 2026-11-30: "the moment I enter the room,
+// he appears"): walk into A2 and it happens.
 mission('first-meeting', s => s.flags.includes('nfMeet'), async s => {
-  if(s.room!=='A2'){await goRoom(s,'A2');return;}
-  await walkTo(s,{x:60*TL+32,tol:12});
+  if (s.room !== 'A2') { await goRoom(s, 'A2'); return; }
+  await hold([]); await sleep(100);
 });
 // 3. THE RAW MARBLE — under the meadow, through the hub's loose floor, the
 // quarry's buried mouths, to the white pillar in CV3; claws glance, the burst frees it
@@ -1753,13 +1754,11 @@ else (async () => {
       if (await handleMenus(s)) { prevS = s; continue; }
       if (s.state !== 'PLAY' || !s.p) { await hold([]); await sleep(100); prevS = s; continue; }
       if (s.busy.brk && !R.brkLogged) { R.brkLogged = 1; log('BEAT NULLFANG\'s break plays in ' + s.room + ' — watching'); await frame('nullfang-break'); }
-      if (s.busy.trans || s.busy.gate || s.busy.wake || s.busy.cut || s.busy.entry || s.busy.brk || (s.busy.meet && !s.busy.meet.inter)) { if (!flight) await hold([]); await sleep(60); prevS = s; continue; }
-      // THE FIRST MEETING (A2): the lion drops in and winds a swipe; she can
-      // step out of its reach (the interactive version), so she does
-      if (s.busy.meet && s.busy.meet.inter && s.boss && /land|wind/.test(s.busy.meet.ph)) {
-        if (!R.meetLogged) { R.meetLogged = 1; log('MEET NULLFANG drops in (' + s.room + '): stepping out of the swipe'); await frame('nullfang-meet'); }
-        await hold([s.boss.cx > s.p.x + 12 ? 'ArrowLeft' : 'ArrowRight']); await sleep(80); prevS = s; continue;
-      }
+      // THE FIRST MEETING (A2): he drops in as she enters, roars, the pages, and he
+      // turns and leaps away (owner, 2026-11-30) — she watches; nothing in it is hers to do
+      if (s.busy.meet && !R.meetLogged) { R.meetLogged = 1; log('MEET NULLFANG drops in as she enters ' + s.room + ' (' + s.busy.meet.ph + '): watching'); await frame('nullfang-meet'); }
+      if (s.busy.meet && s.busy.meet.ph === 'turn' && R.meetLogged === 1) { R.meetLogged = 2; log('MEET he turns away from her and goes'); await frame('nullfang-meet-turn'); }
+      if (s.busy.trans || s.busy.gate || s.busy.wake || s.busy.cut || s.busy.entry || s.busy.brk || s.busy.meet) { if (!flight) await hold([]); await sleep(60); prevS = s; continue; }
       // A NEW POWER'S CHIP (the dash jets after the lion): it waits until she
       // has done it once, so she does it — the chip names the key
       if (s.lesson && s.p.on) {

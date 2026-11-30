@@ -1797,24 +1797,6 @@ function bossBarName(b) {
   return m !== mk ? m.split(' — ')[0] : b.kind.toUpperCase();
 }
 
-// ---------------------------------------------------------------------------
-// THE FIRST MEETING (.claude/skills/underdog-arc §2.1; staged per
-// .claude/skills/manga-direction). She must meet something that swats her
-// aside and walks away, early, and survive it by being outclassed rather than
-// by losing — so the whole game after it is "come back for that". It costs one
-// crest of one room and one flag, and A4 becomes the rematch for free.
-//
-// Staged as an impact triple with a silence on each side, not as text:
-//   fall    it drops out of the sky east of her on the A2 crest — geography
-//   land    the silence: music gone, controls gone, it walks up to her
-//   wind    the paw rises, held a hair too long (beat 1 of the hit)
-//   swipe   the flash — hit-stop, white, the frame stops (beat 2)
-//   watch   the aftermath: she is thrown the length of the mound and it
-//           stands and looks (beat 3 — the frame that carries the information)
-//   coil    it gathers, bored of her
-//   leave   and bounds east out of the room, toward where she will meet it again
-// She keeps at least one core: this is a survival, never a scripted death.
-// ---------------------------------------------------------------------------
 // A CANNON IS BOLTED TO SOMETHING (owner, 2026-11-14: "a floating canon that
 // does not make any sense"). A turret has no gravity — it fires from where the
 // room list put it — so one authored a row or two off its ledge, or over open
@@ -1847,55 +1829,120 @@ function mountTurret(en) {
   en.x = best.tx * TILE + (TILE - en.w) / 2;
   en.y = best.ty * TILE - en.h;
 }
-const MEET_ROOM = 'A2', MEET_X = 60 * TILE;
+// ---------------------------------------------------------------------------
+// THE FIRST MEETING (.claude/skills/underdog-arc §2.1): early in the Meadows
+// she meets the thing she will have to come back for, and it is not a fight —
+// A4 is the rematch. It costs one room and one flag.
+//
+// THE FIRST MEETING, IN THE OWNER'S ORDER (2026-11-30: "It should, whenever he
+// appears, it should be the moment I enter the room, he appears. He roars, he
+// jumps back. Not when I reach the point where he lands ... jumping backward
+// instead of an actual retreat jump ... show it once it appears and roars.
+// Shows the comic and then he retreats. That's the proper order.")
+//
+// It used to wait for her centre to pass tile 60 — the crest of the mound —
+// and drop him just ahead of her there, so it happened "whenever I reach the
+// hill". Now it is the room: the first frame she has A2 to herself (the
+// crossing finished, nothing else on), he comes down AT ONCE, in view, on the
+// side of her that is deeper into the room, and:
+//   fall    he drops onto the ground there, facing her
+//   settle  a beat of looking at her
+//   roar    the inhale, then the roar that holds her (playerAwe — no white-out)
+//   comic   the 'meet' pages, right after the roar (js/panels.js; the world waits)
+//   turn    he turns AWAY from her on the filmed lion turn (faceVis on his own
+//           clock, never a one-frame flip)
+//   coil    crouched facing away
+//   leave   and springs away the way he faces, off the far side; landed, he
+//           runs on. His body faces where it goes the whole way out.
+// No swipe, no walk-up, no throw: nothing in it touches her (Player.hurt
+// refuses a blow while G.meet stands). nfMeet is set as it begins.
+// ---------------------------------------------------------------------------
+const MEET_ROOM = 'A2';
+const MEET = {
+  gap: 7 * TILE,       // his centre from hers: the frame holds both, he is not on top of her
+  edge: 220,           // never nearer a wall than this
+  turnRate: 3.85,      // faceVis per second: Boss.update's own rate for NULLFANG's filmed turn (0.52 s)
+  turnWait: 1.5,       // at most this long standing for the turn's take to arrive
+  coil: 0.45,          // the crouch before the spring
+  leapVX: 1000, leapVY: -640, leapG: 900,
+  run: 640,            // landed, he runs on out
+  maxLeave: 4,
+};
 function meetCheck() {
   if (G.meet || G.roomId !== MEET_ROOM || !G.save || G.save.flags.nfMeet) return;
-  if (player.dead || G.cut || G.gateWalk || G.bossEntry || G.wake) return;
-  if (player.x + player.w / 2 < MEET_X) return;
-  const W = G.roomDef.w * TILE;
-  const gx = clamp(player.x + player.w / 2 + 7 * TILE, 220, W - 220);
-  const b = new Boss('glitch', gx, -260);      // x is the centre, y the feet
-  b.meet = true; b.st = 'pounce'; b.vx = 0; b.vy = 520; b.face = -1; b.t = 9;
+  if (G.state !== 'PLAY' || !player || player.dead) return;
+  // WITH CONTROL: the crossing over, nothing else staged or on the screen
+  if (G.trans || G.cut || G.dialog || G.gateWalk || G.bossEntry || G.wake || G.break || G.boss) return;
+  if (typeof panelsCovering === 'function' && panelsCovering()) return;
+  const W = G.roomDef.w * TILE, pcx = player.x + player.w / 2;
+  // deeper into the room than she is: whichever way she came in
+  const side = pcx < W / 2 ? 1 : -1;
+  const gx = clamp(pcx + side * MEET.gap, MEET.edge, W - MEET.edge);
+  const gc = typeof groundColumnAt === 'function' ? groundColumnAt(gx) : null;
+  const floor = gc && gc.length ? Math.min.apply(null, gc) : (G.roomDef.h - 2) * TILE;
+  // he comes in from just over the top of the frame, so he is in it at once
+  const z = cam.zoom || 1, viewTop = cam.y + 270 * (1 - 1 / z);
+  const feet0 = clamp(viewTop - 6, -60, floor - 200);
+  const b = new Boss('glitch', gx, feet0);      // x is the centre, y the feet
+  b.meet = true; b.st = 'pounce'; b.vx = 0; b.vy = 520; b.t = 9;
+  b.face = b.faceVis = pcx < b.cx() ? -1 : 1;
+  b.leapT0 = b.anim; b.leapDuration = 0.5;
   G.boss = b;
-  G.meet = { t: 0, ph: 'fall', hit: false, interactive: !isHero() && G.save.storyVersion >= 2 };
-  G.save.flags.nfMeet = 1;                    // set as it begins: a reload mid-beat keeps the sentence
+  G.meet = { t: 0, ph: 'fall', interactive: false, dir: 0 };
+  G.save.flags.nfMeet = 1;                    // set as it begins: a reload mid-beat never replays it
   // ...and the hub's floor stops being rock: the hatch, its fracture and its
   // light exist from this moment (pgHubSealed), so the tile layer and the
   // ground curve are re-read
   tileDirty = true; if (typeof surfRoom !== 'undefined') surfRoom = null;
   if (typeof brMark === 'function') brMark('meet', G.roomId);
   if (typeof filmSee === 'function' && PURIFY_VID.meet) filmSee('meet');
+  // his takes (the turn and the spring above all) and the pages, asked for now
+  if (typeof mediaFetch === 'function' && typeof BEAST_STRIPS !== 'undefined') for (const k of BEAST_STRIPS) mediaFetch(k, true);
+  if (typeof panelsSeq === 'function' && panelsSeq('meet')) panelsLoad(panelsSeq('meet'));
   persist();
   stopMusic();
   player.vx = 0;
+}
+// the ground under his centre, or the room's floor
+function meetGround(b) {
+  const gc = typeof groundColumnAt === 'function' ? groundColumnAt(b.cx()) : null;
+  return gc && gc.length ? Math.min.apply(null, gc) : (G.roomDef.h - 2) * TILE;
+}
+// the comic, or straight on when it has been seen (or this world has none)
+function meetComic(M) {
+  M.ph = 'comic'; M.t = 0;
+  const go = () => { if (G.meet === M && M.ph === 'comic') { M.ph = 'turn'; M.t = 0; } };
+  const S = typeof panelsState === 'function' ? panelsState() : null;
+  const can = S && !(typeof isHero === 'function' && isHero()) && panelsSeq('meet') && !S.seen.meet && !S.past.meet;
+  if (!(can && panelsStart('meet', { then: go }))) go();
 }
 function meetStep(dt) {
   const M = G.meet, b = G.boss;
   if (!M || !b || !b.meet) { G.meet = null; return; }
   beastMotionBegin(b);
   M.t += dt;
-  const pcx = player.x + player.w / 2, pcy = player.y + player.h / 2;
+  const pcx = player.x + player.w / 2;
   const W = G.roomDef.w * TILE;
   const dust = (n, spread) => { for (let i = 0; i < n; i++)
     addPart(b.cx() + rnd(-spread, spread), b.y + b.h - 4, rnd(-180, 180), rnd(-200, -50), 0.45, '#b9a888', 3, 300, true); };
+  const stand = () => { b.y = meetGround(b) - b.h; b.vy = 0; b.vx = 0; };
+  const look = () => { b.face = b.faceVis = pcx < b.cx() ? -1 : 1; };
   if (M.ph === 'fall') {
-    b.vy += 1700 * dt;
-    const col = moveEnt(b, dt);
-    if (col.d || b.y + b.h >= (G.roomDef.h - 2) * TILE) {
-      b.vy = 0; b.vx = 0; b.st = 'stalk'; M.ph = 'settle'; M.t = 0;
-      cam.shake = Math.max(cam.shake, 12); beastSound('arrive'); dust(14, b.w * 0.6);
+    look();
+    b.vy += 1700 * dt; b.y += b.vy * dt;
+    if (b.y + b.h >= meetGround(b)) {
+      stand(); b.st = 'stalk'; M.ph = 'settle'; M.t = 0;
+      cam.shake = Math.max(cam.shake, 6); beastSound('arrive'); dust(14, b.w * 0.6);
       if (typeof padRumble === 'function') padRumble(0.8, 0.6, 400);
-      G.flash = Math.max(G.flash, 0.12);
     }
   } else if (M.ph === 'settle') {
     // IT LOOKS AT HER, AND THEN IT ROARS (owner, 2026-11-16: "First time
     // Nullfang shows he should actually roar and stun me with it. Make it
-    // intimidating"). It used to land and stroll over. Now there is half a
-    // second of it simply looking, and then the inhale.
-    b.face = pcx < b.cx() ? -1 : 1; b.vy += 1700 * dt; b.vx = 0; moveEnt(b, dt);
+    // intimidating"): a quarter second of simply looking, then the inhale
+    look(); stand();
     if (M.t > 0.25) { b.st = 'roar'; b.t = 1.25; b.roared = false; M.ph = 'roar'; M.t = 0; sfx('tellbig'); }
   } else if (M.ph === 'roar') {
-    b.vx = 0; b.vy += 1700 * dt; moveEnt(b, dt); b.t -= dt;
+    look(); stand(); b.t -= dt;
     if (!b.roared) {
       // the inhale: the ground's loose grit lifts toward it, light gathers in the throat
       if (chance(0.7)) addPart(b.cx() + rnd(-110, 110), b.y + b.h - 4, rnd(-15, 15), rnd(-90, -30), 0.5, '#8a8a96', 2, -60);
@@ -1903,13 +1950,10 @@ function meetStep(dt) {
         addPart(b.cx() + b.face * 30 + Math.cos(oa) * or2, b.cy() - 6 + Math.sin(oa) * or2, -Math.cos(oa) * 100, -Math.sin(oa) * 100, 0.3, '#b06aff', 2.5, 0, true); }
       if (b.t <= 0.75) {
         b.roared = true;
-        // THE ROAR. She is HELD where she stands, frozen for long enough to
-        // understand what she has walked into (owner, 2026-11-27: "screen should
-        // freeze, I should freeze instead of glitching. That might make me fall
-        // down"). The frame holds still with her — one beat of stopped time as it
-        // leaves his throat, no shaking camera, no bent picture, no white-out —
-        // and only the pad shakes. The hold is over before the paw comes up: the
-        // swipe that follows is still hers to run from. (playerAwe, entities.js)
+        // THE ROAR. She is HELD where she stands (owner, 2026-11-27: "screen
+        // should freeze, I should freeze instead of glitching. That might make
+        // me fall down"). One beat of stopped time as it leaves his throat, no
+        // shaking camera, no bent picture, no white-out — only the pad shakes.
         G.hitStop = Math.max(G.hitStop, 0.22);
         beastSound('roar'); if (typeof padRumble === 'function') padRumble(1, 0.9, 900);
         if (typeof fx === 'function') for (const sd of [1, -1])
@@ -1918,71 +1962,58 @@ function meetStep(dt) {
         if (!player.dead && typeof playerAwe === 'function') playerAwe(1.15);
       }
     }
-    if (b.t <= 0) { b.st = 'stalk'; M.ph = 'land'; M.t = 0.5; }       // ...and then it walks up to her
-  } else if (M.ph === 'land') {
-    // it walks up to her. Nothing else happens, which is the point.
-    b.face = pcx < b.cx() ? -1 : 1;
-    const gap = Math.abs(pcx - b.cx());
-    b.vy += 1700 * dt;
-    b.vx = (M.t > 0.7 && gap > 118) ? b.face * 240 : 0;
-    moveEnt(b, dt);
-    if (M.t > 0.7 && (gap <= 118 || M.t > 3.2)) {
-      b.vx = 0; b.st = 'swipewarn'; b.t = M.interactive ? 0.85 : 0.5; M.ph = 'wind'; M.t = 0;
-      sfx('tellbig');
-    }
-  } else if (M.ph === 'wind') {
-    b.windT = M.interactive ? 0.85 : 0.5; b.t -= dt; b.vx = 0;
-    if (b.t <= 0) { b.st = 'swipe'; b.t = 0.24; M.ph = 'swipe'; }
-  } else if (M.ph === 'swipe') {
-    b.t -= dt;
-    if (!M.hit && b.t <= 0.18) {
-      M.hit = true;
-      b._slashT = .18;
-      if (M.interactive) {
-        // The tell commits the paw's direction. Running away or jumping is
-        // a real escape, and no cutscene removes a core from outside its reach.
-        const hit = { x: b.face < 0 ? b.x - 110 : b.x + b.w, y: b.y + b.h - 82, w: 110, h: 82 };
-        beastSound('swipe'); cam.shake = Math.max(cam.shake, 3);
-        burst(hit.x + hit.w / 2, hit.y + hit.h / 2, 8, '#b06aff', 120, 0.35, 80, 2, true);
-        if (aabb(hit, player)) player.hurt(1, b.cx(), 'nf.meet');
-      } else {
-      // THE IMPACT FRAME: the least readable frame on purpose
-      G.hitStop = Math.max(G.hitStop, 0.2); G.flash = Math.max(G.flash, 0.85);
-      cam.shake = Math.max(cam.shake, 18);
-      G.impact = { t: 0.3, t0: 0.3, x: pcx, y: pcy, hurt: 1 };
-      if (typeof padRumble === 'function') padRumble(1, 0.9, 600);
-      beastSound('swipe'); sfx('hit');
-      burst(pcx, pcy, 22, '#b06aff', 320, 0.5, 200, 3, true);
-      burst(pcx, pcy, 12, '#ffffff', 200, 0.4, 0, 2, true);
-      // it costs her something — one core — and never the last one
-      if (player.cores > 1) { player.iT = 0; player.hurt(1, b.cx(), 'nf.meet'); }
-      player.iT = 2.4; player.hurtPoseT = 0.9; player.stunT = 0;
-      player.vx = (pcx < b.cx() ? -1 : 1) * 980; player.vy = -520; player.on = false;   // away from it
+    // the roar has left his throat: the pages, then the retreat
+    if (b.t <= 0) { b.st = 'idle'; meetComic(M); }
+  } else if (M.ph === 'comic') {
+    // (stepping here at all means the pages are closed: on with it)
+    M.ph = 'turn'; M.t = 0;
+  } else if (M.ph === 'turn') {
+    // HE TURNS AWAY FROM HER, as the lion turns (js/beast.js BEAST_TURN, the
+    // filmed take: the head goes first, the paws step round, the tail follows),
+    // on his own clock — the same rate the fight turns him at
+    stand(); b.st = 'idle';
+    if (!M.dir) M.dir = Math.sign(b.cx() - pcx) || (b.cx() < W / 2 ? -1 : 1);
+    const ready = typeof MEDIA_RAW !== 'undefined' && MEDIA_RAW.beastStudioTurn && MEDIA_RAW.beastStudioTurn.naturalWidth;
+    if (!ready && M.t < MEET.turnWait) look();
+    else {
+      M.interactive = true;                      // he is done with her: she is hers again
+      b.face = M.dir;
+      const fv = b.faceVis == null ? -M.dir : b.faceVis, pv = Math.sign(fv) || 1;
+      b.faceVis = fv + clamp(M.dir - fv, -dt * MEET.turnRate, dt * MEET.turnRate);
+      if ((Math.sign(b.faceVis) || 1) !== pv) dust(8, b.w * 0.4);
+      if (Math.abs(b.faceVis - M.dir) <= 0.02) {
+        b.faceVis = M.dir; b.st = 'crouch'; b.t = MEET.coil; b.coilTick = 0; b.coilFlashed = false; M.ph = 'coil'; M.t = 0;
       }
     }
-    if (b.t <= 0) { b.st = 'stalk'; b.vx = 0; M.ph = 'watch'; M.t = 0; }
-  } else if (M.ph === 'watch') {
-    // the aftermath: it stands and looks at where she landed
-    b.face = pcx < b.cx() ? -1 : 1; b.vy += 1700 * dt; b.vx = 0; moveEnt(b, dt);
-    if (M.t > 1.1) { b.st = 'crouch'; b.t = 0.6; b.coilTick = 0; b.coilFlashed = false; M.ph = 'coil'; }
   } else if (M.ph === 'coil') {
-    b.windT = 0.4; b.t -= dt; b.coilK = 1 - clamp(b.t / 0.6, 0, 1);
+    // crouched FACING AWAY: the weight goes back over the haunches
+    stand(); b.face = b.faceVis = M.dir; b.t -= dt; b.coilK = 1 - clamp(b.t / MEET.coil, 0, 1);
     if (b.t <= 0) {
-      b.st = 'pounce'; b.face = 1; b.vx = 920; b.vy = -720; M.ph = 'leave'; M.t = 0;
-      b.leapT0 = b.anim; b.leapDuration = 1.6;
-      beastSound('leap'); cam.shake = Math.max(cam.shake, 6); dust(10, b.w * 0.5);
+      b.st = 'pounce'; b.vx = M.dir * MEET.leapVX; b.vy = MEET.leapVY; M.ph = 'leave'; M.t = 0;
+      b.leapT0 = b.anim; b.leapDuration = 2 * -MEET.leapVY / MEET.leapG;
+      beastSound('leap'); cam.shake = Math.max(cam.shake, 4); dust(10, b.w * 0.5);
     }
   } else if (M.ph === 'leave') {
-    // no walls for it on the way out: it is leaving the room, not bouncing off it
-    b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 900 * dt;
-    if (b.x > W + 40 || M.t > 1.6) {
+    // away, the way he faces, the whole way out: no walls for him in the air
+    // (he is leaving the room, not bouncing off it), and landed he runs on
+    b.face = b.faceVis = M.dir;
+    if (b.st === 'pounce') {
+      b.x += b.vx * dt; b.y += b.vy * dt; b.vy += MEET.leapG * dt;
+      if (b.vy > 0 && b.y + b.h >= meetGround(b)) { stand(); b.st = 'run'; b.vx = M.dir * MEET.run; dust(8, b.w * 0.5); }
+    } else {
+      b.x += b.vx * dt; b.y = meetGround(b) - b.h; b.vy = 0;
+    }
+    // gone once he is out of the room, or out of her frame for good
+    const z = cam.zoom || 1, vl = cam.x + 480 * (1 - 1 / z), vr = vl + 960 / z;
+    const out = b.x > W + 40 || b.x + b.w < -40 || (M.dir > 0 ? b.x > vr + 140 : b.x + b.w < vl - 140);
+    if (out || M.t > MEET.maxLeave) {
       G.boss = null; G.meet = null;
       setMusic(G.roomDef.mus || G.roomDef.zone);
       persist();
-      // the hatch has just come into being behind her (progress.js pgHubSealed):
-      // say where, once, while she is still looking east after the lion
+      // the hatch has just come into being (progress.js pgHubSealed): say where,
+      // once — east of her when she came in from the west, as she does
       if (typeof pgRobo === 'function' && pgRobo() && !G.save.flags.crystal && typeof pgHubBroken === 'function' && !pgHubBroken())
-        G.toast(t('pg_hub_wakes'));
+        G.toast(t((PG_HUB.tx0 + PG_HUB.tx1 + 1) / 2 * TILE > player.x + player.w / 2 ? 'pg_hub_wakes_e' : 'pg_hub_wakes'));
     }
   }
   beastMotionEnd(b, dt);
@@ -3602,19 +3633,8 @@ function update(dt) {
         else if (inP('PAUSE')) { if (typeof cmOpen === 'function' && !isHero()) cmOpen(); else { G.state = 'PAUSE'; G.pauseIdx = 0; sfx('ui'); } }
       }
     }
-    // THE AFTERMATH IS THE FRAME THAT CARRIES THE INFORMATION (manga-direction
-    // §3): once it has thrown her, the camera holds both of them — where she
-    // landed, and it standing there looking — rather than chasing her off the
-    // crest and leaving the guardian to finish its beat off-screen
-    if (G.meet && !G.meet.interactive && G.boss && (G.meet.ph === 'watch' || G.meet.ph === 'coil'))
-      // a third of a screen short of the guardian: it stands at the right of
-      // the frame and she is wherever the throw put her, up to 800 px west of
-      // it (measured 480-600) — a true midpoint put it a hair past the edge
-      updateCam(G.boss.cx() - 330, (player.y + player.h / 2 + G.boss.cy()) / 2, G.roomDef.w * TILE, G.roomDef.h * TILE, dt);
-    else {
-      if (player && G.roomDef) vlinkCam(dt);
-      updateCam(player.x + player.w / 2, player.y + player.h / 2, G.roomDef.w * TILE, G.roomDef.h * TILE, dt);
-    }
+    if (player && G.roomDef) vlinkCam(dt);
+    updateCam(player.x + player.w / 2, player.y + player.h / 2, G.roomDef.w * TILE, G.roomDef.h * TILE, dt);
     updateParts(dt);
     infEyeUpdate(dt);
     for (const tt of G.toasts) tt.t -= dt;

@@ -730,7 +730,9 @@ function updateCam(px, py, rw, rh, dt) {
   const baseZoom = robo && typeof PRESENTATION !== 'undefined' ? PRESENTATION.explorationZoom : 1;
   let wantZoom = baseZoom;
   const p = typeof player !== 'undefined' && player && !player.dead ? player : null;
-  const boss = typeof G !== 'undefined' && G.boss && !G.boss.dead && !['dorm','intro'].includes(G.boss.st) ? G.boss : null;
+  // (the first meeting's lion, once he has turned to go, no longer holds the frame: it goes back to her)
+  const boss = typeof G !== 'undefined' && G.boss && !G.boss.dead && !['dorm','intro'].includes(G.boss.st)
+    && !(G.meet && G.boss.meet && G.meet.ph === 'leave') ? G.boss : null;
   // A close exploration camera must not crop the tell of a much larger foe.
   // Fit both bodies during real encounters, and settle back after the fight.
   // A BOSS FIGHT IS ONE STILL PICTURE OF ITS WHOLE ARENA (owner, 2026-11-25: "make sure that
@@ -743,7 +745,7 @@ function updateCam(px, py, rw, rh, dt) {
   // both bounds below then centre it, so nothing she does moves it. It eases there as the fight
   // starts and back after it (the zoom's own ease); a staged meeting keeps its own framing.
   const bossFit = robo && p && boss && typeof boss.cx === 'function' && G.roomDef && G.roomDef.w && rw && rh
-    && !(G.meet && (G.meet.ph==='watch'||G.meet.ph==='coil'))
+    && !G.meet                                                         // (the first meeting is not a fight: it frames the two of them, below)
     && G.state !== 'PURIFY' && !G.purification && !boss.purified;      // (the purification after it keeps its own framing)
   // ...15% IN FROM THE WHOLE (owner, 2026-11-28: "decrease zoom in with 15%, which means I can move
   // left and right a little bit in the map while it's still seeing most of it"): the frame is the arena

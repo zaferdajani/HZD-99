@@ -22,12 +22,12 @@ const check = (name, ok, detail) => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
-  await page.goto('http://127.0.0.1:8220/index.html');
+  await page.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await page.waitForFunction(() => typeof startGame === 'function' && typeof dmgReport === 'function', { timeout: 20000 });
 
   const r = await page.evaluate(async () => {
     const frames = async n => { for (let i = 0; i < n; i++) await new Promise(k => requestAnimationFrame(k)); };
-    const sv = newSave(1); sv.time = 99; sv.flags.tut = 1; sv.flags.woke = 1; sv.coresMax = 20;
+    const sv = newSave(1); sv.time = 99; sv.flags.tut = 1; sv.flags.woke = 1; sv.coresMax = 20; sv.flags.nfMeet = 1;   // (A2 below is the first meeting otherwise: nothing hurts her in it)
     startGame(sv); loadRoom('A1');
     G.wake = null; G.state = 'PLAY'; G.enemies = []; G.boss = null; G.meet = null;
     await frames(20);

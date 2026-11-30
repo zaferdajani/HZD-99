@@ -85,20 +85,9 @@ player's input rules.
 | 4 | `assets/manhua/ch1/game/w_unplug.webp` (game: w_unplug) | [0, 0, 1600, 1600] | — (silent) |  |
 | 5 | `assets/manhua/ch1/game/w_quiet.webp` (game: w_quiet) | [0, 0, 1600, 893] | `pc_quiet` | ...quiet. |
 
-### bay — RETIRED 2026-11-19
-
-The owner: *"the comic that shows before the door, there's no need for it. You
-only show the comics when I enter the door, the first gate of the city."* The
-three pages that played as she stepped out of the service bay onto the road
-(W1 → W2) — `d_walk`, `d_door` (`pc_door`), `d_road` (`pc_city`) — are gone from
-`PANEL_SEQ`; their pictures are archived in
-`assets/source/manhua/ch1/game/retired-bay/`. After the waking pages, the next
-pages are the gate's, as she enters the city. `tests/panels.cjs` checks the road
-plays nothing.
-
 ### gate — The city gate
 
-- **Event / trigger:** gateOpened — through the gates, first arrival inside the city (W2 → A0). Plays over the crossing into `A0` if it is already due when she arrives; otherwise in `A0` the moment its event is over.
+- **Event / trigger:** gateOpened — through the gates, first arrival inside the city (W2 → A0). Played by its own moment (see the trigger).
 - **Completion flag:** `G.save.panels.seen.gate` (set when it starts; `past.gate` if the save had already passed the event).
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
@@ -121,7 +110,7 @@ plays nothing.
 
 ### drawer — Ratchet's battery
 
-- **Event / trigger:** his battery taken from the toolbox on the den floor (ratchetCell in hand), before the repair. Plays over the crossing into `A0B` if it is already due when she arrives; otherwise in `A0B` the moment its event is over.
+- **Event / trigger:** his battery taken from the toolbox on the den floor (ratchetCell in hand), before the repair. Played by its own moment (see the trigger).
 - **Completion flag:** `G.save.panels.seen.drawer` (set when it starts; `past.drawer` if the save had already passed the event).
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
@@ -130,7 +119,7 @@ plays nothing.
 
 ### ratchet — Ratchet's battery
 
-- **Event / trigger:** Ratchet's battery restored (ratchetRepaired / on_A0B|ratchet), after his wake talk and errand. Plays over the crossing into `A0B` if it is already due when she arrives; otherwise in `A0B` the moment its event is over.
+- **Event / trigger:** Ratchet's battery restored (ratchetRepaired / on_A0B|ratchet), after his wake talk and errand. Played by its own moment (see the trigger).
 - **Completion flag:** `G.save.panels.seen.ratchet` (set when it starts; `past.ratchet` if the save had already passed the event).
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
@@ -140,7 +129,7 @@ plays nothing.
 
 ### cave — The marble cave
 
-- **Event / trigger:** first entry into the marble cave (CV1), through the buried mouth under the hub. Plays over the crossing into `CV1` if it is already due when she arrives; otherwise in `CV1` the moment its event is over.
+- **Event / trigger:** first entry into the marble cave (CV1), through the buried mouth under the hub. Played by its own moment (see the trigger).
 - **Completion flag:** `G.save.panels.seen.cave` (set when it starts; `past.cave` if the save had already passed the event).
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
@@ -151,7 +140,7 @@ plays nothing.
 
 ### marble — The raw marble
 
-- **Event / trigger:** the raw marble freed from its host rock in CV3 (pl_cshard). Plays over the crossing into `CV3` if it is already due when she arrives; otherwise in `CV3` the moment its event is over.
+- **Event / trigger:** the raw marble freed from its host rock in CV3 (pl_cshard). Played by its own moment (see the trigger).
 - **Completion flag:** `G.save.panels.seen.marble` (set when it starts; `past.marble` if the save had already passed the event).
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
@@ -161,7 +150,7 @@ plays nothing.
 
 ### forge — The forging
 
-- **Event / trigger:** the first sword forged from the raw marble (crystal), after the forge film and its card. Plays over the crossing into `A0B` if it is already due when she arrives; otherwise in `A0B` the moment its event is over.
+- **Event / trigger:** the first sword forged from the raw marble (crystal) — library only; its film is what plays. Played by its own moment (see the trigger).
 - **Completion flag:** `G.save.panels.seen.forge` (set when it starts; `past.forge` if the save had already passed the event).
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
@@ -172,7 +161,7 @@ plays nothing.
 
 ### passage — The maintenance door
 
-- **Event / trigger:** first arrival in the maintenance tunnel (GA1T) through the door beside the quarry. Plays over the crossing into `GA1T` if it is already due when she arrives; otherwise in `GA1T` the moment its event is over.
+- **Event / trigger:** first arrival in the maintenance tunnel (GA1T) through the door beside the quarry. Played by its own moment (see the trigger).
 - **Completion flag:** `G.save.panels.seen.passage` (set when it starts; `past.passage` if the save had already passed the event).
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
@@ -182,19 +171,18 @@ plays nothing.
 
 ### meet — The corridor
 
-- **Event / trigger:** NULLFANG's first appearance — the corridor meeting (nfMeet), once it has left the room. Plays over the crossing into `A2` if it is already due when she arrives; otherwise in `A2` the moment its event is over.
+- **Event / trigger:** NULLFANG's first appearance (nfMeet) — played by the meeting between his roar and his retreat. Plays over the crossing into `A2` if it is already due when she arrives; otherwise in `A2` the moment its event is over.
 - **Completion flag:** `G.save.panels.seen.meet` (set when it starts; `past.meet` if the save had already passed the event).
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
 |---|---|---|---|---|
 | 1 | `assets/manhua/ch1/clean/p14.webp` (p14 panel 1) | [23, 18, 1154, 334] | — (silent) |  |
-| 2 | `assets/manhua/ch1/game/m_down.webp` (game: m_down) | [0, 0, 1600, 893] | `pc_core` · conditional | It took one core. Never her last. |
-| 3 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk) | [0, 0, 1600, 1075] | — (silent) |  |
-| 4 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk (his face)) | [650, 215, 900, 452] | `pc_bored` | She was nothing to it. It got bored of her. |
+| 2 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk) | [0, 0, 1600, 1075] | — (silent) |  |
+| 3 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk (his face)) | [650, 215, 900, 452] | `pc_bored` | She was nothing to it. It got bored of her. |
 
 ### break — NULLFANG resists
 
-- **Event / trigger:** NULLFANG's break (nfBreak): the purple goes out of him, then the bell writes the order back. Plays over the crossing into `A2` if it is already due when she arrives; otherwise in `A2` the moment its event is over.
+- **Event / trigger:** NULLFANG's break (nfBreak): the purple goes out of him, then the bell writes the order back. Played by its own moment (see the trigger).
 - **Completion flag:** `G.save.panels.seen.break` (set when it starts; `past.break` if the save had already passed the event).
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |

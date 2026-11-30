@@ -21,7 +21,7 @@ const { chromium } = require('playwright');
   const p = await b.newPage({ viewport: { width: 960, height: 540 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.addInitScript(() => localStorage.setItem('cb_intro_seen', '1'));
-  await p.goto('http://127.0.0.1:8220/index.html');
+  await p.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await p.waitForFunction(() => typeof startGame === 'function', { timeout: 30000 });
   await p.mouse.click(480, 270);
   const fails = [];
@@ -31,6 +31,10 @@ const { chromium } = require('playwright');
     const sv = newSave(1); sv.time = 99; sv.flags.tut = 1; sv.flags.woke = 1; sv.storyVersion = 2;
     Object.assign(sv.flags, { ratchetRepaired: 1, ratchetReleased: 1, 'on_A0B|ratchet': 1, opNote: 1, heal: 1, opPod: 1 });
     if (met) sv.flags.nfMeet = 1;
+    // BEFORE the lion she is not in A2 at all any more — he comes as she enters (owner, 2026-11-30) —
+    // so the floor is read with the meeting held off, as it is in the one frame before it begins
+    if (!window.__meetCheck) window.__meetCheck = meetCheck;
+    meetCheck = met ? window.__meetCheck : () => {};
     startGame(sv); loadRoom('A2');
     G.wake = G.cut = G.dialog = G.tut = null; G.state = 'PLAY'; G.enemies = []; G.toasts = [];
     const cx = (PG_HUB.tx0 + PG_HUB.tx1 + 1) / 2 * TILE;
@@ -75,15 +79,16 @@ const { chromium } = require('playwright');
   // ---- THE MEETING ITSELF TURNS IT ON ---------------------------------------
   const flip = await p.evaluate(() => {
     G.toasts = [];
-    player.x = MEET_X + 8; meetCheck();
+    meetCheck = window.__meetCheck; meetCheck();
     const began = !!G.meet && !!G.save.flags.nfMeet;
     const tiles = []; for (let x = PG_HUB.tx0; x <= PG_HUB.tx1; x++) tiles.push(tileAt(x, PG_HUB.ty));
-    let n = 0; while (G.meet && n++ < 2400) update(1 / 60);
+    let n = 0; while (G.meet && n++ < 2400) { update(1 / 60); if (G.state === 'PANELS') panelsEnd(); }
+    const said = (q) => q && (q.text === t('pg_hub_wakes') || q.text === t('pg_hub_wakes_e'));
     return { began, tiles: tiles.join(''), lit: pgHubLit(G.save.flags), over: !G.meet,
-      told: (G.toasts || []).some(q => q.text === t('pg_hub_wakes')) || (G.card && G.card.text === t('pg_hub_wakes')) || false,
+      told: (G.toasts || []).some(said) || said(G.card) || false,
       goal: progressGoal(G.save.flags), dirty: true };
   });
-  check('the meeting begins on the crest and the floor becomes a hatch that moment', flip.began && flip.tiles === 'BBB' && flip.lit, JSON.stringify(flip));
+  check('the meeting begins and the floor becomes a hatch that moment', flip.began && flip.tiles === 'BBB' && flip.lit, JSON.stringify(flip));
   check('...the goal now names the spot', flip.over && flip.goal === 'pg_goal_marble', flip.goal);
   check('...and she is told where the dust is rising, once the lion has gone', flip.told);
 

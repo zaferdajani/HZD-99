@@ -3,7 +3,7 @@
 // His roar used to throw her (300-640 px/s and a hop) with the frame shaking and bent round her (a
 // shock ripple that slips slices of the picture): off a palm's crown that was a fall. Now it holds
 // her where she stands (js/entities.js playerAwe), and the frame holds still with her.
-//   A  the meeting's roar (A2): she is held — not one pixel of travel with the stick pushed away, for
+//   A  the meeting's roar (A2, the moment she is in the room): she is held — not one pixel of travel with the stick pushed away, for
 //      about a second, the frame does not shake and is not bent, and then she is hers again
 //   B  ...the same roar finding her in the air: held where she hangs, and then she comes down on
 //      the floor under her (never through it, never thrown)
@@ -29,7 +29,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
     const meet = (air) => {
       const sv = newSave(1); sv.time = 99; sv.storyVersion = 2; Object.assign(sv.flags, { tut: 1, woke: 1, 'on_A0B|ratchet': 1, ratchetRepaired: 1, heal: 1 }); startGame(sv);
       loadRoom('A2'); G.state = 'PLAY'; G.wake = G.dialog = G.cut = G.trans = null; G.enemies = [];
-      player.x = MEET_X + 10; const g2 = groundColumnAt(player.x + 12); if (g2) player.y = Math.min.apply(null, g2) - player.h - 1;
+      player.x = 3 * TILE; const g2 = groundColumnAt(player.x + 12); if (g2) player.y = Math.min.apply(null, g2) - player.h - 1;
       const M = { held: 0, moved: 0, shake: 0, ripples: 0, flash: 0, released: false, landedOn: null, standY: null };
       let sx = null, sy = null, wasHeld = false, lifted = false;
       for (let i = 0; i < 900; i++) {
@@ -39,6 +39,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
         if (air && G.meet && G.meet.ph === 'roar' && !lifted && G.boss && G.boss.t <= 0.8) { lifted = true; M.standY = Math.round(player.y + player.h); player.on = false; player.vy = -420; player.y -= 30; }
         if (roared) keys.ArrowLeft = 1;                     // she tries to run the moment it roars
         update(1 / 60); if (G.dialog) { let n = 0; while (G.dialog && n++ < 9) dialogClose(G.dialog); }
+        if (G.state === 'PANELS') panelsEnd();          // the meeting's pages, right after the roar (owner, 2026-11-30)
         const held = (player.aweT || 0) > 0;
         if (held) { M.held++; if (sx == null) { sx = player.x; sy = player.y; M.at = [Math.round(sx), Math.round(sy)]; } M.moved = Math.max(M.moved, Math.abs(player.x - sx) + Math.abs(player.y - sy));
           M.shake = Math.max(M.shake, shakeOf()); M.ripples = Math.max(M.ripples, ripples()); M.flash = Math.max(M.flash, G.flash || 0); }

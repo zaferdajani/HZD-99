@@ -3682,6 +3682,9 @@ class Player {
   // the run and is read from the console.
   hurt(d, fromX, src, foe) {
     if (this.dead || this.iT > 0) return;
+    // THE FIRST MEETING IS NOT A FIGHT (owner, 2026-11-30: appear, roar, the comic,
+    // retreat): nothing touches her while it plays — not him, not a machine, not a spike
+    if (typeof G !== 'undefined' && G.meet) return;
     this.aweT = 0;        // a blow lets the roar's hold go (playerAwe)
     if (typeof combatIncoming === 'function') d = combatIncoming(d, foe, src);
     // A BLOW MET IN THE PARRY WINDOW is turned before anything is spent: no
@@ -16067,7 +16070,9 @@ class Boss {
     // the foot line that are not feet. Suppressing decoration for the probe is
     // honest; teaching the probe to guess which bright pixels are anatomy is
     // not. Nothing in the game ever sets it.)
-    if (!this.dead && !G.artProbe && this.kind !== 'mirejaw' && this.st && TELL_ST.test(this.st)) {   // (MIREJAW tells with the water itself: no light round a body)
+    // (and a STAGED body — the first meeting, the break — warns of no blow: its roar and its
+    // crouch to leave carry no wash; owner's ledger, no light round a body)
+    if (!this.dead && !G.artProbe && this.kind !== 'mirejaw' && !this.meet && this.st && TELL_ST.test(this.st)) {   // (MIREJAW tells with the water itself: no light round a body)
       // ramp over the wind-up's own length, so the bloom grows as the blow
       // approaches instead of switching on
       const dur = Math.max(0.18, this._tellDur || this.t || 0.4);

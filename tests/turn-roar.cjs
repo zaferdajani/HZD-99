@@ -8,7 +8,7 @@
 //      still most of a body wide, and as tall as he stands
 //   C  the turn plates stand the height the rig stands (he does not grow)
 //   D  at the first meeting NULLFANG lands, ROARS, and the roar holds her
-//      still for about a second before he moves on her
+//      still for about a second; then the pages, and he turns away
 const { chromium } = require("playwright");
 const PORT = process.env.TEST_PORT || 8220;
 let bad = 0; const check = (n, ok, d) => { console.log((ok ? "ok   " : "FAIL ") + n + (d != null ? "  " + (typeof d === "string" ? d : JSON.stringify(d)) : "")); if (!ok) bad++; };
@@ -45,11 +45,12 @@ const open = async () => { const browser = await chromium.launch({ executablePat
     // ---- the meeting ----
     sv = newSave(1); sv.time = 99; sv.storyVersion = 2; Object.assign(sv.flags, { tut: 1, woke: 1, 'on_A0B|ratchet': 1, ratchetRepaired: 1, heal: 1 }); startGame(sv);
     loadRoom('A2'); G.state = 'PLAY'; G.wake = G.dialog = G.cut = G.trans = null; G.enemies = [];
-    player.x = MEET_X + 10; const g2 = groundColumnAt(player.x + 12); if (g2) player.y = Math.min.apply(null, g2) - player.h - 1;
+    player.x = 3 * TILE; const g2 = groundColumnAt(player.x + 12); if (g2) player.y = Math.min.apply(null, g2) - player.h - 1;
     const M = { ph: [], stun: 0, roarStun: 0, movedInRoar: 0 }; let last = '', rx = null;
     for (let i = 0; i < 800; i++) { for (const k in keys) keys[k] = 0; if (G.boss && G.boss.roared && G.meet && G.meet.ph === 'roar') keys.ArrowLeft = 1;   // she tries to run the moment it roars
       update(1 / 60); if (G.dialog) { let n = 0; while (G.dialog && n++ < 9) dialogClose(G.dialog); }
       const ph = G.meet ? G.meet.ph : '-'; if (ph !== last) { M.ph.push(ph); last = ph; if (ph === 'roar') rx = player.x; }
+      if (G.state === 'PANELS') panelsEnd();   // the meeting's pages, read
       if ((player.stunT || 0) > 0) M.stun++; if (ph === 'roar') { M.roarN = (M.roarN || 0) + 1; if (G.boss && G.boss.roared && (player.stunT || 0) > 0) { M.roarStun++; if (M.sx == null) M.sx = player.x; M.movedInRoar = Math.max(M.movedInRoar, Math.abs(player.x - M.sx)); } }
       if (!G.meet && i > 200) break; }
     out.M = M;
@@ -92,7 +93,9 @@ const open = async () => { const browser = await chromium.launch({ executablePat
   check('   ...as wide, as tall and as planted as the turn toward it', R.away.narrow.w >= R.rest.h * 0.6 && R.away.short.h >= R.rest.h * 0.85 && R.away.tall.h <= R.rest.h * 1.2 && R.away.feet <= 8,
     { narrowest: R.away.narrow, shortest: R.away.short.h, tallest: R.away.tall.h, feet: R.away.feet });
   const ph = R.M.ph, ri = ph.indexOf('roar');
-  check('D  he lands, then ROARS, then moves on her', ri > 0 && ph.indexOf('settle') >= 0 && ph.indexOf('settle') < ri && ri < ph.indexOf('wind'), ph);
+  // (owner, 2026-11-30: "He roars, he jumps back ... Shows the comic and then he retreats": no walk-up,
+  // no swipe — after the roar come the pages and the turn away; tests/meet.cjs holds the rest)
+  check('D  he lands, then ROARS, then the pages, then he turns away', ri > 0 && ph.indexOf('settle') >= 0 && ph.indexOf('settle') < ri && ri < ph.indexOf('comic') && ph.indexOf('comic') < ph.indexOf('turn') && ph.indexOf('wind') < 0, ph);
   // (since 2026-11-27 it HOLDS her, not staggers her: "I should freeze instead of glitching. That might
   // make me fall down" — the shove of up to 90 px this allowed is gone; tests/roar-hold.cjs has the rest)
   check('   ...the roar holds her for about a second, still where she stands, with the stick held', R.M.roarStun >= 40 && R.M.movedInRoar < 1, { stunnedFrames: R.M.roarStun, roarFrames: R.M.roarN, moved: Math.round(R.M.movedInRoar) });
