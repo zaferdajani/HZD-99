@@ -16,13 +16,13 @@ something he has ALREADY corrected, in his words, and how often.
 |---|---|---|---|
 | 22× | **Motion looks like the real animal or machine** — never a slideshow, a tic, a flip or a slide; a new species gets art for every move first | "rotating as a simple paper leaf" · "you just made it like closing shut its mouth" · "I should freeze instead of glitching" · "roam around without... self-awareness" · "instead of becoming on it" · "The motions are bad" · "the full length of the tail should reach in front of it" · "It is a curve, continuous curve" | `frames` `enemygait` `turn-roar` `agent-rig` `glimpse` `pet-motion` `fight-seal` `tallyman` `hero-still` `purify-stage` `nf-phase2` `mirejaw` `species-moveset` `nf-ambush` `filmflow` `wolf-mind` `roar-hold` `venomspire-motion` `venomspire-art` · skill `creature-motion-combat` |
 | 15× | **A boss is beaten by fighting it: no one move repeated, no place to hide, never easy, never long, built on its signature move and its weak point; its arena framed 15% in from whole, sliding sideways only** — sweep every boss with the bot that does it | "a easy hack" · "I can just simply hide where the crystal is" · "he was super easy to beat" · "a place where the lion goes inside and hide" · "the sword is weak" · "should not move with me" · "decrease zoom in with 15%" | `boss-skill` `gravehorn` `gravehorn-ground` `alpha-run` `fight-seal` `tallyman` `nf-dash` `nf-phase2` `mirejaw` `boss-ladder` `nf-ambush` `boss-cam` `hit-count` `alpha-reach` |
-| 14× | **A character looks like itself at its own size, assembled as its plate, holds only what it has and wears what it has on: the crystal sword from its plates** | "more like a ninja, not like my hero" · "holding my sword when i dont have it yet" · "a very big, oversized lion instead of its actual size" · "the same size as the wolf I am summoning" · "wrong versions of the sword" · "This is a wrong art" · "hero should change look according to gear" · "failing at actually putting them together in a natural way" · "should actually replace the parts it is covering" | `fired-art` `artbible` `panels` `panel-continuity` `glimpse` `nf-break` `purify-stage` `weapon-canon` `gear-look` `venomspire-art` `gear-worn` |
+| 15× | **A character looks like itself at its own size, assembled as its plate, holds only what it has and wears what it has on: the crystal sword from its plates** | "more like a ninja, not like my hero" · "holding my sword when i dont have it yet" · "a very big, oversized lion instead of its actual size" · "the same size as the wolf I am summoning" · "wrong versions of the sword" · "This is a wrong art" · "hero should change look according to gear" · "failing at actually putting them together in a natural way" · "should actually replace the parts it is covering" · "Widow looks like an ant" | `fired-art` `artbible` `panels` `panel-continuity` `glimpse` `nf-break` `purify-stage` `weapon-canon` `gear-look` `venomspire-art` `gear-worn` `spider-cave` |
 | 11× | **Terrain is shaped ground she stands on** — never squares, straight lines or decoration; a deck only where it is the way up, and solid; its grass painted, edgeless, bending under what walks in it | "No 90-degree elevation or walls in all game" · "instead of these green lines" · "squares stuck together" · "patches of square-shaped grasses stuck together" · "segments and fragments" · "missing the bottom segment" | `seam` `ring-pads` `fired-art` `grass` `palm-ledges` `ground-seamless` `palm-trunk` `arena-ground` · skill `terrain-doors` |
 | 9× | **Tell the player what they have, where to go and why** | "I'm confused. I have no idea where I am" · "the arrow keeps directing me back to the gate entrance" · "no direct way that tells me how to switch" · "to direct the player to it" · "does not show any life" · "instead of these silly tags" · "The purpose is unclear" · "does not tell how to unlock it" | `shop-ask` `gear-how` `map-read` `route-arrow` `arm-lesson` `marble-glint` `foe-bar` `char-menu` `neural-tree` |
 | 8× | **A door is an object that leads somewhere new; in a floor, a hole in broken ground; one ring to a frame, nothing in it** | "neon doors?" · "pods... superimposed on doors" · "a hole in the ground" · "The city gate now is gone" | `ring-gate` `city-gate` `ring-pads` `ring-wake` `pod-door` `purify-stage` `sewer` |
 | 7× | **An enemy is HEARD over the score, on a phone, as a real animal or a real material — recorded, never oscillators, never the same hit twice; the score never dies** — measure the level, never trust the number typed | "There is no sound for the howling" · "alfa still has no sound" · "why music stoped ?" · "why arent you looking for free libraries for voices ???" · "the old geeky useless sounds" | `voice-heard` `whatplays` `media-container` `hit-voices` `nf-phase2` `fight-foley` `howl-pace` |
+| 7× | **All art, video and structures come from Higgsfield or GPT, never faked by code, in its own colour, never washed grey; keep only what he agreed and the game uses** — CC0 sounds and art he asks for, credited | "You are not good at it. You can create the code... but not the art." · "boss attk graphics so basic" · "only keep the ones that we agreed on" · "absolutely not a crocodile skin" · "still using the linear circles and linear attacks" · "color saturation and contrast is horrible" | `artbible` `boss-vfx` `archive-clean` `sewer` `neural-tree` `spider-cave` · skills `art-bible` `rig-animation` |
 | 6× | **A body stands ON the ground** — never in it, never over it; what it casts there follows the ground | "came out of door glitched and trapped sub terrrain" · "The freed lion now is under the terrain" · "four of its limbs is almost on the air" · "Why floating" · "a straight red line underneath it" | `ring-pads` `gravehorn-ground` `stand-ground` `palm-ledges` `ground-fx` |
-| 6× | **All art, video and structures come from Higgsfield or GPT, never faked by code; keep only what he agreed and the game uses** — CC0 sounds and art he asks for, credited | "You are not good at it. You can create the code... but not the art." · "boss attk graphics so basic" · "only keep the ones that we agreed on" · "absolutely not a crocodile skin" · "still using the linear circles and linear attacks" | `artbible` `boss-vfx` `archive-clean` `sewer` `neural-tree` · skills `art-bible` `rig-animation` |
 | 5× | **No light, rim, halo, outline or ring round any body; no comic devices over the fight** (white-out, action lines) | "Why still framed with light ?!!!" · "remove the ring" · "more like a comic effect than an actual game effect" | `contrast` `fired-art` `no-rim-baked` `pet-motion` `purify-stage` `no-body-light` `no-comic-fx` |
 | 4× | **Do not waste the player's time** — and no comic where a film already tells it | "don't waste the player's time" · "When there is a video no need for comic" · "one shot instead of multiple steps" · "go back inside... for no reason" | `campaign-ch1` `panels` `opening-order` `tutor` |
 | 4× | **An enemy is big enough, visibly alive or down, and comes for her once it sees her** (never through rock); her own wolf follows her and bites for real | "This enemy is so small" · "its standing still !!!" · "I don't want this small hero" · "once they see me, they come to me" · "The wolf is super weak" | `cheetah-hunt` `fired-art` `enemy-sight` `pack-bite` `pack-follow` |
@@ -51,29 +51,26 @@ A row leaves only when he says so. `tests/ledger.cjs` holds the table.
 
 ## How to answer him (2026-11-17)
 
-He asked often: **"Be honest."** · "I'm looking for your honest description."
+He asks: **"Be honest."** · "I'm looking for your honest description."
 
-- **Plain and true, even when unflattering.** Say what is worse as well as
-  better. Do not sell.
+- **Plain and true, even unflattering.** Say what is worse too. Do not sell.
 - **Answer first, short.** No agent-speak, recital or defending.
 - **He plays the game; you cannot.** What he reports outranks any harness.
-- **He wants the work to grow with him**: through this file, skills and
-  tests. (This repository is published: nothing personal about him.)
+- **The work grows with him**: through this file, skills and tests. (The repo is public: nothing personal about him.)
 
 ## How to work here
 
-- **Finish the complete task** (authorized 2026-09-07): implement, test, fix,
-  ship, verify live; stop only when verified or only he can clear the blocker.
+- **Finish the whole task**: implement, test, fix, ship, verify live; stop
+  only when verified or only he can clear the blocker.
   Never claim unverified completion, cut scope silently or weaken a test.
-- **Report what shipped** and what he decides (`docs/ART_QUEUE.md`).
+- **Report what shipped**; what he decides: `docs/ART_QUEUE.md`.
 - **One branch**: `claude/clawbyte-repo-migration-byhyl8`. Fetch before work.
-  Verify, then push it and mirror the same commit to `main` and `odyssey`
-  (standing authorization).
+  Verify, push, mirror the commit to `main` and `odyssey` (authorized).
   Never force-push, branch, or reset another author's work.
   Built pages: rebuild, not hand-merge.
 - **Live:** https://zaferdajani.github.io/HZD-99/ (the only URL quoted).
-- **Story**: `docs/STORY_CANON.md` overrides older. **Studio**: VibeSolutions,
-  one constant `STUDIO`, never an i18n key.
+- **Story**: `docs/STORY_CANON.md` wins. **Studio**: VibeSolutions, one
+  constant `STUDIO`, never an i18n key.
 - **Art**: what ships is archived in `assets/source/`, credited.
 - **RULE ZERO**: author at full quality; a tool derives every cheaper tier.
 - **RULE ONE**: web, phone, the app and the desktop shell are ONE build. After
@@ -95,13 +92,13 @@ What bites:
   `node tools/lowres.cjs`, `node tools/roomassets.cjs` (served), then build.
   New track/film: `node tools/faststart.cjs`; new plate:
   `node tools/defringe.cjs --check`.
-- **Never edit or rebuild in a tree a harness run is using.**
+- **Never edit or rebuild in a tree a harness is using.**
 
 ## Where the rest is — read it when the work needs it
 
 | before you | read |
 |---|---|
-| change a room, platform, door, gate, ceiling | skill `terrain-doors` |
+| change a room, platform, door, ceiling | skill `terrain-doors` |
 | edit `js/` or `tools/`, or find anything | skill `engine-map` |
 | add an asset or change how it ships | skill `platform-delivery`, `docs/DELIVERY.md` |
 | touch character art or generate | skills `art-bible`, `art-prompts`; `ART_BIBLE.md` |

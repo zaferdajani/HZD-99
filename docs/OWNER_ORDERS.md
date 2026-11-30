@@ -390,3 +390,14 @@ the proof (~38). Higgsfield held 0.12 credits that day, so nothing is in the gam
 - **NOSTOS is not our game any more:** *"Nostros is an old legacy game that I started alongside
   Clobite. I'm not working on it anymore. Do not confuse it with Clobite. We are working on a cat
   hero robot in a robot world."* — no art, sweep or plan for NOSTOS; the work is CLAWBYTE only.
+
+## 2026-11-29/30 — the spider cave
+- **The order:** *"the spider arc or chapter should start with the spider cave. Think Lord of the Rings
+  ... gloomy, full of threads, background with faded spider moving, sliding down or up ... Facing all
+  types of spiders until I reach Black Widow. Make sure the webs are well made ... not cartoonish.
+  It's a 3D work, so they should look more like Silk from Silk Song."* → F4 the cave mouth, FS1–FS3,
+  js/spider-cave.js, js/hum-spiders.js (jumper, trapdoor, orb-weaver, huntsman), the silk from the
+  generated cave set (tools/spidercave-art.cjs), tests/spider-cave.cjs.
+- **His first look at it:** *"Widow looks like an ant !!!! And color saturation and contrast is
+  horrible !!!!"* — ledger: the character row (15×) and the art row (7×, its own colour). The spiders'
+  parts sheets are batched for the browser agent (docs/logbook/web/spiderparts.md).
