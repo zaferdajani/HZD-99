@@ -127,6 +127,50 @@ const B = {
       A('rebound', 'ball strikes a wall', 'is thrown off, flipping', 'lands on its back, legs waving')],
     sp: [['growing the ball', 'packs scrap onto the ball with its forelegs, the ball growing']], hide: 'behind its ball, peeking over', end: 'down' },
 
+  // ---- THE DRAGON KINGDOM (the Foundry) — the most ferocious beasts ----
+  salamander: { mob: 'quad', atk: [A('ember spit', 'raises its head, throat glowing, jaws parting', 'spits a glob of molten ember forward', 'licks its jaws, seams dimming'),
+      A('tail lash', 'curls its long tail round beside it', 'lashes the tail across', 'tail drags back'), A('lunge bite', 'flattens to the ground, legs bunched', 'darts forward and bites', 'skitters back')],
+    sp: [['the WALL-RUN', 'scrambles straight up a wall and across a ceiling upside down, tail swinging, then drops']], hide: 'flattens into a crack, only its glowing seams showing', end: 'down' },
+  wyrmling: { mob: 'fly', atk: [A('fire breath', 'hovers, rears its head back, throat seams blazing', 'breathes a stream of fire forward and down', 'shakes its head, smoke curling'),
+      A('dive claw', 'climbs, then folds its wings', 'dives, both taloned legs thrust forward', 'flares its wings, climbing away'), A('tail barb', 'swings its barbed tail under its body', 'stabs the tail forward', 'tail recoils')],
+    sp: [['the SCREECH', 'hovers, wings flared wide, head thrown back, screeching']], hide: 'perches on a ledge with its wings folded over itself like a cloak', end: 'down' },
+  orthrus: { mob: 'quad', atk: [A('double bite', 'both heads drop low, jaws opening', 'both heads snap forward one after the other', 'heads jerk back, snarling'),
+      A('charge', 'paws the ground, both heads down', 'charges, both heads forward', 'skids, turning'), A('maul', 'rears, forepaws lifting', 'slams down with both forepaws and both heads biting', 'shakes, scattering sparks')],
+    sp: [['the TWIN HOWL', 'both heads thrown back howling, one high and one low']], hide: 'backs off low, both heads watching, growling', end: 'down' },
+  basilisk: { mob: 'serpent', atk: [A('petrifying gaze', 'rears its head high, crest flaring, the great lens-eye brightening', 'stares, the eye blazing straight ahead', 'eye dims, head swaying'),
+      A('strike', 'draws its head back in an S-coil', 'strikes forward, jaws wide', 'recoils into its coil'), A('constrict', 'loops its body round', 'tightens its coils hard', 'uncoils')],
+    sp: [['the BURROW', 'sinks into the rubble in a spiral, then erupts out somewhere else']], hide: 'coiled tight in a heap, head tucked under, eye closed', end: 'down' },
+  golem: { mob: 'biped', atk: [A('anvil smash', 'raises both anvil fists high over its head', 'smashes both fists down onto the ground', 'fists stuck in the ground, heaving'),
+      A('backhand', 'swings one arm far back', 'sweeps it across in a backhand', 'staggers with the swing'), A('molten vent', 'chest grate opening, core blazing', 'vents a blast of heat from its chest', 'grate closing')],
+    sp: [['the STOMP', 'lifts one huge foot high and stamps, its whole body shaking']], hide: 'crouches and hunches its iron shoulders over its head', end: 'broken' },
+  manticore: { mob: 'quad', fly: true, atk: [A('spike volley', 'rears onto its haunches, scorpion tail arching high over its back, the spiked bulb swelling', 'whips the tail forward and fires a fan of spikes from the bulb', 'tail drooping, bulb empty and open'),
+      A('pounce', 'crouches, wings half open, haunches high', 'pounces with a wing beat, claws spread', 'lands heavily, skidding'),
+      A('tail sting', 'tail swaying above its head, tracking', 'stabs the tail down in front of it', 'pulls the stinger back'),
+      A('wing buffet', 'spreads both wings wide', 'beats them forward in one great gust', 'folds them')],
+    sp: [['the ROAR', 'mane of spikes flaring, roaring with jaws wide, wings spread'], ['the AIR DIVE', 'leaps, flies up on its wings, hovers, and dives down claws first']],
+    hide: 'wraps its wings round its body, tail curled over, glaring out', end: 'kneel' },
+
+  // ---- THE UNICORN KINGDOM (the Frozen Archives) — cold beasts of snow and ice ----
+  rimestag: { mob: 'quad', atk: [A('antler charge', 'lowers its head, ice antlers forward, pawing the snow', 'charges, antlers first', 'skids, tossing its head'),
+      A('rear and stamp', 'rears onto its hind legs, forelegs high', 'stamps both forelegs down, ice cracking', 'stands, breath steaming'), A('antler toss', 'dips its antlers low', 'tosses them up and over', 'shakes them')],
+    sp: [['the FROST BELL', 'raises its head and bells, frost spreading from its antlers']], hide: 'stands perfectly still among the snow, white on white', end: 'down' },
+  yeti: { mob: 'biped', atk: [A('ice boulder throw', 'tears up a block of ice and lifts it over its head', 'hurls it forward', 'follows through, arms swinging'),
+      A('double-fist slam', 'raises both fists, roaring', 'slams them down', 'fists in the snow, panting'), A('swipe', 'draws one long arm back', 'swipes it across', 'stumbles')],
+    sp: [['the CHEST-BEAT ROAR', 'beats its chest with both fists, roaring, snow shaking off its fur']], hide: 'curls into a ball in the snow like a snowdrift', end: 'down' },
+  frostwyrm: { mob: 'serpent', atk: [A('burst from the snow', 'a ridge of ice spines moves under the snow toward its prey', 'bursts up out of the snow, jaws wide', 'arcs over and dives back in'),
+      A('frost breath', 'rears its head high, frost gathering in its jaw', 'breathes a stream of frost forward', 'closes its jaw, rime on its lips'), A('tail sweep', 'coils its tail', 'sweeps the tail across', 'recoils')],
+    sp: [['the WHITEOUT', 'thrashes in the snow, throwing up a curtain of snow around itself']], hide: 'buried, only its spines showing above the snow', end: 'down' },
+  strix: { mob: 'fly', atk: [A('silent swoop', 'hovers silently, head turning, eyes locked', 'swoops low and silent, talons forward', 'climbs away'),
+      A('talon grab', 'drops, talons opening', 'grabs with both talons', 'beats its wings, lifting'), A('frost shriek', 'puffs up, beak opening', 'shrieks, a wave of cold from its beak', 'settles its feathers')],
+    sp: [['the HEAD TURN', 'perched, turns its head all the way round, eyes glowing']], hide: 'perches on a ledge, feathers fluffed white like snow, eyes half closed', end: 'down' },
+  icewolf: { mob: 'quad', atk: [A('lunge bite', 'snarls, ice ruff bristling', 'lunges and bites', 'skids back'), A('frost breath', 'lowers its head, breath frosting', 'breathes a puff of frost', 'shakes its head'), A('pack howl rush', 'howls', 'rushes in low', 'circles off')],
+    sp: [['the HOWL', 'sits back and howls at the sky, ice ruff bristling']], hide: 'lies low in the snow, only its eyes showing', end: 'down' },
+  griffin: { mob: 'quad', fly: true, atk: [A('ice dive', 'climbs high and hangs, wings spread, then folds them', 'dives steeply, talons and beak first', 'pulls out of the dive, wings flaring'),
+      A('feather blades', 'beats its wings back, the ice blades of its feathers glinting', 'flings its wings forward, a fan of ice feathers leaving them', 'wings recovering'),
+      A('talon rake', 'rears, taloned forelegs high', 'rakes both talons down', 'lands on all fours'), A('beak strike', 'draws its head back', 'strikes with its hooked beak', 'jerks back')],
+    sp: [['the BLIZZARD WINGS', 'hovers, beating its wings in great strokes, snow whirling round it'], ['the SCREECH', 'rears, wings wide, screeching']],
+    hide: 'folds its wings over itself and crouches like a statue of ice', end: 'kneel' },
+
   // ---- THE EYE'S AGENTS (robed) ----
   tallyman: { mob: 'robed', tool: 'surveyor\'s staff', atk: [A('staff lunge', 'coils low and back, staff drawn back, ember-red light in the cloth', 'lunges full length, staff thrust out', 'bows forward, spent'),
       A('ember ring', 'plants the staff, arms spread low, crouching', 'sends a ring of fire along the ground from its feet', 'straightens slowly'),
@@ -154,6 +198,16 @@ const B = {
   pinner: { mob: 'robed', tool: 'long pins', atk: [A('pin fan', 'draws a fan of pins from its coat', 'throws the fan', 'arm follows through'), A('aimed pin', 'sights along one pin', 'throws it straight', 'reaches for another')],
     sp: [['the RELOAD', 'turns its back, the specimen case on its back opening, reaching in over its shoulder']], hide: 'wraps its specimen-lined coat round itself', end: 'agent' },
 };
+
+// what every frame must hold, counted (a model adds a leg or drops a wing when this is not said)
+const ANAT = { nullfang: 'four legs, one head, one long tail ending in a spiked mace', talonhost: 'two legs with talons, two wings, one head', furnacechoir: 'four legs, two wings, one tail, one head',
+  glaciere: 'four legs, one head with ONE spiral horn, one tail', prism: 'four legs, one tail, one head', venomspire: 'eight walking legs under the front body, two pincers, one segmented tail ending in ONE huge stinger',
+  motherv: 'one radial body, its shell plates, its tendrils; no face', orchidscythe: 'four walking legs, two folded scythe forelegs, four wings, one triangular head',
+  gravehorn: 'four legs, one head with one big front horn and one small horn behind it, one tail', alpha: 'four legs, one tail, one head', mirejaw: 'four short legs, one long tail, one long-jawed head',
+  waxward: 'six legs, four wings, one head, one abdomen', widowloom: 'eight legs all from the front body, a small front body joined to one big round abdomen', chime: 'one bracket, its chain, its hanging glass tubes',
+  carrier: 'one drone body, two rotors, one parcel', kilnmoth: 'six legs, four wings, one head', lattice: 'one six-armed crystal', lens: 'one lens, its rings', pitmaw: 'six legs, one head with two sickle jaws',
+  dungthrone: 'six legs, one head, the ball' };
+const ANAT_PLAN = { robed: 'two legs under the robe, two arms, one head', quadruped: 'four legs, one head', biped: 'two legs, two arms, one head', bird: 'two legs, two wings, one head', arachnid: 'eight legs from the front body', insect: 'six legs, one head', serpent: 'no legs, one long body, one head' };
 
 // ---- the eight frames of each kind of sheet ----
 const F = (list) => list.map((d, i) => `${i + 1}) ${d}`).join('; ');
@@ -190,6 +244,14 @@ const LOCO = {
     walk: ['a tripod of three legs stepping forward', 'body moving', 'the other tripod stepping', 'body moving', 'stepping', 'moving', 'stepping', 'moving'],
     run: ['running fast, tripods alternating', 'fast', 'fast', 'fast', 'fast', 'fast', 'fast', 'fast'],
     air: ['crouching, wings opening', 'springing up, wings beating', 'rising', 'flying', 'at the top', 'descending', 'legs reaching down', 'landing'] },
+  serpent: { idle: ['coiled, head raised', 'swaying left', 'centre', 'swaying right', 'tongue flicking', 'head lowering', 'head rising', 'coiled'],
+    walk: ['slithering: body in an S, head forward', 'the S wave moving back along the body', 'wave further back', 'new wave from the head', 'S again', 'wave moving back', 'further back', 'new wave'],
+    run: ['racing: deep S curves', 'curves moving back fast', 'fast', 'fast', 'fast', 'fast', 'fast', 'fast'],
+    air: ['coiling to spring', 'springing up', 'body stretching up', 'at the top', 'arcing over', 'diving down', 'landing', 'coiling'] },
+  biped: { idle: ['standing, heavy', 'breathing in, shoulders rising', 'breathing out', 'head turning', 'head turning back', 'arms shifting', 'weight shifting', 'still'],
+    walk: ['near foot stepping forward heavily', 'weight onto it, ground taking it', 'passing', 'far foot lifting', 'far foot stepping forward', 'weight onto it', 'passing', 'near foot lifting'],
+    run: ['lumbering run: near foot far forward', 'pushing off', 'both feet nearly off the ground', 'far foot landing', 'far foot forward', 'pushing off', 'airborne', 'near foot landing'],
+    air: ['crouching', 'leaping up', 'rising', 'at the top', 'falling', 'falling, arms up', 'landing heavily, knees bent', 'rising from the landing'] },
   core: { idle: ['at rest, plates closed, sensors orbiting', 'core pulsing bright', 'core dim', 'pulsing bright', 'dim', 'sensors turning', 'tendrils swaying', 'still'],
     walk: ['floating', 'drifting', 'floating', 'drifting', 'floating', 'drifting', 'floating', 'drifting'],
     run: ['rising', 'rising', 'turning', 'turning', 'sinking', 'sinking', 'turning', 'turning'],
@@ -246,8 +308,10 @@ list in order; at the end report how many finished and the numbers that failed, 
 ---
 `;
 sheets.forEach((s, i) => {
-  const look = (R.characters.find(x => x.id === s.char).look || '').replace(/\s+/g, ' ').slice(0, 420);
-  const prompt = `IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. ${HOUSE} The character: ${look}. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — ${s.title}. Frame by frame: ${F(s.frames)}. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. ${RULES}`;
+  const ch = R.characters.find(x => x.id === s.char);
+  const look = (ch.look || '').replace(/\s+/g, ' ').slice(0, 520);
+  const anat = ch.anat || ANAT[ch.id] || ANAT_PLAN[ch.plan] || 'its own body, exactly as IMAGE 1';
+  const prompt = `IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. ${HOUSE} The character: ${look}. ANATOMY in EVERY frame, never more and never fewer: ${anat}. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — ${s.title}. Frame by frame: ${F(s.frames)}. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. ${RULES}`;
   s.prompt = prompt;
   md += `\n## ${String(i + 1).padStart(3, '0')} — ${s.id}\n\n- Model: **GPT Image 2.6** · aspect ratio **${s.aspect}** · quality High · 2K · **1 image**\n- References, in this order:\n  1. ${RAW + s.ref}\n  2. ${RAW + STYLE}\n\nPrompt:\n\n\`\`\`text\n${prompt}\n\`\`\`\n`;
 });
@@ -257,9 +321,25 @@ const head = md.slice(0, md.indexOf('\n## 001'));
 const blocks = md.slice(head.length).split(/\n(?=## \d{3} )/).filter(x => x.trim());
 const roleOf = (b) => { const id = b.match(/## \d+ — ([a-z]+)\./)[1]; return (R.characters.find(c => c.id === id) || {}).role; };
 for (const [f, roles] of [['bosssheets_1_sages', ['boss']], ['bosssheets_2_minibosses', ['mini']], ['bosssheets_3_agents', ['agent']]]) {
-  const mine = blocks.filter(b => roles.includes(roleOf(b)));
+  const mine = blocks.filter(b => roles.includes(roleOf(b)) && !/## \d+ — (manticore|griffin)\./.test(b));   // the mythic kingdoms' own files carry those two
   fs.writeFileSync(path.join(ROOT, 'docs/logbook/web', f + '.md'), head.replace(/: \d+ sheets/, `: ${mine.length} sheets (${f.split('_').slice(2).join(' ')})`) + '\n' + mine.join('\n'));
 }
 fs.writeFileSync(path.join(ROOT, 'docs/logbook/web/bosssheets.json'), JSON.stringify(sheets.map(s => ({ id: s.id, char: s.char, title: s.title, sha: require('crypto').createHash('sha1').update(s.prompt).digest('hex').slice(0, 12) }))));
+// THE TWO MYTHIC KINGDOMS: each creature's approval plate (2 takes), then its sheets drawn FROM the first take
+const KING = { dragon: { title: 'the Dragon Kingdom (the Foundry, ending in FURNACE CHOIR)', ids: ['salamander', 'wyrmling', 'orthrus', 'basilisk', 'golem', 'manticore'] },
+  ice: { title: 'the Unicorn Kingdom (the Frozen Archives, ending in GLACIERE)', ids: ['rimestag', 'yeti', 'frostwyrm', 'strix', 'icewolf', 'griffin'] } };
+for (const [kf, K] of Object.entries(KING)) {
+  let km = `# CLAWBYTE — ${K.title}: its beasts\n\n**For the browser agent working the Higgsfield website on the owner's account.** Model **GPT Image 2.6**, the **Unlimited** pack only (never spend credits; stop and tell the owner if one would), quality High and 2K if offered, the aspect ratio given, the number of images given. Paste each prompt exactly.\n\n**References:** a block marked **PLATE** has its references as links (download and upload them). A **SHEET** block's IMAGE 1 is **the first picture you made in that creature's PLATE block** (pick it from your Higgsfield history); its IMAGE 2 is the style link. Work down the list in order. Report at the end how many finished and which failed, with the reason.\n\n---\n`;
+  let n = 0;
+  for (const id of K.ids) {
+    const ch = R.characters.find(x => x.id === id);
+    const plate = `IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. ${HOUSE} ${ch.look}. ${ch.role === 'npc' ? '' : 'It is corrupted by the Eye: purple eye-lights and thin purple light in its seams. '}ANATOMY, exactly: ${ch.anat}. Pose: standing at rest, every foot planted, alert. True side view, profile, facing LEFT. The whole body in frame with a clear margin. Background transparent (or one flat pure green #00FF00), no ground, no shadow. NO outline, NO rim light, NO glow round the body, no effects, no text.`;
+    km += `\n## ${String(++n).padStart(3, '0')} — ${id}.approve.plate — PLATE\n\n- Model: **GPT Image 2.6** · aspect ratio **${ch.plan === 'serpent' || /manticore|griffin/.test(id) ? '21:9' : '16:9'}** · quality High · 2K · **2 images**\n- References, in this order:\n  1. ${RAW + STYLE}\n\nPrompt:\n\n\`\`\`text\n${plate}\n\`\`\`\n`;
+    for (const s of sheets.filter(x => x.char === id))
+      km += `\n## ${String(++n).padStart(3, '0')} — ${s.id} — SHEET\n\n- Model: **GPT Image 2.6** · aspect ratio **${s.aspect}** · quality High · 2K · **1 image**\n- References, in this order:\n  1. the FIRST picture of block ${id}.approve.plate (from your Higgsfield history)\n  2. ${RAW + STYLE}\n\nPrompt:\n\n\`\`\`text\n${s.prompt}\n\`\`\`\n`;
+  }
+  fs.writeFileSync(path.join(ROOT, 'docs/logbook/web', `kingdom_${kf}.md`), km);
+  console.log(`kingdom_${kf}.md: ${n} blocks`);
+}
 const per = {}; for (const s of sheets) per[s.char] = (per[s.char] || 0) + 1;
 console.log(sheets.length, 'sheets,', Object.keys(per).length, 'bosses,', (md.length / 1024).toFixed(0) + ' KB'); console.log(per);

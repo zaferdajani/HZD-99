@@ -204,6 +204,22 @@ add('C', { id: 'furnacechoir', name: 'FURNACE CHOIR', role: 'boss', kind: 'mecha
 add('C', { id: 'slagfather', name: 'SLAGFATHER', role: 'agent', kind: 'robed machine', plan: 'robed', ref: REF('assets/characters/agents/slag/stand.webp'),
   look: 'SLAGFATHER, an agent of the Eye: a tall robed humanoid machine wearing a crusted iron apron, holding a big foundry ladle', poses: agent('the robed agent', 'the ladle', []), vfx: [fx('splash', 'a splash of molten slag')] });
 
+// ---- THE DRAGON KINGDOM (the Foundry, ending in FURNACE CHOIR) — the most ferocious beasts (owner, 2026-11-30) ----
+add('C', { id: 'salamander', name: 'Salamander', role: 'enemy', kind: 'robot fire salamander', plan: 'quadruped', anat: 'four short splayed legs, one long tail, one head',
+  look: 'A mechanical fire SALAMANDER: a long low lizard body of blackened iron scales with glowing orange-hot seams, a flat wedge head, a long whipping tail, short splayed clawed legs that cling to walls', poses: [] });
+add('C', { id: 'wyrmling', name: 'Cinder wyrmling', role: 'enemy', kind: 'robot wyvern', plan: 'bird', anat: 'two legs, two wings, one tail, one head',
+  look: 'A young mechanical WYVERN (two legs, two bat-like wings, no forelegs): soot-black plates with ember-red wing membranes of thin plate, a horned head with a furnace throat glowing through its neck seams, a barbed tail', poses: [] });
+add('C', { id: 'orthrus', name: 'Orthrus', role: 'enemy', kind: 'robot two-headed hound', plan: 'quadruped', anat: 'TWO heads on two necks, four legs, one tail',
+  look: 'ORTHRUS, a ferocious mechanical TWO-HEADED HOUND: one heavy muscular body of scorched iron plates, two snarling heads on two necks side by side, molten-orange eyes, steel fangs, a spiked collar on each neck, a whip tail', poses: [] });
+add('C', { id: 'basilisk', name: 'Basilisk', role: 'enemy', kind: 'robot basilisk serpent', plan: 'serpent', anat: 'no legs, one long serpent body, one head with a crest',
+  look: 'A mechanical BASILISK: a great serpent of heavy bronze and black scale-plates, a crowned crest on its head, a single huge lens-eye that glows when it gazes, a long coiling body thick as a barrel', poses: [] });
+add('C', { id: 'golem', name: 'Forge golem', role: 'enemy', kind: 'robot forge golem', plan: 'biped', anat: 'two legs, two huge arms, one head',
+  look: 'A FORGE GOLEM: a hulking two-legged giant of riveted cast-iron blocks and furnace grilles, a molten core glowing through its chest grate, huge anvil fists, a small head sunk between massive shoulders', poses: [] });
+add('C', { id: 'manticore', name: 'MANTICORE', role: 'mini', kind: 'robot manticore', plan: 'quadruped', anat: 'four lion legs, two bat wings, one scorpion tail with a spiked bulb, one head',
+  look: 'MANTICORE, a mini-boss of the Dragon Kingdom: a huge mechanical beast with a lion\'s body of burnished brass and black iron plates, a snarling lion-like head with a mane of iron spikes and rows of steel teeth, two bat wings of riveted plate, and a raised scorpion tail ending in a bulb bristling with launchable spikes',
+  weak: 'its tail base after it fires its spikes', moves: 'spike volley, pounce, tail sting, wing buffet, roar', poses: [] });
+
+
 // ============================== FROZEN ARCHIVES (D) ==============================
 add('D', { id: 'archivist', name: 'The Nine-Lives Sage', role: 'npc', kind: 'robot', plan: 'construct', corrupt: false, ref: REF('assets/source/logbook/refs/sage_bust.jpg'), turn: false,
   look: 'THE NINE-LIVES SAGE, the Archivist: a porcelain orb inside slowly turning rings, on a segmented metal stalk', poses: npc('the Archivist', 'its rings turning as it reads') });
@@ -223,6 +239,22 @@ add('D', { id: 'glaciere', name: 'GLACIERE', role: 'boss', kind: 'void unicorn',
   vfx: [fx('lance', 'a long beam of pale void light'), fx('shards', 'a fan of ice shards'), fx('orb', 'a dark void orb with a frost rim'), fx('trail', 'a trail of frost behind a dash')] });
 add('D', { id: 'redactor', name: 'REDACTOR', role: 'agent', kind: 'robed machine', plan: 'robed', ref: REF('assets/characters/agents/redact/stand.webp'),
   look: 'REDACTOR, an agent of the Eye: a tall robed humanoid machine in a robe of paper marked with black redaction bars, a visor bar across its face, a stylus', poses: agent('the robed agent', 'the stylus', []), vfx: [fx('bar', 'a black redaction bar slamming down with a violet edge')] });
+
+// ---- THE UNICORN KINGDOM (the Frozen Archives, ending in GLACIERE) — cold beasts of snow and ice (owner, 2026-11-30) ----
+add('D', { id: 'rimestag', name: 'Rimestag', role: 'enemy', kind: 'robot ice stag', plan: 'quadruped', anat: 'four long legs, one head with two great antlers',
+  look: 'A mechanical ICE STAG: tall and lean, frosted white-silver plates, great branching antlers of clear blue ice crystal, pale cyan-white eye-lights, frost on its legs', poses: [] });
+add('D', { id: 'yeti', name: 'Yeti', role: 'enemy', kind: 'robot yeti', plan: 'biped', anat: 'two legs, two long arms, one head',
+  look: 'A mechanical YETI: a huge hunched ape-like brute covered in shaggy white fibre-optic fur over grey steel plates, long arms with heavy fists, a blunt snouted face with small cold eyes, icicles hanging from its arms', poses: [] });
+add('D', { id: 'frostwyrm', name: 'Frost wyrm', role: 'enemy', kind: 'robot ice serpent', plan: 'serpent', anat: 'no legs, one long serpent body, one horned head',
+  look: 'A mechanical FROST WYRM: a long serpent of pale blue-white armour plates with jagged ice spines down its back, a horned dragon-like head, a frosted crystal jaw, it burrows through snow', poses: [] });
+add('D', { id: 'strix', name: 'Snow strix', role: 'enemy', kind: 'robot snow owl', plan: 'bird', anat: 'two legs with talons, two wings, one head',
+  look: 'A mechanical SNOW STRIX: a large silent white owl of layered frost-white feather plates, huge round pale eyes, a hooked beak, sharp steel talons, its wingtips crusted with ice', poses: [] });
+add('D', { id: 'icewolf', name: 'Fenrir pup', role: 'enemy', kind: 'robot ice wolf', plan: 'quadruped', anat: 'four legs, one tail, one head',
+  look: 'A mechanical ICE WOLF of the Fenrir line: white-silver plates rimed with frost, a ruff of ice shards round its neck, pale blue eye-lights, breath steaming', poses: [] });
+add('D', { id: 'griffin', name: 'HOARFROST', role: 'mini', kind: 'robot ice griffin', plan: 'quadruped', anat: 'eagle head, two eagle forelegs with talons, two lion hind legs, two great wings, one tail',
+  look: 'HOARFROST, the ice GRIFFIN, a mini-boss of the Unicorn Kingdom: the head, wings and taloned forelegs of a great eagle and the hind body and legs of a lion, all of frost-white and silver plates, wing feathers ending in blades of clear ice, a hooked beak, pale blue eye-lights',
+  weak: 'its wing joints after a dive', moves: 'ice dive, feather blades, talon rake, blizzard wings', poses: [] });
+
 
 // ============================== CRYSTAL CACHE (X) ==============================
 add('X', { id: 'kerf', name: 'Kerf', role: 'npc', kind: 'robot', plan: 'construct', corrupt: false, ref: REF('assets/source/logbook/refs/kerf_bust.jpg'), turn: false,
