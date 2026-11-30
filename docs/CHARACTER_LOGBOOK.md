@@ -244,7 +244,7 @@ Weak point: its flank after a missed leap
 
 ### NULLFANG — boss
 
-NULLFANG, the Meadow Sage: a great robot LION, heavy maned head of layered plates, powerful shoulders, long tail ending in a plated tuft
+NULLFANG, the Meadow Sage: a great lion-like robot beast of dark gunmetal plates, a crest of tall purple-black blade spikes running from its neck down its back, red eye-lights, bared steel fangs, powerful clawed legs, a long segmented tail ending in a spiked mace
 
 Moves: swipe, rake, pounce, rear, swat, bite, null bolts, floor shocks, roar, ambush from the leaves
 

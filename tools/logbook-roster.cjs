@@ -121,7 +121,7 @@ add('A', { id: 'alpha', name: 'THE ALPHA', role: 'mini', kind: 'robot wolf', pla
   ]),
   vfx: [fx('bite', 'two big curved fang arcs snapping closed, bright'), fx('land', 'a heavy landing burst of dust and sparks'), fx('roar', 'a round shockwave ring of sound pressure')] });
 add('A', { id: 'nullfang', name: 'NULLFANG', role: 'boss', kind: 'robot lion', plan: 'quadruped', ref: REF('assets/source/guardians/nullfang_walk.jpg'),
-  look: 'NULLFANG, the Meadow Sage: a great robot LION, heavy maned head of layered plates, powerful shoulders, long tail ending in a plated tuft',
+  look: 'NULLFANG, the Meadow Sage: a great lion-like robot beast of dark gunmetal plates, a crest of tall purple-black blade spikes running from its neck down its back, red eye-lights, bared steel fangs, powerful clawed legs, a long segmented tail ending in a spiked mace',
   weak: 'his flank after a missed pounce', moves: 'swipe, rake, pounce, rear, swat, bite, null bolts, floor shocks, roar, ambush from the leaves',
   poses: beast('the lion', [
     R('swipe_tell', 'the lion raising one forepaw high, claws out, ready to swipe'), R('swipe', 'the lion swiping its forepaw down across, claws raking'),
