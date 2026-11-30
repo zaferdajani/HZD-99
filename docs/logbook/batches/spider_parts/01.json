@@ -1,0 +1,222 @@
+{
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is THIS character as approved: keep its design exactly. IMAGE 2 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CEPHALOTHORAX: the front body with its eyes and mouthparts, NO legs, NO fangs, the eight leg sockets closed with plate; 2 ABDOMEN: the rear body alone, its waist end cut flat; 3 FEMUR: one leg's upper segment from hip to knee, straight; 4 TIBIA: the same leg's middle segment from knee to ankle, straight; 5 TARSUS: the same leg's foot segment with its claw tip, straight; 6 FANG: one fang (chelicera) alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "e6df0676-2765-4fcd-8723-c9899796e701"
+     },
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is THIS character as approved: keep its design exactly. IMAGE 2 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CEPHALOTHORAX: the front body with its eyes and mouthparts, NO legs, NO fangs, the eight leg sockets closed with plate; 2 ABDOMEN: the rear body alone, its waist end cut flat; 3 FEMUR: one leg's upper segment from hip to knee, straight; 4 TIBIA: the same leg's middle segment from knee to ankle, straight; 5 TARSUS: the same leg's foot segment with its claw tip, straight; 6 FANG: one fang (chelicera) alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "7f7d52f2-ce01-4644-8f09-0f39b8b2a57d"
+     },
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is THIS character as approved: keep its design exactly. IMAGE 2 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot black widow as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CEPHALOTHORAX: the front body with its eyes and mouthparts, NO legs, NO fangs, the eight leg sockets closed with plate; 2 ABDOMEN: the rear body alone, its waist end cut flat; 3 FEMUR: one leg's upper segment from hip to knee, straight; 4 TIBIA: the same leg's middle segment from knee to ankle, straight; 5 TARSUS: the same leg's foot segment with its claw tip, straight; 6 FANG: one fang (chelicera) alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "c9928525-71f7-4e54-9210-b076dafe49cc"
+     },
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is THIS character as approved: keep its design exactly. IMAGE 2 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot black widow as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Straight FRONT view. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CEPHALOTHORAX: the front body with its eyes and mouthparts, NO legs, NO fangs, the eight leg sockets closed with plate; 2 ABDOMEN: the rear body alone, its waist end cut flat; 3 FEMUR: one leg's upper segment from hip to knee, straight; 4 TIBIA: the same leg's middle segment from knee to ankle, straight; 5 TARSUS: the same leg's foot segment with its claw tip, straight; 6 FANG: one fang (chelicera) alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "c9928525-71f7-4e54-9210-b076dafe49cc"
+     },
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is THIS character as approved: keep its design exactly. IMAGE 2 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot jumping spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CEPHALOTHORAX: the front body with its eyes and mouthparts, NO legs, NO fangs, the eight leg sockets closed with plate; 2 ABDOMEN: the rear body alone, its waist end cut flat; 3 FEMUR: one leg's upper segment from hip to knee, straight; 4 TIBIA: the same leg's middle segment from knee to ankle, straight; 5 TARSUS: the same leg's foot segment with its claw tip, straight; 6 FANG: one fang (chelicera) alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "7d14a727-a715-4783-973d-8d1bf1df8ab6"
+     },
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is THIS character as approved: keep its design exactly. IMAGE 2 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot trapdoor spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CEPHALOTHORAX: the front body with its eyes and mouthparts, NO legs, NO fangs, the eight leg sockets closed with plate; 2 ABDOMEN: the rear body alone, its waist end cut flat; 3 FEMUR: one leg's upper segment from hip to knee, straight; 4 TIBIA: the same leg's middle segment from knee to ankle, straight; 5 TARSUS: the same leg's foot segment with its claw tip, straight; 6 FANG: one fang (chelicera) alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "038cf104-c499-4f23-8a18-ac0f75b77729"
+     },
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is THIS character as approved: keep its design exactly. IMAGE 2 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot orb-weaver spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CEPHALOTHORAX: the front body with its eyes and mouthparts, NO legs, NO fangs, the eight leg sockets closed with plate; 2 ABDOMEN: the rear body alone, its waist end cut flat; 3 FEMUR: one leg's upper segment from hip to knee, straight; 4 TIBIA: the same leg's middle segment from knee to ankle, straight; 5 TARSUS: the same leg's foot segment with its claw tip, straight; 6 FANG: one fang (chelicera) alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "94445e37-15dd-473f-9885-23fad2e6c8cd"
+     },
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "gpt_image_2_6",
+    "prompt": "IMAGE 1 is THIS character as approved: keep its design exactly. IMAGE 2 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME robot huntsman spider as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CEPHALOTHORAX: the front body with its eyes and mouthparts, NO legs, NO fangs, the eight leg sockets closed with plate; 2 ABDOMEN: the rear body alone, its waist end cut flat; 3 FEMUR: one leg's upper segment from hip to knee, straight; 4 TIBIA: the same leg's middle segment from knee to ankle, straight; 5 TARSUS: the same leg's foot segment with its claw tip, straight; 6 FANG: one fang (chelicera) alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+    "aspect_ratio": "21:9",
+    "quality": "high",
+    "resolution": "2k",
+    "use_unlim": true,
+    "medias": [
+     {
+      "role": "image_references",
+      "value": "a23a8db9-423b-4439-b714-678de368d03f"
+     },
+     {
+      "role": "image_references",
+      "value": "3dc78640-b60c-42fd-85b4-7885958e2a6d"
+     }
+    ]
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "index": 0,
+   "job": "dangler.parts.side",
+   "take": 0,
+   "sha": "f6615ec68c16"
+  },
+  {
+   "index": 1,
+   "job": "spiderling.parts.side",
+   "take": 0,
+   "sha": "f6615ec68c16"
+  },
+  {
+   "index": 2,
+   "job": "widowloom.parts.side",
+   "take": 0,
+   "sha": "ab776460f576"
+  },
+  {
+   "index": 3,
+   "job": "widowloom.parts.front",
+   "take": 0,
+   "sha": "44e73378d981"
+  },
+  {
+   "index": 4,
+   "job": "jumper.parts.side",
+   "take": 0,
+   "sha": "887b8565f4af"
+  },
+  {
+   "index": 5,
+   "job": "trapdoor.parts.side",
+   "take": 0,
+   "sha": "9f69f81d9fd8"
+  },
+  {
+   "index": 6,
+   "job": "weaver.parts.side",
+   "take": 0,
+   "sha": "b3bb3abb275e"
+  },
+  {
+   "index": 7,
+   "job": "huntsman.parts.side",
+   "take": 0,
+   "sha": "4de8e9b3fd76"
+  }
+ ]
+}
