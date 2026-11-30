@@ -73,7 +73,9 @@ webs and threads."*
   spring back up.
 - THE LOOK (js/spider-cave.js) and THE SILK (js/webs.js): colder, darker light; the cave's depths hung with
   old silk and the faded spiders living in it; the roof's silk; foreground curtains; Silksong-like strands,
-  orb wheels and floor sheets. Art hooks waiting for Higgsfield: `docs/ART_QUEUE.md` §2cl.
+  orb wheels and floor sheets, all drawn with the generated cave set (`tools/spidercave-art.cjs`, keys
+  `hsc_*`); the cave's black is lifted only 0.3 of the brightness step (`HSC_LIFT`). The spider bodies are
+  still code: `docs/ART_QUEUE.md` §2cl.
 - `tests/spider-cave.cjs` holds all of it.
 
 ## The way through (the order that tests/story-order.cjs must hold)

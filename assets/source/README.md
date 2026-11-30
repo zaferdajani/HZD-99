@@ -760,3 +760,12 @@ wide. `docs/logbook/takes.json` maps each to its Higgsfield id. The owner approv
 an approved one is the reference every later picture of that character is drawn from.
 `logbook/refs/` holds reference copies resized to what Higgsfield accepts (at least 640 px, aspect
 0.5–2.3), and `guard_turn.jpg`, the shield-walker's row cut from `characters/npc_6yaw.webp`.
+
+`logbook/cave/` is THE SPIDER CAVE's environment set (2026-11-29, the same website round, GPT Image
+2.6, two takes each; ids in `docs/logbook/takes.json` under `cave.env.*`): the far cave, the middle
+plane of rock, silk drapes, sheet, funnel and orb webs, a sheet of strands, and the faded background
+spiders (hanging, climbing, crawling, a cluster). Unlike the rest of the logbook these ARE SHIPPED, as
+derivatives: `tools/spidercave-art.cjs` picks one take of each (named in its JOBS list), keys the silk
+(fired on black) to alpha from luminance, feathers the cut sheets, straightens three strands into a
+strip and crops the spiders, writing `backgrounds/cave/*.webp` (keys `hsc_*` in `js/media.js`, drawn by
+`js/spider-cave.js` and `js/webs.js`). The masters stay here unaltered.

@@ -376,7 +376,14 @@ function drawWebThreads(c) {
       // being strung: it runs out from its first anchor
       const g = w.grow > 0 ? Math.min(1, w.age / w.grow) : 1;
       if (g < 1) o.discs = 'a';
-      webStrand(c, w.x1, w.y1, w.x1 + (w.x2 - w.x1) * g, w.y1 + (w.y2 - w.y1) * g, sag * g, w.quiver, t, g < 1 ? 0.8 : 1, o);
+      const ex = w.x1 + (w.x2 - w.x1) * g, ey = w.y1 + (w.y2 - w.y1) * g, al = g < 1 ? 0.8 : 1;
+      // the silk from the generated strand plate laid along it (the twisted cable for a strung thread),
+      // a fine bright core over it so the line that is a wall still reads on a phone
+      const pts = webSilkPts(w.x1, w.y1, ex, ey, sag * g, w.quiver, t, o.seed);
+      if (webArtPts(c, pts, w.cable >= 3 ? 1 : 0, w.cable >= 3 ? 7 : 4.5, al)) {
+        webDrawPts(c, pts, al * 0.45, { w: 0.5, cable: 1, seed: o.seed, sheen: 1, dew: 0, t });
+        webDisc(c, pts[0], pts[1], 0.6, al * 0.7, o.seed); if (g >= 1) webDisc(c, pts[pts.length - 1], pts[pts.length - 2], 0.6, al * 0.7, o.seed + 3);
+      } else webStrand(c, w.x1, w.y1, ex, ey, sag * g, w.quiver, t, al, o);
       continue;
     }
     // PARTED: each half recoils to its own anchor, curling as it goes
@@ -386,6 +393,53 @@ function drawWebThreads(c) {
     webCurl(c, w.x2, w.y2, cx, cy, k, t, a, { w: o.w, cable: o.cable, seed: o.seed + 1 });
     webDisc(c, [w.x1, w.y1], [cx, cy], o.w, a, o.seed); webDisc(c, [w.x2, w.y2], [cx, cy], o.w, a, o.seed + 3);
   }
+  c.restore();
+}
+// THE GENERATED SILK (js/media.js `hsc_*`, tools/spidercave-art.cjs from the Higgsfield masters):
+// once a plate is in it draws the silk; the code-drawn strands remain the fallback
+function webArt(k) { if (typeof MEDIA_IMG === 'undefined') return null; const im = MEDIA_IMG['hsc_' + k]; return im && im.naturalWidth ? im : null; }
+// a straightened strand of the plate (row 0 fine, 1 the twisted cable, 2 dewy) laid along points
+function webArtPts(c, pts, row, thick, alpha) {
+  const im = webArt('strand'); if (!im) return false;
+  const rh = im.height / 3, sc = thick / rh;
+  let acc = 0;
+  c.save(); c.globalAlpha *= alpha;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+    if (L < 0.3) continue;
+    const sw = Math.min(im.width - 2, L / sc);
+    const sx = (acc / sc) % Math.max(1, im.width - sw - 2);
+    c.save(); c.translate(a[0], a[1]); c.rotate(Math.atan2(dy, dx));
+    c.drawImage(im, sx, row * rh, sw, rh, 0, -thick / 2, L + 0.7, thick);
+    c.restore(); acc += L;
+  }
+  c.restore();
+  return true;
+}
+// THE WHEEL from the orb plate, fitted to its bounds (the hub of the picture on the hub); it sways,
+// draws taut as the spider plucks, and torn loose it drops and crumples
+const WEB_ORB_HUB = [0.48, 0.415], WEB_ORB_SPAN = [0.92, 0.9];
+function webOrbArt(c, o, t, im) {
+  const sway = Math.sin(t * 0.9 + (o.seed || 0)) * 1.6 + Math.sin(t * 27) * (o.quiver || 0) * 3, pull = o.pull || 0;
+  const fk = o.fallT > 0 ? clamp(o.fallT / 0.6, 0, 1) : 0;
+  const sx = 2 * o.rx / (im.width * WEB_ORB_SPAN[0]) * (1 - pull * 0.04), sy = 2 * o.ry / (im.height * WEB_ORB_SPAN[1]) * (1 - pull * 0.04) * (1 - fk * 0.65);
+  const hy = o.hy + (fk ? fk * fk * (o.floorY - o.hy) * 0.85 : 0);
+  // (the plate halved step by step to about twice the size it is drawn, once: a single 1024 -> 150
+  // squeeze leaves only the dew sparkling and loses the threads between)
+  const want = Math.max(64, 2 * o.ry / WEB_ORB_SPAN[1] * 2);
+  if (!o._mip || o._mipFor !== im || Math.abs(o._mip.height - want) > want * 0.6) {
+    let cv = im, w = im.width, h = im.height;
+    while (h / 2 >= want) { const n = document.createElement('canvas'); n.width = Math.round(w / 2); n.height = Math.round(h / 2); const x = n.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cv, 0, 0, n.width, n.height); cv = n; w = n.width; h = n.height; }
+    // ...and the threads given back the body the squeeze took: a soft copy of the silk added over it
+    const n = document.createElement('canvas'); n.width = w; n.height = h; const x = n.getContext('2d');
+    x.drawImage(cv, 0, 0); x.globalCompositeOperation = 'lighter';
+    try { x.filter = 'blur(1px)'; } catch (e) {} x.globalAlpha = 0.9; x.drawImage(cv, 0, 0); x.drawImage(cv, 0, 0);
+    o._mip = n; o._mipFor = im;
+  }
+  const M = o._mip, k = im.width / M.width;
+  c.save(); c.globalAlpha *= 1 - fk * 0.3;
+  c.translate(o.hx + sway, hy); c.scale(sx * k, sy * k);
+  c.drawImage(M, -M.width * WEB_ORB_HUB[0], -M.height * WEB_ORB_HUB[1]);
   c.restore();
 }
 // AN ORB WEB: radials from the hub out to an irregular frame, and the sticky spiral round them,
@@ -490,7 +544,8 @@ function drawWebFloors(c) {
   const t = simNow(), H = G.webHold;
   c.save();
   // the wheels first, behind everything
-  for (const w of G.webs) if (w.kind === 'orb' && !w.gone) webOrbDraw(c, w, t, 1);
+  const orbIm = webArt('orb');
+  for (const w of G.webs) if (w.kind === 'orb' && !w.gone) { if (orbIm) webOrbArt(c, w, t, orbIm); else webOrbDraw(c, w, t, 1); }
   for (const w of G.webs) {
     if (w.kind !== 'floor') continue;
     let a = w.gone ? Math.max(0, 1 - w.gone / 0.6) : 1;
@@ -503,10 +558,31 @@ function drawWebFloors(c) {
       for (let i = 0; i < 5; i++) { const x0 = cx - half + 2 * half * i / 5, x1 = x0 + 2 * half / 5 * 1.6; webStrand(c, x0, y + (i % 2) * 6, Math.min(cx + half, x1), y + ((i + 1) % 2) * 6, 4, 0.4, t, 0.8 * a, { w: 0.7, seed: i, dew: 0, cable: 1 }); }
       continue;
     }
-    if (!w._cv) webSheetBake(w);
-    if (a < 1) c.globalAlpha = a;
-    c.drawImage(w._cv, w._cx, w._cy);
-    c.globalAlpha = 1;
+    const sh = webArt((w.id % 2) ? 'sheet_a' : 'sheet_b');
+    if (sh) {
+      // the sheet plate's tangle, baked once per web into a low mound of silk with soft edges, laid
+      // on the ground across the web's width (the code tangle under it keeps its shape on the floor)
+      if (!w._art || w._artFor !== sh) {
+        const dw = Math.round(w.w + 40), dh = Math.round(dw * 0.3), cv = document.createElement('canvas'); cv.width = dw; cv.height = dh;
+        const x = cv.getContext('2d'), y0 = sh.height * 0.4, sH = sh.height * 0.42;
+        if (w.id % 3 === 0) { x.translate(dw, 0); x.scale(-1, 1); }
+        x.drawImage(sh, 0, y0, sh.width, sH, 0, 0, dw, dh); x.setTransform(1, 0, 0, 1, 0, 0);
+        x.globalCompositeOperation = 'destination-in';
+        const g = x.createRadialGradient(dw / 2, dh, dh * 0.2, dw / 2, dh, dw * 0.55);
+        g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.7, 'rgba(0,0,0,0.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        x.save(); x.scale(1, 1); x.fillStyle = g; x.fillRect(0, 0, dw, dh); x.restore();
+        w._art = cv; w._artFor = sh;
+      }
+      if (!w._cv) webSheetBake(w);
+      c.save(); c.globalAlpha = a * 0.7; c.drawImage(w._cv, w._cx, w._cy);
+      c.globalAlpha = a * 0.8; c.drawImage(w._art, w.x - 20, gy(w.x + w.w / 2) - w._art.height + 3);
+      c.restore();
+    } else {
+      if (!w._cv) webSheetBake(w);
+      if (a < 1) c.globalAlpha = a;
+      c.drawImage(w._cv, w._cx, w._cy);
+      c.globalAlpha = 1;
+    }
     // holding her: the silk stretches up to her feet
     if (held) for (const dx of [-10, -3, 4, 11]) webStrand(c, hx + dx * 2.2, gy(hx + dx * 2.2) - 1, hx + dx * 0.5, hy, 2, 0.3 + 0.4 * Math.abs(Math.sin(t * 9)), t, 0.9, { w: 0.8, seed: dx + 20, dew: 0, cable: 1 });
   }

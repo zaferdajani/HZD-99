@@ -88,6 +88,10 @@ function manifest() {
     // begins. A quarter-size stand-in of a flash buys nothing, and two of them were what pushed the
     // tier over its 2 MB on 2026-11-25)
     if (/^bvfx_/.test(key)) { skipped++; continue; }
+    // (the spider cave's silk and planes, js/spider-cave.js + js/webs.js: silk at quarter size is a smear
+    // of fog, not a soft copy of itself, and the cave already draws its code stand-in until the art lands;
+    // the 0.22 MB they would add is spent on nothing, 2026-11-30)
+    if (/^hsc_/.test(key)) { skipped++; continue; }
     if (size < MIN_BYTES) { small++; continue; }
     const b64 = fs.readFileSync(abs).toString('base64');
     // MIME BY EXTENSION, AND WEBP IS ONE OF THEM NOW. The shipped art tier

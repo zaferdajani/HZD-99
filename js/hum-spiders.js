@@ -63,25 +63,25 @@ const HSP = Object.freeze({
 // leg's foot in stance (x from the centre), the body centre's height over the ground, its stride,
 // how high a foot lifts, each leg's thickness, how high its knees arch (leg length / reach)
 const HSP_BODY = {
-  jumper: { u: 22, ceph: [5, -4.4, 8.4, 6.6], abd: [-9.5, -4.8, 7.6, 6.2], hips: [8, 5.6, 3.2, 0.8], rest: [23, 11, -7.5, -19],
-    hc: 8.5, stride: 11, lift: 5, legW: [2.7, 2.0, 1.9, 2.2], arch: 1.3, palpW: 1.6 },
-  trapdoor: { u: 22, ceph: [5, -4.2, 8.2, 6.0], abd: [-10.5, -4.6, 10, 8.0], hips: [7.6, 5.2, 2.4, -0.4], rest: [23, 11, -8, -20],
-    hc: 8.5, stride: 10, lift: 4, legW: [2.9, 2.5, 2.4, 2.6], arch: 1.28, palpW: 1.9 },
+  jumper: { u: 22, ceph: [5, -4.4, 8.4, 6.6], abd: [-9.5, -4.8, 7.6, 6.2], hips: [8, 5.6, 3.2, 0.8], rest: [25, 12, -8, -21],
+    hc: 8.5, stride: 11, lift: 5, legW: [2.7, 2.0, 1.9, 2.2], arch: 1.38, palpW: 1.6 },
+  trapdoor: { u: 22, ceph: [5, -4.2, 8.2, 6.0], abd: [-10.5, -4.6, 10, 8.0], hips: [7.6, 5.2, 2.4, -0.4], rest: [25, 12, -8.5, -22],
+    hc: 8.5, stride: 10, lift: 4, legW: [2.9, 2.5, 2.4, 2.6], arch: 1.34, palpW: 1.9 },
   huntsman: { u: 22, ceph: [4.5, -2.4, 8.4, 4.4], abd: [-9.5, -2.2, 9.2, 5.0], hips: [7, 4, 1, -2], rest: [36, 15, -11, -32],
-    hc: 6, stride: 16, lift: 5, legW: [2.0, 1.8, 1.8, 1.9], arch: 1.2, palpW: 1.3 },
+    hc: 6, stride: 16, lift: 5, legW: [2.0, 1.8, 1.8, 1.9], arch: 1.24, palpW: 1.3 },
   orbweaver: { u: 20, ceph: [6, -3.6, 6.4, 5.2], abd: [-9.5, -8.6, 11.4, 10.4], hips: [7, 4.5, 2, -0.5], rest: [29, 12, -8, -23],
-    hc: 9.5, stride: 13, lift: 6, legW: [1.9, 1.6, 1.5, 1.8], arch: 1.45, palpW: 1.2 },
+    hc: 9.5, stride: 13, lift: 6, legW: [1.9, 1.6, 1.5, 1.8], arch: 1.5, palpW: 1.2 },
   // the two the hive already had, drawn by the same painter (their own pose, js/hum-foes.js)
   dangler: {}, spiderling: {},
 };
 // the colours (pigment, not light): carapace, its lit top, its shade, abdomen, its pattern, legs, leg bands
 const HSP_PAL = {
-  jumper: { ceph: '#2a2622', hi: '#655a4c', dk: '#100d0b', abd: '#27221e', pat: '#b8ad98', leg: '#2a2521', band: '#6a604f', hair: 0, palp: '#cfc5b3' },
-  trapdoor: { ceph: '#2e2119', hi: '#6e5644', dk: '#0f0a06', abd: '#291c14', pat: '#3a2a1e', leg: '#2a1e15', band: null, hair: 1, gloss: 1, palp: '#2e2119' },
-  huntsman: { ceph: '#5e4a33', hi: '#93795a', dk: '#271c11', abd: '#57432c', pat: '#33261a', leg: '#4f3d29', band: '#2e2318', hair: 1, palp: '#5e4a33' },
-  orbweaver: { ceph: '#5a4530', hi: '#8c7454', dk: '#22190f', abd: '#6e5638', pat: '#3a2a1a', dots: '#c9bda4', leg: '#4a3a26', band: '#806a4a', hair: 0, palp: '#5a4530' },
+  jumper: { ceph: '#1f1c19', hi: '#4f463b', dk: '#0a0807', abd: '#1c1815', pat: '#7d7465', leg: '#1d1916', band: '#463f34', hair: 0, palp: '#6d6558' },
+  trapdoor: { ceph: '#21170f', hi: '#544132', dk: '#0a0604', abd: '#1e140d', pat: '#2c1f16', leg: '#1e150e', band: null, hair: 1, gloss: 1, palp: '#2e2119' },
+  huntsman: { ceph: '#43352a', hi: '#6e5a44', dk: '#1a130c', abd: '#3f3123', pat: '#261c13', leg: '#3a2d20', band: '#211810', hair: 1, palp: '#5e4a33' },
+  orbweaver: { ceph: '#3f3022', hi: '#6a5640', dk: '#160f08', abd: '#4e3d28', pat: '#2a1e12', dots: '#9c917c', leg: '#33281b', band: '#5a4a34', hair: 0, palp: '#5a4530' },
   dangler: { ceph: '#34313b', hi: '#6c6a7e', dk: '#141218', abd: '#2a2830', pat: '#7a2626', leg: '#26232c', band: null, hair: 0, gloss: 1, palp: '#34313b' },
-  spiderling: { ceph: '#4a4238', hi: '#7e7262', dk: '#1e1a16', abd: '#443c33', pat: '#6a4228', leg: '#2e2822', band: '#4e463a', hair: 0, palp: '#4a4238' },
+  spiderling: { ceph: '#35302a', hi: '#615749', dk: '#141210', abd: '#312b25', pat: '#4f321e', leg: '#221e19', band: '#3a342b', hair: 0, palp: '#4a4238' },
 };
 const HSP_TELLS = { coil: 1, lift: 1, pluck: 1, poise: 1, crouch: 1, windprep: 1 };
 function hspIs(e) { return !!e && !!HSP_KINDS[e.kind]; }
@@ -825,7 +825,8 @@ function hspPaintCeph(c, p, C, e) {
 function hspPaintSide(c, p, e) {
   hspAdapt(p);
   const C = HSP_PAL[p.kind] || HSP_PAL.spiderling, s = p.s, sil = typeof FOE_READ !== 'undefined' && FOE_READ.sil;
-  const W = HSP_BODY[p.kind] && HSP_BODY[p.kind].legW ? HSP_BODY[p.kind].legW.map(v => v * s) : [2.2 * s, 2 * s, 1.9 * s, 2.1 * s];
+  // (thin legs: a spider's are long and fine, not a toy's)
+  const W = HSP_BODY[p.kind] && HSP_BODY[p.kind].legW ? HSP_BODY[p.kind].legW.map(v => v * s * 0.7) : [1.55 * s, 1.4 * s, 1.35 * s, 1.5 * s];
   // a dangler's thread into its back (its own line; the room's silk is js/webs.js's)
   if (p.thread && !sil) {
     if (typeof webStrand === 'function') webStrand(c, p.thread.ax, p.thread.ay, p.thread.bx, p.thread.by, 0, p.thread.loose ? 0.6 : 0.15, simNow(), p.thread.loose ? 0.6 : 0.9, { seed: 3, discs: 1, w: 0.8 });
@@ -868,7 +869,7 @@ function hspPaintHole(c, p, H, front) {
 }
 function hspPaintDorsal(c, p, e) {
   const C = HSP_PAL.orbweaver, s = p.s;
-  const W = [1.6 * s, 1.4 * s, 1.25 * s, 1.5 * s];
+  const W = [1.3 * s, 1.15 * s, 1.0 * s, 1.2 * s];
   for (const L of p.legs) hspLeg(c, L, W[L.j], C.leg, C, 0);
   // the abdomen from above: round, the folium and its cross of pale dots
   const [ax, ay] = p.abd, [rx, ry] = p.abdR;

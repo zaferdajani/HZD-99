@@ -25,17 +25,18 @@
 //
 // Hooked by wrapping (the Hum's way): loadRoom (the grade, before the tiles are baked), rockTex,
 // drawMachineBG (zone F's backdrop), drawGlimpse (the roof's silk), drawParryTells (the
-// curtains). The art hook: a fired backdrop replaces the code-drawn one when its plates are on
-// disk (assets/characters/hum/spider_cave/rig.json lists them; MEDIA keys 'hsc_<part>' for the
-// parts in HSC_ART_PARTS); until then the stand-in below draws. Globals are `hsc`/`HSC_`.
+// curtains), drawScreenLift (THE DARK: the brightness lift is cut to HSC_LIFT of itself here —
+// Shelob's lair is dark, not grey). THE ART: generated plates (Higgsfield GPT Image 2.6, masters in
+// assets/source/logbook/cave/, derived by tools/spidercave-art.cjs, MEDIA keys `hsc_*`) paint the
+// depths, the middle plane, the old silk, the roof's drapes, the curtains and the far spiders;
+// the code-drawn stand-in draws only until they land. Globals are `hsc`/`HSC_`.
 // ===========================================================================
+const HSC_LIFT = 0.3;
 const HSC_PAL = { sky: ['#05070a', '#0b0f14'], far: '#131920', mid: '#1b222a', solid: '#252c33', dark: '#0c0f12',
   edge: '#7c8594', spike: '#b7beca', glow: '#7f8999', acc2: '#99a2b1' };
 const HSC_LIGHT = { wash: [70, 82, 106], k: 0.42, from: 0.15 };
 const HSC_THEME = { rough: 10, lip: 4, skirt: 22, crack: 0.34, edge: 'none', hang: 'frost' };
 const HSC = { base: null, k: -1, art: null, rock: null, rockBase: null, mix: {} };
-// the backdrop's parts, when a fired plate replaces each (assets/characters/hum/spider_cave/)
-const HSC_ART_PARTS = ['depths', 'rock_far', 'webs_far', 'drapes_mid', 'curtain_fg'];
 function hscSilk(def) { const d = def || G.roomDef; return d && d.zone === 'F' && !(typeof isHero === 'function' && isHero()) ? (d.silk || 0) : 0; }
 function hscHex(h) { const p = parseInt(h.slice(1), 16); return [(p >> 16) & 255, (p >> 8) & 255, p & 255]; }
 function hscMixHex(a, b, k) { const A = hscHex(a), B = hscHex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); }
@@ -240,15 +241,61 @@ function hscArt() {
   HSC.art = A;
   return A;
 }
-(function hscArtInstall() {
-  const RIG = (typeof window !== 'undefined' && window.HUM_RIGS && window.HUM_RIGS.spider_cave) || null;
-  if (!RIG || !RIG.parts || typeof MEDIA_SRC === 'undefined') return;
-  for (const p of Object.keys(RIG.parts)) MEDIA_SRC.images['hsc_' + p] = 'assets/characters/hum/spider_cave/' + p + '.webp';
-  HSC.fired = RIG.parts;
-})();
-function hscFired(part) {
-  if (!HSC.fired || !HSC.fired[part] || typeof MEDIA_IMG === 'undefined') return null;
-  const im = MEDIA_IMG['hsc_' + part]; return im && im.naturalWidth ? im : null;
+// THE GENERATED ART (Higgsfield GPT Image 2.6, assets/source/logbook/cave/, derived by
+// tools/spidercave-art.cjs into assets/backgrounds/cave/, MEDIA keys `hsc_*` in js/media.js).
+// Asking for one is what fetches it, and only the cave asks. Until a plate lands the code-drawn
+// stand-in below draws in its place.
+function hscImg(k) {
+  if (typeof MEDIA_IMG === 'undefined') return null;
+  const im = MEDIA_IMG['hsc_' + k]; return im && im.naturalWidth ? im : null;
+}
+// a far body is out of focus and in the cold: a greyed, darkened, softened copy, made once
+const HSC_TINT = {};
+function hscTinted(k, f) {
+  const key = k + '|' + f;
+  if (HSC_TINT[key]) return HSC_TINT[key];
+  const im = hscImg(k); if (!im) return null;
+  const [cv, x] = hscCanvas(im.naturalWidth, im.naturalHeight);
+  try { x.filter = f; } catch (e) {}
+  x.drawImage(im, 0, 0);
+  return (HSC_TINT[key] = cv);
+}
+// A BAND: a plate laid across the frame at a parallax, every other copy mirrored so its ends always
+// meet themselves and the repeat is never read
+function hscBand(img, par, px, y, h, alpha) {
+  const w = img.width * h / img.height, span = 2 * w;
+  const off = ((px * par) % span + span) % span;
+  c.globalAlpha = alpha;
+  for (let i = -1; i < 4; i++) {
+    const x0 = i * w - off; if (x0 > 960 || x0 + w < 0) continue;
+    const odd = ((i % 2) + 2) % 2;
+    if (odd) { c.save(); c.translate(x0 + w, y); c.scale(-1, 1); c.drawImage(img, 0, 0, w, h); c.restore(); }
+    else c.drawImage(img, x0, y, w, h);
+  }
+  c.globalAlpha = 1;
+}
+// THE OLD SILK of the far plane, placed by hand along a long span (each piece its own size, side,
+// height and strength: no two neighbours alike, and the span far longer than a screen)
+const HSC_SILK = [
+  ['sheet_a', 40, 150, 0.5, 0.42, 0], ['funnel_a', 430, 250, 0.42, 0.34, 0], ['drape_a', 760, -14, 0.36, 0.5, 0],
+  ['sheet_b', 1100, 210, 0.44, 0.38, 1], ['orb', 1520, 90, 0.2, 0.3, 0], ['funnel_b', 1760, 230, 0.4, 0.32, 1],
+  ['drape_b', 2130, -10, 0.34, 0.46, 1], ['sheet_a', 2500, 120, 0.38, 0.36, 1], ['orb', 2840, 170, 0.16, 0.26, 1],
+  ['funnel_a', 3060, 300, 0.36, 0.3, 1], ['sheet_b', 3380, 90, 0.36, 0.4, 0],
+];
+const HSC_SILK_SPAN = 3700;
+function hscSilkFar(px, k) {
+  const off = ((px * 0.07) % HSC_SILK_SPAN + HSC_SILK_SPAN) % HSC_SILK_SPAN;
+  for (const [key, x, y, s, a, flip] of HSC_SILK) {
+    const im = hscImg(key); if (!im) continue;
+    const w = im.width * s, h = im.height * s;
+    for (const wrap of [0, HSC_SILK_SPAN]) {
+      const sx = x - off + wrap - 200; if (sx > 980 || sx + w < -20) continue;
+      c.globalAlpha = a * k;
+      if (flip) { c.save(); c.translate(sx + w, y); c.scale(-1, 1); c.drawImage(im, 0, 0, w, h); c.restore(); }
+      else c.drawImage(im, sx, y, w, h);
+    }
+  }
+  c.globalAlpha = 1;
 }
 
 // ---- THE FADED SPIDERS of the far planes ----------------------------------------------
@@ -326,75 +373,109 @@ function hscFarFrames() {
   }
   return HSC_FARF;
 }
+// the far spiders, drawn from their plates when they are in (greyed, darkened, softened, and
+// faint): head down sliding down its line, head up climbing it, upside down under a strand walking
+// it; the code-drawn frames until then
+const HSC_FAR_F = 'grayscale(0.75) brightness(0.5) contrast(0.9) blur(0.8px)';
 function hscFarSpider(x, F, P, t, i) {
-  const FR = hscFarFrames(), k = F.s * 1.6, a = Math.min(0.85, 0.45 + F.par * 3);
+  const a = Math.min(0.8, 0.42 + F.par * 3);
+  const art = P.hang ? hscTinted(P.mv < 0 ? 'sp_climb' : 'sp_hang', HSC_FAR_F) : hscTinted(i % 2 ? 'sp_crawl' : 'sp_cluster2', HSC_FAR_F);
+  const FR = art ? null : hscFarFrames(), k = F.s * 1.6;
   x.save(); x.lineCap = 'round';
   if (P.hang) {
-    // its line to the roof
-    x.strokeStyle = 'rgba(150,160,175,' + (0.1 + F.par).toFixed(3) + ')'; x.lineWidth = 0.6;
-    x.beginPath(); x.moveTo(P.x + Math.sin(t * 0.5 + i) * 1.5, P.top); x.lineTo(P.x, P.y - 16 * k); x.stroke();
-    const fr = P.mv ? Math.floor(t * 9 + i) % 4 : (Math.floor(t * 1.5 + i) % 2);
-    x.globalAlpha *= a; x.drawImage(FR.hang[fr], P.x - 36 * k, P.y - 36 * k, 72 * k, 72 * k);
+    const bob = P.mv ? Math.sin(t * 9 + i) * 0.6 : 0;
+    if (art) {
+      const h = 46 * F.s * 1.15, w = art.width * h / art.height;
+      x.strokeStyle = 'rgba(150,160,175,' + (0.1 + F.par).toFixed(3) + ')'; x.lineWidth = 0.6;
+      x.beginPath(); x.moveTo(P.x + Math.sin(t * 0.5 + i) * 1.5, P.top); x.lineTo(P.x, P.y - h * 0.45); x.stroke();
+      x.globalAlpha *= a; x.translate(P.x, P.y + bob); x.rotate(Math.sin(t * 0.7 + i) * 0.05);
+      x.drawImage(art, -w / 2, -h / 2, w, h);
+    } else {
+      x.strokeStyle = 'rgba(150,160,175,' + (0.1 + F.par).toFixed(3) + ')'; x.lineWidth = 0.6;
+      x.beginPath(); x.moveTo(P.x + Math.sin(t * 0.5 + i) * 1.5, P.top); x.lineTo(P.x, P.y - 16 * k); x.stroke();
+      const fr = P.mv ? Math.floor(t * 9 + i) % 4 : (Math.floor(t * 1.5 + i) % 2);
+      x.globalAlpha *= a; x.drawImage(FR.hang[fr], P.x - 36 * k, P.y - 36 * k, 72 * k, 72 * k);
+    }
   } else {
     // its strand, and the walk along under it
     x.strokeStyle = 'rgba(150,160,175,' + (0.08 + F.par).toFixed(3) + ')'; x.lineWidth = 0.6;
     const sag = (u) => P.y + 14 * 4 * u * (1 - u);
     x.beginPath(); x.moveTo(P.xa - 30, sag(-0.1) - 4); x.quadraticCurveTo((P.xa + P.xb) / 2, P.y + 28, P.xb + 30, sag(1.1) - 4); x.stroke();
     const u = (P.x - P.xa) / ((P.xb - P.xa) || 1), yy = sag(u), f = P.mv >= 0 ? 1 : -1;
-    const fr = P.mv ? Math.floor(t * 8 + i) % 4 : 0;
-    x.globalAlpha *= a; x.translate(P.x, yy + 12 * k); x.scale(f, 1);
-    x.drawImage(FR.walk[fr], -36 * k, -36 * k, 72 * k, 72 * k);
+    x.globalAlpha *= a;
+    if (art) {
+      const h = 26 * F.s * 1.2, w = art.width * h / art.height, step = P.mv ? Math.sin(t * 10 + i) * 0.04 : 0;
+      x.translate(P.x, yy + h * 0.45); x.scale(-f, -1); x.rotate(step);            // upside down, under the strand
+      x.drawImage(art, -w / 2, -h / 2, w, h);
+    } else {
+      const fr = P.mv ? Math.floor(t * 8 + i) % 4 : 0;
+      x.translate(P.x, yy + 12 * k); x.scale(f, 1);
+      x.drawImage(FR.walk[fr], -36 * k, -36 * k, 72 * k, 72 * k);
+    }
   }
   x.restore();
 }
 
 // ---- THE BACKDROP -------------------------------------------------------------------
+// From the generated plates: the cave's depths (a far plane that barely moves), the faded spiders
+// that live in it, the old silk hung through it, the middle plane of rock and webs (mirrored band),
+// the nearer spiders, the drapes along the roof; then mist and the dark at the top. Without the
+// plates, the code-drawn stand-in (hscDrawBGCode).
 function hscDrawBG(P, px, py, horizon, k) {
+  const dep = hscImg('depths'), mid = hscImg('mid');
+  if (!dep || !mid) return hscDrawBGCode(P, px, py, horizon, k);
+  const t = typeof simNow === 'function' ? simNow() : performance.now() / 1000;
+  c.save();
+  c.fillStyle = '#000'; c.globalAlpha = k; c.fillRect(0, 0, 960, 540);
+  // the depths: the whole frame and a little over, a mirrored band so its slow drift never runs out
+  hscBand(dep, 0.025, px, -20 - py * 0.01, 600, 0.8 * k);
+  // the far spiders, in the dark behind the silk
+  for (let i = 0; i < HSC_FAR.length; i++) {
+    const F = HSC_FAR[i]; if (F.par > 0.1) continue;
+    c.globalAlpha = k; hscFarSpider(c, F, hscFarAt(F, t, px), t, i);
+  }
+  c.globalAlpha = 1;
+  hscSilkFar(px, k * 0.7);
+  // the cold, dark air between
+  c.fillStyle = 'rgba(2,3,5,' + (0.35 * k).toFixed(3) + ')'; c.fillRect(0, 0, 960, 540);
+  // the middle plane: rock, teeth and the webs slung between them (its top and bottom fall away)
+  hscBand(mid, 0.12, px + 300, 20 - py * 0.04, 470, 0.9 * k);
+  for (let i = 0; i < HSC_FAR.length; i++) {
+    const F = HSC_FAR[i]; if (F.par <= 0.1) continue;
+    c.globalAlpha = k; hscFarSpider(c, F, hscFarAt(F, t, px), t, i);
+  }
+  c.globalAlpha = 1;
+  const dr = hscImg('drape_b');
+  if (dr) hscBand(dr, 0.2, px, -30 - py * 0.06, 230, 0.26 * k);
+  // mist on the floor, the dust in the air, and the dark pressing down from the roof
+  const mist = c.createLinearGradient(0, horizon - 60, 0, 540);
+  mist.addColorStop(0, 'rgba(40,50,62,0)'); mist.addColorStop(1, 'rgba(40,50,62,' + (0.2 * k).toFixed(3) + ')');
+  c.fillStyle = mist; c.fillRect(0, horizon - 60, 960, 540 - horizon + 60);
+  for (let i = 0; i < 16; i++) {
+    const mx = ((i * 113 - px * 0.1 + Math.sin(t * 0.3 + i) * 20) % 1000 + 1000) % 1000, my = ((i * 71 + t * 9) % 560) - 10;
+    c.globalAlpha = 0.12 * k; c.fillStyle = '#aab3c2'; c.fillRect(mx, 540 - my, 1.5, 1.5);
+  }
+  c.globalAlpha = 1;
+  const top = c.createLinearGradient(0, 0, 0, 200);
+  top.addColorStop(0, 'rgba(0,0,0,' + (0.6 * k).toFixed(3) + ')'); top.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = top; c.fillRect(0, 0, 960, 200);
+  c.restore();
+}
+function hscDrawBGCode(P, px, py, horizon, k) {
   const A = hscArt(), t = typeof simNow === 'function' ? simNow() : performance.now() / 1000;
   const rep = (img, span, speed, y, alpha) => { const off = ((px * speed) % span + span) % span; c.globalAlpha = alpha; for (let i = -1; i < 2; i++) c.drawImage(img, i * span - off, y); c.globalAlpha = 1; };
   c.save();
   c.globalAlpha = k;
-  const depths = hscFired('depths');
-  if (depths) c.drawImage(depths, 0, 0, 960, 540);
-  else {
-    const sky = c.createLinearGradient(0, 0, 0, 540);
-    sky.addColorStop(0, '#020304'); sky.addColorStop(0.55, '#06080b'); sky.addColorStop(1, '#0b0e12');
-    c.fillStyle = sky; c.fillRect(0, 0, 960, 540);
-    // the faintest cold light far back, where the cave goes on
-    const g = c.createRadialGradient(480 - px * 0.02 % 300, 300, 10, 480, 300, 520);
-    g.addColorStop(0, 'rgba(70,84,104,0.16)'); g.addColorStop(1, 'rgba(70,84,104,0)');
-    c.fillStyle = g; c.fillRect(0, 0, 960, 540);
-  }
+  const sky = c.createLinearGradient(0, 0, 0, 540);
+  sky.addColorStop(0, '#020304'); sky.addColorStop(0.55, '#06080b'); sky.addColorStop(1, '#0b0e12');
+  c.fillStyle = sky; c.fillRect(0, 0, 960, 540);
   c.globalAlpha = 1;
-  const ka = k;
-  rep(hscFired('rock_far') || A.rock, (hscFired('rock_far') || A.rock).width, 0.04, -py * 0.02, 0.95 * ka);
-  rep(hscFired('webs_far') || A.webs, (hscFired('webs_far') || A.webs).width, 0.06, -py * 0.03, 0.75 * ka);
-  // THE FADED SPIDERS: the two far planes, behind the haze
-  for (let i = 0; i < HSC_FAR.length; i++) {
-    const F = HSC_FAR[i]; if (F.par > 0.1) continue;
-    const Pp = hscFarAt(F, t, px); c.globalAlpha = ka; hscFarSpider(c, F, Pp, t, i);
-  }
+  rep(A.rock, A.rock.width, 0.04, -py * 0.02, 0.95 * k);
+  rep(A.webs, A.webs.width, 0.06, -py * 0.03, 0.75 * k);
+  for (let i = 0; i < HSC_FAR.length; i++) { const F = HSC_FAR[i]; c.globalAlpha = k; hscFarSpider(c, F, hscFarAt(F, t, px), t, i); }
   c.globalAlpha = 1;
-  // the cold haze between the depths and the nearer silk
-  c.fillStyle = 'rgba(14,18,24,' + (0.32 * ka).toFixed(3) + ')'; c.fillRect(0, 0, 960, 540);
-  for (let i = 0; i < HSC_FAR.length; i++) {
-    const F = HSC_FAR[i]; if (F.par <= 0.1) continue;
-    const Pp = hscFarAt(F, t, px); c.globalAlpha = ka; hscFarSpider(c, F, Pp, t, i);
-  }
-  c.globalAlpha = 1;
-  rep(hscFired('drapes_mid') || A.drapes, (hscFired('drapes_mid') || A.drapes).width, 0.2, -10 - py * 0.06, 0.45 * ka);
-  // mist along the floor, and the dust in the air
-  const mist = c.createLinearGradient(0, horizon - 60, 0, 540);
-  mist.addColorStop(0, 'rgba(60,70,86,0)'); mist.addColorStop(1, 'rgba(60,70,86,' + (0.22 * ka).toFixed(3) + ')');
-  c.fillStyle = mist; c.fillRect(0, horizon - 60, 960, 540 - horizon + 60);
-  for (let i = 0; i < 18; i++) {
-    const mx = ((i * 113 - px * 0.1 + Math.sin(t * 0.3 + i) * 20) % 1000 + 1000) % 1000, my = ((i * 71 + t * 9) % 560) - 10;
-    c.globalAlpha = 0.16 * ka; c.fillStyle = '#aab3c2'; c.fillRect(mx, 540 - my, 1.6, 1.6);
-  }
-  c.globalAlpha = 1;
-  const top = c.createLinearGradient(0, 0, 0, 160);
-  top.addColorStop(0, 'rgba(0,0,0,' + (0.5 * ka).toFixed(3) + ')'); top.addColorStop(1, 'rgba(0,0,0,0)');
-  c.fillStyle = top; c.fillRect(0, 0, 960, 160);
+  c.fillStyle = 'rgba(14,18,24,' + (0.32 * k).toFixed(3) + ')'; c.fillRect(0, 0, 960, 540);
+  rep(A.drapes, A.drapes.width, 0.2, -10 - py * 0.06, 0.45 * k);
   c.restore();
 }
 // how much of the cave's backdrop shows where the camera is (the mouth fades it in as the roof comes down)
@@ -406,38 +487,68 @@ function hscBGk(def) {
 }
 
 // ---- THE ROOF'S SILK (play plane, behind the bodies) ------------------------------------
+// pieces of the drape plates (a few cut once), else the code-drawn tufts
+let HSC_TUFTS = null;
+function hscTufts() {
+  if (HSC_TUFTS) return HSC_TUFTS;
+  const a = hscImg('drape_a'), b = hscImg('drape_b'); if (!a || !b) return null;
+  const out = [];
+  for (const [im, x0, w] of [[a, 0.05, 0.22], [a, 0.36, 0.2], [a, 0.66, 0.25], [b, 0.12, 0.2], [b, 0.5, 0.24], [b, 0.76, 0.2]]) {
+    const sw = im.width * w, sh = im.height * 0.85, [cv, x] = hscCanvas(110, Math.round(110 * sh / sw));
+    x.drawImage(im, im.width * x0, 0, sw, sh, 0, 0, cv.width, cv.height);
+    out.push(cv);
+  }
+  return (HSC_TUFTS = out);
+}
 function hscRoofSilk(cx) {
   const def = G.roomDef, k = hscSilk(def); if (!k || !G.grid) return;
-  const A = hscArt(), g = G.grid, W = g[0].length, t = typeof simNow === 'function' ? simNow() : 0;
-  const x0 = Math.max(1, Math.floor((cam.x + WORLD_VIEW.x) / TILE) - 2), x1 = Math.min(W - 2, Math.ceil((cam.x + WORLD_VIEW.x + WORLD_VIEW.w) / TILE) + 2);
+  const art = hscTufts(), A = art ? null : hscArt(), g = G.grid, W = g[0].length, t = typeof simNow === 'function' ? simNow() : 0;
+  const x0 = Math.max(1, Math.floor((cam.x + WORLD_VIEW.x) / TILE) - 3), x1 = Math.min(W - 2, Math.ceil((cam.x + WORLD_VIEW.x + WORLD_VIEW.w) / TILE) + 3);
   const from = def.silkFrom || 0;
   for (let tx = x0; tx <= x1; tx++) {
     if (tx < from) continue;
-    const n = tnoise(tx, 4711); if (n > 0.38) continue;
+    const n = tnoise(tx, 4711); if (n > (art ? 0.5 : 0.38)) continue;
     let ry = 0; while (ry < g.length - 1 && (g[ry][tx] === '#' || g[ry][tx] === 'B')) ry++;
     if (ry < 1 || ry > g.length - 6) continue;
-    const v = Math.floor(tnoise(tx, 4712) * 4), img = A.tufts[v], sway = Math.sin(t * 0.8 + tx) * 0.04;
-    if (v === 3 && tnoise(tx, 4713) > 0.35) continue;          // the wrapped ones are rare
-    cx.save(); cx.translate(tx * TILE + TILE / 2, ry * TILE - 2); cx.rotate(sway); cx.globalAlpha = 0.62;
-    const sc = 0.8 + tnoise(tx, 4714) * 0.5; cx.scale(sc, sc);
-    cx.drawImage(img, -45, 0); cx.restore();
+    const sway = Math.sin(t * 0.8 + tx) * 0.035, sc = 0.7 + tnoise(tx, 4714) * 0.6;
+    cx.save(); cx.translate(tx * TILE + TILE / 2, ry * TILE - 6); cx.rotate(sway);
+    if (art) {
+      // never hanging into the fight: a third of the headroom at most, and never past 80 px
+      const img = art[Math.floor(tnoise(tx, 4712) * art.length)];
+      let fl = ry; while (fl < g.length - 1 && g[fl][tx] !== '#' && g[fl][tx] !== 'B') fl++;
+      const maxH = Math.min(80, (fl - ry) * TILE * 0.33), s2 = Math.min(sc * 0.55, maxH / img.height);
+      cx.globalAlpha = 0.45 + tnoise(tx, 4715) * 0.3; cx.scale(s2 * (tnoise(tx, 4716) > 0.5 ? 1 : -1) * 1.3, s2);
+      cx.drawImage(img, -img.width / 2, 0);
+    } else {
+      const v = Math.floor(tnoise(tx, 4712) * 4), img = A.tufts[v];
+      if (v === 3 && tnoise(tx, 4713) > 0.35) { cx.restore(); continue; }
+      cx.globalAlpha = 0.62; cx.scale(sc, sc); cx.drawImage(img, -45, 0);
+    }
+    cx.restore();
   }
 }
 
 // ---- THE FOREGROUND CURTAINS (nearer than her) -------------------------------------------
+// hanks of the drape plate hanging into the top of the picture, dim, swaying from the roof
 const HSC_FG = [
-  { x: 80, n: 6, w: 46, len: 150 }, { x: 520, n: 4, w: 30, len: 110 }, { x: 820, n: 7, w: 60, len: 190 }, { x: 1180, n: 5, w: 40, len: 130 },
+  { x: 80, n: 6, w: 46, len: 150, s: 0.2 }, { x: 520, n: 4, w: 30, len: 110, s: 0.14 }, { x: 820, n: 7, w: 60, len: 190, s: 0.24 }, { x: 1180, n: 5, w: 40, len: 130, s: 0.17 },
 ];
 function hscDrawFG(cx) {
   const def = G.roomDef, k = hscBGk(def); if (!(k > 0.05)) return;
   const t = typeof simNow === 'function' ? simNow() : 0, V = WORLD_VIEW, span = 1400;
-  const left = cam.x + V.x, top = cam.y + V.y;
+  const left = cam.x + V.x, top = cam.y + V.y, art = hscTufts();
   cx.save();
   for (let i = 0; i < HSC_FG.length; i++) {
     const F = HSC_FG[i], sx = ((F.x - cam.x * 1.3) % span + span) % span - 200;
-    if (sx < -120 || sx > V.w + 120) continue;
-    const fired = hscFired('curtain_fg');
-    if (fired) { cx.globalAlpha = 0.5 * k; cx.drawImage(fired, left + sx - fired.width / 2, top - 4); cx.globalAlpha = 1; continue; }
+    if (sx < -160 || sx > V.w + 160) continue;
+    if (art) {
+      const img = art[(i * 2 + 1) % art.length], sc = F.len / img.height * 0.8;
+      cx.save(); cx.translate(left + sx, top - 8);
+      cx.transform(1, 0, Math.sin(t * 0.9 + i * 1.7) * 0.06, 1, 0, 0);
+      cx.globalAlpha = 0.32 * k; cx.scale(sc, sc); cx.drawImage(img, -img.width / 2, 0);
+      cx.restore();
+      continue;
+    }
     const R = webRand(1200 + i);
     for (let j = 0; j < F.n; j++) {
       const u = j / Math.max(1, F.n - 1), x0 = left + sx + (u - 0.5) * F.w, L = F.len * (0.5 + 0.5 * Math.sin(u * Math.PI)) * (0.7 + R() * 0.5);
@@ -447,6 +558,7 @@ function hscDrawFG(cx) {
   }
   cx.restore();
 }
+
 
 // ---- THE HOOKS -------------------------------------------------------------------------
 (function hscHook() {
@@ -469,6 +581,16 @@ function hscDrawFG(cx) {
   };
   const dg = drawGlimpse;
   drawGlimpse = function (cx) { try { hscRoofSilk(cx); } catch (e) {} return dg.apply(this, arguments); };
+  // THE DARK: in the cave the black floor the brightness setting lifts to is cut to HSC_LIFT of itself
+  if (typeof drawScreenLift === 'function' && typeof BRIGHT_STEPS !== 'undefined') {
+    const sl = drawScreenLift;
+    drawScreenLift = function () {
+      if (!(G.roomDef && hscBGk(G.roomDef) > 0)) return sl.apply(this, arguments);
+      const i = brightIdx(), keep = BRIGHT_STEPS[i];
+      BRIGHT_STEPS[i] = Math.round(keep * (1 - (1 - HSC_LIFT) * hscBGk(G.roomDef)));
+      try { return sl.apply(this, arguments); } finally { BRIGHT_STEPS[i] = keep; }
+    };
+  }
   const dp = drawParryTells;
   drawParryTells = function (cx) { const r = dp.apply(this, arguments); try { hscDrawFG(cx); } catch (e) {} return r; };
   // the cave's own air under the score: an existing dark track until its own (THE SCORE NEVER DIES)

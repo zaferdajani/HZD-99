@@ -21,7 +21,7 @@ in `assets/source/`, wire it, photograph it, and run `node tests/run.cjs`.
 
 ---
 
-## 2cl. THE SPIDER CAVE — its depths and its four new spiders ✱ BLOCKED ON CREDITS 2026-11-29 (owner: "Think Lord of the Rings, Shelob's spider cave ... They shouldn't be cartoonish. It's a 3D work")
+## 2cl. THE SPIDER CAVE — its depths and its four new spiders ✱ DEPTHS SHIPPED 2026-11-30, SPIDER BODIES BLOCKED ON CREDITS 2026-11-29 (owner: "Think Lord of the Rings, Shelob's spider cave ... They shouldn't be cartoonish. It's a 3D work")
 
 The cave between WAXWARD and WIDOWLOOM (F4 the mouth, FS1-FS3, into F5) plays now with CODE-DRAWN
 STAND-INS (`js/hum-spiders.js`, `js/spider-cave.js`, the silk in `js/webs.js`). Each piece has a hook that
@@ -36,13 +36,13 @@ takes a fired plate the moment it is on disk, without touching a fight; the hook
   folium with its white cross, the huntsman's flat mottle), `femur`, `tibia`, `tarsus` (one leg, three
   plates, root on the left, tip on the right: `a`/`b` in rig.json), `fang` (the chelicera). The pose is the
   stand-in's own (`HUM_POSE`), painted by `hspArtPaint`.
-- THE DEPTHS (dir `spider_cave`, MEDIA keys `hsc_<part>`): `depths` (960x540, the cave going back into the
-  dark, cold, no light source), `rock_far` (a tileable band of columns and teeth, ~1500 wide), `webs_far`
-  (tileable: sheets of old web slung between the columns, funnel webs into black holes, torn wheels, drapes,
-  wrapped cocoons — soft, out of focus), `drapes_mid` (tileable, nearer, sharper), `curtain_fg` (a hank of
-  threads hanging into the top of the picture, transparent). The faded spiders that live in the far planes
-  are drawn by code over the plates (they move); their own takes can follow: a spider sliding down its
-  dragline and climbing it, one walking upside down under a strand.
+- THE DEPTHS AND THE SILK — SHIPPED 2026-11-30 from the logbook's cave set (`assets/source/logbook/cave/`,
+  GPT Image 2.6, two takes each): `tools/spidercave-art.cjs` derives `assets/backgrounds/cave/*.webp`
+  (MEDIA keys `hsc_*` in js/media.js, no rig.json): the depths and the middle plane of rock (mirrored
+  parallax bands), silk drapes, sheet, funnel and orb webs (keyed to alpha from luminance, placed scattered
+  in the far dark and as tufts along the roof and the foreground curtain), three straightened strands that
+  the gameplay threads are laid with, the orb-weaver's wheel, the floor webs, and the faded spiders that hang,
+  climb and walk on their threads. What is still code: the spider BODIES (the parts sheets above).
 - THE SIGNATURE TAKES (15 credits each at 480p, a real-spider reference converted to metal): the jumping
   spider's coil and leap; the trapdoor spider bursting from its lid; the orb-weaver plucking its web; the
   huntsman dropping off a ceiling. Show the owner each as a clip with its sheet in.
