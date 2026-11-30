@@ -124,7 +124,7 @@ dialog .dbar button { font: 600 12px var(--f-body); background: var(--panel-2); 
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const STAGES = { approve: "Approval", turn: "Angles", parts: "Parts", pose: "Moves", vfx: "Effects", gear: "Gear", env: "World art" };
+  const STAGES = { approve: "Approval", sheet: "Move sheets", turn: "Angles", parts: "Parts", pose: "Moves", vfx: "Effects", gear: "Gear", env: "World art" };
   const ROLE = { boss: "sage", mini: "mini-boss", agent: "agent", enemy: "enemy", npc: "NPC", hero: "hero", gear: "gear", pet: "ally", env: "world art" };
   let db = null, items = [], verdicts = {}, filter = "wait", stageF = "", gotItems = false;
   try { const f = localStorage.getItem("lb_filter"); if (f) filter = f; const s = localStorage.getItem("lb_stage"); if (s) stageF = s; } catch (e) {}
