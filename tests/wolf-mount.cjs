@@ -37,7 +37,8 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   const R = await page.evaluate(async () => {
     const out = {};
     const sv = newSave(1); sv.time = 99; sv.storyVersion = 2; sv.scrap = 5000;
-    Object.assign(sv.flags, { tut: 1, woke: 1, heal: 1, pack: 1 }); sv.arms = []; startGame(sv);
+    // (the pack comes after the first meeting, which A2 otherwise is: he comes as she enters)
+    Object.assign(sv.flags, { tut: 1, woke: 1, heal: 1, pack: 1, nfMeet: 1 }); sv.arms = []; startGame(sv);
     for (const k of Object.keys(MEDIA_SRC.images).filter(k => /^wolf|^al[A-Z]|^trans|^hzd/i.test(k))) mediaFetch(k, true);
     await new Promise(r => setTimeout(r, 3000));
     let T = performance.now();

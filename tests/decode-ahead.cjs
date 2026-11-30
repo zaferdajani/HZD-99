@@ -34,7 +34,7 @@ const { chromium } = require('playwright');
     const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' });
     const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(String(e)));
     if (app) await page.addInitScript(() => { window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'android' }; });
-    await page.goto(process.env.GAME_URL || 'http://127.0.0.1:8220/index.html', { waitUntil: 'domcontentloaded' });
+    await page.goto(process.env.GAME_URL || 'http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof startGame === 'function' && typeof ART_BM !== 'undefined');
     return { ctx, page, errors };
   };

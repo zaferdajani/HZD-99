@@ -31,7 +31,7 @@ const { chromium } = require('playwright');
     if (reduced) await page.emulateMedia({ reducedMotion: 'reduce' });
     const errs = []; page.on('pageerror', e => errs.push(String(e)));
     await page.addInitScript(() => localStorage.setItem('cb_intro_seen', '1'));
-    await page.goto('http://127.0.0.1:8220/index.html');
+    await page.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
     await page.waitForFunction(() => typeof startGame === 'function' && typeof infEyeStats === 'function', { timeout: 20000 });
     return { page, errs };
   };

@@ -25,7 +25,7 @@ const check = (name, ok, detail) => {
   console.log('  ' + (ok ? 'ok  ' : 'FAIL') + ' ' + name + (detail ? '  ' + detail : ''));
   if (!ok) fails.push(name + (detail ? ' — ' + detail : ''));
 };
-const URL = 'http://127.0.0.1:8220/index.html';
+const URL = 'http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function boot(browser, opt) {
@@ -340,14 +340,10 @@ async function tapKey(page, code) {
     const past = await page.evaluate(() => G.save.panels && G.save.panels.past);
     check('a beat the save had already passed is marked past, not replayed', s.st === 'PLAY' && past && past.forge && past.ratchet, JSON.stringify(past));
 
-    // the corridor's conditional panel
-    const cond = await page.evaluate(() => {
-      const seq = panelsSeq('meet');
-      G.save.panels.meetHit = 0; const a = panelsList(seq).length;
-      G.save.panels.meetHit = 1; const b = panelsList(seq).length;
-      return [a, b];
-    });
-    check('the lying-in-the-scrap panel shows only when the swipe took a core', cond[1] === cond[0] + 1, JSON.stringify(cond));
+    // the corridor's pages: the meeting no longer touches her (owner, 2026-11-30: appear, roar, the
+    // comic, retreat), so the panel of her lying in the scrap is gone with the swipe that put her there
+    const cond = await page.evaluate(() => panelsSeq('meet').panels.map(q => q.ref + (q.cond ? ' (cond)' : '')));
+    check('the corridor\'s pages carry no panel of a blow she no longer takes', !cond.some(r => /m_down|cond/.test(r)), JSON.stringify(cond));
 
     // the teaser: not in the Meadows at all — it plays over the crossing into
     // the Data Conduits (B1), the next screen after her victory
@@ -465,7 +461,7 @@ async function tapKey(page, code) {
         const b2 = await boot(browser, { viewport: { width: vw, height: vh }, hasTouch: tch, isMobile: tch });
         for (const [id, lang] of [['sage', 'en'], ['meet', 'ar'], ['ch2', 'zh'], ['forge', 'ru']]) {
           await stage(b2.page, 'A0B', { woke: 1 });
-          await b2.page.evaluate(([id, lang]) => { LANG = lang; G.save.panels.meetHit = 1; panelsPlay(id); }, [id, lang]);
+          await b2.page.evaluate(([id, lang]) => { LANG = lang; panelsPlay(id); }, [id, lang]);
           await sleep(1800);
           await b2.page.evaluate(() => { const P = G.panels; P.i = Math.min(1, P.list.length - 1); panelsBegin(P); P.prev = null; });
           await sleep(1200);

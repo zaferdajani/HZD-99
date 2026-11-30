@@ -33,7 +33,7 @@ const SHEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'story-sheet.json'
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
   await page.addInitScript(() => localStorage.setItem('cb_intro_seen', '1'));
-  await page.goto('http://127.0.0.1:8220/index.html');
+  await page.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await page.waitForFunction(() => typeof startGame === 'function' && typeof migrateStory === 'function', { timeout: 30000 });
 
   const r = await page.evaluate((SHEET) => {

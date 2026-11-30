@@ -40,12 +40,12 @@ const check = (name, ok, detail) => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
-  await page.goto('http://127.0.0.1:8220/index.html');
+  await page.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await page.waitForFunction(() => typeof startGame === 'function', { timeout: 20000 });
 
   const r = await page.evaluate(async () => {
     const out = { runs: [] };
-    const sv = newSave(1); sv.time = 99; sv.flags.tut = 1; sv.flags.woke = 1;
+    const sv = newSave(1); sv.time = 99; sv.flags.tut = 1; sv.flags.woke = 1; sv.flags.nfMeet = 1;   // (A2 is the first meeting until he has been met: he comes as she enters — owner, 2026-11-30)
     // THE MANHWA REWARDS ARE A MODAL (js/comics.js): 'awakened' is earned, so
     // the first chapter opens the moment she stands still — mid-harness, under
     // the G.state = 'PLAY' each trip forces. A save that has already been

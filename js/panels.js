@@ -194,14 +194,17 @@ const PANEL_SEQ = [
       { ref: 'game: passage_b', src: PANEL_GAME('passage_b'), crop: PG_FULL, cap: 'pc_p_tunnel', move: 'in', focus: [0.5, 0.5] },
     ] },
   { id: 'meet', title: 'pn_s_meet', room: 'A2', prefetch: ['A1', 'A2'],
-    event: "NULLFANG's first appearance — the corridor meeting (nfMeet), once it has left the room",
+    // THE MEETING PLAYS THESE ITSELF, right after his roar and before he goes (js/game.js
+    // meetComic; owner, 2026-11-30: "show it once it appears and roars. Shows the comic and then
+    // he retreats"). Seen as they start, so the queue below never plays them a second time; it
+    // only catches a save that was reloaded between the roar and the pages.
+    event: "NULLFANG's first appearance (nfMeet) — played by the meeting between his roar and his retreat",
     when: f => !!f.nfMeet,
     past: f => !!f.nfMeet,
     panels: [
       { ref: 'p14 panel 1', src: PANEL_CLEAN(14), crop: [23, 18, 1154, 334], cap: null, hold: 1.4, move: 'left', focus: [0.5, 0.5] },
-      // only if the swipe actually took a core: the interactive meeting can be dodged
-      { ref: 'game: m_down', src: PANEL_GAME('m_down'), crop: [0, 0, 1600, 893], cap: 'pc_core', move: 'in', focus: [0.6, 0.45],
-        cond: s => !!s.meetHit },
+      // (the panel of her lying in the scrap is gone with the swipe that put her there: the meeting
+      // no longer touches her — owner, 2026-11-30)
       // (2026-11-17: page 14's own panels 3 and 4 drew him WHITE — "does not look like the
       // actual Nilfang". One new panel in his gunmetal, seen twice: the whole of him, then his face.)
       { ref: 'game: m_stalk', src: PANEL_GAME('m_stalk'), crop: [0, 0, 1600, 1075], cap: null, move: 'right', focus: [0.6, 0.45] },
@@ -282,7 +285,7 @@ const PANEL_SEQ = [
 const PANEL_ZOOM = 0.04;          // the most any crop is ever pushed or drifted
 const PANEL_XF = 0.45;            // cross-dissolve between panels
 const PANEL_TAP = 0.35;           // a press shorter than this is a confirm
-const PN = { img: {}, room: null, settle: 0, ready: 0, queue: [], meetCores: null, due: null };
+const PN = { img: {}, room: null, settle: 0, ready: 0, queue: [], due: null };
 
 function panelsQuest(id) { return typeof qState === 'function' ? qState(id) : 'none'; }
 // the player's choice wins either way (an explicit OFF beats the OS setting);
@@ -421,13 +424,6 @@ function panelsTick(dt) {
   // The old rule — let the room settle, then open — was exactly what made
   // every page land in the middle of play.
   PN.settle += dt;
-  // THE CORRIDOR: did the swipe land? Recorded while it happens, kept in the
-  // save, so the panel of her lying in the scrap is shown only when she did.
-  if (G.meet) { if (PN.meetCores == null && player) PN.meetCores = player.cores; }
-  else if (PN.meetCores != null) {
-    if (player && player.cores < PN.meetCores) { S.meetHit = 1; persist(); }
-    PN.meetCores = null;
-  }
   // the next room's pages start arriving while she is still walking to it
   for (const s of PANEL_SEQ)
     if (!S.seen[s.id] && !S.past[s.id] && s.prefetch && s.prefetch.indexOf(G.roomId) >= 0) panelsLoad(s);

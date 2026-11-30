@@ -33,14 +33,15 @@ async function nullfangReel() {
   R.brand = 'NULLFANG — EVERY MOVE';
   R.secStart('NULLFANG', 260);
   // ---- the corridor: the first meeting (A2) --------------------------------
-  // The lion's first appearance is not the arena. In the corridor it drops in
-  // from above, swats her across the floor, watches, coils and leaves — the
+  // The lion's first appearance is not the arena. In the corridor he drops in
+  // in front of her, roars, and (after the pages) turns and springs away — the
   // game's own scripted beat (meetCheck/meetStep), started the way the game
-  // starts it: by her walking past MEET_X.
+  // starts it: by her being in the room (owner, 2026-11-30: "the moment I enter
+  // the room, he appears").
   {
     await R.loadRoom(MEET_ROOM);
     G.save.flags.nfMeet = 0; G.meet = null; G.boss = null; G.enemies = [];
-    const x = MEET_X - 3 * TILE;
+    const x = 3 * TILE;
     const gc = typeof groundColumnAt === 'function' ? groundColumnAt(x + player.w / 2) : null;
     R.place(x, gc && gc.length ? Math.min(...gc) : (G.roomDef.h - 2) * TILE);
     player.face = 1;
@@ -53,14 +54,15 @@ async function nullfangReel() {
       const a1 = card(age, 2.8), a2 = card(age - 2.9, 2.0);
       const title = a1 > 0 ? 'NULLFANG' : a2 > 0 ? 'The First Meeting' : '';
       const sub = a1 > 0 ? 'the first guardian  ·  every move, effect and sound, recorded in-game'
-        : 'the corridor  ·  it drops in, swats her aside, and leaves';
+        : 'the corridor  ·  it drops in, roars, and leaves';
       return { name: 'NULLFANG', state: 'The First Meeting   [' + (G.meet ? G.meet.ph : bb ? bb.st : 'corridor') + ']',
         zoom: 1, title, sub, titleA: Math.max(a1, a2) };
     };
-    await R.run(2.9, capM);
-    R.hold('RIGHT', 1);
+    // (the meeting's pages are a still: the reel is motion, so it reads past them)
+    const pages = () => { if (G.meet) began = true; if (G.state === 'PANELS' && typeof panelsEnd === 'function') panelsEnd(); };
+    await R.run(2.9, capM, pages);
     await R.run(9.5, capM, () => {
-      if (G.meet) { began = true; R.hold('RIGHT', 0); }
+      pages();
       if (player.dead) { player.dead = false; G.state = 'PLAY'; }
       if (player.hp < 2) player.hp = player.hpMax || 5;
       if (G.state === 'DIALOG') { G.dialog = null; G.state = 'PLAY'; }
