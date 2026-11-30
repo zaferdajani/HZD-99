@@ -1,4 +1,4 @@
-# CLAWBYTE — every boss's moves as animation sheets: 107 sheets (sages)
+# CLAWBYTE — every boss's moves as animation sheets: 94 sheets (sages)
 
 **For the browser agent working the Higgsfield website on the owner's account.** Same rules as before:
 model **GPT Image 2.6**, the **Unlimited** pack only (never spend credits; stop and tell the owner if a
@@ -1101,176 +1101,7 @@ Prompt:
 IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: VENOMSPIRE, the Hum's sage: a giant mechanical SCORPION. Its body is ONE CONTINUOUS CURVE: the back rises from the head in a smooth arch that flows straight on into the tail, which curls up and forward over the back in a round, elegant arc — never a straight body with a tail stuck on. The tail's base is wide and tapers segment by segment to a HUGE bulbous stinger, bigger than its head, with a sparkling EMERALD set into it. Oxidised rust-red plates with ivory edges and bronze joints, two big crushing pincers held fo. ANATOMY in EVERY frame, never more and never fewer: eight walking legs under the front body, two pincers, one segmented tail ending in ONE huge stinger. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — DYING and PURIFIED. Frame by frame: 1) struck the final blow, recoiling; 2) staggering, legs giving way; 3) collapsing to the ground; 4) lying still, the purple light in its seams flickering; 5) the purple draining out of it; 6) its eye-lights turning clear cyan; 7) rising slowly, calm; 8) standing at peace, purified, cyan eyes, no purple anywhere. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
 ```
 
-## 085 — motherv.sheet.idle
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — IDLE — at rest, breathing, looking about. Frame by frame: 1) at rest, plates closed, sensors orbiting; 2) core pulsing bright; 3) core dim; 4) pulsing bright; 5) dim; 6) sensors turning; 7) tendrils swaying; 8) still. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 086 — motherv.sheet.walk
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — WALK cycle. Frame by frame: 1) floating; 2) drifting; 3) floating; 4) drifting; 5) floating; 6) drifting; 7) floating; 8) drifting. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 087 — motherv.sheet.run
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — RUN cycle. Frame by frame: 1) rising; 2) rising; 3) turning; 4) turning; 5) sinking; 6) sinking; 7) turning; 8) turning. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 088 — motherv.sheet.air
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — ASCENDING and DESCENDING. Frame by frame: 1) low; 2) rising; 3) higher; 4) highest; 5) sinking; 6) lower; 7) low; 8) settling. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 089 — motherv.sheet.awake
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — AWAKENING, EXCITED, READY TO ATTACK. Frame by frame: 1) dormant, still, lights dim; 2) stirring, lights coming on; 3) raising its head, noticing her; 4) turning to face her; 5) excited: rearing up / flaring, threatening; 6) excited: a threat display at full height; 7) settling into a low ready stance; 8) ready to attack, poised. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 090 — motherv.sheet.atk1
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — ATTACK — null wave. Frame by frame: 1) in its ready stance; 2) starting the wind-up: the halo of sensors stops, the golden core goes black; 3) the wind-up deepening: the halo of sensors stops, the golden core goes black; 4) the wind-up fully held — the warning the player reads: the halo of sensors stops, the golden core goes black; 5) launching: shell plates flare open and a wave bursts outward; 6) the strike at full extension: shell plates flare open and a wave bursts outward; 7) follow-through: plates close slowly; 8) recovering back to its ready stance. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 091 — motherv.sheet.atk2
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — ATTACK — tendril grab. Frame by frame: 1) in its ready stance; 2) starting the wind-up: one tendril rears back high; 3) the wind-up deepening: one tendril rears back high; 4) the wind-up fully held — the warning the player reads: one tendril rears back high; 5) launching: the tendril lashes out and wraps; 6) the strike at full extension: the tendril lashes out and wraps; 7) follow-through: drags back in; 8) recovering back to its ready stance. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 092 — motherv.sheet.atk3
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — ATTACK — beam. Frame by frame: 1) in its ready stance; 2) starting the wind-up: shell plates part along one side; 3) the wind-up deepening: shell plates part along one side; 4) the wind-up fully held — the warning the player reads: shell plates part along one side; 5) launching: a beam fires from the opened core; 6) the strike at full extension: a beam fires from the opened core; 7) follow-through: plates close, core cooling; 8) recovering back to its ready stance. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 093 — motherv.sheet.special1
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — SPECIAL ABILITY — the SONG. Frame by frame: 1) in its ready stance; 2) beginning: all its plates open like petals, the core pulsing in rhythm, tendrils swaying in time (the song); 3) building (the song); 4) reaching its height (the song); 5) at full power (the song); 6) holding it (the song); 7) releasing (the song); 8) back to its ready stance. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 094 — motherv.sheet.special2
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — SPECIAL ABILITY — SHEDDING its shell. Frame by frame: 1) in its ready stance; 2) beginning: cracks run through its outer plates and they break away one after another (shedding its shell); 3) building (shedding its shell); 4) reaching its height (shedding its shell); 5) at full power (shedding its shell); 6) holding it (shedding its shell); 7) releasing (shedding its shell); 8) back to its ready stance. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 095 — motherv.sheet.hide
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — HIDING and DEFENDING. Frame by frame: 1) in its ready stance; 2) pulling back; 3) taking cover: closes every plate into a sealed sphere, tendrils pulled in; 4) closes every plate into a sealed sphere, tendrils pulled in; 5) waiting, still, watching; 6) shifting slightly, watching; 7) about to come out; 8) coming back out to its ready stance. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 096 — motherv.sheet.hurt
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — HURT and STUNNED. Frame by frame: 1) hit: recoiling sharply, head snapped back; 2) knocked back a step, a plate jarred loose; 3) staggering; 4) STUNNED: dazed, swaying, lights flickering dim; 5) stunned: swaying the other way; 6) stunned: drooping; 7) shaking it off; 8) back in its ready stance, angry. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 097 — motherv.sheet.end
-
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/motherv/approve_plate_0.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/beasts/alpha2/green_plate.jpg
-
-Prompt:
-
-```text
-IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. ANATOMY in EVERY frame, never more and never fewer: one radial body, its shell plates, its tendrils; no face. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — DYING and PURIFIED. Frame by frame: 1) struck, plates shuddering; 2) plates sagging; 3) core flickering; 4) the purple draining; 5) the core turning gold; 6) plates closing gently; 7) tendrils relaxing; 8) at peace, gold and still. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
-```
-
-## 098 — orchidscythe.sheet.idle
+## 114 — orchidscythe.sheet.idle
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
@@ -1283,7 +1114,7 @@ Prompt:
 IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: ORCHIDSCYTHE, the Underleaf's sage: a mechanical ORCHID MANTIS, petal-shaped pink-white plates on its legs, raptorial forelegs folded like scythes, a triangular head. ANATOMY in EVERY frame, never more and never fewer: four walking legs, two folded scythe forelegs, four wings, one triangular head. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — IDLE — at rest, breathing, looking about. Frame by frame: 1) standing on six legs; 2) antennae moving; 3) breathing; 4) wings flicking; 5) head turning; 6) head turning back; 7) legs adjusting; 8) still. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
 ```
 
-## 099 — orchidscythe.sheet.walk
+## 115 — orchidscythe.sheet.walk
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
@@ -1296,7 +1127,7 @@ Prompt:
 IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: ORCHIDSCYTHE, the Underleaf's sage: a mechanical ORCHID MANTIS, petal-shaped pink-white plates on its legs, raptorial forelegs folded like scythes, a triangular head. ANATOMY in EVERY frame, never more and never fewer: four walking legs, two folded scythe forelegs, four wings, one triangular head. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — WALK cycle. Frame by frame: 1) a tripod of three legs stepping forward; 2) body moving; 3) the other tripod stepping; 4) body moving; 5) stepping; 6) moving; 7) stepping; 8) moving. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
 ```
 
-## 100 — orchidscythe.sheet.run
+## 116 — orchidscythe.sheet.run
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
@@ -1309,7 +1140,7 @@ Prompt:
 IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: ORCHIDSCYTHE, the Underleaf's sage: a mechanical ORCHID MANTIS, petal-shaped pink-white plates on its legs, raptorial forelegs folded like scythes, a triangular head. ANATOMY in EVERY frame, never more and never fewer: four walking legs, two folded scythe forelegs, four wings, one triangular head. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — RUN cycle. Frame by frame: 1) running fast, tripods alternating; 2) fast; 3) fast; 4) fast; 5) fast; 6) fast; 7) fast; 8) fast. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
 ```
 
-## 101 — orchidscythe.sheet.air
+## 117 — orchidscythe.sheet.air
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
@@ -1322,7 +1153,7 @@ Prompt:
 IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: ORCHIDSCYTHE, the Underleaf's sage: a mechanical ORCHID MANTIS, petal-shaped pink-white plates on its legs, raptorial forelegs folded like scythes, a triangular head. ANATOMY in EVERY frame, never more and never fewer: four walking legs, two folded scythe forelegs, four wings, one triangular head. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — ASCENDING and DESCENDING. Frame by frame: 1) crouching, wings opening; 2) springing up, wings beating down; 3) rising; 4) flying up; 5) at the top; 6) starting down; 7) descending, legs reaching; 8) landing heavily. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
 ```
 
-## 102 — orchidscythe.sheet.awake
+## 118 — orchidscythe.sheet.awake
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
@@ -1335,7 +1166,7 @@ Prompt:
 IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: ORCHIDSCYTHE, the Underleaf's sage: a mechanical ORCHID MANTIS, petal-shaped pink-white plates on its legs, raptorial forelegs folded like scythes, a triangular head. ANATOMY in EVERY frame, never more and never fewer: four walking legs, two folded scythe forelegs, four wings, one triangular head. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — AWAKENING, EXCITED, READY TO ATTACK. Frame by frame: 1) dormant, still, lights dim; 2) stirring, lights coming on; 3) raising its head, noticing her; 4) turning to face her; 5) excited: rearing up / flaring, threatening; 6) excited: a threat display at full height; 7) settling into a low ready stance; 8) ready to attack, poised. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
 ```
 
-## 103 — orchidscythe.sheet.atk1
+## 119 — orchidscythe.sheet.atk1
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
@@ -1348,7 +1179,7 @@ Prompt:
 IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: ORCHIDSCYTHE, the Underleaf's sage: a mechanical ORCHID MANTIS, petal-shaped pink-white plates on its legs, raptorial forelegs folded like scythes, a triangular head. ANATOMY in EVERY frame, never more and never fewer: four walking legs, two folded scythe forelegs, four wings, one triangular head. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — ATTACK — the SNAP. Frame by frame: 1) in its ready stance; 2) starting the wind-up: sways like a leaf, then goes perfectly still, scythes folded; 3) the wind-up deepening: sways like a leaf, then goes perfectly still, scythes folded; 4) the wind-up fully held — the warning the player reads: sways like a leaf, then goes perfectly still, scythes folded; 5) launching: snaps both scythe forelegs out at full reach in an instant; 6) the strike at full extension: snaps both scythe forelegs out at full reach in an instant; 7) follow-through: scythes extended, elbows bare, frozen in the miss; 8) recovering back to its ready stance. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
 ```
 
-## 104 — orchidscythe.sheet.special1
+## 120 — orchidscythe.sheet.special1
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
@@ -1361,7 +1192,7 @@ Prompt:
 IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: ORCHIDSCYTHE, the Underleaf's sage: a mechanical ORCHID MANTIS, petal-shaped pink-white plates on its legs, raptorial forelegs folded like scythes, a triangular head. ANATOMY in EVERY frame, never more and never fewer: four walking legs, two folded scythe forelegs, four wings, one triangular head. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — SPECIAL ABILITY — the FLIGHT. Frame by frame: 1) in its ready stance; 2) beginning: opens its petal wings, rises, flies, and lands elsewhere already in the snap pose (the flight); 3) building (the flight); 4) reaching its height (the flight); 5) at full power (the flight); 6) holding it (the flight); 7) releasing (the flight); 8) back to its ready stance. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
 ```
 
-## 105 — orchidscythe.sheet.hide
+## 121 — orchidscythe.sheet.hide
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
@@ -1374,7 +1205,7 @@ Prompt:
 IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: ORCHIDSCYTHE, the Underleaf's sage: a mechanical ORCHID MANTIS, petal-shaped pink-white plates on its legs, raptorial forelegs folded like scythes, a triangular head. ANATOMY in EVERY frame, never more and never fewer: four walking legs, two folded scythe forelegs, four wings, one triangular head. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — HIDING and DEFENDING. Frame by frame: 1) in its ready stance; 2) pulling back; 3) taking cover: stands among petals swaying exactly like a flower, scythes folded; 4) stands among petals swaying exactly like a flower, scythes folded; 5) waiting, still, watching; 6) shifting slightly, watching; 7) about to come out; 8) coming back out to its ready stance. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
 ```
 
-## 106 — orchidscythe.sheet.hurt
+## 122 — orchidscythe.sheet.hurt
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
@@ -1387,7 +1218,7 @@ Prompt:
 IMAGE 1 is THIS character: keep its design exactly — every plate, colour, marking and proportion; redesign nothing. IMAGE 2 shows ONLY the game's art style: take nothing of its subject. Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. The character: ORCHIDSCYTHE, the Underleaf's sage: a mechanical ORCHID MANTIS, petal-shaped pink-white plates on its legs, raptorial forelegs folded like scythes, a triangular head. ANATOMY in EVERY frame, never more and never fewer: four walking legs, two folded scythe forelegs, four wings, one triangular head. Draw ONE ANIMATION SHEET: a grid of 8 frames, 4 across and 2 down, read left to right then top to bottom, showing ONE continuous motion — HURT and STUNNED. Frame by frame: 1) hit: recoiling sharply, head snapped back; 2) knocked back a step, a plate jarred loose; 3) staggering; 4) STUNNED: dazed, swaying, lights flickering dim; 5) stunned: swaying the other way; 6) stunned: drooping; 7) shaking it off; 8) back in its ready stance, angry. Each frame differs clearly from the one before it, so the motion plays smoothly when the frames are shown in order. Every frame: the SAME character at the SAME size and scale, true side view facing LEFT, standing on the same baseline in each row unless it is in the air, the whole body inside its own cell with a margin, the cells evenly spaced. No borders, no grid lines, no numbers, no letters, no text. Background transparent (or one flat pure green #00FF00). NO outline, NO rim light, NO glow or halo round the body, no motion lines, no speed lines, no dust, sparks, smoke or effects of any kind (the game draws those). Light only inside the body (eye-lights, seams).
 ```
 
-## 107 — orchidscythe.sheet.end
+## 123 — orchidscythe.sheet.end
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:

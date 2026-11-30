@@ -19021,10 +19021,9 @@
    "takes": 2,
    "after": null,
    "refs": [
-    "assets/source/beasts/alpha2/green_plate.jpg",
-    "assets/source/mother/plate.jpg"
+    "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). MOTHER-V, the Mother of the machine world, the singer whose Song ran every kingdom — \"a transmission that grew mass\": a colossal radial machine-being, not an animal and not a person. At her centre ONE great golden core like a sun held in a cage, glowing warm gold. Around it, rings of curved violet-grey shell plates closed like the petals of a huge metal lotus bud, each plate etched with fine circuit lines. From her underside, long cable tendrils hang and trail like roots or hair. Around her a slow halo of small floating sensor orbs. NO face, NO eyes in a head, NO mouth, NO limbs. CORRUPTED by the Eye: black-red veins crawl through the gold of her core, and three black iron clamp-collars (the Eye's bindings) are bolted round her shell, each with a red amplifier lens. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
   },
   {
    "id": "motherv.turn.q_front",
@@ -19040,7 +19039,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19057,7 +19056,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight FRONT view, facing the viewer, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight FRONT view, facing the viewer, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19074,7 +19073,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19091,7 +19090,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight BACK view, seen from behind, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight BACK view, seen from behind, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19108,7 +19107,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CORE body; 2 each moving plate or limb drawn once; 3 its weapon or emitter alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CORE body; 2 each moving plate or limb drawn once; 3 its weapon or emitter alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19125,7 +19124,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Straight FRONT view. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CORE body; 2 each moving plate or limb drawn once; 3 its weapon or emitter alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Straight FRONT view. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CORE body; 2 each moving plate or limb drawn once; 3 its weapon or emitter alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19142,7 +19141,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the core at rest, plates closed. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: plates closed like a bud, core glowing through the seams. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19159,7 +19158,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the core with its plates opened, the core bright. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the plates opened like a flower, the core blazing. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19176,7 +19175,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the core gone black, halo stopped. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the core gone black, the halo of orbs frozen still. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19193,7 +19192,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: a tendril rearing back to grab. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: one tendril rearing back to lash. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19210,7 +19209,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: shell plates breaking away. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: outer shell plates cracking and breaking away. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19227,7 +19226,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the core dim, plates sagging. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the core dim, plates sagging. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19244,7 +19243,7 @@
    "refs": [
     "assets/source/beasts/alpha2/green_plate.jpg"
    ],
-   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine core as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the core at peace, gold. It is purified: its eye-lights and seam lights are clear cyan, no purple anywhere. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME radial machine being as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: purified: the bindings fallen away, the core clear gold, plates open and calm, tendrils relaxed. It is purified: its eye-lights and seam lights are clear cyan, no purple anywhere. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
    "refsFromApproved": true
   },
   {
@@ -19259,7 +19258,21 @@
    "takes": 1,
    "after": "motherv.approve",
    "refs": [],
-   "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: an expanding wave of dark void light. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
+   "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: an expanding ring of black void light with a red edge. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
+  },
+  {
+   "id": "motherv.vfx.song_rings",
+   "char": "motherv",
+   "name": "MOTHER-V",
+   "kingdom": "The Virus Nest",
+   "stage": "vfx",
+   "label": "song_rings",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "motherv.approve",
+   "refs": [],
+   "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: concentric rings of golden sound light. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
   },
   {
    "id": "motherv.vfx.beam",
@@ -19273,21 +19286,252 @@
    "takes": 1,
    "after": "motherv.approve",
    "refs": [],
-   "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: a wide beam. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
+   "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: a wide beam of gold-white light. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
   },
   {
-   "id": "motherv.vfx.rings",
-   "char": "motherv",
-   "name": "MOTHER-V",
+   "id": "theeye.approve.plate",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "approve",
+   "label": "plate",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 2,
+   "after": null,
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). THE EYE, the machine intelligence that once routed Mother's Song between the kingdoms and stole it when the world stopped needing it — the final enemy. Not an animal: a cold, perfect machine, the opposite of the world's rust. ONE enormous lens-eye, its iris made of overlapping black shutter blades that open and close like a camera aperture, a deep violet-red light far inside it. The lens sits in a polished ring frame of white porcelain-ceramic and black obsidian glass. Below it hangs a long spine of stacked relay drums and conduits, and from the frame reach FOUR long jointed crane arms built from the Foundry's machinery, each ending in a three-fingered clamp. Thick cables rise from its back up into the dark like puppet strings to every kingdom. Clean, symmetrical, immaculate, with thin red-violet light running in its seams. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Pose: standing at rest, every foot planted, weight settled, alert. True side view, profile, facing LEFT. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature."
+  },
+  {
+   "id": "theeye.turn.q_front",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "turn",
+   "label": "q_front",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.turn.front",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "turn",
+   "label": "front",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight FRONT view, facing the viewer, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.turn.q_back",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "turn",
+   "label": "q_back",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer), standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.turn.back",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "turn",
+   "label": "back",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. straight BACK view, seen from behind, standing at rest. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.parts.side",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "parts",
+   "label": "side",
+   "model": "gpt_image_2_6",
+   "aspect": "21:9",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Side view facing LEFT. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CORE body; 2 each moving plate or limb drawn once; 3 its weapon or emitter alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.parts.front",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "parts",
+   "label": "front",
+   "model": "gpt_image_2_6",
+   "aspect": "21:9",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Take apart the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. Straight FRONT view. A PARTS SHEET: the pieces in ONE row left to right in this order, a wide gap of background between pieces, nothing touching or overlapping. Every limb STRAIGHT. Each piece ends in a clean flat cut where it joins its neighbour; any socket left open by a removed piece is closed with plate. Same scale for every piece. Pieces: 1 CORE body; 2 each moving plate or limb drawn once; 3 its weapon or emitter alone. Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.pose.rest",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "pose",
+   "label": "rest",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: hanging still, iris half closed. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.pose.gaze",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "pose",
+   "label": "gaze",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: the iris opening wide, red light blazing. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.pose.reach",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "pose",
+   "label": "reach",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: two crane arms reaching forward. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.pose.stun",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "pose",
+   "label": "stun",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: iris jammed half open, arms limp. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.pose.dark",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "pose",
+   "label": "dark",
+   "model": "gpt_image_2_6",
+   "aspect": "3:4",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [
+    "assets/source/beasts/alpha2/green_plate.jpg"
+   ],
+   "prompt": "Game art for CLAWBYTE, a 2D side-scrolling action game of machine animals. Painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon, not a photo. Every creature is a ROBOT built of armoured plates: thin seams between plates, ball joints with visible rings at every joint. One soft key light from the upper left; light inside the body only (eye-lights, seams). Draw the SAME machine intelligence as the reference image — identical design, plates, colours, markings, proportions and scale; redesign nothing, add or remove nothing. POSE: disconnected: the lens dark, iris shut, arms hanging, cables cut. It is corrupted by the Eye: purple eye-lights and thin purple light running in its seams. True side view facing LEFT, the whole body in frame, standing on its feet at the bottom of the frame (no ground drawn). Background: ONE flat pure green #00FF00, edge to edge — no gradient, no floor, no ground line, no cast shadow, no vignette. NO outline, NO rim light, NO glow, halo or light ring around the body, no motion lines, no smoke, sparks or particles. The whole subject in frame with a clear margin all round, nothing cropped. No text, letters, numbers, labels, watermark or signature.",
+   "refsFromApproved": true
+  },
+  {
+   "id": "theeye.vfx.scan",
+   "char": "theeye",
+   "name": "THE EYE",
    "kingdom": "The Virus Nest",
    "stage": "vfx",
-   "label": "rings",
+   "label": "scan",
    "model": "gpt_image_2_6",
    "aspect": "16:9",
    "takes": 1,
-   "after": "motherv.approve",
+   "after": "theeye.approve",
    "refs": [],
-   "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: concentric rings of light. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
+   "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: a sweeping fan of thin red scanning light. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
+  },
+  {
+   "id": "theeye.vfx.gaze_beam",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "vfx",
+   "label": "gaze_beam",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [],
+   "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: a narrow searing violet-red beam. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
+  },
+  {
+   "id": "theeye.vfx.stolen_song",
+   "char": "theeye",
+   "name": "THE EYE",
+   "kingdom": "The Virus Nest",
+   "stage": "vfx",
+   "label": "stolen_song",
+   "model": "gpt_image_2_6",
+   "aspect": "16:9",
+   "takes": 1,
+   "after": "theeye.approve",
+   "refs": [],
+   "prompt": "Game visual effect for a 2D side-scrolling action game, the effect ALONE with no creature and no character: rings of red sound light, corrupted. Painted, luminous, soft-edged energy with a bright core fading out; drawn on ONE flat pure BLACK background #000000, edge to edge. Seen from the side. No text."
   },
   {
    "id": "cave.env.cave_far",

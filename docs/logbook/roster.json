@@ -4051,31 +4051,31 @@
    "id": "motherv",
    "name": "MOTHER-V",
    "role": "boss",
-   "kind": "radial machine core",
+   "kind": "radial machine being",
    "plan": "construct",
-   "ref": "assets/source/mother/plate.jpg",
    "aspect": "1:1",
-   "look": "MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back",
+   "anat": "ONE radial body with NO face, NO head, NO legs and NO animal shape: one golden core, rings of shell plates around it, cable tendrils hanging below, a halo of small floating sensor orbs",
+   "look": "MOTHER-V, the Mother of the machine world, the singer whose Song ran every kingdom — \"a transmission that grew mass\": a colossal radial machine-being, not an animal and not a person. At her centre ONE great golden core like a sun held in a cage, glowing warm gold. Around it, rings of curved violet-grey shell plates closed like the petals of a huge metal lotus bud, each plate etched with fine circuit lines. From her underside, long cable tendrils hang and trail like roots or hair. Around her a slow halo of small floating sensor orbs. NO face, NO eyes in a head, NO mouth, NO limbs. CORRUPTED by the Eye: black-red veins crawl through the gold of her core, and three black iron clamp-collars (the Eye's bindings) are bolted round her shell, each with a red amplifier lens",
    "poses": [
     {
      "k": "rest",
-     "d": "the core at rest, plates closed"
+     "d": "plates closed like a bud, core glowing through the seams"
     },
     {
      "k": "pulse",
-     "d": "the core with its plates opened, the core bright"
+     "d": "the plates opened like a flower, the core blazing"
     },
     {
      "k": "charge",
-     "d": "the core gone black, halo stopped"
+     "d": "the core gone black, the halo of orbs frozen still"
     },
     {
      "k": "grab",
-     "d": "a tendril rearing back to grab"
+     "d": "one tendril rearing back to lash"
     },
     {
      "k": "shed",
-     "d": "shell plates breaking away"
+     "d": "outer shell plates cracking and breaking away"
     },
     {
      "k": "stun",
@@ -4083,22 +4083,70 @@
     },
     {
      "k": "pure",
-     "d": "the core at peace, gold",
+     "d": "purified: the bindings fallen away, the core clear gold, plates open and calm, tendrils relaxed",
      "pure": true
     }
    ],
    "vfx": [
     {
      "k": "null_wave",
-     "d": "an expanding wave of dark void light"
+     "d": "an expanding ring of black void light with a red edge"
+    },
+    {
+     "k": "song_rings",
+     "d": "concentric rings of golden sound light"
     },
     {
      "k": "beam",
-     "d": "a wide beam"
+     "d": "a wide beam of gold-white light"
+    }
+   ]
+  },
+  {
+   "kingdom": "The Virus Nest",
+   "korder": 8,
+   "id": "theeye",
+   "name": "THE EYE",
+   "role": "boss",
+   "kind": "machine intelligence",
+   "plan": "construct",
+   "aspect": "3:4",
+   "anat": "ONE great lens-eye with an iris of shutter blades, set in ONE ring frame, a spine of stacked relays below it, FOUR long jointed crane arms, cables trailing up out of frame; NO animal shape, NO face other than the one lens",
+   "look": "THE EYE, the machine intelligence that once routed Mother's Song between the kingdoms and stole it when the world stopped needing it — the final enemy. Not an animal: a cold, perfect machine, the opposite of the world's rust. ONE enormous lens-eye, its iris made of overlapping black shutter blades that open and close like a camera aperture, a deep violet-red light far inside it. The lens sits in a polished ring frame of white porcelain-ceramic and black obsidian glass. Below it hangs a long spine of stacked relay drums and conduits, and from the frame reach FOUR long jointed crane arms built from the Foundry's machinery, each ending in a three-fingered clamp. Thick cables rise from its back up into the dark like puppet strings to every kingdom. Clean, symmetrical, immaculate, with thin red-violet light running in its seams",
+   "poses": [
+    {
+     "k": "rest",
+     "d": "hanging still, iris half closed"
     },
     {
-     "k": "rings",
-     "d": "concentric rings of light"
+     "k": "gaze",
+     "d": "the iris opening wide, red light blazing"
+    },
+    {
+     "k": "reach",
+     "d": "two crane arms reaching forward"
+    },
+    {
+     "k": "stun",
+     "d": "iris jammed half open, arms limp"
+    },
+    {
+     "k": "dark",
+     "d": "disconnected: the lens dark, iris shut, arms hanging, cables cut"
+    }
+   ],
+   "vfx": [
+    {
+     "k": "scan",
+     "d": "a sweeping fan of thin red scanning light"
+    },
+    {
+     "k": "gaze_beam",
+     "d": "a narrow searing violet-red beam"
+    },
+    {
+     "k": "stolen_song",
+     "d": "rings of red sound light, corrupted"
     }
    ]
   }

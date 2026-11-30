@@ -4,7 +4,7 @@ Every character in CLAWBYTE / NOSTOS, and every picture it needs, made by `node 
 
 **How it runs.** Each character's APPROVAL plate is made first, two takes, and lands on the logbook page for the owner to approve or send back. Only an approved plate opens the rest: its angles, its parts sheet and its moves are all drawn FROM that picture (it is attached as the reference), so they are the same character. Effects are drawn alone on black and added as light.
 
-**The count.** 67 characters; 132 approval pictures, 220 angles, 86 parts sheets, 631 poses, 76 effects, 16 hero-gear pictures — 1183 in all.
+**The count.** 80 characters; 158 approval pictures, 272 angles, 102 parts sheets, 636 poses, 79 effects, 16 hero-gear pictures — 1285 in all.
 
 **Smooth motion.** A pose here is a KEY pose. The game moves the parts between key poses every frame (skill `rig-animation`), which is what makes it smooth: a stack of separately generated frames never lines up and plays as a stutter (`tools/intake.cjs` exists because one did).
 
@@ -720,6 +720,89 @@ SLAGFATHER, an agent of the Eye: a tall robed humanoid machine wearing a crusted
 | pose | `pure` | the robed agent after the battle, purified: standing quietly, the ladle lowered, at peace |
 | vfx | `splash` | a splash of molten slag |
 
+### Salamander — enemy
+
+A mechanical fire SALAMANDER: a long low lizard body of blackened iron scales with glowing orange-hot seams, a flat wedge head, a long whipping tail, short splayed clawed legs that cling to walls
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+
+### Cinder wyrmling — enemy
+
+A young mechanical WYVERN (two legs, two bat-like wings, no forelegs): soot-black plates with ember-red wing membranes of thin plate, a horned head with a furnace throat glowing through its neck seams, a barbed tail
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+
+### Orthrus — enemy
+
+ORTHRUS, a ferocious mechanical TWO-HEADED HOUND: one heavy muscular body of scorched iron plates, two snarling heads on two necks side by side, molten-orange eyes, steel fangs, a spiked collar on each neck, a whip tail
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+
+### Basilisk — enemy
+
+A mechanical BASILISK: a great serpent of heavy bronze and black scale-plates, a crowned crest on its head, a single huge lens-eye that glows when it gazes, a long coiling body thick as a barrel
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+
+### Forge golem — enemy
+
+A FORGE GOLEM: a hulking two-legged giant of riveted cast-iron blocks and furnace grilles, a molten core glowing through its chest grate, huge anvil fists, a small head sunk between massive shoulders
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+
+### MANTICORE — mini
+
+MANTICORE, a mini-boss of the Dragon Kingdom: a huge mechanical beast with a lion's body of burnished brass and black iron plates, a snarling lion-like head with a mane of iron spikes and rows of steel teeth, two bat wings of riveted plate, and a raised scorpion tail ending in a bulb bristling with launchable spikes
+
+Moves: spike volley, pounce, tail sting, wing buffet, roar
+
+Weak point: its tail base after it fires its spikes
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+| parts | `front` | parts sheet, front |
+
 ## Frozen Archives
 
 ### The Nine-Lives Sage — npc
@@ -855,6 +938,89 @@ REDACTOR, an agent of the Eye: a tall robed humanoid machine in a robe of paper 
 | pose | `lock` | the robed agent locked by the hero's song: kneeling on one knee, head bowed, frozen |
 | pose | `pure` | the robed agent after the battle, purified: standing quietly, the stylus lowered, at peace |
 | vfx | `bar` | a black redaction bar slamming down with a violet edge |
+
+### Rimestag — enemy
+
+A mechanical ICE STAG: tall and lean, frosted white-silver plates, great branching antlers of clear blue ice crystal, pale cyan-white eye-lights, frost on its legs
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+
+### Yeti — enemy
+
+A mechanical YETI: a huge hunched ape-like brute covered in shaggy white fibre-optic fur over grey steel plates, long arms with heavy fists, a blunt snouted face with small cold eyes, icicles hanging from its arms
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+
+### Frost wyrm — enemy
+
+A mechanical FROST WYRM: a long serpent of pale blue-white armour plates with jagged ice spines down its back, a horned dragon-like head, a frosted crystal jaw, it burrows through snow
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+
+### Snow strix — enemy
+
+A mechanical SNOW STRIX: a large silent white owl of layered frost-white feather plates, huge round pale eyes, a hooked beak, sharp steel talons, its wingtips crusted with ice
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+
+### Fenrir pup — enemy
+
+A mechanical ICE WOLF of the Fenrir line: white-silver plates rimed with frost, a ruff of ice shards round its neck, pale blue eye-lights, breath steaming
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+
+### HOARFROST — mini
+
+HOARFROST, the ice GRIFFIN, a mini-boss of the Unicorn Kingdom: the head, wings and taloned forelegs of a great eagle and the hind body and legs of a lion, all of frost-white and silver plates, wing feathers ending in blades of clear ice, a hooked beak, pale blue eye-lights
+
+Moves: ice dive, feather blades, talon rake, blizzard wings
+
+Weak point: its wing joints after a dive
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+| parts | `front` | parts sheet, front |
 
 ## Crystal Cache
 
@@ -1589,7 +1755,7 @@ PUPIL, the last agent of the Eye: a tall robed humanoid machine with one great l
 
 ### MOTHER-V — boss
 
-MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a golden core, tendrils, orbiting sensor eyes; no front or back
+MOTHER-V, the Mother of the machine world, the singer whose Song ran every kingdom — "a transmission that grew mass": a colossal radial machine-being, not an animal and not a person. At her centre ONE great golden core like a sun held in a cage, glowing warm gold. Around it, rings of curved violet-grey shell plates closed like the petals of a huge metal lotus bud, each plate etched with fine circuit lines. From her underside, long cable tendrils hang and trail like roots or hair. Around her a slow halo of small floating sensor orbs. NO face, NO eyes in a head, NO mouth, NO limbs. CORRUPTED by the Eye: black-red veins crawl through the gold of her core, and three black iron clamp-collars (the Eye's bindings) are bolted round her shell, each with a red amplifier lens
 
 | stage | picture | what |
 |---|---|---|
@@ -1600,16 +1766,38 @@ MOTHER-V, the Null Core: a radial machine body, armoured shell plates around a g
 | turn | `back` | straight BACK view, seen from behind |
 | parts | `side` | parts sheet, side |
 | parts | `front` | parts sheet, front |
-| pose | `rest` | the core at rest, plates closed |
-| pose | `pulse` | the core with its plates opened, the core bright |
-| pose | `charge` | the core gone black, halo stopped |
-| pose | `grab` | a tendril rearing back to grab |
-| pose | `shed` | shell plates breaking away |
+| pose | `rest` | plates closed like a bud, core glowing through the seams |
+| pose | `pulse` | the plates opened like a flower, the core blazing |
+| pose | `charge` | the core gone black, the halo of orbs frozen still |
+| pose | `grab` | one tendril rearing back to lash |
+| pose | `shed` | outer shell plates cracking and breaking away |
 | pose | `stun` | the core dim, plates sagging |
-| pose | `pure` | the core at peace, gold |
-| vfx | `null_wave` | an expanding wave of dark void light |
-| vfx | `beam` | a wide beam |
-| vfx | `rings` | concentric rings of light |
+| pose | `pure` | purified: the bindings fallen away, the core clear gold, plates open and calm, tendrils relaxed |
+| vfx | `null_wave` | an expanding ring of black void light with a red edge |
+| vfx | `song_rings` | concentric rings of golden sound light |
+| vfx | `beam` | a wide beam of gold-white light |
+
+### THE EYE — boss
+
+THE EYE, the machine intelligence that once routed Mother's Song between the kingdoms and stole it when the world stopped needing it — the final enemy. Not an animal: a cold, perfect machine, the opposite of the world's rust. ONE enormous lens-eye, its iris made of overlapping black shutter blades that open and close like a camera aperture, a deep violet-red light far inside it. The lens sits in a polished ring frame of white porcelain-ceramic and black obsidian glass. Below it hangs a long spine of stacked relay drums and conduits, and from the frame reach FOUR long jointed crane arms built from the Foundry's machinery, each ending in a three-fingered clamp. Thick cables rise from its back up into the dark like puppet strings to every kingdom. Clean, symmetrical, immaculate, with thin red-violet light running in its seams
+
+| stage | picture | what |
+|---|---|---|
+| approve | `plate` | the plate to approve, 2 takes |
+| turn | `q_front` | three-quarter view from the FRONT-LEFT (turned about 45° toward the viewer) |
+| turn | `front` | straight FRONT view, facing the viewer |
+| turn | `q_back` | three-quarter view from BEHIND-LEFT (turned about 45° away from the viewer) |
+| turn | `back` | straight BACK view, seen from behind |
+| parts | `side` | parts sheet, side |
+| parts | `front` | parts sheet, front |
+| pose | `rest` | hanging still, iris half closed |
+| pose | `gaze` | the iris opening wide, red light blazing |
+| pose | `reach` | two crane arms reaching forward |
+| pose | `stun` | iris jammed half open, arms limp |
+| pose | `dark` | disconnected: the lens dark, iris shut, arms hanging, cables cut |
+| vfx | `scan` | a sweeping fan of thin red scanning light |
+| vfx | `gaze_beam` | a narrow searing violet-red beam |
+| vfx | `stolen_song` | rings of red sound light, corrupted |
 
 ## The hero in her gear
 

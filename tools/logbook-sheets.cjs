@@ -62,11 +62,19 @@ const B = {
       A('three-stab fury', 'hisses, stinger burning bright', 'stabs three times in a row, the last stab sinking in', 'heaves the stinger free')],
     sp: [['the BURROW', 'rears, pincers high, hisses, then digs in head first and sinks until only the tail tip shows, then bursts up out of the ground claws first'], ['the SAND-SWEEP', 'drags both pincers through the ground and flings sand both ways']],
     hide: 'buried in sand, only the tail and the top of the back showing, the tail tip twitching', end: 'purified' },
-  motherv: { mob: 'core', atk: [A('null wave', 'the halo of sensors stops, the golden core goes black', 'shell plates flare open and a wave bursts outward', 'plates close slowly'),
-      A('tendril grab', 'one tendril rears back high', 'the tendril lashes out and wraps', 'drags back in'),
-      A('beam', 'shell plates part along one side', 'a beam fires from the opened core', 'plates close, core cooling')],
-    sp: [['the SONG', 'all its plates open like petals, the core pulsing in rhythm, tendrils swaying in time'], ['SHEDDING its shell', 'cracks run through its outer plates and they break away one after another']],
-    hide: 'closes every plate into a sealed sphere, tendrils pulled in', end: 'purifiedcore' },
+  motherv: { mob: 'core', atk: [A('null wave', 'the halo of orbs freezes and the golden core goes black', 'her plates flare open and a black ring bursts outward', 'plates close slowly, the core relighting'),
+      A('tendril lash', 'one cable tendril rears back high, curling', 'the tendril lashes out and wraps', 'drags back in'),
+      A('amplifier beam', 'one of the Eye\'s red amplifier lenses on her binding brightens', 'a red beam fires from the amplifier', 'the amplifier dims, smoking'),
+      A('song rings', 'her plates open like a flower, the core humming', 'rings of red sound burst outward from the core one after another', 'plates close')],
+    sp: [['the HIJACKED SONG', 'every plate open, the core pulsing in rhythm, tendrils swaying in time, red rings pouring from her'], ['TOTAL NULL', 'every light in her dies, the core black, the orbs fallen still'], ['SHEDDING a band', 'cracks run through her outer ring of plates and they break away one by one, the core brighter beneath']],
+    hide: 'closes every plate into a sealed sphere, tendrils drawn up, orbs huddled close', end: 'purifiedcore' },
+  theeye: { mob: 'core', atk: [A('the gaze', 'the iris blades spiral open, red light gathering deep in the lens', 'a searing beam fires straight from the lens', 'the iris snaps half shut, the lens glowing hot — exposed'),
+      A('scan', 'the lens turns slowly, a thin red line sweeping', 'the scan locks and a fan of red light floods the floor', 'the lens turns away'),
+      A('crane clamp', 'one crane arm draws back, clamp opening', 'the arm drives down and the clamp snaps shut', 'the arm hauls back up'),
+      A('arm sweep', 'two arms swing out wide to one side', 'they sweep across the floor together', 'they fold back to the frame')],
+    sp: [['THE STOLEN SONG', 'its relay spine glows, cables pulsing, red sound rings pouring down from it as it tries to restart the corruption'], ['THE CONSTRUCTS', 'its iris opens and a small bell, a drone, a copper moth, a crystal and a lens drop from the dark round it on cables']],
+    hide: 'draws up into the dark on its cables, arms folded around the lens like a closing hand', end: 'disconnect' },
+
   orchidscythe: { mob: 'insect6', fly: true, atk: [A('the SNAP', 'sways like a leaf, then goes perfectly still, scythes folded', 'snaps both scythe forelegs out at full reach in an instant', 'scythes extended, elbows bare, frozen in the miss')],
     sp: [['the FLIGHT', 'opens its petal wings, rises, flies, and lands elsewhere already in the snap pose']],
     hide: 'stands among petals swaying exactly like a flower, scythes folded', end: 'purified' },
@@ -273,6 +281,7 @@ const ENDS = {
   yield: ['struck, staggering', 'backing off', 'ears flat, tail down', 'lowering its head', 'bowing low, head to the ground', 'holding the bow', 'raising its head, calm', 'sitting, tamed'],
   broken: ['struck, shuddering', 'cracks running through it', 'pieces breaking off', 'sagging', 'falling', 'hitting the ground', 'breaking apart', 'broken pieces lying still, lights out'],
   down: ['struck, recoiling', 'staggering', 'collapsing', 'rolling onto its side', 'legs twitching', 'still', 'eye-lights fading', 'dark'],
+  disconnect: ['struck in the lens, the iris jamming', 'its arms jerking', 'cables snapping one by one', 'the red light in the lens flickering', 'the iris closing for the last time', 'the lens going dark', 'its arms hanging limp', 'hanging dark and still, disconnected'],
   leave: ['struck, recoiling', 'staggering', 'crouching low, beaten', 'getting up, broken', 'turning away', 'limping off', 'leaving', 'gone from the centre of the frame'],
 };
 
@@ -321,22 +330,23 @@ const head = md.slice(0, md.indexOf('\n## 001'));
 const blocks = md.slice(head.length).split(/\n(?=## \d{3} )/).filter(x => x.trim());
 const roleOf = (b) => { const id = b.match(/## \d+ — ([a-z]+)\./)[1]; return (R.characters.find(c => c.id === id) || {}).role; };
 for (const [f, roles] of [['bosssheets_1_sages', ['boss']], ['bosssheets_2_minibosses', ['mini']], ['bosssheets_3_agents', ['agent']]]) {
-  const mine = blocks.filter(b => roles.includes(roleOf(b)) && !/## \d+ — (manticore|griffin)\./.test(b));   // the mythic kingdoms' own files carry those two
+  const mine = blocks.filter(b => roles.includes(roleOf(b)) && !/## \d+ — (manticore|griffin|motherv|theeye)\./.test(b));   // the mythic kingdoms' own files carry those two
   fs.writeFileSync(path.join(ROOT, 'docs/logbook/web', f + '.md'), head.replace(/: \d+ sheets/, `: ${mine.length} sheets (${f.split('_').slice(2).join(' ')})`) + '\n' + mine.join('\n'));
 }
 fs.writeFileSync(path.join(ROOT, 'docs/logbook/web/bosssheets.json'), JSON.stringify(sheets.map(s => ({ id: s.id, char: s.char, title: s.title, sha: require('crypto').createHash('sha1').update(s.prompt).digest('hex').slice(0, 12) }))));
 // THE TWO MYTHIC KINGDOMS: each creature's approval plate (2 takes), then its sheets drawn FROM the first take
-const KING = { dragon: { title: 'the Dragon Kingdom (the Foundry, ending in FURNACE CHOIR)', ids: ['salamander', 'wyrmling', 'orthrus', 'basilisk', 'golem', 'manticore'] },
+const KING = { finale: { title: 'the finale: MOTHER-V and THE EYE', ids: ['motherv', 'theeye'] }, dragon: { title: 'the Dragon Kingdom (the Foundry, ending in FURNACE CHOIR)', ids: ['salamander', 'wyrmling', 'orthrus', 'basilisk', 'golem', 'manticore'] },
   ice: { title: 'the Unicorn Kingdom (the Frozen Archives, ending in GLACIERE)', ids: ['rimestag', 'yeti', 'frostwyrm', 'strix', 'icewolf', 'griffin'] } };
 for (const [kf, K] of Object.entries(KING)) {
   let km = `# CLAWBYTE — ${K.title}: its beasts\n\n**For the browser agent working the Higgsfield website on the owner's account.** Model **GPT Image 2.6**, the **Unlimited** pack only (never spend credits; stop and tell the owner if one would), quality High and 2K if offered, the aspect ratio given, the number of images given. Paste each prompt exactly.\n\n**References:** a block marked **PLATE** has its references as links (download and upload them). A **SHEET** block's IMAGE 1 is **the first picture you made in that creature's PLATE block** (pick it from your Higgsfield history); its IMAGE 2 is the style link. Work down the list in order. Report at the end how many finished and which failed, with the reason.\n\n---\n`;
   let n = 0;
   for (const id of K.ids) {
     const ch = R.characters.find(x => x.id === id);
-    const plate = `IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. ${HOUSE} ${ch.look}. ${ch.role === 'npc' ? '' : 'It is corrupted by the Eye: purple eye-lights and thin purple light in its seams. '}ANATOMY, exactly: ${ch.anat}. Pose: standing at rest, every foot planted, alert. True side view, profile, facing LEFT. The whole body in frame with a clear margin. Background transparent (or one flat pure green #00FF00), no ground, no shadow. NO outline, NO rim light, NO glow round the body, no effects, no text.`;
-    km += `\n## ${String(++n).padStart(3, '0')} — ${id}.approve.plate — PLATE\n\n- Model: **GPT Image 2.6** · aspect ratio **${ch.plan === 'serpent' || /manticore|griffin/.test(id) ? '21:9' : '16:9'}** · quality High · 2K · **2 images**\n- References, in this order:\n  1. ${RAW + STYLE}\n\nPrompt:\n\n\`\`\`text\n${plate}\n\`\`\`\n`;
+    const plate = `IMAGE 1 shows ONLY the game's art style (painted finish, plate materials, lighting): take nothing of its subject, pose or shape. ${HOUSE} ${ch.look}. ${ch.role === 'npc' || /motherv|theeye/.test(id) ? '' : 'It is corrupted by the Eye: purple eye-lights and thin purple light in its seams. '}ANATOMY, exactly: ${ch.anat}. ${/motherv|theeye/.test(id) ? 'Seen from the front, hanging in the air, the whole of it in frame.' : 'Pose: standing at rest, every foot planted, alert. True side view, profile, facing LEFT.'} The whole body in frame with a clear margin. Background transparent (or one flat pure green #00FF00), no ground, no shadow. NO outline, NO rim light, NO glow round the body, no effects, no text.`;
+    const sref = /motherv|theeye/.test(id) ? 'assets/source/eye/lens.jpg' : STYLE;
+    km += `\n## ${String(++n).padStart(3, '0')} — ${id}.approve.plate — PLATE\n\n- Model: **GPT Image 2.6** · aspect ratio **${ch.aspect || (ch.plan === 'serpent' || /manticore|griffin/.test(id) ? '21:9' : '16:9')}** · quality High · 2K · **2 images**\n- References, in this order:\n  1. ${RAW + sref}\n\nPrompt:\n\n\`\`\`text\n${plate}\n\`\`\`\n`;
     for (const s of sheets.filter(x => x.char === id))
-      km += `\n## ${String(++n).padStart(3, '0')} — ${s.id} — SHEET\n\n- Model: **GPT Image 2.6** · aspect ratio **${s.aspect}** · quality High · 2K · **1 image**\n- References, in this order:\n  1. the FIRST picture of block ${id}.approve.plate (from your Higgsfield history)\n  2. ${RAW + STYLE}\n\nPrompt:\n\n\`\`\`text\n${s.prompt}\n\`\`\`\n`;
+      km += `\n## ${String(++n).padStart(3, '0')} — ${s.id} — SHEET\n\n- Model: **GPT Image 2.6** · aspect ratio **${s.aspect}** · quality High · 2K · **1 image**\n- References, in this order:\n  1. the FIRST picture of block ${id}.approve.plate (from your Higgsfield history)\n  2. ${RAW + (/motherv|theeye/.test(id) ? 'assets/source/eye/lens.jpg' : STYLE)}\n\nPrompt:\n\n\`\`\`text\n${s.prompt}\n\`\`\`\n`;
   }
   fs.writeFileSync(path.join(ROOT, 'docs/logbook/web', `kingdom_${kf}.md`), km);
   console.log(`kingdom_${kf}.md: ${n} blocks`);
