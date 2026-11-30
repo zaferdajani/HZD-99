@@ -3808,16 +3808,28 @@ function liftProbe() {
     G.liftLooks = (G.liftLooks | 0) + 1;
   } catch (e) { LIFT_K = 1; }             // a tainted canvas keeps the old behaviour
 }
+// THE LIFT KEEPS BLACK BLACK IN A LIT ROOM (owner, 2026-11-30, of the spider cave: "color
+// saturation and contrast is horrible !!!!"). A flat floor is the right tool for the frame it
+// was written for — a cave at raw 10, where without it there is nothing — and the wrong one for
+// the half-lit rooms in between, where it was still screening grey 15-25 over every pixel:
+// measured, the darkest 2% of the Meadows, the Foundry, the Conduits, the Nest and the hive sat at
+// 41-50 out of 255, half of that the lift's, and their colour went with it. So the floor now falls
+// off as the SQUARE of how dark the frame is (a dark cave keeps all of it, tests/cavedark.cjs's
+// silhouette floor is unchanged), and the light the setting asks for in between comes from the
+// frame screened over ITSELF: a pixel rises in proportion to its own value, so a dark one gets
+// brighter, black stays black and a colour stays the colour it was. The frame's mean is about
+// where it was; its blacks and its colour are back.
+const LIFT_SELF = 0.9;
 function drawScreenLift() {
   const g0 = BRIGHT_STEPS[brightIdx()];
   if (!g0) return;
   liftProbe();
-  const g = Math.round(g0 * LIFT_K);
-  if (g < 2) return;
+  const K = LIFT_K, g = Math.round(g0 * K * K), a = Math.min(1, (g0 / 46) * K * (1 - K) * LIFT_SELF);
+  if (g < 2 && a < 0.02) return;
   c.save();
   c.globalCompositeOperation = 'screen';
-  c.fillStyle = 'rgb(' + g + ',' + g + ',' + g + ')';
-  c.fillRect(0, 0, 960, 540);
+  if (a >= 0.02) { c.globalAlpha = a; c.drawImage(c.canvas, 0, 0, 960, 540); c.globalAlpha = 1; }
+  if (g >= 2) { c.fillStyle = 'rgb(' + g + ',' + g + ',' + g + ')'; c.fillRect(0, 0, 960, 540); }
   c.restore();
 }
 function gameLock() { return (typeof window !== 'undefined' && window.GAME_LOCK) || null; }

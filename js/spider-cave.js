@@ -31,10 +31,21 @@
 // depths, the middle plane, the old silk, the roof's drapes, the curtains and the far spiders;
 // the code-drawn stand-in draws only until they land. Globals are `hsc`/`HSC_`.
 // ===========================================================================
-const HSC_LIFT = 0.3;
-const HSC_PAL = { sky: ['#05070a', '#0b0f14'], far: '#131920', mid: '#1b222a', solid: '#252c33', dark: '#0c0f12',
-  edge: '#7c8594', spike: '#b7beca', glow: '#7f8999', acc2: '#99a2b1' };
-const HSC_LIGHT = { wash: [70, 82, 106], k: 0.42, from: 0.15 };
+// THE COLOUR IS THE ART'S (owner, 2026-11-30, on a phone: "color saturation and contrast is
+// horrible !!!!"). The cave set was painted a cold, saturated teal over deep blacks; the game had
+// it reaching the screen as a flat purple-grey with lifted blacks, through FIVE stages that each
+// took a little: a grey-violet zone light (wash [70,82,106] at 0.42, multiplied over everything),
+// the procedural backdrop's far-plane grade (80% of the chroma pulled out, a haze laid over it —
+// written for code-drawn skylines, run over a painting), a grey palette for the rock and its
+// crest, a black-and-violet veil drawn over the depths, and the brightness lift screened over
+// the finished frame. Each stage is now the cave's own: the light is the art's teal and gentle,
+// the painting is not graded again (hscPlanePass), the rock is dark teal stone with a pale
+// silk-grey crest, the veil is thin and teal-black, and the lift is cut to a tenth here.
+// tests/grade.cjs measures the frame against floors set from this.
+const HSC_LIFT = 0.1;
+const HSC_PAL = { sky: ['#020708', '#05151a'], far: '#081c20', mid: '#0b2428', solid: '#0d2527', dark: '#030b0c',
+  edge: '#8fc9c1', spike: '#cfe9e4', glow: '#3fb3ab', acc2: '#a6d8d0' };
+const HSC_LIGHT = { wash: [52, 150, 152], k: 0.26, from: 0.15 };
 const HSC_THEME = { rough: 10, lip: 4, skirt: 22, crack: 0.34, edge: 'none', hang: 'frost' };
 const HSC = { base: null, k: -1, art: null, rock: null, rockBase: null, mix: {} };
 function hscSilk(def) { const d = def || G.roomDef; return d && d.zone === 'F' && !(typeof isHero === 'function' && isHero()) ? (d.silk || 0) : 0; }
@@ -52,8 +63,16 @@ function hscPalFor(k) {
 // THE GRADE, set as the room loads (before its tiles are baked)
 function hscApply(def) {
   if (!HSC.base) HSC.base = { pal: PAL_ROBO.F, light: ZONE_LIGHT.F, theme: TERRAIN_THEME.F, fringe: FRINGE_KIND.F };
-  const k = def && def.zone === 'F' ? (def.silk || 0) : 0;
+  const k = hscGradeK(def);
   if (k === HSC.k) return;
+  hscSetK(k);
+}
+// THE GRADE IS THE CAVE'S OR THE HIVE'S, NEVER HALF OF EACH: a palette mixed halfway from the hive's
+// amber to the cave's teal is grey (F4 measured 0.05 saturation where the hive's halls hold 0.2). A
+// room deep in the silk (0.75 and over: FS1-FS3, the widow's hall) wears the cave's; the mouth F4
+// keeps the hive's stone, and only its backdrop and its light turn cold as she walks in (hscBGk).
+function hscGradeK(def) { return def && def.zone === 'F' && (def.silk || 0) >= 0.75 ? 1 : 0; }
+function hscSetK(k) {
   HSC.k = k;
   const M = k > 0 ? hscPalFor(k) : { pal: HSC.base.pal, light: HSC.base.light };
   PAL_ROBO.F = M.pal;
@@ -62,15 +81,41 @@ function hscApply(def) {
   TERRAIN_THEME.F = k >= 0.75 ? HSC_THEME : HSC.base.theme;
   FRINGE_KIND.F = k >= 0.75 ? 'silk' : HSC.base.fringe;
 }
+// THE CAVE'S STONE IS BAKED IN THE CAVE'S OWN CLOTHES. The tile bake runs as steps (game.js
+// tileBakeSteps), and a NEIGHBOUR is baked ahead while she is still in the room before it — so FS1's
+// stone was being laid in F4's half-hive palette, under F4's light. Every step of a bake now runs with
+// its own room's grade, and in the cave without the two lifts the bake gives every other room's
+// terrain (the gamma that raises its darks, the screen of the zone's light over it): there the
+// stone is the dark the painted depths are seen past, not a grey band in front of them.
+const HSC_STONE = { wash: [10, 40, 40] };
+function hscBakeSteps(inner) {
+  return function* (P) {
+    const def = G.roomDef, k = !(typeof isHero === 'function' && isHero()) ? hscGradeK(def) : 0;
+    if (!def || def.zone !== 'F' || !HSC.base) { yield* inner(P); return; }
+    const Pk = k > 0 ? hscPalFor(k).pal : HSC.base.pal;
+    const it = inner(P && P === PAL.F ? Pk : P);
+    for (;;) {
+      const k0 = HSC.k, g0 = TERRAIN_GAMMA, L0 = ZONE_LIGHT.F;
+      hscSetK(k);
+      if (k >= 0.75) { TERRAIN_GAMMA = 1; ZONE_LIGHT.F = Object.assign({}, ZONE_LIGHT.F, HSC_STONE); }
+      let r;
+      try { r = it.next(); } finally { ZONE_LIGHT.F = L0; hscSetK(k0); ZONE_LIGHT.F = L0; TERRAIN_GAMMA = g0; }
+      if (r.done) return r.value;
+      yield r.value;
+    }
+  };
+}
 // the cave's rock: the zone's slab, its amber taken out and graded cold and dark
 function hscRockOf(base) {
   if (HSC.rock && HSC.rockBase === base) return HSC.rock;
   const cv = document.createElement('canvas'); cv.width = base.width; cv.height = base.height;
   const x = cv.getContext('2d');
   x.drawImage(base, 0, 0);
+  // (the hive's amber taken out, then the stone stained the cave's own dark teal — not grey, and
+  // darker than the painted depths behind it so she and the spiders stand on it, in front of them)
   x.globalCompositeOperation = 'saturation'; x.fillStyle = '#808080'; x.fillRect(0, 0, cv.width, cv.height);
-  x.globalCompositeOperation = 'multiply'; x.fillStyle = '#76839a'; x.fillRect(0, 0, cv.width, cv.height);
-  x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(6,8,12,0.22)'; x.fillRect(0, 0, cv.width, cv.height);
+  x.globalCompositeOperation = 'multiply'; x.fillStyle = '#367a77'; x.fillRect(0, 0, cv.width, cv.height);
+  x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(0,5,6,0.32)'; x.fillRect(0, 0, cv.width, cv.height);
   // old silk matted into the rock's hollows: faint pale smears, wrapped on both axes so the slab joins itself
   const W = cv.width, H = cv.height, R = webRand(911);
   x.strokeStyle = 'rgba(190,198,212,0.07)'; x.lineWidth = 0.7;
@@ -377,6 +422,7 @@ function hscFarFrames() {
 // faint): head down sliding down its line, head up climbing it, upside down under a strand walking
 // it; the code-drawn frames until then
 const HSC_FAR_F = 'grayscale(0.75) brightness(0.5) contrast(0.9) blur(0.8px)';
+const HSC_ART_F = 'saturate(1.3) contrast(1.2) brightness(1.32)';
 function hscFarSpider(x, F, P, t, i) {
   const a = Math.min(0.8, 0.42 + F.par * 3);
   const art = P.hang ? hscTinted(P.mv < 0 ? 'sp_climb' : 'sp_hang', HSC_FAR_F) : hscTinted(i % 2 ? 'sp_crawl' : 'sp_cluster2', HSC_FAR_F);
@@ -422,13 +468,15 @@ function hscFarSpider(x, F, P, t, i) {
 // the nearer spiders, the drapes along the roof; then mist and the dark at the top. Without the
 // plates, the code-drawn stand-in (hscDrawBGCode).
 function hscDrawBG(P, px, py, horizon, k) {
-  const dep = hscImg('depths'), mid = hscImg('mid');
+  // (the painted planes, at their own colour: a copy baked once a touch richer, since a phone screen
+  // in daylight takes some back — never greyer than the painting)
+  const dep = hscImg('depths') && hscTinted('depths', HSC_ART_F), mid = hscImg('mid') && hscTinted('mid', HSC_ART_F);
   if (!dep || !mid) return hscDrawBGCode(P, px, py, horizon, k);
   const t = typeof simNow === 'function' ? simNow() : performance.now() / 1000;
   c.save();
   c.fillStyle = '#000'; c.globalAlpha = k; c.fillRect(0, 0, 960, 540);
   // the depths: the whole frame and a little over, a mirrored band so its slow drift never runs out
-  hscBand(dep, 0.025, px, -20 - py * 0.01, 600, 0.8 * k);
+  hscBand(dep, 0.025, px, -20 - py * 0.01, 600, k);
   // the far spiders, in the dark behind the silk
   for (let i = 0; i < HSC_FAR.length; i++) {
     const F = HSC_FAR[i]; if (F.par > 0.1) continue;
@@ -436,10 +484,10 @@ function hscDrawBG(P, px, py, horizon, k) {
   }
   c.globalAlpha = 1;
   hscSilkFar(px, k * 0.7);
-  // the cold, dark air between
-  c.fillStyle = 'rgba(2,3,5,' + (0.35 * k).toFixed(3) + ')'; c.fillRect(0, 0, 960, 540);
+  // the cold, dark air between: thin, and teal-black (a black-violet veil here was half of the grey)
+  c.fillStyle = 'rgba(0,6,8,' + (0.16 * k).toFixed(3) + ')'; c.fillRect(0, 0, 960, 540);
   // the middle plane: rock, teeth and the webs slung between them (its top and bottom fall away)
-  hscBand(mid, 0.12, px + 300, 20 - py * 0.04, 470, 0.9 * k);
+  hscBand(mid, 0.12, px + 300, 20 - py * 0.04, 470, k);
   for (let i = 0; i < HSC_FAR.length; i++) {
     const F = HSC_FAR[i]; if (F.par <= 0.1) continue;
     c.globalAlpha = k; hscFarSpider(c, F, hscFarAt(F, t, px), t, i);
@@ -449,16 +497,16 @@ function hscDrawBG(P, px, py, horizon, k) {
   if (dr) hscBand(dr, 0.2, px, -30 - py * 0.06, 230, 0.26 * k);
   // mist on the floor, the dust in the air, and the dark pressing down from the roof
   const mist = c.createLinearGradient(0, horizon - 60, 0, 540);
-  mist.addColorStop(0, 'rgba(40,50,62,0)'); mist.addColorStop(1, 'rgba(40,50,62,' + (0.2 * k).toFixed(3) + ')');
+  mist.addColorStop(0, 'rgba(30,86,88,0)'); mist.addColorStop(1, 'rgba(30,86,88,' + (0.16 * k).toFixed(3) + ')');
   c.fillStyle = mist; c.fillRect(0, horizon - 60, 960, 540 - horizon + 60);
   for (let i = 0; i < 16; i++) {
     const mx = ((i * 113 - px * 0.1 + Math.sin(t * 0.3 + i) * 20) % 1000 + 1000) % 1000, my = ((i * 71 + t * 9) % 560) - 10;
-    c.globalAlpha = 0.12 * k; c.fillStyle = '#aab3c2'; c.fillRect(mx, 540 - my, 1.5, 1.5);
+    c.globalAlpha = 0.12 * k; c.fillStyle = '#a9d2cc'; c.fillRect(mx, 540 - my, 1.5, 1.5);
   }
   c.globalAlpha = 1;
-  const top = c.createLinearGradient(0, 0, 0, 200);
-  top.addColorStop(0, 'rgba(0,0,0,' + (0.6 * k).toFixed(3) + ')'); top.addColorStop(1, 'rgba(0,0,0,0)');
-  c.fillStyle = top; c.fillRect(0, 0, 960, 200);
+  const top = c.createLinearGradient(0, 0, 0, 230);
+  top.addColorStop(0, 'rgba(0,0,0,' + (0.66 * k).toFixed(3) + ')'); top.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = top; c.fillRect(0, 0, 960, 230);
   c.restore();
 }
 function hscDrawBGCode(P, px, py, horizon, k) {
@@ -566,6 +614,7 @@ function hscDrawFG(cx) {
   HSC.base = { pal: PAL_ROBO.F, light: ZONE_LIGHT.F, theme: TERRAIN_THEME.F, fringe: FRINGE_KIND.F };
   const lr = loadRoom;
   loadRoom = function (id) { try { hscApply(ROOMS[id]); } catch (e) {} return lr.apply(this, arguments); };
+  if (typeof tileBakeSteps === 'function' && typeof TERRAIN_GAMMA !== 'undefined') tileBakeSteps = hscBakeSteps(tileBakeSteps);
   const rt = rockTex;
   rockTex = function (zone) {
     const r = rt.apply(this, arguments);
@@ -579,6 +628,32 @@ function hscDrawFG(cx) {
     if (k < 1) bg.apply(this, arguments);
     return hscDrawBG(P, px, py, horizon, k);
   };
+  // THE PAINTING IS NOT GRADED AGAIN: the far-plane pass (game.js bgPlanePass: desaturate, sit down,
+  // haze, mottle) was written for the code-drawn skylines and takes 80% of a painting's colour. In
+  // the cave its strength falls off by how much of the painted cave is showing (F4's mouth keeps
+  // the hive's pass where the hive still shows).
+  if (typeof bgPlanePass === 'function' && typeof BG_DESAT !== 'undefined') {
+    const bp = bgPlanePass;
+    bgPlanePass = function () {
+      const k = G.roomDef && hscImg('depths') ? hscBGk(G.roomDef) : 0;
+      if (!(k > 0)) return bp.apply(this, arguments);
+      if (k >= 0.999) return;
+      const keep = [BG_DESAT, BG_SIT, BG_HAZE];
+      BG_DESAT *= 1 - k; BG_SIT *= 1 - k; BG_HAZE *= 1 - k;
+      try { return bp.apply(this, arguments); } finally { [BG_DESAT, BG_SIT, BG_HAZE] = keep; }
+    };
+  }
+  // THE MOUTH'S LIGHT TURNS COLD AS SHE WALKS IN: F4's light is mixed by how much of the cave is in view
+  if (typeof lightPass === 'function') {
+    const lp = lightPass;
+    lightPass = function () {
+      const def = G.roomDef;
+      if (!def || def.zone !== 'F' || hscGradeK(def) || !hscSilk(def) || !HSC.base) return lp.apply(this, arguments);
+      const m = Math.round(hscBGk(def) * 10) / 10, L0 = ZONE_LIGHT.F;
+      ZONE_LIGHT.F = m > 0 ? hscPalFor(m).light : HSC.base.light;
+      try { return lp.apply(this, arguments); } finally { ZONE_LIGHT.F = L0; }
+    };
+  }
   const dg = drawGlimpse;
   drawGlimpse = function (cx) { try { hscRoofSilk(cx); } catch (e) {} return dg.apply(this, arguments); };
   // THE DARK: in the cave the black floor the brightness setting lifts to is cut to HSC_LIFT of itself

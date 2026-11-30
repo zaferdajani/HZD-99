@@ -32,6 +32,9 @@
 //      their threads, along the far strands), the webs draw without an error (threads, the cut
 //      strand's curl, a floor sheet, the orb), the roof's silk and the foreground curtains draw
 //   J  her own body walks F4 -> FS1 -> FS2 -> FS3 -> F5, cutting what is strung across the way
+//   L  A SPIDER, NOT AN ANT (owner, 2026-11-30: "Widow looks like an ant !!!!"): each kind's body is a small
+//      front body joined with no waist to a bigger abdomen, eight legs all from the front body with the
+//      knees standing over it, the stance wide fore and aft, the walk an alternating tetrapod
 //   K  no page errors
 //
 //   node tests/spider-cave.cjs        (the repo served on :8220, or TEST_PORT)
@@ -312,6 +315,44 @@ const SETUP = `
     return out;
   }, CAVE);
   check('J  her own body walks F4 -> FS1 -> FS2 -> FS3 -> F5, cutting what is strung across the way', J.F4.to === 'FS1' && J.FS1.to === 'FS2' && J.FS2.to === 'FS3' && J.FS3.to === 'F5', J);
+
+  // ---- L: a spider, not an ant ----
+  const L = await page.evaluate(() => {
+    const out = {};
+    const rAt = (rx, ry, th) => rx * ry / Math.hypot(ry * Math.cos(th), rx * Math.sin(th));
+    for (const k of ['dangler', 'spiderling', 'jumper', 'trapdoor', 'orbweaver', 'huntsman']) {
+      T_stage(); T_her(30 * TILE); T_count();
+      const e = T_spawn(k, 14 * TILE);
+      if (k === 'dangler') { e.threaded = false; e.y = T_floor(14 * TILE) - e.h; }
+      if (k === 'orbweaver' && e.inWeb) { hspOrbLeave(e, false); e.inWeb = false; e.y = T_floor(e.x + e.w / 2) - e.h; }
+      if (k === 'huntsman') { e.inv = 0; e.flip = 1; e.groundMode = 1; e.y = T_floor(e.x + e.w / 2) - e.h; }
+      if (k === 'trapdoor') { humSet(e, 'out', 9); e.y = T_floor(e.x + e.w / 2) - e.h; }
+      e.on = true; if (k !== 'trapdoor') humSet(e, 'roam');
+      const p = HUM_POSE[k](e), [cx, cy] = p.ceph, [crx, cry] = p.cephR, [ax, ay] = p.abd, [arx, ary] = p.abdR;
+      const th = Math.atan2(cy - ay, cx - ax), d = Math.hypot(cx - ax, cy - ay);
+      const gap = d - rAt(crx, cry, th) - rAt(arx, ary, th);
+      const hipsOn = p.legs.filter(L => ((L.hip[0] - cx) / (crx * 1.15)) ** 2 + ((L.hip[1] - cy) / (cry * 1.6)) ** 2 <= 1).length;
+      const kneesUp = p.legs.filter(L => L.knee[1] < cy - cry).length;
+      const fx = p.legs.map(L => (L.foot[0] - cx) * p.f), front = Math.max(...fx), rear = Math.min(...fx);
+      const cephFront = crx, abdRear = (ax - cx) * p.f - arx;
+      // the gait: whatever feet are off the ground at once are all of one tetrapod (L1 R2 L3 R4 | R1 L2 R3 L4)
+      let mixed = 0, lifts = 0;
+      for (let q = 0; q < 24; q++) {
+        e.walkD = q / 24 * 2 * HSP_BODY[k].stride * (e.h / HSP_BODY[k].u);
+        const pp = HUM_POSE[k](e), up = pp.legs.filter(L2 => T_floor(L2.foot[0]) - L2.foot[1] > 0.6);
+        if (up.length) lifts++;
+        const grp = new Set(up.map(L2 => ((L2.j + (L2.near ? 0 : 1)) % 2)));
+        if (grp.size > 1) mixed++;
+      }
+      out[k] = { abdK: +(arx * ary / (crx * cry)).toFixed(2), gap: +gap.toFixed(1), legs: p.legs.length, hipsOn, kneesUp, front: +(front - cephFront).toFixed(1), rear: +(abdRear - rear).toFixed(1), lifts, mixed };
+    }
+    return out;
+  });
+  const LK = Object.keys(L);
+  check('L  A SPIDER, NOT AN ANT ("Widow looks like an ant !!!!"): a small front body and a bigger abdomen (1.3x or more), joined with no waist between', LK.every(k => L[k].abdK >= 1.3 && L[k].gap <= 0), L);
+  check('   ...EIGHT legs, all from the front body, the knees standing over it (six or more above its top)', LK.every(k => L[k].legs === 8 && L[k].hipsOn === 8 && L[k].kneesUp >= 6), Object.fromEntries(LK.map(k => [k, [L[k].legs, L[k].hipsOn, L[k].kneesUp]])));
+  check('   ...the stance wide: feet out in front of the head and behind the abdomen', LK.every(k => L[k].front > 0 && L[k].rear > 0), Object.fromEntries(LK.map(k => [k, [L[k].front, L[k].rear]])));
+  check('   ...and they walk an alternating tetrapod: the feet off the ground at once are always one set (L1 R2 L3 R4, or R1 L2 R3 L4)', LK.every(k => L[k].lifts >= 12 && L[k].mixed === 0), Object.fromEntries(LK.map(k => [k, [L[k].lifts, L[k].mixed]])));
 
   check('K  no page errors', errs.length === 0, errs.slice(0, 3));
   await browser.close();
