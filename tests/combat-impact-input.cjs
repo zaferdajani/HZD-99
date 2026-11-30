@@ -20,12 +20,15 @@ const {chromium}=require('playwright');
  });
  await p.keyboard.press('KeyX');await p.waitForTimeout(350);
  const normal=await p.evaluate(()=>({events:COMBAT_LOG.slice(),sounds:__sounds.slice(),enemyVx:__target.vx}));
- assert.ok(normal.events.some(e=>e.move==='slash'&&e.lost===12),'tap lands normal claw');assert.ok(normal.enemyVx>0,'normal hit knocks enemy away');
+ // (owner, 2026-11-27, "the sword is weak": js/weapons.js WEAPON_ATK.claws 1.6 — a claw blow is 19,
+ // was 12, and the charged burst 61, was 38; tests/combat-impact-contract.cjs holds the same values.
+ // A crawler in zone A has no armour, so what lands is the whole blow.)
+ assert.ok(normal.events.some(e=>e.move==='slash'&&e.lost===19),'tap lands normal claw');assert.ok(normal.enemyVx>0,'normal hit knocks enemy away');
  await p.evaluate(()=>{__stage();__sounds=[];});
  await p.keyboard.down('KeyX');await p.waitForTimeout(950);
  const charge=await p.evaluate(()=>player.chargeT);await p.keyboard.up('KeyX');await p.waitForTimeout(350);
  const special=await p.evaluate(()=>({events:COMBAT_LOG.slice(),sounds:__sounds.slice(),enemyVx:__target.vx,build:BUILD_ID}));
- assert.ok(charge>=.6,'held real input reaches charge threshold');assert.ok(special.events.some(e=>e.move==='burst'&&e.lost===38),'release lands charged damage');
+ assert.ok(charge>=.6,'held real input reaches charge threshold');assert.ok(special.events.some(e=>e.move==='burst'&&e.lost===61),'release lands charged damage');
  assert.ok(special.sounds.includes('chargedHit')&&special.sounds.includes('bosshit'),'release and heavy contact audio both fire');
  await p.waitForTimeout(900);const expired=await p.evaluate(()=>parts.filter(x=>x.metal).length);assert.equal(expired,0);assert.deepEqual(errors,[]);
  fs.mkdirSync('docs/combat/impact-2026-10-16/input',{recursive:true});fs.writeFileSync('docs/combat/impact-2026-10-16/input/result.json',JSON.stringify({scope:'staged real-keyboard combat, normal game loop',normal,charge,special,expired,errors},null,2)+'\n');
