@@ -33,13 +33,13 @@ const T = {
   mid: ' The MIDDLE PARALLAX layer of a side-scrolling level: large silhouetted structures and forms standing between the distance and the playfield, with open gaps between them so the far layer shows through. Background TRANSPARENT (or one flat pure green #00FF00), edge to edge. Their bases run off the bottom edge. No characters, no text. ' + COLOUR,
   body: ' A SEAMLESS TILEABLE square texture of the GROUND MATERIAL itself, seen flat-on, filling the whole frame edge to edge, tiling perfectly on all four edges; even soft light from the top-left; no horizon, no perspective, no objects standing on it, no grid, no tiles, no straight lines, no text. ' + COLOUR,
   wall: ' A SEAMLESS TILEABLE square texture of the cave WALL and ROOF mass of this place, seen flat-on, filling the frame edge to edge and tiling perfectly on all four edges; darker than the ground; no straight lines, no bricks unless named, no text. ' + COLOUR,
-  fringe: ' A long horizontal STRIP that crowns the top edge of the ground: its bottom edge is a solid, ragged band that sits ON the ground (it will be laid along a rolling surface), its top edge breaks up into the growth named. It tiles seamlessly left to right. Seen side-on. Background TRANSPARENT (or one flat pure green #00FF00). No straight edges anywhere, no text. ' + COLOUR,
-  ledge: ' THREE separate walkable LEDGE OBJECTS side by side (small, medium, large), seen side-on, each a solid thing with a flat-enough top a small robot can stand on and an organic underside that reads as part of this world — never a floating plank or a rectangle. Background TRANSPARENT (or one flat pure green #00FF00), wide gaps between them. No text. ' + COLOUR,
+  fringe: ' A long horizontal STRIP that crowns the top edge of the ground, about 8 times as wide as tall: its lower TWO THIRDS are roots, soil and the material itself, dense and opaque, which the game sinks below the ground line; its upper third breaks up into the growth named. It tiles seamlessly left to right. Seen side-on. Background TRANSPARENT (or one flat pure green #00FF00). No straight edges anywhere, no text. ' + COLOUR,
+  ledge: ' THREE separate walkable LEDGE OBJECTS stacked one above the other with wide gaps — SMALL about 4 times as wide as tall, MEDIUM about 6 times as wide as tall, LARGE about 10 times as wide as tall — seen side-on, each a solid slab whose walkable top runs flush along its top edge, with a body under it (an organic underside that reads as part of this world; the game grows its own stem down to the ground) — never a floating plank or a rectangle. Background TRANSPARENT (or one flat pure green #00FF00). No text. ' + COLOUR,
   passage: ' A PASSAGE OBJECT a small robot cat walks into, seen side-on, standing on the ground (its base runs off the bottom edge), the opening dark and deep so it reads as leading somewhere new. Background TRANSPARENT (or one flat pure green #00FF00). No door frame of light, no neon, no glow round its outline, no text. ' + COLOUR,
   props: ' A SHEET of SIX separate set-dressing PROPS of this place, side-on, laid out 3 across and 2 down with wide gaps, each standing on its own base. Background TRANSPARENT (or one flat pure green #00FF00). No characters, no text. ' + COLOUR,
   fx: ' ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, one continuous LOOPING effect, the same size and place in every cell. Pure flat black background #000000 edge to edge. Premium hand-painted game VFX: soft, luminous where named, natural motion. No characters, no ground, no text, no numbers, no grid lines, no borders.',
 };
-const RATIO = { concept: '16:9', far: '21:9', mid: '21:9', body: '1:1', wall: '1:1', fringe: '21:9', ledge: '16:9', passage: '1:1', props: '16:9', fx: '16:9' };
+const RATIO = { concept: '16:9', far: '21:9', mid: '21:9', body: '1:1', wall: '1:1', fringe: '21:9', ledge: '9:16', passage: '1:1', props: '16:9', fx: '16:9' };
 const REF = { concept: REF_PAINT, far: REF_PAINT, mid: REF_PAINT, body: REF_GROUND, wall: REF_GROUND, fringe: REF_GROUND, ledge: REF_GROUND, passage: REF_PAINT, props: REF_PAINT, fx: REF_FX };
 const LEADK = { concept: 'concept', far: 'concept', mid: 'concept', body: 'ground', wall: 'ground', fringe: 'ground', ledge: 'ground', passage: 'concept', props: 'concept', fx: 'fx' };
 
@@ -237,6 +237,7 @@ const K = [
     ['body', 'ground_body', 'dark grey rock with small rose crystal grains and veins', 'assets/world/X/ground_body.webp'],
     ['fringe', 'ground_fringe', 'small rose and violet crystal clusters growing along the top of rock', 'assets/world/X/fringe.webp'],
     ['wall', 'wall_body', 'dark rock with glowing crystal veins', 'assets/world/X/wall_body.webp'],
+    ['ledge', 'ledges', 'a slab of crystal-veined rock, a timber mine shelf on a rock, a cluster of flat-topped crystals', 'assets/world/X/ledge_*.webp'],
     ['passage', 'pass_crack', 'a tall jagged CRACK through a crystal-veined rock wall, rose light glowing from deep inside', 'assets/world/X/pass_crack.webp'],
     ['props', 'props', 'a mine cart, a lamp on a timber post, a crystal cluster, a cutting wheel, a pickaxe in rock, a crate of cut gems', 'assets/world/X/props.webp'],
     ['fx', 'fx_glints', 'small sharp rose and violet glints flashing on and off', 'assets/world/X/fx_glints.webp'],
@@ -323,6 +324,7 @@ const K = [
     ['body', 'ground_body', 'violet flesh-like growth over metal plating, veins, small polyps', 'assets/world/E/ground_body.webp'],
     ['fringe', 'ground_fringe', 'small violet tendrils, polyps and glowing nodules along the top', 'assets/world/E/fringe.webp'],
     ['wall', 'wall_body', 'ribbed machinery under violet growth and veins', 'assets/world/E/wall_body.webp'],
+    ['ledge', 'ledges', 'a shelf of violet growth over a machine plate, a fungal bracket of flesh-machine, a ribbed bone-like ledge', 'assets/world/E/ledge_*.webp'],
     ['passage', 'pass_membrane', 'a round MEMBRANE of violet growth stretched over an opening, veined, about to peel open, darkness behind', 'assets/world/E/pass_membrane.webp'],
     ['fx', 'fx_spores', 'violet spores drifting and glowing faintly', 'assets/world/E/fx_spores.webp'],
     ['fx', 'fx_pulse', 'a vein of violet light pulsing with a heartbeat rhythm', 'assets/world/E/fx_pulse.webp'],

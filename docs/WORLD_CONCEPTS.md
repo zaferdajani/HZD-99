@@ -153,7 +153,7 @@ A hidden seam of crystal at the far end of the conduits: geodes, mine shafts and
 
 **Weather and life:** crystal glints, refracted light caustics, dust motes, falling crystal shards.
 
-**Pictures:** 11 blocks, `docs/logbook/web/world_crystal.md`.
+**Pictures:** 12 blocks, `docs/logbook/web/world_crystal.md`.
 
 ---
 
@@ -213,7 +213,7 @@ Where the signal comes from: violet flesh grown over machinery, nerve-cables, me
 
 **Weather and life:** spores, pulsing veins, signal static, drifting violet motes, a heartbeat of light.
 
-**Pictures:** 10 blocks, `docs/logbook/web/world_nest.md`.
+**Pictures:** 11 blocks, `docs/logbook/web/world_nest.md`.
 
 ---
 

@@ -183,7 +183,7 @@ IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chun
 Prompt:
 
 ```text
-IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chunky readable forms, soft painted light): copy its finish, take NOTHING of its subject. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. Wet green moss, algae and small ferns with water beads, along stone. A long horizontal STRIP that crowns the top edge of the ground: its bottom edge is a solid, ragged band that sits ON the ground (it will be laid along a rolling surface), its top edge breaks up into the growth named. It tiles seamlessly left to right. Seen side-on. Background TRANSPARENT (or one flat pure green #00FF00). No straight edges anywhere, no text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
+IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chunky readable forms, soft painted light): copy its finish, take NOTHING of its subject. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. Wet green moss, algae and small ferns with water beads, along stone. A long horizontal STRIP that crowns the top edge of the ground, about 8 times as wide as tall: its lower TWO THIRDS are roots, soil and the material itself, dense and opaque, which the game sinks below the ground line; its upper third breaks up into the growth named. It tiles seamlessly left to right. Seen side-on. Background TRANSPARENT (or one flat pure green #00FF00). No straight edges anywhere, no text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
 ```
 
 ## 014 — world.conduits.swamp_fringe
@@ -197,7 +197,7 @@ IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chun
 Prompt:
 
 ```text
-IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chunky readable forms, soft painted light): copy its finish, take NOTHING of its subject. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. Reeds, cattails and drooping swamp grass with roots of thin cable. A long horizontal STRIP that crowns the top edge of the ground: its bottom edge is a solid, ragged band that sits ON the ground (it will be laid along a rolling surface), its top edge breaks up into the growth named. It tiles seamlessly left to right. Seen side-on. Background TRANSPARENT (or one flat pure green #00FF00). No straight edges anywhere, no text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
+IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chunky readable forms, soft painted light): copy its finish, take NOTHING of its subject. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. Reeds, cattails and drooping swamp grass with roots of thin cable. A long horizontal STRIP that crowns the top edge of the ground, about 8 times as wide as tall: its lower TWO THIRDS are roots, soil and the material itself, dense and opaque, which the game sinks below the ground line; its upper third breaks up into the growth named. It tiles seamlessly left to right. Seen side-on. Background TRANSPARENT (or one flat pure green #00FF00). No straight edges anywhere, no text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
 ```
 
 ## 015 — world.conduits.wall_body
@@ -218,14 +218,14 @@ IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chun
 
 *ledge — lands in `assets/world/B/ledge_*.webp`*
 
-- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **2 images**
+- Model: **GPT Image 2.6** · aspect ratio **9:16** · quality High · 2K · **2 images**
 - References, in this order:
   1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/backgrounds/rock_a.jpg
 
 Prompt:
 
 ```text
-IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chunky readable forms, soft painted light): copy its finish, take NOTHING of its subject. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. Mossy stone outcrops, a rusted pipe stub with a valve, a root of a mangrove pipe. THREE separate walkable LEDGE OBJECTS side by side (small, medium, large), seen side-on, each a solid thing with a flat-enough top a small robot can stand on and an organic underside that reads as part of this world — never a floating plank or a rectangle. Background TRANSPARENT (or one flat pure green #00FF00), wide gaps between them. No text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
+IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chunky readable forms, soft painted light): copy its finish, take NOTHING of its subject. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. Mossy stone outcrops, a rusted pipe stub with a valve, a root of a mangrove pipe. THREE separate walkable LEDGE OBJECTS stacked one above the other with wide gaps — SMALL about 4 times as wide as tall, MEDIUM about 6 times as wide as tall, LARGE about 10 times as wide as tall — seen side-on, each a solid slab whose walkable top runs flush along its top edge, with a body under it (an organic underside that reads as part of this world; the game grows its own stem down to the ground) — never a floating plank or a rectangle. Background TRANSPARENT (or one flat pure green #00FF00). No text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
 ```
 
 ## 017 — world.conduits.pass_grate

@@ -1,4 +1,4 @@
-# CLAWBYTE — the world: The Virus Nest (10 blocks)
+# CLAWBYTE — the world: The Virus Nest (11 blocks)
 
 **For the browser agent working the Higgsfield website on the owner's account.** Model **GPT Image 2.6**, the **Unlimited** pack only (never spend credits; stop and tell the owner if one would), quality High and 2K, the aspect ratio given, **2 images** each. Attach the reference, paste the prompt exactly. If an aspect ratio is not offered, take the nearest one. Report at the end how many finished and which failed, with the reason.
 
@@ -85,7 +85,7 @@ IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chun
 Prompt:
 
 ```text
-IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chunky readable forms, soft painted light): copy its finish, take NOTHING of its subject. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. Small violet tendrils, polyps and glowing nodules along the top. A long horizontal STRIP that crowns the top edge of the ground: its bottom edge is a solid, ragged band that sits ON the ground (it will be laid along a rolling surface), its top edge breaks up into the growth named. It tiles seamlessly left to right. Seen side-on. Background TRANSPARENT (or one flat pure green #00FF00). No straight edges anywhere, no text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
+IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chunky readable forms, soft painted light): copy its finish, take NOTHING of its subject. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. Small violet tendrils, polyps and glowing nodules along the top. A long horizontal STRIP that crowns the top edge of the ground, about 8 times as wide as tall: its lower TWO THIRDS are roots, soil and the material itself, dense and opaque, which the game sinks below the ground line; its upper third breaks up into the growth named. It tiles seamlessly left to right. Seen side-on. Background TRANSPARENT (or one flat pure green #00FF00). No straight edges anywhere, no text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
 ```
 
 ## 007 — world.nest.wall_body
@@ -102,7 +102,21 @@ Prompt:
 IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chunky readable forms, soft painted light): copy its finish, take NOTHING of its subject. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. Ribbed machinery under violet growth and veins. A SEAMLESS TILEABLE square texture of the cave WALL and ROOF mass of this place, seen flat-on, filling the frame edge to edge and tiling perfectly on all four edges; darker than the ground; no straight lines, no bricks unless named, no text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
 ```
 
-## 008 — world.nest.pass_membrane
+## 008 — world.nest.ledges
+
+*ledge — lands in `assets/world/E/ledge_*.webp`*
+
+- Model: **GPT Image 2.6** · aspect ratio **9:16** · quality High · 2K · **2 images**
+- References, in this order:
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/backgrounds/rock_a.jpg
+
+Prompt:
+
+```text
+IMAGE 1 shows ONLY this game's painted ground style (hand-painted material, chunky readable forms, soft painted light): copy its finish, take NOTHING of its subject. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. A shelf of violet growth over a machine plate, a fungal bracket of flesh-machine, a ribbed bone-like ledge. THREE separate walkable LEDGE OBJECTS stacked one above the other with wide gaps — SMALL about 4 times as wide as tall, MEDIUM about 6 times as wide as tall, LARGE about 10 times as wide as tall — seen side-on, each a solid slab whose walkable top runs flush along its top edge, with a body under it (an organic underside that reads as part of this world; the game grows its own stem down to the ground) — never a floating plank or a rectangle. Background TRANSPARENT (or one flat pure green #00FF00). No text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
+```
+
+## 009 — world.nest.pass_membrane
 
 *passage — lands in `assets/world/E/pass_membrane.webp`*
 
@@ -116,7 +130,7 @@ Prompt:
 IMAGE 1 shows ONLY this game's painting style (hand-painted 2D game art, painterly texture, atmospheric depth): copy its finish and level of detail, take NOTHING of its subject or layout. Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. A round MEMBRANE of violet growth stretched over an opening, veined, about to peel open, darkness behind. A PASSAGE OBJECT a small robot cat walks into, seen side-on, standing on the ground (its base runs off the bottom edge), the opening dark and deep so it reads as leading somewhere new. Background TRANSPARENT (or one flat pure green #00FF00). No door frame of light, no neon, no glow round its outline, no text. Rich saturated colour and real contrast with deep true blacks in the shadows — NOT washed grey, NOT flat fog, NOT desaturated.
 ```
 
-## 009 — world.nest.fx_spores
+## 010 — world.nest.fx_spores
 
 *fx — lands in `assets/world/E/fx_spores.webp`*
 
@@ -130,7 +144,7 @@ Prompt:
 IMAGE 1 is this game's own effect sheet: copy ONLY its finish — painted self-luminous energy, crisp tapered shapes, a few fine motes on pure black. Take NOTHING of its shapes, layout or colours (use the colours named below). Game art for CLAWBYTE, a 2D side-scrolling metroidvania about a small robot cat in a world of machines: everything built, grown or ruined is MACHINE — plates, pipes, cables, rivets, gears — overgrown by its kingdom's own nature. Violet spores drifting and glowing faintly. ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, one continuous LOOPING effect, the same size and place in every cell. Pure flat black background #000000 edge to edge. Premium hand-painted game VFX: soft, luminous where named, natural motion. No characters, no ground, no text, no numbers, no grid lines, no borders.
 ```
 
-## 010 — world.nest.fx_pulse
+## 011 — world.nest.fx_pulse
 
 *fx — lands in `assets/world/E/fx_pulse.webp`*
 
