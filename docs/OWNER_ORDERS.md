@@ -423,3 +423,14 @@ the proof (~38). Higgsfield held 0.12 credits that day, so nothing is in the gam
 - **His first look at it:** *"Widow looks like an ant !!!! And color saturation and contrast is
   horrible !!!!"* — ledger: the character row (15×) and the art row (7×, its own colour). The spiders'
   parts sheets are batched for the browser agent (docs/logbook/web/spiderparts.md).
+
+
+## 2026-11-30 — the world, kingdom by kingdom
+
+*"Create kingdom concepts, cave concepts. Each kingdom has chapters, caves, tunnels that is appropriate to the general
+theme ... you might use cracks instead of doors in some places ... create not just the characters ... the terrain,
+the effects, visual effects, terrain effects, backgrounds, all of that through the unlimited Higgsfield ... Do not
+spare anything."* → `docs/WORLD_CONCEPTS.md` and the pages `docs/logbook/web/world_*.md` and `intro_sages.md`
+(`tools/world-web.cjs`). The insect kingdom is one kingdom (STORY_CANON). Also the same day: the terrain of every
+kingdom to the first kingdom's standard, real water with waves, ripples, splashes and their sounds, and *"juice ...
+for all kingdoms and enemies"*.

@@ -142,6 +142,15 @@ forest floor where the world's scrap becomes ground: PITMAW, DUNGTHRONE, the age
 PINNER, the sage ORCHIDSCYTHE). They come after the Crystal Cache and before the
 Virus Nest, which stays the end. Not in the game yet: no fight before its art.
 
+**THE INSECT KINGDOM, ONE KINGDOM (owner, 2026-11-30):** *"Make it a kingdom for now, which has all different
+kinds of insects."* THE HUM and THE UNDERLEAF are one kingdom, **THE HUM**: the hive (WAXWARD), the Underleaf (the
+beetles, PITMAW), the orchid glasshouse (**ORCHIDSCYTHE, the mantis, now a mini-boss**), **the wasp catacomb**
+(*"we will be entering what looks like a Wasp catacomb with visual effects all around"*; HUSHQUEEN, the hornet
+queen, is its mini-boss), the spider cave (*"Spiders lives in the cave with the final boss as Black Widow"*:
+WIDOWLOOM), and the scorpion's spire (SMOKER, then **VENOMSPIRE, the sage**: *"making Scorpion as the final boss for
+this kingdom"*). The scorpion is one of the sages who went down with the Song, and the opening film gains his shot
+(*"which will make us change the intro video"*). The whole world is laid out in `docs/WORLD_CONCEPTS.md`.
+
 ## World, song and infection
 
 This is a world of robots divided into kingdoms. Each kingdom has its own
