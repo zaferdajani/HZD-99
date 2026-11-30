@@ -279,7 +279,7 @@ const check = (name, ok, detail) => {
   });
 
   // ---- report -----------------------------------------------------------------
-  check('every way up in the world is listed', r.count === 26, r.count + ' T exits');   // (+ the Mire: SW2 -> SW4, and the two drops' holes, SW5 -> SW1, SW3 -> SW2; - A3 -> B1, NOSTOS's only since 2026-11-25)
+  check('every way up in the world is listed', r.count === 26, r.count + ' T exits');   // (+ the Mire: SW2 -> SW4, and the two drops' holes, SW5 -> SW1, SW3 -> SW8 (the weir head, 2026-11-30: the drowned canal is the way to the wallow); - A3 -> B1, NOSTOS's only since 2026-11-25)
   for (const row of r.table) {
     const tag = row.id + ' -> ' + row.up;
     check(tag + ': a ledge from every column she can rise through',

@@ -1,0 +1,61 @@
+{
+ "pr_bite1": {
+  "out": "assets/sfx/swamp/pr_bite1.ogg",
+  "layers": [
+   "assets/source/audio/swamp/jaw_snap_wigglesworth_830093.mp3",
+   "assets/source/audio/swamp/tail_slap_kyles_637974.mp3"
+  ],
+  "seconds": 0.308,
+  "loudest_100ms_rms": 0.161
+ },
+ "pr_bite2": {
+  "out": "assets/sfx/swamp/pr_bite2.ogg",
+  "layers": [
+   "assets/source/audio/swamp/jaw_snap_wigglesworth_830093.mp3",
+   "assets/source/audio/swamp/tail_slap_kyles_637974.mp3"
+  ],
+  "seconds": 0.315,
+  "loudest_100ms_rms": 0.166
+ },
+ "pr_bite3": {
+  "out": "assets/sfx/swamp/pr_bite3.ogg",
+  "layers": [
+   "assets/source/audio/swamp/jaw_snap_wigglesworth_830093.mp3",
+   "assets/source/audio/swamp/lunge_splash_rock_fission9_583348.mp3"
+  ],
+  "seconds": 0.315,
+  "loudest_100ms_rms": 0.169
+ },
+ "pr_fin": {
+  "out": "assets/sfx/swamp/pr_fin.ogg",
+  "layers": [
+   "assets/source/audio/swamp/tail_slap_kyles_637974.mp3"
+  ],
+  "seconds": 0.306,
+  "loudest_100ms_rms": 0.173
+ },
+ "pr_leap": {
+  "out": "assets/sfx/swamp/pr_leap.ogg",
+  "layers": [
+   "assets/source/audio/swamp/lunge_splash_rock_fission9_583348.mp3"
+  ],
+  "seconds": 0.442,
+  "loudest_100ms_rms": 0.154
+ },
+ "pr_back": {
+  "out": "assets/sfx/swamp/pr_back.ogg",
+  "layers": [
+   "assets/source/audio/swamp/lunge_splash_rock_fission9_583348.mp3"
+  ],
+  "seconds": 0.347,
+  "loudest_100ms_rms": 0.168
+ },
+ "pr_chatter": {
+  "out": "assets/sfx/swamp/pr_chatter.ogg",
+  "layers": [
+   "assets/source/audio/fight/dog_teeth_clatter_qubodup_841350.mp3"
+  ],
+  "seconds": 0.848,
+  "loudest_100ms_rms": 0.144
+ }
+}

@@ -33,7 +33,7 @@ const K2_FARE = 600;                 // chapter one pays about 700 — "the shar
 // water: [x0 tile, x1 tile, surface row] — open rows over a solid bed
 const K2_WATER = { SW1: [[12, 56, 15]], SW3: [[1, 38, 13]] };
 // the insects each swamp room keeps — graphics, never enemies
-const K2_FLIES = { SW1: [5, 6], SW2: [6, 8], SW3: [2, 4], SW4: [7, 6] };   // [dragonflies, mosquitoes]
+const K2_FLIES = { SW1: [5, 6], SW2: [6, 8], SW3: [2, 4], SW4: [7, 6], SW6: [5, 6], SW7: [1, 4] };   // [dragonflies, mosquitoes]
 const K2_RAFT = { near: 12, far: 51, w: 6, speed: 118 };   // its deck level with the dock (row 15)
 
 function k2Robo() { return !(typeof isHero === 'function' && isHero()); }
@@ -85,6 +85,9 @@ if (typeof GATE_ROOM !== 'undefined') {
 if (typeof ROOM_VISTA !== 'undefined') {
   ROOM_VISTA.SW1 = 'swampOutfall'; ROOM_VISTA.SW2 = 'swampFar';
   ROOM_VISTA.SW3 = 'swampWallow'; ROOM_VISTA.SW4 = 'swampFar';
+  // the drowned canal (js/drowned.js): the open canal under the far swamp, the
+  // culvert run and the weir head under the wallow's own vault
+  ROOM_VISTA.SW6 = 'swampFar'; ROOM_VISTA.SW7 = 'swampWallow'; ROOM_VISTA.SW8 = 'swampWallow';
 }
 function k2DrawCulvert(cx, gy, k, def) {
   if (typeof mediaFetch === 'function') mediaFetch('culvertMouth');
@@ -181,9 +184,13 @@ function k2Update(dt) {
   const id = G.roomId;
   if (!/^SW/.test(id || '')) return;
   if (id === 'SW1' && G.plats && !k2Raft()) G.plats.push(new K2Raft(!!G.save.flags.raftFar));
+  // THE PIRANHAS' WATER (js/drowned.js, js/piranha.js): the Outfall and the
+  // drowned canal are theirs — she swims there, the school bites, and the
+  // water gives her back to the bank; this file's rule keeps the wallow
+  if (typeof dcStep === 'function') dcStep(dt);
   // THE WATER. She cannot swim: under the surface she is pulled out where she
   // went in, as the teeth do (hazardRescue closes the picture first)
-  const W = k2Water(id);
+  const W = typeof dcOwns === 'function' && dcOwns(id) ? null : k2Water(id);
   // (not while she is in MIREJAW's jaws: the roll is his, and it costs what it costs)
   const held = G.boss && G.boss.mj && G.boss.mj.held;
   if (W && player && !player.dead && !G.rescue && !held) {
@@ -282,7 +289,11 @@ function k2NearLabel(s) {
 function k2DrawFront(c2) {
   const id = G.roomId;
   if (!/^SW/.test(id || '')) return;
-  const W = k2Water(id), now = performance.now() / 1000;
+  const now = performance.now() / 1000;
+  // the drowned canal draws its own water (js/drowned.js), the weir its sheet
+  const own = typeof dcDrawFront === 'function' && dcDrawFront(c2);
+  if (typeof dcDrawWeir === 'function') dcDrawWeir(c2);
+  const W = own ? null : k2Water(id);
   if (W) for (const [x0, x1, row] of W) {
     const X0 = x0 * TILE, X1 = (x1 + 1) * TILE, Y = row * TILE + 6, B = (ROOMS[id].h) * TILE;
     // the body of the water: dark, green, and only half clear, so what stands
@@ -296,6 +307,9 @@ function k2DrawFront(c2) {
     if (rf) c2.rect(rf.x - 4, rf.y - 14, rf.w + 8, 26);
     c2.clip('evenodd');
     c2.fillStyle = g; c2.fillRect(X0, Y, X1 - X0, B - Y);
+    // the school under the raft (js/piranha.js): dark shapes under the line
+    const S = typeof dcSpans === 'function' && dcOwns(id) ? dcSpans().find(q => q.x0 === x0) : null;
+    if (S && typeof pirDrawUnder === 'function') pirDrawUnder(c2, S);
     c2.restore();
     // the surface: a slow wandering line with scum and the sky caught on it
     c2.strokeStyle = 'rgba(150,190,170,0.35)'; c2.lineWidth = 2;
@@ -323,6 +337,11 @@ function k2DrawFront(c2) {
       const sx = mjSurfaceX(G.boss);
       if (sx != null && sx > X0 && sx < X1) { ring(sx, 0.2); ring(sx + 40, 0.7); }
     }
+  }
+  // ...and over the Outfall's line: a fin, a leap, a splash (js/piranha.js)
+  if (W && !own && typeof dcOwns === 'function' && dcOwns(id)) {
+    if (typeof dcDrawRings === 'function') for (const S of dcSpans()) dcDrawRings(c2, S);
+    if (typeof pirDrawAbove === 'function') pirDrawAbove(c2);
   }
   // the insects, in front of the room and behind the HUD
   for (const f of K2.flies) {

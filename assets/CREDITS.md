@@ -294,6 +294,10 @@ anyway. Licence: `source/audio/kenney-impact/License.txt`.
 | `sfx/swamp/k2_amb.ogg` | **"Froggy Swamp at Night" by flumpytripod** — https://freesound.org/people/flumpytripod/sounds/828795/ | **CC0 1.0**. Frogs and crickets under the score |
 | `sfx/swamp/k2_mosq.ogg` | **"Mosquito, buzzing around bathroom" by TRP** — https://freesound.org/people/TRP/sounds/717891/ | **CC0 1.0** |
 | `sfx/swamp/k2_punt.ogg` | **"Punting on Cam water lapping 2" by itinerantmonk108** — https://freesound.org/people/itinerantmonk108/sounds/700576/ | **CC0 1.0**. The raft's pole |
+| `sfx/swamp/pr_bite1.ogg`, `pr_bite2.ogg`, `pr_bite3.ogg` | **"Jaw or teeth bite at air" by Wigglesworth** — https://freesound.org/people/Wigglesworth/sounds/830093/ over **"water splashes big hand slaps spray and wave" by kyles** — https://freesound.org/people/kyles/sounds/637974/ (and, in the third, **"Rock Splash" by Fission9** — https://freesound.org/people/Fission9/sounds/583348/) | all **CC0 1.0**. The piranhas' bites, teeth pitched up a little, the water under them (`tools/piranha-audio.py`) |
+| `sfx/swamp/pr_fin.ogg` | **kyles**, the same hand slaps on water (CC0 1.0), one small slap pitched up | the fin cutting the surface: the leap's tell |
+| `sfx/swamp/pr_leap.ogg`, `pr_back.ogg` | **"Rock Splash" by Fission9** (CC0 1.0), its plunge and its slosh, pitched up | a piranha breaking the surface, and falling back |
+| `sfx/swamp/pr_chatter.ogg` | **"Dog Teeth Clattering Clicking" by qubodup** — https://freesound.org/people/qubodup/sounds/841350/ (CC0 1.0), low-passed | the school's teeth round her in the water |
 
 Masters (the public preview MP3s) and `SOURCES.json` with every page and licence are in `source/audio/swamp/`. Real recordings, never oscillators.
 

@@ -199,6 +199,14 @@ function mound(g, x0, x1, peak, seed) {
   for (let i = 0; i < n; i++) for (let y = base - p[i]; y < base; y++) put(g, x0 + i, y, '#');
   return p;
 }
+// A BANK OF THE DROWNED CANAL (SW6-SW8): column heights over the floor, written
+// out, because a narrow heap cannot reach its peak through heapProfile and a
+// shore has to stand AT the water's surface (row 12: three tiles) to be one.
+// Every height steps one tile a column, so nothing in it is a face.
+function dcBank(g, x0, hs) {
+  const base = g.length - 2;
+  for (let i = 0; i < hs.length; i++) for (let y = base - hs[i]; y < base; y++) put(g, x0 + i, y, '#');
+}
 // A HULL — one of the big dead machines the backdrop is full of, lying where it
 // dropped. Flat enough on top to be walked, bitten at both ends so the
 // silhouette is a hulk rather than a crate, and dented here and there.
@@ -1327,18 +1335,100 @@ const ROOMS = {
       rect(g, 10, 15, 22, 15, '.'); hline(g, 10, 22, 16, '^');  // the first run: 13 tiles of teeth
       rect(g, 27, 15, 39, 15, '.'); hline(g, 27, 39, 16, '^');  // the second: 13 more
     } },
-  // THE REEDBANK: where the raft lands. A boardwalk across the reeds whose
-  // middle planks are rotten through (16-19) — break them and the wallow is
-  // under them. East, the bank HEAVES UP into a wooded rise; from its crest
-  // the way goes on up into the high roost (40-43). Up and down, both.
-  SW2: { zone: 'B', sky: 1, mus: 'swamp', w: 48, h: 17, exits: { L: 'SW1', T: 'SW4', B: 'SW3' },
+  // THE REEDBANK: where the raft lands. A boardwalk across the reeds, and
+  // east of it the bank HEAVES UP into a wooded rise; from its crest the way
+  // goes on up into the high roost (40-43), and over the crest and down into
+  // the drowned canal (SW6), the piranhas' water, which is the way on to the
+  // wallow (owner, 2026-11-30: "there should be a watery challenge or passage
+  // or chapter in the kingdom that has piranha"). The boardwalk's old rotten
+  // drop into the wallow is gone with the wallow: it lies under the weir now.
+  SW2: { zone: 'B', sky: 1, mus: 'swamp', w: 48, h: 17, exits: { L: 'SW1', T: 'SW4', R: 'SW6' },
     ents: [['bench', 6, 15], ['scrap', 24, 15, 20]],
     build(g) {
       frame(g); openL(g);
-      rect(g, 16, 15, 19, 16, 'B');           // the rotten boardwalk, down into the wallow
       // the rise: one tile a column off the reeds, ten tall at the crest
       for (let x = 27; x < 47; x++) { const h = Math.min(10, x - 26); for (let y = 15 - h; y < 15; y++) put(g, x, y, '#'); }
       rect(g, 40, 0, 43, 0, '.');             // the way up out of the crest
+      rect(g, 47, 1, 47, 4, '.');             // over the crest and on: the canal's seam (SW6)
+    } },
+  // ============ THE DROWNED CANAL — the piranhas' water (owner, 2026-11-30) ============
+  // "As for the second kingdom, where there is water, the theme is water, so
+  // there should be a watery challenge or passage or chapter in the kingdom that
+  // has piranha, fish inside water, so if you fall down, you get hit."
+  //
+  // Three rooms on the required road, between the reedbank and MIREJAW: the
+  // crocodile's water is his fight, so the fish have their own before it, and
+  // the wallow is reached only through them. Everything that floats, swings,
+  // drifts or swims here lives in js/drowned.js (the water, her swimming, the
+  // flotsam) and js/piranha.js (the schools); these are only the ground. Water
+  // is open rows 12-14 over the floor's bed, surface row 12 (DC_WATER).
+  //
+  // SW6, THE DROWNED CANAL (open sky). The reedbank's crest runs down into it.
+  // shapes:   the school under the surface (tracks her shadow); the fin and the
+  //           leap from the water at a low jump; the swarm if she falls in
+  // solution: hop the bobbing flotsam with FULL jumps — the fins rise and
+  //           circle, nothing leaves the water at a high jump; the buoy dips
+  //           deep and the rusted lid sinks: keep moving off them
+  // failure:  short hops over the surface draw the leap; lingering on the lid
+  //           puts her in, and the school bites until she climbs out
+  // lesson:   station 1-2 (safe read from the crest, cheap rehearsal) for the
+  //           piranha's fin -> leap and its swarm
+  // budget:   2 (two small schools, swarm); the islet between them is the rest
+  SW6: { zone: 'B', sky: 1, mus: 'swamp', w: 48, h: 17, exits: { L: 'SW2', R: 'SW7' },
+    ents: [['scrap', 24, 11, 30]],
+    build(g) {
+      frame(g);
+      rect(g, 0, 1, 0, 4, '.');               // from the reedbank's crest (row 5)
+      rect(g, 47, 1, 47, 11, '.');            // into the culvert run (ground row 12)
+      // the crest comes down one tile a column to the shore at the surface;
+      // the islet and the far shore rise and fall the same way, and every
+      // shoulder goes on under the water instead of ending in a face
+      dcBank(g, 0, [10, 9, 8, 7, 6, 5, 4, 3, 3, 3, 3, 2, 1]);
+      dcBank(g, 21, [1, 2, 3, 4, 4, 3, 2, 1]);            // the islet between the two waters
+      dcBank(g, 40, [1, 2, 3, 3, 4, 4, 3, 3]);            // the far shore
+    } },
+  // SW7, THE CULVERT RUN (under the reedbank's roots). The canal runs east
+  // into a vault with a CURRENT in it: waterlogged planks come up at its head,
+  // drift east and go under at the whirl by the islet; one sinks under her if
+  // she stands on it. The vault's roof sags low over the middle of the run.
+  // Past the islet, a pipe on two chains swings over the last water.
+  // shapes:   the leap at every low hop (the roof forbids a high one); planks
+  //           that sink under her weight; a current that carries her and them
+  // solution: hop plank to plank forward, low, and STRIKE the fish as it
+  //           breaks the surface (or move before it arrives); off the front
+  //           plank onto the islet before the whirl; ride the swinging pipe at
+  //           the top of its swing and step off onto the far shore
+  // failure:  standing on a plank sinks her into the school; a hop that waits
+  //           is met in the air; missing the pipe is the water under it
+  // lesson:   station 3 (graded use) of the leap, paired with the planks and the
+  //           roof; MIREJAW (the exam of the water) is two rooms on
+  // budget:   4 (two schools under a roof, current); the islet is the rest beat
+  SW7: { zone: 'B', mus: 'swamp', w: 48, h: 17, exits: { L: 'SW6', R: 'SW8' },
+    ents: [],
+    build(g) {
+      frame(g);
+      rect(g, 0, 1, 0, 11, '.'); rect(g, 47, 1, 47, 11, '.');
+      dcBank(g, 0, [3, 3, 3, 3, 2, 1]);                   // the west shore
+      // the vault's roof, sagging low over the middle of the run: grown down
+      // from the lid one tile a column, so it is a hanging mass, never a lintel
+      const roof = [1, 2, 3, 4, 5, 6, 7, 7, 8, 8, 7, 8, 8, 7, 6, 5, 4, 3, 2, 1];
+      for (let i = 0; i < roof.length; i++) for (let y = 1; y <= roof[i]; y++) put(g, 9 + i, y, '#');
+      dcBank(g, 28, [1, 2, 3, 4, 4, 3, 2, 1]);            // the islet by the whirl
+      dcBank(g, 44, [2, 3, 3, 3]);                        // the far shore
+    } },
+  // SW8, THE WEIR HEAD: the bank above the broken weir, the pod before the
+  // crocodile, and the weir's sill broken through: the water pours down into
+  // the wallow, and so does she (ledger: a door in a floor is a hole in broken
+  // ground). No fight here — this is the rest before the exam.
+  SW8: { zone: 'B', mus: 'swamp', w: 32, h: 17, exits: { L: 'SW7', B: 'SW3' },
+    ents: [['bench', 7, 12], ['scrap', 26, 9, 30]],
+    build(g) {
+      frame(g);
+      rect(g, 0, 1, 0, 11, '.');
+      dcBank(g, 0, [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2]);
+      // past the sill, what is left of the weir: its broken shoulder heaped against the wall
+      dcBank(g, 20, [4, 5, 6, 6, 5, 5, 6, 7, 7, 7, 7, 7]);
+      rect(g, 16, 12, 19, 16, '.');            // the broken sill: down into the wallow
     } },
   // THE HIGH ROOST: the canopy over the reeds, where the cable-trees' crowns
   // meet. A cache of what the canal-keepers hid, and the long view.
@@ -1355,14 +1445,15 @@ const ROOMS = {
   // and come out jumping or biting"). The islands are mounds on the bed — their
   // shoulders slope under the surface, nothing stands in a square — and every
   // gap between them is a jump, so the danger is never the gap: it is what is
-  // in it. She drops in through the reedbank's boardwalk onto the second
+  // in it. She drops in through the broken weir (SW8) onto the second
   // island; the culvert on the east bank wakes when he is beaten. The camera
-  // pulls back (camFit) so the whole pool is one picture.
-  SW3: { zone: 'B', mus: 'swamp', camFit: 1, w: 40, h: 17, exits: { T: 'SW2' },   // the drop's way out is the culvert, once woken
+  // pulls back (camFit) so the whole pool is one picture. No piranhas here:
+  // this water is his fight (js/piranha.js PIR_ROOMS leaves it out).
+  SW3: { zone: 'B', mus: 'swamp', camFit: 1, w: 40, h: 17, exits: { T: 'SW8' },   // the drop's way out is the culvert, once woken
     ents: [['boss', 29, 12, 'mirejaw']],
     build(g) {
       frame(g);
-      rect(g, 16, 0, 19, 0, '.');             // the broken boardwalk overhead (the culvert is the way out)
+      rect(g, 16, 0, 19, 0, '.');             // the broken weir overhead (the culvert is the way out)
       rect(g, 1, 12, 38, 14, '.');            // the pool (k2Water SW3): the bed is rows 15-16
       mound(g, 0, 9, 4, 301);                 // the west bank
       mound(g, 13, 22, 4, 302);               // the island under the boardwalk
@@ -2190,7 +2281,8 @@ const MAPPOS = {
   B1: [3, 2, 1, 1], B2: [4, 2, 2, 1], B3: [6, 2, 1, 1], B3B: [6, 1, 1, 1], B4: [7, 2, 1, 1], B5: [8, 2, 1, 1], V1: [9, 2, 1, 1], V1B: [10, 2, 1, 1], V2: [5, 4, 1, 1],
   B6: [3, 1, 1, 1], B7: [4, 1, 1, 1], B8: [4, 0, 1, 1],
   X1: [8, 1, 1, 1],
-  SW1: [11, -1, 2, 1], SW5: [11, 0, 1.5, 1], SW2: [13, -1, 1.5, 1], SW3: [13, 0, 1.25, 1], SW4: [13, -2, 1.5, 1],
+  SW1: [11, -1, 2, 1], SW5: [11, 0, 1.5, 1], SW2: [13, -1, 1.5, 1], SW4: [13, -2, 1.5, 1],
+  SW6: [14.5, -1, 1.5, 1], SW7: [16, -1, 1.5, 1], SW8: [17.5, -1, 1, 1], SW3: [17.5, 0, 1.25, 1],
   C1: [6, 3, 1, 2], C2: [6, 5, 2, 1], C3: [8, 5, 1, 1], C4: [9, 5, 1, 1], C5: [5, 5, 1, 1], C5B: [4, 6, 1, 1],
   C6: [8, 4, 1, 1], C7: [8, 3, 1, 1],
   D1: [6, 6, 1, 1], D1B: [5, 7, 1, 1], D2: [7, 6, 2, 1], D3: [9, 6, 1, 1], D4: [7, 4, 1, 1],
