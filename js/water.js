@@ -180,9 +180,13 @@ function aqRipple(x, y, k) {
   if (AQ.rips.length > 40) AQ.rips.shift();
 }
 // a splash: the generated splash, in eight frames, on the line; the drops it throws
-function aqSplash(x, y, k, melt) {
+// `kind` names which generated sequence plays when it is on disk (tools/waterfx.py cuts them from the 8-frame
+// sheets of docs/logbook/web/waterfx.md): 'step' (a wading foot), 'out' (climbing out), 'breach' (a fish), or the
+// main fall-in splash; molten iron has its own. Owner, 2026-11-30: "The splash needs a real animation, not one
+// picture growing ... multiple frames".
+function aqSplash(x, y, k, melt, kind) {
   k = k == null ? 1 : k;
-  AQ.fx.push({ x, y, t: 0, T: 0.42 + 0.22 * k, k, v: Math.random() < 0.5 ? 0 : 1, flip: Math.random() < 0.5, melt: !!melt });
+  AQ.fx.push({ x, y, t: 0, T: 0.42 + 0.22 * k, k, v: Math.random() < 0.5 ? 0 : 1, flip: Math.random() < 0.5, melt: !!melt, kind: kind || '' });
   if (AQ.fx.length > 24) AQ.fx.shift();
   aqRipple(x, y, Math.min(1.4, k));
   if (typeof addPart === 'function') {
@@ -330,7 +334,15 @@ function aqDrawBody(c2, o) {
 
 // ---- splashes over the line ----------------------------------------------------
 const AQ_MELT_SPLASH = {};
-function aqSplashIm(v, melt) {
+const AQ_FX_ON = new Set((typeof window !== 'undefined' && window.FX_WATER) || []);
+(function aqSeqInstall() {
+  if (typeof MEDIA_SRC === 'undefined' || !MEDIA_SRC.images) return;
+  for (const n of AQ_FX_ON) if (/^(splash_(step|out|breach)|melt_splash)_\d$/.test(n)) MEDIA_SRC.images['aq_' + n] = 'assets/fx/water/' + n + '.webp';
+})();
+function aqSplashIm(v, melt, kind) {
+  // a real sequence of its own kind first, when it has been fired and cut
+  const own = melt ? 'melt_splash_' + v : kind ? 'splash_' + kind + '_' + v : '';
+  if (own && AQ_FX_ON.has(own)) { const im = aqImg('aq_' + own); if (im) return im; }
   const k = 'aq_splash_' + v;
   if (!melt) return aqImg(k);
   if (AQ_MELT_SPLASH[v]) return AQ_MELT_SPLASH[v];
@@ -347,7 +359,7 @@ function aqSplashIm(v, melt) {
 function aqDrawSplashes(c2, test) {
   for (const f of AQ.fx) {
     if (test && !test(f)) continue;
-    const im = aqSplashIm(f.v, f.melt);
+    const im = aqSplashIm(f.v, f.melt, f.kind);
     if (!im) continue;
     const fr = Math.min(7, Math.floor(f.t / f.T * 8)), cw = aqW(im) / 8, ch = aqH(im);
     const w = 96 * f.k, h = w * ch / cw;
@@ -386,7 +398,7 @@ function aqStep(dt) {
     if (!nowIn && AQ.in && p.vy < -60 && AQ.outT <= 0) {
       // ...and climbed out of it
       const s = AQ.lastS;
-      if (s) { aqSplash(cx, s.surf, 0.55); aqCue('aq_out'); }
+      if (s) { aqSplash(cx, s.surf, 0.55, false, 'out'); aqCue('aq_out'); }
       AQ.outT = 0.5;
     }
     if (nowIn) {
@@ -395,7 +407,7 @@ function aqStep(dt) {
       if (Math.abs(p.vx) > 30 && AQ.wadeT <= 0) {
         AQ.wadeT = 0.34 + Math.random() * 0.06;
         aqCue('aq_wade');
-        aqSplash(cx - Math.sign(p.vx) * 6, I.s.surf, 0.32);
+        aqSplash(cx - Math.sign(p.vx) * 6, I.s.surf, 0.32, false, 'step');
         aqRipple(cx - Math.sign(p.vx) * 14, I.s.surf, 0.5);
       } else if (AQ.wadeT <= -0.6) { AQ.wadeT = 0; aqRipple(cx, I.s.surf, 0.3); }
       want.under = 0.55;

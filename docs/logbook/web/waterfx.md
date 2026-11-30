@@ -1,4 +1,4 @@
-# CLAWBYTE — the water's effects and the Foundry's melt (6 blocks)
+# CLAWBYTE — the water's effects and the Foundry's melt (9 blocks)
 
 **For the browser agent working the Higgsfield website on the owner's account.** Model **GPT Image 2.6**, the **Unlimited** pack only (never spend credits; stop and tell the owner if one would), quality High and 2K if offered, the aspect ratio given, the number of images given. Attach the references in the order listed, paste the prompt exactly. Report at the end how many finished and which failed, with the reason.
 
@@ -10,7 +10,7 @@ Why (owner, 2026-11-30): "water that has lines in it instead of actual water tex
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **2 images**
 - References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/water/vfx_splash_0.webp
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/refs/splash_ref.jpg
 
 Prompt:
 
@@ -70,10 +70,46 @@ IMAGE 1 shows ONLY the layout to follow (a wavy surface across the top and the b
 
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **2 images**
 - References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/water/vfx_splash_0.webp
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/refs/splash_ref.jpg
 
 Prompt:
 
 ```text
 IMAGE 1 shows ONLY the shape and timing of a splash: take nothing of its colour or material — this one is MOLTEN IRON, thick and heavy, not water. Game visual effect, the effect ALONE: Draw ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, one continuous SPLASH of something falling into a pool of molten metal, seen from the side at its surface: 1) the surface broken, a ring of glowing melt; 2) a thick crown of molten metal rising, yellow-white at its edges; 3) the crown taller, heavy drops of glowing metal leaving its rim, a puff of flame; 4) at full height, drops and a burst of fire above it; 5) the crown falling back, the drops cooling orange as they fall; 6) the melt sloshing back, small flames; 7) the surface settling, dark crust re-forming; 8) a few last glowing drops and a wisp of smoke. The surface line at the SAME height in every frame, centred, same scale throughout, evenly spaced, no grid lines, no numbers. Drawn on ONE flat pure BLACK background #000000, nothing else. No text.
+```
+
+## 007 — water.vfx.splash_step
+
+- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **2 images**
+- References, in this order:
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/refs/splash_ref.jpg
+
+Prompt:
+
+```text
+IMAGE 1 shows ONLY how the water looks (its colour, its white-green foam, how its drops catch the light): take nothing of its shape or framing. Game visual effect, the effect ALONE: Draw ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, one continuous a STEP SPLASH, seen from the side at water level, of a small robot foot stepping down into shallow water and lifting out again: 1) the foot's print just breaking the surface; 2) a low fan of water thrown forward and back; 3) the fan at its widest, small drops leaving it; 4) the fan falling, a little crown; 5) drops raining back; 6) a small ripple of foam; 7) the foam spreading flat; 8) almost calm. Small and quick, low to the surface. The water line is at the SAME height in every frame, the effect centred in each frame, same size and scale throughout, evenly spaced, no grid lines, no numbers. Drawn on ONE flat pure BLACK background #000000, nothing else. No glow, no light round it, no text.
+```
+
+## 008 — water.vfx.splash_breach
+
+- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **2 images**
+- References, in this order:
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/refs/splash_ref.jpg
+
+Prompt:
+
+```text
+IMAGE 1 shows ONLY how the water looks (its colour, its white-green foam, how its drops catch the light): take nothing of its shape or framing. Game visual effect, the effect ALONE: Draw ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, one continuous a FISH BREACH, seen from the side at water level, of a fish bursting UP out of the water and the water it tears up with it (the fish itself NOT drawn, only the water): 1) the surface bulging up; 2) the surface tearing open, a tall narrow column of water and spray rising; 3) the column at full height with a sheet of water peeling off it; 4) spray thrown up and outward; 5) the column collapsing, drops falling; 6) a ring of foam and falling drops; 7) foam spreading; 8) foam fading. The water line is at the SAME height in every frame, the effect centred in each frame, same size and scale throughout, evenly spaced, no grid lines, no numbers. Drawn on ONE flat pure BLACK background #000000, nothing else. No glow, no light round it, no text.
+```
+
+## 009 — water.vfx.splash_out
+
+- Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **2 images**
+- References, in this order:
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/refs/splash_ref.jpg
+
+Prompt:
+
+```text
+IMAGE 1 shows ONLY how the water looks (its colour, its white-green foam, how its drops catch the light): take nothing of its shape or framing. Game visual effect, the effect ALONE: Draw ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, one continuous a CLIMBING-OUT SPLASH, seen from the side at water level, of a small body pulling itself up and out of the water: 1) water heaving up as it rises; 2) a sheet of water pouring off upward and sideways; 3) water streaming down in ropes and drops; 4) drops falling back, a skirt of foam; 5) drips falling; 6) a small ring of foam; 7) foam spreading; 8) almost calm. The water line is at the SAME height in every frame, the effect centred in each frame, same size and scale throughout, evenly spaced, no grid lines, no numbers. Drawn on ONE flat pure BLACK background #000000, nothing else. No glow, no light round it, no text.
 ```

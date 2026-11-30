@@ -175,6 +175,47 @@ for i in (0, 1):
         strip[:, f * FW:(f + 1) * FW] = cell
     report['splash_%d' % i] = save(strip, 'splash_%d' % i, 80)
 
+
+# ---- REAL SPLASH SEQUENCES (owner, 2026-11-30: "The splash needs a real animation, not one picture growing
+# ... multiple frames"). When the 8-frame sheets from waterfx.md are archived (tools/logbook-take.cjs names them
+# vfx_splash_seq_<take>, vfx_splash_step_<take>, ...), each 4x2 sheet is cut into the same 8-cell strip the game
+# plays, keyed off its black, every cell cropped by ONE box (the union of all eight) so the water line and the
+# scale never jump between frames, and its foot laid on the strip's bottom edge. They REPLACE the grown still.
+def seq_strip(src):
+    a = key_black(load(src))
+    H, W = a.shape[:2]
+    cw, ch = W // 4, H // 2
+    cells = [a[(f // 4) * ch:(f // 4 + 1) * ch, (f % 4) * cw:(f % 4 + 1) * cw] for f in range(8)]
+    m = np.zeros((ch, cw), bool)
+    for c in cells:
+        m |= c[..., 3] > 24
+    ys, xs = np.nonzero(m)
+    if not len(ys):
+        return None
+    pad = 4
+    y0, y1 = max(0, ys.min() - pad), min(ch, ys.max() + pad)
+    x0, x1 = max(0, xs.min() - pad), min(cw, xs.max() + pad)
+    bw, bh = x1 - x0, y1 - y0
+    s = min(FW / bw, FH / bh)
+    w, h = max(1, round(bw * s)), max(1, round(bh * s))
+    strip = np.zeros((FH, FW * 8, 4), np.float32)
+    for f, c in enumerate(cells):
+        fr = Image.fromarray(np.clip(c[y0:y1, x0:x1], 0, 255).astype(np.uint8), 'RGBA').resize((w, h), Image.LANCZOS)
+        dx, dy = f * FW + (FW - w) // 2, FH - h
+        strip[dy:dy + h, dx:dx + w] = np.asarray(fr).astype(np.float32)
+    return strip
+
+
+SEQ = [('vfx_splash_seq', 'splash'), ('vfx_splash_step', 'splash_step'), ('vfx_splash_breach', 'splash_breach'),
+       ('vfx_splash_out', 'splash_out'), ('../melt/vfx_splash_seq', 'melt_splash')]
+for src, out in SEQ:
+    for i in (0, 1):
+        if not (SRC / ('%s_%d.webp' % (src, i))).exists():
+            continue
+        st = seq_strip('%s_%d' % (src, i))
+        if st is not None:
+            report['%s_%d' % (out, i)] = save(st, '%s_%d' % (out, i), 82)
+
 # ---- the melt: the plates' structure, gradient-mapped to molten iron ----
 RAMP = np.array([[0.00, 18, 4, 2], [0.30, 70, 14, 4], [0.50, 170, 44, 6], [0.68, 245, 110, 18],
                  [0.84, 255, 186, 70], [1.00, 255, 246, 210]], np.float32)

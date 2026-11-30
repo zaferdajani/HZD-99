@@ -234,7 +234,7 @@ function pirFishStep(f, sc, p, dt, I) {
     if (f.vy > 0 && f.y >= s.surf + 2) {
       f.st = 'down'; f.t = 0; f.vy *= 0.25; f.vx *= 0.3;
       sc.cd = rnd(PIR.cd[0], PIR.cd[1]);
-      if (typeof dcSplash === 'function') dcSplash(f.x, s.surf, 0.75);
+      if (typeof dcSplash === 'function') dcSplash(f.x, s.surf, 0.75, 'breach');
       if (typeof sfx === 'function') sfx('pir_back');
     }
     return;
@@ -327,7 +327,7 @@ function pirLaunch(f, sc, p, pr) {
   f.st = 'leap'; f.t = 0; f.vx = vx; f.vy = vy; f.x = x0; f.y = y0; f.bit = false; f.mouth = 1;
   f.face = vx >= 0 ? 1 : -1;
   if (typeof sfx === 'function') sfx('pir_leap');
-  if (typeof dcSplash === 'function') dcSplash(x0, s.surf, 0.9);
+  if (typeof dcSplash === 'function') dcSplash(x0, s.surf, 0.9, 'breach');
 }
 // her blade, any blow, meets a fish in the air: it breaks
 function pirStrike(box) {

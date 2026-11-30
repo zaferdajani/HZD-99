@@ -118,9 +118,9 @@ function dcWave(s, x, t) {
 // aqRipple), never a drawn ring of light
 function dcRing(x, y, big) { if (typeof aqRipple === 'function') aqRipple(x, y, big ? 1 : 0.45); }
 // a splash: the generated splash on the line, the drops it throws, the ripple
-function dcSplash(x, y, size) {
+function dcSplash(x, y, size, kind) {
   const k = size || 1;
-  if (typeof aqSplash === 'function') aqSplash(x, y, k);
+  if (typeof aqSplash === 'function') aqSplash(x, y, k, false, kind);
 }
 
 // ---- what floats ---------------------------------------------------------
