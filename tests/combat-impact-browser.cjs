@@ -34,7 +34,10 @@ const {chromium}=require('playwright');
  assert.ok(r.during.opaque<960*540/10,'flash never fills screen/rectangle');
  assert.equal(r.stop,.12);assert.equal(r.recoil,-90);assert.ok(r.capped<=80);assert.equal(r.expired,0);
  assert.equal(r.protectedDamage,0);assert.equal(r.protectedHp,true);assert.equal(r.log.events.length,2);
- assert.equal(r.modes.claws.specialPower,38);assert.equal(r.modes.single.specialPower,51);assert.equal(r.modes.dual.specialPower,18);assert.equal(r.modes.joined.specialPower,26);
+ // (owner, 2026-11-27, "the sword is weak": js/weapons.js WEAPON_ATK raised every tier — claws 12 -> 19,
+ // crystal 16 -> 27, dual 19 -> 32, joined 23 -> 38 a blow; tests/combat-impact-contract.cjs holds the
+ // same base values. Each special follows its tier: was claws 38, single 51, dual 18, joined 26.)
+ assert.equal(r.modes.claws.specialPower,61);assert.equal(r.modes.single.specialPower,86);assert.equal(r.modes.dual.specialPower,30);assert.equal(r.modes.joined.specialPower,44);
  const downloadPromise=p.waitForEvent('download');await p.keyboard.press('KeyL');await p.evaluate(()=>updateGear(1/60));const download=await downloadPromise;
  const stream=await download.createReadStream();let text='';for await(const chunk of stream)text+=chunk;const exported=JSON.parse(text);assert.equal(exported.events.length,2);assert.equal(exported.build,r.build);
  assert.deepEqual(errors,[]);
