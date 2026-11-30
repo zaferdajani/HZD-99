@@ -8,13 +8,13 @@
 
 **"Why do you not remember what I told you and improve?"** — the owner, 2026-11-17.
 
-No session remembers the one before. This list is the memory: each line is
-something he has ALREADY corrected, in his words, and how often.
-**Read it first; check your work against every line before you say it is done.**
+No session remembers the one before. This list is the memory: what he has
+ALREADY corrected, in his words, and how often.
+**Read it first; check your work against every line before calling it done.**
 
 | said | the rule | his words | held by |
 |---|---|---|---|
-| 22× | **Motion looks like the real animal or machine** — never a slideshow, a tic, a flip or a slide; a new species gets art for every move first | "rotating as a simple paper leaf" · "you just made it like closing shut its mouth" · "I should freeze instead of glitching" · "roam around without... self-awareness" · "instead of becoming on it" · "The motions are bad" · "the full length of the tail should reach in front of it" · "It is a curve, continuous curve" | `frames` `enemygait` `turn-roar` `agent-rig` `glimpse` `pet-motion` `fight-seal` `tallyman` `hero-still` `purify-stage` `nf-phase2` `mirejaw` `species-moveset` `nf-ambush` `filmflow` `wolf-mind` `roar-hold` `venomspire-motion` `venomspire-art` · skill `creature-motion-combat` |
+| 23× | **Motion looks like the real animal or machine** — never a slideshow, a tic, a flip or a slide; a new species gets art for every move first | "rotating as a simple paper leaf" · "you just made it like closing shut its mouth" · "I should freeze instead of glitching" · "roam around without... self-awareness" · "instead of becoming on it" · "The motions are bad" · "the full length of the tail should reach in front of it" · "It is a curve, continuous curve" · "jumping backward instead of an actual retreat jump" | `frames` `enemygait` `turn-roar` `agent-rig` `glimpse` `pet-motion` `fight-seal` `tallyman` `hero-still` `purify-stage` `nf-phase2` `mirejaw` `species-moveset` `nf-ambush` `filmflow` `wolf-mind` `roar-hold` `venomspire-motion` `venomspire-art` `meet` · skill `creature-motion-combat` |
 | 15× | **A boss is beaten by fighting it: no one move repeated, no place to hide, never easy, never long, built on its signature move and its weak point; its arena framed 15% in from whole, sliding sideways only** — sweep every boss with the bot that does it | "a easy hack" · "I can just simply hide where the crystal is" · "he was super easy to beat" · "a place where the lion goes inside and hide" · "the sword is weak" · "should not move with me" · "decrease zoom in with 15%" | `boss-skill` `gravehorn` `gravehorn-ground` `alpha-run` `fight-seal` `tallyman` `nf-dash` `nf-phase2` `mirejaw` `boss-ladder` `nf-ambush` `boss-cam` `hit-count` `alpha-reach` |
 | 15× | **A character looks like itself at its own size, assembled as its plate, holds only what it has and wears what it has on: the crystal sword from its plates** | "more like a ninja, not like my hero" · "holding my sword when i dont have it yet" · "a very big, oversized lion instead of its actual size" · "the same size as the wolf I am summoning" · "wrong versions of the sword" · "This is a wrong art" · "hero should change look according to gear" · "failing at actually putting them together in a natural way" · "should actually replace the parts it is covering" · "Widow looks like an ant" | `fired-art` `artbible` `panels` `panel-continuity` `glimpse` `nf-break` `purify-stage` `weapon-canon` `gear-look` `venomspire-art` `gear-worn` `spider-cave` |
 | 11× | **Terrain is shaped ground she stands on** — never squares, straight lines or decoration; a deck only where it is the way up, and solid; its grass painted, edgeless, bending under what walks in it | "No 90-degree elevation or walls in all game" · "instead of these green lines" · "squares stuck together" · "patches of square-shaped grasses stuck together" · "segments and fragments" · "missing the bottom segment" | `seam` `ring-pads` `fired-art` `grass` `palm-ledges` `ground-seamless` `palm-trunk` `arena-ground` · skill `terrain-doors` |
@@ -38,24 +38,24 @@ something he has ALREADY corrected, in his words, and how often.
 **When he corrects something:**
 
 1. **Fix what he pointed at.**
-2. **Sweep.** Find every other place that breaks the same rule (enemies,
-   rooms, kingdoms, the comic) and fix it in the same change. Never
-   ask him what a line above already decides.
+2. **Sweep.** Find every other place breaking the same rule (enemies, rooms,
+   kingdoms, the comic); fix it in the same change. Never ask him what a
+   line above already decides.
 3. **Put it in this table.** A new mistake is a new row with his words; one
    ALREADY a row gets its count raised and his new words added: the last fix
    was too narrow.
 4. **Give it a harness** that fails if it comes back, and name it in the row.
 5. **Tell him what the sweep found**, in a line or two; never why.
 
-A row leaves only when he says so. `tests/ledger.cjs` holds the table.
+A row leaves only when he says so; `tests/ledger.cjs` holds the table.
 
 ## How to answer him (2026-11-17)
 
 He asks: **"Be honest."** · "I'm looking for your honest description."
 
 - **Plain and true, even unflattering.** Say what is worse too. Do not sell.
-- **Answer first, short.** No agent-speak, recital or defending.
-- **He plays the game; you cannot.** What he reports outranks any harness.
+- **Answer first, short.** No agent-speak, recital, defending.
+- **He plays the game; you cannot.** His report outranks any harness.
 - **The work grows with him**: through this file, skills and tests. (The repo is public: nothing personal about him.)
 
 ## How to work here
@@ -68,20 +68,20 @@ He asks: **"Be honest."** · "I'm looking for your honest description."
   Verify, push, mirror the commit to `main` and `odyssey` (authorized).
   Never force-push, branch, or reset another author's work.
   Built pages: rebuild, not hand-merge.
-- **Live:** https://zaferdajani.github.io/HZD-99/ (the only URL quoted).
+- **Live:** https://zaferdajani.github.io/HZD-99/ (only URL quoted).
 - **Story**: `docs/STORY_CANON.md` wins. **Studio**: VibeSolutions, one
   constant `STUDIO`, never an i18n key.
-- **Art**: what ships is archived in `assets/source/`, credited.
+- **Art**: what ships archived in `assets/source/`, credited.
 - **RULE ZERO**: author at full quality; a tool derives every cheaper tier.
 - **RULE ONE**: web, phone, the app and the desktop shell are ONE build. After
   assets, pages or input change: `node build.cjs && npm run app:pack`.
-- **Display text**: `js/i18n.js`, 5 languages.
+- **Text**: `js/i18n.js`, 5 languages.
 
 ## Commands
 
 ```bash
-node build.cjs; node tests/serve.cjs &   # :8220
-node tests/run.cjs; npm run app:pack     # every harness; www/
+node build.cjs; node tests/serve.cjs & # :8220
+node tests/run.cjs; npm run app:pack # all harnesses; www/
 ```
 
 What bites:
@@ -92,7 +92,7 @@ What bites:
   `node tools/lowres.cjs`, `node tools/roomassets.cjs` (served), then build.
   New track/film: `node tools/faststart.cjs`; new plate:
   `node tools/defringe.cjs --check`.
-- **Never edit or rebuild in a tree a harness is using.**
+- **Never edit or rebuild a tree a harness is using.**
 
 ## Where the rest is — read it when the work needs it
 
@@ -104,6 +104,6 @@ What bites:
 | touch character art or generate | skills `art-bible`, `art-prompts`; `ART_BIBLE.md` |
 | give a character a move | skill `rig-animation` |
 | build or tune a fight | skills `combat-design`, `boss-movegen`, `boss-openings`, `boss-patterns` |
-| his orders, and why | `docs/OWNER_ORDERS.md` |
+| his orders and why | `docs/OWNER_ORDERS.md` |
 | branch history | `docs/SESSION_FLEET.md` |
 
