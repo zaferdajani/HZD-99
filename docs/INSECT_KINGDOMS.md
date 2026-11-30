@@ -10,9 +10,12 @@ agent, its agent right before its sage, a boss beaten by fighting it on its
 signature move and its weak point, motion like the real animal, a real
 recorded voice.
 
-**Status:** design only. Higgsfield has 0.12 credits. Under the ledger's
-first rule (*a new species gets art for every move first*), no fight is
-coded before its art exists, so nothing here is reachable in the game yet.
+**Status:** THE HUM is implemented and reachable with explicitly temporary,
+code-drawn state-driven stand-ins authorized by the owner's later 2026-11-28
+instruction; its Higgsfield sheets and signature takes remain queued. THE
+UNDERLEAF remains design-only and unreachable. The shipped Hum route and names
+below override the earlier HUSHQUEEN/DRONEMASS proposal retained later in this
+document as historical design record.
 
 ---
 
@@ -25,7 +28,7 @@ coded before its art exists, so nothing here is reachable in the game yet.
 | 3 | The Foundry | C | (as now) |
 | 4 | Frozen Archives | D | (as now) |
 | 5 | Crystal Cache | X | (as now) |
-| **6** | **THE HUM** — the hive | **F** | **HUSHQUEEN**, the hornet queen |
+| **6** | **THE HUM** — the hive | **F** | **VENOMSPIRE**, the scorpion |
 | **7** | **THE UNDERLEAF** — the forest floor | **G** | **ORCHIDSCYTHE**, the mantis |
 | 8 | The Virus Nest | E | Mother (the end) |
 
@@ -64,9 +67,10 @@ pattern lives in the walls and the BACKDROP only. The ground she stands on is
 shaped wax and stone, rounded, never squares or right angles
 (terrain-doors rules).
 
-**The way through:** the road in → the comb galleries → WAXWARD → the swarm
-halls → DRONEMASS → SMOKER's chamber (three rooms, like every agent's
-network) → HUSHQUEEN.
+**The canonical way through:** the road in → the comb galleries → WAXWARD →
+the web halls → WIDOWLOOM → SMOKER's chamber (three rooms, like every agent's
+network) → VENOMSPIRE. The DRONEMASS and HUSHQUEEN sections below are the
+superseded first proposal, not runtime authority.
 
 ### The enemies (each from the real insect)
 | | real behaviour it takes | what she reads |

@@ -1,0 +1,3240 @@
+{
+  "started_utc": "2026-11-30T09:12:45.172667+00:00",
+  "base_commit": "18bc9cb84b39da76bdc2a97a2373cdbaeb0c919b",
+  "dirty_at_start": "",
+  "profile": "full",
+  "results": [
+    {
+      "name": "build",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.172095,
+      "timeout_seconds": 180,
+      "log": "build.log",
+      "sha256": "d2df56a83a02356249a127ad2474eb8f9440caaf8a00ad03579b019b8edf7d3e"
+    },
+    {
+      "name": "pack",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.018208,
+      "timeout_seconds": 180,
+      "log": "pack.log",
+      "sha256": "e2b4cb044c26d1204ba3ed0a1686039665c0f4c4b7993fe2f0c51904c370737f"
+    },
+    {
+      "name": "server-identity",
+      "when": "start",
+      "status": "pass",
+      "files": {
+        "index.html": "9682129e348c7bb4947d1eb9b6e948801b5d3b8c3d683bba766120d3ccb3242d",
+        "odyssey.html": "b414e65a1d32f4596e20cb296b6cdef3053f081deaea6dbe3acd67124b9942e0",
+        "sw.js": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+        "assets/eyes.json": "f831b9a54e5e6cf0ee3d06d853f400c5ad4eff9aefa7b98b64781ecb7c2a81a9",
+        "assets/lowres/alBite.webp": "aeb34a295471dd1750dfc82c544789c22cfc1f412753cdd4f101a0fbc64c43a1"
+      }
+    },
+    {
+      "name": "combat-impact-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.316971,
+      "timeout_seconds": 480,
+      "log": "combat-impact-contract.log",
+      "sha256": "f9fa229b0106d8e32595fe2115850717dde53e01991652b3e76d4a5a81958336"
+    },
+    {
+      "name": "combat-impact-browser",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "combat-impact-browser.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "purification-controls",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "purification-controls.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "purification",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "purification.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "combat-impact-input",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "combat-impact-input.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "wrist-release",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "wrist-release.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "repair-browser",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "repair-browser.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "repair-lifecycle",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.315854,
+      "timeout_seconds": 480,
+      "log": "repair-lifecycle.log",
+      "sha256": "238a1ee20cdf0925063258c2cbcab48772043f220a6511ef106ea714681733f2"
+    },
+    {
+      "name": "lion-studio",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "lion-studio.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "lion-motion",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "lion-motion.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "boss-hitfeel",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 1080,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "boss-hitfeel.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "first-foe",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "first-foe.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "gear-how",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "gear-how.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "alpha-run",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "alpha-run.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "pure-gift",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "pure-gift.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "ring-pads",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "ring-pads.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "ring-wake",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "ring-wake.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "shop-ask",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "shop-ask.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "turn-roar",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "turn-roar.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "map-read",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "map-read.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "fired-art",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "fired-art.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "agent-rig",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "agent-rig.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "pod-door",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "pod-door.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "voice-heard",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "voice-heard.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "panel-continuity",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.915828,
+      "timeout_seconds": 480,
+      "log": "panel-continuity.log",
+      "sha256": "caf620338e0c5040aab06a5369e9004f1f1bec8daf701f6168d5e274269c683d"
+    },
+    {
+      "name": "media-container",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.177933,
+      "timeout_seconds": 480,
+      "log": "media-container.log",
+      "sha256": "2eb613c7ede8f8e3736d837249849ff0a4e2c83c0dcc8d4abd27dafad729e924"
+    },
+    {
+      "name": "sharp",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "sharp.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "no-rim-baked",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "no-rim-baked.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "no-body-light",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "no-body-light.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "no-comic-fx",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "no-comic-fx.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "palm-ledges",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "palm-ledges.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "insects",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "insects.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "grass",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "grass.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "ground-seamless",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "ground-seamless.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "palm-trunk",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "palm-trunk.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "marble-glint",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "marble-glint.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "pod-strike",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "pod-strike.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "qual-default",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "qual-default.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "boss-vfx",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "boss-vfx.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "boss-ladder",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 3780,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "boss-ladder.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "arena-ground",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "arena-ground.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "roar-hold",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "roar-hold.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "howl-pace",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "howl-pace.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "alpha-reach",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "alpha-reach.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "fight-foley",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "fight-foley.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "ground-fx",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "ground-fx.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "foe-bar",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "foe-bar.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hit-count",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 1980,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hit-count.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "rotate",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "rotate.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "archive-clean",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.012916,
+      "timeout_seconds": 480,
+      "log": "archive-clean.log",
+      "sha256": "eac101e134a5040495d73b400beaa86db1cf89f6fb044abfa05d370045dde1c9"
+    },
+    {
+      "name": "weapon-canon",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.622214,
+      "timeout_seconds": 480,
+      "log": "weapon-canon.log",
+      "sha256": "7d3fbf68d9b93ce973e2f18042f044cf274276cc0c034137d12a51d36eb34e3a"
+    },
+    {
+      "name": "ledger",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.042608,
+      "timeout_seconds": 480,
+      "log": "ledger.log",
+      "sha256": "0b87b9a742722cf2d7d98cfcb1c1af91d8cabafa00d740c715d91efd755f687a"
+    },
+    {
+      "name": "gravehorn-ground",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "gravehorn-ground.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cheetah-hunt",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cheetah-hunt.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "seam-backdrop",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "seam-backdrop.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "sword-edge",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "sword-edge.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "marble-seat",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "marble-seat.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "boss-skill",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 1080,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "boss-skill.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "ring-gate",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "ring-gate.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "bound-cue",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "bound-cue.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "decode-ahead",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "decode-ahead.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "plunge",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "plunge.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "boss-fx",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 1080,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "boss-fx.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "alpha-kit",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "alpha-kit.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "wolf-mind",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "wolf-mind.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "wolf-hunt",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "wolf-hunt.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "solid-enemies",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "solid-enemies.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "solid-bodies",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "solid-bodies.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "ios-ready",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "ios-ready.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "story-opening",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.304245,
+      "timeout_seconds": 480,
+      "log": "story-opening.log",
+      "sha256": "b252730b809aeac862a08b38bd67d3a24a40de4b86141e3e3e70858045dd4c15"
+    },
+    {
+      "name": "infection-eye-authority-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.268334,
+      "timeout_seconds": 480,
+      "log": "infection-eye-authority-contract.log",
+      "sha256": "bef6fba84359c299ede4e01fd27262cee458ccf7510dcbbcc789166314d9b1f2"
+    },
+    {
+      "name": "quest-payment-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.269185,
+      "timeout_seconds": 480,
+      "log": "quest-payment-contract.log",
+      "sha256": "0f0950cdf15f88e78f7ee46e343fd6f778a7fee278e4e22b8e374b91d8807db6"
+    },
+    {
+      "name": "wolf-mount-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.367795,
+      "timeout_seconds": 480,
+      "log": "wolf-mount-contract.log",
+      "sha256": "57ab3fb342f36767a874ae559e425d0fff901582f6d5208a51246f15ceb63a5a"
+    },
+    {
+      "name": "pack-migration-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.316866,
+      "timeout_seconds": 480,
+      "log": "pack-migration-contract.log",
+      "sha256": "4fde1d1ba83b6bed8cb2cf06b4089ba3fc175072ff9d2346804e0d1a4b178f68"
+    },
+    {
+      "name": "alpha-bow-persist-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164913,
+      "timeout_seconds": 480,
+      "log": "alpha-bow-persist-contract.log",
+      "sha256": "58214fe331eeae95e2e6e41d99c580317b5591210acdf692ead755a9b3016e5d"
+    },
+    {
+      "name": "alpha-order-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.265291,
+      "timeout_seconds": 480,
+      "log": "alpha-order-contract.log",
+      "sha256": "b7ccbb34204fb6ebdb7a90b15c83d1ed9afb8de8c524662ec1ab96144df8fe68"
+    },
+    {
+      "name": "story-order",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "story-order.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hum-world",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hum-world.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "caves-ch1",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "caves-ch1.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "survey-a7",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "survey-a7.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "den-gate",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "den-gate.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "comic-rewards",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "comic-rewards.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "story-battery",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "story-battery.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "story-rescue",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "story-rescue.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "story-meeting",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "story-meeting.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "first-sage-route",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "first-sage-route.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "script-route",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.318226,
+      "timeout_seconds": 480,
+      "log": "script-route.log",
+      "sha256": "5359882336c5901a513e163925ba172a6c5b4b542d6e36382187156c5719712f"
+    },
+    {
+      "name": "guardian-break",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "guardian-break.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "sage-quiet",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "sage-quiet.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "mobile-platform",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "mobile-platform.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "gesture-input",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "gesture-input.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "input-contract",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "input-contract.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "winch-integration",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "winch-integration.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "winch-purpose",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "winch-purpose.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "manhwa-reader",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "manhwa-reader.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "panels",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "panels.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "entrance-integration",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "entrance-integration.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hero-cache-regression",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hero-cache-regression.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "scratch-visual",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "scratch-visual.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "scratch-reach",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.36991,
+      "timeout_seconds": 480,
+      "log": "scratch-reach.log",
+      "sha256": "5af9e56deff65af035cf30ac2bf7ce91959d1f2bc0223115efcad057c37e704a"
+    },
+    {
+      "name": "hero-move-coverage",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hero-move-coverage.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hero-feedback",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.386379,
+      "timeout_seconds": 480,
+      "log": "hero-feedback.log",
+      "sha256": "0e6cf737a38c1f0376ed71ba2b869eabd3a9f3f54a36129efcdbee442e7bfa39"
+    },
+    {
+      "name": "hero-delivery",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hero-delivery.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hero-frame-alpha",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hero-frame-alpha.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hero-alpha",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hero-alpha.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "tutorial-controller",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.366466,
+      "timeout_seconds": 480,
+      "log": "tutorial-controller.log",
+      "sha256": "b15e9c8d93aa7f4bcc7887dcbd4d1c1a785244fe4adc0691f89db7c6d13cf5a7"
+    },
+    {
+      "name": "offline-release",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.517267,
+      "timeout_seconds": 480,
+      "log": "offline-release.log",
+      "sha256": "3469741bc2ce1dc16cc6857c854bdc6a5dacde869af70752f93328a8f63ae750"
+    },
+    {
+      "name": "release-polish",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "release-polish.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "chapter-one",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "chapter-one.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "sage-specials",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.466953,
+      "timeout_seconds": 480,
+      "log": "sage-specials.log",
+      "sha256": "8ed4fb265eb2951ceeb1d3a6f46852d9518317168d245830ebd169fb5fcf3bfa"
+    },
+    {
+      "name": "tutorial-clarity",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.423496,
+      "timeout_seconds": 480,
+      "log": "tutorial-clarity.log",
+      "sha256": "4d4510b82b4c84b3c3c384303c9e263a3ef3ede2c66d054e99380d89f0471859"
+    },
+    {
+      "name": "story-progression",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.371111,
+      "timeout_seconds": 480,
+      "log": "story-progression.log",
+      "sha256": "e2610f0a90c7f47fdc75e5fa24a3e9e6116670728fd22074d6b65b786db36a19"
+    },
+    {
+      "name": "input-focus",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.418106,
+      "timeout_seconds": 480,
+      "log": "input-focus.log",
+      "sha256": "c48b1d3a7aca318d1937240ca404003d3fd5d354c31a8f9a8cd3ecf85ffb8a0b"
+    },
+    {
+      "name": "voice-handoff",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.316088,
+      "timeout_seconds": 480,
+      "log": "voice-handoff.log",
+      "sha256": "53a90d21b5e2fd75a38aa43fbb2b721a533e64ce7c93735d50e8012c305bf384"
+    },
+    {
+      "name": "desktop-protocol",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.464529,
+      "timeout_seconds": 480,
+      "log": "desktop-protocol.log",
+      "sha256": "897dec98c27f68ad50a37e7bbba28c5e93b360fbdc08d8c44f44d02b09daee6b"
+    },
+    {
+      "name": "cave-passage",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cave-passage.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cave-ground",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.474304,
+      "timeout_seconds": 480,
+      "log": "cave-ground.log",
+      "sha256": "92c167044469523a2ef81396d8564a5ee7a4b3c774d5ef2197a04459e8d2b6e9"
+    },
+    {
+      "name": "seam-route",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.524746,
+      "timeout_seconds": 480,
+      "log": "seam-route.log",
+      "sha256": "6c91058aa4469668a30c1d1fc4542fb57719ab5244f0bdcd85ea7ce75b31843e"
+    },
+    {
+      "name": "shadow-ground",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.444061,
+      "timeout_seconds": 480,
+      "log": "shadow-ground.log",
+      "sha256": "73da52a301ef0e3abb066462991eb76cb477de26399f190aa61b89ad78b5aefc"
+    },
+    {
+      "name": "visual-depth",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "visual-depth.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "dialogue-audio",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.521088,
+      "timeout_seconds": 480,
+      "log": "dialogue-audio.log",
+      "sha256": "60722a7be5f585d4d445d4bea20dc0f9b24bb691a2e8d9c91bc573352d997b39"
+    },
+    {
+      "name": "weapons",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.574427,
+      "timeout_seconds": 480,
+      "log": "weapons.log",
+      "sha256": "5ebcab493f405dbee1c079186556a5b6c6c190d697b897416724df7ef8d893e4"
+    },
+    {
+      "name": "gear",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.37175,
+      "timeout_seconds": 480,
+      "log": "gear.log",
+      "sha256": "800676a9991c4b59349b0e3fa5f38a48c00a1404cab6f2b60e8165168577bd83"
+    },
+    {
+      "name": "motion-sampling",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.481402,
+      "timeout_seconds": 480,
+      "log": "motion-sampling.log",
+      "sha256": "ee4637aab1d7e1e2b5bcb8bc94aa7c69868d3b3ee5a95de248514ec9ca8f5c3e"
+    },
+    {
+      "name": "combo-routing",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.442734,
+      "timeout_seconds": 480,
+      "log": "combo-routing.log",
+      "sha256": "8aa6f612fea629907ef5075c56e3f1850951c7abc9d5213a4aedd50783a40592"
+    },
+    {
+      "name": "regress",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "regress.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "wake",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "wake.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "lesson",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "lesson.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "nodes",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "nodes.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "memnode-retry",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "memnode-retry.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "denfloor",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "denfloor.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cadence",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cadence.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "glimpse",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "glimpse.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "pet-motion",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "pet-motion.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "fight-seal",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "fight-seal.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "pack-call",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "pack-call.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "alpha-bow",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "alpha-bow.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "wolf-mount",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "wolf-mount.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "alpha-call",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "alpha-call.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "pack-follow",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "pack-follow.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "pack-bite",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 780,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "pack-bite.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "arm-lesson",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "arm-lesson.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "pack-tree",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "pack-tree.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "neural-tree",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "neural-tree.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "gear-look",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "gear-look.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "gear-worn",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "gear-worn.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "char-menu",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "char-menu.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "one-scope",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 2.533077,
+      "timeout_seconds": 480,
+      "log": "one-scope.log",
+      "sha256": "64c87f2bf300c1b8afbff18efd512cfcdbb407d6b658633b85a0b61ebb25396d"
+    },
+    {
+      "name": "venom",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "venom.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "pack-prices",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "pack-prices.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "tallyman",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "tallyman.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hero-still",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hero-still.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "ch2-road",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "ch2-road.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "city-gate",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "city-gate.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "nf-break",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "nf-break.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "nf-dash",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "nf-dash.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "boss-cam",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "boss-cam.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "nf-ambush",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "nf-ambush.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "nf-phase2",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "nf-phase2.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "mire-ferry",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "mire-ferry.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "piranha",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "piranha.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "mirejaw",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "mirejaw.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "spider-cave",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "spider-cave.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "grade",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "grade.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "spiderparts",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "spiderparts.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "webs",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "webs.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "venomspire-motion",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "venomspire-motion.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "venomspire-art",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "venomspire-art.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hum-bosses",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hum-bosses.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "gate-step",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "gate-step.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "sewer",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "sewer.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "species-moveset",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "species-moveset.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "stand-ground",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "stand-ground.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "purify-stage",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "purify-stage.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hit-voices",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hit-voices.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "prize",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "prize.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "bossbench",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "bossbench.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "grounded",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "grounded.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "dighub",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "dighub.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "camjump",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "camjump.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "padfeel",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "padfeel.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "impatient",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "impatient.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "text-budget",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "text-budget.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "route-arrow",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "route-arrow.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "lives",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "lives.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "toolbox",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "toolbox.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "film",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "film.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "filmflow",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "filmflow.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cutskip",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cutskip.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "frames",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "frames.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "whatplays",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "whatplays.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "overlap",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "overlap.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cuepitch",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cuepitch.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cues",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cues.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "herofoley",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "herofoley.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "feel",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "feel.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "attacks",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "attacks.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "credits",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.530087,
+      "timeout_seconds": 480,
+      "log": "credits.log",
+      "sha256": "c397c7da55b88da52efc0fc1c9cd8b9e71f05d951288835348c2540802f3db3e"
+    },
+    {
+      "name": "brand",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "brand.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "slashsnd",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "slashsnd.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "voxmeas",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "voxmeas.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "speed2",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "speed2.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "saw",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "saw.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "boss-counters",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "boss-counters.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "combat",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "combat.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "pace",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "pace.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "ceiling",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "ceiling.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "ceillock",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "ceillock.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "tutor",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "tutor.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "tells",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "tells.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "boss-motion",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "boss-motion.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "bosswindow",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "bosswindow.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "threat",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "threat.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "errands",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "errands.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "deadend",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "deadend.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "benchloop",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "benchloop.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "padlife",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "padlife.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "climbout",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "climbout.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cover",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cover.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "tap",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "tap.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "menu-close",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "menu-close.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "textreveal",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "textreveal.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "text-rules",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "text-rules.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "servo-presence",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "servo-presence.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "bosspace",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "bosspace.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "daze",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "daze.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "openings",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "openings.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "guardians",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "guardians.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "arc",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "arc.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "meet",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "meet.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "secrets",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "secrets.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "secrettell",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "secrettell.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "tails",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 8.312686,
+      "timeout_seconds": 480,
+      "log": "tails.log",
+      "sha256": "d893ed7a9746d41139c9c395aebdd14ec1517d34d8c52a0a33dcdc68ba24c32f"
+    },
+    {
+      "name": "kingdom",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "kingdom.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "artbible",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "artbible.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "grammar",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "grammar.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "battery",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "battery.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "minis",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "minis.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hzdvox",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hzdvox.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "wolves",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "wolves.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "gravehorn",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "gravehorn.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "furnace",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "furnace.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "retired",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "retired.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "gait",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "gait.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "motion",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "motion.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "tinker",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "tinker.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "folk",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "folk.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "rubble",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "rubble.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cavedark",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cavedark.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "terrainrun",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "terrainrun.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "enemygait",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "enemygait.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "infection-eyes",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "infection-eyes.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "infection-roster",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 420,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "infection-roster.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "infection-poses",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "infection-poses.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "reach",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "reach.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "gatecue",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "gatecue.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cuefamily",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cuefamily.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "shopread",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "shopread.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "beacon",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "beacon.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "doorway",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "doorway.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cross",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cross.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "look",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "look.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "seam",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "seam.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "vlink",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "vlink.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "seam-look",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "seam-look.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "roomcache",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "roomcache.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "mapgrid",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "mapgrid.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "mapexits",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "mapexits.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "shaftfit",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "shaftfit.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "glowcost",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "glowcost.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "meadow",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "meadow.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "drawclock",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "drawclock.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "guard",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "guard.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "shield",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "shield.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "airattack",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "airattack.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "grapple",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "grapple.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "grapple-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.266387,
+      "timeout_seconds": 480,
+      "log": "grapple-contract.log",
+      "sha256": "7c721a72da07456da64e4880da4dc844a9717bd38ba29db323b16a3437da6f5b"
+    },
+    {
+      "name": "reel-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.018916,
+      "timeout_seconds": 480,
+      "log": "reel-contract.log",
+      "sha256": "a88262caa97ec68ab4dd0bc0576d6b87ee4a2d3fa4fce5752d1d9a9bd9ef41c3"
+    },
+    {
+      "name": "hitshape",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hitshape.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "slashlayer",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "slashlayer.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "crestfight",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "crestfight.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "face",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "face.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "glide",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "glide.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "dmglog",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "dmglog.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "loadout",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "loadout.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "soar",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "soar.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "shopscale",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "shopscale.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "foescale",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "foescale.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "enemy-sight",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "enemy-sight.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "hum-foes",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 1080,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hum-foes.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "contrast",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 600,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "contrast.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "foelevel",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "foelevel.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "scrapmoves",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "scrapmoves.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "conduits",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "conduits.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "foundry",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "foundry.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "archives",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "archives.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "nestmoves",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "nestmoves.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cachemoves",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cachemoves.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "cacheroster",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "cacheroster.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "npcstrip",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "npcstrip.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "opening",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "opening.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "opening-order",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 1080,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "opening-order.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "campaign-ch1",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 3780,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "campaign-ch1.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "campaign-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.4295,
+      "timeout_seconds": 480,
+      "log": "campaign-contract.log",
+      "sha256": "b50dd7d1832a5fcdac0be70a5e1b39b3cdc53bbb14313af5d2f80ee80b5e86ac"
+    },
+    {
+      "name": "hero",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "hero.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "preload",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "preload.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "boot",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "boot.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "lowres",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "lowres.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "demo",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "demo.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "k2-door",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "k2-door.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "twin",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "twin.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "crystal",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "crystal.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "sage-motion",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "sage-motion.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "sage",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "sage.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "kingdom1",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "kingdom1.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "memnote",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "memnote.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "platform",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "platform.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "packs",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "packs.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "warp",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "warp.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "denlight",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "denlight.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "bake3d",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "bake3d.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "forge",
+      "status": "blocked",
+      "exit_code": null,
+      "seconds": 0,
+      "timeout_seconds": 480,
+      "reason": "Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found",
+      "log": "forge.log",
+      "sha256": "39dfd4ef099cf39daecbf35c51df2367b92c4ec166b65f3d67a31f4250405947"
+    },
+    {
+      "name": "server-identity",
+      "when": "end",
+      "status": "pass",
+      "files": {
+        "index.html": "9682129e348c7bb4947d1eb9b6e948801b5d3b8c3d683bba766120d3ccb3242d",
+        "odyssey.html": "b414e65a1d32f4596e20cb296b6cdef3053f081deaea6dbe3acd67124b9942e0",
+        "sw.js": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+        "assets/eyes.json": "f831b9a54e5e6cf0ee3d06d853f400c5ad4eff9aefa7b98b64781ecb7c2a81a9",
+        "assets/lowres/alBite.webp": "aeb34a295471dd1750dfc82c544789c22cfc1f412753cdd4f101a0fbc64c43a1"
+      }
+    }
+  ],
+  "limitations": [
+    "Most harnesses stage saves or positions. campaign-ch1 is the only uninterrupted real-input playthrough, and only when this run includes it.",
+    "The opening phone check uses a mobile viewport with keyboard traversal; it is not a full touch-control playthrough.",
+    "Visual quality and all 15 role reviews require separate signed findings."
+  ],
+  "server_sha256": "9682129e348c7bb4947d1eb9b6e948801b5d3b8c3d683bba766120d3ccb3242d",
+  "complete_requested_scope": true,
+  "passed": false,
+  "finished_utc": "2026-11-30T09:13:31.854579+00:00"
+}
