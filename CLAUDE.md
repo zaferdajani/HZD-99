@@ -20,8 +20,8 @@ ALREADY corrected, in his words, and how often.
 | 11× | **Terrain is shaped ground she stands on** — never squares, straight lines or decoration; a deck only where it is the way up, and solid; its grass painted, edgeless, bending under what walks in it | "No 90-degree elevation or walls in all game" · "instead of these green lines" · "squares stuck together" · "patches of square-shaped grasses stuck together" · "segments and fragments" · "missing the bottom segment" | `seam` `ring-pads` `fired-art` `grass` `palm-ledges` `ground-seamless` `palm-trunk` `arena-ground` · skill `terrain-doors` |
 | 9× | **Tell the player what they have, where to go and why** | "I'm confused. I have no idea where I am" · "the arrow keeps directing me back to the gate entrance" · "no direct way that tells me how to switch" · "to direct the player to it" · "does not show any life" · "instead of these silly tags" · "The purpose is unclear" · "does not tell how to unlock it" | `shop-ask` `gear-how` `map-read` `route-arrow` `arm-lesson` `marble-glint` `foe-bar` `char-menu` `neural-tree` |
 | 9× | **All art, video and structures come from Higgsfield or GPT, never faked by code, in its own colour, never washed grey; keep only what he agreed and the game uses** — CC0 sounds and art he asks for, credited | "You are not good at it. You can create the code... but not the art." · "boss attk graphics so basic" · "only keep the ones that we agreed on" · "absolutely not a crocodile skin" · "still using the linear circles and linear attacks" · "color saturation and contrast is horrible" · "instead of the actual power" · "The splash needs a real animation, not one picture growing" | `water` `artbible` `boss-vfx` `archive-clean` `sewer` `neural-tree` `grade` · skills `art-bible` `rig-animation` |
+| 9× | **An enemy is HEARD over the score, on a phone, as a real animal or a real material — recorded, never oscillators, never the same hit twice; the score never dies** — measure the level, never trust the number typed | "There is no sound for the howling" · "alfa still has no sound" · "why music stoped ?" · "why arent you looking for free libraries for voices ???" · "the old geeky useless sounds" · "keep the music playing under the roar" · "I need juice to be in the game for all kingdoms and enemies" | `juice` `meet` `voice-heard` `whatplays` `media-container` `hit-voices` `nf-phase2` `fight-foley` `howl-pace` |
 | 8× | **A door is an object that leads somewhere new; in a floor, a hole in broken ground; one ring to a frame, nothing in it** | "neon doors?" · "pods... superimposed on doors" · "a hole in the ground" · "The city gate now is gone" | `ring-gate` `city-gate` `ring-pads` `ring-wake` `pod-door` `purify-stage` `sewer` |
-| 8× | **An enemy is HEARD over the score, on a phone, as a real animal or a real material — recorded, never oscillators, never the same hit twice; the score never dies** — measure the level, never trust the number typed | "There is no sound for the howling" · "alfa still has no sound" · "why music stoped ?" · "why arent you looking for free libraries for voices ???" · "the old geeky useless sounds" · "keep the music playing under the roar" | `meet` `voice-heard` `whatplays` `media-container` `hit-voices` `nf-phase2` `fight-foley` `howl-pace` |
 | 6× | **A body stands ON the ground** — never in it, never over it; what it casts there follows the ground | "came out of door glitched and trapped sub terrrain" · "The freed lion now is under the terrain" · "four of its limbs is almost on the air" · "Why floating" · "a straight red line underneath it" | `ring-pads` `gravehorn-ground` `stand-ground` `palm-ledges` `ground-fx` |
 | 5× | **No light, rim, halo, outline or ring round any body; no comic devices over the fight** (white-out, action lines) | "Why still framed with light ?!!!" · "remove the ring" · "more like a comic effect than an actual game effect" | `contrast` `fired-art` `no-rim-baked` `pet-motion` `purify-stage` `no-body-light` `no-comic-fx` |
 | 4× | **Do not waste the player's time** — and no comic where a film already tells it | "don't waste the player's time" · "When there is a video no need for comic" · "one shot instead of multiple steps" · "go back inside... for no reason" | `campaign-ch1` `panels` `opening-order` `tutor` |
@@ -51,14 +51,14 @@ A row leaves only when he says so (`tests/ledger.cjs`).
 
 He asks: **"Be honest."** · "I'm looking for your honest description."
 
-- **Plain and true, even unflattering.** Say what is worse too. Do not sell.
-- **Answer first, short.** No agent-speak, recital or defence.
-- **He plays the game; you cannot.** His report outranks any harness.
+- **Plain and true, even unflattering.** Say what is worse. Do not sell.
+- **Answer first, short.** No agent-speak or defence.
+- **He plays the game; you cannot.** His report outranks a harness.
 - **The work grows with him** in this file, skills and tests. The repo is public: nothing personal.
 
 ## How to work here
 
-- **Finish the whole task**: implement, test, fix, ship, verify live; stop
+- **Finish the whole task**: build, test, ship, verify live; stop
   only when verified or blocked on him.
   Never claim unverified completion, cut scope silently or weaken a test.
 - **Report what shipped**; he decides: `docs/ART_QUEUE.md`.
@@ -79,7 +79,7 @@ He asks: **"Be honest."** · "I'm looking for your honest description."
 
 ```bash
 node build.cjs; node tests/serve.cjs & # :8220
-node tests/run.cjs; npm run app:pack # all harnesses; www/
+node tests/run.cjs; npm run app:pack
 ```
 
 What bites:
@@ -96,8 +96,8 @@ What bites:
 
 | before you | read |
 |---|---|
-| change a room, platform, door, ceiling | skill `terrain-doors` |
-| edit `js/`, `tools/`, or find anything | skill `engine-map` |
+| change a room, door, ceiling | skill `terrain-doors` |
+| edit or find code | skill `engine-map` |
 | add or ship an asset | skill `platform-delivery`, `docs/DELIVERY.md` |
 | touch or generate art | skills `art-bible`, `art-prompts`; `ART_BIBLE.md` |
 | give a character a move | skill `rig-animation` |
