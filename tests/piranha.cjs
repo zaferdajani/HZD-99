@@ -36,7 +36,7 @@ const { chromium } = require('playwright');
   const p = await b.newPage({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' });
   p.on('pageerror', e => errors.push(String(e)));
   await p.addInitScript(() => { localStorage.setItem('cb_intro_seen', '1'); window.requestAnimationFrame = () => 0; });
-  await p.goto('http://127.0.0.1:8220/index.html', { waitUntil: 'domcontentloaded' });
+  await p.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html', { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof startGame === 'function' && typeof pirStep === 'function', { timeout: 30000 });
   console.log('── piranha — the drowned canal on the road, the school, the fin and the leap, the bite in the water');
   const R = await p.evaluate(async () => {
