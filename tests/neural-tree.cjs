@@ -25,6 +25,9 @@
 //   H  THE PAGE FADES AS ONE: while the page opens, no picture on it is drawn brighter than the page
 //   I  QUANTUM CLAW'S WAVE WEARS HER CLAW-LIGHT (the fired slash sheet), and its hit is the drawn
 //      crescent (what looks sharp cuts)
+//   K  THE KEYS MOVE ONE CELL (owner, 2026-11-30: "going up and down takes me to the end of the table instead
+//      of one cell down, one cell up"): down and up walk a column one rung; up from a column's top is the
+//      root, and down from the root goes back into THAT column, never to the far end of the table
 //   J  no page errors
 //
 //   node tests/neural-tree.cjs        (needs the repo served; TEST_PORT picks the port, 8220 by default)
@@ -120,6 +123,17 @@ const LANGS = ['en', 'ar', 'tr', 'zh', 'ru'];
     CanvasRenderingContext2D.prototype.drawImage = function (im) { if (im === MEDIA_IMG.slashFx) drewSlash = true; return keepDI2.apply(this, arguments); };
     try { if (w) w.draw(c); } finally { CanvasRenderingContext2D.prototype.drawImage = keepDI2; }
     out.I = { wave: !!w, r: w && w.r, wantR: CLAW_WAVE.r, drawn: drewSlash, drawnH: CLAW_WAVE.h };
+    // K: walk the keys
+    G.save.skills = ['mind']; cmEnter('SKILLS'); G.state = 'SKILLS';
+    const Pk = skillLayout().pool, idOf = () => Pk[G.skillIdx | 0].id;
+    const key = (a) => { keysP[KEYB[a][0]] = 1; updateSkills(); clearP(); return idOf(); };
+    const go = (id) => { G.skillIdx = Pk.findIndex(q => q.id === id); };
+    out.K = {};
+    go('risecut'); out.K.upUpDown = [key('UP'), key('UP'), key('DOWN'), key('DOWN')];
+    go('purity'); out.K.downs = [key('DOWN'), key('DOWN'), key('DOWN'), key('DOWN')];
+    go('router'); out.K.ups = [key('UP'), key('UP'), key('DOWN')];
+    G.skillCol = null; go('mind'); out.K.fresh = key('DOWN');
+    out.K.colOf = Object.fromEntries(Pk.map(q => [q.id, q.branch]));
     return out;
   }, LANGS);
   // A
@@ -150,6 +164,12 @@ const LANGS = ['en', 'ar', 'tr', 'zh', 'ru'];
   check('G  nothing overlaps or leaves the frame — sockets, names, branch plates, header, card, hint — in every language with every branch shown', R.G.length === 0, R.G.slice(0, 6));
   check('H  the page fades as one: while it opens, no picture on it is brighter than the page', R.H.worst <= R.H.page + 0.001, R.H);
   check('I  Quantum Claw\'s wave wears her claw-light (the fired slash sheet), and its hit is the drawn crescent', R.I.wave && R.I.drawn && R.I.r === R.I.wantR && R.I.r * 2 >= R.I.drawnH * 0.6, R.I);
+  { const K = R.K;
+    check('K  from Rising Cut, up is Purity Edge, up again the root, down goes back to Purity Edge and then Rising Cut', JSON.stringify(K.upUpDown) === JSON.stringify(['purity', 'mind', 'purity', 'risecut']), K.upUpDown);
+    check('K  down walks the crystal column one rung at a time and stops at its foot', JSON.stringify(K.downs) === JSON.stringify(['risecut', 'plunge', 'boomer', 'boomer']), K.downs);
+    check('K  up from Overvolt Router is Predictive Reflex, then the root; down returns to the BODY column', JSON.stringify(K.ups) === JSON.stringify(['reflex', 'mind', 'reflex']), K.ups);
+    check('K  down from the root the first time lands on a column under it, not the far end', K.fresh && K.colOf[K.fresh] !== 'claws' && K.colOf[K.fresh] !== 'pack', K.fresh);
+  }
   check('J  no page errors', errs.length === 0, errs.slice(0, 3));
   await browser.close();
   if (bad) { console.log('\nFAILED: ' + bad); process.exit(1); }

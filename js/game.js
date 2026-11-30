@@ -1900,7 +1900,8 @@ function meetCheck() {
   if (typeof mediaFetch === 'function' && typeof BEAST_STRIPS !== 'undefined') for (const k of BEAST_STRIPS) mediaFetch(k, true);
   if (typeof panelsSeq === 'function' && panelsSeq('meet')) panelsLoad(panelsSeq('meet'));
   persist();
-  stopMusic();
+  // THE SCORE PLAYS UNDER HIS ROAR (owner, 2026-11-30: "keep the music playing under the roar"): the room's
+  // music is not stopped for the meeting; he is heard over it (ledger: the score never dies)
   player.vx = 0;
 }
 // the ground under his centre, or the room's floor
@@ -2008,7 +2009,6 @@ function meetStep(dt) {
     const out = b.x > W + 40 || b.x + b.w < -40 || (M.dir > 0 ? b.x > vr + 140 : b.x + b.w < vl - 140);
     if (out || M.t > MEET.maxLeave) {
       G.boss = null; G.meet = null;
-      setMusic(G.roomDef.mus || G.roomDef.zone);
       persist();
       // the hatch has just come into being (progress.js pgHubSealed): say where,
       // once — east of her when she came in from the west, as she does
@@ -4391,13 +4391,27 @@ function updateSkills() {
   const L = skillLayout(), N = L.pool, n = N.length;
   let i = Math.max(0, Math.min(G.skillIdx | 0, n - 1));
   const cur = N[i];
-  // THE KEYS WALK THE TREE AS IT IS DRAWN: up to the node it hangs from, down to the next one on its branch
-  // (from the root, into the first branch), left and right to the nearest node of the next branch
+  // THE KEYS WALK THE TREE AS IT IS DRAWN, ONE CELL AT A TIME (owner, 2026-11-30: "going up and down takes me
+  // to the end of the table instead of one cell down, one cell up"): up and down stay in the column she is in,
+  // one rung; from a column's top, up is the root; from the root, down goes back into the column she came up
+  // from (the nearest one under the root the first time), never to the table's far end. Left and right go to
+  // the nearest node of the next branch.
   const pick = (j) => { if (j >= 0 && j !== i) { G.skillIdx = j; sfx('ui'); } };
-  if (inP('UP')) { const p = cur.parent; pick(N.findIndex(q => q.id === p)); }
-  else if (inP('DOWN')) {
-    let j = N.findIndex(q => q.parent === cur.id && q.branch === cur.branch && q.depth === cur.depth + 1);
-    if (j < 0) j = N.findIndex(q => q.parent === cur.id);
+  const vert = (s) => {
+    let best = -1, bd = 1e9;
+    N.forEach((q, j) => { const dy = (q.y - cur.y) * s; if (dy <= 8 || Math.abs(q.x - cur.x) > 60) return; if (dy < bd) { bd = dy; best = j; } });
+    return best;
+  };
+  if (inP('UP')) {
+    let j = vert(-1);
+    if (j < 0 && cur.branch) { j = N.findIndex(q => !q.branch); G.skillCol = cur.branch; }
+    pick(j);
+  } else if (inP('DOWN')) {
+    let j = vert(1);
+    if (j < 0 && !cur.branch) {
+      j = N.findIndex(q => q.branch === G.skillCol && q.depth === 0);
+      if (j < 0) { let bd = 1e9; N.forEach((q, k) => { if (!q.branch || q.y <= cur.y) return; const d = Math.abs(q.x - cur.x) + (q.y - cur.y); if (d < bd) { bd = d; j = k; } }); }
+    }
     pick(j);
   } else if (inP('LEFT') || inP('RIGHT')) {
     const s2 = inP('RIGHT') ? 1 : -1; let best = -1, bd = 1e9;

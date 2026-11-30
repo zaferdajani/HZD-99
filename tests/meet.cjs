@@ -26,7 +26,7 @@
 //   D  the RETREAT: he turns away from her over many frames (the filmed turn,
 //      never a one-frame flip), crouches facing away, and leaps the way he
 //      faces: on every frame he moves, his body faces where he is going
-//   E  she loses nothing; the music goes and comes back; nfMeet is set as it
+//   E  she loses nothing; the music plays on under the roar; nfMeet is set as it
 //      begins and the Braid marks it; it never happens twice
 //   F  the same from the east (in from A3): he comes down west of her and
 //      leaves west
@@ -150,7 +150,7 @@ const PORT = process.env.TEST_PORT || 8220;
     // E
     check(tag + 'E  she loses nothing', r.cores === r.cores0 && !r.dead, r.cores0 + ' -> ' + r.cores);
     // (the room's own score is set as she crosses in; the meeting stops it, and sets it again as he goes)
-    check(tag + '   ...the music drops out for it and comes back', r.music.indexOf('stop') >= 0 && r.music.slice(r.music.indexOf('stop')).some(m => m.startsWith('set:')), r.music);
+    check(tag + '   ...the music plays on under his roar: nothing stops it (owner 2026-11-30)', r.music.indexOf('stop') < 0, r.music);
     check(tag + '   ...his landing, roar and leap are heard', ['nf_arrive', 'nf_roar', 'nf_leap'].every(k => r.sounds.includes(k)), r.sounds.filter(k => /^nf_/.test(k)));
     check(tag + '   ...no swipe in it', !r.sounds.includes('nf_swipe') && !seq.some(p => /wind|swipe|watch|land/.test(p)), seq);
     check(tag + '   ...over inside eight seconds of game time (the pages apart)', r.endF && (r.endF - r.ctlF) / 60 < 8, r.endF ? ((r.endF - r.ctlF) / 60).toFixed(1) + ' s' : 'never ended');

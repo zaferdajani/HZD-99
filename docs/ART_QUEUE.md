@@ -53,7 +53,17 @@ takes a fired plate the moment it is on disk, without touching a fight; the hook
   spider's coil and leap; the trapdoor spider bursting from its lid; the orb-weaver plucking its web; the
   huntsman dropping off a ceiling. Show the owner each as a clip with its sheet in.
 
-## 2cj. THE NEURAL TREE'S LAST CODE-DRAWN PICTURES ✱ BLOCKED ON CREDITS 2026-11-29 (owner: "still using the linear circles and linear attacks")
+## 2cj. THE SKILL EFFECTS ✱ READY FOR GROK 2026-11-30 (owner: "the line coming up from the character instead of the actual power, which has its own special effects")
+
+`docs/logbook/web/skillfx.md` (from `tools/skillfx-web.cjs`): nine generated effect sheets on the Unlimited pack, 8 frames
+each on black, style-anchored on her own claw-light sheet: Rising Cut's launcher arc, Purifier Plunge's floor
+shock, Purity Edge's cleansing cut, Quantum Claw's wave, Long Rake's full arc, the EMP bolt, the thruster burst,
+Predictive Reflex's deflection, the Returning Blade's spin. When they come back: cut with `tools/gridstrip.cjs`,
+draw each over its move as light (as `js/bossvfx.js` draws the bosses'), re-film the reels with
+`tools/skillreel.cjs` (with the foe's eye-smoke left out — that red trail is what read as "the line"), and
+show the owner the cards as clips. Until then the cards show the plain in-game move.
+
+### (the earlier note, 2026-11-29: blocked on credits)
 
 The tree's window and every node now play the move FILMED IN THE GAME (`tools/skillreel.cjs`,
 `assets/ui/skills/`), and Quantum Claw's wave wears the fired slash sheet. Three pictures are still the
