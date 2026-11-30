@@ -77,7 +77,7 @@ function kgFreeCols(id, g, raw, N) {
     tag = 'n'; if (isNaN(raw[i])) { zero(t - 3, t + 3); continue; }
     const ty = Math.round(raw[i] / TILE);
     let k = ty - 1; while (k >= 0 && !isS(g[k][t])) k--;
-    const clear = (ty - 1 - k);                                    // open rows over the floor
+    const clear = (k < 0 && def.sky) ? 99 : (ty - 1 - k);       // open rows over the floor (under the open sky, all of it)
     m[t] = Math.min(m[t], Math.max(0, Math.min(1, (clear - KG.clear) / 1.5))); if (why && clear < KG.clear + 1) why[t] += 'h';
     tag = '^';
     // the teeth: on this floor or beside it
