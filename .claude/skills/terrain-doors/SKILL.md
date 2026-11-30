@@ -93,6 +93,19 @@ it global. Consequences:
   curve, not the tile line. `tests/ground-seamless.cjs` measures it on the
   finished frame at phone size.
 
+- **Every kingdom, not only the first** (owner, 2026-11-30: "Why do I have to
+  check every kingdom for terrain quality when I already gave you all the
+  instructions for the first kingdom... sharp edges and straight lines for the
+  ground"). The kingdoms after the meadow were flat frame floors under rows of
+  floating decks. `js/kingdom-ground.js` now swells their floors (`kgRelief`,
+  heightfield, add-only, eased away where the floor has a job), prunes every
+  deck that is not the way up (`kgDeckPrune`, a reachability judge) and stands
+  the ones that stay on a stem of the zone's rock (`drawPlatRock`); the curve's
+  fractures are folds and nothing is drawn past the ground over a shaft. A new
+  room in any kingdom is measured by `tests/kingdom-ground.cjs` on the baked
+  ground: no ruler over 96 px, no square corner, no deck without a reason, a
+  painted body, its own fringe, a swell.
+
 ## THE ROOF LAW (owner's standing order, 2026-08-24)
 
 **"The roof should only exist if there is a continuation as another room on

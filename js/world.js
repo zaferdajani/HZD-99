@@ -2495,6 +2495,8 @@ function buildRoom(id) {
   // (a room whose low deck is FURNITURE — the top of Ratchet's table, a fired
   // plate she is meant to hop onto — says so with `decks`, and keeps it)
   if (!def.decks) platformHeadroom(g);
+  // A DECK ONLY WHERE IT IS THE WAY UP, in every kingdom after the meadow (js/kingdom-ground.js)
+  if (typeof kgDeckPrune === 'function') kgDeckPrune(g, id);
   // sky rooms lose the lid after everything else is built, so the pass sees
   // the authored ceiling opening before erasing it — pack rooms included
   if (def.sky) { skyLid(g); skyUnder(g, def, id); }

@@ -16,7 +16,7 @@
 #
 #   python3 -I tools/grasstint.py <card.png> <outdir>
 #
-# Writes grass_meadow.webp and grass_frond.webp (the game draws them in columns that bend:
+# Writes grass_meadow.webp, grass_frond.webp and grass_reed.webp (the game draws them in columns that bend:
 # js/grass.js).
 import os, sys
 import numpy as np
@@ -26,6 +26,9 @@ VARIANTS = {
     # mid colour, tip colour (the lit top of a blade)
     'meadow': ((93, 163, 60), (150, 222, 96)),
     'frond': ((133, 68, 180), (214, 140, 255)),
+    # the swamp's reeds and moss on wet stone (owner, 2026-11-30: every kingdom its own ground): a
+    # deep olive-moss green, the tips a dry reed gold, never the meadow's bright lawn
+    'reed': ((58, 92, 44), (150, 156, 82)),
 }
 
 

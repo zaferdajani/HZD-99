@@ -5203,6 +5203,8 @@ function rockPlate(zone) {
 }
 
 function rockTex(zone) {
+  // the kingdom's own painted wall body, once it has been fired (js/kingdom-ground.js kgTex)
+  if (typeof kgTex === 'function' && G.roomDef && G.roomDef.zone === zone && !G.roomDef.indoor) { const wb = kgTex('wall'); if (wb) return wb; }
   // THE CACHE IS CHECKED FIRST, and that is a hot path, not tidiness: this is
   // called once per solid tile inside drawTiles, so several hundred times per
   // bake. Reaching rockPlate() first meant a mediaHas — and, before the plate
@@ -5695,8 +5697,10 @@ function paintFringe(x, W, H) {
   const zone = G.roomDef.zone, P = PAL[zone] || PAL.A;
   // no lawn indoors (owner, 2026-08-16): a workshop floor grows shavings and
   // dropped scrap, not grass — the interior rooms swap to the scrap kind
+  // (the swamp under the Conduits grows reeds and moss on its wet stone, not the Conduits' cable:
+  // the same painted card as the meadow's grass, in its own olive — js/kingdom-ground.js kgFringeKind)
   const kind = (typeof interiorVista === 'function' && interiorVista())
-    ? 'scrap' : (FRINGE_KIND[zone] || 'grass');
+    ? 'scrap' : ((typeof kgFringeKind === 'function' && kgFringeKind()) || FRINGE_KIND[zone] || 'grass');
   // fewer blades on a machine that is already struggling; the silhouette break
   // survives at three, the lushness does not
   const per = (typeof QUAL !== 'undefined' && !QUAL.glow) ? 3 : 5;
@@ -5735,9 +5739,11 @@ function paintFringe(x, W, H) {
     // stands further over the tile than that: those columns fell back to the tile line, and a block
     // of grass sank into the hill a tile below its neighbours. The curve knows which tile it stands
     // on; a tile that is not it (a deck in the air) keeps the tile line.
+    // (the swamp's reeds stop at the waterline: js/kingdom-ground.js kgUnderWater)
+    if (kind === 'reed' && typeof kgUnderWater === 'function') { const cm = curveY(X + TILE / 2); if (kgUnderWater(X + TILE / 2, cm != null ? cm : Y)) continue; }
     const ci0 = cur ? Math.min(cur.N - 1, Math.round((X + TILE / 2) / SURF_STEP)) : -1;
     const onCurve = ci0 >= 0 && cur.top[ci0] === Y && !isNaN(cur.y[ci0]);
-    if ((kind === 'grass' || kind === 'frond') && typeof grassTile === 'function' && grassTile(x, X, Y, tx, ty, kind, (wx) => {
+    if ((kind === 'grass' || kind === 'frond' || kind === 'reed') && typeof grassTile === 'function' && grassTile(x, X, Y, tx, ty, kind, (wx) => {
       if (onCurve) {
         let i = Math.max(0, Math.min(cur.N - 1, Math.round(wx / SURF_STEP)));
         // a sample past this tile's edge is the next tile's ground: the same surface on a ramp,
@@ -5756,6 +5762,10 @@ function paintFringe(x, W, H) {
       }
       const cy = curveY(wx);
       return (cy != null && Math.abs(cy - Y) < TILE * 1.5) ? cy + 2 : Y + (typeof fbm1 === 'function' ? Math.round(fbm1(wx, 641) * 10) : 0);
+    })) continue;
+    // the kingdom's own painted fringe strip, once it has been fired (js/kingdom-ground.js)
+    if (kind !== 'scrap' && typeof kgFringeStrip === 'function' && kgFringeStrip(x, X, Y, (wx) => {
+      const cy = curveY(wx); return (cy != null && Math.abs(cy - Y) < TILE * 1.5) ? cy + 2 : Y;
     })) continue;
     for (let i = 0; i < per; i++) {
       const r1 = hash2(tx * 7 + i, ty * 13 + 1), r2 = hash2(tx * 3 + i, ty * 11 + 5);
@@ -7975,8 +7985,13 @@ const PLAT_OBJ = {
   A: { key: 'platPalmA', palm: [{ x: 2, y: 2, w: 162, h: 270, top: 3, cb: 110, tx0: 82.3, tx1: 85.5, tw: 54, foot: 269 },
     { x: 2, y: 274, w: 277, h: 270, top: 3, cb: 122, tx0: 139.1, tx1: 147.0, tw: 53, foot: 269 },
     { x: 2, y: 546, w: 420, h: 271, top: 3, cb: 132, tx0: 216.2, tx1: 191.5, tw: 51, foot: 270 }] },
-  X: { key: 'platObjX', p: [{ x: 2, y: 2, w: 142, h: 80, top: 14, slab: 44 }, { x: 2, y: 84, w: 349, h: 85, top: 14, slab: 44 }, { x: 2, y: 171, w: 534, h: 95, top: 16, slab: 47 }] },
-  B: { key: 'platObjB', p: [{ x: 2, y: 2, w: 151, h: 48, top: 0, slab: 44 }, { x: 2, y: 52, w: 306, h: 48, top: 0, slab: 43 }, { x: 2, y: 102, w: 434, h: 48, top: 0, slab: 43 }] },
+  // ...AND EVERY OTHER KINGDOM'S LEDGE STANDS TOO (owner, 2026-11-30, js/kingdom-ground.js
+  // drawPlatRock): the Conduits' gantry and the Cache's shelf keep their fired plate as the crown and
+  // grow a stem of the kingdom's rock down to the ground under it (`stand`); the Foundry, the Archives
+  // and the Nest, which have no plate, are a ledge of their own ground on its stem (`rock`).
+  C: { rock: 1 }, D: { rock: 1 }, E: { rock: 1 },
+  X: { key: 'platObjX', stand: 1, p: [{ x: 2, y: 2, w: 142, h: 80, top: 14, slab: 44 }, { x: 2, y: 84, w: 349, h: 85, top: 14, slab: 44 }, { x: 2, y: 171, w: 534, h: 95, top: 16, slab: 47 }] },
+  B: { key: 'platObjB', stand: 1, p: [{ x: 2, y: 2, w: 151, h: 48, top: 0, slab: 44 }, { x: 2, y: 52, w: 306, h: 48, top: 0, slab: 43 }, { x: 2, y: 102, w: 434, h: 48, top: 0, slab: 43 }] },
 };
 // this room's set, or null: outdoors and in the rooms a zone's backdrop paints —
 // never a furnished interior (the den's table is a deck too), never NOSTOS
@@ -7986,6 +8001,9 @@ function platObjSet() {
 }
 function platObjReady(S) {
   if (!S) return false;
+  // the kingdom's own rock is always here (its slab, or its stand-in); a standing ledge draws its rock
+  // crown until its fired plate lands, and the bake is redone then (kgArtSig in tileSig)
+  if (S.rock || S.stand) return true;
   const im = MEDIA_IMG[S.key];
   return !!(im && im.naturalWidth);
 }
@@ -8145,6 +8163,14 @@ function platPalmFront(c2) {
 // one run, X..X+RW with its walking surface at Y
 function drawPlatObj(p2, S, X, Y, RW, ty) {
   if (S.palm) return drawPlatPalm(p2, S, X, Y, RW, ty);
+  if ((S.rock || S.stand) && typeof drawPlatRock === 'function') {
+    if (S.stand && !S.plate) S.plate = (q, X2, Y2, RW2, ty2) => drawPlatObjPlate(q, S, X2, Y2, RW2, ty2);
+    return drawPlatRock(p2, S, X, Y, RW, ty);
+  }
+  return drawPlatObjPlate(p2, S, X, Y, RW, ty);
+}
+// the fired deck plate itself, three lengths and three-sliced past the longest
+function drawPlatObjPlate(p2, S, X, Y, RW, ty) {
   const im = MEDIA_IMG[S.key];
   let P = S.p[0], best = 1e9;
   for (const q of S.p) { const d = Math.abs(q.slab * RW / q.w - PLAT_OBJ_SLAB); if (d < best) { best = d; P = q; } }
@@ -8572,7 +8598,8 @@ function tileSig(id) {
   return [tileGridId(id), typeof themeId === 'function' ? themeId() : '', br, f.taughtBreak ? 1 : 0, frac,
     id === 'D3' ? (d3KernelShut() ? 0 : 1) : '', id === 'X1' && G.roomId === 'X1' && G.x1Bridge ? 1 : 0,
     tileArtState(ROCK_ART[def.zone]), tileArtState('platforms'), tileArtState('strataRubble'),
-    tileArtState('strataIceB'), tileArtState('strataLava'), tileArtState(ik)].join('|');
+    tileArtState('strataIceB'), tileArtState('strataLava'), tileArtState(ik),
+    typeof kgArtSig === 'function' ? kgArtSig(id) : ''].join('|');
 }
 function tileBytes() { let n = 0; for (const e of tileStore.values()) n += e.bytes; return n; }
 // Throw out the least recently used bakes until the device's budget holds,
@@ -8967,7 +8994,11 @@ function buildSurfaceCurve() {
       const w = 1 - Math.abs(k) / (RAD + 1);
       acc += raw[j] * w; wsum += w;
     }
-    N2[i] = wsum ? acc / wsum : NaN;
+    // (a column with no ground has no surface: the ramp used to carry the curve a tile and a half out
+    // over every shaft and pit, and the crest was drawn along it — a thin strip of ground floating
+    // past the edge with nothing under it, which no collider ever stood her on. Owner, 2026-11-30:
+    // "sharp edges and straight lines for the ground"; tests/kingdom-ground.cjs)
+    N2[i] = wsum && !isNaN(raw[i]) ? acc / wsum : NaN;
   }
   const h1 = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
   const vn = (x) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return h1(i) * (1 - u) + h1(i + 1) * u; };
@@ -9011,8 +9042,23 @@ function buildSurfaceCurve() {
     // went from 0/6 clean runs at AMP=26 to ~5/6 failing at AMP=18 with the
     // fracture left unscaled. Tying it to the same AMP the rest of the pass
     // answers to keeps the ratio the fracture was originally tuned against.
-    const fseed = Math.floor(x * 0.7);
-    if (h1(fseed * 3.7) > 0.72) y += (h1(fseed * 9.1) - 0.5) * 16 * (AMP / 26);
+    // ...AND A FRACTURE IS A FOLD, NOT A CUT (owner, 2026-11-30: "sharp edges and straight lines
+    // for the ground"). The slab used to drop between two neighbouring samples — a 4 px wide
+    // vertical step, the sharpest corner on any floor in the game. It eases across the break over
+    // about 24 px now: the same dropped slab, with a shoulder instead of a cut.
+    const fx = x * 0.7, fseed = Math.floor(fx), fu = fx - fseed;
+    const fOff = (s) => h1(s * 3.7) > 0.72 ? (h1(s * 9.1) - 0.5) * 16 * (AMP / 26) : 0;
+    // (the shoulder straddles the break and is narrow — FOLD of a slab either side — so every slab
+    // keeps its own height across almost all of it, as it always had: the ground she was tuned on is
+    // the same ground, without the cut)
+    const FOLD = 0.26, side = fu < 0.5 ? -1 : 1, fd = side < 0 ? fu : 1 - fu;
+    let fy = fOff(fseed);
+    if (fd < FOLD) {
+      // the neighbour's share: half at the break itself (both sides meet there), none a FOLD away
+      const u = 1 - fd / FOLD, w = 0.5 * u * u * (3 - 2 * u);
+      fy += (fOff(fseed + side) - fy) * w;
+    }
+    y += fy;
     // ADD FREELY, CUT CONSERVATIVELY — and this asymmetry is the whole rule.
     // Smoothing a one-tile step produces a ramp that lies BELOW the platform's
     // own top for most of its length, and cutting to that ramp erased 40px of
@@ -9048,6 +9094,9 @@ function buildSurfaceCurve() {
   // A RING STANDS ON A LEVELLED PAD (world.js doorPadCols): the curve lies
   // flat across it — the tile top, no swell — easing back in over a tile at
   // each end so the pad has no lip.
+  // THE KINGDOMS AFTER THE MEADOW SWELL INTO ROLLING GROUND (js/kingdom-ground.js): before the
+  // pads, so a ring still stands level
+  if (typeof kgRelief === 'function') kgRelief(raw, out, soft, N);
   if (typeof doorPadCols === 'function' && typeof DOOR_PAD !== 'undefined') {
     for (const c0 of doorPadCols(G.roomId)) {
       // (flat across the RING'S OWN FOOT — 236 px — and no wider. The tile pad
@@ -9235,7 +9284,7 @@ function* surfaceCurveSteps(x) {
   };
   const P = PAL[G.roomDef.zone] || PAL.A;
   const rock = (typeof isHero === 'function' && isHero()) ? null
-             : (typeof rockTex === 'function' ? rockTex(G.roomDef.zone) : null);
+             : ((typeof kgTex === 'function' && !G.roomDef.indoor && kgTex('ground')) || (typeof rockTex === 'function' ? rockTex(G.roomDef.zone) : null));
   const W = Wt * TILE, H = Ht * TILE;
 
   // a copy of the finished tile layer, so material can be read while the layer
@@ -9463,7 +9512,7 @@ function* groundBandSteps(x, cur) {
     runs.push([i, j]); i = j + 1;
   }
   const ik = (typeof indoorKey === 'function') && indoorKey();
-  const tex = (typeof isHero === 'function' && isHero()) ? null : (ik ? floorTex(ik) : rockTex(G.roomDef.zone));
+  const tex = (typeof isHero === 'function' && isHero()) ? null : (ik ? floorTex(ik) : ((typeof kgTex === 'function' && kgTex('ground')) || rockTex(G.roomDef.zone)));
   const strata = (tex && !ik) ? strataTex(G.roomDef.zone) : null;
   let pat = null, spat = null;
   try { if (tex) pat = x.createPattern(tex, 'repeat'); if (strata) spat = x.createPattern(strata, 'repeat'); } catch (e) { pat = spat = null; }
