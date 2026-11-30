@@ -138,9 +138,16 @@ const { chromium } = require('playwright');
     // (25-100 s until 2026-11-27; the owner asked for shorter fights. A fight, still: never under 15 s)
     check('ALPHA  ...in a fight, not a formality and not a siege (15–100 s)', wins.length > 0 && wins.every(d => d.secs >= 15 && d.secs <= 100), wins.map(d => d.secs + ' s').join(' | '));
     check('ALPHA  ...with something left (at most four of five cores lost)', wins.length > 0 && wins.every(d => d.dmg <= 4), wins.map(d => d.dmg).join(' | '));
+    // (the leap: at least TWICE in a won fight, and at least three times across the three; it was three in
+    // every fight. The owner asked for shorter fights — "I will need less hits to beat it", 2026-11-27,
+    // commit 626da731, which re-banded this file's other Alpha checks for it — and a skilled win is now
+    // 22-30 s, not 25-100. Since the arena frame of 2026-11-28 (commit 35e954ea, the owner's 15% in) the
+    // second seed's fight is a 22 s one that calls the pack twice and leaps twice, springs five times,
+    // and shows every other move of the kit: the kit is shown, in less time to show it in)
     const kit = d => ({ howl: d.states.howl || 0, rend: d.states.rend || 0, leap: d.states.leap || 0, roar: d.states.roar || 0, close: sum(d.states, ['claw', 'bite']), spring: d.states.spring || 0, fury: d.states.fury || 0 });
     check('ALPHA  ...and winning it means having been shown the kit: the howl, the rend, the leap, the roar, claw and bite, the spring, the fury',
-      wins.length > 0 && wins.every(d => { const k = kit(d); return k.howl >= 1 && k.rend >= 2 && k.leap >= 3 && k.roar >= 1 && k.close >= 2 && k.spring >= 1 && k.fury === 1; }),
+      wins.length > 0 && wins.every(d => { const k = kit(d); return k.howl >= 1 && k.rend >= 2 && k.leap >= 2 && k.roar >= 1 && k.close >= 2 && k.spring >= 1 && k.fury === 1; })
+        && wins.reduce((n, d) => n + kit(d).leap, 0) >= 3 * wins.length,
       wins.map(d => JSON.stringify(kit(d))).join(' | '));
     check('ALPHA  ...including the fury\'s chain: after half health it pounces more than once without resting', wins.length > 0 && wins.some(d => (d.chains || 0) >= 1), wins.map(d => (d.chains || 0) + ' chained pounces').join(' | '));
     // ---- GRAVEHORN ----

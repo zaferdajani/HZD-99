@@ -48,6 +48,13 @@ const { chromium } = require('playwright');
       while (Date.now() - t0 < 8000 && !['swingDown', 'swingDownSingle', 'swingDownDual', 'swingDownJoined'].every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth)) await new Promise(r => setTimeout(r, 100));
       // one stage for every part: the meadow, the opening behind her
       window.__stage = (o) => { o = o || {};
+        // THE MEETING COMES AS SHE ENTERS A2 (owner, 2026-11-30, commit a27a4f08: "the moment I enter
+        // the room, he appears"), and nfMeet is set as it begins — so a sealed save staged in A2 would
+        // be met on its first frame and the hatch would already be live. What E and F measure is the
+        // hatch's own rule (rock until nfMeet, progress.js pgHubSealed), so a sealed stage holds the
+        // meeting off; tests/meet.cjs plays the meeting itself.
+        if (!window.__meetCheck) window.__meetCheck = window.meetCheck;
+        window.meetCheck = o.sealed ? () => {} : window.__meetCheck;
         const sv = newSave(1); sv.time = 99; sv.flags.tut = sv.flags.woke = 1; if (!o.sealed) sv.flags.nfMeet = 1;
         Object.assign(sv.flags, o.flags || {}); if (o.mode) sv.weaponMode = o.mode;
         startGame(sv); loadRoom('A2');

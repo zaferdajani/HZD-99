@@ -660,7 +660,11 @@ function cmDrawGear() {
     const tx = l.rtl ? l.x + l.w - 38 : l.x + 38, al = l.rtl ? 'right' : 'left';
     cmPartArt(r, l.frameX, y, 26, r.acquired ? 1 : 0.4);
     ftxt(t(r.name), tx, y - 7, 13, r.acquired ? (on ? '#ffffff' : '#dfe7ee') : '#66788a', al, null, '700');
-    ftxt(t(r.installed ? 'gear_installed' : r.acquired ? 'gear_stored' : 'gear_locked'), tx, y + 9, 10, r.installed ? '#7fe9d4' : '#7c90a1', al, null, '700');
+    // ONE STYLE AT A TIME (C1, tests/crestfight.cjs): a worn seal with an attack block says, in place
+    // of "Installed", whether it sets her fighting style or which seal does (it is installed either
+    // way) — the old gear screen said it on the row and the menu that replaced it had dropped it
+    const note = r.installed && typeof crestStyleNote === 'function' ? crestStyleNote(r.id) : '';
+    cmFitTxt(note || t(r.installed ? 'gear_installed' : r.acquired ? 'gear_stored' : 'gear_locked'), tx, y + 9, l.w - 44, 10, r.installed ? '#7fe9d4' : '#7c90a1', al);
   });
   // the scroll: where in the list, as a thin rail
   if (rows.length > l.visible.length) {
@@ -672,7 +676,8 @@ function cmDrawGear() {
   const dy = l.y + l.visible.length * l.step - 8;
   cmRule(690, 916, dy, 'rgba(233,226,208,0.4)');
   cmTitle(t(cur.name), 803, dy + 20, 13, cur.acquired ? CM_IVORY : '#8a98a4', 'center', 1);
-  ftxt(t(cur.slot) + ' · ' + t(cur.installed ? 'gear_installed' : cur.acquired ? 'gear_stored' : 'gear_locked'), 803, dy + 38, 10, cur.installed ? '#7fe9d4' : '#8ea3b2', 'center', null, '700');
+  const curNote = cur.installed && typeof crestStyleNote === 'function' ? crestStyleNote(cur.id) : '';
+  cmFitTxt(t(cur.slot) + ' · ' + (curNote || t(cur.installed ? 'gear_installed' : cur.acquired ? 'gear_stored' : 'gear_locked')), 803, dy + 38, 226, 10, cur.installed ? '#7fe9d4' : '#8ea3b2', 'center');
   const fight = typeof crestFightText === 'function' && typeof CRESTS !== 'undefined' && Object.prototype.hasOwnProperty.call(CRESTS, cur.id) ? crestFightText(cur.id) : '';
   const lines = wrapText(t(cur.desc), 222, 11).slice(0, fight ? 2 : 3).concat(fight ? wrapText(fight, 222, 11).slice(0, 2) : []);
   lines.forEach((ln, i) => ftxt(ln, 803, dy + 56 + i * 14, 11, i >= (lines.length - (fight ? 2 : 0)) && fight ? '#e2edf5' : '#b2c6d4', 'center', null, '600'));

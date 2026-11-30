@@ -2,9 +2,19 @@
 // sound has to (a) start on the frame it is asked for, (b) read as three
 // distinct claw passes rather than one wash, (c) sit at a sane level next to
 // the sounds around it, and (d) get heavier on the third hit of the string.
+//
+// THE CRYSTAL IS A RECORDED SWORD (owner, 2026-11-27: "the old geeky useless sounds of hitting and
+// jumping like Super Mario ... I asked for real sound effects", commit 626da731; ledger row
+// `fight-foley`): the crystal's two slash synths — the sustained glass ring this harness used to
+// look for, the double's lower ring — are gone. Her blade swings a CC0 recording of a sword cutting
+// air (fl_swing1/2, tools/fight-audio.py), the third beat lower and heavier, the joined pair a hair
+// BRIGHTER (js/audio.js sfxPlain 'atk'). So the weapons are measured with the recordings loaded, and
+// what is checked is the new rule: every weapon's swing is heard, is a recording and not an
+// oscillator, the blade is not the claw and rings on after the cut, and the joined pair sits ABOVE
+// the single (it sat below while it was synthesised glass).
 const { chromium } = require('playwright');
 (async () => {
-  const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium', args: ['--autoplay-policy=no-user-gesture-required'] });
   const p = await b.newPage({ viewport: { width: 960, height: 540 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.addInitScript(() => localStorage.setItem('cb_intro_seen', '1'));
@@ -88,13 +98,31 @@ const { chromium } = require('playwright');
     // produced a user gesture, so her samples had simply never been decoded and
     // the harness had been measuring a voiceless claw by accident.
     HZDT = 1e18;
+    // THE RECORDINGS, LOADED: a take not yet decoded is a swing the player does not hear once
+    // (never an oscillator), so a harness that never decodes them measures silence
+    audioOn(); MUTED = false;
+    const takes = Object.keys(MEDIA_SRC.audio).filter(k => /^(fl_|hz_swing|hz_fin)/.test(k));
+    for (const k of takes) mediaAudio(k);
+    for (let n = 0; n < 150 && takes.some(k => !MBUF[k]); n++) await new Promise(r => setTimeout(r, 100));
+    out.unloaded = takes.filter(k => !MBUF[k]);
+    // what each swing is made of: recordings asked for, oscillators made
+    const osc0 = BaseAudioContext.prototype.createOscillator, pb0 = window.playBuf;
+    let used = null;
+    BaseAudioContext.prototype.createOscillator = function () { if (used) used.osc++; return osc0.apply(this, arguments); };
+    window.playBuf = function (k) { const ok = pb0.apply(this, arguments); if (used && ok && !/^hzd_/.test(k)) used.rec.push(k); return ok; };
+    // one seed for the take's random rate, so single and joined are compared at the same draw
+    const r0 = Math.random;
+    const swing = async (key) => { used = { osc: 0, rec: [] }; Math.random = () => 0.5;
+      try { out[key] = await finger(() => sfx('atk')); } finally { Math.random = r0; }
+      out[key].osc = used.osc; out[key].rec = used.rec; used = null; };
     player.combo = 0;
     G.save.flags.crystal = 0; G.save.flags.crystal2 = 0; G.save.weaponMode = 'claws';
-    out.wClaw = await finger(() => sfx('atk'));
+    await swing('wClaw');
     G.save.flags.crystal = 1; equipWeapon('single');
-    out.wCrystal = await finger(() => sfx('atk'));
+    await swing('wCrystal');
     G.save.flags.crystal2 = 1; G.save.flags.connector = 1; equipWeapon('joined');
-    out.wDouble = await finger(() => sfx('atk'));
+    await swing('wDouble');
+    BaseAudioContext.prototype.createOscillator = osc0; window.playBuf = pb0;
     G.save.flags.crystal = 0; G.save.flags.crystal2 = 0; G.save.weaponMode = 'claws';
     out.join = await finger(() => sfx('crystalJoin'));
     return out;
@@ -102,23 +130,26 @@ const { chromium } = require('playwright');
   for (const k in r) console.log(k.padEnd(14), JSON.stringify(r[k]));
   let bad = 0;
   const chk = (name, ok, det) => { console.log((ok ? 'ok   ' : 'FAIL ') + name + (det ? '  ' + det : '')); if (!ok) bad++; };
-  // the crystal RINGS after the cut; the claw does not
-  chk('single crystal sustains a glass ring the claw lacks',
+  chk('every swing\'s recording is loaded', !r.unloaded.length, r.unloaded.join(', '));
+  // every weapon is HEARD, and heard as a recording: no oscillator in any swing (owner, 2026-11-27)
+  const W = [['claw', r.wClaw], ['crystal', r.wCrystal], ['double', r.wDouble]];
+  chk('every weapon\'s swing is heard, and is a recording, never an oscillator',
+    W.every(([, w]) => w.rec.length && !w.osc && w.centroid > 0 && w.ringAmp + w.centroid > 0),
+    W.map(([n, w]) => n + ' ' + (w.rec.join('+') || 'nothing') + (w.osc ? ' +' + w.osc + ' osc' : '')).join(', '));
+  // the crystal blade is a sword, not the claws: its own take, and a spectral centre >=12% away
+  chk('the blade is not the claw: its own recording, >=12% apart in spectral centre',
+    r.wCrystal.rec.join() !== r.wClaw.rec.join() && Math.min(r.wClaw.centroid, r.wCrystal.centroid) / Math.max(r.wClaw.centroid, r.wCrystal.centroid, 1) < 0.88,
+    'claw ' + r.wClaw.rec.join('+') + ' ' + r.wClaw.centroid + 'Hz, crystal ' + r.wCrystal.rec.join('+') + ' ' + r.wCrystal.centroid + 'Hz');
+  // the blade still RINGS after the cut and the claw does not (unchanged: the recorded sword
+  // carries on through 150-400 ms where the claw's scratch is over)
+  chk('the single blade sustains a ring the claw lacks',
     r.wCrystal.ringAmp > r.wClaw.ringAmp * 2 && r.wCrystal.ringHz > 1200,
     'claw ' + r.wClaw.ringAmp + ' vs crystal ' + r.wCrystal.ringAmp + ' @' + r.wCrystal.ringHz + 'Hz');
-  // the double rings LOWER than the single — a bigger piece of crystal
-  chk('the double\'s ring sits below the single\'s',
-    r.wDouble.ringHz < r.wCrystal.ringHz * 0.85,
+  // the joined pair is the same sword a hair BRIGHTER (js/audio.js: rate x1.06, at the same draw) —
+  // it used to ring lower, as a bigger piece of synthesised glass; the recorded sword is pitched up
+  chk('the joined pair\'s ring sits above the single\'s',
+    r.wDouble.ringHz > r.wCrystal.ringHz * 1.03,
     r.wDouble.ringHz + ' vs ' + r.wCrystal.ringHz + ' Hz');
-  // three distinct spectral centres — no two weapons share a voice
-  const cs = [['claw', r.wClaw.centroid], ['crystal', r.wCrystal.centroid], ['double', r.wDouble.centroid]];
-  let distinct = true;
-  for (let i = 0; i < 3; i++) for (let k = i + 1; k < 3; k++) {
-    const lo = Math.min(cs[i][1], cs[k][1]), hi = Math.max(cs[i][1], cs[k][1]);
-    if (lo / hi > 0.88) distinct = false;
-  }
-  chk('no two weapons share a spectral centre (>=12% apart)',
-    distinct, cs.map(c => c[0] + ' ' + c[1] + 'Hz').join(', '));
   chk('the join sting exists and rings', r.join.ringAmp > 0.01, 'ringAmp ' + r.join.ringAmp);
   console.log('pageerrors:', errs.length ? errs.slice(0, 2) : 'none');
   await b.close();

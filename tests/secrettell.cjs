@@ -156,6 +156,13 @@ const check = (name, ok, detail) => {
     out.floorFlag = !!G.save.flags.taughtFloor;
 
     // ---- 3. the dig: the quarry hatch waits for the lion meeting ----------
+    // THE MEETING COMES AS SHE ENTERS A2 (owner, 2026-11-30, commit a27a4f08: "the moment I enter the
+    // room, he appears"; it used to wait for the east crest) and sets nfMeet as it begins. Booted
+    // without nfMeet, A2 would be met on its first frame — the hatch live, and her held by his roar
+    // and the comic through the strikes below. What this part measures is the hatch's own rule (rock
+    // until nfMeet) and the crust, so the meeting is held off here; tests/meet.cjs plays it.
+    const realMeetCheck = window.meetCheck;
+    window.meetCheck = () => {};
     boot('A2');
     settle(60);
     stand(13, 15, 1);
@@ -176,6 +183,7 @@ const check = (name, ok, detail) => {
     out.digDown = player.y + player.h > 13 * TILE + 16;   // down in what she cut, well under the crust's top
     for (let i = 0; i < 200; i++) update(DT);
     out.digPays = G.save.scrap > s2;
+    window.meetCheck = realMeetCheck;
 
     // ---- 5. the fracture modifier -----------------------------------------
     const realHas = window.brHas;
@@ -227,7 +235,7 @@ const check = (name, ok, detail) => {
   check('...which pays', r.floorPays);
   check('...and retires the floor\'s prompt', r.floorFlag);
   check('A2\'s hulk is a crust two courses deep', r.digBefore === 'BB', r.digBefore);
-  check('the quarry hatch stays intact until NULLFANG\'s east-crest meeting', r.hatchHeldBeforeMeet);
+  check('the quarry hatch stays intact until NULLFANG\'s meeting', r.hatchHeldBeforeMeet);
   check('...one strike from above cuts both', r.digAfter === '..', r.digAfter);
   check('...and the blow rebounds her (the pogo)', r.digRebound != null && r.digRebound < 0, 'vy after the cut ' + r.digRebound);
   check('...she comes down into the hold', r.digDown, 'feet at ' + r.digFeet + ' (crust top 384)');

@@ -22,6 +22,20 @@
         "assets/source/crystal/crystal_double.jpg"
       ],
       "job": "none: the plate itself, cropped to the blade (2026-11-28, the character menu's weapon socket)"
+    },
+    "bladeSingle": {
+      "file": "assets/characters/gear/blade_single.webp",
+      "refs": [
+        "assets/source/crystal/crystal_single.jpg"
+      ],
+      "job": "none: cut by tools/bladecut.py from swordSingle (the crystal_single plate itself) to the blade alone, for the Gear portrait's back carry (2026-11-29)"
+    },
+    "bladeJoined": {
+      "file": "assets/characters/gear/blade_joined.webp",
+      "refs": [
+        "assets/source/crystal/crystal_double.jpg"
+      ],
+      "job": "none: cut by tools/bladecut.py from swordJoined (the crystal_double plate itself) to the blade alone, for the Gear portrait's back carry (2026-11-29)"
     }
   },
   "queue_note": "Weapon art in the game on 2026-11-26 that was NOT made from the crystal plates (a katana, curved twin blades, a gold gem staff). Each is re-fired from the refs above and moved to canon with its job id; the queue only shrinks (tests/weapon-canon.cjs).",

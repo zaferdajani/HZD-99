@@ -242,8 +242,17 @@ const RA = JSON.parse(fs.readFileSync('assets/roomassets.json', 'utf8'));
         n.place = inside ? 'interior' : prop ? 'housing' : rd.cave ? 'cave' : null;
       }
       // ---- 6. every depth door draws — walked
+      // THE DOORS THIS WORLD HAS (gateDoorsAll), not the raw GATE_ROOM table. Since 2026-11-25 (owner:
+      // "the robot story leaves the Meadows through NULLFANG's door", commit 1abe395e) the robot story
+      // stands GATE_STORY's Kingdom-2 ring in A4 where the meadow ring to GA1 stood, and adds its own
+      // doors (the quarry's ring to GA1T, the gallery's hatch). Walking GATE_ROOM measured a door the
+      // game does not draw there — withheld, the frame did not change (A4 > GA1 "0.3%") because the
+      // door that IS there kept being drawn. A door is withheld now from the list the game draws from.
+      const realDoorsAll = gateDoorsAll;
       for (const id of ids) {
-        const defs = (typeof GATE_ROOM !== 'undefined' && GATE_ROOM[id]) ? [].concat(GATE_ROOM[id]) : [];
+        boot(id);
+        const defs = typeof realDoorsAll === 'function' ? realDoorsAll(id).slice()
+          : (typeof GATE_ROOM !== 'undefined' && GATE_ROOM[id]) ? [].concat(GATE_ROOM[id]) : [];
         for (let di = 0; di < defs.length; di++) {
           const def = defs[di];
           boot(id); G.enemies = []; if (G.boss) G.boss.st = 'dorm';
@@ -320,9 +329,8 @@ const RA = JSON.parse(fs.readFileSync('assets/roomassets.json', 'utf8'));
             return { d: c.getImageData(x0, 0, Math.max(1, x1 - x0), cv.height).data, x0, x1 };
           };
           const A = shot();
-          const saved = GATE_ROOM[id]; GATE_ROOM[id] = Array.isArray(saved) ? saved.filter((d, k) => k !== di) : null;
-          if (Array.isArray(GATE_ROOM[id]) && !GATE_ROOM[id].length) GATE_ROOM[id] = null;
-          const B = shot(); GATE_ROOM[id] = saved;
+          gateDoorsAll = (rid) => realDoorsAll(rid).filter(d => !((rid == null ? G.roomId : rid) === id && d.to === def.to && d.at === def.at));
+          let B; try { B = shot(); } finally { gateDoorsAll = realDoorsAll; }
           const diff = (P, Q) => { let n = 0, t = P.d.length / 4; for (let i = 0; i < P.d.length; i += 4) if (Math.abs(P.d[i] - Q.d[i]) + Math.abs(P.d[i + 1] - Q.d[i + 1]) + Math.abs(P.d[i + 2] - Q.d[i + 2]) > 24) n++; return n / t; };
           const door = { room: id, to: def.to, style: def.style || (guard ? 'gate' : dest && dest.cave ? 'mouth' : 'plain'), drawn: diff(A, B), key };
           if (key) {

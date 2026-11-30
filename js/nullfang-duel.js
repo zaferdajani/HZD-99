@@ -98,7 +98,11 @@ const NF_DUEL = Object.freeze({
 // the clump that shakes is always the one nearest her — and no hiding is endless: he is hidden
 // at most lurk + tell (0.95 + 0.60 s), then he must come out.
 const NF_AMB = Object.freeze({
-  warn: 0.34,                    // the gather before the leap in
+  // the gather before the leap in. His body cuts on that leap (Boss.update's body contact), so the
+  // gather is a tell and holds kingdom one's 0.40 floor like every other (header: "Every tell is at
+  // least 400 ms"). It was 0.34: when he already faced the clump there was no pivot ahead of it and
+  // the whole warning was 367 ms (tests/bosswindow.cjs: "usually 867 ms but fell to 367 ms")
+  warn: 0.42,
   inApex: 70, inMax: 560,        // the leap into a clump: apex px, the farthest clump he will take
   lurk: [0.55, 0.95],            // hidden, before the tell (fury: the low end)
   tell: [0.60, 0.50, 0.45],      // the shaking clump, by phase (three = fury)
