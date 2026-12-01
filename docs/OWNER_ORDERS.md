@@ -434,3 +434,12 @@ spare anything."* → `docs/WORLD_CONCEPTS.md` and the pages `docs/logbook/web/w
 (`tools/world-web.cjs`). The insect kingdom is one kingdom (STORY_CANON). Also the same day: the terrain of every
 kingdom to the first kingdom's standard, real water with waves, ripples, splashes and their sounds, and *"juice ...
 for all kingdoms and enemies"*.
+
+## 2026-12-01 — the final arc: THE UNSUNG
+
+*"give grok the ultimate enemy concept, the one that controlled mother ... the gamer will think that he is going to
+release mother, but instead they will see mother trapped, unaffected by her song because she is the one who sings it,
+but trapped behind something flashy, innovative, evil, devilish ... an alien related to the agents in shape, but with
+more evil intent. Flashier, more skills, weapons, maybe a red sword or a purple sword with the black aura ... The
+closure should be as good as the opening, if not better."* → `docs/FINAL_BOSS.md`; the pictures
+`docs/logbook/web/finalboss.md` (`tools/finalboss-web.cjs`, 41 blocks). Same day: *"go with the finished art. Apply it."*

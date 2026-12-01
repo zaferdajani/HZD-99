@@ -151,6 +151,17 @@ WIDOWLOOM), and the scorpion's spire (SMOKER, then **VENOMSPIRE, the sage**: *"m
 this kingdom"*). The scorpion is one of the sages who went down with the Song, and the opening film gains his shot
 (*"which will make us change the intro video"*). The whole world is laid out in `docs/WORLD_CONCEPTS.md`.
 
+## THE UNSUNG: who holds Mother (owner, 2026-12-01)
+
+The evil robot is named. **THE UNSUNG** is the one who looks through the Eye: a robed machine of the agents' family,
+three times the hero's height, the Eye's lens in its hood, the sword HUSH (dark violet crystal, black core). It carried
+every song and had none of its own, so it took Mother's. **Mother is not infected: she is held**, pinned on THE STAVE
+like a note, singing and unable to stop; her own Song does not touch her because she sings it. **MOTHER-V is the shell
+the Unsung grew around her**, singing in her voice: the player breaks it expecting to purify Mother, and finds her
+trapped. THE EYE is the Unsung's face, not a separate final fight. The Unsung is killed, not purified, like its
+agents. The ending answers the opening: the sages fell with the Song; with Mother free, they rise. Full arc:
+`docs/FINAL_BOSS.md`. This supersedes "The evil robot's final name, motives and ending are not fixed" below.
+
 ## World, song and infection
 
 This is a world of robots divided into kingdoms. Each kingdom has its own
