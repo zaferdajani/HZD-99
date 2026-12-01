@@ -2231,6 +2231,8 @@ class Player {
     if (A.purity && c.pure && hasSkill('purity') && c.target && (c.target instanceof Boss || c.target.miniboss)) {
       dm = Math.round(dm * ATK_MOD.purity);
       burst(c.x, c.y, 8, '#ffffff', 220, 0.3, -60, 2.4, true);
+      // the cleansing cut itself (skillfx 'purity'): the red motes struck white on the arc
+      if (typeof bossVfx === 'function' && c.x != null) bossVfx('sk_purity', c.x, c.y, { h: 130, flip: this.face < 0 });
     }
     if (A.crit && relicHas('lens') && chance(ATK_MOD.critChance)) {
       dm *= ATK_MOD.crit;
@@ -2585,6 +2587,8 @@ class Player {
           if (typeof glideHint === 'function') glideHint();
           this.takeoffT = this.takeoff0 = 0.12; this.takeoffCoil = 0;
           burst(this.x + this.w / 2, this.y + this.h, 10, '#8ff6ff', 160, 0.35, 500, 3, true);
+          // the jet itself, generated (skillfx 'thrust', tools/fxsheets.py): out of her feet, riding with her
+          if (typeof bossVfx === 'function') { const me = this; bossVfx('sk_thrust', this.x + this.w / 2, this.y + this.h, { h: 120, follow: () => [me.x + me.w / 2, me.y + me.h] }); }
           if (typeof padRumble === 'function') padRumble(0.4, 0.3, 160);
         }
       }
@@ -2759,6 +2763,17 @@ class Player {
       // the cut the seal draws (drawCrestEdge) is the box the swing really has
       if (blk) { const hb0 = this.hitbox(); this.swingVis.reach = hb0.R + hb0.half; this.swingVis.half = hb0.half; }
       this.startScratchWake(this.swingVis);
+      // her skills' strips are asked for at her first swing, so the first plunge or launcher has its picture
+      if (!G._skFxAsked && typeof bossVfxPrefetch === 'function') {
+        G._skFxAsked = 1;
+        bossVfxPrefetch(['sk_plunge', 'sk_risecut', 'sk_purity', 'sk_reach', 'sk_wave', 'sk_boomer', 'sk_emp', 'sk_thrust', 'sk_reflex']);
+      }
+      // THE LONG RAKE's own light (skillfx 'reach'): the full-length arc over the finisher, riding with her
+      if (this.combo === 2 && hasSkill('reach') && typeof bossVfx === 'function') {
+        const me = this, f0 = this.face;
+        bossVfx('sk_reach', this.x + this.w / 2 + f0 * 40, this.y + this.h * 0.45, { h: 150, flip: f0 < 0,
+          follow: () => [me.x + me.w / 2 + f0 * 40, me.y + me.h * 0.45] });
+      }
       if (hasSkill('wave')) {
         const wn = Math.hypot(ax, ay) || 1;
         const wv = new Proj(this.x + this.w / 2 + ax / wn * 22, this.y + this.h / 2 - 2 + ay / wn * 22,
@@ -2963,7 +2978,9 @@ class Player {
       fireArm(this, arm);
     } else if (inP('CAST') && !arm && hasMod('emp') && this.castCD <= 0 && this.volts >= empCost) {
       this.volts -= empCost; this.castCD = 0.5; sfx('castarc');
-      G.projs.push(new Proj(this.x + this.w / 2 + this.face * 16, this.y + this.h / 2 - 4, this.face * 540, 0, true, Math.round(22 * DF().pdmg), 11, '#7df3ff'));
+      const emp = new Proj(this.x + this.w / 2 + this.face * 16, this.y + this.h / 2 - 4, this.face * 540, 0, true, Math.round(22 * DF().pdmg), 11, '#7df3ff');
+      emp.vfx = 'sk_emp';                // it flies as its generated bolt (skillfx 'emp'; Proj.draw)
+      G.projs.push(emp);
     }
     // the Song — quiets the orders without touching the body
     if (inP('SONG') && this.songCD <= 0 && this.volts >= SONG_COST) {
@@ -3130,6 +3147,8 @@ class Player {
             if (this.swing.ay < 0 && this.swing.wield >= 1 && hasSkill('risecut')) {
               e.vy = -ATTACKS.risecut.kbUp; e.kbT = ATTACKS.risecut.kbT;
               if (this.on) this.vy = -ATTACKS.risecut.lift, this.on = false;
+              // the launcher's own light (skillfx 'risecut'): the crescent sweeping up through what it lifts
+              if (typeof bossVfx === 'function') bossVfx('sk_risecut', e.x + e.w / 2, e.y + e.h / 2, { h: 170, flip: this.face < 0 });
             }
           }
           // A BLOW PAYS FOR A HEAL ONLY WHEN IT WAS EARNED (the gauntlet, 2026-11-24: "trade a hit, heal
@@ -3260,7 +3279,10 @@ class Player {
         // an escape move into an opener.
         if (this.swing.wield >= 1 && hasSkill('plunge')) {
           const px0 = this.x + this.w / 2, py0 = this.y + this.h;
-          G.addRing(px0, py0);
+          // the strike and its shock along the floor (skillfx 'plunge'), laid on the ground's curve; the old
+          // ring only while the strip is still on its way (the ledger: no ring)
+          if (typeof bossVfxReady === 'function' && bossVfxReady('sk_plunge')) bossVfx('sk_plunge', px0, py0, { h: 120 });
+          else G.addRing(px0, py0);
           cam.shake = Math.max(cam.shake, 6);
           burst(px0, py0, 18, '#e8f4ff', 300, 0.5, 200, 3, true);
           for (const e2 of G.enemies) {
@@ -3791,6 +3813,8 @@ class Player {
     }
     if (typeof dmgNote === 'function') dmgNote(src, d);   // what actually cost her cores (js/dmglog.js)
     this.cores -= d; this.iT = hasSkill('reflex') ? 1.65 : 1.3; this.healT = 0;
+    // the blow turned aside (skillfx 'reflex'): shards thrown off the point it met her — never a ring round her
+    if (hasSkill('reflex') && typeof bossVfx === 'function') bossVfx('sk_reflex', this.x + this.w / 2, this.y + this.h * 0.45, { h: 110, flip: this.face < 0 });
     if (typeof combatLog === 'function') combatLog(this, d, Math.min(this.cores + d, d), src || 'incoming', 'hero-hit');
     this.hurtPoseT = guarded ? 0.15 : 0.3;   // limbs flail for a beat while the knockback carries her
     cam.shake = guarded ? 4 : 9; sfx(guarded ? 'block' : 'hurt');
@@ -12282,6 +12306,11 @@ function drawCrestEdge(c, pl, pass) {
 // as it leaves and thinning as it spends. Its hit is the drawn crescent (CLAW_WAVE.r): what looks sharp cuts.
 const CLAW_WAVE = { r: 11, h: 30, life: 0.34 };
 function drawClawWave(c, p) {
+  // its own generated wave first (skillfx 'wave': three claw ribbons flickering in flight)
+  if (typeof bossVfxReady === 'function' && bossVfxReady('sk_wave')) {
+    const k0 = clamp(1 - p.life / CLAW_WAVE.life, 0, 1), a0 = k0 < 0.12 ? k0 / 0.12 : Math.pow(1 - (k0 - 0.12) / 0.88, 1.1);
+    return drawBossVfxLoop(c, 'sk_wave', (G.time || 0) + p.x * 0.01, p.x, p.y, CLAW_WAVE.h * 1.15, false, Math.atan2(p.vy, p.vx), a0);
+  }
   const im = (typeof MEDIA_IMG !== 'undefined') ? MEDIA_IMG.slashFx : null;
   if (!im || !im.naturalWidth) return false;
   const r = RAKE.rake2, k = clamp(1 - p.life / CLAW_WAVE.life, 0, 1);
@@ -12424,7 +12453,10 @@ function drawBoomer(c) {
   const art=typeof MEDIA_RAW!=='undefined' && MEDIA_RAW.heroJoinedProjectile;
   if(art && art.naturalWidth){
     const fx=MEDIA_RAW.swingDualFx;
-    if(fx && fx.complete && fx.naturalWidth){
+    // its own spinning light (skillfx 'boomer'), drawn unrotated: the strip turns by itself
+    if(typeof bossVfxReady==='function' && bossVfxReady('sk_boomer')){
+      c.save();c.rotate(-b.spin);drawBossVfxLoop(c,'sk_boomer',G.time||0,0,0,92,b.vx<0,0,0.9);c.restore();
+    } else if(fx && fx.complete && fx.naturalWidth){
       const cw=fx.naturalWidth/8;
       c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.55;
       c.drawImage(fx,3*cw,0,cw,fx.naturalHeight,-38,-38,76,76);c.restore();

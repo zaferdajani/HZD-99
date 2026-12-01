@@ -25,7 +25,7 @@ const fs = require('fs'), path = require('path');
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
-  await page.goto('http://127.0.0.1:8220/index.html');
+  await page.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await page.waitForFunction(() => typeof startGame === 'function', { timeout: 20000 });
   await page.evaluate(() => {
     // THE PREFETCHER IS OFF BEFORE THE GAME STARTS, not after. The switch below

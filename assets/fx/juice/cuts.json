@@ -1,0 +1,282 @@
+{
+ "metal_impact": {
+  "src": "assets/source/logbook/juicefx/metal_impact_0.webp",
+  "cells": 8,
+  "cw": 252,
+  "ch": 192,
+  "hot": [
+   0.251,
+   0.711
+  ]
+ },
+ "metal_break": {
+  "src": "assets/source/logbook/juicefx/metal_break_0.webp",
+  "cells": 8,
+  "cw": 229,
+  "ch": 224,
+  "hot": [
+   0.458,
+   0.445
+  ]
+ },
+ "plate_impact": {
+  "src": "assets/source/logbook/juicefx/plate_impact_0.webp",
+  "cells": 8,
+  "cw": 234,
+  "ch": 192,
+  "hot": [
+   0.271,
+   0.612
+  ]
+ },
+ "plate_break": {
+  "src": "assets/source/logbook/juicefx/plate_break_0.webp",
+  "cells": 8,
+  "cw": 239,
+  "ch": 224,
+  "hot": [
+   0.474,
+   0.548
+  ]
+ },
+ "spark_impact": {
+  "src": "assets/source/logbook/juicefx/spark_impact_0.webp",
+  "cells": 8,
+  "cw": 216,
+  "ch": 192,
+  "hot": [
+   0.313,
+   0.627
+  ]
+ },
+ "spark_break": {
+  "src": "assets/source/logbook/juicefx/spark_break_0.webp",
+  "cells": 8,
+  "cw": 250,
+  "ch": 224,
+  "hot": [
+   0.526,
+   0.529
+  ]
+ },
+ "crystal_impact": {
+  "src": "assets/source/logbook/juicefx/crystal_impact_0.webp",
+  "cells": 8,
+  "cw": 219,
+  "ch": 192,
+  "hot": [
+   0.261,
+   0.688
+  ]
+ },
+ "crystal_break": {
+  "src": "assets/source/logbook/juicefx/crystal_break_0.webp",
+  "cells": 8,
+  "cw": 238,
+  "ch": 224,
+  "hot": [
+   0.506,
+   0.485
+  ]
+ },
+ "ice_impact": {
+  "src": "assets/source/logbook/juicefx/ice_impact_0.webp",
+  "cells": 8,
+  "cw": 201,
+  "ch": 192,
+  "hot": [
+   0.272,
+   0.632
+  ]
+ },
+ "ice_break": {
+  "src": "assets/source/logbook/juicefx/ice_break_0.webp",
+  "cells": 8,
+  "cw": 234,
+  "ch": 224,
+  "hot": [
+   0.505,
+   0.565
+  ]
+ },
+ "slag_impact": {
+  "src": "assets/source/logbook/juicefx/slag_impact_0.webp",
+  "cells": 8,
+  "cw": 240,
+  "ch": 192,
+  "hot": [
+   0.29,
+   0.839
+  ]
+ },
+ "slag_break": {
+  "src": "assets/source/logbook/juicefx/slag_break_0.webp",
+  "cells": 8,
+  "cw": 232,
+  "ch": 224,
+  "hot": [
+   0.481,
+   0.6
+  ]
+ },
+ "ichor_impact": {
+  "src": "assets/source/logbook/juicefx/ichor_impact_0.webp",
+  "cells": 8,
+  "cw": 202,
+  "ch": 192,
+  "hot": [
+   0.284,
+   0.634
+  ]
+ },
+ "ichor_break": {
+  "src": "assets/source/logbook/juicefx/ichor_break_0.webp",
+  "cells": 8,
+  "cw": 235,
+  "ch": 224,
+  "hot": [
+   0.493,
+   0.523
+  ]
+ },
+ "chitin_impact": {
+  "src": "assets/source/logbook/juicefx/chitin_impact_0.webp",
+  "cells": 8,
+  "cw": 217,
+  "ch": 192,
+  "hot": [
+   0.292,
+   0.629
+  ]
+ },
+ "chitin_break": {
+  "src": "assets/source/logbook/juicefx/chitin_break_0.webp",
+  "cells": 8,
+  "cw": 236,
+  "ch": 224,
+  "hot": [
+   0.478,
+   0.526
+  ]
+ },
+ "wax_impact": {
+  "src": "assets/source/logbook/juicefx/wax_impact_0.webp",
+  "cells": 8,
+  "cw": 216,
+  "ch": 192,
+  "hot": [
+   0.311,
+   0.609
+  ]
+ },
+ "wax_break": {
+  "src": "assets/source/logbook/juicefx/wax_break_0.webp",
+  "cells": 8,
+  "cw": 235,
+  "ch": 224,
+  "hot": [
+   0.505,
+   0.456
+  ]
+ },
+ "cloth_impact": {
+  "src": "assets/source/logbook/juicefx/cloth_impact_0.webp",
+  "cells": 8,
+  "cw": 212,
+  "ch": 192,
+  "hot": [
+   0.364,
+   0.619
+  ]
+ },
+ "cloth_break": {
+  "src": "assets/source/logbook/juicefx/cloth_break_0.webp",
+  "cells": 8,
+  "cw": 214,
+  "ch": 224,
+  "hot": [
+   0.483,
+   0.532
+  ]
+ },
+ "dust_grass": {
+  "src": "assets/source/logbook/juicefx/dust_grass_0.webp",
+  "cells": 8,
+  "cw": 249,
+  "ch": 128,
+  "hot": [
+   0.507,
+   0.973
+  ]
+ },
+ "dust_metal": {
+  "src": "assets/source/logbook/juicefx/dust_metal_0.webp",
+  "cells": 8,
+  "cw": 272,
+  "ch": 128,
+  "hot": [
+   0.519,
+   0.955
+  ]
+ },
+ "dust_rock": {
+  "src": "assets/source/logbook/juicefx/dust_rock_0.webp",
+  "cells": 8,
+  "cw": 292,
+  "ch": 128,
+  "hot": [
+   0.522,
+   0.971
+  ]
+ },
+ "dust_slag": {
+  "src": "assets/source/logbook/juicefx/dust_slag_0.webp",
+  "cells": 8,
+  "cw": 251,
+  "ch": 128,
+  "hot": [
+   0.513,
+   0.971
+  ]
+ },
+ "dust_ice": {
+  "src": "assets/source/logbook/juicefx/dust_ice_0.webp",
+  "cells": 8,
+  "cw": 283,
+  "ch": 128,
+  "hot": [
+   0.505,
+   0.969
+  ]
+ },
+ "dust_org": {
+  "src": "assets/source/logbook/juicefx/dust_org_0.webp",
+  "cells": 8,
+  "cw": 289,
+  "ch": 128,
+  "hot": [
+   0.522,
+   0.985
+  ]
+ },
+ "dust_silk": {
+  "src": "assets/source/logbook/juicefx/dust_silk_0.webp",
+  "cells": 8,
+  "cw": 322,
+  "ch": 128,
+  "hot": [
+   0.507,
+   0.963
+  ]
+ },
+ "dust_sand": {
+  "src": "assets/source/logbook/juicefx/dust_sand_0.webp",
+  "cells": 8,
+  "cw": 237,
+  "ch": 128,
+  "hot": [
+   0.527,
+   0.974
+  ]
+ }
+}

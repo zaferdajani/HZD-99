@@ -1,0 +1,130 @@
+{
+ "A/ground_body.webp": {
+  "src": "meadows_ground_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 122514
+ },
+ "A/fringe.webp": {
+  "src": "meadows_ground_fringe_0",
+  "size": [
+   2048,
+   653
+  ],
+  "bytes": 711432
+ },
+ "cave_A/wall_body.webp": {
+  "src": "meadows_wall_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 126580
+ },
+ "cave_A/fringe.webp": {
+  "src": "meadows_cave_fringe_0",
+  "size": [
+   2048,
+   706
+  ],
+  "bytes": 588854
+ },
+ "B/ground_body.webp": {
+  "src": "conduits_ground_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 145284
+ },
+ "B/fringe.webp": {
+  "src": "conduits_ground_fringe_0",
+  "size": [
+   2048,
+   649
+  ],
+  "bytes": 473016
+ },
+ "B_swamp/ground_body.webp": {
+  "src": "conduits_swamp_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 137894
+ },
+ "B_swamp/fringe.webp": {
+  "src": "conduits_swamp_fringe_0",
+  "size": [
+   2048,
+   782
+  ],
+  "bytes": 581338
+ },
+ "cave_B/wall_body.webp": {
+  "src": "conduits_wall_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 135960
+ },
+ "C/ground_body.webp": {
+  "src": "dragon_ground_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 100144
+ },
+ "cave_C/wall_body.webp": {
+  "src": "dragon_wall_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 79284
+ },
+ "D/ground_body.webp": {
+  "src": "unicorn_ground_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 157954
+ },
+ "D/fringe.webp": {
+  "src": "unicorn_ground_fringe_0",
+  "size": [
+   2048,
+   633
+  ],
+  "bytes": 391090
+ },
+ "cave_D/wall_body.webp": {
+  "src": "unicorn_wall_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 135788
+ },
+ "X/ground_body.webp": {
+  "src": "crystal_ground_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 126238
+ },
+ "X/wall_body.webp": {
+  "src": "crystal_wall_body_0",
+  "size": [
+   1024,
+   1024
+  ],
+  "bytes": 102014
+ }
+}

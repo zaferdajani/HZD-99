@@ -1,0 +1,92 @@
+{
+ "risecut": {
+  "src": "assets/source/logbook/skillfx/risecut__0.webp",
+  "cells": 8,
+  "cw": 175,
+  "ch": 224,
+  "hot": [
+   0.418,
+   0.634
+  ]
+ },
+ "plunge": {
+  "src": "assets/source/logbook/skillfx/plunge__0.webp",
+  "cells": 8,
+  "cw": 225,
+  "ch": 224,
+  "hot": [
+   0.476,
+   0.859
+  ]
+ },
+ "purity": {
+  "src": "assets/source/logbook/skillfx/purity__0.webp",
+  "cells": 8,
+  "cw": 318,
+  "ch": 224,
+  "hot": [
+   0.389,
+   0.585
+  ]
+ },
+ "wave": {
+  "src": "assets/source/logbook/skillfx/wave__0.webp",
+  "cells": 8,
+  "cw": 331,
+  "ch": 224,
+  "hot": [
+   0.528,
+   0.467
+  ]
+ },
+ "reach": {
+  "src": "assets/source/logbook/skillfx/reach__0.webp",
+  "cells": 8,
+  "cw": 252,
+  "ch": 224,
+  "hot": [
+   0.658,
+   0.364
+  ]
+ },
+ "emp": {
+  "src": "assets/source/logbook/skillfx/emp__0.webp",
+  "cells": 8,
+  "cw": 375,
+  "ch": 224,
+  "hot": [
+   0.606,
+   0.528
+  ]
+ },
+ "thrust": {
+  "src": "assets/source/logbook/skillfx/thrust__0.webp",
+  "cells": 8,
+  "cw": 181,
+  "ch": 224,
+  "hot": [
+   0.506,
+   0.041
+  ]
+ },
+ "reflex": {
+  "src": "assets/source/logbook/skillfx/reflex__0.webp",
+  "cells": 8,
+  "cw": 231,
+  "ch": 224,
+  "hot": [
+   0.443,
+   0.601
+  ]
+ },
+ "boomer": {
+  "src": "assets/source/logbook/skillfx/boomer__0.webp",
+  "cells": 8,
+  "cw": 269,
+  "ch": 224,
+  "hot": [
+   0.542,
+   0.785
+  ]
+ }
+}

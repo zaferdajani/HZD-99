@@ -85,7 +85,7 @@ const check = (name, ok, detail) => {
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
   const got = [];
   page.on('response', r => { if (/\/assets\/lowres\//.test(r.url())) got.push(r.url().split('/').pop()); });
-  await page.goto('http://127.0.0.1:8220/index.html');
+  await page.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await page.waitForFunction(() => typeof startGame === 'function', { timeout: 20000 });
 
   const wired = await page.evaluate(() => ({

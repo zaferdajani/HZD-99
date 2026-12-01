@@ -208,9 +208,14 @@ def seq_strip(src):
 
 SEQ = [('vfx_splash_seq', 'splash'), ('vfx_splash_step', 'splash_step'), ('vfx_splash_breach', 'splash_breach'),
        ('vfx_splash_out', 'splash_out'), ('../melt/vfx_splash_seq', 'melt_splash')]
+# takes that are not cut (2026-12-01, the run's sheets looked at one by one): both splash_step takes drew a
+# robot's FOOT in the water (the prompt said no body: the ledger, no character in an effect); splash_out_1
+# drew a figure inside the water; splash_breach_0 came back as a grey matte fill, not water (the ledger:
+# never washed grey). Their kind falls back to the plain sequence until a clean take is fired.
+REJECT = {'vfx_splash_step_0', 'vfx_splash_step_1', 'vfx_splash_out_1', 'vfx_splash_breach_0'}
 for src, out in SEQ:
     for i in (0, 1):
-        if not (SRC / ('%s_%d.webp' % (src, i))).exists():
+        if not (SRC / ('%s_%d.webp' % (src, i))).exists() or ('%s_%d' % (src, i)) in REJECT:
             continue
         st = seq_strip('%s_%d' % (src, i))
         if st is not None:

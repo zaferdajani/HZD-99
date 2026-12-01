@@ -106,6 +106,8 @@ function installReel(cfg) {
   performance.now = () => base + R.t * 1000;
   Date.now = () => dbase + Math.round(R.t * 1000);
   sfx = () => {}; if (typeof playBuf === 'function') playBuf = () => {};
+  // the card shows HER move: the stand-in foe's infection smoke drifting over it hid the effect (2026-12-01)
+  if (typeof infEyeSpawn === 'function') infEyeSpawn = () => null;
   const DT = 1 / 60;
   const K = a => KEYB[a][0];
   R.tap = [];
