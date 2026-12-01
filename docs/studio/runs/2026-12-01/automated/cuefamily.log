@@ -1,0 +1,1 @@
+BLOCKED: Chromium executable is broken (exit 127): /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found

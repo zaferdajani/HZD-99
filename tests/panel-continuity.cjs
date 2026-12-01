@@ -31,6 +31,6 @@ check('A  every panel that plays before the blade exists is declared', missing.l
 check('   ...and in every one of them her hands are empty', armed.length === 0, armed);
 check('B  the file on disk is the one that was looked at (a re-fire must be looked at again)', stale.length === 0, stale);
 check('C  the blade first appears in the forge', (seqs.forge || { game: [] }).game.includes(C.blade_first) && PRE.every(id => !seqs[id].game.includes(C.blade_first)), C.blade_first);
-check('D  the corridor meeting draws NULLFANG from his own panel, not page 14\'s white lion', seqs.meet.game.includes('m_stalk') && !/p14 panel [34]/.test(seqs.meet.text), seqs.meet.game);
+check('D  the corridor meeting draws NULLFANG from his own panel, with no obsolete page 14 contact beat', seqs.meet.game.includes('m_stalk') && !/p14 panel [134]/.test(seqs.meet.text), seqs.meet.game);
 if (bad) { console.log('\nFAILED: ' + bad); process.exit(1); }
 console.log('\nOK — nothing is in her hands before she has made it');
