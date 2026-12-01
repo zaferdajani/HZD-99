@@ -21,7 +21,7 @@ This branch implements only bounded, testable safeguards. It does not regenerate
 | Delta since prior base | 31 commits, 895 changed files, including 779 asset paths |
 | Clean source commit audited | `334e1fc68f2c302a27383e59875e2229743f5d99` |
 | Clean source tree audited | `ef60d4d55396f29964cad55c1db6bfa3c17d0bbc` |
-| Served build ID | `ef60d4d55396` |
+| Served build ID | `93fa9e05283b` |
 | Served index SHA-256 | `aa164ceb36f578b4f3eed8de8e833ab7d773ed8b8ad3a0f2ec3493eefecff9f1` |
 | Served Odyssey SHA-256 | `a19797ffc7629450d7e0034171df10b3c3fcc01b50a35f769e3bd7bdc861732a` |
 
