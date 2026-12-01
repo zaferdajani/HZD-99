@@ -17,10 +17,26 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   const src = fs.readFileSync(path.join(ROOT, 'js/bossvfx.js'), 'utf8');
   const names = [...src.matchAll(/^  (\w+):\s+\{ cells:/gm)].map(m => m[1]);
   const credits = fs.readFileSync(path.join(ROOT, 'assets/CREDITS.md'), 'utf8');
-  const missing = names.filter(n => !fs.existsSync(path.join(ROOT, 'assets/fx/boss', n + '.webp')) || !fs.existsSync(path.join(ROOT, 'assets/source/vfx/boss-2026-11-24', n + '.mp4')));
-  check('A  every strip is on disk with its master clip, and credited', names.length >= 13 && !missing.length && credits.includes('fx/boss/'), { strips: names.length, missing });
+  // three families, each with its own folder and master: the bosses' strips (cut from clips), HER SKILLS
+  // (sk_, cut from skillfx.md sheets) and THE JUICE (jfx_, cut from juicefx.md sheets) — tools/fxsheets.py
+  const fam = n => n.startsWith('sk_') ? { strip: 'assets/fx/skill/' + n.slice(3) + '.webp', master: f => f.startsWith(n.slice(3) + '__'), dir: 'assets/source/logbook/skillfx', credit: 'fx/skill/' }
+    : n.startsWith('jfx_') ? { strip: 'assets/fx/juice/' + n.slice(4) + '.webp', master: f => f.startsWith(n.slice(4) + '_') && /_\d+\.webp$/.test(f), dir: 'assets/source/logbook/juicefx', credit: 'fx/juice/' }
+    : { strip: 'assets/fx/boss/' + n + '.webp', master: f => f === n + '.mp4', dir: 'assets/source/vfx/boss-2026-11-24', credit: 'fx/boss/' };
+  const missing = names.filter(n => { const F = fam(n), d = path.join(ROOT, F.dir);
+    return !fs.existsSync(path.join(ROOT, F.strip)) || !fs.existsSync(d) || !fs.readdirSync(d).some(F.master) || !credits.includes(F.credit); });
+  check('A  every strip is on disk with its master clip, and credited', names.length >= 13 && !missing.length, { strips: names.length, missing });
   const js = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js') && f !== 'bossvfx.js').map(f => fs.readFileSync(path.join(ROOT, 'js', f), 'utf8')).join('\n');
-  const unused = names.filter(n => !js.includes("'" + n + "'"));
+  // the juice asks by material and ground: juicePic(mat + '_impact' | '_break') for every JUICE_MAT
+  // material, juicePic('dust_' + s) for every JUICE_SURF ground — a name counts as asked for only when
+  // that call is in the code AND its material or ground is one the game has
+  const jsrc = fs.readFileSync(path.join(ROOT, 'js/juice.js'), 'utf8');
+  const keysOf = (t) => { const m = jsrc.match(new RegExp('const ' + t + ' = \\{([\\s\\S]*?)\\n\\};')); return m ? [...m[1].matchAll(/^  (\w+):/gm)].map(x => x[1]) : []; };
+  const MAT = keysOf('JUICE_MAT'), SURF = keysOf('JUICE_SURF');
+  const asked = n => { if (js.includes("'" + n + "'")) return true;
+    let m = n.match(/^jfx_(\w+)_(impact|break)$/); if (m && m[1] !== 'dust') return MAT.includes(m[1]) && jsrc.includes("juicePic(mat + '_" + m[2] + "'");
+    m = n.match(/^jfx_dust_(\w+)$/); if (m) return SURF.includes(m[1]) && jsrc.includes("juicePic('dust_' + s");
+    return false; };
+  const unused = names.filter(n => !asked(n));
   check('B  every strip is asked for by an attack', !unused.length, unused.length ? { unused } : names.length + ' used');
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
   const page = await browser.newPage({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' }); const errs = []; page.on('pageerror', e => errs.push(String(e)));
