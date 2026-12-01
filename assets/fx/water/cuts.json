@@ -44,7 +44,7 @@
     2560,
     181
    ],
-   "bytes": 218468
+   "bytes": 127938
   },
   "splash_1": {
    "file": "assets/fx/water/splash_1.webp",
@@ -52,7 +52,39 @@
     2560,
     181
    ],
-   "bytes": 207066
+   "bytes": 109174
+  },
+  "splash_breach_1": {
+   "file": "assets/fx/water/splash_breach_1.webp",
+   "size": [
+    2560,
+    181
+   ],
+   "bytes": 120780
+  },
+  "splash_out_0": {
+   "file": "assets/fx/water/splash_out_0.webp",
+   "size": [
+    2560,
+    181
+   ],
+   "bytes": 142992
+  },
+  "melt_splash_0": {
+   "file": "assets/fx/water/melt_splash_0.webp",
+   "size": [
+    2560,
+    181
+   ],
+   "bytes": 125172
+  },
+  "melt_splash_1": {
+   "file": "assets/fx/water/melt_splash_1.webp",
+   "size": [
+    2560,
+    181
+   ],
+   "bytes": 121432
   },
   "melt_body": {
    "file": "assets/fx/water/melt_body.webp",

@@ -15,8 +15,9 @@
 // tools/juice-audio.py; assets/source/audio/juice/SOURCES.json), played at the level its measured
 // loudness asks for (JUICE_RMS, from the cutting tool), never a level typed. No light, rim, halo or
 // ring round a body: the flash is the body's own fill, the debris flies off it. The small debris here
-// is code (as addPart and metalBurst always were); the big impact and break pictures wait on the
-// generator (docs/logbook/web/juicefx.md). Water is not here: it has its own file and its own owner.
+// is code (as addPart and metalBurst always were); the big impact and break pictures and the ground's
+// dust are generated (docs/logbook/web/juicefx.md, cut by tools/fxsheets.py, played by juicePic).
+// Water is not here: it has its own file and its own owner.
 //
 // Names: `juice`/`JUICE_`. tests/juice.cjs prints the table of gaps and holds it at none.
 // ===========================================================================
@@ -250,6 +251,8 @@ function juiceStruck(e, x, y, move) {
   // guardian too heavy to throw, shakes where it stands (drawn only: it moves nothing in the fight)
   e.juiceJolt = now + (big ? 120 : 150); e.juiceJoltAt = now; e.juiceJoltDir = away;
   if (typeof infEyeReduced === 'function' && infEyeReduced()) return;
+  // its own impact, generated (juicefx '<mat>.impact'): thrown the way the blow went
+  juicePic(mat + '_impact', x, y, { h: big ? 150 : 100, flip: away < 0 });
   const M = JUICE_MAT[mat];
   const acc = M.acc || (mat === 'metal' || mat === 'plate' ? JUICE_ZONE_ACC[G.roomDef && G.roomDef.zone] : null);
   if (acc) juiceFx(() => juiceAcc(x, y, big ? 6 : 4, acc, away, 240));
@@ -272,7 +275,16 @@ function juiceFall(e, kx, say) {
   juiceFx(() => juiceDice(() => { for (let i = 0; i < 2; i++) metalBurst(cx + juiceRnd(-hb.w * 0.25, hb.w * 0.25), cy + juiceRnd(-hb.h * 0.2, hb.h * 0.2), Math.ceil(n / 2), true, away, mat, e); }));
   const M = JUICE_MAT[mat];
   if (M.acc) juiceFx(() => juiceAcc(cx, cy, big ? 14 : 8, M.acc, away, 300));
+  // its own break, generated (juicefx '<mat>.break'), the size of the body that breaks
+  juicePic(mat + '_break', cx, cy, { h: big ? 240 : clamp(hb.h * 1.6, 110, 180), flip: away < 0 });
   if (big && typeof cam !== 'undefined') cam.shake = Math.max(cam.shake || 0, 6);
+}
+// THE BIG PICTURES (docs/logbook/web/juicefx.md, cut by tools/fxsheets.py into js/bossvfx.js's table as
+// jfx_*): played as light over the code-drawn debris, never round a body. Says whether it was asked for.
+function juicePic(name, x, y, o) {
+  if (typeof bossVfx !== 'function' || typeof BOSS_VFX === 'undefined' || !BOSS_VFX['jfx_' + name]) return false;
+  if (typeof G !== 'undefined' && G.artProbe) return false;
+  return !!bossVfx('jfx_' + name, x, y, o);
 }
 // the colour a guardian's own break burst takes (entities.js Boss.die: it was white)
 function juiceBreakCol(e) {
@@ -328,6 +340,8 @@ function juiceDust0(kind, x, y, dir, power) {
       S.shape === 'puff' ? juiceRnd(2.5, 4.5) : juiceRnd(1.6, 3), S.grav, false);
     if (p) { p.surf = s; p.fx = S.shape; p.angle = juiceRnd(0, 3); p.spin = juiceRnd(-8, 8); }
   }
+  // the ground's own dust, generated (juicefx 'dust.<surface>'), standing on the ground at her feet
+  if (kind !== 'step') juicePic('dust_' + s, x, y, { h: kind === 'land' ? 40 + 34 * (power || 0.5) : 42, flip: kind === 'dash' && (dir || 1) > 0 });
   // a dash or a hard landing on metal or slag strikes a few sparks
   if (S.spark && kind !== 'step') for (let i = 0; i < 3; i++) {
     const p = addPart(x + juiceRnd(-6, 6), y - 1, -(dir || 1) * juiceRnd(80, 260) * (kind === 'land' ? juiceRnd(-1, 1) : 1), -juiceRnd(40, 160), juiceRnd(0.15, 0.3), S.spark, juiceRnd(1.2, 2), 500, true);
