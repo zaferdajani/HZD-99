@@ -59,6 +59,12 @@ section.kingdom > h2 small { font: 400 12px var(--f-mono); letter-spacing: 0; te
 .tag.role-mini { color: var(--bronze); border-color: color-mix(in srgb, var(--bronze) 50%, var(--line)); }
 .stage { margin-left: auto; font: 500 11px var(--f-mono); color: var(--muted); }
 .brief { padding: 0 14px 10px 16px; color: var(--muted); font-size: 13px; }
+.facts { margin: 0; padding: 10px 14px 4px 16px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; font-size: 13.5px; line-height: 1.45; }
+.facts dt { font: 500 11px/1.9 var(--f-mono); color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts dd.built-no { color: var(--eye); }
+.facts dd.built-yes { color: var(--ok); }
+button.confirm { border: 1px solid var(--ok); color: var(--ok); background: transparent; border-radius: 4px; padding: 6px 12px; font: inherit; cursor: pointer; min-height: 36px; }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; padding: 0 10px 0 12px; }
 .shot { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .shot button.view { padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--chroma); cursor: zoom-in; aspect-ratio: 4 / 3; overflow: hidden; display: block; width: 100%; }
@@ -124,7 +130,7 @@ dialog .dbar button { font: 600 12px var(--f-body); background: var(--panel-2); 
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const STAGES = { approve: "Approval", sheet: "Move sheets", turn: "Angles", parts: "Parts", pose: "Moves", vfx: "Effects", gear: "Gear", env: "World art" };
+  const STAGES = { cast: "Cast & story", approve: "Approval", sheet: "Move sheets", turn: "Angles", parts: "Parts", pose: "Moves", vfx: "Effects", gear: "Gear", env: "World art" };
   const ROLE = { boss: "sage", mini: "mini-boss", agent: "agent", enemy: "enemy", npc: "NPC", hero: "hero", gear: "gear", pet: "ally", env: "world art" };
   let db = null, items = [], verdicts = {}, filter = "wait", stageF = "", gotItems = false;
   try { const f = localStorage.getItem("lb_filter"); if (f) filter = f; const s = localStorage.getItem("lb_stage"); if (s) stageF = s; } catch (e) {}
@@ -158,7 +164,7 @@ dialog .dbar button { font: 600 12px var(--f-body); background: var(--panel-2); 
   document.querySelectorAll(".chip[data-f]").forEach(b => b.addEventListener("click", () => setFilter(b.dataset.f)));
 
   function stageChips() {
-    const present = [...new Set(items.map(i => i.stage))].filter(s => STAGES[s]);
+    const have = new Set(items.map(i => i.stage)); const present = Object.keys(STAGES).filter(s => have.has(s));
     const box = $("stagechips"); box.textContent = "";
     if (present.length < 2) { stageF = ""; return; }
     ["", ...present].forEach(s => {
@@ -202,13 +208,26 @@ dialog .dbar button { font: 600 12px var(--f-body); background: var(--panel-2); 
     });
     const nu = safeUrl(it.now); if (nu) g.appendChild(shot(nu, "Now", "now", null, false, (it.name || "") + ", as the game draws it today"));
     c.appendChild(g);
+    // THE CAST (stage "cast"): who it is, what it does, its moves and whether it is in the game yet
+    if (Array.isArray(it.facts) && it.facts.length) {
+      const dl = document.createElement("dl"); dl.className = "facts";
+      it.facts.forEach(fa => { if (!Array.isArray(fa)) return; const dt = document.createElement("dt"); dt.textContent = String(fa[0] || ""); const dd = document.createElement("dd"); dd.textContent = String(fa[1] || "");
+        if (fa[0] === "Built") dd.className = /^In the game/.test(dd.textContent) ? "built-yes" : /^Not built/.test(dd.textContent) ? "built-no" : ""; dl.append(dt, dd); });
+      c.appendChild(dl);
+    }
     const f = document.createElement("div"); f.className = "cfoot";
     const row = document.createElement("div"); row.className = "row";
     const rb = document.createElement("button"); rb.type = "button"; rb.className = "redo"; rb.textContent = st === "redo" ? "Marked: redo" : "Redo";
     rb.addEventListener("click", () => save(it.id, { pick: null, redo: st !== "redo", note: (verdicts[it.id] || {}).note || "", at: new Date().toISOString(), stage: it.stage || "" }));
     const sv = document.createElement("span"); sv.className = "saved"; if (v.at) sv.textContent = new Date(v.at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    if (it.stage === "cast") {
+      rb.textContent = st === "redo" ? "Marked: change it" : "Change it";
+      const cb = document.createElement("button"); cb.type = "button"; cb.className = "confirm"; cb.textContent = st === "ok" ? "Confirmed" : "Confirm";
+      cb.addEventListener("click", () => save(it.id, { pick: 0, redo: false, note: (verdicts[it.id] || {}).note || "", at: new Date().toISOString(), stage: it.stage || "" }));
+      row.append(cb);
+    }
     row.append(rb, sv);
-    const ta = document.createElement("textarea"); ta.id = "note-" + it.id; ta.placeholder = "What is wrong, or what to keep (optional)"; ta.value = v.note || "";
+    const ta = document.createElement("textarea"); ta.id = "note-" + it.id; ta.placeholder = it.stage === "cast" ? "What to change in its look, story, role or moves (optional)" : "What is wrong, or what to keep (optional)"; ta.value = v.note || "";
     ta.addEventListener("change", () => { const cur = verdicts[it.id] || {}; if ((cur.note || "") === ta.value) return; save(it.id, Object.assign({ pick: null, redo: false, stage: it.stage || "" }, cur, { note: ta.value, at: new Date().toISOString() })); });
     f.append(row, ta); c.appendChild(f);
     return c;
@@ -240,6 +259,8 @@ dialog .dbar button { font: 600 12px var(--f-body); background: var(--panel-2); 
     });
   }
 
+  // #cast opens straight on the cast and the story
+  if (location.hash === "#cast") { stageF = "cast"; filter = "all"; }
   setFilter(filter);
   const timer = setTimeout(() => { if (!gotItems) status("The logbook is taking long to open. Reload the page to try again.", true); }, 10000);
   window.claude && window.claude.use && window.claude.use("db").then((d) => {

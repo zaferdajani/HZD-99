@@ -1,0 +1,3803 @@
+[
+ {
+  "char": "kingdom_wake",
+  "name": "THE STORY: THE OPENING",
+  "kingdom": "The hero and her allies",
+  "korder": 0,
+  "order": 0.01,
+  "role": "env",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "The journey",
+    "The opening film: the sages go down with the hijacked Song. Then the Sleep Storage: she sleeps in the last occupied Cradle; a drip shorts a frayed cable, the surge wakes her, the player presses UNPLUG, and she walks out into the road to the city. Every save point is a Cradle like hers."
+   ],
+   [
+    "Story doc",
+    "docs/WAKE_ROOM.md"
+   ],
+   [
+    "Built",
+    "The wake room art is in Grok's queue (wake_room.md)"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/a037e8d055b9b45d1856871d636a6a61",
+    "label": "Comic"
+   }
+  ]
+ },
+ {
+  "char": "hero",
+  "name": "HZD-99",
+  "kingdom": "The hero and her allies",
+  "korder": 0,
+  "order": 0.1,
+  "role": "hero",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Hero"
+   ],
+   [
+    "Story",
+    "HZD-99, an old legacy robot cat left asleep in the Sleep Storage. Sleep is why the hijacked Song never reached her. She wakes by accident to a world gone wrong, and sets out to purify the sages and bring Mother's song back."
+   ],
+   [
+    "In the game",
+    "The player. Runs, jumps, dashes, climbs; fights with claws, then the crystal sword she earns; purifies each sage with the hold-to-purify cut; rests and saves at Cradles."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/48f4331dccd533b0ce444a76b9b83253",
+    "label": "Canon"
+   }
+  ]
+ },
+ {
+  "char": "pack_wolf",
+  "name": "Her pack wolf",
+  "kingdom": "The hero and her allies",
+  "korder": 0,
+  "order": 0.2001,
+  "role": "pet",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Ally"
+   ],
+   [
+    "Story",
+    "A young wolf of the meadow pack who follows her once she earns the pack's trust; later she can call the Alpha and ride him."
+   ],
+   [
+    "In the game",
+    "Ally: follows her, bites what she fights, can be called and ridden (the pack ladder)."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/1676e8ea986b55f0ed20ddbd4a9c5e78",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/81e3b72bd101db3fcb4ade644164b11d",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/4e0d758d0aa028f6bf6d839b035b66fd"
+ },
+ {
+  "char": "kingdom_meadows",
+  "name": "THE STORY OF SCRAP MEADOWS",
+  "kingdom": "Scrap Meadows",
+  "korder": 1,
+  "order": 1.01,
+  "role": "env",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "The journey",
+    "She wakes in the city's edge, learns to fight in the junk jungle, earns the crystal sword in the quarry cave, faces the rhino, the wolves and their king, and frees the lion."
+   ],
+   [
+    "Chapter",
+    "The Junk Jungle - GRAVEHORN's first sighting; the agent TALLYMAN"
+   ],
+   [
+    "Chapter",
+    "The Quarry - GRAVEHORN, the rhino"
+   ],
+   [
+    "Chapter",
+    "The Wolf Grounds - THE ALPHA, the wolf king"
+   ],
+   [
+    "Chapter",
+    "The Sage's Clearing - NULLFANG, the Meadow Sage"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/89e595f05170dc16c51107fbabc9be03",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/5cee7bff4f1634c5a5faa19cb3d72dba",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/e618da04ff01e869bfc8c7c0a9d763c0",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/62e7f72c9acee96be0a15733496a9e5e",
+    "label": "Concept"
+   }
+  ]
+ },
+ {
+  "char": "ratchet",
+  "name": "Ratchet",
+  "kingdom": "Scrap Meadows",
+  "korder": 1,
+  "order": 1.3002,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "The old tinker. A marble-stone necklace kept the Song out of his head; he pulled his own battery and slept until she reconnected it. He shapes her first sword from the raw marble."
+   ],
+   [
+    "In the game",
+    "NPC and merchant: wakes when she restores his battery, runs the Emporium (volt pack, lives, gear), forges the crystal sword."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/60d7931534451d198ec8bd989e8c5740",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/e333d1100df942fc78361f70adefa6cc",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/44eb863041781e73cadc1c438a035bb4"
+ },
+ {
+  "char": "servo",
+  "name": "Old Servo",
+  "kingdom": "Scrap Meadows",
+  "korder": 1,
+  "order": 1.3003,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "An old service robot of the city who hid from the Song and helps her find her way."
+   ],
+   [
+    "In the game",
+    "NPC: early guide and errand-giver."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/3334b5bfea492c4216e139a17e33b169",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/3bccdcbe0dd909e6514e2e6c9c661c28",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/c878f1561674e6f3809ef633cff7e923"
+ },
+ {
+  "char": "pack_wolf_foe",
+  "name": "Pack wolf",
+  "kingdom": "Scrap Meadows",
+  "korder": 1,
+  "order": 1.4004,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "The meadow's wolves, ridden by the Eye's orders through LEASH."
+   ],
+   [
+    "In the game",
+    "Enemy: hunts in packs across the Wolf Grounds; comes for her once it sees her."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/a70e20c9875551bea2560d134700e0b2",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/b8fee7cfee6abb0516c1d9051ca7a9b7",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/ddd6f891ff764ae486f3a90f170d46b2"
+ },
+ {
+  "char": "gravehorn",
+  "name": "GRAVEHORN",
+  "kingdom": "Scrap Meadows",
+  "korder": 1,
+  "order": 1.5005,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "First Soldier of the Eye: a war-machine rhino guarding the quarry."
+   ],
+   [
+    "In the game",
+    "Mini-boss: the quarry fight; its weak point is the hump, bare when its horn is thrown."
+   ],
+   [
+    "Moves",
+    "charge \u00b7 horn toss \u00b7 horn missile \u00b7 rear kick \u00b7 the BUCK \u00b7 the RAGE"
+   ],
+   [
+    "Weak point",
+    "the hump, bare when his horn is away"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/41ecc423bc3f34a8bbecb1083cc28ba0",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/9dd6613cd709575dd62320e8deb02c41",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/662532d760029daff08912b0b1c94eca"
+ },
+ {
+  "char": "chime",
+  "name": "CHIME",
+  "kingdom": "Scrap Meadows",
+  "korder": 1,
+  "order": 1.5006,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "A bell construct the Eye set to ring the corrupted Song across the meadow."
+   ],
+   [
+    "In the game",
+    "Mini-boss: rings shards and bursts; linked to the sage's clearing."
+   ],
+   [
+    "Moves",
+    "ring of notes \u00b7 aimed notes \u00b7 the TOLL \u00b7 the PEAL"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/a464d27ca9e99655ddbbd185913e40b7",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/d1ff3ecd5f716151a4d25e07beda2364",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/a1b37444bf319fc472e1d386f755c025"
+ },
+ {
+  "char": "alpha",
+  "name": "THE ALPHA",
+  "kingdom": "Scrap Meadows",
+  "korder": 1,
+  "order": 1.5007,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "The wolf king, kept in line by the Eye's leash; freed, he becomes hers to call and ride."
+   ],
+   [
+    "In the game",
+    "Mini-boss: the Wolf Grounds duel; after it, her ally and mount."
+   ],
+   [
+    "Moves",
+    "claw rake \u00b7 bite \u00b7 corkscrew leap \u00b7 clinch and shake \u00b7 rend \u00b7 the HOWL that calls the pack \u00b7 the ROAR that stuns \u00b7 the FURY QUAKE"
+   ],
+   [
+    "Weak point",
+    "its flank after a missed leap"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/8246a3fa80c1c040dbfa940f571ced0e",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/9cfbe1b2187830df4ef74c82614e68c3",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/33bd9bc613ffe4a05ac30d107c195b38"
+ },
+ {
+  "char": "tallyman",
+  "name": "TALLYMAN",
+  "kingdom": "Scrap Meadows",
+  "korder": 1,
+  "order": 1.6009,
+  "role": "agent",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Agent of the Eye (killed, not purified)"
+   ],
+   [
+    "Story",
+    "An agent of the Eye who counts and surveys the meadow for it; he speaks of the agent before the sage."
+   ],
+   [
+    "In the game",
+    "Agent fight (killed, not purified): staff, ember bolts, ground rings."
+   ],
+   [
+    "Moves",
+    "staff lunge \u00b7 ember ring \u00b7 the COUNT \u00b7 the SIGHTING \u00b7 the PLUMB \u00b7 the VAULT \u00b7 the UNBINDING"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/4377a325c116aef12644c879d875ab80",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/307a4f62b56e44fe554ca9a97c10f4c3",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/9572db19534c7e5985e8bf43a420be73"
+ },
+ {
+  "char": "leash",
+  "name": "LEASH",
+  "kingdom": "Scrap Meadows",
+  "korder": 1,
+  "order": 1.601,
+  "role": "agent",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Agent of the Eye (killed, not purified)"
+   ],
+   [
+    "Story",
+    "The agent made to control the wolf pack: chains and a collar ring."
+   ],
+   [
+    "In the game",
+    "Agent fight: chains that pull her in; holds the Alpha's leash."
+   ],
+   [
+    "Moves",
+    "chain lash \u00b7 collar throw \u00b7 ember ring \u00b7 the LEASH CALL"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/b6c14eb638a2dd537ee12f875b27baf1",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/520c96ca357da0ec17a693c6a5322c3c",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/df4d9714a6f7118056e0caa75d194ad0"
+ },
+ {
+  "char": "nullfang",
+  "name": "NULLFANG",
+  "kingdom": "Scrap Meadows",
+  "korder": 1,
+  "order": 1.7008,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "The Meadow Sage, the lion, hidden in the giant steel banana leaves, corrupted by the Song."
+   ],
+   [
+    "In the game",
+    "Sage boss: two phases with a stunning roar; purified, he stands golden and opens the way on."
+   ],
+   [
+    "Moves",
+    "paw swipe \u00b7 heavy rake \u00b7 pounce \u00b7 bite \u00b7 rear-up slam \u00b7 null bolts \u00b7 the ROAR that freezes her \u00b7 the AMBUSH from the leaves"
+   ],
+   [
+    "Weak point",
+    "his flank after a missed pounce"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/0aa7f7196d897043279d84bc3d0b9ac1",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/0d3025beeb59449fbb9418af38fc5c0a",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/710e48aa4e7d840c44adaf65ae21071c"
+ },
+ {
+  "char": "kingdom_conduits",
+  "name": "THE STORY OF DATA CONDUITS",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.01,
+  "role": "env",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "The journey",
+    "She crosses the cable canyons, goes down into the sewers, rides the ferry through the swamp past the piranhas and the crocodile, finds the agent behind the waterfalls, and climbs to the eagle's eyrie."
+   ],
+   [
+    "Chapter",
+    "The Cable Canyons - CARRIER, the courier drone"
+   ],
+   [
+    "Chapter",
+    "The Sewers - the sewer's turns"
+   ],
+   [
+    "Chapter",
+    "The Drowned Swamp - MIREJAW, the crocodile"
+   ],
+   [
+    "Chapter",
+    "The Underfalls - UNDERTOW, the agent"
+   ],
+   [
+    "Chapter",
+    "The Eyrie - TALONHOST, the iron eagle"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/762f8bb7a1154eb2b5151e9d95e2a15c",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/db5c972d424f2fae6ef96016c68a2435",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/d1f64a0240b67b71f10f223020e85228",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/05ed5c6a19411f52c13800a0fb10115d",
+    "label": "Concept"
+   }
+  ]
+ },
+ {
+  "char": "mono",
+  "name": "Mono, the Oracle",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.3011,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "The Oracle of the Data Conduits, a seer robot who reads the flow of signals."
+   ],
+   [
+    "In the game",
+    "NPC: tells her where the Conduits' sage is and what blocks the way."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/928a02c4d73e96196eed1e3fb7dae6bf",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/61f5acb01c514c88ccb49005186584e0",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/ed450454d75cdf4a9526861ce02b1c40"
+ },
+ {
+  "char": "rivet",
+  "name": "Rivet",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.3012,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "A Conduits worker robot who survived in the sewers."
+   ],
+   [
+    "In the game",
+    "NPC: helper and small quests in the Conduits."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/eb1dd3e94886b03e12b05b7e9bdffb17",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/e9878338f8038e7dc55ac71522e6d386",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/71227f91d26ad7c2768a01ca3f40cfc7"
+ },
+ {
+  "char": "bilge",
+  "name": "Bilge",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.3013,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "A robot frog ferryman of the swamp."
+   ],
+   [
+    "In the game",
+    "NPC: ferries her across the swamp for a fare, always asking first."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/5baac7f8dcb1b4bea6baed7145f9f5a3",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/f3d35af757979787243109451bf0eda0",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/5f4346e7b4df1c537781021d950aeadb"
+ },
+ {
+  "char": "flier",
+  "name": "Iron eagle (flock)",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.4014,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "The iron eagles of TALONHOST's flock."
+   ],
+   [
+    "In the game",
+    "Enemy: dives at her in the canyons."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/59bc523b1f7019ef29f3c217476165b5",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/ab728442fecd30519661de5f902163c5",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/d3d3f592e5be543f17fccaa47bc0ec8d"
+ },
+ {
+  "char": "turret",
+  "name": "Turret",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.4015,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Conduit defence turrets turned by the Song."
+   ],
+   [
+    "In the game",
+    "Enemy: fixed guns that track and fire."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/1fa922cc7c5ecfe70ddf0e2217ee382d",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/1feded6576e1b35b87fc791c56403e07",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/ab954e87bd7b43b69fe0245ef94120cd"
+ },
+ {
+  "char": "breaker",
+  "name": "The Breaker",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.4016,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "A heavy breaker machine of the Conduits."
+   ],
+   [
+    "In the game",
+    "Enemy: armoured bruiser that smashes the ground."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/b011bc9043973d4afd5fc9454367ff51",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/250da3b16bce2245eb846abba00c09cd",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/1d7804ef44022940ff699560f5c654d1"
+ },
+ {
+  "char": "carrier",
+  "name": "CARRIER",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.5017,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "A construct that ferries the Song's signal through the Conduits."
+   ],
+   [
+    "In the game",
+    "Mini-boss: gives a piece and speaks of its agent."
+   ],
+   [
+    "Moves",
+    "parcel toss \u00b7 route lunge \u00b7 the PEAL"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/3e3c642194865fb7245856dcaf9cfa24",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/ceac44fb4b70052657586ed56077b598",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/0fb44d22dbbd1a836a45b0220567b037"
+ },
+ {
+  "char": "mirejaw",
+  "name": "MIREJAW",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.5018,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "The swamp crocodile."
+   ],
+   [
+    "In the game",
+    "Mini-boss: hide turns blows, jaws and belly do not; the death roll."
+   ],
+   [
+    "Moves",
+    "leap bite \u00b7 death roll \u00b7 tail slam \u00b7 the BELLOW"
+   ],
+   [
+    "Weak point",
+    "the open jaws in its threat gape"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/74f8f82d026476e2299b5799f0ef7100",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/1c2ce73f81a5f0002fc8167371ddf5e3",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/cf55d2d7ccbce083ef9088f4ac4bdf2a"
+ },
+ {
+  "char": "undertow",
+  "name": "UNDERTOW",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.6019,
+  "role": "agent",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Agent of the Eye (killed, not purified)"
+   ],
+   [
+    "Story",
+    "The drowned agent of the Conduits."
+   ],
+   [
+    "In the game",
+    "Agent fight: drags and floods; right before the sage."
+   ],
+   [
+    "Moves",
+    "staff lunge \u00b7 drowning wave \u00b7 the UNDERTOW"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/9e83b21dc95bcfdbd6eeb733d8def6cf",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/340079e6bef2f9bd3a5efd2b1e87a12c",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/c014401418f8b145ee1dc583a15f8f6b"
+ },
+ {
+  "char": "talonhost",
+  "name": "TALONHOST",
+  "kingdom": "Data Conduits",
+  "korder": 2,
+  "order": 2.702,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "The Conduits' Sage, the iron eagle of the Eyrie."
+   ],
+   [
+    "In the game",
+    "Sage boss: feather volleys and dives; purified, it rises golden."
+   ],
+   [
+    "Moves",
+    "feather volley \u00b7 swoop \u00b7 talon strike \u00b7 the BROODCALL"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/8b82e05e5840d32f1030272b853f3191",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/c7aa67c639540fa370d030eec50c7b25",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/79c1ad1c887c45bd4ebb311f20c1695a"
+ },
+ {
+  "char": "kingdom_dragon",
+  "name": "THE STORY OF THE FOUNDRY",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.01,
+  "role": "env",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "The journey",
+    "She walks the slag roads among hounds, climbs the forge shafts under the wyverns, crosses the casting pits past the basilisk, beats the manticore and the moth, and wakes the dragon in its throne of molten metal."
+   ],
+   [
+    "Chapter",
+    "The Slag Roads - the orthrus pair"
+   ],
+   [
+    "Chapter",
+    "The Forge Shafts - KILN-MOTH"
+   ],
+   [
+    "Chapter",
+    "The Casting Pits - the basilisk's gaze"
+   ],
+   [
+    "Chapter",
+    "The Manticore's Kiln - MANTICORE"
+   ],
+   [
+    "Chapter",
+    "The Furnace Throne - SLAGFATHER, then FURNACE CHOIR"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/1fb2aa525c26b425a8ff0eecc9a01b73",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/3c7e5faa04e7994ddb98f0ae76c7bcaf",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/6de91d6909b90b803b2bf329ecc6c8ad",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/6a77563315583b0902fa81d334af432f",
+    "label": "Concept"
+   }
+  ]
+ },
+ {
+  "char": "patch",
+  "name": "Patch-7",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.3021,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "Patch-7, a Foundry repair robot."
+   ],
+   [
+    "In the game",
+    "NPC: Foundry guide and repairs."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/358743c0483257bcb7eb20f7f19b5eee",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/67473002daaffcb13f4f3744d9e3fdd7",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/c0d3da2edbb4e48e6bf806a8d5d2eebd"
+ },
+ {
+  "char": "cheetah",
+  "name": "Cave cat",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.4022,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Cave cats that hunt the dark under the jungle and the Foundry."
+   ],
+   [
+    "In the game",
+    "Enemy: fast stalkers that stay on guard."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/891c0f139107b5d45729d2be3cbf0b3a",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/e43f97c4ab4ea19cb3924e74402bc27d",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/3d43ca8a2d5a47608d7f7953a57b71f3"
+ },
+ {
+  "char": "kiln",
+  "name": "The Kiln Vent",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.4023,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "A kiln vent that breathes fire."
+   ],
+   [
+    "In the game",
+    "Hazard enemy: timed fire jets."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/8936a61d12ec8641e43f56c1e7c2d641",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/5024216d62efb17649e4de7f97899c5e",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/597be883758bbb2035040226cec0cd2d"
+ },
+ {
+  "char": "blob",
+  "name": "Slag crawler",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.4024,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Slag crawlers, molten scrap that moves."
+   ],
+   [
+    "In the game",
+    "Enemy: crawls and splits."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/3675aef9bb96a994397536f639e14be7",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/21a49049ec3aa1bf6a3b1e61f347cf72",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/cb5cc3bb67fcbbe87765bd39ea68f475"
+ },
+ {
+  "char": "salamander",
+  "name": "Salamander",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.4028,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "A fire salamander of the dragon kingdom."
+   ],
+   [
+    "In the game",
+    "Enemy: Foundry beast."
+   ],
+   [
+    "Moves",
+    "ember spit \u00b7 tail lash \u00b7 lunge bite \u00b7 the WALL-RUN"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "wyrmling",
+  "name": "Cinder wyrmling",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.4029,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "A young cinder wyvern."
+   ],
+   [
+    "In the game",
+    "Enemy: Foundry flier."
+   ],
+   [
+    "Moves",
+    "fire breath \u00b7 dive claw \u00b7 tail barb \u00b7 the SCREECH"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "orthrus",
+  "name": "Orthrus",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.403,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "A two-headed forge hound."
+   ],
+   [
+    "In the game",
+    "Enemy: Foundry beast with a double bite."
+   ],
+   [
+    "Moves",
+    "double bite \u00b7 charge \u00b7 maul \u00b7 the TWIN HOWL"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "basilisk",
+  "name": "Basilisk",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.4031,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "A forge serpent whose gaze stiffens."
+   ],
+   [
+    "In the game",
+    "Enemy: Foundry beast."
+   ],
+   [
+    "Moves",
+    "petrifying gaze \u00b7 strike \u00b7 constrict \u00b7 the BURROW"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "golem",
+  "name": "Forge golem",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.4032,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "A forge golem of slag and iron."
+   ],
+   [
+    "In the game",
+    "Enemy: heavy Foundry beast."
+   ],
+   [
+    "Moves",
+    "anvil smash \u00b7 backhand \u00b7 molten vent \u00b7 the STOMP"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "kilnmoth",
+  "name": "KILN-MOTH",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.5025,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "A moth construct drawn to the Foundry's furnaces."
+   ],
+   [
+    "In the game",
+    "Mini-boss: gives a piece and speaks of SLAGFATHER."
+   ],
+   [
+    "Moves",
+    "cinder shower \u00b7 drop \u00b7 the PEAL"
+   ],
+   [
+    "Built",
+    "Partly in the game"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/4b2f1684d5cd83dc122100432f4cb48f",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/13782c3da2574bd8efb289f518f6782b",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/a9249ce8e1cd1b798c80f4c8ea768526"
+ },
+ {
+  "char": "manticore",
+  "name": "MANTICORE",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.5033,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "The manticore of the lava tubes."
+   ],
+   [
+    "In the game",
+    "Mini-boss of the dragon kingdom."
+   ],
+   [
+    "Moves",
+    "spike volley \u00b7 pounce \u00b7 tail sting \u00b7 wing buffet \u00b7 the ROAR \u00b7 the AIR DIVE"
+   ],
+   [
+    "Weak point",
+    "its tail base after it fires its spikes"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "slagfather",
+  "name": "SLAGFATHER",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.6027,
+  "role": "agent",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Agent of the Eye (killed, not purified)"
+   ],
+   [
+    "Story",
+    "The Foundry's agent with his ladle of molten slag."
+   ],
+   [
+    "In the game",
+    "Agent fight: pours and slag waves; right before the dragon."
+   ],
+   [
+    "Moves",
+    "ladle swing \u00b7 slag pour \u00b7 the CASTING"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/ecd01da2510d6531da1e59271e0a0935",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/cf1e010ca4702945166996506e73fe4d",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/ee5323d554207f4b36c11b295adfd863"
+ },
+ {
+  "char": "furnacechoir",
+  "name": "FURNACE CHOIR",
+  "kingdom": "The Foundry",
+  "korder": 3,
+  "order": 3.7026,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "The Foundry's Sage, the dragon whose furnace heart rings with bells."
+   ],
+   [
+    "In the game",
+    "Sage boss: fireball lob, tail slam, nose-dive, bellows blast, the Forge Bell and the Meltdown."
+   ],
+   [
+    "Moves",
+    "fireball lob \u00b7 tail slam \u00b7 nose-dive drop \u00b7 bellows blast \u00b7 the FORGE BELL \u00b7 the MELTDOWN"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/2b47eddb98736f47974c980b7fce29b1",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/8b72efc340d065346eff094d283f2b88",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/368fc514bbd962c5956f27efbaa7dd08"
+ },
+ {
+  "char": "kingdom_unicorn",
+  "name": "THE STORY OF FROZEN ARCHIVES",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.01,
+  "role": "env",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "The journey",
+    "She crosses the snowfields among stags and ice wolves, searches the frozen stacks, climbs the peaks past the yeti and the owl, beats the griffin and the growing lattice, and frees the unicorn on her glacier."
+   ],
+   [
+    "Chapter",
+    "The Snowfields - the ice wolf pack"
+   ],
+   [
+    "Chapter",
+    "The Frozen Stacks - REDACTOR, the agent"
+   ],
+   [
+    "Chapter",
+    "The Peaks - HOARFROST, the griffin"
+   ],
+   [
+    "Chapter",
+    "The Lattice Vault - LATTICE"
+   ],
+   [
+    "Chapter",
+    "The Glacier - GLACIERE, the unicorn"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/3b6306c3fc4374ddae7934df1f5101e2",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/fc095d823772a4374c04f58cd62fac3f",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/4ec1112209e666efb0b4c39d1db04c48",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/605406db8b1c8c29f81fcb2bf2f5a6bc",
+    "label": "Concept"
+   }
+  ]
+ },
+ {
+  "char": "archivist",
+  "name": "The Nine-Lives Sage",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.3034,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "The Nine-Lives Sage of the Frozen Archives, a keeper of records."
+   ],
+   [
+    "In the game",
+    "NPC: lore and directions in the Archives."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/be0b1e1a7794fe227f502eeea9a6cd5a",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/8d090a8b8de558d597b875d94b46616c",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/d0d7122b0eaaad7d47fd3dedddbe22ea"
+ },
+ {
+  "char": "guard",
+  "name": "Shield-walker",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.4035,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Shield-walkers, riot mechs of the Archives."
+   ],
+   [
+    "In the game",
+    "Enemy: blocks from the front; must be flanked."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/5401815ce54b1a285ae23522d7fdfe63",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/c69df2c30c7b0e9272f6d754976d7cf3",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/10e84dccb2a3f73fdcdb9e543845f5dd"
+ },
+ {
+  "char": "rime",
+  "name": "The Rime Coil",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.4036,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "The Rime Coil, a freezing machine."
+   ],
+   [
+    "In the game",
+    "Hazard enemy: frost bursts."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/277838f1b433fb439c04f5829bde2537",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/aa119e04a4b4aefb16c9ba185da0d8d0",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/ee808816a6690498ed423a003626aa61"
+ },
+ {
+  "char": "rimestag",
+  "name": "Rimestag",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.404,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "An ice stag."
+   ],
+   [
+    "In the game",
+    "Enemy: Archives beast."
+   ],
+   [
+    "Moves",
+    "antler charge \u00b7 rear and stamp \u00b7 antler toss \u00b7 the FROST BELL"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "yeti",
+  "name": "Yeti",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.4041,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "A robot yeti."
+   ],
+   [
+    "In the game",
+    "Enemy: Archives beast."
+   ],
+   [
+    "Moves",
+    "ice boulder throw \u00b7 double-fist slam \u00b7 swipe \u00b7 the CHEST-BEAT ROAR"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "frostwyrm",
+  "name": "Frost wyrm",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.4042,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "An ice serpent."
+   ],
+   [
+    "In the game",
+    "Enemy: Archives beast."
+   ],
+   [
+    "Moves",
+    "burst from the snow \u00b7 frost breath \u00b7 tail sweep \u00b7 the WHITEOUT"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "strix",
+  "name": "Snow strix",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.4043,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "A snow owl."
+   ],
+   [
+    "In the game",
+    "Enemy: Archives flier."
+   ],
+   [
+    "Moves",
+    "silent swoop \u00b7 talon grab \u00b7 frost shriek \u00b7 the HEAD TURN"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "icewolf",
+  "name": "Fenrir pup",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.4044,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "A frost wolf pup."
+   ],
+   [
+    "In the game",
+    "Enemy: Archives beast."
+   ],
+   [
+    "Moves",
+    "lunge bite \u00b7 frost breath \u00b7 pack howl rush \u00b7 the HOWL"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "lattice",
+  "name": "LATTICE",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.5037,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "An ice-lattice construct."
+   ],
+   [
+    "In the game",
+    "Mini-boss: gives a piece and speaks of REDACTOR."
+   ],
+   [
+    "Moves",
+    "ice columns \u00b7 spike shots \u00b7 the PEAL"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/34c61654f289d90f9ab19c573f47b1b2",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/e5c1ee21917782b3e3b127c660093ec1",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/3d446ff1ef45dc668d86e9a7a1782def"
+ },
+ {
+  "char": "griffin",
+  "name": "HOARFROST",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.5045,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "HOARFROST, the ice griffin."
+   ],
+   [
+    "In the game",
+    "Mini-boss of the unicorn kingdom."
+   ],
+   [
+    "Moves",
+    "ice dive \u00b7 feather blades \u00b7 talon rake \u00b7 beak strike \u00b7 the BLIZZARD WINGS \u00b7 the SCREECH"
+   ],
+   [
+    "Weak point",
+    "its wing joints after a dive"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ],
+   [
+    "Picture",
+    "none yet: in the queue"
+   ]
+  ],
+  "images": []
+ },
+ {
+  "char": "redactor",
+  "name": "REDACTOR",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.6039,
+  "role": "agent",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Agent of the Eye (killed, not purified)"
+   ],
+   [
+    "Story",
+    "The agent who blacks out the Archives' records."
+   ],
+   [
+    "In the game",
+    "Agent fight: redaction bars that blank the floor; right before the unicorn."
+   ],
+   [
+    "Moves",
+    "stylus thrust \u00b7 redaction bar \u00b7 ERASURE"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/a67e115a731fce2965d7e2cfe48ee979",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/2be91562251b1f5a21d3ddc94df8b21b",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/defb44bbd04bbf0a520413c25359b1ec"
+ },
+ {
+  "char": "glaciere",
+  "name": "GLACIERE",
+  "kingdom": "Frozen Archives",
+  "korder": 4,
+  "order": 4.7038,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "The Archives' Sage, the void unicorn."
+   ],
+   [
+    "In the game",
+    "Sage boss; purified, it stands golden."
+   ],
+   [
+    "Moves",
+    "void lance \u00b7 shard fan \u00b7 frost dash \u00b7 nova \u00b7 ABSOLUTE ZERO \u00b7 the INFORMATION PRISON"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/db18ee6ba95fe836313054f223a4f389",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/3cb77d4677e1884164c62174415d1caf",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/8b9ce86468735b03350f422b1ca46d10"
+ },
+ {
+  "char": "kingdom_crystal",
+  "name": "THE STORY OF CRYSTAL CACHE",
+  "kingdom": "Crystal Cache",
+  "korder": 5,
+  "order": 5.01,
+  "role": "env",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "The journey",
+    "She follows the seam into the mines, finds the last cutter, outwits the cut-glass agent, and meets the crystal panther in the great geode."
+   ],
+   [
+    "Chapter",
+    "The Seam - the bat swarm"
+   ],
+   [
+    "Chapter",
+    "The Cutting Halls - LAPIDARY, the agent"
+   ],
+   [
+    "Chapter",
+    "The Great Geode - the PRISM PROWLER"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/e3e56411acc3008a1e33a9c603d227ee",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/36f61054ee35e92761b845e2dc9e1d78",
+    "label": "Concept"
+   }
+  ]
+ },
+ {
+  "char": "kerf",
+  "name": "Kerf",
+  "kingdom": "Crystal Cache",
+  "korder": 5,
+  "order": 5.3046,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "A miner robot of the Crystal Cache."
+   ],
+   [
+    "In the game",
+    "NPC: Cache guide."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/79b08c2d4c441617745e0184c43430b9",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/169368e7a55b1f591232d7475ae248df",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/8447bbbfca1fc6f89bff41ab6782a0ca"
+ },
+ {
+  "char": "bat",
+  "name": "Robot bat",
+  "kingdom": "Crystal Cache",
+  "korder": 5,
+  "order": 5.4047,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Robot bats of the crystal caves."
+   ],
+   [
+    "In the game",
+    "Enemy: swoops in the dark."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/2cef1554bac309cdb9ed66ca8b9af2a8",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/022c7c319ec2826c7e4963e8ea55fc36",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/625e88590e46839a3b07f76b21b2c294"
+ },
+ {
+  "char": "lapidary",
+  "name": "LAPIDARY",
+  "kingdom": "Crystal Cache",
+  "korder": 5,
+  "order": 5.6048,
+  "role": "agent",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Agent of the Eye (killed, not purified)"
+   ],
+   [
+    "Story",
+    "The Cache's agent, a gem cutter."
+   ],
+   [
+    "In the game",
+    "Agent fight: crystal shards; right before the panther."
+   ],
+   [
+    "Moves",
+    "wheel cut \u00b7 shard spray \u00b7 the FACET"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/06a8e3f6b264aca2c67080d804db20fc",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/10202332b83679d337eabce0ab376137",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/0515616db8f3f6454348a60b615c82f5"
+ },
+ {
+  "char": "prism",
+  "name": "PRISM PROWLER",
+  "kingdom": "Crystal Cache",
+  "korder": 5,
+  "order": 5.7049,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "The Cache's Sage, the Prism Prowler, a crystal panther."
+   ],
+   [
+    "In the game",
+    "Sage boss; purified, it stands golden."
+   ],
+   [
+    "Moves",
+    "dash slash \u00b7 pounce \u00b7 refracted spread \u00b7 the LIGHT-SPLIT VANISH \u00b7 the ARC OVERLOAD"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/b1494cd6f0a728bedfdca644985b9284",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/1615317f78fe5ea408305e31bebf83fb",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/ee779af4e275d2ea8a39ba8f6545fcc5"
+ },
+ {
+  "char": "kingdom_hum",
+  "name": "THE STORY OF THE HUM",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.01,
+  "role": "env",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "The journey",
+    "She is let into the hive, goes down to the forest floor among the beetles, faces the mantis in the glasshouse, descends into the wasp catacomb to the hornet queen, crosses the spider cave to the black widow, meets the smoke-keeper agent, and frees the scorpion sage. The scorpion was one of the sages who went down with the Song."
+   ],
+   [
+    "Chapter",
+    "The Hive - WAXWARD, the guard bee"
+   ],
+   [
+    "Chapter",
+    "The Underleaf - PITMAW, the antlion"
+   ],
+   [
+    "Chapter",
+    "The Orchid Glasshouse - ORCHIDSCYTHE, the mantis (mini-boss)"
+   ],
+   [
+    "Chapter",
+    "The Wasp Catacomb - HUSHQUEEN, the hornet queen (mini-boss)"
+   ],
+   [
+    "Chapter",
+    "The Spider Cave - WIDOWLOOM, the black widow (the cave's final boss)"
+   ],
+   [
+    "Chapter",
+    "The Scorpion's Spire - SMOKER, the agent, then VENOMSPIRE, the sage"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/99dc329a01b6f3dbe230376b96c26541",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/073487c347e9ec32db6c0db2403069bb",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/653546a4431358865edbe6896d576b7d",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/ebbdd5ba9fa2b6d02629d56671beb6ad",
+    "label": "Concept"
+   }
+  ]
+ },
+ {
+  "char": "wick",
+  "name": "Wick",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.305,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "A candle-maker robot of the Hum."
+   ],
+   [
+    "In the game",
+    "NPC: Hum guide; the venom on the blade."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/4408ebfee45db5c077865f8b0219a602",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/86f4bff81bbfabdb02c3787fd2923413",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "worker",
+  "name": "Worker bee",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.4051,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Worker bees of the hive."
+   ],
+   [
+    "In the game",
+    "Enemy."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/a1d7942884d168a387181e190a10c936",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/4bdd74146440e0e191d3e2b25793031d",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "lancer",
+  "name": "Lancer wasp",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.4052,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Lancer wasps."
+   ],
+   [
+    "In the game",
+    "Enemy: diving stingers."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/d472a8d82030ad089800aaa35868538c",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/4c3bd74adbbee5b8cad300ca486adc98",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "grub",
+  "name": "Grub",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.4053,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Bee larvae."
+   ],
+   [
+    "In the game",
+    "Enemy."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/30b0056046c324d6c03aed244392f148",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/2438f673c8ee978bc85a8fad7f351b16",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "nurse",
+  "name": "Nurse bee",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.4054,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Nurse bees."
+   ],
+   [
+    "In the game",
+    "Enemy: heals the hive."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/d87445e7caa75ed9218186a8cecd21e5",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/9d41a873125607ac7a0be53cb120e4f2",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "dangler",
+  "name": "Dangler spider",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.4055,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Danglers that drop on threads in the spider cave."
+   ],
+   [
+    "In the game",
+    "Enemy."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/187700e626fa2472102adf017ccb9a94",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/165978a816b6cd0b3c76db33c211095f",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "spiderling",
+  "name": "Spiderling",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.4056,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Spiderlings."
+   ],
+   [
+    "In the game",
+    "Enemy: swarms."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/8f5c1c8381610051145e4eb826a8127c",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/6e2f1cf2189bd213c90f7b4f317d5cb7",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "jumper",
+  "name": "Jumping spider",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.4061,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Jumping spiders."
+   ],
+   [
+    "In the game",
+    "Enemy."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/7f8850326d6b57cb82f2023cb8bbb629",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/d5d460991de7664ae54dbfb78b4c636e",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "trapdoor",
+  "name": "Trapdoor spider",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.4062,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Trapdoor spiders."
+   ],
+   [
+    "In the game",
+    "Enemy: ambush from the floor."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/2187fb0b175813181e20c0007be77486",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/3abd7fbbd59abeac247dc40c3c00717e",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "weaver",
+  "name": "Orb-weaver",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.4063,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Orb-weavers."
+   ],
+   [
+    "In the game",
+    "Enemy: webs."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/334dfd0dcc5200bb086fc81a453ff5c7",
+    "label": "A"
+   }
+  ]
+ },
+ {
+  "char": "huntsman",
+  "name": "Huntsman",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.4064,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Huntsman spiders."
+   ],
+   [
+    "In the game",
+    "Enemy: fast runners."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/b5a6083e94a64ef27701b703a1b8ee3b",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/62733747c46b985dd5be489d620dd5d9",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "waxward",
+  "name": "WAXWARD",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.5057,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "The hive's guard bee."
+   ],
+   [
+    "In the game",
+    "Mini-boss of the hive."
+   ],
+   [
+    "Moves",
+    "ram \u00b7 backwards sting \u00b7 head-butt \u00b7 slam \u00b7 the WAX SEAL"
+   ],
+   [
+    "Weak point",
+    "the wax glands on its abdomen, open while it builds a wall"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/05a378b8ec7d082839284a5fabd12317",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/35781b5eeff14decfe98dc728a978a90",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "widowloom",
+  "name": "WIDOWLOOM",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.5058,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "The black widow at the bottom of the spider cave."
+   ],
+   [
+    "In the game",
+    "Mini-boss: the spider cave's final fight."
+   ],
+   [
+    "Moves",
+    "drop and bite \u00b7 swing \u00b7 foreleg stab \u00b7 floor bite \u00b7 STRINGING threads \u00b7 the WRAP"
+   ],
+   [
+    "Weak point",
+    "its thread \u2014 cut it and she falls on her back"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/a89a633df18ab3bbb36633a0fd6bda5a",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/c9431675532f96b8ed187a811722bd02",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "smoker",
+  "name": "SMOKER",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.6059,
+  "role": "agent",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Agent of the Eye (killed, not purified)"
+   ],
+   [
+    "Story",
+    "The agent who keeps the hive dull with smoke."
+   ],
+   [
+    "In the game",
+    "Agent fight: smoke veils; right before the scorpion."
+   ],
+   [
+    "Moves",
+    "censer lash \u00b7 hip swing \u00b7 the PUFF \u00b7 the HOOK \u00b7 the SMOKE BANK"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/afdcb8450cc5b518cca1891fb806463e",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/d1f76ceb13c335cb5206257ee4645f45",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "venomspire",
+  "name": "VENOMSPIRE",
+  "kingdom": "The Hum",
+  "korder": 6,
+  "order": 6.706,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "The Hum's Sage, the scorpion of the spire, who went down with the Song in the opening film."
+   ],
+   [
+    "In the game",
+    "Sage boss; purified, it stands golden."
+   ],
+   [
+    "Moves",
+    "tail strike \u00b7 pincer grab \u00b7 claw sweep \u00b7 rear lash \u00b7 three-stab fury \u00b7 the BURROW \u00b7 the SAND-SWEEP"
+   ],
+   [
+    "Weak point",
+    "the tail base and back while the stinger is stuck in stone"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/0fd86b40882ad976a63e7061a2fb3343",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/5c6ed9cf840ecfdd0688d4275f715962",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/a210ed18069b80c4d718be26d7506acd"
+ },
+ {
+  "char": "mulch",
+  "name": "Mulch",
+  "kingdom": "The Underleaf",
+  "korder": 7,
+  "order": 7.3065,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "A woodlouse robot of the Underleaf."
+   ],
+   [
+    "In the game",
+    "NPC: Underleaf guide."
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/a9f45322da9c54c9468c8df1d0e927ad",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/4f04f7c64df2ed584de7adbe3e7fe562",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "hornback",
+  "name": "Hornback",
+  "kingdom": "The Underleaf",
+  "korder": 7,
+  "order": 7.4066,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Stag beetles."
+   ],
+   [
+    "In the game",
+    "Enemy."
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/8846843fcaa256767eff57dcc57c6525",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/648f18bab8d4433f50af807181c034b2",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "skipper",
+  "name": "Skipper",
+  "kingdom": "The Underleaf",
+  "korder": 7,
+  "order": 7.4067,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Crickets."
+   ],
+   [
+    "In the game",
+    "Enemy: leaps."
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/e076fd772674090fed8c327e4099f9e8",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/1a7cf83cabf8934addc75ea29ffa114d",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "pill",
+  "name": "Pill",
+  "kingdom": "The Underleaf",
+  "korder": 7,
+  "order": 7.4068,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Pill bugs."
+   ],
+   [
+    "In the game",
+    "Enemy: rolls."
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/35afcbf12279f7fa5c34db7ecc13f7ad",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/b35b516490dc4ad69d3ba12a78abf9d0",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "twigling",
+  "name": "Twigling",
+  "kingdom": "The Underleaf",
+  "korder": 7,
+  "order": 7.4069,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Stick insects."
+   ],
+   [
+    "In the game",
+    "Enemy: hides as twigs."
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/bd84f5bf5f74f84bb003d3c8cd8e84d2",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/62747a87474db9c96817d7afbdcd38ea",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "pitmaw",
+  "name": "PITMAW",
+  "kingdom": "The Underleaf",
+  "korder": 7,
+  "order": 7.507,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "The antlion in its sand pit."
+   ],
+   [
+    "In the game",
+    "Mini-boss of the Underleaf."
+   ],
+   [
+    "Moves",
+    "sand flick \u00b7 surge bite \u00b7 DIGGING the funnel"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/2f00939dd63306b3f2dbb10d950768f6",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/0494d5e065ed30d398eb165113e66778",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "dungthrone",
+  "name": "DUNGTHRONE",
+  "kingdom": "The Underleaf",
+  "korder": 7,
+  "order": 7.5071,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "The dung beetle king."
+   ],
+   [
+    "In the game",
+    "Mini-boss of the Underleaf."
+   ],
+   [
+    "Moves",
+    "ball roll \u00b7 rebound \u00b7 growing the ball"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/f7dd6b88a4b769657f39521a38fd7c02",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/60e6f5649124e2ac5f85c55d79749a92",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "pinner",
+  "name": "PINNER",
+  "kingdom": "The Underleaf",
+  "korder": 7,
+  "order": 7.6072,
+  "role": "agent",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Agent of the Eye (killed, not purified)"
+   ],
+   [
+    "Story",
+    "The agent who pins insect specimens."
+   ],
+   [
+    "In the game",
+    "Agent fight: pins her shadow."
+   ],
+   [
+    "Moves",
+    "pin fan \u00b7 aimed pin \u00b7 the RELOAD"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/b5762e8db740a73c7762c1b35c4417e7",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/881a0c7f9f261ecf75806d840bec86c0",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "orchidscythe",
+  "name": "ORCHIDSCYTHE",
+  "kingdom": "The Underleaf",
+  "korder": 7,
+  "order": 7.7073,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "The orchid mantis of the glasshouse."
+   ],
+   [
+    "In the game",
+    "Mini-boss of the insect kingdom."
+   ],
+   [
+    "Moves",
+    "the SNAP \u00b7 the FLIGHT"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/fcb76278f4a7fc6eaff276837d102d48",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/ac0c21c0f1c0db1d90f187ca4373f81b",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "kingdom_nest",
+  "name": "THE STORY OF THE VIRUS NEST",
+  "kingdom": "The Virus Nest",
+  "korder": 8,
+  "order": 8.01,
+  "role": "env",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "The journey",
+    "She pushes through the overgrowth, climbs the signal tower past the lens, faces the last agent in the choir chamber, and reaches Mother's heart and the Eye."
+   ],
+   [
+    "Chapter",
+    "The Overgrowth - the snares"
+   ],
+   [
+    "Chapter",
+    "The Signal Tower - THE LENS"
+   ],
+   [
+    "Chapter",
+    "The Choir Chamber - PUPIL, the last agent"
+   ],
+   [
+    "Chapter",
+    "Mother's Heart - MOTHER-V, then THE EYE"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/07df3c890f514ea37fb62240d8ea8875",
+    "label": "Concept"
+   },
+   {
+    "url": "/_blob/9101cb79eb6bafe453a5d5e3800da273",
+    "label": "Concept"
+   }
+  ]
+ },
+ {
+  "char": "lumen",
+  "name": "Lumen",
+  "kingdom": "The Virus Nest",
+  "korder": 8,
+  "order": 8.3074,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "A lamp robot in the Virus Nest."
+   ],
+   [
+    "In the game",
+    "NPC: the last guide."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/7a38a4181045e2ebebefefa93bad04de",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/fd1a15fd0f0065f3f15f2d93bb951b19",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/e8a1ba38e849d654b806bd5dc19214eb"
+ },
+ {
+  "char": "snare",
+  "name": "The Nest Snare",
+  "kingdom": "The Virus Nest",
+  "korder": 8,
+  "order": 8.4075,
+  "role": "enemy",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Enemy"
+   ],
+   [
+    "Story",
+    "Polyps of machine-flesh that grab."
+   ],
+   [
+    "In the game",
+    "Enemy."
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/20bda94cb50c1dac462fb7f92b0ed8f4",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/0fc3b4090cfc3bc50681f0c1b560729b",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/18330c4e28586830fc491a33aa5e8a97"
+ },
+ {
+  "char": "lens",
+  "name": "THE LENS",
+  "kingdom": "The Virus Nest",
+  "korder": 8,
+  "order": 8.5076,
+  "role": "mini",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Mini-boss"
+   ],
+   [
+    "Story",
+    "The Lens on the signal tower."
+   ],
+   [
+    "In the game",
+    "Mini-boss of the Nest."
+   ],
+   [
+    "Moves",
+    "focused beam \u00b7 lunge \u00b7 the PEAL"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/d3b25209ba3ea2ac88fc20c33754159f",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/689d505d76e0c8db7df243f93260ba2a",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/1888c29537a2dde021bc92635053feed"
+ },
+ {
+  "char": "pupil",
+  "name": "PUPIL",
+  "kingdom": "The Virus Nest",
+  "korder": 8,
+  "order": 8.6077,
+  "role": "agent",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Agent of the Eye (killed, not purified)"
+   ],
+   [
+    "Story",
+    "The last agent, with one great lens in its hood."
+   ],
+   [
+    "In the game",
+    "Agent fight in the choir chamber."
+   ],
+   [
+    "Moves",
+    "gaze \u00b7 staff lunge \u00b7 the STARE"
+   ],
+   [
+    "Built",
+    "In the game now"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/f0365169c199787a8efd7497e21049e5",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/c8ad6793784102f69a1d98cf4b7ed9e7",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/b7717ad17f6821c802e97392ef2f7da4"
+ },
+ {
+  "char": "motherv",
+  "name": "MOTHER-V",
+  "kingdom": "The Virus Nest",
+  "korder": 8,
+  "order": 8.7078,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "The shell the Unsung grew around Mother, singing in her voice."
+   ],
+   [
+    "In the game",
+    "Boss: the player breaks it expecting to purify Mother, and finds her trapped."
+   ],
+   [
+    "Moves",
+    "null wave \u00b7 tendril lash \u00b7 amplifier beam \u00b7 song rings \u00b7 the HIJACKED SONG \u00b7 TOTAL NULL \u00b7 SHEDDING a band"
+   ],
+   [
+    "Built",
+    "Partly in the game"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/2c9dbc899e391b022ce8f0b08bc9b2fb",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/4f67d534601f509d8ddef32fb0dbf8c2",
+    "label": "B"
+   }
+  ],
+  "now": "/_blob/e437e47d2a7ae5b0f190c82704c958b0"
+ },
+ {
+  "char": "theeye",
+  "name": "THE EYE",
+  "kingdom": "The Virus Nest",
+  "korder": 8,
+  "order": 8.7079,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "The lens the Unsung looks through, the machine that once carried the Song."
+   ],
+   [
+    "In the game",
+    "Proposed: the Unsung's face, not a separate fight (your call)."
+   ],
+   [
+    "Moves",
+    "the gaze \u00b7 scan \u00b7 crane clamp \u00b7 arm sweep \u00b7 THE STOLEN SONG \u00b7 THE CONSTRUCTS"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/adf80bb0c48967b9049c94ed7a36c261",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/ca3c58e478391d1c27a85e37338a6023",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "kingdom_final",
+  "name": "THE STORY OF THE FINAL ARC",
+  "kingdom": "The Final Arc",
+  "korder": 9,
+  "order": 9.01,
+  "role": "env",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "The journey",
+    "She breaks MOTHER-V expecting to purify Mother, and finds her whole, untouched by her own Song, pinned on the Stave. The sky turns over into the Underscore; THE UNSUNG steps down. Three movements: the robe, the unrobing, the last verse. HUSH breaks, the stolen Song runs back into Mother, she cuts the Stave with her own note, and the sages rise in the order they fell."
+   ],
+   [
+    "Story doc",
+    "docs/FINAL_BOSS.md"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/4c0f6b7e638be01b6704af4bb89dbad9",
+    "label": "Painting"
+   },
+   {
+    "url": "/_blob/8259c51bd9195ccde685799a79a30422",
+    "label": "Painting"
+   },
+   {
+    "url": "/_blob/40e6a5193a6e6b1ef3600499d2207eaf",
+    "label": "Painting"
+   },
+   {
+    "url": "/_blob/689f98db6d240e4bf9f34983fc1ed9a2",
+    "label": "Painting"
+   }
+  ]
+ },
+ {
+  "char": "mother",
+  "name": "MOTHER",
+  "kingdom": "The Final Arc",
+  "korder": 9,
+  "order": 9.3081,
+  "role": "npc",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "NPC"
+   ],
+   [
+    "Story",
+    "Mother, the singer, never infected: held on the Stave, singing and unable to stop."
+   ],
+   [
+    "In the game",
+    "Freed at the end; her true song raises the sages."
+   ],
+   [
+    "Moves",
+    "THE TRUE SONG - she sings, and the world answers"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/f33077ea5d8edd5b53ec5e28551c160c",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/3ebf59e6775b7b70f876a527d8fd8a5d",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "hush",
+  "name": "HUSH, its sword",
+  "kingdom": "The Final Arc",
+  "korder": 9,
+  "order": 9.6082,
+  "role": "agent",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Agent of the Eye (killed, not purified)"
+   ],
+   [
+    "Story",
+    "HUSH, the Unsung's sword; every agent's tool was cut from it."
+   ],
+   [
+    "In the game",
+    "The final boss's weapon."
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/5843d42cafe600363f74bfe3fb91a601",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/197f00ca0bd2232e19ac0ddc28e61678",
+    "label": "B"
+   }
+  ]
+ },
+ {
+  "char": "unsung",
+  "name": "THE UNSUNG",
+  "kingdom": "The Final Arc",
+  "korder": 9,
+  "order": 9.708,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "THE UNSUNG, the one who looks through the Eye: it carried every song and had none, so it took Mother's."
+   ],
+   [
+    "In the game",
+    "Final boss, three movements: the robe, the unrobing, the last verse; signature the Cadence, weak point the Eye."
+   ],
+   [
+    "Moves",
+    "THE STEP-DOWN - it notices her and comes for her \u00b7 HUSH, the three-cut phrase \u00b7 the lunge that crosses the screen \u00b7 the falling cut from above \u00b7 THE CADENCE (its signature) \u00b7 THE AGENTS' TOOLS (it calls them from its sleeve)"
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/005234f7d4a34c0f5d1a4ca3c36af343",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/a3addd92ed0297b98bc6d8295ce29e3d",
+    "label": "Unrobed"
+   }
+  ]
+ },
+ {
+  "char": "stave",
+  "name": "THE STAVE",
+  "kingdom": "The Final Arc",
+  "korder": 9,
+  "order": 9.7083,
+  "role": "boss",
+  "stage": "cast",
+  "brief": "",
+  "facts": [
+   [
+    "Role",
+    "Sage (purified)"
+   ],
+   [
+    "Story",
+    "THE STAVE, the cage of five bars where Mother is pinned like a note."
+   ],
+   [
+    "In the game",
+    "The final arena's centre; shattered at the end."
+   ],
+   [
+    "Built",
+    "Not built yet: art and plan only"
+   ]
+  ],
+  "images": [
+   {
+    "url": "/_blob/95433a2f7cf88880cfdf8eb955e59c76",
+    "label": "A"
+   },
+   {
+    "url": "/_blob/1e80f30eee140531df626721abc8c9c2",
+    "label": "B"
+   }
+  ]
+ }
+]
