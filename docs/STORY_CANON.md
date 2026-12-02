@@ -158,8 +158,9 @@ three times the hero's height, the Eye's lens in its hood, the sword HUSH (dark 
 every song and had none of its own, so it took Mother's. **Mother is not infected: she is held**, pinned on THE STAVE
 like a note, singing and unable to stop; her own Song does not touch her because she sings it. **MOTHER-V is the shell
 the Unsung grew around her**, singing in her voice: the player breaks it expecting to purify Mother, and finds her
-trapped. THE EYE is the Unsung's face, not a separate final fight. The Unsung is killed, not purified, like its
-agents. The ending answers the opening: the sages fell with the Song; with Mother free, they rise. Full arc:
+trapped. THE EYE is the Unsung's face, not a separate final fight. The Unsung alone is killed, not purified; its
+agents remain purified under the explicit 2026-11-16 ruling above. The ending answers the opening: the sages fell
+with the Song; with Mother free, they rise. Full arc:
 `docs/FINAL_BOSS.md`. This supersedes "The evil robot's final name, motives and ending are not fixed" below.
 
 ## World, song and infection
