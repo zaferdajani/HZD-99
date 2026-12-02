@@ -12,7 +12,12 @@ const takes = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/logbook/takes.jso
 const ASCII = t => t.replace(/[—–]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/×/g, 'x').replace(/→/g, '->');
 // the pictures that came back wrong and are drawn again even though a take is archived
 const AGAIN = new Set(['hero.sheet.wake', 'hero.sheet.unplug', 'hero.sheet.cable_tug', 'hero.sheet.first_steps', 'final.paint.ending', 'final.world.ledges',
-  'world.dragon.ledges', 'world.dragon.ground_fringe']);
+  'world.dragon.ledges', 'world.dragon.ground_fringe',
+  // 2026-12-02, the last eleven off the pack: all six hero sheets carry the sword on her back (the old wording ran), the Cradle's
+  // layers and its first three kingdom looks were drawn from the draft chair and are a different machine from the approved plate,
+  // and the save flash drew a lamp inside the effect
+  'hero.sheet.hatch_out', 'hero.sheet.cradle_sit', 'hero.sheet.plug_in', 'hero.sheet.charge_loop', 'hero.sheet.save_wake', 'hero.sheet.cradle_rise',
+  'cradle.layers', 'cradle.fx.save_flash', 'cradle.states.meadows', 'cradle.states.conduits', 'cradle.states.foundry']);
 const CRADLE = ['assets/source/logbook/cradle/plate__0.webp', 'assets/source/logbook/cradle/plate__1.webp'];
 const firstOf = id => { const p = id.split('.'); const t = (takes[id] || [])[0]; return t ? t.file : `assets/source/logbook/${p[0]}/${p.slice(1).join('_')}_0.webp`; };
 

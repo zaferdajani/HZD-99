@@ -2,6 +2,14 @@
 
 Higgsfield, GPT Image 2.6, quality High if it is free (else Medium), 2K. For each block: attach the references in order (open each link, save the picture, upload it), paste the WHOLE prompt as one paragraph, and check the box shows its last words before Generate. **Every hero and rider sheet is drawn BARE: no sword, nothing on her back, no jets** (the game adds what she has earned; she has no sword at all until Ratchet forges it). Do NOT pick the hzd99-canon element: it carries the sword. Blocks 001 and 002 were first run with the sword on her back: run them again from this text. Order: the opening and Cradle blocks first, then the wolf rider (rider.plate before the other rider sheets), then the gaps. Cradle blocks: use the FIRST picture of wake_room.md's cradle.plate (from your Higgsfield history) as IMAGE 1 in place of the first link. Rider sheets: IMAGE 2 is the Alpha's plate; the Alpha and the rider face LEFT (like the Alpha's own sheets and the existing ride art); the hero sheets face RIGHT. Already covered by `wake_room.md` and NOT repeated here: hero.sheet.wake (twitch, eyes on, head lift, look about, sit up), hero.sheet.unplug (pull the plug, slide off, land, stand), the Cradle plate, the short, the surge and the unplug effects.
 
+
+**Where this stands, 2026-12-02 (end of the pack).** Blocks 001-013 ran; none of what came back is usable, and all
+thirteen are to be drawn again from the wording now in this file: the hero sheets (001-003, 005-009) carry the sword
+on her back because the old wording ran; 004 and 011-013 were drawn from the draft chair and are a different machine
+from the approved Cradle plate (their references now point at that plate, as do 014-017); 010 drew a lamp inside the
+effect (it now asks for light only). 014-036 never ran. Everything here is also in
+`docs/logbook/chatgpt/CLAWBYTE_CHATGPT.md`.
+
 ## 001 — hero.sheet.cable_tug
 
 - Lands in `assets/characters/hero/cable_tug.webp`
@@ -46,8 +54,8 @@ IMAGE 1 is the hero (shown facing left; draw her facing as said below): keep her
 - Lands in `assets/characters/cradle/cradle_layers.webp`
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/open/cradle.jpg
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/gear/pod.jpg
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__0.webp
+  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__1.webp
 
 Prompt:
 
@@ -130,7 +138,7 @@ IMAGE 1 is the hero (shown facing left; draw her facing as said below): keep her
 Prompt:
 
 ```text
-IMAGE 1 is this game's own effect sheet: copy ONLY its finish - painted self-luminous energy, crisp tapered shapes, a few fine motes on pure black. Take NOTHING of its shapes, layout or colours (use the colours named below). THE SAVE FLASH: a charge pod finishing its charge - a soft teal pulse swells from the middle of the glass column, climbs up the brass rings one ring after another, bursts as a clean ring of pale teal light that spreads out wide and thin, a small fan of drifting teal motes rises, and the light settles to a calm steady glow. ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, one continuous effect, the same size and place in every cell. Pure flat black background #000000 edge to edge. Premium hand-painted game VFX. No characters, no ground, no text, no numbers, no grid lines, no borders.
+IMAGE 1 is this game's own effect sheet: copy ONLY its finish - painted self-luminous energy, crisp tapered shapes, a few fine motes on pure black. Take NOTHING of its shapes, layout or colours (use the colours named below). THE SAVE FLASH, drawn as LIGHT ONLY: NO pod, NO glass, NO brass, NO machine, NO object of any kind - the game lays this light over its own Cradle. A charge pod finishing its charge - a soft teal pulse swells from the middle of where the glass column stands, climbs up the brass rings one ring after another, bursts as a clean ring of pale teal light that spreads out wide and thin, a small fan of drifting teal motes rises, and the light settles to a calm steady glow. ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, one continuous effect, the same size and place in every cell. Pure flat black background #000000 edge to edge. Premium hand-painted game VFX. No characters, no ground, no text, no numbers, no grid lines, no borders.
 ```
 
 ## 011 — cradle.states.meadows
@@ -138,8 +146,8 @@ IMAGE 1 is this game's own effect sheet: copy ONLY its finish - painted self-lum
 - Lands in `assets/characters/cradle/states_meadows.webp`
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/open/cradle.jpg
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/gear/pod.jpg
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__0.webp
+  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__1.webp
 
 Prompt:
 
@@ -152,8 +160,8 @@ IMAGE 1 is THE CRADLE, the charging chair and its charge pod built as one machin
 - Lands in `assets/characters/cradle/states_conduits.webp`
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/open/cradle.jpg
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/gear/pod.jpg
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__0.webp
+  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__1.webp
 
 Prompt:
 
@@ -166,8 +174,8 @@ IMAGE 1 is THE CRADLE, the charging chair and its charge pod built as one machin
 - Lands in `assets/characters/cradle/states_foundry.webp`
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/open/cradle.jpg
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/gear/pod.jpg
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__0.webp
+  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__1.webp
 
 Prompt:
 
@@ -180,8 +188,8 @@ IMAGE 1 is THE CRADLE, the charging chair and its charge pod built as one machin
 - Lands in `assets/characters/cradle/states_frozen_archives.webp`
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/open/cradle.jpg
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/gear/pod.jpg
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__0.webp
+  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__1.webp
 
 Prompt:
 
@@ -194,8 +202,8 @@ IMAGE 1 is THE CRADLE, the charging chair and its charge pod built as one machin
 - Lands in `assets/characters/cradle/states_cache.webp`
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/open/cradle.jpg
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/gear/pod.jpg
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__0.webp
+  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__1.webp
 
 Prompt:
 
@@ -208,8 +216,8 @@ IMAGE 1 is THE CRADLE, the charging chair and its charge pod built as one machin
 - Lands in `assets/characters/cradle/states_hum.webp`
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/open/cradle.jpg
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/gear/pod.jpg
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__0.webp
+  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__1.webp
 
 Prompt:
 
@@ -222,8 +230,8 @@ IMAGE 1 is THE CRADLE, the charging chair and its charge pod built as one machin
 - Lands in `assets/characters/cradle/states_nest.webp`
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **1 image**
 - References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/open/cradle.jpg
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/gear/pod.jpg
+  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__0.webp
+  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/cradle/plate__1.webp
 
 Prompt:
 
