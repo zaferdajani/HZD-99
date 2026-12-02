@@ -34,7 +34,9 @@ const T = {
   body: ' A SEAMLESS TILEABLE square texture of the GROUND MATERIAL itself, seen flat-on, filling the whole frame edge to edge, tiling perfectly on all four edges; even soft light from the top-left; no horizon, no perspective, no objects standing on it, no grid, no tiles, no straight lines, no text. ' + COLOUR,
   wall: ' A SEAMLESS TILEABLE square texture of the cave WALL and ROOF mass of this place, seen flat-on, filling the frame edge to edge and tiling perfectly on all four edges; darker than the ground; no straight lines, no bricks unless named, no text. ' + COLOUR,
   fringe: ' A long horizontal STRIP that crowns the top edge of the ground, about 8 times as wide as tall: its lower TWO THIRDS are roots, soil and the material itself, dense and opaque, which the game sinks below the ground line; its upper third breaks up into the growth named. It tiles seamlessly left to right. Seen side-on. Background TRANSPARENT (or one flat pure green #00FF00). No straight edges anywhere, no text. ' + COLOUR,
-  ledge: ' THREE separate walkable LEDGE OBJECTS stacked one above the other with wide gaps — SMALL about 4 times as wide as tall, MEDIUM about 6 times as wide as tall, LARGE about 10 times as wide as tall — seen side-on, each a solid slab whose walkable top runs flush along its top edge, with a body under it (an organic underside that reads as part of this world; the game grows its own stem down to the ground) — never a floating plank or a rectangle. Background TRANSPARENT (or one flat pure green #00FF00). No text. ' + COLOUR,
+  // the first ledges came back as floating islands with roots and rocks hanging under them (2026-12-01): a ledge
+  // stands on a stem the game grows, so its body ends in a clean cut and nothing hangs from it
+  ledge: ' THREE separate walkable LEDGE OBJECTS stacked one above the other with wide gaps - SMALL about 4 times as wide as tall, MEDIUM about 6 times as wide as tall, LARGE about 10 times as wide as tall - seen side-on, each a SOLID object whose walkable top runs along its top edge in a gentle natural curve, a solid body under the top about a third as deep as it is wide, ending at the bottom in a clean flat cut (the game draws the stem it stands on). NOT a floating island: NO hanging roots, tendrils, vines, drips, stalactites or loose rocks under it, no pointed or tapering underside, no straight edges, no square corners. Background ONE flat pure green #00FF00. No text. ' + COLOUR,
   passage: ' A PASSAGE OBJECT a small robot cat walks into, seen side-on, standing on the ground (its base runs off the bottom edge), the opening dark and deep so it reads as leading somewhere new. Background TRANSPARENT (or one flat pure green #00FF00). No door frame of light, no neon, no glow round its outline, no text. ' + COLOUR,
   props: ' A SHEET of SIX separate set-dressing PROPS of this place, side-on, laid out 3 across and 2 down with wide gaps, each standing on its own base. Background TRANSPARENT (or one flat pure green #00FF00). No characters, no text. ' + COLOUR,
   fx: ' ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, one continuous LOOPING effect, the same size and place in every cell. Pure flat black background #000000 edge to edge. Premium hand-painted game VFX: soft, luminous where named, natural motion. No characters, no ground, no text, no numbers, no grid lines, no borders.',
@@ -164,7 +166,7 @@ const K = [
     ['mid', 'mid_forge', 'silhouetted chimneys, bellows, tipping ladles and cranes with glowing seams', 'assets/world/C/mid_forge.webp'],
     ['mid', 'mid_lavatubes', 'basalt columns and crusted rock arches of a lava cave, glowing cracks', 'assets/world/cave_C/mid.webp'],
     ['body', 'ground_body', 'black basalt and cooled slag crust, glassy in places, with thin glowing orange ember seams', 'assets/world/C/ground_body.webp'],
-    ['fringe', 'ground_fringe', 'a crust of slag lumps, cinders and small glowing embers along the top of rock, little curls of smoke', 'assets/world/C/fringe.webp'],
+    ['fringe', 'ground_fringe', 'a crust of black slag lumps, grey cinders and small glowing orange embers along the top of dark rock, thin curls of smoke - bare rock and slag only: NO plants, NO moss, NO grass, NO ferns, NO leaves, NO green anywhere', 'assets/world/C/fringe.webp'],
     ['wall', 'wall_body', 'heat-blackened basalt and forge brick with glowing veins', 'assets/world/cave_C/wall_body.webp'],
     ['ledge', 'ledges', 'a slag outcrop with ember seams, an iron girder stub on a rock, the rim of a cooled crucible', 'assets/world/C/ledge_*.webp'],
     ['passage', 'pass_crack', 'a tall jagged CRACK in black basalt glowing orange with heat from inside, wide enough to slip through', 'assets/world/C/pass_crack.webp'],
@@ -235,7 +237,7 @@ const K = [
     ['far', 'far_geode', 'the far interior of a crystal geode, giant crystals glowing rose and violet in the dark', 'assets/world/X/far_geode.webp'],
     ['mid', 'mid_crystals', 'clusters of giant crystals and timber mine props', 'assets/world/X/mid_crystals.webp'],
     ['body', 'ground_body', 'dark grey rock with small rose crystal grains and veins', 'assets/world/X/ground_body.webp'],
-    ['fringe', 'ground_fringe', 'small rose and violet crystal clusters growing along the top of rock', 'assets/world/X/fringe.webp'],
+    ['fringe', 'ground_fringe', 'small rose-pink and violet CRYSTAL clusters (faceted mineral crystals, hard and glassy) growing along the top of grey rock - crystals only: NO flowers, NO roses, NO petals, NO plants, NO leaves', 'assets/world/X/fringe.webp'],
     ['wall', 'wall_body', 'dark rock with glowing crystal veins', 'assets/world/X/wall_body.webp'],
     ['ledge', 'ledges', 'a slab of crystal-veined rock, a timber mine shelf on a rock, a cluster of flat-topped crystals', 'assets/world/X/ledge_*.webp'],
     ['passage', 'pass_crack', 'a tall jagged CRACK through a crystal-veined rock wall, rose light glowing from deep inside', 'assets/world/X/pass_crack.webp'],
@@ -348,6 +350,15 @@ for (const k of K) {
   for (const p of k.pics) md += block(++n, k, p);
   fs.writeFileSync(path.join(ROOT, 'docs/logbook/web/world_' + k.key + '.md'), HEAD('the world: ' + k.name, n) + md);
 }
+
+// THE TERRAIN TO RUN AGAIN (owner, 2026-12-02: "any terrain blocks that will produce ledges, straight lines that
+// needs generating, do it now"): every kingdom's ledges and the two fringes that came back off-theme, exact
+const ASCII = t => t.replace(/[\u2014\u2013]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+const REDO = []; for (const k of K) for (const p of k.pics) if (p[0] === 'ledge' || (p[0] === 'fringe' && /^(C|X)\//.test(p[3].replace('assets/world/', '')))) REDO.push([k, p]);
+let rd = '# CLAWBYTE - terrain to run again: ' + REDO.length + ' blocks\n\nHiggsfield, GPT Image 2.6, quality High if it is free (else Medium), 2K, **2 images** each. For each block: attach the reference (open the link, save the picture, upload it), paste the WHOLE prompt as one paragraph, and check the box shows its last words before Generate.\n';
+for (const [k, p] of REDO) { const pr = ASCII(L[LEADK[p[0]]] + WORLD + ' ' + p[2].charAt(0).toUpperCase() + p[2].slice(1) + '.' + T[p[0]]);
+  rd += '\n## world.' + k.key + '.' + p[1] + '\n\n- Lands in `' + p[3] + '`\n- Aspect ratio **' + RATIO[p[0]] + '** - **2 images**\n- References, in this order:\n  1. ' + RAW + REF[p[0]] + '\n- The prompt ends with: *' + pr.split(' ').slice(-6).join(' ') + '*\n\n```text\n' + pr + '\n```\n'; }
+fs.writeFileSync(path.join(ROOT, 'docs/logbook/web/terrain_redo.md'), rd);
 
 // the opening film: the scorpion goes down with the Song, beside the lion and the dragon
 const SCORP = 'Story panel, no combat, no text anywhere. VENOMSPIRE, a giant mechanical scorpion whose body is one continuous curve of dark bronze and black chitin plates — the back rising into a long segmented tail that arches high over its head and ends in a heavy amber venom bulb and stinger, two great crushing pincers held forward, eight jointed legs — resting calm on a dune of rusty scrap sand at the foot of a spire of chitin under a low red sun. The red-violet corrupted light rolls across the dunes and reaches it. Violet veins ignite along every seam of its plates, the amber venom in its bulb turns a sick violet, its eyes flare burning red, its pincers snap open and its tail lifts rigid and trembling over its back into a hostile stance. It does not attack anything. Slow low-angle orbit around the tail. Rust and amber turning red-violet. Ancient, sorrowful, then deadly.';
