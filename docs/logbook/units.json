@@ -1462,7 +1462,7 @@
   "sheets": [
    [
     "air",
-    "queued"
+    "in"
    ],
    [
     "atk1",
@@ -1478,11 +1478,11 @@
    ],
    [
     "awake",
-    "queued"
+    "in"
    ],
    [
     "end",
-    "queued"
+    "in"
    ],
    [
     "hide",
@@ -1490,7 +1490,7 @@
    ],
    [
     "hurt",
-    "queued"
+    "in"
    ],
    [
     "idle",
@@ -1498,7 +1498,7 @@
    ],
    [
     "run",
-    "queued"
+    "in"
    ],
    [
     "special1",
@@ -1525,51 +1525,51 @@
   "sheets": [
    [
     "air",
-    "queued"
+    "in"
    ],
    [
     "atk1",
-    "queued"
+    "in"
    ],
    [
     "atk2",
-    "queued"
+    "in"
    ],
    [
     "atk3",
-    "queued"
+    "in"
    ],
    [
     "awake",
-    "queued"
+    "in"
    ],
    [
     "end",
-    "queued"
+    "in"
    ],
    [
     "hide",
-    "queued"
+    "in"
    ],
    [
     "hurt",
-    "queued"
+    "in"
    ],
    [
     "idle",
-    "queued"
+    "in"
    ],
    [
     "run",
-    "queued"
+    "in"
    ],
    [
     "special1",
-    "queued"
+    "in"
    ],
    [
     "walk",
-    "queued"
+    "in"
    ]
   ],
   "fx": [
@@ -1579,7 +1579,7 @@
    ]
   ],
   "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
-  "plate": "queued"
+  "plate": "in"
  },
  {
   "id": "golem",
@@ -1588,51 +1588,51 @@
   "sheets": [
    [
     "air",
-    "queued"
+    "in"
    ],
    [
     "atk1",
-    "queued"
+    "in"
    ],
    [
     "atk2",
-    "queued"
+    "in"
    ],
    [
     "atk3",
-    "queued"
+    "in"
    ],
    [
     "awake",
-    "queued"
+    "in"
    ],
    [
     "end",
-    "queued"
+    "in"
    ],
    [
     "hide",
-    "queued"
+    "in"
    ],
    [
     "hurt",
-    "queued"
+    "in"
    ],
    [
     "idle",
-    "queued"
+    "in"
    ],
    [
     "run",
-    "queued"
+    "in"
    ],
    [
     "special1",
-    "queued"
+    "in"
    ],
    [
     "walk",
-    "queued"
+    "in"
    ]
   ],
   "fx": [
@@ -1642,7 +1642,7 @@
    ]
   ],
   "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
-  "plate": "queued"
+  "plate": "in"
  },
  {
   "id": "manticore",
@@ -1651,59 +1651,59 @@
   "sheets": [
    [
     "air",
-    "queued"
+    "in"
    ],
    [
     "atk1",
-    "queued"
+    "in"
    ],
    [
     "atk2",
-    "queued"
+    "in"
    ],
    [
     "atk3",
-    "queued"
+    "in"
    ],
    [
     "atk4",
-    "queued"
+    "in"
    ],
    [
     "awake",
-    "queued"
+    "in"
    ],
    [
     "end",
-    "queued"
+    "in"
    ],
    [
     "hide",
-    "queued"
+    "in"
    ],
    [
     "hurt",
-    "queued"
+    "in"
    ],
    [
     "idle",
-    "queued"
+    "in"
    ],
    [
     "run",
-    "queued"
+    "in"
    ],
    [
     "special1",
-    "queued"
+    "in"
    ],
    [
     "special2",
-    "queued"
+    "in"
    ],
    [
     "walk",
-    "queued"
+    "in"
    ]
   ],
   "fx": [
@@ -1713,7 +1713,7 @@
    ]
   ],
   "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
-  "plate": "queued"
+  "plate": "in"
  },
  {
   "id": "archivist",
