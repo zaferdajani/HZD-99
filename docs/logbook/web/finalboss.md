@@ -174,13 +174,12 @@ IMAGE 1 shows ONLY this game's painting style (hand-painted 2D game art, painter
 - Model: **GPT Image 2.6** · aspect ratio **16:9** · quality High · 2K · **2 images**
 - References, in this order:
   1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/backgrounds/swamp_wallow.jpg
-  2. the FIRST picture of block unsung.approve.plate (from your Higgsfield history)
-  3. the FIRST picture of block mother.approve.plate (from your Higgsfield history)
+  2. the FIRST picture of block mother.approve.plate (from your Higgsfield history)
 
 Prompt:
 
 ```text
-IMAGE 1 shows ONLY this game's painting style (hand-painted 2D game art, painterly texture, atmospheric depth): copy its finish and level of detail, take NOTHING of its subject or layout. IMAGES 2 and 3 are the Unsung and Mother: keep their designs exactly. The small robot cat is <<<467c8e08-8161-483f-a4cf-439875ff04e2>>>: keep her design exactly, at her true small size. Game art for CLAWBYTE, a 2D side-scrolling action game of machines: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. THE ENDING: the Stave shatters into falling black shards; Mother falls free, her petals opening, warm gold light flooding the world; the inverted kingdoms turning right side up behind her, colour pouring back; the small robot cat on the ground below, looking up at her, the light on her face. A wide cinematic key painting, seen side-on like the game, the hero's size readable against the scale. No text, no UI, no frame. Rich saturated colour and real contrast with deep true blacks — NOT washed grey, NOT flat fog, NOT desaturated.
+IMAGE 1 shows ONLY this game's painting style (hand-painted 2D game art, painterly texture, atmospheric depth): copy its finish and level of detail, take NOTHING of its subject or layout. IMAGE 2 is Mother: keep her design exactly. The small robot cat is <<<467c8e08-8161-483f-a4cf-439875ff04e2>>>: keep her design exactly, at her true small size. Game art for CLAWBYTE, a 2D side-scrolling action game of machines: painted, 3D-shaded, smooth and finished — not pixel art, not flat vector, not a cartoon. Every creature is a ROBOT built of armoured plates, with ball joints at every joint. THE ENDING: the enemy is DESTROYED and GONE — there is NO robed figure, NO hooded figure, NO villain anywhere in the picture; only black obsidian shards of the broken Stave and the shattered pieces of a dark violet crystal sword falling and fading. Mother falls free, her petals opening, warm gold light flooding the world; the kingdoms turning right side up behind her, colour pouring back; the small robot cat ALONE on the ground below, looking up at her, the light on her face. A wide cinematic key painting, seen side-on like the game, the hero's size readable against the scale. No text, no UI, no frame. Rich saturated colour and real contrast with deep true blacks — NOT washed grey, NOT flat fog, NOT desaturated.
 ```
 
 ## 012 — final.world.far — WORLD far
