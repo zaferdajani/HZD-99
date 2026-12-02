@@ -67,7 +67,8 @@ blk('final.world.ledges', 'WORLD ledges', '9:16', 2, [RAW + GROUND], `IMAGE 1 sh
 // ── 4. MOVE SHEETS ──────────────────────────────────────────────────────────
 const S = (who, k, title, frames, aspect) => {
   const ref = who === 'robe' ? 'unsung.approve.plate' : who === 'bare' ? 'unsung_bare.approve.plate' : 'mother.approve.plate';
-  const look = who === 'robe' ? UNSUNG : who === 'bare' ? BARE : MOTHERT;
+  // IMAGE 1 already carries every detail of the design, so a sheet names it briefly and spends its words on the motion
+  const look = who === 'robe' ? 'THE UNSUNG, the final enemy: a robed machine of the Eye\'s agents\' family but far taller and thinner, a heavy black robe striped with the kingdoms\' colours and lined in blood red, ONE great shuttered lens-eye in its hood, long needle-fingered hands, and HUSH, a long single-edged sword of dark violet crystal, in its right hand' : who === 'bare' ? BARE : MOTHERT;
   const anat = who === 'robe' ? UNSUNG_ANAT : who === 'bare' ? BARE_ANAT : MOTHER_ANAT;
   const id = (who === 'robe' ? 'unsung' : who === 'bare' ? 'unsung_bare' : 'mother') + '.sheet.' + k;
   blk(id, 'SHEET', aspect || '16:9', 1, [`the FIRST picture of block ${ref} (from your Higgsfield history)`, RAW + STYLE],
@@ -104,6 +105,19 @@ FX('eye_open', 'THE EYE OPENING: an iris of black shutter blades seen face-on in
 FX('stave_break', 'THE STAVE BREAKING: five horizontal black bars split by red light cracking along their length, splitting into black obsidian shards, the red light bursting out, the shards falling away and the red fading.');
 FX('song_return', 'THE SONG RETURNING: warm gold light pouring outward from the centre in soft rippling rings and thin golden threads, small white-gold motes rising, swelling to fill the frame, then settling to a gentle glow.');
 
+// ── EXACT AND PASTEABLE (owner, 2026-12-02: "you are not giving me prompt. I'm just copying text that you
+// give me, which is not very precise and accurate"). Every reference is a real link — the plates are archived
+// now, so "the FIRST picture of block X" becomes that picture's own URL — and every prompt is plain ASCII,
+// because pasting rewrote the long dashes and the comparison of what ran against what was written broke.
+const PLATE_OF = { 'unsung.approve.plate': 'assets/source/logbook/unsung/approve_plate_0.webp', 'unsung_bare.approve.plate': 'assets/source/logbook/unsung_bare/approve_plate_0.webp', 'mother.approve.plate': 'assets/source/logbook/mother/approve_plate_0.webp' };
+const ASCII = t => t.replace(/[\u2014\u2013]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\u2026/g, '...');
+for (const b of B) {
+  b.refs = b.refs.map(r => { const m = r.match(/^the FIRST picture of block (\S+)/); return m && PLATE_OF[m[1]] && fs.existsSync(path.join(ROOT, PLATE_OF[m[1]])) ? RAW + PLATE_OF[m[1]] : r; });
+  b.prompt = ASCII(b.prompt);
+}
+// the three to run again, alone, in a short file of their own
+const REDO = ['final.paint.ending', 'unsung.sheet.hurt', 'final.world.ledges'];
+
 // ── write ───────────────────────────────────────────────────────────────────
 let md = `# CLAWBYTE — the final arc: THE UNSUNG (${B.length} blocks)
 
@@ -123,4 +137,8 @@ B.forEach((b, i) => {
 });
 for (const b of B) for (const r of b.refs) if (r.startsWith(RAW) && !fs.existsSync(path.join(ROOT, r.slice(RAW.length)))) { console.error('missing reference', r); process.exitCode = 1; }
 fs.writeFileSync(path.join(ROOT, 'docs/logbook/web/finalboss.md'), md);
+let rd = `# CLAWBYTE - the final boss: the ${REDO.length} pictures to run again\n\nHiggsfield, GPT Image 2.6, Unlimited only, quality High if it is free (else Medium), 2K. For each block: attach the references in order (open each link, save the picture, upload it), paste the WHOLE prompt exactly as one paragraph, check the box shows its last words before you press Generate.\n`;
+for (const id of REDO) { const b = B.find(x => x.id === id), last = b.prompt.split(' ').slice(-6).join(' ');
+  rd += `\n## ${id}\n\n- Aspect ratio **${b.aspect}** - **${b.n} image${b.n > 1 ? 's' : ''}**\n- References, in this order:\n${b.refs.map((r, k) => `  ${k + 1}. ${r}`).join('\n')}\n- The prompt ends with: *${last}*\n\n\`\`\`text\n${b.prompt}\n\`\`\`\n`; }
+fs.writeFileSync(path.join(ROOT, 'docs/logbook/web/finalboss_redo.md'), rd);
 console.log('finalboss.md:', B.length, 'blocks,', (md.length / 1024).toFixed(0) + ' KB');
