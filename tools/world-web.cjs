@@ -360,6 +360,34 @@ for (const [k, p] of REDO) { const pr = ASCII(L[LEADK[p[0]]] + WORLD + ' ' + p[2
   rd += '\n## world.' + k.key + '.' + p[1] + '\n\n- Lands in `' + p[3] + '`\n- Aspect ratio **' + RATIO[p[0]] + '** - **2 images**\n- References, in this order:\n  1. ' + RAW + REF[p[0]] + '\n- The prompt ends with: *' + pr.split(' ').slice(-6).join(' ') + '*\n\n```text\n' + pr + '\n```\n'; }
 fs.writeFileSync(path.join(ROOT, 'docs/logbook/web/terrain_redo.md'), rd);
 
+// THE TERRAIN KIT (owner, 2026-12-02: "if there's any art terrain, you should generate it in multiple angles and
+// multiple textures to use it as freely as you need in any angle and space"). The textures already tile on every
+// slope and the fringe bends along the curve; what each kingdom lacks is its OTHER FACES and its VARIANTS:
+//   ceil   the edge that hangs from a roof or an overhang (drips, roots, icicles) — the top fringe turned over
+//          would hang its grass upside down and light it from below, so it is painted as its own piece
+//   side   the edge of a wall face where it meets the open air, painted lit from the side it faces
+//   _2 _3  the same material arranged differently, so tiles alternate and the repeat is never seen
+// Painted light stays from the upper left on every piece; a rotated picture would carry its light with it.
+const HANG = { A: 'thin cable roots, beards of moss and a few water beads hanging down', B: 'dripping wet moss, strands of green algae and falling water drops', C: 'hardened drips of black slag, soot and a few glowing ember tips', D: 'icicles of many lengths and feathery frost', X: 'small hanging crystal points, rose-pink and violet', F: 'drips of wax and honey and a few strands of fine silk', E: 'violet tendrils and slick drooping membranes' };
+const SIDE = { A: 'moss and creeping cable vines over packed earth', B: 'wet moss, algae and rust streaks over stone', C: 'a crust of slag with glowing ember cracks over basalt', D: 'rime frost and small ice crystals over rock', X: 'small crystal outcrops along the rock face', F: 'a broken edge of wax comb with cells', E: 'violet growth and veins creeping over machinery' };
+T.ceil = ' A long horizontal STRIP that edges the UNDERSIDE of a roof or overhang, about 8 times as wide as tall, seen side-on: its upper TWO THIRDS are the dense roof material itself, opaque, which the game sinks into the roof; its lower third breaks up into what hangs from it, named above, hanging DOWNWARD. Lit from the upper left like the rest of the game. It tiles seamlessly left to right. Background ONE flat pure green #00FF00. No straight edges, no text. ' + COLOUR;
+T.side = ' A long VERTICAL STRIP that edges the side of a wall face where it meets open air, about 4 times as tall as wide, seen side-on with the open air to the LEFT: its right TWO THIRDS are the dense wall material itself, opaque, which the game sinks into the wall; its left third breaks up into the growth named above. Lit from the upper left. It tiles seamlessly top to bottom. Background ONE flat pure green #00FF00. No straight edges, no text. ' + COLOUR;
+RATIO.ceil = '21:9'; RATIO.side = '9:16'; REF.ceil = REF_GROUND; REF.side = REF_GROUND; LEADK.ceil = 'ground'; LEADK.side = 'ground';
+const VAR = n => ' This is VARIANT ' + n + ' of the same material: identical material, colours, scale and light, a different arrangement of its pieces, so the tiles can alternate with the first one without a visible repeat.';
+const KIT = [];
+for (const k of K) {
+  const zone = k.zone;
+  KIT.push([k, ['ceil', 'ceil_fringe', HANG[zone] + ', along the underside of ' + (k.pics.find(p => p[0] === 'wall') || k.pics.find(p => p[0] === 'body'))[2], 'assets/world/' + zone + '/ceil_fringe.webp']]);
+  KIT.push([k, ['side', 'wall_fringe', SIDE[zone], 'assets/world/' + zone + '/wall_fringe.webp']]);
+  for (const p of k.pics.filter(p => p[0] === 'body' || p[0] === 'wall'))
+    for (const n of (p[0] === 'body' ? [2, 3] : [2])) KIT.push([k, [p[0], p[1] + '_' + n, p[2] + '.' + VAR(n), p[3].replace('.webp', '_' + n + '.webp')]]);
+}
+let kt = '# CLAWBYTE - the terrain kit: ' + KIT.length + ' blocks\n\nEvery kingdom\'s other faces (the edge under a roof, the edge of a wall) and second and third textures of its ground and walls, so its terrain can be used at any angle and in any space. Higgsfield, GPT Image 2.6, quality High if it is free (else Medium), 2K, **2 images** each. For each block: attach the reference (open the link, save the picture, upload it), paste the WHOLE prompt as one paragraph, and check the box shows its last words before Generate. Run them in order: the edges first, then the variants.\n';
+KIT.sort((a, b) => (a[1][0] === 'ceil' || a[1][0] === 'side' ? 0 : 1) - (b[1][0] === 'ceil' || b[1][0] === 'side' ? 0 : 1));
+for (const [k, p] of KIT) { const pr = ASCII(L[LEADK[p[0]]] + WORLD + ' ' + p[2].charAt(0).toUpperCase() + p[2].slice(1) + (p[2].endsWith('.') ? '' : '.') + T[p[0]]);
+  kt += '\n## world.' + k.key + '.' + p[1] + '\n\n- Lands in `' + p[3] + '`\n- Aspect ratio **' + RATIO[p[0]] + '** - **2 images**\n- References, in this order:\n  1. ' + RAW + REF[p[0]] + '\n- The prompt ends with: *' + pr.split(' ').slice(-6).join(' ') + '*\n\n```text\n' + pr + '\n```\n'; }
+fs.writeFileSync(path.join(ROOT, 'docs/logbook/web/terrain_kit.md'), kt);
+
 // the opening film: the scorpion goes down with the Song, beside the lion and the dragon
 const SCORP = 'Story panel, no combat, no text anywhere. VENOMSPIRE, a giant mechanical scorpion whose body is one continuous curve of dark bronze and black chitin plates — the back rising into a long segmented tail that arches high over its head and ends in a heavy amber venom bulb and stinger, two great crushing pincers held forward, eight jointed legs — resting calm on a dune of rusty scrap sand at the foot of a spire of chitin under a low red sun. The red-violet corrupted light rolls across the dunes and reaches it. Violet veins ignite along every seam of its plates, the amber venom in its bulb turns a sick violet, its eyes flare burning red, its pincers snap open and its tail lifts rigid and trembling over its back into a hostile stance. It does not attack anything. Slow low-angle orbit around the tail. Rust and amber turning red-violet. Ancient, sorrowful, then deadly.';
 let intro = HEAD('the opening film: the scorpion sage', 2);

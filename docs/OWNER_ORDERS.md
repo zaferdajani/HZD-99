@@ -443,3 +443,14 @@ but trapped behind something flashy, innovative, evil, devilish ... an alien rel
 more evil intent. Flashier, more skills, weapons, maybe a red sword or a purple sword with the black aura ... The
 closure should be as good as the opening, if not better."* → `docs/FINAL_BOSS.md`; the pictures
 `docs/logbook/web/finalboss.md` (`tools/finalboss-web.cjs`, 41 blocks). Same day: *"go with the finished art. Apply it."*
+
+## 2026-12-02 — prompts he pastes are exact; terrain in every face
+
+*"This is your failure because you are not giving me prompt. I'm just copying text that you give me, which is not
+very precise and accurate."* → every prompt file handed over has real links for its references, plain text, whole
+prompts and their last words named (`tests/prompt-paste.cjs`; ledger art row). *"any terrain blocks that will
+produce ledges, straight lines that needs generating, do it now"* → `docs/logbook/web/terrain_redo.md` (8). *"if
+there's any art terrain, you should generate it in multiple angles and multiple textures to use it as freely as you
+need in any angle and space within the game"* → `docs/logbook/web/terrain_kit.md` (42): each kingdom's roof edge,
+wall edge, and second and third textures (`tools/world-web.cjs`). Higgsfield refuses Unlimited from Claude Code, so
+these run through the website.
