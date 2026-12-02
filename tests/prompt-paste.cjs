@@ -30,7 +30,7 @@ for (const f of PASTE) {
 // prompt"). There a reference may also be a picture he saved from an EARLIER block of the same file, by its exact
 // name; nothing may name a saved element (ChatGPT has none); ChatGPT takes a longer message, so whole means 4000.
 const GPT = path.join(ROOT, 'docs/logbook/chatgpt');
-for (const f of fs.readdirSync(GPT).filter(x => /^\d\d_.*\.md$/.test(x)).sort()) {
+for (const f of fs.readdirSync(GPT).filter(x => /\.md$/.test(x)).sort()) {
   const blocks = fs.readFileSync(path.join(GPT, f), 'utf8').split(/\n(?=## )/).filter(b => /```text\n/.test(b));
   const refBad = [], textBad = [], nameBad = [], saved = new Set();
   for (const b of blocks) {

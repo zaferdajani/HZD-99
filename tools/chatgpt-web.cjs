@@ -2,7 +2,7 @@
 // EVERYTHING STILL TO DRAW, WRITTEN FOR CHATGPT (owner, 2026-12-02: the Unlimited pack ended; "use ChatGPT ... its
 // image generator directly using your prompt ... All of them"). Reads every block already written for the browser
 // agent, drops what is archived (docs/logbook/takes.json), turns every reference into a real link, and writes
-// docs/logbook/chatgpt/NN_<part>.md in the order the game needs them. ChatGPT's pictures do not pass through the
+// docs/logbook/chatgpt/CLAWBYTE_CHATGPT.md, one file in the order the game needs them. ChatGPT's pictures do not pass through the
 // Higgsfield history, so each block names the FILE to save its picture as: that name is how the take-in finds it.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -46,19 +46,21 @@ const PARTS = [
   ['07_enemy_and_npc_sheets', 'the enemies\' move sheets and the NPCs', from('units', b => /\.sheet\./.test(b.id))],
 ];
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of fs.readdirSync(OUT)) if (/^\d\d_.*\.md$/.test(f)) fs.unlinkSync(path.join(OUT, f));
+// ONE FILE (owner, 2026-12-02: "Hand over one file"): every part in order, numbered straight through.
+for (const f of fs.readdirSync(OUT)) if (/\.md$/.test(f)) fs.unlinkSync(path.join(OUT, f));
 const SHAPE = { '1:1': 'square', '16:9': 'wide (16:9)', '21:9': 'very wide (21:9; if not offered, the widest there is)', '9:16': 'tall (9:16; if not offered, the tallest there is)', '4:3': 'landscape (4:3)', '3:4': 'portrait (3:4)' };
-const seen = new Set(), index = []; let total = 0, missing = 0;
-for (const [name, what, list] of PARTS) {
+const seen = new Set(), index = []; let total = 0, missing = 0, num = 0, body = '';
+PARTS.forEach(([name, what, list], pi) => {
   const L = list.filter(b => !seen.has(b.id) && seen.add(b.id)); const pics = L.reduce((a, b) => a + b.n, 0); total += pics;
-  let md = `# CLAWBYTE for ChatGPT - ${what} (${L.length} blocks, ${pics} pictures)\n\nFor each block, in one message: attach the reference pictures in the order listed (open each link, save the picture, attach it), then paste the line \"Use this prompt exactly, do not rewrite it. Make ${'`'}N${'`'} separate image(s), SHAPE.\" as the block gives it, then the prompt. Save every picture under the file name the block gives: that name is how it is found again. Put the saved pictures in one folder and hand the folder back.\n`;
-  L.forEach((b, i) => {
+  index.push(`| ${pi + 1} | ${what} | ${String(num + 1).padStart(3, '0')}-${String(num + L.length).padStart(3, '0')} | ${pics} |`);
+  body += `\n# Part ${pi + 1} - ${what} (${L.length} blocks, ${pics} pictures)\n`;
+  for (const b of L) {
     for (const r of b.refs) if (r.startsWith(RAW) && !fs.existsSync(path.join(ROOT, r.slice(RAW.length)))) { missing++; console.error('missing reference', b.id, r); }
     const names = Array.from({ length: b.n }, (_, k) => `${b.id}__${'ABCD'[k]}.png`);
-    md += `\n## ${String(i + 1).padStart(3, '0')} - ${b.id}\n\n- Save as: ${names.map(x => '`' + x + '`').join(' and ')}\n- Attach, in this order:\n${b.refs.map((r, k) => `  ${k + 1}. ${r}`).join('\n') || '  (nothing)'}\n- Say first: **Use this prompt exactly, do not rewrite it. Make ${b.n} separate image${b.n > 1 ? 's' : ''}, ${SHAPE[b.aspect] || b.aspect}.**\n- The prompt ends with: *${b.prompt.split(' ').slice(-6).join(' ')}*\n\n\`\`\`text\n${b.prompt}\n\`\`\`\n`;
-  });
-  fs.writeFileSync(path.join(OUT, name + '.md'), md); index.push(`| \`${name}.md\` | ${what} | ${L.length} | ${pics} |`);
-}
-fs.writeFileSync(path.join(OUT, 'README.md'), `# Everything still to draw, for ChatGPT\n\nIn this order. ${total} pictures in all. Written by \`tools/chatgpt-web.cjs\` from the blocks in \`docs/logbook/web/\`, less what is already archived.\n\n| file | what | blocks | pictures |\n|---|---|---|---|\n${index.join('\n')}\n\n**Every hero picture is drawn bare: no sword, nothing on her back, no jets.** Save each picture under the name its block gives, put them in one folder, and hand the folder back (upload it, or a Google Drive folder).\n\nTaking them in: \`node tools/chatgpt-take.cjs <folder>\` archives each picture as its block's next take, by its file name. \`tests/prompt-paste.cjs\` holds these files: every attachment is a picture in the repo or one saved from an earlier block, every prompt is plain text and whole.\n`);
-console.log(index.join('\n')); console.log('total pictures', total, '| missing references', missing);
+    body += `\n## ${String(++num).padStart(3, '0')} - ${b.id}\n\n- Save as: ${names.map(x => '`' + x + '`').join(' and ')}\n- Attach, in this order:\n${b.refs.map((r, k) => `  ${k + 1}. ${r}`).join('\n') || '  (nothing)'}\n- Say first: **Use this prompt exactly, do not rewrite it. Make ${b.n} separate image${b.n > 1 ? 's' : ''}, ${SHAPE[b.aspect] || b.aspect}.**\n- The prompt ends with: *${b.prompt.split(' ').slice(-6).join(' ')}*\n\n\`\`\`text\n${b.prompt}\n\`\`\`\n`;
+  }
+});
+const head = `# CLAWBYTE - everything still to draw, for ChatGPT (${num} blocks, ${total} pictures)\n\nOne file, in the order the game needs it. Written by \`tools/chatgpt-web.cjs\` from the blocks in \`docs/logbook/web/\`, less what is already archived.\n\nFor each block, in one message: attach the pictures listed (open each link, save the picture, attach it, in that order), paste the "Say first" line, then the prompt. Save every picture under the file name its block gives: that name is how it is found again. Where a block attaches "the picture you saved as ...", it means the picture made by an earlier block here. Put the saved pictures in one folder and hand the folder back (upload it, or a Google Drive folder).\n\n**Every hero picture is drawn bare: no sword, nothing on her back, no jets.**\n\n| part | what | blocks | pictures |\n|---|---|---|---|\n${index.join('\n')}\n\nTaking them in: \`node tools/chatgpt-take.cjs <folder>\` archives each picture as its block's next take, by its file name. \`tests/prompt-paste.cjs\` holds this file.\n`;
+fs.writeFileSync(path.join(OUT, 'CLAWBYTE_CHATGPT.md'), head + body);
+console.log(index.join('\n')); console.log('blocks', num, '| total pictures', total, '| missing references', missing);
 process.exitCode = missing ? 1 : 0;
