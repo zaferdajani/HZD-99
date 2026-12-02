@@ -8013,5 +8013,17 @@
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake7/lb/hero.sheet.wake_0.jpg",
    "asset": "/_blob/15461d0a51e642b1b9fd0b27303c9dda"
   }
+ ],
+ "intro.scorpion.frame": [
+  {
+   "file": "assets/source/logbook/intro/scorpion_frame_0.webp",
+   "hf": "5273a88b-704d-4021-bb4e-f9cfd76e0a98",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_scorp/lb/intro.scorpion.frame_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/intro/scorpion_frame_1.webp",
+   "hf": "c4a6644e-58ea-46b4-a126-360e8a6788a1",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_scorp/lb/intro.scorpion.frame_1.jpg"
+  }
  ]
 }
