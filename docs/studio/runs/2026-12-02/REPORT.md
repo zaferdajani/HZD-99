@@ -21,6 +21,8 @@ Release certification remains blocked by the host browser. The full audit record
 | Active integration refs | `origin/main`, `origin/odyssey`, `origin/claude/clawbyte-repo-migration-byhyl8` all point to `a058afe` |
 | Previous review | `origin/codex/studio-review-2026-12-01` at `b465d3e`, based on `e732e1a` |
 | Delta since previous base | 6 commits, 514 changed paths; 418 new `assets/source/` files |
+| Review branch URL | https://github.com/zaferdajani/HZD-99/tree/codex/studio-review-2026-12-02 |
+| Remote delivery commit | https://github.com/zaferdajani/HZD-99/commit/debe80b0bb6c9b476d0f637e0fa1dae3b658fe93 |
 | Clean source commit audited | `32488b2a050c40d33c16b05ff64e444f4f36041e` |
 | Clean source tree audited | `5a7a6273b358da977fd2281b5f35de8eca002428` |
 | Served build ID | `fd58e644cfe3` |
@@ -28,6 +30,10 @@ Release certification remains blocked by the host browser. The full audit record
 | Served Odyssey SHA-256 | `2d1a86f533e5ac864ef71a4cb2dec6cf359cec05c712d31a11ca264a6fdda4a9` |
 
 The audit began with an empty `git status`. Start and end served-identity checks matched the pinned checkout.
+Direct Git authentication was unavailable, so the branch was published through the repository API. The four large
+generated HTML pages were built and audited at the hashes above, but the remote review tree deliberately leaves their
+`main` versions in place; Claude must rebuild them after semantic integration. Source, tests, evidence, report and
+prompt are present on the remote review branch.
 
 ## Evidence boundary
 
