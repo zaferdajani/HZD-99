@@ -74,8 +74,9 @@ are you?" — *A robo-cat ninja. The Machine Depths await.* Difficulty: **Select
 Protocol** — Kitten / Standard / Nine Lives (*Double damage, faster foes — and
 exactly nine lives.*).
 
-Eight shots, forty-six seconds, no dialogue — the reel is carried by the music.
-Each shot is one panel, and the caption is its text box:
+Nine shots, fifty-two seconds, no dialogue — the reel is carried by the music.
+Each shot is one panel, and the caption is its text box (line 6 rides two shots: the guardians kneeling, then
+VENOMSPIRE the scorpion sage taken where it lay — cut in 2026-12-02):
 
 1. *KERNEL DEPTHS. A city of machines, run on one broadcast — the Mother's Song.*
 2. *MOTHER-V, the broadcast heart. While she sang, the Depths were kind.*
@@ -95,7 +96,7 @@ and it took all of them before anyone stopped fighting it. One maintenance cat, 
 sleep mode in a service cradle, heard nothing. Sleep is why she escaped. She is not
 immune. She is late.
 
-**Panel note.** Shot 8 ends on her eyes opening. The next thing the reader sees is
+**Panel note.** The last shot ends on her eyes opening. The next thing the reader sees is
 §2.1 — do not cut to anything else between them.
 
 ---

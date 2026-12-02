@@ -39,12 +39,13 @@ request needs one; the VIDEO session fires top to bottom, same as ART_QUEUE.)*
 ---
 
 
-## THE OPENING'S SCORPION SHOT ✱ FIRED 2026-12-02, WAITING ON THE OWNER'S EYE (owner: "using the purchased tokens on higgsfield for the video needed")
+## THE OPENING'S SCORPION SHOT ✱ FIRED AND CUT IN 2026-12-02 (owner: "Yes, cut it into the opening film") (owner: "using the purchased tokens on higgsfield for the video needed")
 
 The sixth sage for the opening film, beside the guardians' shot. Start frame: two takes of `intro.scorpion.frame`
 (`assets/source/logbook/intro/scorpion_frame_{0,1}.webp`; take 0 used: the tail reads clean against the sky).
 The film: Seedance 2.5, 6 s, 720p, 16:9, no audio, 42 credits; as fired in
-`assets/source/films/intro_scorpion_asfired_1280.mp4`. Not in the game.
+`assets/source/films/intro_scorpion_asfired_1280.mp4`. In the game as `intro6b`, the ninth shot, straight after the
+guardians' (`INTRO_FILM`, `js/game.js`); it shares their line, typed once (`tests/filmflow.cjs`).
 
 What came back, plainly: it opens on the scorpion lying DARK on the dune (not on the start frame), the red-violet
 light rolls over it, its plates turn red and its violet lights come on, and it rises to its feet, ending on the
@@ -54,8 +55,6 @@ black" and "amber"):
 
 > Story panel, no combat, no text anywhere. VENOMSPIRE, a giant mechanical scorpion of dark red and bone-white armour plates with bronze ball joints - its long segmented tail arched high over its back, ending in a black stinger dripping green venom, two great crushing pincers held forward, eight jointed legs - rests calm on a dune of rusty scrap sand at the foot of a spire of chitin under a low red sun. A red-violet corrupted light rolls across the dunes and reaches it. Violet veins ignite along every seam of its plates, the green venom at its stinger turns a sick violet, its eyes flare burning red, its pincers snap open and its tail lifts rigid and trembling over its back into a hostile stance. It does not attack anything and does not leave its place. Its design never changes: same plates, same proportions, same number of legs. Slow low-angle orbit toward the tail. Rust and red turning red-violet. Ancient, sorrowful, then deadly.
 
-If he takes it: cut to the film's size, `node tools/faststart.cjs`, a light copy, and its place in the shot list
-(`js/game.js`, beside `intro6`).
 
 ## V-WAKE-2. The Waking, in his new metal ✱ QUEUED 2026-11-15 (code session)
 

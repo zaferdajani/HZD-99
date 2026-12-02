@@ -759,6 +759,7 @@ const MEDIA_SRC = {
     introS4: 'assets/intro/intro4.jpg',
     introS5: 'assets/intro/intro5.jpg',
     introS6: 'assets/intro/intro6.jpg',
+    introS6b: 'assets/intro/intro6b.jpg',
     introS7: 'assets/intro/intro7.jpg',
     introS8: 'assets/intro/intro8.jpg',
   },

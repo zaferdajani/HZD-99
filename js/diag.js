@@ -28,7 +28,7 @@ try {
   if (typeof window !== 'undefined') {
     window.VID_FILES = window.VID_FILES || {};
     window.VID_ALT = window.VID_ALT || {};
-    for (let i=1;i<=8;i++) {
+    for (const i of [1,2,3,4,5,6,'6b',7,8]) {
       const k='intro'+i;
       if (!window.VID_FILES[k]) window.VID_FILES[k]='assets/video/'+k+'.mp4';
       if (!window.VID_ALT[k]) window.VID_ALT[k]='assets/video/'+k+'.webm';

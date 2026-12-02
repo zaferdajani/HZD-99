@@ -7,7 +7,8 @@
 // 3.6 s waiting for the caption. Eight shots, seven stops.
 //
 // What this measures, on the real reel:
-//   - all eight shots play;
+//   - every shot of the film plays (nine since 2026-12-02: the scorpion sage was cut in after the guardians,
+//     owner: "Yes, cut it into the opening film"), and the line the two sage shots share is typed once;
 //   - between two shots there is never a frame of black (no 'in' fade, no dark
 //     'hold'): a shot still buffering holds the frame the last one ended on;
 //   - between two shots the picture never stops for longer than a quarter
@@ -32,7 +33,7 @@ const check = (name, ok, detail) => {
   await page.mouse.click(8, 8);
   const r = await page.evaluate(async () => {
     G.afterCine = 'DIFF'; startCine();
-    const shots = [], black = [], frozen = [], gaps = [], xf = {};
+    const shots = [], black = [], frozen = [], gaps = [], xf = {}; let cr6 = null, sameLine = null;
     let lastKind = null, endAt = null, t0 = performance.now();
     while (performance.now() - t0 < 160000) {
       await new Promise(k => requestAnimationFrame(k));
@@ -41,6 +42,9 @@ const check = (name, ok, detail) => {
       if (!ct) { if (G.state !== 'CUT') break; continue; }
       const v = ct.v;
       if (ct.kind !== lastKind) { shots.push(ct.kind); lastKind = ct.kind; }
+      // the sages' line rides both of their shots: the same caption, not one typed again
+      if (ct.kind === 'intro6' && ct.cr) cr6 = ct.cr;
+      if (ct.kind === 'intro6b' && ct.ph === 'play' && ct.cr && sameLine == null) sameLine = ct.cr === cr6 && ct.cap === 'cine_c7';
       // both moving at once: the dissolve
       if (shots.length > 1 && ct.ph === 'play' && ct.prevV && !ct.prevV.paused && ct.v && !ct.v.paused && ct.t < (ct.diss || 0)) xf[ct.kind] = Math.max(xf[ct.kind] || 0, ct.t);
       // a frame of black between two shots (the first shot fades in from the
@@ -53,10 +57,11 @@ const check = (name, ok, detail) => {
       const last = !(G.reel && G.reel.length);
       if (!last && (ct.capHold || 0) > 0) frozen.push(ct.kind + ':' + ct.capHold.toFixed(2));
     }
-    return { shots, black, frozen, gaps, xf, film: typeof INTRO_FILM !== 'undefined' ? INTRO_FILM.length : -1 };
+    return { shots, black, frozen, gaps, xf, sameLine, order: typeof INTRO_FILM !== 'undefined' ? INTRO_FILM.map(s => s[0]).join(' ') : '', film: typeof INTRO_FILM !== 'undefined' ? INTRO_FILM.length : -1 };
   });
   console.log('  shots: ' + r.shots.join(' '));
-  check('all eight shots play', r.shots.length >= 8, r.shots.length + ' / 8');
+  check('all nine shots play, the scorpion after the guardians', r.film === 9 && r.shots.length >= r.film && /intro6 intro6b intro7/.test(r.shots.join(' ')), r.shots.length + ' / ' + r.film);
+  check('the line the two sage shots share is typed once, not twice', r.sameLine === true, String(r.sameLine));
   check('no frame of black between two shots', r.black.length === 0, r.black.slice(0, 6).join(', '));
   // the first entry is the title handing to shot one; the rest are cuts
   const cuts = r.gaps.filter(g => g[0] !== r.shots[0]);
@@ -64,7 +69,7 @@ const check = (name, ok, detail) => {
   check('the picture never stops between shots for more than 0.25 s', worst <= 0.25,
     'worst ' + worst.toFixed(2) + ' s  ' + JSON.stringify(cuts));
   const hard = r.shots.slice(1).filter(k => !((r.xf[k] || 0) >= 0.8));
-  check('every change of shot is a dissolve of 0.8 s or more, both shots moving (never a cut)', r.shots.length >= 8 && hard.length === 0,
+  check('every change of shot is a dissolve of 0.8 s or more, both shots moving (never a cut)', r.shots.length >= r.film && hard.length === 0,
     JSON.stringify(Object.fromEntries(r.shots.slice(1).map(k => [k, +(r.xf[k] || 0).toFixed(2)]))));
   check('no shot but the last freezes on its caption', r.frozen.length === 0, r.frozen.slice(0, 4).join(', '));
   check('no page errors', errs.length === 0, errs.slice(0, 2).join(' | '));

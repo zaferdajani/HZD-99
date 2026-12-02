@@ -6332,6 +6332,9 @@ function endPurifyCut() {
       if (startPurifyCut(k)) {
         if (cap) { G.cut.cap = cap; G.cut.patient = true; }
         if (carry) { G.cut.cr = carry; G.cut.capNext = cap; G.cut.patient = true; }
+        // ONE LINE OVER TWO SHOTS: a shot that carries the same line as the one before keeps that line on
+        // screen as it stands — it is not typed out a second time
+        if (cap && cap === ct.cap && ct.cr && !ct.skipped) { G.cut.cr = ct.cr; G.cut.capNext = null; }
         // and top the window back up: this shot is playing, the next two are
         // arriving behind it
         filmAhead(G.reel);
@@ -19131,8 +19134,8 @@ function draw(tms) {
   if (typeof drawDiag === 'function') drawDiag();
 }
 // ===========================================================================
-// THE BROADCAST FALLS — the opening, shot as film. Eight shots, each carrying
-// one line of the prologue: a benevolent broadcast being overwritten into a
+// THE BROADCAST FALLS — the opening, shot as film. Nine shots carrying the
+// prologue's eight lines (the sages' line rides two shots): a benevolent broadcast being overwritten into a
 // command, five guardians going to their knees, and one frame that was never
 // wired to the Song waking up alone.
 //
@@ -19149,6 +19152,7 @@ const INTRO_FILM = [
   ['intro4', 'cine_c5'],   // frequency by frequency, the signal turns
   ['intro5', 'cine_c6'],   // one worker's eye goes from cyan to red: OBEY
   ['intro6', 'cine_c7'],   // the great guardians kneel first
+  ['intro6b', 'cine_c7'],  // and a sage in its own kingdom: the scorpion, taken where it lay (the same line rides both shots)
   ['intro7', 'cine_c8'],   // one frame was never wired to the Song
   ['intro8', 'cine_c10'],  // she wakes to a silent city, and goes
 ];
@@ -19294,7 +19298,8 @@ function updateCine(dt) {
   // the shot — the same rule as every dialogue (js/overlay.js capPress).
   const cap = INTRO_FILM[ci.i] && INTRO_FILM[ci.i][1];
   if (cap && typeof capReader === 'function') {
-    if (!ci.cr || ci.crI !== ci.i) { ci.cr = capReader(t(cap)); ci.crI = ci.i; }
+    if (!ci.cr || (ci.crI !== ci.i && ci.crCap !== cap)) ci.cr = capReader(t(cap));
+    ci.crI = ci.i; ci.crCap = cap;
     capTick(ci.cr, dt);
   }
   if (next && ci.cr && typeof capPress === 'function' && capPress(ci.cr)) return;
@@ -19305,7 +19310,7 @@ function updateCine(dt) {
 }
 function cineStill(i) {
   if (i < 0 || i >= INTRO_FILM.length) return null;
-  const im = MEDIA_IMG['introS' + (i + 1)];
+  const im = MEDIA_IMG['introS' + INTRO_FILM[i][0].slice(5)];   // by the shot's own name: a shot cut into the middle does not shift the rest
   return (im && im.naturalWidth) ? im : null;
 }
 // a still is never simply pasted on: it drifts and swells across its hold, so
