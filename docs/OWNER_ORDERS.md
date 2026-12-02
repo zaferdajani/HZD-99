@@ -454,3 +454,11 @@ there's any art terrain, you should generate it in multiple angles and multiple 
 need in any angle and space within the game"* → `docs/logbook/web/terrain_kit.md` (42): each kingdom's roof edge,
 wall edge, and second and third textures (`tools/world-web.cjs`). Higgsfield refuses Unlimited from Claude Code, so
 these run through the website.
+
+## 2026-12-02 — the wake, played; the Cradle is the standard
+
+*"start the game with the character being on the chair, using the artwork of the comic ... short happens, in the
+wiring that produces the surge in electricity that wakes up the character ... press a certain key to unplug from the
+mainframe and then start moving and go out ... the chair, the charging pod, that should look similar later on in all
+the other charging bots that we find that we use for saving ... This could be the standard."* → `docs/WAKE_ROOM.md`,
+`docs/logbook/web/wake_room.md` (15 blocks, round 1; `tools/wake-web.cjs`).

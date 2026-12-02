@@ -162,6 +162,14 @@ trapped. THE EYE is the Unsung's face, not a separate final fight. The Unsung is
 agents. The ending answers the opening: the sages fell with the Song; with Mother free, they rise. Full arc:
 `docs/FINAL_BOSS.md`. This supersedes "The evil robot's final name, motives and ending are not fixed" below.
 
+## THE WAKE, PLAYED, AND THE CRADLE (owner, 2026-12-02)
+
+The game opens with her asleep in the last occupied chair of the Sleep Storage (the comic's "LEGACY UNITS - SLEEP
+STORAGE"). A cracked pipe drips onto a frayed junction; the short sends one surge into her chair, and the chair wakes
+its sleeper: she wakes by accident, not because anyone came. The player unplugs her (the interact key) and walks her
+out. The chair and its charge pod are THE CRADLE, and every save point in the game is a Cradle: resting is sitting back
+in the chair she woke in. `docs/WAKE_ROOM.md`.
+
 ## World, song and infection
 
 This is a world of robots divided into kingdoms. Each kingdom has its own
