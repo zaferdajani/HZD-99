@@ -30,32 +30,44 @@ down the cables into the chair, and the chair, doing the only thing it was built
 That is the first thing the player learns without a word: the world is broken, everyone else is gone, and she is here
 by luck.
 
-## The beats (about 30 seconds, no text but one word)
+## The beats, panel by panel from the comic we agreed (owner, 2026-12-02)
 
-1. **Dark.** The far rows of empty chairs in blue darkness and one shaft of light. A drip. Another. The camera rests on
-   the only chair with someone in it: a small white robot cat, slumped, cables in her back. *(4 s)*
-2. **The short.** A drop hits the frayed junction above her. Sparks, a crack of electricity, the lights in the room
-   stutter. *(1 s)*
-3. **The surge.** A pulse of cyan light races down the cable into the chair's charge pod. The pod's gauge climbs lamp by
-   lamp, then the pulse goes into her. *(1.5 s)*
-4. **She wakes.** She jolts, her eyes flicker on, she lifts her head and looks left, right, down at her own paws. *(3 s)*
-5. **UNPLUG.** One word appears with the button: the interact key (E, the pad's interact button, the touch button).
-   She does not move on her own; the player has to do it.
-   - Pressing it: she reaches back and pulls the plug. Sparks pop, and the cables drop and swing.
-   - The chair's lamps go out behind her; the pod's gauge drains.
-   - She slides off the seat and lands on her feet.
-6. **Go.** She is the player's. The existing first lesson (move) runs as it does today. The room is short:
-   - a few steps of dusty floor;
-   - one low step up (taught by the jump lesson that already follows);
-   - the round storage hatch jammed half open at the right, with daylight behind it.
+The game starts here: no film first. The comic's five wake panels (`w_cradle`, `w_eyes`, `w_sit`, `w_unplug`,
+`w_quiet`) are recreated in the game with her own moves, and then they go.
 
-   She walks out into the road to the city (W2), as now.
+| beat | the comic | in the game | her art |
+|---|---|---|---|
+| 1 | `w_cradle`: asleep, curled in the chair, cables in her back, a shaft of light | the Sleep Storage, dark; the only occupied Cradle; a drip, and the short above her | `hero.sheet.wake` frame 1 on the Cradle |
+| 2 | `w_eyes`: her eyes open | the surge runs down the cable into the pod and into her; she jolts, her eyes come on (the camera pushes in) | `hero.sheet.wake` 2-4 |
+| 3 | `w_sit`: she sits up and looks at the light | she lifts her head, looks left, right, at her paws, up at the shaft of light | `hero.sheet.wake` 5-8 |
+| 4 | `w_unplug`: the plug pulled from her back with a spark | **UNPLUG** on the interact key: she tugs, the plug pops with a spark, the cables swing | `hero.sheet.cable_tug`, `hero.sheet.unplug`; `wake.fx.unplug` |
+| 5 | `w_quiet`: she stands on the chair in the light | she slides off, lands, stands; the room is quiet; the player has her | `hero.sheet.unplug` 5-8, `hero.sheet.first_steps` |
 
-**Why the interact key:** it is the key she will press at every Cradle in the game to rest and save. Her first action
-teaches the button she will use for the rest of the game, without a tutorial.
+**Her voice: an echo of her wondering.** No words. Small sounds in the dark room, with a short metallic echo
+because the hall is big and empty:
+- a sleepy hum as she wakes;
+- a questioning chirp when she looks around;
+- a little effort grunt on the tug;
+- a startled yip at the spark;
+- a soft hum again when she stands.
 
-Sound: the drip, the short's crack, the surge's rising hum, her power-up chime, the unplug pop, the cables swinging.
-All are recordings at their measured level, per the ledger. The score does not start until she stands up.
+They are recordings (the ledger): CC0 cat trills, chirps and mews, credited, through a short room echo and a light
+metallic filter so she sounds like a small machine, at their measured level, heard over the hum of the room.
+
+## Learning the moves on the way out
+
+She learns by doing, in the order the way out asks for it, one word each, nothing held but the unplug:
+
+1. **UNPLUG** (interact): in the chair. It is also the key she rests with at every Cradle.
+2. **MOVE**: across the storage floor past the empty chairs (the step is done when she moves).
+3. **JUMP**: a fallen chair across the aisle.
+4. **OUT**: the round hatch jammed half open, daylight behind it.
+5. On the road to the city (W2), as now: **the first fight** (her claws on one small hostile machine), then the
+   gates.
+
+The game has no crouch, ledge grab or wall cling at the start (the wall is earned later), so the opening teaches
+only what she can do. **The opening film** no longer comes before the game. Proposed: it plays the first time she
+steps out of the hatch into the daylight, as what happened while she slept. Your call.
 
 ## THE CRADLE: one machine, the standard
 
