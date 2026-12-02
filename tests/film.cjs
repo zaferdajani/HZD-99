@@ -76,13 +76,15 @@ const OUT = require('path').join(__dirname, 'out/');
   });
   console.log('new game plays the film  :', newGameOk ? 'yes, both times' : 'NO — it glimpses and skips');
 
-  console.log('shots that really played :', shots, '/ 8');
+  // nine since 2026-12-02: the scorpion sage's shot was cut in after the guardians' (owner: "Yes, cut it into the opening film")
+  const FILM = await p.evaluate(() => INTRO_FILM.length);
+  console.log('shots that really played :', shots, '/', FILM);
   console.log('fell back to stills      :', everFallback ? 'YES' : 'no');
   console.log('final state              :', await p.evaluate(() => G.state));
   console.log('pageerrors               :', errs.length ? errs.slice(0, 2) : 'none');
   await b.close();
-  if (!newGameOk || shots !== 8 || everFallback || errs.length) {
-    console.log('\nFAILED: intro must play all eight clips, transition normally, replay twice and have no page errors');
+  if (!newGameOk || FILM !== 9 || shots !== FILM || everFallback || errs.length) {
+    console.log('\nFAILED: intro must play all nine clips, transition normally, replay twice and have no page errors');
     process.exit(1);
   }
 })();
