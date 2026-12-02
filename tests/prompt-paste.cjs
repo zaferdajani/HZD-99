@@ -26,5 +26,29 @@ for (const f of PASTE) {
   check(`B  ${path.basename(f)}: every prompt is plain ASCII`, !asciiBad.length, asciiBad.length ? asciiBad : undefined);
   check(`C  ${path.basename(f)}: every prompt pastes whole (at most 2600 characters)`, !longBad.length, longBad.length ? longBad : undefined);
 }
+// The same blocks written for ChatGPT (owner, 2026-12-02: "use ChatGPT ... its image generator directly using your
+// prompt"). There a reference may also be a picture he saved from an EARLIER block of the same file, by its exact
+// name; nothing may name a saved element (ChatGPT has none); ChatGPT takes a longer message, so whole means 4000.
+const GPT = path.join(ROOT, 'docs/logbook/chatgpt');
+for (const f of fs.readdirSync(GPT).filter(x => /^\d\d_.*\.md$/.test(x)).sort()) {
+  const blocks = fs.readFileSync(path.join(GPT, f), 'utf8').split(/\n(?=## )/).filter(b => /```text\n/.test(b));
+  const refBad = [], textBad = [], nameBad = [], saved = new Set();
+  for (const b of blocks) {
+    const id = b.match(/^## \d+ - (\S+)/)[1], head = b.split('```text')[0], p = b.match(/```text\n([\s\S]*?)\n```/)[1];
+    const refs = (head.match(/Attach, in this order:\n((?:  .*\n)+)/) || [, ''])[1].split('\n').filter(l => /^  \d+\. /.test(l)).map(l => l.replace(/^  \d+\. /, ''));
+    for (const r of refs) {
+      const own = r.match(/^the picture you saved as `(\S+)__A\.png`/);
+      if (own ? !saved.has(own[1]) : !r.startsWith(RAW) || !fs.existsSync(path.join(ROOT, r.slice(RAW.length)))) refBad.push(id + ': ' + r.slice(0, 80));
+    }
+    const top = Math.max(0, ...[...p.matchAll(/IMAGE (\d)/g)].map(m => +m[1]));
+    if (top > refs.length) refBad.push(id + ': the prompt speaks of IMAGE ' + top + ', ' + refs.length + ' attached');
+    if (/[^\x20-\x7e]/.test(p) || /<<<|Higgsfield|FIRST picture of block/i.test(p) || p.length > 4000) textBad.push(id);
+    if (!new RegExp('Save as: `' + id.replace(/\./g, '\\.') + '__A\\.png`').test(head)) nameBad.push(id);
+    saved.add(id);
+  }
+  check(`D  chatgpt/${f}: every attachment is a link to a picture in the repo, or a picture saved from an earlier block`, blocks.length > 0 && !refBad.length, refBad.length ? refBad : blocks.length + ' blocks');
+  check(`E  chatgpt/${f}: every prompt is plain ASCII, whole, and names nothing ChatGPT does not have`, !textBad.length, textBad.length ? textBad : undefined);
+  check(`F  chatgpt/${f}: every block names the file its picture is saved as`, !nameBad.length, nameBad.length ? nameBad : undefined);
+}
 console.log(bad ? `\nFAILED: ${bad}` : '\nOK — every prompt handed over is exact, whole and pasteable');
 process.exit(bad ? 1 : 0);

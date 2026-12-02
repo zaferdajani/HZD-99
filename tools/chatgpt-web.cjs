@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+// EVERYTHING STILL TO DRAW, WRITTEN FOR CHATGPT (owner, 2026-12-02: the Unlimited pack ended; "use ChatGPT ... its
+// image generator directly using your prompt ... All of them"). Reads every block already written for the browser
+// agent, drops what is archived (docs/logbook/takes.json), turns every reference into a real link, and writes
+// docs/logbook/chatgpt/NN_<part>.md in the order the game needs them. ChatGPT's pictures do not pass through the
+// Higgsfield history, so each block names the FILE to save its picture as: that name is how the take-in finds it.
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), W = path.join(ROOT, 'docs/logbook/web'), OUT = path.join(ROOT, 'docs/logbook/chatgpt');
+const RAW = 'https://raw.githubusercontent.com/zaferdajani/HZD-99/main/';
+const takes = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/logbook/takes.json'), 'utf8'));
+const ASCII = t => t.replace(/[—–]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/×/g, 'x').replace(/→/g, '->');
+// the pictures that came back wrong and are drawn again even though a take is archived
+const AGAIN = new Set(['hero.sheet.wake', 'hero.sheet.unplug', 'hero.sheet.cable_tug', 'hero.sheet.first_steps', 'final.paint.ending', 'final.world.ledges',
+  'world.dragon.ledges', 'world.dragon.ground_fringe']);
+const CRADLE = ['assets/source/logbook/cradle/plate__0.webp', 'assets/source/logbook/cradle/plate__1.webp'];
+const firstOf = id => { const p = id.split('.'); const t = (takes[id] || [])[0]; return t ? t.file : `assets/source/logbook/${p[0]}/${p.slice(1).join('_')}_0.webp`; };
+
+function blocks(file) {
+  const s = fs.readFileSync(path.join(W, file + '.md'), 'utf8'), out = [];
+  for (const m of s.matchAll(/^## (?:\d+ — )?(\S+)[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/gm)) {
+    const id = m[1], body = m[2], pr = body.match(/```text\n([\s\S]*?)\n```/); if (!pr) continue;
+    const aspect = (body.match(/[Aa]spect ratio \*\*([\d:]+)\*\*/) || [, '16:9'])[1], n = +(body.match(/\*\*(\d+) images?\*\*/) || [, 1])[1];
+    let refs = [...(body.match(/References, in this order:\n((?:\s+\d+\. .*\n)+)/) || [, ''])[1].matchAll(/^\s+\d+\. (.*)$/gm)].map(x => x[1].trim());
+    // a plate not drawn yet is drawn earlier in the same file: its sheets then use the picture saved from that block
+    refs = refs.map(r => { const f = r.match(/FIRST picture of block (\S+)/); if (!f) return r; const p = firstOf(f[1]); return fs.existsSync(path.join(ROOT, p)) ? RAW + p : `the picture you saved as \`${f[1]}__A.png\` (drawn in an earlier block of this file)`; });
+    if (/^cradle\.|^hero\.sheet\.(cradle|plug_in|charge|save_wake)/.test(id) && file === 'hero_moves' && id.startsWith('cradle.') && refs.length >= 2) refs = CRADLE.map(c => RAW + c);
+    // ChatGPT has no saved elements: her picture is attached instead (as she is at the end for the finale, bare everywhere else)
+    let prompt = ASCII(pr[1].replace(/\s+/g, ' ').trim());
+    if (/<<<[0-9a-f-]+>>>/.test(prompt)) { refs.push(RAW + (id.startsWith('final.') ? 'assets/source/logbook/hero/gear_full_0.webp' : 'assets/source/logbook/hero/gear_bare_0.webp')); prompt = prompt.replace(/<<<[0-9a-f-]+>>>/g, 'the cat in IMAGE ' + refs.length); }
+    out.push({ id, file, aspect, n, refs, prompt });
+  }
+  return out;
+}
+const need = b => AGAIN.has(b.id) || !takes[b.id];
+const from = (file, keep) => blocks(file).filter(b => need(b) && (!keep || keep(b)));
+const PARTS = [
+  ['01_opening', 'the opening: her moves without the sword, the Cradle, and the pictures to draw again', [
+    ...from('wake_room', b => b.id.startsWith('hero.')), ...from('hero_moves', b => !b.id.startsWith('rider.')), ...from('finalboss_redo'),
+    ...from('terrain_redo', b => !from('finalboss_redo').some(x => x.id === b.id))]],
+  ['02_shared_and_boss_effects', 'the shared effects and each unit\'s own effect', from('units', b => /\.fx\./.test(b.id))],
+  ['03_missing_effects', 'the effects no library covers, and the Underleaf\'s moves', from('gaps')],
+  ['04_beasts', 'the dragon and ice beasts still missing, the rider, and the last boss sheets', [...from('kingdom_dragon'), ...from('kingdom_ice'), ...from('hero_moves', b => b.id.startsWith('rider.')), ...from('bosssheets_2_minibosses'), ...from('kingdom_finale')]],
+  ['05_elemental_library', 'the elemental effect library', from('vfx')],
+  ['06_terrain_kit', 'every kingdom\'s roof edge, wall edge and second textures', from('terrain_kit')],
+  ['07_enemy_and_npc_sheets', 'the enemies\' move sheets and the NPCs', from('units', b => /\.sheet\./.test(b.id))],
+];
+fs.mkdirSync(OUT, { recursive: true });
+for (const f of fs.readdirSync(OUT)) if (/^\d\d_.*\.md$/.test(f)) fs.unlinkSync(path.join(OUT, f));
+const SHAPE = { '1:1': 'square', '16:9': 'wide (16:9)', '21:9': 'very wide (21:9; if not offered, the widest there is)', '9:16': 'tall (9:16; if not offered, the tallest there is)', '4:3': 'landscape (4:3)', '3:4': 'portrait (3:4)' };
+const seen = new Set(), index = []; let total = 0, missing = 0;
+for (const [name, what, list] of PARTS) {
+  const L = list.filter(b => !seen.has(b.id) && seen.add(b.id)); const pics = L.reduce((a, b) => a + b.n, 0); total += pics;
+  let md = `# CLAWBYTE for ChatGPT - ${what} (${L.length} blocks, ${pics} pictures)\n\nFor each block, in one message: attach the reference pictures in the order listed (open each link, save the picture, attach it), then paste the line \"Use this prompt exactly, do not rewrite it. Make ${'`'}N${'`'} separate image(s), SHAPE.\" as the block gives it, then the prompt. Save every picture under the file name the block gives: that name is how it is found again. Put the saved pictures in one folder and hand the folder back.\n`;
+  L.forEach((b, i) => {
+    for (const r of b.refs) if (r.startsWith(RAW) && !fs.existsSync(path.join(ROOT, r.slice(RAW.length)))) { missing++; console.error('missing reference', b.id, r); }
+    const names = Array.from({ length: b.n }, (_, k) => `${b.id}__${'ABCD'[k]}.png`);
+    md += `\n## ${String(i + 1).padStart(3, '0')} - ${b.id}\n\n- Save as: ${names.map(x => '`' + x + '`').join(' and ')}\n- Attach, in this order:\n${b.refs.map((r, k) => `  ${k + 1}. ${r}`).join('\n') || '  (nothing)'}\n- Say first: **Use this prompt exactly, do not rewrite it. Make ${b.n} separate image${b.n > 1 ? 's' : ''}, ${SHAPE[b.aspect] || b.aspect}.**\n- The prompt ends with: *${b.prompt.split(' ').slice(-6).join(' ')}*\n\n\`\`\`text\n${b.prompt}\n\`\`\`\n`;
+  });
+  fs.writeFileSync(path.join(OUT, name + '.md'), md); index.push(`| \`${name}.md\` | ${what} | ${L.length} | ${pics} |`);
+}
+fs.writeFileSync(path.join(OUT, 'README.md'), `# Everything still to draw, for ChatGPT\n\nIn this order. ${total} pictures in all. Written by \`tools/chatgpt-web.cjs\` from the blocks in \`docs/logbook/web/\`, less what is already archived.\n\n| file | what | blocks | pictures |\n|---|---|---|---|\n${index.join('\n')}\n\n**Every hero picture is drawn bare: no sword, nothing on her back, no jets.** Save each picture under the name its block gives, put them in one folder, and hand the folder back (upload it, or a Google Drive folder).\n\nTaking them in: `node tools/chatgpt-take.cjs <folder>` archives each picture as its block's next take, by its file name. `tests/prompt-paste.cjs` holds these files: every attachment is a picture in the repo or one saved from an earlier block, every prompt is plain text and whole.\n`);
+console.log(index.join('\n')); console.log('total pictures', total, '| missing references', missing);
+process.exitCode = missing ? 1 : 0;
