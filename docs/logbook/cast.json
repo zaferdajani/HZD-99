@@ -52,6 +52,18 @@
     "The player. Runs, jumps, dashes, climbs; fights with claws, then the crystal sword she earns; purifies each sage with the hold-to-purify cut; rests and saves at Cradles."
    ],
    [
+    "Sword",
+    "No sword from waking until Ratchet forges it from the quarry cave's marble (before the first sage): claws only, nothing in her paws or on her back. Then the single crystal sword; the second sword from the Crystal Cache (dual); the connector from the Foundry (joined). Put away, her paws are empty. Jets and boots show only once earned. Every sheet of her is drawn bare; the game adds what she has."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "Art",
+    "Her nine skills, hits and dust are in the game. Her opening, Cradle, rider and missing moves: hero_moves.md and wake_room.md (36 + 2 sheets)."
+   ],
+   [
     "Built",
     "In the game now"
    ],
@@ -88,6 +100,14 @@
    [
     "In the game",
     "Ally: follows her, bites what she fights, can be called and ridden (the pack ladder)."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "Art",
+    "In the game with its own art (the pack ladder). The rider sheets are in hero_moves.md."
    ],
    [
     "Built",
@@ -179,6 +199,14 @@
     "NPC and merchant: wakes when she restores his battery, runs the Emporium (volt pack, lives, gear), forges the crystal sword."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "idle, talking (units.md). It already moves in the game with its current art."
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -218,6 +246,14 @@
     "NPC: early guide and errand-giver."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "idle, talking (units.md). It already moves in the game with its current art."
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -255,6 +291,18 @@
    [
     "In the game",
     "Enemy: hunts in packs across the Wolf Grounds; comes for her once it sees her."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "bite (to make), dust (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -304,6 +352,14 @@
     "the hump, bare when his horn is away"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, attack 5, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "horn trail (to make), floor shock (to make), rocks (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -345,6 +401,14 @@
    [
     "Moves",
     "ring of notes \u00b7 aimed notes \u00b7 the TOLL \u00b7 the PEAL"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "note (to make), burst (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -394,6 +458,14 @@
     "its flank after a missed leap"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, attack 5, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, special 3, move"
+   ],
+   [
+    "Effects",
+    "bite (to make), land (to make), roar (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -437,6 +509,14 @@
     "staff lunge \u00b7 ember ring \u00b7 the COUNT \u00b7 the SIGHTING \u00b7 the PLUMB \u00b7 the VAULT \u00b7 the UNBINDING"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, attack 5, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
+   ],
+   [
+    "Effects",
+    "bolt (to make), ring (to make), pillar (to make), slash (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -478,6 +558,14 @@
    [
     "Moves",
     "chain lash \u00b7 collar throw \u00b7 ember ring \u00b7 the LEASH CALL"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "chain (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -525,6 +613,14 @@
    [
     "Weak point",
     "his flank after a missed pounce"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, attack 5, attack 6, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
+   ],
+   [
+    "Effects",
+    "null bolt (to make), shock (to make), claw (to make), burst (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -620,6 +716,14 @@
     "NPC: tells her where the Conduits' sage is and what blocks the way."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "idle, talking (units.md). It already moves in the game with its current art."
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -657,6 +761,14 @@
    [
     "In the game",
     "NPC: helper and small quests in the Conduits."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "idle, talking (units.md). It already moves in the game with its current art."
    ],
    [
     "Built",
@@ -698,6 +810,14 @@
     "NPC: ferries her across the swamp for a fare, always asking first."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "idle, talking (units.md). It already moves in the game with its current art."
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -735,6 +855,18 @@
    [
     "In the game",
     "Enemy: dives at her in the canyons."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "feather (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -776,6 +908,18 @@
     "Enemy: fixed guns that track and fire."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "lock (to make), shot (to make), muzzle (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -813,6 +957,18 @@
    [
     "In the game",
     "Enemy: armoured bruiser that smashes the ground."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "wave (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -856,6 +1012,14 @@
    [
     "Moves",
     "parcel toss \u00b7 route lunge \u00b7 the PEAL"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "parcel burst (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -905,6 +1069,14 @@
     "the open jaws in its threat gape"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "splash (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -948,6 +1120,14 @@
     "staff lunge \u00b7 drowning wave \u00b7 the UNDERTOW"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "wave (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -989,6 +1169,14 @@
    [
     "Moves",
     "feather volley \u00b7 swoop \u00b7 talon strike \u00b7 the BROODCALL"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "feathers (to make), wind (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1084,6 +1272,14 @@
     "NPC: Foundry guide and repairs."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "idle, talking (units.md). It already moves in the game with its current art."
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -1121,6 +1317,18 @@
    [
     "In the game",
     "Enemy: fast stalkers that stay on guard."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "claw swipe (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1162,6 +1370,18 @@
     "Hazard enemy: timed fire jets."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "column (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -1199,6 +1419,18 @@
    [
     "In the game",
     "Enemy: crawls and splits."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "pool (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1244,6 +1476,14 @@
     "ember spit \u00b7 tail lash \u00b7 lunge bite \u00b7 the WALL-RUN"
    ],
    [
+    "Being made",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move (with Grok)"
+   ],
+   [
+    "Effects",
+    "fire spit (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ],
@@ -1279,6 +1519,14 @@
    [
     "Moves",
     "fire breath \u00b7 dive claw \u00b7 tail barb \u00b7 the SCREECH"
+   ],
+   [
+    "Being made",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move (with Grok)"
+   ],
+   [
+    "Effects",
+    "cinder breath (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1318,6 +1566,18 @@
     "double bite \u00b7 charge \u00b7 maul \u00b7 the TWIN HOWL"
    ],
    [
+    "Art in",
+    "attack, attack 2, attack 3, guard, special 1"
+   ],
+   [
+    "Being made",
+    "its picture, jump and fall, wake-up, defeat, hurt and stun, idle, run, move (with Grok)"
+   ],
+   [
+    "Effects",
+    "double bite (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ],
@@ -1353,6 +1613,14 @@
    [
     "Moves",
     "petrifying gaze \u00b7 strike \u00b7 constrict \u00b7 the BURROW"
+   ],
+   [
+    "Being made",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move (with Grok)"
+   ],
+   [
+    "Effects",
+    "stone gaze (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1392,6 +1660,14 @@
     "anvil smash \u00b7 backhand \u00b7 molten vent \u00b7 the STOMP"
    ],
    [
+    "Being made",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move (with Grok)"
+   ],
+   [
+    "Effects",
+    "slag slam (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ],
@@ -1427,6 +1703,14 @@
    [
     "Moves",
     "cinder shower \u00b7 drop \u00b7 the PEAL"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "cinder (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1476,6 +1760,14 @@
     "its tail base after it fires its spikes"
    ],
    [
+    "Being made",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move (with Grok)"
+   ],
+   [
+    "Effects",
+    "tail spikes (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ],
@@ -1511,6 +1803,14 @@
    [
     "Moves",
     "ladle swing \u00b7 slag pour \u00b7 the CASTING"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "splash (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1554,6 +1854,14 @@
    [
     "Moves",
     "fireball lob \u00b7 tail slam \u00b7 nose-dive drop \u00b7 bellows blast \u00b7 the FORGE BELL \u00b7 the MELTDOWN"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
+   ],
+   [
+    "Effects",
+    "fireball (to make), heat ring (to make), pour (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1649,6 +1957,14 @@
     "NPC: lore and directions in the Archives."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "idle, talking (units.md). It already moves in the game with its current art."
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -1688,6 +2004,18 @@
     "Enemy: blocks from the front; must be flanked."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "spark (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -1725,6 +2053,18 @@
    [
     "In the game",
     "Hazard enemy: frost bursts."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "frost ring (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1770,6 +2110,14 @@
     "antler charge \u00b7 rear and stamp \u00b7 antler toss \u00b7 the FROST BELL"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "antler charge (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ],
@@ -1805,6 +2153,18 @@
    [
     "Moves",
     "ice boulder throw \u00b7 double-fist slam \u00b7 swipe \u00b7 the CHEST-BEAT ROAR"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Being made",
+    "defeat (with Grok)"
+   ],
+   [
+    "Effects",
+    "ice boulder (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1844,6 +2204,14 @@
     "burst from the snow \u00b7 frost breath \u00b7 tail sweep \u00b7 the WHITEOUT"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "frost breath (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ],
@@ -1879,6 +2247,14 @@
    [
     "Moves",
     "silent swoop \u00b7 talon grab \u00b7 frost shriek \u00b7 the HEAD TURN"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "silent dive (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -1918,6 +2294,18 @@
     "lunge bite \u00b7 frost breath \u00b7 pack howl rush \u00b7 the HOWL"
    ],
    [
+    "Art in",
+    "its picture, idle, move"
+   ],
+   [
+    "Being made",
+    "jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, run, special 1 (with Grok)"
+   ],
+   [
+    "Effects",
+    "frost bite (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ],
@@ -1953,6 +2341,14 @@
    [
     "Moves",
     "ice columns \u00b7 spike shots \u00b7 the PEAL"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "ice column (to make), spike (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2002,6 +2398,14 @@
     "its wing joints after a dive"
    ],
    [
+    "Being made",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move (with Grok)"
+   ],
+   [
+    "Effects",
+    "hail gust (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ],
@@ -2037,6 +2441,14 @@
    [
     "Moves",
     "stylus thrust \u00b7 redaction bar \u00b7 ERASURE"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "bar (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2080,6 +2492,14 @@
    [
     "Moves",
     "void lance \u00b7 shard fan \u00b7 frost dash \u00b7 nova \u00b7 ABSOLUTE ZERO \u00b7 the INFORMATION PRISON"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
+   ],
+   [
+    "Effects",
+    "lance (to make), shards (to make), orb (to make), trail (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2159,6 +2579,14 @@
     "NPC: Cache guide."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "idle, talking (units.md). It already moves in the game with its current art."
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2196,6 +2624,18 @@
    [
     "In the game",
     "Enemy: swoops in the dark."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "screech (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2241,6 +2681,14 @@
     "wheel cut \u00b7 shard spray \u00b7 the FACET"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "shards (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2282,6 +2730,14 @@
    [
     "Moves",
     "dash slash \u00b7 pounce \u00b7 refracted spread \u00b7 the LIGHT-SPLIT VANISH \u00b7 the ARC OVERLOAD"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
+   ],
+   [
+    "Effects",
+    "beams (to make), afterimage (to make), arc storm (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2381,6 +2837,14 @@
     "NPC: Hum guide; the venom on the blade."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "idle, talking (units.md). It already moves in the game with its current art."
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2417,6 +2881,18 @@
    [
     "In the game",
     "Enemy."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "sting jab (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2457,6 +2933,18 @@
     "Enemy: diving stingers."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "lance dive (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2493,6 +2981,18 @@
    [
     "In the game",
     "Enemy."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "glob (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2533,6 +3033,18 @@
     "Enemy: heals the hive."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "mend (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2569,6 +3081,18 @@
    [
     "In the game",
     "Enemy."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "silk drop (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2609,6 +3133,18 @@
     "Enemy: swarms."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "swarm bite (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2645,6 +3181,18 @@
    [
     "In the game",
     "Enemy."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "pounce (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2685,6 +3233,18 @@
     "Enemy: ambush from the floor."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "ambush (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2723,6 +3283,18 @@
     "Enemy: webs."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "web throw (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2755,6 +3327,18 @@
    [
     "In the game",
     "Enemy: fast runners."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "leg rake (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2803,6 +3387,14 @@
     "the wax glands on its abdomen, open while it builds a wall"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "wax wall (to make), slam (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2849,6 +3441,18 @@
     "its thread \u2014 cut it and she falls on her back"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
+   ],
+   [
+    "Being made",
+    "attack 2 (with Grok)"
+   ],
+   [
+    "Effects",
+    "silk (to make), web sheet (to make), cocoon (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2889,6 +3493,14 @@
    [
     "Moves",
     "censer lash \u00b7 hip swing \u00b7 the PUFF \u00b7 the HOOK \u00b7 the SMOKE BANK"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "smoke (to make), puff (to make), embers (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -2937,6 +3549,14 @@
     "the tail base and back while the stinger is stuck in stone"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, attack 5, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
+   ],
+   [
+    "Effects",
+    "emerald (to make), sand wave (to make), crack (to make), venom (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -2974,6 +3594,14 @@
    [
     "In the game",
     "NPC: Underleaf guide."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make",
+    "idle, talking (units.md)"
    ],
    [
     "Built",
@@ -3014,6 +3642,22 @@
     "Enemy."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "Being made",
+    "attack, defeat, hurt and stun, idle, move (with Grok)"
+   ],
+   [
+    "To make",
+    "guard (units.md)"
+   ],
+   [
+    "Effects",
+    "mandible snap (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ]
@@ -3050,6 +3694,22 @@
    [
     "In the game",
     "Enemy: leaps."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "Being made",
+    "attack, defeat, hurt and stun, idle, move (with Grok)"
+   ],
+   [
+    "To make",
+    "guard (units.md)"
+   ],
+   [
+    "Effects",
+    "leap kick (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -3090,6 +3750,22 @@
     "Enemy: rolls."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "Being made",
+    "attack, defeat, hurt and stun, idle, move (with Grok)"
+   ],
+   [
+    "To make",
+    "guard (units.md)"
+   ],
+   [
+    "Effects",
+    "roll charge (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ]
@@ -3126,6 +3802,22 @@
    [
     "In the game",
     "Enemy: hides as twigs."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "Being made",
+    "attack, defeat, hurt and stun, idle, move (with Grok)"
+   ],
+   [
+    "To make",
+    "guard (units.md)"
+   ],
+   [
+    "Effects",
+    "whip lash (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -3170,6 +3862,18 @@
     "sand flick \u00b7 surge bite \u00b7 DIGGING the funnel"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, idle, run, special 1"
+   ],
+   [
+    "Being made",
+    "hurt and stun, move (with Grok)"
+   ],
+   [
+    "Effects",
+    "sand (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ]
@@ -3210,6 +3914,14 @@
    [
     "Moves",
     "ball roll \u00b7 rebound \u00b7 growing the ball"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "boulder roll (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -3254,6 +3966,14 @@
     "pin fan \u00b7 aimed pin \u00b7 the RELOAD"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "pins (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Not built yet: art and plan only"
    ]
@@ -3294,6 +4014,14 @@
    [
     "Moves",
     "the SNAP \u00b7 the FLIGHT"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "scythe cross (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -3376,6 +4104,14 @@
     "NPC: the last guide."
    ],
    [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "idle, talking (units.md). It already moves in the game with its current art."
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -3413,6 +4149,18 @@
    [
     "In the game",
     "Enemy."
+   ],
+   [
+    "Art in",
+    "its picture"
+   ],
+   [
+    "To make (upgrade)",
+    "move, attack, hurt and stun, defeat, guard, idle (units.md). It already moves in the game with its current art."
+   ],
+   [
+    "Effects",
+    "tendril (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -3458,6 +4206,14 @@
     "focused beam \u00b7 lunge \u00b7 the PEAL"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Effects",
+    "beam (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "In the game now"
    ]
@@ -3499,6 +4255,18 @@
    [
     "Moves",
     "gaze \u00b7 staff lunge \u00b7 the STARE"
+   ],
+   [
+    "Art in",
+    "its picture, attack, attack 2, wake-up, defeat, hurt and stun, idle, run, special 1, move"
+   ],
+   [
+    "Being made",
+    "jump and fall, guard (with Grok)"
+   ],
+   [
+    "Effects",
+    "gaze (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -3544,6 +4312,14 @@
     "null wave \u00b7 tendril lash \u00b7 amplifier beam \u00b7 song rings \u00b7 the HIJACKED SONG \u00b7 TOTAL NULL \u00b7 SHEDDING a band"
    ],
    [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, special 3, move"
+   ],
+   [
+    "Effects",
+    "null wave (to make), song rings (to make), beam (to make); plus stun, guard, infection leaving, and its material's hit and break"
+   ],
+   [
     "Built",
     "Partly in the game"
    ]
@@ -3585,6 +4361,18 @@
    [
     "Moves",
     "the gaze \u00b7 scan \u00b7 crane clamp \u00b7 arm sweep \u00b7 THE STOLEN SONG \u00b7 THE CONSTRUCTS"
+   ],
+   [
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, defeat, guard, idle, run, special 1, special 2, move"
+   ],
+   [
+    "Being made",
+    "wake-up, hurt and stun (with Grok)"
+   ],
+   [
+    "Effects",
+    "scan (to make), gaze beam (to make), stolen song (to make); plus stun, guard, infection leaving, and its material's hit and break"
    ],
    [
     "Built",
@@ -3669,6 +4457,10 @@
    [
     "Built",
     "Not built yet: art and plan only"
+   ],
+   [
+    "Art",
+    "Its sheets and effects are in finalboss.md (on this page under The Final Arc); the ending and the robed hurt sheet are to run again."
    ]
   ],
   "images": [
@@ -3707,6 +4499,10 @@
    [
     "Built",
     "Not built yet: art and plan only"
+   ],
+   [
+    "Art",
+    "Its sheets and effects are in finalboss.md (on this page under The Final Arc); the ending and the robed hurt sheet are to run again."
    ]
   ],
   "images": [
@@ -3749,6 +4545,10 @@
    [
     "Built",
     "Not built yet: art and plan only"
+   ],
+   [
+    "Art",
+    "Its sheets and effects are in finalboss.md (on this page under The Final Arc); the ending and the robed hurt sheet are to run again."
    ]
   ],
   "images": [
@@ -3787,6 +4587,10 @@
    [
     "Built",
     "Not built yet: art and plan only"
+   ],
+   [
+    "Art",
+    "Its sheets and effects are in finalboss.md (on this page under The Final Arc); the ending and the robed hurt sheet are to run again."
    ]
   ],
   "images": [

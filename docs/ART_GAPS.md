@@ -66,3 +66,25 @@ splashes, the bosses' attack strips.
 
 `docs/logbook/web/vfx_sounds.md` lists one sound per effect. By the ledger they are recordings (CC0, credited,
 measured), never synthesized. Higgsfield made pictures only.
+
+## When she has the sword (docs/SWORD_STORY.md; owner, 2026-12-02: "make sure that you understand when the hero will have its sword")
+
+| from | she carries | shown |
+|---|---|---|
+| waking in the Cradle, the road, the city, Ratchet's booth, the quarry cave | nothing: claws only | no sword in her paws, on her back, or in any picture or film of these scenes |
+| Ratchet forging the quarry's marble (before the first sage) | the single crystal sword | in her paws when she fights; put away, her paws are empty |
+| the Crystal Cache | the second sword | dual swords |
+| the Foundry, after both swords | the connector | the joined, double-bladed weapon |
+
+The jets show only once she has the dash, the boots only once she has the air jump. **So every sheet of her is drawn
+bare**, and the game adds what she has earned. The first four opening sheets came back with the sword on her back
+because the reference picture and the saved element carry it; the hero blocks now use her bare plate and say so.
+
+## Every unit, one by one
+
+`docs/logbook/units.json` (`tools/units-web.cjs`) lists, for each of the 80 units, its picture, each move sheet and
+each effect as **in**, **with Grok** or **to make**; the Cast cards on the approval page show the same. What nobody
+had asked for is `docs/logbook/web/units.md` (257 blocks): the three shared effects (stun, guard, the infection
+leaving), every unit's own effect (102), the guard sheets four creatures lacked, the enemies' move sheets (126:
+move, attack, hurt and stun, defeat, guard, idle) and the NPCs' idle and talking (22). The enemies already in the
+game move with their current art; their sheets are an upgrade.

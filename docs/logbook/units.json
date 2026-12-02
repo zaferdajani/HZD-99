@@ -1,0 +1,4059 @@
+[
+ {
+  "id": "hero",
+  "name": "HZD-99",
+  "role": "hero",
+  "sheets": [],
+  "fx": [],
+  "note": "Her nine skills, hits and dust are in the game. Her opening, Cradle, rider and missing moves: hero_moves.md and wake_room.md (36 + 2 sheets).",
+  "plate": "in"
+ },
+ {
+  "id": "pack_wolf",
+  "name": "Her pack wolf",
+  "role": "pet",
+  "sheets": [],
+  "fx": [],
+  "note": "In the game with its own art (the pack ladder). The rider sheets are in hero_moves.md.",
+  "plate": "in"
+ },
+ {
+  "id": "ratchet",
+  "name": "Ratchet",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "servo",
+  "name": "Old Servo",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "pack_wolf_foe",
+  "name": "Pack wolf",
+  "role": "enemy",
+  "sheets": [
+   [
+    "WALK cycle",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "bite",
+    "new"
+   ],
+   [
+    "dust",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "gravehorn",
+  "name": "GRAVEHORN",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "atk5",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "horn trail",
+    "new"
+   ],
+   [
+    "floor shock",
+    "new"
+   ],
+   [
+    "rocks",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "chime",
+  "name": "CHIME",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "note",
+    "new"
+   ],
+   [
+    "burst",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "alpha",
+  "name": "THE ALPHA",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "atk5",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "special2",
+    "in"
+   ],
+   [
+    "special3",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "bite",
+    "new"
+   ],
+   [
+    "land",
+    "new"
+   ],
+   [
+    "roar",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "nullfang",
+  "name": "NULLFANG",
+  "role": "boss",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "atk5",
+    "in"
+   ],
+   [
+    "atk6",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "special2",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "null bolt",
+    "new"
+   ],
+   [
+    "shock",
+    "new"
+   ],
+   [
+    "claw",
+    "new"
+   ],
+   [
+    "burst",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "tallyman",
+  "name": "TALLYMAN",
+  "role": "agent",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "atk5",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "special2",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "bolt",
+    "new"
+   ],
+   [
+    "ring",
+    "new"
+   ],
+   [
+    "pillar",
+    "new"
+   ],
+   [
+    "slash",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "leash",
+  "name": "LEASH",
+  "role": "agent",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "chain",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "mono",
+  "name": "Mono, the Oracle",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "rivet",
+  "name": "Rivet",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "bilge",
+  "name": "Bilge",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "flier",
+  "name": "Iron eagle (flock)",
+  "role": "enemy",
+  "sheets": [
+   [
+    "FLIGHT cycle",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "feather",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "turret",
+  "name": "Turret",
+  "role": "enemy",
+  "sheets": [
+   [
+    "WORKING CYCLE",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "lock",
+    "new"
+   ],
+   [
+    "shot",
+    "new"
+   ],
+   [
+    "muzzle",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "breaker",
+  "name": "The Breaker",
+  "role": "enemy",
+  "sheets": [
+   [
+    "WORKING CYCLE",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "wave",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "carrier",
+  "name": "CARRIER",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "parcel burst",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "mirejaw",
+  "name": "MIREJAW",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "splash",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "undertow",
+  "name": "UNDERTOW",
+  "role": "agent",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "wave",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "talonhost",
+  "name": "TALONHOST",
+  "role": "boss",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "feathers",
+    "new"
+   ],
+   [
+    "wind",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "patch",
+  "name": "Patch-7",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "cheetah",
+  "name": "Cave cat",
+  "role": "enemy",
+  "sheets": [
+   [
+    "WALK cycle",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "claw swipe",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "kiln",
+  "name": "The Kiln Vent",
+  "role": "enemy",
+  "sheets": [
+   [
+    "WORKING CYCLE",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "column",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "blob",
+  "name": "Slag crawler",
+  "role": "enemy",
+  "sheets": [
+   [
+    "WORKING CYCLE",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "pool",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "kilnmoth",
+  "name": "KILN-MOTH",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "cinder",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "furnacechoir",
+  "name": "FURNACE CHOIR",
+  "role": "boss",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "special2",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "fireball",
+    "new"
+   ],
+   [
+    "heat ring",
+    "new"
+   ],
+   [
+    "pour",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "slagfather",
+  "name": "SLAGFATHER",
+  "role": "agent",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "splash",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "salamander",
+  "name": "Salamander",
+  "role": "enemy",
+  "sheets": [
+   [
+    "air",
+    "queued"
+   ],
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "atk2",
+    "queued"
+   ],
+   [
+    "atk3",
+    "queued"
+   ],
+   [
+    "awake",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hide",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "run",
+    "queued"
+   ],
+   [
+    "special1",
+    "queued"
+   ],
+   [
+    "walk",
+    "queued"
+   ]
+  ],
+  "fx": [
+   [
+    "fire spit",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "queued"
+ },
+ {
+  "id": "wyrmling",
+  "name": "Cinder wyrmling",
+  "role": "enemy",
+  "sheets": [
+   [
+    "air",
+    "queued"
+   ],
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "atk2",
+    "queued"
+   ],
+   [
+    "atk3",
+    "queued"
+   ],
+   [
+    "awake",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hide",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "run",
+    "queued"
+   ],
+   [
+    "special1",
+    "queued"
+   ],
+   [
+    "walk",
+    "queued"
+   ]
+  ],
+  "fx": [
+   [
+    "cinder breath",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "queued"
+ },
+ {
+  "id": "orthrus",
+  "name": "Orthrus",
+  "role": "enemy",
+  "sheets": [
+   [
+    "air",
+    "queued"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "awake",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "run",
+    "queued"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "queued"
+   ]
+  ],
+  "fx": [
+   [
+    "double bite",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "queued"
+ },
+ {
+  "id": "basilisk",
+  "name": "Basilisk",
+  "role": "enemy",
+  "sheets": [
+   [
+    "air",
+    "queued"
+   ],
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "atk2",
+    "queued"
+   ],
+   [
+    "atk3",
+    "queued"
+   ],
+   [
+    "awake",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hide",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "run",
+    "queued"
+   ],
+   [
+    "special1",
+    "queued"
+   ],
+   [
+    "walk",
+    "queued"
+   ]
+  ],
+  "fx": [
+   [
+    "stone gaze",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "queued"
+ },
+ {
+  "id": "golem",
+  "name": "Forge golem",
+  "role": "enemy",
+  "sheets": [
+   [
+    "air",
+    "queued"
+   ],
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "atk2",
+    "queued"
+   ],
+   [
+    "atk3",
+    "queued"
+   ],
+   [
+    "awake",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hide",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "run",
+    "queued"
+   ],
+   [
+    "special1",
+    "queued"
+   ],
+   [
+    "walk",
+    "queued"
+   ]
+  ],
+  "fx": [
+   [
+    "slag slam",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "queued"
+ },
+ {
+  "id": "manticore",
+  "name": "MANTICORE",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "queued"
+   ],
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "atk2",
+    "queued"
+   ],
+   [
+    "atk3",
+    "queued"
+   ],
+   [
+    "atk4",
+    "queued"
+   ],
+   [
+    "awake",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hide",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "run",
+    "queued"
+   ],
+   [
+    "special1",
+    "queued"
+   ],
+   [
+    "special2",
+    "queued"
+   ],
+   [
+    "walk",
+    "queued"
+   ]
+  ],
+  "fx": [
+   [
+    "tail spikes",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "queued"
+ },
+ {
+  "id": "archivist",
+  "name": "The Nine-Lives Sage",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "guard",
+  "name": "Shield-walker",
+  "role": "enemy",
+  "sheets": [
+   [
+    "WALK cycle",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "spark",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "rime",
+  "name": "The Rime Coil",
+  "role": "enemy",
+  "sheets": [
+   [
+    "WORKING CYCLE",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "frost ring",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "lattice",
+  "name": "LATTICE",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "ice column",
+    "new"
+   ],
+   [
+    "spike",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "glaciere",
+  "name": "GLACIERE",
+  "role": "boss",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "special2",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "lance",
+    "new"
+   ],
+   [
+    "shards",
+    "new"
+   ],
+   [
+    "orb",
+    "new"
+   ],
+   [
+    "trail",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "redactor",
+  "name": "REDACTOR",
+  "role": "agent",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "bar",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "rimestag",
+  "name": "Rimestag",
+  "role": "enemy",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "antler charge",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "yeti",
+  "name": "Yeti",
+  "role": "enemy",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "ice boulder",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "frostwyrm",
+  "name": "Frost wyrm",
+  "role": "enemy",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "frost breath",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "strix",
+  "name": "Snow strix",
+  "role": "enemy",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "silent dive",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "icewolf",
+  "name": "Fenrir pup",
+  "role": "enemy",
+  "sheets": [
+   [
+    "air",
+    "queued"
+   ],
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "atk2",
+    "queued"
+   ],
+   [
+    "atk3",
+    "queued"
+   ],
+   [
+    "awake",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hide",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "queued"
+   ],
+   [
+    "special1",
+    "queued"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "frost bite",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "griffin",
+  "name": "HOARFROST",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "queued"
+   ],
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "atk2",
+    "queued"
+   ],
+   [
+    "atk3",
+    "queued"
+   ],
+   [
+    "atk4",
+    "queued"
+   ],
+   [
+    "awake",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hide",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "run",
+    "queued"
+   ],
+   [
+    "special1",
+    "queued"
+   ],
+   [
+    "special2",
+    "queued"
+   ],
+   [
+    "walk",
+    "queued"
+   ]
+  ],
+  "fx": [
+   [
+    "hail gust",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "queued"
+ },
+ {
+  "id": "kerf",
+  "name": "Kerf",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "bat",
+  "name": "Robot bat",
+  "role": "enemy",
+  "sheets": [
+   [
+    "FLIGHT cycle",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "screech",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "lapidary",
+  "name": "LAPIDARY",
+  "role": "agent",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "shards",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "prism",
+  "name": "PRISM PROWLER",
+  "role": "boss",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "special2",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "beams",
+    "new"
+   ],
+   [
+    "afterimage",
+    "new"
+   ],
+   [
+    "arc storm",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "wick",
+  "name": "Wick",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "worker",
+  "name": "Worker bee",
+  "role": "enemy",
+  "sheets": [
+   [
+    "SCUTTLE on six legs",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "sting jab",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "lancer",
+  "name": "Lancer wasp",
+  "role": "enemy",
+  "sheets": [
+   [
+    "SCUTTLE on six legs",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "lance dive",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "grub",
+  "name": "Grub",
+  "role": "enemy",
+  "sheets": [
+   [
+    "CRAWL",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "glob",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "nurse",
+  "name": "Nurse bee",
+  "role": "enemy",
+  "sheets": [
+   [
+    "SCUTTLE on six legs",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "mend",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "dangler",
+  "name": "Dangler spider",
+  "role": "enemy",
+  "sheets": [
+   [
+    "SCUTTLE on eight legs",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "silk drop",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "spiderling",
+  "name": "Spiderling",
+  "role": "enemy",
+  "sheets": [
+   [
+    "SCUTTLE on eight legs",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "swarm bite",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "waxward",
+  "name": "WAXWARD",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "wax wall",
+    "new"
+   ],
+   [
+    "slam",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "widowloom",
+  "name": "WIDOWLOOM",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "queued"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "special2",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "silk",
+    "new"
+   ],
+   [
+    "web sheet",
+    "new"
+   ],
+   [
+    "cocoon",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "smoker",
+  "name": "SMOKER",
+  "role": "agent",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "smoke",
+    "new"
+   ],
+   [
+    "puff",
+    "new"
+   ],
+   [
+    "embers",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "venomspire",
+  "name": "VENOMSPIRE",
+  "role": "boss",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "atk5",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "special2",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "emerald",
+    "new"
+   ],
+   [
+    "sand wave",
+    "new"
+   ],
+   [
+    "crack",
+    "new"
+   ],
+   [
+    "venom",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "jumper",
+  "name": "Jumping spider",
+  "role": "enemy",
+  "sheets": [
+   [
+    "SCUTTLE on eight legs",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "pounce",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "trapdoor",
+  "name": "Trapdoor spider",
+  "role": "enemy",
+  "sheets": [
+   [
+    "SCUTTLE on eight legs",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "ambush",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "weaver",
+  "name": "Orb-weaver",
+  "role": "enemy",
+  "sheets": [
+   [
+    "SCUTTLE on eight legs",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "web throw",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "huntsman",
+  "name": "Huntsman",
+  "role": "enemy",
+  "sheets": [
+   [
+    "SCUTTLE on eight legs",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "leg rake",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "mulch",
+  "name": "Mulch",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "hornback",
+  "name": "Hornback",
+  "role": "enemy",
+  "sheets": [
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "walk",
+    "queued"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "mandible snap",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "skipper",
+  "name": "Skipper",
+  "role": "enemy",
+  "sheets": [
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "walk",
+    "queued"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "leap kick",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "pill",
+  "name": "Pill",
+  "role": "enemy",
+  "sheets": [
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "walk",
+    "queued"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "roll charge",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "twigling",
+  "name": "Twigling",
+  "role": "enemy",
+  "sheets": [
+   [
+    "atk1",
+    "queued"
+   ],
+   [
+    "end",
+    "queued"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "queued"
+   ],
+   [
+    "walk",
+    "queued"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "whip lash",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "pitmaw",
+  "name": "PITMAW",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "queued"
+   ]
+  ],
+  "fx": [
+   [
+    "sand",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "dungthrone",
+  "name": "DUNGTHRONE",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "boulder roll",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "pinner",
+  "name": "PINNER",
+  "role": "agent",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "pins",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "orchidscythe",
+  "name": "ORCHIDSCYTHE",
+  "role": "boss",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "scythe cross",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "lumen",
+  "name": "Lumen",
+  "role": "npc",
+  "sheets": [
+   [
+    "IDLE",
+    "new"
+   ],
+   [
+    "TALKING",
+    "new"
+   ]
+  ],
+  "fx": [],
+  "note": "",
+  "plate": "in"
+ },
+ {
+  "id": "snare",
+  "name": "The Nest Snare",
+  "role": "enemy",
+  "sheets": [
+   [
+    "WORKING CYCLE",
+    "new"
+   ],
+   [
+    "ATTACK",
+    "new"
+   ],
+   [
+    "HURT and STUNNED",
+    "new"
+   ],
+   [
+    "DEFEATED",
+    "new"
+   ],
+   [
+    "GUARDING",
+    "new"
+   ],
+   [
+    "IDLE",
+    "new"
+   ]
+  ],
+  "fx": [
+   [
+    "tendril",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "lens",
+  "name": "THE LENS",
+  "role": "mini",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "beam",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "pupil",
+  "name": "PUPIL",
+  "role": "agent",
+  "sheets": [
+   [
+    "air",
+    "queued"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "queued"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "gaze",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "motherv",
+  "name": "MOTHER-V",
+  "role": "boss",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "awake",
+    "in"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "in"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "special2",
+    "in"
+   ],
+   [
+    "special3",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "null wave",
+    "new"
+   ],
+   [
+    "song rings",
+    "new"
+   ],
+   [
+    "beam",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ },
+ {
+  "id": "theeye",
+  "name": "THE EYE",
+  "role": "boss",
+  "sheets": [
+   [
+    "air",
+    "in"
+   ],
+   [
+    "atk1",
+    "in"
+   ],
+   [
+    "atk2",
+    "in"
+   ],
+   [
+    "atk3",
+    "in"
+   ],
+   [
+    "atk4",
+    "in"
+   ],
+   [
+    "awake",
+    "queued"
+   ],
+   [
+    "end",
+    "in"
+   ],
+   [
+    "hide",
+    "in"
+   ],
+   [
+    "hurt",
+    "queued"
+   ],
+   [
+    "idle",
+    "in"
+   ],
+   [
+    "run",
+    "in"
+   ],
+   [
+    "special1",
+    "in"
+   ],
+   [
+    "special2",
+    "in"
+   ],
+   [
+    "walk",
+    "in"
+   ]
+  ],
+  "fx": [
+   [
+    "scan",
+    "new"
+   ],
+   [
+    "gaze beam",
+    "new"
+   ],
+   [
+    "stolen song",
+    "new"
+   ]
+  ],
+  "note": "Also uses the shared stun, guard and infection-leaving effects, and its material's hit and break (in the game).",
+  "plate": "in"
+ }
+]

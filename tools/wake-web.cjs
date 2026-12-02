@@ -6,8 +6,13 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const RAW = 'https://raw.githubusercontent.com/zaferdajani/HZD-99/main/';
-const HERO_REF = 'assets/source/ref/hzd99_canon.jpg';                         // the hero herself
-const HERO = '<<<467c8e08-8161-483f-a4cf-439875ff04e2>>>';                    // the saved element "hzd99-canon"
+// THE HERO IS DRAWN BARE (docs/SWORD_STORY.md: "Start the game without a sword ... no sword in hands, on back, in
+// opening footage or movement artwork"). The canon picture and the saved element both carry the crystal sword and
+// jets, and the first takes (2026-12-02) came back with a sword on her back in the chair: so the reference is her
+// bare plate and the element is not used.
+const HERO_REF = 'assets/source/logbook/hero/gear_bare_0.webp';
+const HERO = 'the small white robot cat';
+const NOSWORD = 'She carries NOTHING: NO sword, NO weapon, nothing on her back or in her paws, NO jets, NO thrusters - only her red scarf and cape (she has no sword yet in this scene, and the game adds what she has earned).';
 const COMIC = 'assets/source/manhua/ch1/game/redraw-2026-10-11/w_cradle.jpg'; // the comic's panel of her in the chair
 const CHAIR = 'assets/source/open/cradle.jpg';                                // the chair she was hooked into
 const POD = 'assets/source/gear/pod.jpg';                                     // the save pod as it is now
@@ -28,7 +33,7 @@ add('cradle.plate', 'PLATE', '4:3', 2, [CHAIR, POD],
 
 // 2. THE ROOM
 add('wake.paint.concept', 'PAINTING', '16:9', 2, [PAINT, COMIC, HERO_REF],
-  `IMAGE 1 shows ONLY this game's painting style: copy its finish, take nothing of its subject. IMAGE 2 is the comic's panel of this scene: keep its mood, its light and its chair. IMAGE 3 is the hero, ${HERO}: keep her design exactly, at her true small size. ${HOUSE} ${ROOM}. In the last row, the only chair still occupied: the small white robot cat asleep in it, slumped, cables plugged into her back; above her a frayed cable junction drips water and throws its first spark. A wide establishing painting seen side-on like the game, a readable floor line across the lower third, the open storage hatch far to the right with daylight behind it. No text, no UI. ${COLOUR}`, 'docs (approval)');
+  `IMAGE 1 shows ONLY this game's painting style: copy its finish, take nothing of its subject. IMAGE 2 is the comic's panel of this scene: keep its mood, its light and its chair. IMAGE 3 is the hero: keep her design exactly, at her true small size. ${NOSWORD} ${HOUSE} ${ROOM}. In the last row, the only chair still occupied: the small white robot cat asleep in it, slumped, cables plugged into her back; above her a frayed cable junction drips water and throws its first spark. A wide establishing painting seen side-on like the game, a readable floor line across the lower third, the open storage hatch far to the right with daylight behind it. No text, no UI. ${COLOUR}`, 'docs (approval)');
 add('wake.world.far', 'WORLD far', '21:9', 2, [PAINT, COMIC],
   `IMAGE 1 shows ONLY this game's painting style. IMAGE 2 is the comic's panel of this room: keep its mood and light. ${HOUSE} The far distance of ${ROOM}: rows of empty dark chairs receding into blue darkness, the vaulted ceiling, hanging cables, the shaft of light. The FAR BACKDROP layer of a side-scrolling level: no floor in the foreground, no characters, no text. Tileable left to right if possible. ${COLOUR}`, 'assets/world/W/far_storage.webp');
 add('wake.world.mid', 'WORLD mid', '21:9', 2, [PAINT, COMIC],
@@ -51,14 +56,14 @@ add('wake.fx.surge', 'FX', '21:9', 1, [FX], `${F} THE SURGE: a bright pulse of c
 add('wake.fx.unplug', 'FX', '16:9', 1, [FX], `${F} THE UNPLUG: a heavy plug pulled out of its socket - a short sharp cyan arc between plug and socket, a pop of small sparks and a puff of grey dust, the arc snapping, the sparks falling and fading. ${FXT}`, 'assets/fx/wake/unplug.webp');
 
 // 5. HER MOVES IN IT (she is drawn alone; the game seats her in the Cradle's plate)
-const HR = `IMAGE 1 is the hero, ${HERO}: keep her design exactly - every plate, colour, the red scarf, her proportions; redesign nothing. ${HOUSE} The small white robot cat.`;
+const HR = `IMAGE 1 is the hero (shown facing left; draw her facing as said below): keep her design exactly - every plate, colour, the red scarf, her proportions; redesign nothing. ${NOSWORD} ${HOUSE} The small white robot cat.`;
 const SH = 'Each frame differs clearly from the one before it, so the motion plays smoothly. Every frame: the SAME character at the SAME size, true side view facing RIGHT, the whole body inside its own cell with a margin. No chair, no cables, no props drawn (the game draws them). No borders, no grid lines, no text. Background ONE flat pure green #00FF00. NO outline, NO rim light, NO glow round the body, no effects; light only in her eyes and core.';
 add('hero.sheet.wake', 'SHEET', '16:9', 1, [HERO_REF], `${HR} Draw ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, ONE continuous motion - WAKING IN THE CHAIR, seated reclined as if in an invisible chair. Frame by frame: 1) asleep, slumped, eyes dark; 2) a jolt runs through her, her body twitches; 3) her eyes flicker on, dim cyan; 4) her eyes light fully, her head lifting; 5) looking left, confused; 6) looking right; 7) looking down at herself, her paws flexing; 8) sitting up, alert. ${SH}`, 'assets/characters/hero/wake.webp');
 add('hero.sheet.unplug', 'SHEET', '16:9', 1, [HERO_REF], `${HR} Draw ONE ANIMATION SHEET: 8 frames, 4 across and 2 down, read left to right then top to bottom, ONE continuous motion - UNPLUGGING AND GETTING UP, starting seated reclined as if in an invisible chair. Frame by frame: 1) sitting up, alert; 2) reaching one paw back over her shoulder; 3) gripping behind her back and pulling hard; 4) the pull snapping free, her body jerking forward; 5) sliding forward off the seat; 6) dropping down; 7) landing on her feet, knees bent; 8) standing steady, looking ahead to the right. ${SH}`, 'assets/characters/hero/unplug.webp');
 
 // ── write: exact, ASCII, whole ────────────────────────────────────────────
 const ASCII = t => t.replace(/[—–]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
-let md = `# CLAWBYTE - the wake room, round 1 (${B.length} blocks)\n\nHiggsfield, GPT Image 2.6, quality High if it is free (else Medium), 2K. For each block: attach the references in order (open each link, save the picture, upload it), paste the WHOLE prompt as one paragraph, and check the box shows its last words before Generate. If \`${HERO}\` stays plain text, pick the element **hzd99-canon** from the menu. Block 001 (the Cradle) first. Round 2 - the Cradle lit, released, and as a save point in each kingdom - is written from block 001's picture once it is in. The scene: \`docs/WAKE_ROOM.md\`.\n`;
+let md = `# CLAWBYTE - the wake room, round 1 (${B.length} blocks)\n\nHiggsfield, GPT Image 2.6, quality High if it is free (else Medium), 2K. For each block: attach the references in order (open each link, save the picture, upload it), paste the WHOLE prompt as one paragraph, and check the box shows its last words before Generate. Do NOT pick the hzd99-canon element for these blocks: it carries the sword. Block 001 (the Cradle) first. Round 2 - the Cradle lit, released, and as a save point in each kingdom - is written from block 001's picture once it is in. The scene: \`docs/WAKE_ROOM.md\`.\n`;
 for (const b of B) { const p = ASCII(b.prompt);
   md += `\n## ${b.id}\n\n- Lands in \`${b.lands}\`\n- Aspect ratio **${b.aspect}** - **${b.n} image${b.n > 1 ? 's' : ''}**\n- References, in this order:\n${b.refs.map((r, k) => `  ${k + 1}. ${r}`).join('\n')}\n- The prompt ends with: *${p.split(' ').slice(-6).join(' ')}*\n\n\`\`\`text\n${p}\n\`\`\`\n`; }
 for (const b of B) for (const r of b.refs) if (!fs.existsSync(path.join(ROOT, r.slice(RAW.length)))) { console.error('missing reference', r); process.exitCode = 1; }
