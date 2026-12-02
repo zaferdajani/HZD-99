@@ -13,3 +13,5 @@ In this order. 539 pictures in all. Written by `tools/chatgpt-web.cjs` from the 
 | `07_enemy_and_npc_sheets.md` | the enemies' move sheets and the NPCs | 152 | 152 |
 
 **Every hero picture is drawn bare: no sword, nothing on her back, no jets.** Save each picture under the name its block gives, put them in one folder, and hand the folder back (upload it, or a Google Drive folder).
+
+Taking them in: `node tools/chatgpt-take.cjs <folder>` archives each picture as its block's next take, by its file name. `tests/prompt-paste.cjs` holds these files: every attachment is a picture in the repo or one saved from an earlier block, every prompt is plain text and whole.
