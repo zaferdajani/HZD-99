@@ -37,7 +37,7 @@ ALREADY corrected, in his words, and how often.
 
 **When he corrects something:**
 
-1. **Fix what he named.**
+1. **Fix what he pointed at.**
 2. **Sweep.** Fix every other place breaking the rule in the same change;
    never ask what a line above decides.
 3. **Put it in this table**, in his words: a new row, or a repeat's count
@@ -54,7 +54,7 @@ He asks: **"Be honest."** · "I'm looking for your honest description."
 - **Plain and true, even unflattering.** Do not sell.
 - **Answer first, short.** No agent-speak or defence.
 - **He plays it; you cannot.** His report outranks a test.
-- **The work grows** here, in skills and tests. Public repo: nothing personal.
+- **The work grows** in skills and tests. Public repo: nothing personal.
 
 ## How to work here
 
