@@ -247,7 +247,7 @@ const IOU_MAX = 0.86;
       if (sc > bestScore) { bestScore = sc; bestLag = lag; }
     }
     return { poses, missing, shot, iou, puff, puff2, loopBest, loopWorst, loopFoot, loopPx,
-             seqLen: seq.length, distinct, bestLag, bestScore };
+             seqLen: seq.length, distinct, bestLag, bestScore, tics: seq.filter(x => x === 'tic').length };
   });
 
   if (r.err) { console.log('  FAIL ' + r.err); process.exit(1); }
@@ -302,6 +302,16 @@ const IOU_MAX = 0.86;
   check('he is the same size in every pose', (hi - lo) / hi <= 0.18,
         small + ' ' + lo + 'px .. ' + big + ' ' + hi + 'px  spread ' +
         (((hi - lo) / hi) * 100).toFixed(1) + '%');
+  // ...AND WORKING IS THE SAME BODY AS TALKING (owner, 2026-12-03: "the MPC changes its size from big
+  // to small when I go from right to left"). The work LOOP is a strip, the talk and notice beats are
+  // plates; the loop was drawn at a fixed cell height, 89% of the plates' silhouette (measured), hunched
+  // and three-quarter on top of that. Its median silhouette must match the plates' median within 6%.
+  if (r.loopPx.length) {
+    const med = (a) => { const b = a.slice().sort((x, y) => x - y); return b[b.length >> 1]; };
+    const lp = med(r.loopPx), pp = med(r.poses.filter(p => p !== 'work1' && p !== 'work2').map(p => r.shot[p].px));
+    check('working (the loop) is the same size as talking (the plates)', Math.abs(lp - pp) / Math.max(lp, pp) <= 0.06,
+          'loop ' + lp + 'px  plates ' + pp + 'px  ' + ((lp / pp) * 100).toFixed(0) + '%');
+  }
 
   // the owner's report: "the loop where I see the NPC working is somewhat
   // short... make it not repeat". A fixed-rate cycle of any length shows a
@@ -313,6 +323,9 @@ const IOU_MAX = 0.86;
         'strongest repeat at ' + (r.bestLag / 60).toFixed(2) + 's matches ' +
         (r.bestScore * 100).toFixed(0) + '% (max 55%)');
 
+  // he WORKS: no twitch in 30 s of him at his bench (owner, 2026-12-03: "just like repeated [tics] ...
+  // instead of actually standing next to its working station and working on something")
+  check('he never twitches while he works', r.tics === 0, r.tics + ' tic frames in 30 s');
   check('the vent actually smokes', r.puff >= 8, r.puff + ' particles');
   check('...once, not every frame it holds', r.puff2 === r.puff,
         r.puff + ' -> ' + r.puff2);

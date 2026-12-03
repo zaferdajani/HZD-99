@@ -40,6 +40,7 @@ function blocks(file) {
 const need = b => AGAIN.has(b.id) || !takes[b.id];
 const from = (file, keep) => blocks(file).filter(b => need(b) && (!keep || keep(b)));
 const PARTS = [
+  ['00_tinker_at_work', 'FIRST: Ratchet at work in his den, a different job every visit', from('npc_work')],
   ['01_opening', 'the opening: her moves without the sword, the Cradle, and the pictures to draw again', [
     ...from('wake_room', b => b.id.startsWith('hero.')), ...from('hero_moves', b => !b.id.startsWith('rider.')), ...from('finalboss_redo'),
     ...from('terrain_redo', b => !from('finalboss_redo').some(x => x.id === b.id))]],

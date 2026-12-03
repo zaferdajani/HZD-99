@@ -981,7 +981,9 @@ function drawTinker(c, s, talking) {
   const camp = !inDen;
   const working = !talking && !near;
   if (camp && !r.campReady) { r.campReady = 1; mediaFetch('ratchetLoop'); }
-  r.t -= dt; if (!camp) r.tic -= dt;
+  // NO TIC (owner, 2026-12-03, of the den: "just like repeated [tics] ... instead of actually standing next
+  // to its working station and working on something"): the twitch is never scheduled any more; he works.
+  r.t -= dt;
   // the job's own clock, and it only runs while he is working: a task that
   // keeps advancing behind a tic comes back mid-stroke in the wrong stage
   if (working) tinkerTask(r, camp ? dt * 0.55 : dt);
@@ -1030,7 +1032,11 @@ function drawTinker(c, s, talking) {
     }
     if (!drew) {
       const cell = ((Math.floor(r.ph || 0) % 6) + 6) % 6;
-      drew = drawStripCell(c, 'ratchetLoop', cell, 6, cx, base + 2, s.h * 3.3, face < 0);
+      // the loop at the SAME size as his plates: its body's area matched to work_1's (stripHeightFor);
+      // a fixed cell height had drawn him half a size smaller working than talking
+      const lh = (typeof stripHeightFor === 'function' && stripHeightFor('ratchetLoop', 6, 'ratchetWork1', frameH)) || s.h * 3.3;
+      G.tinkerLoopH = lh;
+      drew = drawStripCell(c, 'ratchetLoop', cell, 6, cx, base + 2, lh, face < 0);
       // what he actually drew, for tests/tinker.cjs — "it does not repeat" is
       // only a claim if the frames it draws can be read from outside
       if (drew) G.tinkerFrame = r.job + ':' + cell;

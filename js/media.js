@@ -1763,6 +1763,41 @@ function plateFoot(key) {
   return PLATE_FOOT[key];
 }
 
+// A STRIP'S BODY AREA, per cell, as a fraction of a cell's height squared — the same landmark plateFoot
+// gives a plate (its silhouette's area), so a loop strip and a plate set of ONE body can be drawn at one
+// size (owner, 2026-12-03, of Ratchet in his den: "the MPC changes its size from big to small when I go
+// from right to left" — his work loop was drawn at a fixed cell height while his talking plates were
+// registered by area, and the two came out half a size apart). The median over the cells, so one
+// crouched frame does not set the scale for the rest.
+const STRIP_AREA = {};
+function stripArea(key, cells) {
+  if (STRIP_AREA[key]) return STRIP_AREA[key];
+  const im = MEDIA_RAW[key];
+  if (!im || !im.naturalWidth) return 0;
+  try {
+    const S = 4, cw = im.naturalWidth / cells, ch = im.naturalHeight;
+    const W = Math.max(1, Math.round(im.naturalWidth / S)), H = Math.max(1, Math.round(ch / S));
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d', { willReadFrequently: true });
+    x.drawImage(im, 0, 0, W, H);
+    const d = x.getImageData(0, 0, W, H).data, wc = W / cells, per = [];
+    for (let i = 0; i < cells; i++) {
+      let n = 0;
+      for (let y = 0; y < H; y++) for (let xx = Math.round(i * wc); xx < Math.round((i + 1) * wc); xx++) if (d[(y * W + xx) * 4 + 3] > 24) n++;
+      per.push(n / (H * H));
+    }
+    per.sort((a, b) => a - b);
+    STRIP_AREA[key] = per[per.length >> 1];
+  } catch (e) { STRIP_AREA[key] = 0; }
+  return STRIP_AREA[key];
+}
+// the cell height that draws a strip's body at the same silhouette area as a plate drawn at frameH
+// (null until both have landed)
+function stripHeightFor(stripKey, cells, plateKey, frameH) {
+  const sa = stripArea(stripKey, cells), pf = plateFoot(plateKey), pim = MEDIA_RAW[plateKey];
+  if (!(sa > 0) || !pf || !(pf.area > 0) || !pim || !pim.naturalWidth) return null;
+  return frameH * Math.sqrt(pf.area * (pim.naturalWidth / pim.naturalHeight) / sa);
+}
 // Draw one plate of a set. `frameH` is the drawn frame height that puts the
 // REFERENCE plate at the size the room wants; every other key in the set is
 // then scaled so its silhouette covers the same area as the reference's, which
