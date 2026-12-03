@@ -53,7 +53,10 @@ function bodySolid(e) {
   if ((e.hypnoT || 0) > 0) return false;
   if (typeof isWolf === 'function' && isWolf(e) && typeof packTamed === 'function' && packTamed()) return false;
   if (e.kind === 'sage' && !(typeof sageDuelActive === 'function' && sageDuelActive(e))) return false;
-  if (typeof Boss !== 'undefined' && e instanceof Boss && /^(dorm|intro|lsvanish|arcstorm|sub|bitewarn|roll|sink|coverin|lurk|lurkwarn)$/.test(e.st || '')) return false;   // (MIREJAW under the water is not a stepping stone; NULLFANG in the leaves is not a wall)
+  // (a guardian WAKING is a body: she cannot walk into it while it rises and roars — 2026-12-03, the
+  // playtest: she walked into NULLFANG and the Wolf King during their wake, and the fight began with
+  // her inside them, struck before she could act. tests/boss-handoff.cjs)
+  if (typeof Boss !== 'undefined' && e instanceof Boss && /^(dorm|lsvanish|arcstorm|sub|bitewarn|roll|sink|coverin|lurk|lurkwarn)$/.test(e.st || '')) return false;   // (MIREJAW under the water is not a stepping stone; NULLFANG in the leaves is not a wall)
   return true;
 }
 // the wall round one body, into SOLID_B

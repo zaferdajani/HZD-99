@@ -1040,6 +1040,8 @@ function alphaStep(b, dt, px, py) {
   if (typeof alphaWitStep === 'function' && alphaWitStep(b, dt, px, py)) return alphaMove(b, dt, adist);
   const airborne = b.st === 'leap';
   if (b.st === 'rest' || b.st === 'idle') b.face = Math.sign(dist) || b.face;
+  // ...and the wake's last beat is no free one: with her already at its throat it moves at once
+  if (b.st === 'idle' && !b.called && !b.moveAt && adist <= ALPHA_KIT.close + 40 && b.t > 0.06) b.t = 0.06;
 
   if (b.st === 'idle' || b.st === 'rest') {
     if (b.t <= 0) {
@@ -1067,7 +1069,11 @@ function alphaStep(b, dt, px, py) {
       // is put its head back — the fight used to open on a claw from wherever
       // the rotation happened to start, and a player who ended it quickly
       // never heard the howl at all.
-      if (!b.called) { b.called = 1; b.band = 2; b.st = 'broodcall'; b.t = TELL_HEAVY; return alphaMove(b, dt, adist); }
+      // ...BUT NOT WITH HER AT ITS THROAT (2026-12-03, the playtest: she walked up through the wake and
+      // struck three times before it did anything — a free opener). With her inside its leap the king
+      // answers her first, from the band that reaches her; the call waits until she stands off.
+      if (!b.called && adist > alphaReach(b).leap) { b.called = 1; b.band = 2; b.st = 'broodcall'; b.t = TELL_HEAVY; return alphaMove(b, dt, adist); }
+      if (!b.called) b.band = adist <= ALPHA_KIT.close ? 0 : 1;
       const packRoom = G.enemies.filter(e => !e.dead && isWolf(e)).length < ALPHA_KIT.packMax;
       // It walks to the band first — but only for so long. She moves faster
       // than it does, so "wait until you are in range" is a condition she can
@@ -1129,13 +1135,13 @@ function alphaStep(b, dt, px, py) {
       // the band's own move does not reach her. It WALKS IN for it first (open time, the beat the
       // whiff and the far roar used to be), twice; then it throws the move that does reach her,
       // nearest first — and if none does, it keeps walking
-      else if ((b.walkN = (b.walkN || 0) + 1) <= ALPHA_REACH.walks) { b.band = (b.band + 2) % 3; b.t = ALPHA_REACH.walk; b.alphaAlt = !b.alphaAlt; return alphaMove(b, dt, adist); }
+      else if ((b.walkN = (b.walkN || 0) + 1) <= ALPHA_REACH.walks) { b.band = (b.band + 2) % 3; b.t = ALPHA_REACH.walk; b.alphaAlt = !b.alphaAlt; b.walkIn = 1; return alphaMove(b, dt, adist); }
       else if (adist <= R.claw) claw();
       else if (adist <= R.roar && b.band === 2) roar();
       else if (adist <= R.leap) leap();
       else if (adist <= R.rend) rend();
-      else { b.band = (b.band + 2) % 3; b.t = ALPHA_REACH.walk; b.alphaAlt = !b.alphaAlt; return alphaMove(b, dt, adist); }
-      b.walkN = 0;
+      else { b.band = (b.band + 2) % 3; b.t = ALPHA_REACH.walk; b.alphaAlt = !b.alphaAlt; b.walkIn = 1; return alphaMove(b, dt, adist); }
+      b.walkN = 0; b.walkIn = 0;
     }
   } else if (b.st === 'clawwarn' || b.st === 'bitewarn') {
     // it STEPS INTO the swing rather than planting and swinging at air — which
@@ -1316,7 +1322,12 @@ function alphaMove(b, dt, adist) {
     // close if the gap is bigger than the band wants, back off if it is
     // smaller, and stand still inside a dead band so it does not jitter on the
     // boundary the way an unclamped seek does
-    const err = adist - tgt;
+    // WALKING IN FOR A MOVE, IT COMES ALL THE WAY (2026-12-03, the playtest: she stood still 380 px off
+    // and he paced at the howl's stand-off for twenty seconds while his pack killed her — "comes for
+    // her once it sees her"). When no move reaches her the walk is FOR one: it closes to the middle
+    // band, where the leap and the rend do, not to the stand-off the next howl would want
+    const tgtIn = b.walkIn && (b.st === 'rest' || b.st === 'idle') ? Math.min(tgt, (ALPHA_KIT.close + ALPHA_KIT.near) * 0.5) : tgt;
+    const err = adist - tgtIn;
     const drive = Math.abs(err) < 24 ? 0 : Math.sign(err);
     const want = b.face * ALPHA_KIT.spd * drive * (b.fury && typeof ALPHA_FX !== 'undefined' ? ALPHA_FX.furySpd : 1);
     b.vx += (want - b.vx) * Math.min(1, dt * 4);

@@ -511,7 +511,12 @@ function nfDuelUpdate(U, b, dt) {
   const N = NF_DUEL;
   if (!b._nfInit) {
     b._nfInit = true;
-    const k = N.hp / 220;                      // BSTAT.glitch.hp, which the NOSTOS boar still uses
+    // scaled from what the Boss was BUILT with (BSTAT.glitch.hp), not from a number written here.
+    // It said 220 — BSTAT's old value — but BSTAT had been raised to 300 four days before this was
+    // written (2026-11-20), so the raise was paid twice: 300 x 300/220 = 409 base, 612 HP on Normal
+    // where this file promised 449 (found 2026-12-03 by the playtest; tests/boss-handoff.cjs F)
+    const base = (typeof BSTAT !== 'undefined' && BSTAT.glitch && BSTAT.glitch.hp) || 220;
+    const k = N.hp / base;
     b.hp = Math.round(b.hp * k); b.hpMax = Math.round(b.hpMax * k);
     b.dazeAt = N.dazeAt; b.dazeWhole = true;
     b.spitCD = 3; b.rakeCD = 0; b.rearCD = 0;

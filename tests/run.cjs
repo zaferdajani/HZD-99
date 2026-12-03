@@ -20,9 +20,13 @@ const identity = require('./served-identity.cjs');
 // server now: before every harness it checks :8220 and revives it if it has
 // gone, which turns "restart the server and rerun" from a human chore into a
 // line of code.
+// (TEST_PORT, as every harness reads it: a worktree serving itself on its own port is checked and
+// revived THERE — the runner used to ask :8220 whatever the harnesses were pointed at)
+const SUITE_PORT = +(process.env.TEST_PORT || 8220);
+if (!process.env.SERVED_BASE && SUITE_PORT !== 8220) process.env.SERVED_BASE = 'http://127.0.0.1:' + SUITE_PORT + '/';
 function ensureServer() {
   try {
-    execFileSync('curl', ['--noproxy', '*', '-fs', '-o', require('os').devNull, '-m', '2', 'http://127.0.0.1:8220/index.html'], { stdio: 'ignore' });
+    execFileSync('curl', ['--noproxy', '*', '-fs', '-o', require('os').devNull, '-m', '2', 'http://127.0.0.1:' + SUITE_PORT + '/index.html'], { stdio: 'ignore' });
     return;
   } catch (e) { /* dead or never started */ }
   const child = spawn(process.execPath, [path.join(__dirname, 'serve.cjs')],
@@ -31,11 +35,11 @@ function ensureServer() {
   for (let attempt = 0; attempt < 20; attempt++) {
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
     try {
-      execFileSync('curl', ['--noproxy', '*', '-fs', '-o', require('os').devNull, '-m', '2', 'http://127.0.0.1:8220/index.html'], { stdio: 'ignore' });
+      execFileSync('curl', ['--noproxy', '*', '-fs', '-o', require('os').devNull, '-m', '2', 'http://127.0.0.1:' + SUITE_PORT + '/index.html'], { stdio: 'ignore' });
       return;
     } catch (_) { /* wait for the local server */ }
   }
-  throw new Error('Local test server failed to start on 127.0.0.1:8220');
+  throw new Error('Local test server failed to start on 127.0.0.1:' + SUITE_PORT);
 }
 
 // ...AND A LIVE SERVER IS NOT NECESSARILY OURS. ensureServer() only asks
@@ -111,6 +115,8 @@ const SUITE = [
   ['sharp', 'a projectile that wears a sprite hurts along its whole drawn length: the eagle feather, the void lance and the ice shard are drawn, measured off the pixels and set against where they hurt, at the tip and the tail and not beside; a plain round shot is unchanged'],
   ['no-rim-baked', 'no keyed character plate carries a cyan rim on its outer edge that its inside does not have: the cheetah, the guard and the roster sheet stay clean, and what is cyan by design is still cyan'],
   ['no-body-light', 'no light round a body: every boss after the rhino, and the rhino, drawn at rest and in its strikes, adds no light round its body (a wind-up wears its chakra, by the owner\'s order of 2026-11-20), and a roar draws no ring round the one roaring'],
+  ['boss-handoff', 'a hand-off never leaves her in reach and no fight opens free (the playtest, 2026-12-03): every woken guardian is a wall she cannot walk into and its body holds its blow for the first beat, its wake is framed on screen, GRAVEHORN\'s phase two throws her clear (>= 300 px) and waits, the Wolf King answers her first blow and comes for her when she stands off, NULLFANG has the HP his file promises (449 on Normal), and her blink never fades her into the leaves', { timeout: 600000 }],
+  ['gh-read', 'GRAVEHORN\'s fight reads (the playtest, 2026-12-03): the charge and the horn missile each have their own tell (head down and scraping, rock dust, the flame along his back / head reared, the flame at the horn), the horn in flight is seen and cuts where it is drawn, he never stands in the ring\'s frame, she is never left inside him, and both of them are on the screen all fight', { timeout: 900000 }],
   ['no-comic-fx', 'a hit and a dash look like a game, not a comic panel: no white-out or action lines over the fight, the edges darken toward the blow, no speed lines across the screen, no ring round her when hit'],
   ['palm-ledges', 'the meadow\'s ledges are small palms: every run in A4, A1, A2, A8 drawn as palms (never the old slab), the crown\'s level top where her feet stand, spanning the run, every trunk down to the ground, no lawn along a crown'],
   ['insects', 'the small life of a place: butterflies in the meadow, dragonflies over the swamp, moths in caves, none indoors; small, flying in the open air, away from her, touching nothing; the art archived and credited'],

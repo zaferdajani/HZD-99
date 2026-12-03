@@ -19,7 +19,9 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
 const BOSSES = [
   { room: 'CV3', name: 'GRAVEHORN', tells: ['hornfire', 'rush', 'toss', 'kick', 'buck'] },
   { room: 'A4', name: 'NULLFANG', tells: ['swipe', 'rake', 'rear', 'bite', 'pounce'] },
-  { room: 'A10', name: 'the Wolf King', tells: ['rend', 'sky', 'claw', 'bite'] },
+  // (his CALL is no blow's wind-up, and the howl it ends in, and the fury, are not wind-ups at all:
+  // 2026-12-03, the playtest saw "a pink glow column" round him as he howled — they are held here too)
+  { room: 'A10', name: 'the Wolf King', tells: ['rend', 'sky', 'claw', 'bite', 'broodcall', 'howl', 'fury'] },
   { room: 'A9', name: 'CHIME', tells: ['ring', 'note'] },
 ];
 (async () => {

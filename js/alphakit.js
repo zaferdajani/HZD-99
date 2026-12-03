@@ -93,7 +93,7 @@ function alphaFuryFire(b, px, py) {
   b.rumbleT = 0.7;
   if (typeof fx === 'function') {
     // (no pillar of light out of him and no flash round him, 2026-11-24: the ledger's light round a
-    // body. The fury is the room bending, the floor cracking and the red grade — alphaAura)
+    // body. The fury is the room bending, the floor cracking and the red grade — no aura either, 2026-12-03)
     if (!G.artProbe) {
       fx('ground', cx, fy - 2, { rx: 330, ry: 44, dur: 0.7, col: ALPHA_RED, hot: ALPHA_HOT, power: 1.4 });
       fx('cracks', cx, fy + 3, { rx: 230, ry: 30, dur: 2.2, col: '#c2182c', hot: ALPHA_HOT, power: 1.3 });
@@ -427,7 +427,7 @@ function alphaRoarFx(b) {
   // or watery, fluid-like"). The roar used to wear the warning amber: a flat
   // yellow ellipse laid on the floor and the whole screen washed yellow. It is
   // the howl's bent light now, red into violet, with no ring on the floor and
-  // no wash — and its chakra flares off the body (alphaAura) as it bellows.
+  // no wash — and no chakra off the body as it bellows (2026-12-03: no light round a body).
   alphaWave(b, { R: 262, dur: 0.5, amp: 24, width: 46, col: '#ff5f8a', fronts: 2, gap: 0.1, nudge: 6, shimmer: 2.2, pulse: 0, light: 0.45 });
   b.rumbleT = 0.3; b.auraT = Math.max(b.auraT || 0, 1.0);
   if (!G.artProbe) fx('cracks', cx, fy + 3, { rx: 150, ry: 22, dur: 1.4, col: '#c2182c', hot: ALPHA_HOT, power: 1.0 });
@@ -440,36 +440,17 @@ function alphaWave(b, o) {
   if (w) w.gy = alphaFloorY(b);
   return w;
 }
-// THE AURA. While it is drawing breath for a howl, howling, or burning, the
-// king stands in its own light — and it is CHAKRA, not a lamp (owner,
-// 2026-11-20: "think like it's chakra or something from an anime ... aura-like
-// or watery, fluid-like"). It used to be one flat oval of glow behind the
-// body. Now it is tongues of light rising off the animal: each one sways,
-// stretches and falls back on its own clock, they lean with the wind of its
-// movement, and they are drawn at a quarter of the resolution and laid back
-// up at full size, so every edge is soft as water. There is no ring, no rim
-// and no outline: the body stands in it and occludes its roots.
-function alphaAura(c, b, cx) {
-  let k = 0, col = [255, 95, 138];
-  if (b.st === 'broodcall') k = 0.35 + 0.65 * Math.pow(clamp(1 - (b.t || 0) / TELL_HEAVY, 0, 1), 0.62);
-  else if (b.st === 'howl') k = 1;
-  else if (b.st === 'furywarn') { k = 0.4 + 0.6 * Math.pow(clamp(1 - (b.t || 0) / TELL_HEAVY, 0, 1), 0.62); col = [255, 59, 79]; }
-  else if (b.st === 'fury') { k = 1.2; col = [255, 59, 79]; }
-  else if ((b.auraT || 0) > 0) k = clamp(b.auraT / 1.3, 0, 1) * 0.85;
-  else if (b.fury) { k = 0.32; col = [255, 59, 79]; }
-  if (k <= 0.01) return;
-  // a wind-up already burns through Boss.draw's chakra: not twice
-  if (b.st && TELL_ST.test(b.st)) return;
-  alphaChakra(c, b, cx, Math.min(1.2, k), col);
-}
-function alphaChakra(c, b, cx, k, col) {
-  drawChakra(c, cx, b.y + b.h, b.w, b.h, k, col, b.anim || 0, b.vx || 0);
-}
+// NO AURA (2026-12-03, the playtest: "during his howl a pink glow column surrounds his body" — the
+// ledger's row, no light round any body). The king used to stand in his own chakra while he howled,
+// for a second after it, and the whole time he was in fury. None of those is a wind-up — the howl is
+// the call itself, the fury is him striking — so none of them may light the air round him. His
+// warnings keep theirs (Boss.draw's wind-up chakra, by the owner's own order); the howl is told by
+// the head going back, the breath drawn in and the recorded note through the room.
+// tests/no-body-light.cjs
 // ---- DRAWING -----------------------------------------------------------------
 // Behind the body: the floor it is about to tear or land on, and its ghosts.
 function alphaDrawUnder(c, b, cx) {
   if (G.artProbe || !alphaLive(b)) return;
-  alphaAura(c, b, cx);
   const fy = alphaFloorY(b);
   if (typeof tellFloorLight === 'function') {
     if (b.st === 'rendwarn') {
