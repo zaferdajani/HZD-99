@@ -11,7 +11,7 @@ const RAW = 'https://raw.githubusercontent.com/zaferdajani/HZD-99/main/';
 const takes = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/logbook/takes.json'), 'utf8'));
 const ASCII = t => t.replace(/[—–]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/×/g, 'x').replace(/→/g, '->');
 // the pictures that came back wrong and are drawn again even though a take is archived
-const AGAIN = new Set(['ratchet.work.shield', 'hero.sheet.wake', 'hero.sheet.unplug', 'hero.sheet.cable_tug', 'hero.sheet.first_steps',
+const AGAIN = new Set(['hero.sheet.wake', 'hero.sheet.unplug', 'hero.sheet.cable_tug', 'hero.sheet.first_steps',
   'world.dragon.ground_fringe',
   // 2026-12-02, the last eleven off the pack: all six hero sheets carry the sword on her back (the old wording ran), the Cradle's
   // layers and its first three kingdom looks were drawn from the draft chair and are a different machine from the approved plate,
@@ -40,7 +40,7 @@ function blocks(file) {
 const need = b => AGAIN.has(b.id) || !takes[b.id];
 const from = (file, keep) => blocks(file).filter(b => need(b) && (!keep || keep(b)));
 const PARTS = [
-  ['00_tinker_at_work', 'FIRST: Ratchet at work in his den, a different job every visit', from('npc_work')],
+  ['00_tinker_at_work', 'FIRST: Ratchet\'s workshop - his four stations, his walk, and a piece of work at each', from('npc_work')],
   ['01_opening', 'the opening: her moves without the sword, the Cradle, and the pictures to draw again', [
     ...from('wake_room', b => b.id.startsWith('hero.')), ...from('hero_moves', b => !b.id.startsWith('rider.')), ...from('finalboss_redo'),
     ...from('terrain_redo', b => !from('finalboss_redo').some(x => x.id === b.id))]],
