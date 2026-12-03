@@ -713,6 +713,9 @@ const MEDIA_SRC = {
     bugDragonfly: 'assets/fx/insects/dragonfly.webp',
     bugMoth: 'assets/fx/insects/moth.webp',
     // the bosses' attacks, generated and drawn as light (js/bossvfx.js, tools/vfxstrip.py)
+    bvfx_glc_thunder_charge: 'assets/fx/boss/glc_thunder_charge.webp',
+    bvfx_glc_thunder_bolt: 'assets/fx/boss/glc_thunder_bolt.webp',
+    bvfx_glc_thunder_ice: 'assets/fx/boss/glc_thunder_ice.webp',
     bvfx_agent_bolt: 'assets/fx/boss/agent_bolt.webp',
     bvfx_agent_burst: 'assets/fx/boss/agent_burst.webp',
     bvfx_agent_pillar: 'assets/fx/boss/agent_pillar.webp',
@@ -824,6 +827,10 @@ const MEDIA_SRC = {
     hz_winsting: 'assets/sfx/hz_winsting.ogg',
   },
   audio: {
+    glc_thunder_tell: 'assets/sfx/glaciere/thunder_tell.ogg',
+    glc_thunder_snap: 'assets/sfx/glaciere/thunder_snap.ogg',
+    glc_thunder_crack0: 'assets/sfx/glaciere/thunder_crack0.ogg',
+    glc_thunder_crack1: 'assets/sfx/glaciere/thunder_crack1.ogg',
     // THE ALPHA'S OWN VOICE (owner, 2026-11-20: "It sounds like I'm listening
     // to piano or electric ... instead of an actual animalistic, wolf-like
     // howlings"). The howl and the far howl are real wolves — public-domain

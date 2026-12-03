@@ -785,3 +785,5 @@ derivatives: `tools/spidercave-art.cjs` picks one take of each (named in its JOB
 (fired on black) to alpha from luminance, feathers the cut sheets, straightens three strands into a
 strip and crops the spiders, writing `backgrounds/cave/*.webp` (keys `hsc_*` in `js/media.js`, drawn by
 `js/spider-cave.js` and `js/webs.js`). The masters stay here unaltered.
+
+`vfx/glaciere-thunderbolt/`: the three original GPT-generated 4×2 effect sheets (horn charge, descending bolt, and low ice shockwave) for Glaciere's phase-two thunderbolt. Derive strips and the four recorded foley edits with `python3 tools/glaciere-thunder-media.py`. The unmodified recordings and licence receipts remain at `assets/source/audio/juice/`.

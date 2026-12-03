@@ -458,3 +458,6 @@ jump, cloth, plate scratch and body fall) and the Kenney impacts (`sfx/hits/`).
 The debris that flies off a struck body and the dust her feet throw up are small code-drawn pieces (as the
 game's sparks and scrap always were); the bigger impact and break pictures and the ground's dust are the
 generated strips of `fx/juice/` (above), played over them.
+
+- `fx/boss/glc_thunder_*`: Glaciere horn charge, branching lightning and ice shockwave, authored with ChatGPT ImageGen for CLAWBYTE. Original 4×2 sheets in `assets/source/vfx/glaciere-thunderbolt/`; derived with `tools/glaciere-thunder-media.py`.
+- `sfx/glaciere/thunder_*`: original foley edits using the credited CC0 recordings already archived by the game: [Welding Bursts by IvoLipa](https://freesound.org/s/385993/), [Icicles Breaking by AugustSandberg](https://freesound.org/s/677717/), [Ice Crackles by Wigglesworth](https://freesound.org/s/838106/), and [Scrap Metal Crash by SamsterBirdies](https://freesound.org/s/587443/). No samples from other games, anime, or their scores.

@@ -13242,7 +13242,7 @@ function guardBreak(b, dt) {
     const cx = b.cx(), cy = b.cy();
     if (b.kind === 'zero') {
       if (b.orbs) for (const ob of b.orbs) burst(ob.x, ob.y, 8, '#d24bff', 160, 0.4, 0, 2.5, true);
-      b.orbs = null; b.nova = null; b.azR = 0; b.marks.length = 0; b.iceTrail = null; b.glcShardQ = null;
+      b.orbs = null; b.nova = null; b.azR = 0; b.marks.length = 0; b.iceTrail = null; b.glcShardQ = null; b.glcThunderAim = null;
     } else if (b.kind === 'mother') {
       b.beam = null; b.lash = null; b.nwave = null;
     } else if (b.kind === 'brood') {
@@ -13399,7 +13399,7 @@ class Boss {
       this._tellDur = !this.dead && TELL_ST.test(this.st || '')
         ? Math.max(.18, this.st === 'nwcharge' ? this.nwT || .4 : this.t || .4) : 0;
       if (!this.dead) {
-        if (TELL_ST.test(this.st || '')) sfx(this.tellCue());
+        if (this.st !== 'thunderwarn' && TELL_ST.test(this.st || '')) sfx(this.tellCue());
       }
     }
   }
@@ -14804,7 +14804,7 @@ class Boss {
         //   far   (> 380 px)  "the charge"        dash, lance or orbs, then down
         //   above her floor (on a ledge): lance, dash and the cage lean in,
         //   because those are the powers that aim
-        // Phase two RECOMBINES, it does not add (plan §3.3, boss-patterns §4.5):
+        // Phase two recombines known powers and adds one solo thunderbolt:
         //   "dash, then the fan"   — every dash in phase two is followed by
         //                            shards from where the charge ended
         //   "lance, then the dash" — at range, the lance is followed by a dash
@@ -14812,6 +14812,7 @@ class Boss {
         // the thing to learn. No tell shortens; the cold rites ride on top.
         this.azCD = this.azCD == null ? 10 : this.azCD - dt;
         this.novaCD = Math.max(0, (this.novaCD || 0) - dt);
+        this.glcThunderCD = Math.max(0, (this.glcThunderCD || 0) - dt);
         // the shard fan's second rank: queued arrows leave a couple frames
         // after the first — the ripple launch (angles/speeds unchanged)
         if (this.glcShardQ && this.glcShardQ.length) {
@@ -14829,7 +14830,7 @@ class Boss {
         const hovY = clamp(py - 130, 80, 330);
         const p2 = this.phase === 2 ? 1 : 0;
         const adist = Math.abs(px - this.cx());
-        if (this.st !== 'dash' && this.st !== 'dashwarn')
+        if (this.st !== 'dash' && this.st !== 'dashwarn' && this.st !== 'thunderwarn')
           this.face = Math.sign(px - this.cx()) || this.face || 1;
         // leaving idle forgets the station, so coming back picks a new one
         if (this.st !== 'idle') { this.glcStat = null; this._glcWas = this.st; }
@@ -14871,16 +14872,26 @@ class Boss {
             // drop out while one is still standing.
             const band = adist < 200 ? 0 : adist < 380 ? 1 : 2;
             const high = (player.y + player.h) < gFloor - 40 ? 1 : 0;
+            // No live prison, orbs, or staged projectile can combine with this
+            // solo commitment. Fetch while the boss is waking, never attack unseen.
+            const aim = p2 && !this.glcThunderCD && !this.prison && !this.orbs?.length
+              && !this.iceTrail?.length && !this.glcShardQ?.length && !this.marks.length
+              && !G.projs.some(p => p.glcFx) && GLC_THUNDER_FX.every(bossVfxReady)
+              ? glcThunderTarget(px) : null;
             const mv = bossDraw(this, [
               ['lance', [1, 3, 2][band] + high],
+              ['thunder', aim ? [2, 4, 3][band] + high : 0],
               ['shard', [4, 2, 0.5][band]],
               ['dash', [1, 2, 3][band] + high],
               ['orbs', (this.orbs && this.orbs.length) ? 0 : [0.5, 1, 2][band]],
               ['prison', this.prison ? 0 : 1 + high],
             ]);
             this.glcBand = band;
-            glcCast(this, mv, px, py);
+            if (mv === 'thunder') glcThunderCast(this, px, aim);
+            else glcCast(this, mv, px, py);
           }
+        } else if (this.st === 'thunderwarn') {
+          glcThunderStep(this, dt);
         } else if (this.st === 'lancewarn') {
           // the horn drinks void light — hold, watch, then move OFF the line
           this.t -= dt; glcBrake(this, 6, dt);
@@ -15860,6 +15871,7 @@ class Boss {
       c.restore();
     }
     // GLACIERE's telegraphs and standing hazards -------------------------
+    if (this.kind === 'zero' && !this.dead) glcThunderWarn(c, this);
     if (this.nova) {
       c.save(); c.globalAlpha = clamp(1 - this.nova.r / 260, 0, 1);
       c.strokeStyle = '#e0f7fa'; c.lineWidth = 4;
@@ -16118,7 +16130,7 @@ class Boss {
     // not. Nothing in the game ever sets it.)
     // (and a STAGED body — the first meeting, the break — warns of no blow: its roar and its
     // crouch to leave carry no wash; owner's ledger, no light round a body)
-    if (!this.dead && !G.artProbe && this.kind !== 'mirejaw' && !this.meet && this.st && TELL_ST.test(this.st)) {   // (MIREJAW tells with the water itself: no light round a body)
+    if (!this.dead && !G.artProbe && this.kind !== 'mirejaw' && this.st !== 'thunderwarn' && !this.meet && this.st && TELL_ST.test(this.st)) {   // (MIREJAW tells with the water itself: no light round a body)
       // ramp over the wind-up's own length, so the bloom grows as the blow
       // approaches instead of switching on
       const dur = Math.max(0.18, this._tellDur || this.t || 0.4);

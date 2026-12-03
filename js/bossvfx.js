@@ -26,6 +26,9 @@
 // the strips that stand on the floor (`foot`), whose bottom edge sits at y. A strip that RUNS along the
 // floor (`ground`) is laid along its curve (drawBossVfxCell); a pillar stands at its one point.
 const BOSS_VFX = {
+  glc_thunder_charge: { cells: 8, cw: 224, ch: 224, hot: [0.5, 0.5], dur: 0.85 },
+  glc_thunder_bolt:   { cells: 8, cw: 224, ch: 224, hot: [0.5, 0.9018], dur: 0.39 },
+  glc_thunder_ice:    { cells: 8, cw: 256, ch: 108, hot: [0.5, 0.78], dur: 0.52, ground: 1, fadeTail: 1 },
   agent_bolt:   { cells: 8,  cw: 323, ch: 96,  hot: [0.879, 0.517], loop: 1, fps: 14 },
   agent_burst:  { cells: 11, cw: 256, ch: 256, hot: [0.469, 0.47],  dur: 0.55 },
   agent_pillar: { cells: 16, cw: 180, ch: 320, hot: [0.522, 0.98],  foot: 1, dur: 0.9 },

@@ -342,6 +342,15 @@ function drawGlaciere(c, b) {
       // coiling, aimed — the tell: the legs GATHER UP under her as she loads
       const tk = clamp(1 - (b.t || 0) / 0.6, 0, 1);
       glcHeroRig(c, -0.06, 1.6, gait, 0, 0.4 + tk * 0.6);
+    } else if (b.st === 'thunderwarn') {
+      const k = clamp(1 - b.t / GLC_THUNDER.tell, 0, 1);
+      const pitch = 0.13 + Math.pow(k, 0.62) * 0.16; // lift horn, unlike the lance's forward coil
+      glcHeroRig(c, pitch, 0, gait, 0, 0.32 + k * 0.26);
+      const tip = glcHornLocal();
+      c.save(); c.rotate(pitch);
+      drawBossVfxCell(c, 'glc_thunder_charge', Math.min(6, k * 7), tip.x, tip.y,
+        (b.t < 0.19 ? 260 : 200) + k * 95, false, 0, reduceMotion() ? 0.64 : 0.9);
+      c.restore();
     } else if (b.st === 'lancewarn' || b.st === 'shardwarn') {
       glcHeroRig(c, -0.03, 1.2, gait, 0.1, 0.35);
     } else {
@@ -448,4 +457,77 @@ function drawGlcCrystal(c, x, y, sc, alpha) {
   c.drawImage(im, s[0], s[1], s[2], s[3], -s[2] * sc * 0.5, -s[3] * sc, s[2] * sc, s[3] * sc);
   c.restore();
   return true;
+}
+
+// THUNDERBOLT: a second-phase ground strike, not the travelling Void Lance.
+// The target is committed from the first audible/visible tell. The dominant
+// bolt and the amber footprint share the same column; the fading ice is light
+// only. On a ledge the bolt stops at the ledge, never hits through its floor.
+const GLC_THUNDER = { tell: 0.85, hold: 0.9, half: 38, top: 64, cooldown: 9 };
+const GLC_THUNDER_FX = ['glc_thunder_charge', 'glc_thunder_bolt', 'glc_thunder_ice'];
+function glcThunderWarm() {
+  bossVfxPrefetch(GLC_THUNDER_FX);
+  for (const key of ['glc_thunder_tell', 'glc_thunder_snap', 'glc_thunder_crack0', 'glc_thunder_crack1']) mediaAudio(key);
+}
+function glcThunderTarget(px) {
+  const x = clamp(px, TILE * 2, (G.roomDef.w - 2) * TILE);
+  const tx = Math.floor(x / TILE);
+  for (let r = Math.ceil(GLC_THUNDER.top / TILE); r < G.roomDef.h; r++) {
+    if (!['#', 'B', '='].includes(tileAt(tx, r))) continue;
+    const y = fxSurfaceY(x, r * TILE, 26);
+    return { x, y: Number.isFinite(y) ? y : r * TILE, snap: false };
+  }
+  return null;
+}
+function glcThunderCast(b, x, aim = glcThunderTarget(x)) {
+  if (b.phase !== 2 || !aim) return false;
+  b.st = 'thunderwarn'; b.t = GLC_THUNDER.tell; b.windT = b.t;
+  b.glcThunderAim = aim; b.glcThunderCD = GLC_THUNDER.cooldown;
+  b.glcThunderFace = b.face;
+  // Dedicated recorded cues: no shared lance sound, oscillators or music dip.
+  playBuf('glc_thunder_tell', 0.9);
+  return true;
+}
+function glcThunderWarn(c, b) {
+  const aim = b.glcThunderAim;
+  if (b.st !== 'thunderwarn' || !aim || G.artProbe) return;
+  c.save();
+  const alpha = Math.pow(clamp(1 - b.t / GLC_THUNDER.tell, 0, 1), 0.62);
+  tellFloorLight(c, aim.x, aim.y, GLC_THUNDER.half, alpha, [255, 194, 74]);
+  // A low fixed precursor at the exact strike origin, not a body halo.
+  drawBossVfxCell(c, 'glc_thunder_bolt', 0, aim.x, aim.y,
+    Math.max(40, Math.min(155, (aim.y - GLC_THUNDER.top) * 0.4)), false, 0, 0.3 + alpha * 0.22, 0.55);
+  c.restore();
+}
+function glcThunderStep(b, dt) {
+  const aim = b.glcThunderAim;
+  b.t -= dt;
+  glcBrake(b, 8, dt);
+  b.face = b.glcThunderFace;
+  if (!aim) { glcRecover(b, GLC_THUNDER.hold); return; }
+  if (b.t > 0 && b.t <= 0.19 && !aim.snap) {
+    aim.snap = true;
+    playBuf('glc_thunder_snap', 0.86);
+  }
+  if (b.t > 0) return;
+  b.glcThunderAim = null;
+  const quiet = reduceMotion();
+  const strikeH = Math.max(72, (aim.y - GLC_THUNDER.top) / BOSS_VFX.glc_thunder_bolt.hot[1]);
+  // Keep the width tied to the impact zone, not to the height of the bolt;
+  // the attached body, terrain, and player are never full-screen flashed.
+  const w = 140 * BOSS_VFX.glc_thunder_bolt.ch / (strikeH * BOSS_VFX.glc_thunder_bolt.cw);
+  bossVfx('glc_thunder_bolt', aim.x, aim.y,
+    { h: strikeH, wk: w, a: quiet ? 0.68 : 0.95, seg: [[1, 3, 0.11], [3, 7, 0.28]] });
+  bossVfx('glc_thunder_ice', aim.x, aim.y, { h: 100, a: quiet ? 0.64 : 0.9 });
+  if (!quiet) cam.shake = Math.max(cam.shake || 0, 4.3);
+  if (typeof padRumble === 'function' && !quiet) padRumble(0.34, 0.52, 105);
+  // Two original edits of licensed foley; never reuse the previous take.
+  b.glcThunderTake = 1 - (b.glcThunderTake || 0);
+  playBuf('glc_thunder_crack' + b.glcThunderTake, 0.86);
+  const inColumn = player.x + player.w > aim.x - GLC_THUNDER.half &&
+    player.x < aim.x + GLC_THUNDER.half && player.y < aim.y &&
+    player.y + player.h > GLC_THUNDER.top;
+  if (!player.dead && inColumn) player.hurt(1, aim.x, 'zero.thunderbolt', b);
+  b.glcRecoil = 1;
+  glcRecover(b, GLC_THUNDER.hold);
 }

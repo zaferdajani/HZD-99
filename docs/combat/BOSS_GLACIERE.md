@@ -220,3 +220,19 @@ expected idle after release, which is no longer the fight's state machine.
 The authored recovered pose now visibly carries that recoil. Damage, decks,
 chain tells, sink-to-reach recovery and rewards are unchanged. Opacity no longer
 drops on impact beneath the existing confirmed-hit flash.
+
+## Phase-two thunderbolt (candidate)
+
+A solo answer added to the phase-two deck, not a rename or replacement for the
+Void Lance. It is ineligible while an orb, ice trail, projectile, prison or
+ground mark is live. It also requires all three effect strips to be decoded.
+It counts against the normal recency debt and has a 9 s cooldown.
+
+| phase | tell | active | answer | opening |
+|---|---|---|---|---|
+| 2 | 850 ms; raises the horn, visible frost-electric light at its tip and an amber strike footprint committed on the first frame; foley snap ~190 ms before impact | one 76 px wide ground-aligned strike column, one contact event, no damage through the target ledge; ice trail and outer forks are dissipating light only | step out of the fixed footprint; jumping in place does not clear the column | normal sink to claw height, then 900 ms hold |
+
+The horn wind-up cue, snap and alternating crack/ice tails are separate
+original edits from recorded CC0 foley. The soundtrack is not stopped or
+ducked by the new cues. Reduced motion tones down local light and disables the
+new camera/buzz accents; the lock time and hit geometry do not change.
