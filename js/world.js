@@ -1615,7 +1615,11 @@ const ROOMS = {
     // into the leaning shelf-stacks and the sage is inside, in a place of
     // their own — the same promotion Ratchet, the Oracle and the Tinker got.
     ents: [['gone', 6, 15], ['term', 24, 15, 3]],
-    build(g) { frame(g); openR(g); rect(g, 18, 0, 20, 0, '.'); hline(g, 15, 18, 11, '='); } },
+    // THE WAY UP IS A WAY UP (playtest, 2026-12-03: "the route arrow says 'go up 6m' with no
+    // reachable way up; she stood under it 30 s"). The one ledge stood 11 rows under the hole
+    // to C2: 352 px, past her jump (208) and her double jump (321). A second ledge under the
+    // hole's east lip makes it two jumps: floor -> 11 -> 6 -> through (tests/archives-climb.cjs)
+    build(g) { frame(g); openR(g); rect(g, 18, 0, 20, 0, '.'); hline(g, 15, 18, 11, '='); hline(g, 20, 23, 6, '='); } },
   // THE SAGE'S CARREL (kingdom 4's own interior, the D-side of A0B/B3B/C5B):
   // a one-room reading den dug into the frozen card-index behind the leaning
   // stacks in D1, where the Nine-Lives Sage actually KEEPS its ninth life —

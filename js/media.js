@@ -1322,11 +1322,96 @@ function artBmTick() {
   P.drawImage = function (im, a, b, c2, d, e, f, g, h) {
     const bm = im && im.__bm;
     if (bm) { im.__use = ART_BM.t; im = bm; }
+    else if (im && im.__k !== undefined) im.__use = ART_BM.t;     // a sheet or a copy of one, drawn now (artTrim)
     const n = arguments.length;
     return n >= 9 ? raw.call(this, im, a, b, c2, d, e, f, g, h) : n >= 5 ? raw.call(this, im, a, b, c2, d) : raw.call(this, im, a, b);
   };
   P.drawImage.__artBm = 1;
 })();
+// ===========================================================================
+// WHAT SHE HAS LEFT BEHIND IS LET GO (playtest, 2026-12-03: "on a phone emulation
+// the renderer reached 1.3 GB and the page crashed twice").
+//
+// Measured before (tests/mem-trim.cjs, a phone-sized page walked through every
+// room once): 400 MB of live canvases and 345 sheets held, growing with every new
+// room and never coming down — the sheets themselves (MEDIA_RAW) and the graded
+// copies made of them (the backdrop lift, the pop grade, the soft edge, the cut
+// atlas: one full-size canvas each) were kept for the whole session, so a long
+// run held every picture it had ever drawn, twice. Only the decoded bitmaps
+// (ART_BM above) had a ceiling.
+//
+// Now each sheet's footprint is counted with its copies, and when the total is
+// over the device's ceiling the least recently drawn are forgotten — never one
+// within a door of her (ART_BM.near: this room, its neighbours and her own body),
+// never the four that must never pop in, never one drawn in the last
+// ART_TRIM.idle frames. Forgotten means: the bitmap closed and the entries
+// dropped, so the sheet and its copies are the collector's (a body that still
+// holds one keeps drawing it — nothing is emptied under it). The next time anything asks for the sheet the lazy map fetches it
+// again — the quarter-scale copy first (mediaLow), from the HTTP cache — so a
+// room she walks back into is drawn, at worst a beat soft. Checked on loadRoom.
+// ===========================================================================
+const ART_TRIM = { idle: 1800, evicted: 0, bytes: 0, cap: 0,
+  keep: { roster: 1, npcs: 1, platforms: 1, slashFx: 1 } };
+function artTrimCap() {
+  if (ART_TRIM.cap) return ART_TRIM.cap;
+  const nav = typeof navigator !== 'undefined' ? navigator : {};
+  const mem = nav.deviceMemory || 0, touch = (nav.maxTouchPoints || 0) > 0;
+  ART_TRIM.cap = (touch ? (mem && mem <= 2 ? 160 : mem >= 8 ? 320 : 240) : 640) * 1048576;
+  return ART_TRIM.cap;
+}
+const artPx = (c) => (c && (c.naturalWidth || c.width) || 0) * (c && (c.naturalHeight || c.height) || 0) * 4;
+// the full-size copies made of sheet `k` (each a canvas of its own, or the sheet itself when tainted)
+function artCopies(k) {
+  const out = [], im = MEDIA_RAW[k];
+  const add = (c) => { if (c && c !== im && c.getContext && out.indexOf(c) < 0) out.push(c); };
+  try { for (const ck in BG_LIFT) if (ck.slice(0, ck.lastIndexOf('@')) === k) add(BG_LIFT[ck]); } catch (e) {}
+  try { add(POP_ART[k]); add(POP_ART['soft:' + k]); } catch (e) {}
+  try { add(SOFT_ART[k]); } catch (e) {}
+  try { if (typeof ATLAS_PROC !== 'undefined') add(ATLAS_PROC[k]); } catch (e) {}
+  return out;
+}
+function artForget(k) {
+  const im = MEDIA_RAW[k];
+  try { for (const ck in BG_LIFT) if (ck.slice(0, ck.lastIndexOf('@')) === k) { delete BG_LIFT[ck]; delete BG_LIFT_SRC[ck]; } } catch (e) {}
+  try { delete POP_ART[k]; delete POP_RUN[k]; delete POP_ART['soft:' + k]; } catch (e) {}
+  try { delete SOFT_ART[k]; } catch (e) {}
+  try { if (typeof ATLAS_PROC !== 'undefined') delete ATLAS_PROC[k]; } catch (e) {}
+  if (im) {
+    artBmDrop(im);
+    const i = ART_BM.items.indexOf(im); if (i >= 0) ART_BM.items.splice(i, 1);
+    im.__blob = null; im.onload = null;
+  }
+  delete MEDIA_RAW[k]; delete MEDIA_LOW[k]; delete MEDIA_PEND[k];
+  ART_TRIM.evicted++;
+}
+// loadRoom: over the ceiling, forget the least recently drawn of what she has left behind
+function artTrim() {
+  const cap = artTrimCap(), now = ART_BM.t, list = [];
+  let total = 0;
+  for (const k in MEDIA_RAW) {
+    const im = MEDIA_RAW[k];
+    if (!im || !im.naturalWidth) continue;
+    const cps = artCopies(k);
+    // (a sheet never drawn holds its file, not its pixels: it counts once drawn)
+    let bytes = im.__use != null ? artPx(im) : 0, use = im.__use != null ? im.__use : -1;
+    for (const c of cps) { bytes += artPx(c); if (c.__use != null) use = Math.max(use, c.__use); }
+    if (!bytes) continue;
+    total += bytes;
+    list.push({ k, bytes, use });
+  }
+  ART_TRIM.bytes = total;
+  if (total <= cap) return 0;
+  list.sort((a, b) => a.use - b.use);
+  let n = 0;
+  for (const it of list) {
+    if (total <= cap) break;
+    if (ART_TRIM.keep[it.k] || ART_BM.near[it.k] || now - it.use < ART_TRIM.idle) continue;
+    if (typeof BODY_KEYS !== 'undefined' && BODY_KEYS.indexOf(it.k) >= 0) continue;
+    artForget(it.k); total -= it.bytes; n++;
+  }
+  ART_TRIM.bytes = total;
+  return n;
+}
 function mediaLow(k) {
   const L = (typeof window !== 'undefined') && window.LOWRES;
   if (!L || !L[k] || MEDIA_RAW[k] || MEDIA_LOW[k]) return;
@@ -1498,6 +1583,7 @@ function softArt(key) {
     cv.naturalWidth = W; cv.naturalHeight = H;
     out = cv;
   } catch (e) { out = im; }                              // tainted canvas: ship it raw
+  if (out !== im) out.__k = key;          // (a copy of the sheet: artTrim counts it with it)
   SOFT_ART[key] = out;
   return out;
 }
@@ -1601,6 +1687,7 @@ function bgLift(key, src, gamma) {
     }
     x.putImageData(id, 0, 0);
     cv.naturalWidth = cv.width; cv.naturalHeight = cv.height;
+    cv.__k = key;
     out = cv;
   } catch (e) {}                                           // tainted: ship it raw
   BG_LIFT[ck] = out;
@@ -1653,6 +1740,7 @@ function* popArtSteps(key, src, lift) {
       }
     }
     cv.naturalWidth = cv.width; cv.naturalHeight = cv.height;
+    cv.__k = key;
     out = cv;
   } catch (e) {}                                           // tainted: ship it raw
   if (!src && MEDIA_RAW[key] !== im) return null;          // replaced while it ran

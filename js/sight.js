@@ -147,6 +147,22 @@ function foeAware(e, dt, px, py, cx, omni) {
   return e.aware;
 }
 
+// IS IT IN THE PICTURE? (playtest, 2026-12-03: "the cave cheetah lunges from
+// off-screen"; "in the Foundry she lost 8 of 10 cores without seeing what hit
+// her" — the shaft's gun locked on her from 300 px below the frame.) A blow is
+// only fair if its wind-up is on the screen she is looking at, so a machine
+// may BEGIN an attack — a lock, a coil, a sprint — only with its whole body
+// inside the frame, `pad` px in from its edges. The frame is the camera's own
+// (engine.js updateCam: centred zoom on the 960x540 design frame). With no
+// camera yet (a body stepped before the first frame) it is in the picture.
+function foeInFrame(e, pad) {
+  if (typeof cam === 'undefined' || !cam || cam.room == null) return true;
+  const z = cam.zoom || 1, p = pad == null ? 8 : pad;
+  const x0 = cam.x + 480 * (1 - 1 / z) + p, y0 = cam.y + 270 * (1 - 1 / z) + p;
+  const x1 = x0 + 960 / z - 2 * p, y1 = y0 + 540 / z - 2 * p;
+  return e.x >= x0 && e.x + e.w <= x1 && e.y + e.h >= y0 && e.y <= y1;
+}
+
 // A WALL IT CANNOT STEP: solid in the column just ahead of it, above the
 // height its feet climb (moveEnt's step-up).
 function foeWallAhead(e, dir) {

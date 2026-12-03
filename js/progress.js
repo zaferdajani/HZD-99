@@ -858,3 +858,69 @@ TEXT_LAYERS.push({
     s_core_wait: 'Только после падения мудреца. У Рэтчета одно запасное.',
     sage_life: 'ЗАСЛУЖЕННАЯ ЖИЗНЬ', sage_lifed: 'Мудрец пал. Ещё одно ядро — навсегда.' },
 });
+
+// ===========================================================================
+// DYING AND HEALING DO NOT WASTE HER TIME (playtest, 2026-12-03: "death sends
+// her to Ratchet's pod, ~90 s walk back to the cave ... Healing costs 33 volts
+// that come only from landing hits, so once low there is often no way to heal").
+//
+//   THE POD SHE PASSED IS WHERE SHE WAKES. A pod used to count only once she sat
+//   in it, so a player who walked by every pod in the meadow woke at the first
+//   one, a kingdom back. Now walking past a pod, on her feet and out of a fight,
+//   makes it her waking place (and the place Continue starts from) — the save is
+//   written and says so ("Progress saved"). Resting in it is still the only thing
+//   that restocks and clears the once-per-rest charms; waking (respawn) was
+//   already a full refill. Lives are untouched: nothing here raises the most
+//   cores she can hold (the ledger: "Lives should not be easy to obtain").
+//   THE CHARGE FOR ONE HEAL COMES BACK BETWEEN FIGHTS. Out of every fight — no
+//   machine aware of her, no guardian up, unhurt for PG_CALM.after seconds — her
+//   volts creep back up to the price of ONE heal and no further. In a fight the
+//   only way to charge is still to land blows.
+// tests/checkpoint.cjs
+// ===========================================================================
+const PG_CALM = { podR: 90, podY: 60, after: 4, rate: 3 };
+function pgThreat() {
+  if (typeof bossActive === 'function' && bossActive()) return true;
+  for (const e of G.enemies || []) {
+    if (!e || e.dead || e.disabled || e.calm || e.friendly || e.tame) continue;
+    if ((e.aware || 0) > 0 || (e.hunt || 0) > 0 || (e.coilT || 0) > 0 || (e.lungeT || 0) > 0) return true;
+  }
+  return false;
+}
+function pgCheckpointTick(dt) {
+  if (!G.save || !player || player.dead || G.trans || G.state !== 'PLAY' || G.rescue) return;
+  if (typeof isHero === 'function' && isHero()) return;
+  const threat = pgThreat();
+  // CONTINUE DOES NOT PUT HER BACK IN THE CRADLE (playtest, 2026-12-03: "after a restart,
+  // Continue put the player back at W1 with 0 scrap though they had reached Ratchet's booth
+  // and read the letter"). A new save wakes in the cradle (W1) until she rests in a pod —
+  // and the opening teaches the pod only after the letter, the repair and the explanation.
+  // So the first room with a pod she reaches while the cradle is still her waking place
+  // takes over at once, wherever in the room she is.
+  if (G.save.bench && G.save.bench.room === 'W1' && G.roomId !== 'W1') {
+    const s = (G.statics || []).find(q => q.type === 'bench');
+    if (s) { G.save.bench = { room: G.roomId, x: s.x, y: s.y + s.h - 38 }; if (typeof persist === 'function') persist(); }
+  }
+  // the pod she walks past
+  if (player.on && !threat) {
+    const pcx = player.x + player.w / 2, feet = player.y + player.h;
+    for (const s of G.statics || []) {
+      if (s.type !== 'bench') continue;
+      if (Math.abs(pcx - (s.x + s.w / 2)) > PG_CALM.podR || Math.abs(feet - (s.y + s.h)) > PG_CALM.podY) continue;
+      const b = G.save.bench, y = s.y + s.h - 38;
+      if (b && b.room === G.roomId && Math.abs(b.x - s.x) < 4 && Math.abs(b.y - y) < 4) break;
+      G.save.bench = { room: G.roomId, x: s.x, y };
+      if (typeof progressBenchGuard === 'function') progressBenchGuard(G.save);
+      if (typeof persist === 'function') persist();
+      break;
+    }
+  }
+  // the charge for one heal, between fights
+  const c0 = G.pgCores == null ? player.cores : G.pgCores;
+  if (threat || player.cores < c0) G.pgCalmT = 0;
+  else G.pgCalmT = (G.pgCalmT || 0) + dt;
+  G.pgCores = player.cores;
+  const want = typeof player.healCost === 'function' ? player.healCost() : 33;
+  if (G.pgCalmT >= PG_CALM.after && player.volts < want && player.cores < player.maxCores())
+    player.volts = Math.min(want, player.volts + PG_CALM.rate * dt);
+}

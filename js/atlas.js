@@ -240,6 +240,7 @@ function* processSheetSteps(key, cols, rows) {
   // the full one) has already thrown its derivatives away; this result is of
   // the old picture and is not kept
   if (MEDIA_IMG[key] !== im) return null;
+  cv.__k = key;
   ATLAS_PROC[key] = cv;
   return cv;
 }
