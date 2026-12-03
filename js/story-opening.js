@@ -95,11 +95,15 @@ function ratchetStandingKey(f, tierKey) {
 // key otherwise — so the words can never describe a control she does not have.
 // (ARM and CAST live on the power wheel: its button, then the seat — touch.js WHEEL)
 const CTL_TOUCH = { MOVE: '◀ ▶', JUMP: '⤒', HEAL: '✚', DOWN: '▼', UP: '▲', INT: 'E', ARM: '✦ ▸ ⬡', CAST: '✦ ▸ ◎' };   // INT: the on-screen button's own letter
+const CTL_PAD_DIR = { UP: '▲', DOWN: '▼', LEFT: '◀', RIGHT: '▶' };
 function ctlName(a) {
   const touch = typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled;
   const pad = typeof PAD !== 'undefined' && PAD && PAD.on;
   // the d-pad is not remappable (engine.js reads buttons 14/15 directly)
   if (a === 'MOVE') return touch ? CTL_TOUCH.MOVE : pad ? '◀ ▶' : '← →';   // stick or d-pad: the direction itself, not a button's name
+  // ...and so is every direction on a pad: down is the stick or the d-pad pushed down, not a button to
+  // look up in the bindings (which have no DOWN, and printed "Options ▸ pa_DOWN" — playtest, 2026-12-03)
+  if (pad && CTL_PAD_DIR[a]) return CTL_PAD_DIR[a];
   if (pad && typeof howToOpen === 'function') return howToOpen(a, t('pa_' + a));
   if (touch) return CTL_TOUCH[a] || t('pa_' + a);
   const codes = (typeof KEYB !== 'undefined' && KEYB[a]) || [];

@@ -51,13 +51,16 @@ function grapUnlocked() {
 }
 function grapTxt(k, en) { const v = typeof t === 'function' ? t(k) : k; return (v == null || v === k) ? en : v; }
 function grapControlHint() {
-  if (typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled)
-    return G.save && G.save.theme === 'hero' ? '⚓' : '⟟';
+  // (a pad first: a phone with a pad in hand plays on the pad. On touch the claw is a seat of the
+  // power wheel, so the way to it is said as the wheel and then the seat — "✦ ▸ ⟟" — the way the
+  // suit and the cast are; the seat's glyph alone read as an arrow, "press ↥": playtest, 2026-12-03)
   if (typeof PAD !== 'undefined' && PAD && PAD.on) {
     const b = PAD.map && PAD.map.GRAPPLE;
     if (b != null && b >= 0) return padLabel(b);
     return padLabel(PAD.map.PAUSE) + ' ▸ ' + t('menu_controls') + ' ▸ ' + t('pa_GRAPPLE');
   }
+  if (typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled)
+    return '✦ ▸ ' + (G.save && G.save.theme === 'hero' ? '⚓' : '⟟');
   const codes = (typeof KEYB !== 'undefined' && KEYB.GRAPPLE) || [];
   const k = codes.find(c => /^Key|^Digit/.test(c));
   return k ? k.replace(/^Key/, '').replace(/^Digit/, '') : 'U';

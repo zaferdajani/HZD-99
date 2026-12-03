@@ -113,6 +113,11 @@ const check = (name, ok, detail) => {
     const prompts = [];
     const realFtxt = window.ftxt;
     window.ftxt = function (msg) { prompts.push(msg); return realFtxt.apply(this, arguments); };
+    // (a room's words are queued and drawn in front of the scenery since 2026-12-03 — js/game.js
+    // worldPrompt — so the queue is listened to as well, and the line is the one with her controls in it)
+    const realWP = window.worldPrompt;
+    window.worldPrompt = function (msg) { prompts.push(msg); return realWP.apply(this, arguments); };
+    const said = k => ctlFill(t(k));
     // THE WORDS WAIT (owner, 2026-11-14 — fewer chips: the rock tells first).
     // `linger` is how long she has stood by it: 0 is the moment she arrives.
     const drawHint = () => { c.save(); c.translate(-Math.round(camSX()), -Math.round(camSY())); drawBreakHint(); c.restore(); };
@@ -125,18 +130,18 @@ const check = (name, ok, detail) => {
       return prompts.slice();
     };
     boot('A0', { taughtBreak: 1, taughtWall: 1 });
-    out.floorHintAfterWall = hintAt(57, 13).includes(t('break_down'));
+    out.floorHintAfterWall = hintAt(57, 13).includes(said('break_down'));
     boot('A0', { taughtBreak: 1, taughtFloor: 1 });
-    out.wallHintAfterFloor = hintAt(5, 12).includes(t('break_hit'));
-    out.floorHintAfterFloor = hintAt(57, 13).includes(t('break_down'));
+    out.wallHintAfterFloor = hintAt(5, 12).includes(said('break_hit'));
+    out.floorHintAfterFloor = hintAt(57, 13).includes(said('break_down'));
     // ...on arrival the stone glows and says nothing; the line comes with lingering,
     // or at once when she has struck it and it only rang
     boot('A0', { taughtBreak: 1, taughtWall: 1 });
-    out.quietOnArrival = !hintAt(57, 13, 0).includes(t('break_down'));
-    out.quietAtTwo = !hintAt(57, 13, 2).includes(t('break_down'));
-    out.saidAfterLinger = hintAt(57, 13, BREAK_LINGER_S + 0.2).includes(t('break_down'));
+    out.quietOnArrival = !hintAt(57, 13, 0).includes(said('break_down'));
+    out.quietAtTwo = !hintAt(57, 13, 2).includes(said('break_down'));
+    out.saidAfterLinger = hintAt(57, 13, BREAK_LINGER_S + 0.2).includes(said('break_down'));
     stand(57, 13, 1); G.knockTile(57, 13, false);
-    out.saidAfterKnock = hintAt(57, 13, 0).includes(t('break_down'));
+    out.saidAfterKnock = hintAt(57, 13, 0).includes(said('break_down'));
 
     // ---- 2. the floor: rings from the side, gives from above --------------
     boot('A0');
@@ -215,7 +220,7 @@ const check = (name, ok, detail) => {
       out.looseBroken = tileAt(loose.tx, loose.ty) === '.' && !solidAt(loose.tx, loose.ty);
     }
     window.brHas = realHas;
-    window.sfx = realSfx; window.ftxt = realFtxt;
+    window.sfx = realSfx; window.ftxt = realFtxt; window.worldPrompt = realWP;
     return out;
   });
 

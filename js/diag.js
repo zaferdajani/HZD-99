@@ -81,6 +81,12 @@ function drawMechanicalTutorialArrow(target) {
     c.fillText(target.key, x + 30 + kw / 2, y - 25);
     c.restore();
   }
+  // where the arrow (and its key cap) stands on screen, so a world prompt is never drawn under it
+  // (js/game.js drawWorldPrompts: the pod's "Rest" sat under this arrow — playtest, 2026-12-03)
+  if (typeof G !== 'undefined' && G) {
+    const kw2 = dir === 'up' && target.key ? 30 + Math.max(40, target.key.length * 14 + 22) : 0;
+    G.tutArrowBox = { x0: x - 54, x1: x + Math.max(54, kw2), y0: y - 56 - (kw2 ? 44 : 0), y1: y + 56 };
+  }
   c.save(); c.translate(x,y); if (rot) c.rotate(rot); c.shadowColor=col; c.shadowBlur=13; c.globalAlpha=.96;
   c.strokeStyle=steel; c.lineWidth=4; c.lineCap='round';
   c.beginPath(); c.moveTo(0,-28); c.lineTo(0,-13); c.moveTo(-14,-20); c.lineTo(-8,-8); c.moveTo(14,-20); c.lineTo(8,-8); c.stroke();

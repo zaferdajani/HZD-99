@@ -92,7 +92,7 @@ const check = (name, ok, detail) => {
     out.unlocked = soarUnlocked();
     await frames(2);
     out.told = !!G.save.flags.soarSeen;
-    out.toast = G.toasts.some(q => q.text === t('soar_on'));
+    out.toast = G.toasts.some(q => q.text === soarIntroText() && !/\{(UP|GRAPPLE)\}/.test(q.text));
     await place(out.open); G.soarLast = null;
     out.openRun = await launch();
     await frames(20);

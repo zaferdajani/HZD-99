@@ -180,9 +180,10 @@ function cmEnter(st) {
   else if (st === 'PAUSE') { G.pauseIdx = 0; G.pauseConfirm = null; }
   else if (st === 'RELICS') CM.relIdx = 0;
 }
-function cmOpen() {
+function cmOpen(want) {
   const tabs = cmTabs();
-  const st = tabs.some(tb => tb.st === CM.last) ? CM.last : 'CREST';
+  // a page asked for by name (the phone's pause button asks for System); otherwise the last one
+  const st = want && tabs.some(tb => tb.st === want) ? want : tabs.some(tb => tb.st === CM.last) ? CM.last : 'CREST';
   CM.dir = 0; CM.tabT = 1; CM.openT = 0; CM.snap = null;
   cmEnter(st);
   if (typeof sfx === 'function') sfx('ui');
