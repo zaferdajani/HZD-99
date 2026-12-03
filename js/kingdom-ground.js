@@ -505,11 +505,14 @@ function drawPlatRock(p2, S, X, Y, RW, ty) {
   const im = kgArtImg(RW <= TILE * 3 ? 'ledge_s' : RW <= TILE * 6 ? 'ledge_m' : 'ledge_l');
   if (S && S.key && typeof mediaFetch === 'function') mediaFetch(S.key);
   const plate = !im && S && S.key && typeof MEDIA_IMG !== 'undefined' && MEDIA_IMG[S.key] && MEDIA_IMG[S.key].naturalWidth;
-  const crownBot = Y + (im ? Math.min(L.crown * 1.6, RW * 0.4) : plate ? 22 : L.crown);
+  // (a ledge picture's stems start under its own drawn bottom: a fixed depth left the thin long ledges
+  // floating a hand over their stems)
+  const imH = im ? (RW + 8) * im.naturalHeight / im.naturalWidth : 0;
+  const crownBot = Y + (im ? Math.max(10, imH - 4) : plate ? 22 : L.crown);
   const legs = [];
   for (let i = 0; i < nStem; i++) legs.push(kgStem(p2, X + RW * (i + 0.5) / nStem, crownBot - 8, ty, sw));
   if (im) {
-    p2.drawImage(im, X - 4, Y - 2, RW + 8, (RW + 8) * im.naturalHeight / im.naturalWidth);
+    p2.drawImage(im, X - 4, Y - 2, RW + 8, imH);
   } else if (plate && S.plate) {
     S.plate(p2, X, Y, RW, ty);                          // the zone's own fired deck plate, as it was
   } else {
