@@ -62,6 +62,17 @@ const GH = {
   // purification at 1 HP — one blow of margin is not "no one move, repeated, beats a boss". At 0.4
   // it dies ten in ten, the closest at 42/329; a player who strikes his openings loses nothing.
   hide: 0.4,
+  // THE HORN IN FLIGHT IS SEEN (2026-12-03, the playtest: "a small brown shard, hard to see" at the
+  // arena's frame): drawn this much larger than it sits on his head — and it CUTS at that size, the
+  // ledger's "what looks sharp cuts" — with the Eye's generated ember jet behind it (bvfx agent_bolt)
+  mScale: 1.35,
+  // HE DOES NOT STAND IN A DOOR (2026-12-03, the playtest: he parked inside the ring gate's frame for
+  // three seconds): standing, he steps out of a ring's span (px from its middle to his) toward her
+  doorClear: 130,
+  // A HAND-OFF NEVER LEAVES HER IN REACH (2026-12-03, the playtest: the phase-two refill ended with
+  // her at his side and the toss took her at once): the armour blowing off throws her clear past
+  // `safe` px from his middle (every blow he has reaches less), and he gives her `grace` s first
+  safe: 300, grace: 1.0,
 };
 // the rig, in px. Facing LEFT (the guardian convention): local -x is forward,
 // the origin is the floor under the collider's centre, +y is down.
@@ -103,6 +114,8 @@ const GH_BUSY = { rush: 1, toss: 1, kick: 1, buck: 1, hornfire: 1, wallslam: 1, 
 // turns a blow in
 const GH_BUCKS = { idle: 1, rest: 1, walk: 1, recover: 1, tossrecover: 1, kickrecover: 1, turn: 1, skid: 1 };
 const GH_ARMED = { chargewarn: 1, rush: 1, tossprep: 1, toss: 1, kickprep: 1, kick: 1, hornprep: 1, hornfire: 1, buckprep: 1, buck: 1, wallturn: 1 };
+// where he STANDS by his own choice (never a blow, a daze or a cinematic beat): out of a door
+const GH_STANDS = { idle: 1, rest: 1, hornless: 1, recover: 1, tossrecover: 1, kickrecover: 1, hornseat: 1 };
 // the cinematic beats: no damage lands, she is held, the bar is his to refill
 const GH_CINE = { ghwake: 1, ghspeak: 1, ghbellow: 1, kneel: 1, rage: 1, beaten: 1, retreat: 1 };
 
@@ -422,14 +435,18 @@ function ghPose(b) {
       break;
     }
     case 'hornprep': {
-      // the head drops and shakes. Deeper since 2026-11-24 (0.5, was 0.34; forward 8 px, was 4): the
-      // wind-up is said by the BODY — a glow round him had been lending it its shape in the harness
-      P.hr = 0.16 + 0.5 * Math.pow(k, 0.6) + Math.sin(an * 42) * 0.05 * k;
-      P.bx = 8 * e; P.by += 4 * e; P.glowB = Math.pow(k, 0.6); if (b.phase === 2) P.glowS = P.glowB; P.tell = Math.pow(k, 0.6);
+      // THE HEAD GOES UP — the horn aimed at the roof it is about to climb, the weight back on his
+      // haunches, the socket smoking and burning, the head shaking with the pressure in it. The CHARGE
+      // drops the head and scrapes; the horn missile rears it. (2026-12-03, the playtest: both wind-ups
+      // dropped the head and burned the same flame round him, and she could not tell which was coming.
+      // It dropped the head since 2026-11-24; tests/gh-read.cjs holds the two apart.)
+      P.hr = 0.16 - 0.78 * Math.pow(k, 0.6) + Math.sin(an * 42) * 0.05 * k;
+      P.bx = -6 * e; P.by += 2 * e; P.glowB = Math.pow(k, 0.6); if (b.phase === 2) P.glowS = P.glowB; P.tell = Math.pow(k, 0.6);
       P.steam = k;
       break;
     }
-    case 'hornfire': P.hr = k < 0.3 ? lerp(0.5, -0.32, k / 0.3) : lerp(-0.32, 0.1, (k - 0.3) / 0.7); P.bx = 7 * (1 - k); break;
+    // ...and the launch snaps it higher still, then it comes down
+    case 'hornfire': P.hr = k < 0.3 ? lerp(-0.62, -0.86, k / 0.3) : lerp(-0.86, 0.1, (k - 0.3) / 0.7); P.bx = -6 * (1 - k); break;
     // hornless he hangs his head — the open socket, and the opening, low
     // enough for claws standing on the floor
     case 'hornless': P.hr = 0.4 + Math.sin(an * 3) * 0.06; P.steam = 0.5; break;
@@ -665,6 +682,22 @@ function ghInit(b) {
   b.feet = null; b.gph = 0; b._bob = 0;
   b.dark = 1; b.fade = 0; b.hideBar = true;
   b.denied = 0; b.lastMove = null; b.chainLeg = 0;
+  if (typeof bossVfxPrefetch === 'function') bossVfxPrefetch(['agent_bolt', 'jfx_dust_rock']);
+}
+// WHERE A WIND-UP BURNS (Boss.draw's wind-up chakra, entities.js): the charge and the horn missile
+// were one flame round the whole of him (2026-12-03, the playtest). The horn burns from the head he
+// rears, a column off the horn; the charge burns low along his back and streams BEHIND him as if he
+// already ran, and only the charge lights the floor. The toss, the kick and the buck keep the shared one.
+function ghTellWash(b) {
+  if (b.st === 'hornprep') {
+    const P = ghPose(b), m = -(b.face || -1), s = P.sockBig;
+    return { x: b.cx() + s[0] * m, y: b.y + b.h + s[1] + 18, w: 46, h: 70, vx: 0, noFloor: true };
+  }
+  if (b.st === 'chargewarn') {
+    const f = b.face || -1;
+    return { x: b.cx() - f * 30, y: b.y + b.h, w: b.w * 1.15, h: b.h * 1.2, vx: f * 180 };
+  }
+  return null;
 }
 
 // ---- the machine --------------------------------------------------------------
@@ -674,6 +707,36 @@ function ghSay(lines, onEnd, key) {
   sfx('rock');
 }
 function ghSet(b, st, t) { b.st = st; b.t = t; }
+// the middle of the room's ring whose frame he is standing in (within GH.doorClear), else null
+function ghDoorX(b) {
+  if (typeof gateDoorsAll !== 'function' || !G.roomDef) return null;
+  const W = G.roomDef.w * TILE, cx = b.cx();
+  for (const d of gateDoorsAll() || []) {
+    if (!d || d.at == null) continue;
+    const gx = d.at * W;
+    if (Math.abs(cx - gx) < GH.doorClear) return gx;
+  }
+  return null;
+}
+// A HAND-OFF LEAVES HER CLEAR (GH.safe): a cinematic beat that hands the fight back throws her out of
+// his reach — away from him, as far as the room on her side allows — and where a wall stops her short
+// HE gives the rest of the ground, backing off her (b.giveBack, run in ghStep); then he waits
+// GH.grace before his first blow. Returns whether anything was moved.
+function ghClear(b) {
+  if (!player || player.dead) return false;
+  const pc = player.x + player.w / 2, d = pc - b.cx();
+  if (Math.abs(d) >= GH.safe) return false;
+  const W = G.roomDef.w * TILE, side = Math.sign(d) || -(b.face || -1);
+  const goal = b.cx() + side * (GH.safe + 40);
+  const land = clamp(goal, 40, W - 40);
+  // the throw: off her feet, landing about where it is aimed (from vy -440 she is ~0.35 s in the air,
+  // measured: her fall is heavier than her rise)
+  player.vx = clamp((land - pc) / 0.35, -1100, 1100); player.vy = -440; player.on = false; player.flungT = 0.4;
+  const reach = Math.abs(player.vx) * 0.35;
+  const short = Math.max(Math.abs(goal - land), Math.abs(goal - pc) - reach);
+  if (short > 4) b.giveBack = { dir: -side, left: short + 20 };
+  return true;
+}
 function ghRest(b, k) { return typeof bossRest === 'function' ? bossRest(b, k) : 0.8 * (k || 1); }
 function ghStep(b, dt) {
   if (!b.missiles) ghInit(b);
@@ -682,6 +745,9 @@ function ghStep(b, dt) {
   // whose name says a blow is coming fires the cue once, on entry
   if (b.st !== b._tellSt) {
     b._tellSt = b.st; b._dur = Math.max(0.05, b.t || 0); b._el = 0;
+    // (the wind-up's chakra ramps over the tell's whole length — Boss.draw reads _tellDur; without it
+    // the ramp ran over the last 0.18 s only and his warnings burned faint until the blow)
+    b._tellDur = b._dur;
     // the state log, on his own clock (tests/gravehorn.cjs reads it)
     const L = b.ghLog || (b.ghLog = []);
     L.push([b.st, +b._clk.toFixed(4)]); if (L.length > 96) L.shift();
@@ -811,7 +877,13 @@ function ghStep(b, dt) {
         if (typeof roarWave === 'function') roarWave(h[0], h[1], '#ff5f6d');
         G.ghCard = { t: 2.8, t0: 2.8 };
       }
-      if (b.t <= 0) { G.ghHold = null; b.hideBar = false; ghSet(b, 'idle', 0.5); }
+      if (b.t <= 0) {
+        G.ghHold = null; b.hideBar = false;
+        // (she walked up to him while he spoke: the fight begins with her clear and a beat to act)
+        const near = Math.abs(px - b.cx()) < GH.safe;
+        if (near) ghClear(b);
+        ghSet(b, 'idle', near ? GH.grace : 0.5);
+      }
       break;
     }
     // --------------------------------------------------------------- the buck
@@ -918,6 +990,9 @@ function ghStep(b, dt) {
           const fx = b.cx() + face * 60;
           for (let j = 0; j < 9; j++)
             addPart(fx, b.y + b.h - 2, -face * rnd(80, 240), rnd(-160, -40), rnd(0.35, 0.6), '#9a8e78', rnd(2, 3.4), 520);
+          // ...and the rock it tears up, generated (the juice's rock dust): the charge's own tell, at
+          // his feet, which the horn missile never wears
+          if (typeof bossVfx === 'function' && !G.artProbe) bossVfx('jfx_dust_rock', fx - face * 30, b.y + b.h, { h: 74, flip: face > 0 });
           sfx('step'); sfx('grind');
         }
       }
@@ -1039,6 +1114,8 @@ function ghStep(b, dt) {
           addPart(b.cx() + rnd(-80, 80), b.y + rnd(10, 60), rnd(-320, 320), rnd(-420, -140), rnd(0.6, 1.1),
             chance(0.5) ? GHC.mid : GHC.lo, rnd(4, 7), 900);
         burst(b.cx(), b.y + 40, 30, GHC.melt, 300, 0.7, 120, 4, true);
+        // ...and the blast throws her clear of him: the fight comes back with her out of his reach
+        ghClear(b);
       }
       // the bar fills while he stands up into it
       b.invHp = Math.max(1, Math.round(b.hpMax * clamp((k - 0.2) / 0.75, 0.005, 1)));
@@ -1046,7 +1123,8 @@ function ghStep(b, dt) {
       if (b.t <= 0) {
         b.hp = b.hpMax; b.invHp = 0; G.ghHold = null;
         b.dazeCD = 2; b.denied = 0; b.lastMove = null;
-        ghSet(b, 'idle', 0.6);
+        // THE GRACE: she has her controls back before he has his first blow
+        ghSet(b, 'idle', GH.grace);
       }
       break;
     }
@@ -1071,6 +1149,17 @@ function ghStep(b, dt) {
       break;
     }
     default: ghSet(b, 'idle', 0.4);
+  }
+  // ---- HE DOES NOT STAND IN A DOOR (GH.doorClear): standing — between blows, resting, hornless —
+  // with a ring's frame round him, he steps out of it toward her
+  if (b.giveBack) {
+    // (backing off her after a hand-off that a wall cut short: GH.safe)
+    if (b.giveBack.left > 0 && !b.dead && (want === 0 || GH_CINE[b.st] || GH_STANDS[b.st])) { want = b.giveBack.dir * 260; b.giveBack.left -= Math.abs(b.vx) * dt; }
+    else b.giveBack = null;
+  }
+  if (want === 0 && GH_STANDS[b.st]) {
+    const gx = ghDoorX(b);
+    if (gx != null) want = (Math.sign(px - gx) || -face) * GH.walk2;
   }
   // ---- the body: momentum, gravity, the floor --------------------------------
   if (want != null) {
@@ -1246,7 +1335,7 @@ function ghMissileHeading(m) {
   return m.ha == null ? -Math.PI / 2 : m.ha;
 }
 function ghMissilePts(m) {
-  const len = m.which === 'big' ? 62 : 32, r = m.which === 'big' ? 12 : 9, a = ghMissileHeading(m);
+  const len = (m.which === 'big' ? 62 : 32) * GH.mScale, r = (m.which === 'big' ? 12 : 9) * GH.mScale, a = ghMissileHeading(m);
   const hx = Math.cos(a), hy = Math.sin(a);
   return [0.5, 0.05, -0.4].map(d => ({ x: m.x + hx * len * d - r, y: m.y + hy * len * d - r, w: r * 2, h: r * 2 }));
 }
@@ -1459,16 +1548,21 @@ function ghHeadBonus(b) {
   if (G.save && G.save.flags && !G.save.flags.ghHeadTold) { G.save.flags.ghHeadTold = 1; G.toast(t('grv_head')); }
 }
 function ghContact(b) {
-  if (player.dead || GH_CINE[b.st] || b.st === 'dorm' || b.st === 'ghspeak2') return;
+  if (player.dead || b.st === 'dorm' || b.dead) return;
   const B = ghBoxes(b);
   const boxes = [B.front, B.rear, B.head];
   let over = null;
   for (const bx of boxes) if (aabb(bx, player)) { over = bx; break; }
   if (!over) return;
-  const moving = b.st === 'rush' || Math.abs(b.vx) > 150;
+  const cine = GH_CINE[b.st] || b.st === 'ghspeak2';
+  const moving = !cine && (b.st === 'rush' || Math.abs(b.vx) > 150);
   if (moving) {
     // one blow per charge: she is thrown clear, not pinned and hit again
-    if (player.iT > 0 || (b.st === 'rush' && b.rushHit)) return;
+    // (and a body that cannot hurt her this frame is still a body: only the charge itself runs
+    // OVER her — anything slower moves her out of it, 2026-12-03, the playtest: she was drawn inside
+    // him after a blow, her blink running while he skidded through her)
+    if (b.st === 'rush' && (player.iT > 0 || b.rushHit)) return;
+    if (player.iT > 0) { ghWall(b, B, over); return; }
     const c0 = player.cores, face = b.face || -1;
     player.hurt(DF().edmg, b.cx(), b.st === 'rush' ? 'horn.charge' : 'horn.trample');
     if (player.cores < c0) {
@@ -1477,7 +1571,11 @@ function ghContact(b) {
     }
     return;
   }
-  // standing still he is a wall: she is moved out of him, not hurt by him
+  // standing still he is a wall: she is moved out of him, not hurt by him (in a cinematic beat too:
+  // held where she stood, she was left inside his kneeling body)
+  ghWall(b, B, over);
+}
+function ghWall(b, B, over) {
   if (B.head === over) return;
   const pcx = player.x + player.w / 2;
   const L = Math.min(B.front.x, B.rear.x), R = Math.max(B.front.x + B.front.w, B.rear.x + B.rear.w);
@@ -1816,10 +1914,15 @@ function ghDrawShots(c, b) {
   for (const mm of b.missiles) {
     if (mm.ph === 'boom') continue;
     const a = ghMissileHeading(mm) + Math.PI / 2;
-    // the exhaust: red-white light behind the horn's base
+    // the exhaust: the Eye's generated ember jet behind the horn's base, along the way it came (its
+    // code-drawn glow stays only for a page that has not got the strip yet)
     if (mm.ph === 'fly') {
+      const hd = a - Math.PI / 2, L0 = (mm.which === 'big' ? 62 : 32) * GH.mScale;
+      const jet = typeof drawBossVfxLoop === 'function'
+        && drawBossVfxLoop(c, 'agent_bolt', mm.t || 0, mm.x - Math.cos(hd) * L0 * 0.5, mm.y - Math.sin(hd) * L0 * 0.5, mm.which === 'big' ? 46 : 32, false, hd, 1);
       c.save(); c.globalCompositeOperation = 'lighter';
       const bx = mm.x - Math.cos(a - Math.PI / 2) * 6, by = mm.y - Math.sin(a - Math.PI / 2) * 6;
+      if (!jet) {
       const g = c.createRadialGradient(bx, by, 0.5, bx, by, 24);
       g.addColorStop(0, '#fff2ea'); g.addColorStop(0.3, '#ff4a2a'); g.addColorStop(1, 'rgba(255,60,30,0)');
       c.fillStyle = g; c.beginPath(); c.arc(bx, by, 24, 0, 6.2832); c.fill();
@@ -1828,6 +1931,7 @@ function ghDrawShots(c, b) {
       const sp = Math.hypot(mm.vx, mm.vy) || 1;
       c.strokeStyle = 'rgba(255,90,60,0.55)'; c.lineWidth = 5; c.lineCap = 'round';
       c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - mm.vx / sp * 46, by - mm.vy / sp * 46); c.stroke();
+      }
       if (mm.lockFx > 0) {
         c.globalAlpha = mm.lockFx / 0.25; c.strokeStyle = '#8ff6ff'; c.lineWidth = 2.5;
         c.beginPath(); c.arc(mm.x, mm.y, 22 - mm.lockFx * 30, 0, 6.2832); c.stroke();
@@ -1838,7 +1942,7 @@ function ghDrawShots(c, b) {
     const part = mm.which === 'big' ? 'horn_big' : 'horn_small';
     const len = mm.which === 'big' ? 62 : 32;
     c.save();
-    c.translate(mm.x, mm.y); c.rotate(a);
+    c.translate(mm.x, mm.y); c.rotate(a); c.scale(GH.mScale, GH.mScale);
     ghPart(c, part, 0, len * 0.45, 0, mm.ph === 'ret' && (G.ghHold || b.dead) ? { far: true } : {}, p2);
     c.restore();
   }

@@ -748,7 +748,9 @@ function updateCam(px, py, rw, rh, dt) {
   let wantZoom = baseZoom;
   const p = typeof player !== 'undefined' && player && !player.dead ? player : null;
   // (the first meeting's lion, once he has turned to go, no longer holds the frame: it goes back to her)
-  const boss = typeof G !== 'undefined' && G.boss && !G.boss.dead && !['dorm','intro'].includes(G.boss.st)
+  // (its WAKE is framed as its fight is — 2026-12-03, the playtest: NULLFANG rose and roared off the edge
+  // of her close exploration frame, ~450 px from her, and the fight frame only came after it)
+  const boss = typeof G !== 'undefined' && G.boss && !G.boss.dead && G.boss.st !== 'dorm'
     && !(G.meet && G.boss.meet && G.meet.ph === 'leave') ? G.boss : null;
   // A close exploration camera must not crop the tell of a much larger foe.
   // Fit both bodies during real encounters, and settle back after the fight.

@@ -599,6 +599,10 @@ const JUMP_CUT = 280;      // a released button still leaves a usable hop
 // terrain". What it can walk up, it can walk down. Two tiles is still a drop.)
 const STEP_DOWN = 34;
 const PLAYER_STEP_UP = 24;
+// her i-frame blink: the dimmed frames' alpha (js/game.js, the world pass). Never so low she is lost in what she stands in front of
+const PLAYER_BLINK_A = 0.7;
+// a guardian's wake hands her the fight with this many seconds before its body strikes (Boss.update)
+const BOSS_HAND_GRACE = 0.6;
 const ENEMY_STEP_UP = TILE + 2;
 // The obstruction's top in this column, if the body can climb onto it: returns
 // the new feet Y, or null. Solid tiles only — never '=' — and it must be able
@@ -13709,7 +13713,10 @@ class Boss {
           burst(this.cx(), this.y + this.h, 18, '#c8925c', 220, 0.5, 400, 3);
         }
       }
-      if (this.t <= 0) { this.st = 'idle'; this.t = 0.8; this.vy = 0; }
+      // THE HAND-OFF (2026-12-03, the playtest: the fight began with her inside the lion and his body
+      // struck before she could act): the waking body is a wall to her (js/solid.js), and for the first
+      // beat of the fight its body does not strike — she is eased out of it instead
+      if (this.t <= 0) { this.st = 'idle'; this.t = 0.8; this.vy = 0; this.handT = BOSS_HAND_GRACE; }
       return;
     }
     // ---- THE FORK ---------------------------------------------------------
@@ -15659,7 +15666,8 @@ class Boss {
       this.x = this.spawnX; this.y = this.spawnY; this.vx = 0; this.vy = 0;
       burst(this.cx(), this.cy(), 14, '#ffffff', 200, 0.5, 0, 3, true);
     }
-    if (!player.dead && aabb(this, player) && this.st !== 'intro'
+    if ((this.handT || 0) > 0) this.handT -= dt;
+    if (!player.dead && aabb(this, player) && this.st !== 'intro' && !((this.handT || 0) > 0)
       && this.st !== 'lsvanish' && this.st !== 'arcstorm' && !(typeof nfHidden === 'function' && nfHidden(this)) && !(this.kind === 'glitch' && this.st === 'lurkpounce')
       && !(this.kind === 'alpha' && typeof ALPHA_SOFT !== 'undefined' && ALPHA_SOFT[this.st])
       && !(this.kind === 'chime' && this.st === 'tollrest')) player.hurt(DF().edmg, this.cx(), this.kind + '.body');   // (named: the gauntlet counted 5 of 15 lost cores as '?')
@@ -16118,7 +16126,10 @@ class Boss {
     // not. Nothing in the game ever sets it.)
     // (and a STAGED body — the first meeting, the break — warns of no blow: its roar and its
     // crouch to leave carry no wash; owner's ledger, no light round a body)
-    if (!this.dead && !G.artProbe && this.kind !== 'mirejaw' && !this.meet && this.st && TELL_ST.test(this.st)) {   // (MIREJAW tells with the water itself: no light round a body)
+    // (and the Wolf King's CALL is no blow's wind-up: the howl that summons the pack is told by his head
+    // going back and the breath drawn in, and wears no light — 2026-12-03, the playtest's pink column)
+    if (!this.dead && !G.artProbe && this.kind !== 'mirejaw' && !this.meet && this.st && TELL_ST.test(this.st)
+        && !(this.kind === 'alpha' && this.st === 'broodcall')) {   // (MIREJAW tells with the water itself: no light round a body)
       // ramp over the wind-up's own length, so the bloom grows as the blow
       // approaches instead of switching on
       const dur = Math.max(0.18, this._tellDur || this.t || 0.4);
@@ -16138,7 +16149,12 @@ class Boss {
       // tongues of light (fxgl.js drawChakra), as tall as the body is and a
       // floor for the small ones, growing with the wind-up
       // (the Alpha's burns in its own colours, as its howl does)
-      if (typeof drawChakra === 'function')
+      // GRAVEHORN's wind-ups each burn in their own place (js/gravehorn.js ghTellWash): the horn
+      // missile from the head he rears, the charge trailing off his back as if he already ran
+      const gw = this.kind === 'horn' && typeof ghTellWash === 'function' ? ghTellWash(this) : null;
+      if (typeof drawChakra === 'function' && gw)
+        drawChakra(c, gw.x, gw.y, gw.w, gw.h, Math.min(1.2, 0.5 + e * 0.85), [255, 176, 64], this.anim || 0, gw.vx);
+      else if (typeof drawChakra === 'function')
         drawChakra(c, bx, this.y + this.h, Math.max(this.w, R * 0.6), Math.max(this.h, R * 0.55), this.kind === 'alpha' ? 0.35 + e * 0.75 : Math.min(1.2, 0.5 + e * 0.85),
           this.kind === 'alpha' ? [255, 95, 138] : [255, 176, 64], this.anim || 0, this.vx || 0);
       // and the floor under it takes the light — the one place a wind-up is
@@ -16146,7 +16162,7 @@ class Boss {
       // THE FLOOR, not an ellipse at the foot line (owner, 2026-11-14: "looks
       // fake and not blended with terrain"): the amber follows the ground that
       // is actually under the body (js/fxgl.js tellFloorLight).
-      if (typeof tellFloorLight === 'function')
+      if (typeof tellFloorLight === 'function' && !(gw && gw.noFloor))
         tellFloorLight(c, bx, this.y + this.h - 2, this.w * (0.6 + e * 0.5) + 14, e);
       c.restore();
     } // The simulation owns the ramp; outline/extra draws cannot reset it.

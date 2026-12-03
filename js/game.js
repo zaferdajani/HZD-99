@@ -17252,7 +17252,10 @@ function drawWorldFrame() {
     // balanced by construction — draw() is hundreds of lines with its own
     // nested transforms, and an alpha set inside it has no single safe place
     // to be put back.
-    if (player.iT > 0 && Math.floor(player.iT * 18) % 2 === 0) c.globalAlpha = 0.4;
+    // ...and 0.4 was still too far (2026-12-03, the playtest): struck in NULLFANG's leaves or in the
+    // lion's own body, her dimmed frames let the metal leaves show through and she was lost in them.
+    // 0.7 still blinks; she never fades into what she stands in front of (tests/boss-handoff.cjs)
+    if (player.iT > 0 && Math.floor(player.iT * 18) % 2 === 0) c.globalAlpha = PLAYER_BLINK_A;
     c.translate(-Math.round(camSX()), -Math.round(camSY()));
     // (in MIREJAW's jaws she is drawn by him, under his teeth: js/mirejaw.js mjHoldsHer)
     if(!(typeof drawRatchetReleaseHero==='function'&&drawRatchetReleaseHero(c))&&!(typeof mjHoldsHer==='function'&&mjHoldsHer()))player.draw(c);
