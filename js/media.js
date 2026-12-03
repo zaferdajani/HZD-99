@@ -684,6 +684,26 @@ const MEDIA_SRC = {
     eagleParts: 'assets/characters/eagle_parts.webp',
     // the frost boss: GLACIERE, corrupted unicorn — figures, parts and fx
     glaciereParts: 'assets/characters/glaciere_parts.webp',
+    // GLACIERE'S BODY: ChatGPT's sheets cut into one strip per move (tools/glaciere-cut.py, measured in js/glaciere-art.js)
+    glcStrip_idle: 'assets/characters/glaciere/glc_idle.webp',
+    glcStrip_walk: 'assets/characters/glaciere/glc_walk.webp',
+    glcStrip_run: 'assets/characters/glaciere/glc_run.webp',
+    glcStrip_air: 'assets/characters/glaciere/glc_air.webp',
+    glcStrip_awake: 'assets/characters/glaciere/glc_awake.webp',
+    glcStrip_atk1: 'assets/characters/glaciere/glc_atk1.webp',
+    glcStrip_atk2: 'assets/characters/glaciere/glc_atk2.webp',
+    glcStrip_atk3: 'assets/characters/glaciere/glc_atk3.webp',
+    glcStrip_atk4: 'assets/characters/glaciere/glc_atk4.webp',
+    glcStrip_special1: 'assets/characters/glaciere/glc_special1.webp',
+    glcStrip_special2: 'assets/characters/glaciere/glc_special2.webp',
+    glcStrip_hurt: 'assets/characters/glaciere/glc_hurt.webp',
+    glcStrip_stagger: 'assets/characters/glaciere/glc_stagger.webp',
+    glcStrip_orbs: 'assets/characters/glaciere/glc_orbs.webp',
+    glcStrip_datacorrupt: 'assets/characters/glaciere/glc_datacorrupt.webp',
+    glcStrip_thunderbolt: 'assets/characters/glaciere/glc_thunderbolt.webp',
+    glcStrip_collapse: 'assets/characters/glaciere/glc_collapse.webp',
+    glcStrip_purify: 'assets/characters/glaciere/glc_purify.webp',
+    glcStrip_brace: 'assets/characters/glaciere/glc_brace.webp',
     // the forge boss: FURNACE CHOIR, corrupted mecha dragon — poses, parts,
     // the glow core and the lava ring
     dragonParts: 'assets/characters/dragon_parts.webp',
@@ -713,6 +733,12 @@ const MEDIA_SRC = {
     bugDragonfly: 'assets/fx/insects/dragonfly.webp',
     bugMoth: 'assets/fx/insects/moth.webp',
     // the bosses' attacks, generated and drawn as light (js/bossvfx.js, tools/vfxstrip.py)
+    // GLACIERE'S SNOWSTORM: the Frozen Archives' own generated snow and gust (tools/glaciere-storm-fx.py)
+    bvfx_glc_storm_snow: 'assets/fx/boss/glc_storm_snow.webp',
+    bvfx_glc_storm_gust: 'assets/fx/boss/glc_storm_gust.webp',
+    bvfx_glc_thunder_charge: 'assets/fx/boss/glc_thunder_charge.webp',
+    bvfx_glc_thunder_bolt: 'assets/fx/boss/glc_thunder_bolt.webp',
+    bvfx_glc_thunder_ice: 'assets/fx/boss/glc_thunder_ice.webp',
     bvfx_agent_bolt: 'assets/fx/boss/agent_bolt.webp',
     bvfx_agent_burst: 'assets/fx/boss/agent_burst.webp',
     bvfx_agent_pillar: 'assets/fx/boss/agent_pillar.webp',
@@ -824,6 +850,19 @@ const MEDIA_SRC = {
     hz_winsting: 'assets/sfx/hz_winsting.ogg',
   },
   audio: {
+    // her hooves on the ice and the snowstorm: edits of the archived CC0 foley (tools/glaciere-storm-fx.py)
+    glc_push: 'assets/sfx/glaciere/glc_push.ogg',
+    glc_land0: 'assets/sfx/glaciere/glc_land0.ogg',
+    glc_land1: 'assets/sfx/glaciere/glc_land1.ogg',
+    glc_hoof0: 'assets/sfx/glaciere/glc_hoof0.ogg',
+    glc_hoof1: 'assets/sfx/glaciere/glc_hoof1.ogg',
+    glc_storm_tell: 'assets/sfx/glaciere/glc_storm_tell.ogg',
+    glc_storm_gust0: 'assets/sfx/glaciere/glc_storm_gust0.ogg',
+    glc_storm_gust1: 'assets/sfx/glaciere/glc_storm_gust1.ogg',
+    glc_thunder_tell: 'assets/sfx/glaciere/thunder_tell.ogg',
+    glc_thunder_snap: 'assets/sfx/glaciere/thunder_snap.ogg',
+    glc_thunder_crack0: 'assets/sfx/glaciere/thunder_crack0.ogg',
+    glc_thunder_crack1: 'assets/sfx/glaciere/thunder_crack1.ogg',
     // THE ALPHA'S OWN VOICE (owner, 2026-11-20: "It sounds like I'm listening
     // to piano or electric ... instead of an actual animalistic, wolf-like
     // howlings"). The howl and the far howl are real wolves — public-domain

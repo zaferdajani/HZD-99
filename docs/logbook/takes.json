@@ -1528,6 +1528,12 @@
    "file": "assets/source/logbook/glaciere/sheet_idle_0.webp",
    "hf": "fb5bb761-2703-4a27-a766-956b903a2a32",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.idle_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_idle_1.webp",
+   "hf": "gpt:glaciere.sheet.idle__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.idle_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.walk": [
@@ -1535,6 +1541,12 @@
    "file": "assets/source/logbook/glaciere/sheet_walk_0.webp",
    "hf": "ef0209c2-0d9e-4344-a8e4-0b08a4b4faf9",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.walk_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_walk_1.webp",
+   "hf": "gpt:glaciere.sheet.walk__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.walk_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.run": [
@@ -1542,6 +1554,12 @@
    "file": "assets/source/logbook/glaciere/sheet_run_0.webp",
    "hf": "7b54c594-2a84-42ca-af88-2b43bf6db9e8",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.run_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_run_1.webp",
+   "hf": "gpt:glaciere.sheet.run__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.run_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.air": [
@@ -1549,6 +1567,12 @@
    "file": "assets/source/logbook/glaciere/sheet_air_0.webp",
    "hf": "14ab37d2-374d-4908-9021-3a10a874e128",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.air_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_air_1.webp",
+   "hf": "gpt:glaciere.sheet.air__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.air_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.awake": [
@@ -1556,6 +1580,12 @@
    "file": "assets/source/logbook/glaciere/sheet_awake_0.webp",
    "hf": "09573cdb-983b-4a3a-b929-78de2a4697ea",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.awake_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_awake_1.webp",
+   "hf": "gpt:glaciere.sheet.awake__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.awake_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.atk1": [
@@ -1563,6 +1593,12 @@
    "file": "assets/source/logbook/glaciere/sheet_atk1_0.webp",
    "hf": "f2439742-9540-4cd3-afdc-037483c81f45",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.atk1_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_atk1_1.webp",
+   "hf": "gpt:glaciere.sheet.atk1__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.atk1_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.atk2": [
@@ -1570,6 +1606,12 @@
    "file": "assets/source/logbook/glaciere/sheet_atk2_0.webp",
    "hf": "1a85b692-5a46-433f-a4cd-90bb548a5c2d",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.atk2_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_atk2_1.webp",
+   "hf": "gpt:glaciere.sheet.atk2__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.atk2_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "nullfang.sheet.air": [
@@ -1584,6 +1626,12 @@
    "file": "assets/source/logbook/glaciere/sheet_atk3_0.webp",
    "hf": "f23d5bc3-062c-4573-b605-0b3bef848f23",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.atk3_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_atk3_1.webp",
+   "hf": "gpt:glaciere.sheet.atk3__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.atk3_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.atk4": [
@@ -1596,6 +1644,12 @@
    "file": "assets/source/logbook/glaciere/sheet_atk4_1.webp",
    "hf": "47f3cd14-a1c0-46ab-9e16-016bf4e86b11",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.atk4_1.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_atk4_2.webp",
+   "hf": "gpt:glaciere.sheet.atk4__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.atk4_2.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.special1": [
@@ -1603,6 +1657,12 @@
    "file": "assets/source/logbook/glaciere/sheet_special1_0.webp",
    "hf": "afcc827a-240a-4720-81db-88bf79cb4ca9",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.special1_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_special1_1.webp",
+   "hf": "gpt:glaciere.sheet.special1__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.special1_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.special2": [
@@ -1610,6 +1670,12 @@
    "file": "assets/source/logbook/glaciere/sheet_special2_0.webp",
    "hf": "ecdb2425-4803-45f5-a49c-078c36ea6eee",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.special2_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_special2_1.webp",
+   "hf": "gpt:glaciere.sheet.special2__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.special2_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.hide": [
@@ -1617,6 +1683,12 @@
    "file": "assets/source/logbook/glaciere/sheet_hide_0.webp",
    "hf": "b6afa5f4-5b39-40b2-8ea5-2f2c076d88e4",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.hide_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_hide_1.webp",
+   "hf": "gpt:glaciere.sheet.hide__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.hide_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.hurt": [
@@ -1624,6 +1696,12 @@
    "file": "assets/source/logbook/glaciere/sheet_hurt_0.webp",
    "hf": "6babccb0-08d1-4294-818b-f2724f5e2580",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.hurt_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_hurt_1.webp",
+   "hf": "gpt:glaciere.sheet.hurt__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.hurt_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "glaciere.sheet.end": [
@@ -1631,6 +1709,12 @@
    "file": "assets/source/logbook/glaciere/sheet_end_0.webp",
    "hf": "7627e20e-f3c3-4177-a649-57b8ebd96926",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake3/lb/glaciere.sheet.end_0.jpg"
+  },
+  {
+   "file": "assets/source/logbook/glaciere/sheet_end_1.webp",
+   "hf": "gpt:glaciere.sheet.end__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.end_1.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)"
   }
  ],
  "prism.sheet.idle": [
@@ -8795,6 +8879,123 @@
    "file": "assets/source/logbook/wake/prop_door_out_0.webp",
    "hf": "gpt:wake.prop.door_out__A.png",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/wake.prop.door_out_0.jpg"
+  }
+ ],
+ "glaciere.sheet.airgallop": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_airgallop_0.webp",
+   "hf": "gpt:glaciere.sheet.airgallop__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.airgallop_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); reference only (pre-revision flight study)"
+  }
+ ],
+ "glaciere.sheet.airlance": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_airlance_0.webp",
+   "hf": "gpt:glaciere.sheet.airlance__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.airlance_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); reference only (mid-jump pose)"
+  }
+ ],
+ "glaciere.sheet.airshard": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_airshard_0.webp",
+   "hf": "gpt:glaciere.sheet.airshard__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.airshard_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); reference only (mid-jump pose)"
+  }
+ ],
+ "glaciere.sheet.bank": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_bank_0.webp",
+   "hf": "gpt:glaciere.sheet.bank__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.bank_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); reference only (pre-revision flight study)"
+  }
+ ],
+ "glaciere.sheet.brace": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_brace_0.webp",
+   "hf": "gpt:glaciere.sheet.brace__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.brace_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); runtime: armour brace and opening"
+  }
+ ],
+ "glaciere.sheet.collapse": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_collapse_0.webp",
+   "hf": "gpt:glaciere.sheet.collapse__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.collapse_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); runtime: defeat collapse"
+  }
+ ],
+ "glaciere.sheet.datacorrupt": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_datacorrupt_0.webp",
+   "hf": "gpt:glaciere.sheet.datacorrupt__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.datacorrupt_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); runtime: data corruption rite"
+  }
+ ],
+ "glaciere.sheet.hover": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_hover_0.webp",
+   "hf": "gpt:glaciere.sheet.hover__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.hover_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); reference only (pre-revision flight study)"
+  }
+ ],
+ "glaciere.sheet.orbs": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_orbs_0.webp",
+   "hf": "gpt:glaciere.sheet.orbs__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.orbs_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); runtime: void orbs cast"
+  }
+ ],
+ "glaciere.sheet.purify": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_purify_0.webp",
+   "hf": "gpt:glaciere.sheet.purify__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.purify_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); runtime: purified rise"
+  }
+ ],
+ "glaciere.sheet.recover": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_recover_0.webp",
+   "hf": "gpt:glaciere.sheet.recover__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.recover_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); reference only (airborne recovery study)"
+  }
+ ],
+ "glaciere.sheet.stagger": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_stagger_0.webp",
+   "hf": "gpt:glaciere.sheet.stagger__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.stagger_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); runtime: half-health stagger"
+  }
+ ],
+ "glaciere.sheet.thunderbolt": [
+  {
+   "file": "assets/source/logbook/glaciere/sheet_thunderbolt_0.webp",
+   "hf": "gpt:glaciere.sheet.thunderbolt__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/lbs/lb/glaciere.sheet.thunderbolt_0.jpg",
+   "by": "ChatGPT (handoff 2026-12-03, assets/source/logbook/glaciere/handoff_2026-12-03)",
+   "supplement": "NOT a block of the intake registry: ChatGPT supplement (S-row of ART_INDEX.csv); runtime: thunderbolt cast (pose reference, hind hooves planted)"
   }
  ]
 }

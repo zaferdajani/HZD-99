@@ -1,6 +1,6 @@
 > **Current authority (2026-09-11):** Read `docs/DEVELOPMENT_AUTHORITY.md` first.
 > This HZD-99 Project thread is the sole development/publishing authority.
-> Conflicting historical session, branching or autonomous-deployment directions are superseded.
+> Conflicting older directions are superseded.
 
 # CLAWBYTE / NOSTOS — working notes
 
@@ -10,11 +10,11 @@
 
 No session remembers the one before. This list is the memory: what he has
 ALREADY corrected, in his words, and how often.
-**Read it first; check your work against every line before calling it done.**
+**Read it first; check your work against every line.**
 
 | said | the rule | his words | held by |
 |---|---|---|---|
-| 25× | **Motion looks like the real animal or machine** — never a slideshow, a tic, a flip or a slide; a new species gets art for every move first | "rotating as a simple paper leaf" · "you just made it like closing shut its mouth" · "I should freeze instead of glitching" · "roam around without... self-awareness" · "instead of becoming on it" · "The motions are bad" · "the full length of the tail should reach in front of it" · "It is a curve, continuous curve" · "jumping backward instead of an actual retreat jump" · "next to its working station and working" · "repeated loops without any purpose" | `frames` `enemygait` `turn-roar` `agent-rig` `glimpse` `pet-motion` `fight-seal` `tallyman` `hero-still` `purify-stage` `nf-phase2` `mirejaw` `species-moveset` `nf-ambush` `filmflow` `wolf-mind` `roar-hold` `venomspire-motion` `venomspire-art` `meet` `slump` · skill `creature-motion-combat` |
+| 26× | **Motion looks like the real animal or machine** — never a slideshow, a tic, a flip or a slide; a new species gets art for every move first | "rotating as a simple paper leaf" · "you just made it like closing shut its mouth" · "I should freeze instead of glitching" · "roam around without... self-awareness" · "instead of becoming on it" · "The motions are bad" · "the full length of the tail should reach in front of it" · "It is a curve, continuous curve" · "jumping backward instead of an actual retreat jump" · "next to its working station and working" · "repeated loops without any purpose" · "flying like a floating leaflet" · "It floated without any motions" | `frames` `enemygait` `turn-roar` `agent-rig` `glimpse` `pet-motion` `fight-seal` `tallyman` `hero-still` `purify-stage` `nf-phase2` `mirejaw` `species-moveset` `nf-ambush` `filmflow` `wolf-mind` `roar-hold` `venomspire-motion` `venomspire-art` `meet` `slump` `glaciere-perch` · skill `creature-motion-combat` |
 | 16× | **A character looks like itself at its own size, assembled as its plate, holds only what it has and wears what it has on: the crystal sword from its plates** | "more like a ninja, not like my hero" · "holding my sword when i dont have it yet" · "a very big, oversized lion instead of its actual size" · "the same size as the wolf I am summoning" · "wrong versions of the sword" · "This is a wrong art" · "hero should change look according to gear" · "failing at actually putting them together in a natural way" · "should actually replace the parts it is covering" · "Widow looks like an ant" · "changes its size from big to small" | `fired-art` `artbible` `panels` `panel-continuity` `glimpse` `nf-break` `purify-stage` `weapon-canon` `gear-look` `venomspire-art` `gear-worn` `spider-cave` `tinker` |
 | 15× | **A boss is beaten by fighting it: no one move repeated, no place to hide, never easy, never long, built on its signature move and its weak point; its arena framed 15% in from whole, sliding sideways only** — sweep every boss with the bot that does it | "a easy hack" · "I can just simply hide where the crystal is" · "he was super easy to beat" · "a place where the lion goes inside and hide" · "the sword is weak" · "should not move with me" · "decrease zoom in with 15%" | `boss-skill` `gravehorn` `gravehorn-ground` `alpha-run` `fight-seal` `tallyman` `nf-dash` `nf-phase2` `mirejaw` `boss-ladder` `nf-ambush` `boss-cam` `hit-count` `alpha-reach` `fair-hits` |
 | 12× | **Terrain is shaped ground she stands on, in every kingdom** — never squares, straight lines or decoration; a deck only where it is the way up, and solid; its grass painted, edgeless, bending under what walks in it | "No 90-degree elevation or walls in all game" · "instead of these green lines" · "squares stuck together" · "patches of square-shaped grasses stuck together" · "segments and fragments" · "missing the bottom segment" · "sharp edges and straight lines for the ground" | `kingdom-ground` `seam` `ring-pads` `fired-art` `grass` `palm-ledges` `ground-seamless` `palm-trunk` `arena-ground` `archives-climb` · skill `terrain-doors` |
@@ -37,7 +37,7 @@ ALREADY corrected, in his words, and how often.
 
 **When he corrects something:**
 
-1. **Fix what he pointed at.**
+1. **Fix what he named.**
 2. **Sweep.** Fix every other place breaking the rule in the same change;
    never ask what a line above decides.
 3. **Put it in this table**, in his words: a new row, or a repeat's count
