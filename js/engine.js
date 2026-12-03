@@ -430,6 +430,7 @@ function installLifecycle() {
       if (document.hidden) suspendInput();
       else inputSuspended = !document.hasFocus();
     });
+    installTouchWakes();
     return;
   }
   LIFE = new MobilePlatform.Lifecycle({
@@ -451,6 +452,22 @@ function installLifecycle() {
       }
     },
   });
+  installTouchWakes();
+}
+// A TOUCH IS PROOF THE PAGE IS IN FRONT (owner, 2026-12-03: "Screen non responsive", iPhone
+// Safari, the title up and every tap ignored). Lifecycle starts INACTIVE when the page loads
+// without focus (document.hasFocus() false: opened from the tab bar, the address bar still
+// holding focus) and only a window 'focus' event clears it. iPhone Safari does not send one
+// for a tap on the page, so input stayed suspended for ever. So any finger, click or key
+// while the page is visible wakes it first, in the capture phase, before the game reads it.
+function installTouchWakes() {
+  const wake = () => {
+    if (document.hidden) return;
+    if (LIFE && LIFE.set) { LIFE.set('bg', false); LIFE.set('inactive', false); }
+    inputSuspended = false;
+  };
+  for (const ev of ['touchstart', 'pointerdown', 'mousedown', 'keydown'])
+    addEventListener(ev, wake, { capture: true, passive: true });
 }
 // THE ANDROID BACK BUTTON. In an app it is a real button on the device, and
 // its default behaviour is to close the app — which, mid-boss, is not a back

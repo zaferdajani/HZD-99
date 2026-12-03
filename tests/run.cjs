@@ -133,6 +133,7 @@ const SUITE = [
   ['ground-fx', 'what runs along the floor runs on it: the agent\'s fire waves and ember ring, the Wolf King\'s rends and NULLFANG\'s shocks ride the surface over a rolling meadow, and every generated floor strip is drawn lying along the curve', { timeout: 300000 }],
   ['foe-bar', 'every boss and every agent fight draws the health bar with its foe\'s name, its lit length its share, and a blow shortens it', { timeout: 420000 }],
   ['hit-count', 'a chapter-one guardian falls to fewer blows (the owner asked for a stronger sword, 2026-11-27) and never to a handful: the rhino, CHIME, the agent, the Wolf King and NULLFANG each within its band, measured with the ladder\'s skilled bots', { timeout: 1800000 }],
+  ['touch-wake', 'on a phone, both builds: a page opened without focus, or that lost it to the address bar, still answers the first tap; a hidden page stays suspended'],
   ['rotate', 'on a phone, both builds: opened upright it asks to be turned, turned it brings the game up and a tap reaches it, upright and round again it follows every time, and opened in landscape it never asks'],
   ['archive-clean', 'only the art he agreed on and the game uses is kept: nothing refused, superseded, trial, draft, before or review under assets/, and no comic page the game never shows', {noBrowser:true}],
   ['weapon-canon', 'every image of her weapon is made from the crystal sword plates: each weapon-tier art key is registered as canon (with its crystal reference and job) or in a queue that only shrinks', {noBrowser:true}],

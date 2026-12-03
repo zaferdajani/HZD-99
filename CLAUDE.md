@@ -24,9 +24,9 @@ ALREADY corrected, in his words, and how often.
 | 8× | **A door is an object that leads somewhere new; in a floor, a hole in broken ground; one ring to a frame, nothing in it** | "neon doors?" · "pods... superimposed on doors" · "a hole in the ground" · "The city gate now is gone" | `ring-gate` `city-gate` `ring-pads` `ring-wake` `pod-door` `purify-stage` `sewer` |
 | 6× | **A body stands ON the ground** — never in it, never over it; what it casts there follows the ground | "came out of door glitched and trapped sub terrrain" · "The freed lion now is under the terrain" · "four of its limbs is almost on the air" · "Why floating" · "a straight red line underneath it" | `ring-pads` `gravehorn-ground` `stand-ground` `palm-ledges` `ground-fx` |
 | 5× | **No light, rim, halo, outline or ring round any body; no comic devices over the fight** (white-out, action lines) | "Why still framed with light ?!!!" · "remove the ring" · "more like a comic effect than an actual game effect" | `contrast` `fired-art` `no-rim-baked` `pet-motion` `purify-stage` `no-body-light` `no-comic-fx` |
+| 5× | **Taps answer; turning the phone brings the game up, plays smooth (low by default), every ✕ closes, a key moves one cell** — on a phone, upright first | "User stuck on rotate with nothing" · "Standard resolution should be low" · "Can't close" · "takes me to the end of the table" · "Screen non responsive" | `rotate` `qual-default` `menu-close` `neural-tree` `touch-wake` |
 | 4× | **Do not waste the player's time** — and no comic where a film already tells it | "don't waste the player's time" · "When there is a video no need for comic" · "one shot instead of multiple steps" · "go back inside... for no reason" | `campaign-ch1` `panels` `opening-order` `tutor` |
 | 4× | **An enemy is big enough, visibly alive or down, and comes for her once it sees her** (never through rock); her own wolf follows her and bites for real | "This enemy is so small" · "its standing still !!!" · "I don't want this small hero" · "once they see me, they come to me" · "The wolf is super weak" | `cheetah-hunt` `fired-art` `enemy-sight` `pack-bite` `pack-follow` |
-| 4× | **Turning the phone brings the game up, plays smooth (low by default), every ✕ closes, a key moves one cell** — on a phone, upright first | "User stuck on rotate with nothing" · "Standard resolution should be low" · "Can't close" · "takes me to the end of the table" | `rotate` `qual-default` `menu-close` `neural-tree` |
 | 3× | **Few words to read — and a picture or film only at the key moments, never one per line** | "minimize all the text that we see" · "When I say pics I meant generated comics" · "Certain key moments require videos or images" | `text-budget` `campaign-ch1` |
 | 3× | **Do the whole job, and show it as it is: motion as a clip, never a sheet of stills; never recite what is left** | "You are not a kid that I need to keep monitoring." · "a series of duplicate images?" | no harness — check your report |
 | 3× | **A kingdom is played, not walked through** — two mini-bosses that each give a piece and speak of its agent, its agent right before its sage; the six sages stay | "There is no game in the second kingdom" · "we do not change sages, but we add other bosses" · "It should be right before Nilfang" | `ch2-road` `story-order` `mirejaw` `boss-ladder` |
@@ -53,20 +53,20 @@ He asks: **"Be honest."** · "I'm looking for your honest description."
 
 - **Plain and true, even unflattering.** Do not sell.
 - **Answer first, short.** No agent-speak or defence.
-- **He plays it; you cannot.** His report outranks a harness.
+- **He plays it; you cannot.** His report outranks a test.
 - **The work grows** here, in skills and tests. Public repo: nothing personal.
 
 ## How to work here
 
 - **Finish the whole task**: build, test, ship, verify live.
-  Never claim it unverified, cut scope silently or weaken a test.
+  Never claim it unverified, cut scope or weaken a test.
 - **Report what shipped**; he decides: `docs/ART_QUEUE.md`.
 - **One branch**: `claude/clawbyte-repo-migration-byhyl8`. Fetch first.
   Verify, push, mirror to `main` and `odyssey`.
-  Never force-push, branch or reset others' work.
+  Never force-push or reset others' work.
   Built pages: rebuild, not hand-merge.
 - **Live:** https://zaferdajani.github.io/HZD-99/ (the only URL).
-- **Story**: `docs/STORY_CANON.md` wins. **Studio**: VibeSolutions (`STUDIO`).
+- **Story**: `docs/STORY_CANON.md` wins. Studio: VibeSolutions.
 - **RULE ZERO**: author full quality; tools derive cheaper tiers.
 - **RULE ONE**: web, phone, app, desktop are ONE build. After
   assets, pages or input change: `node build.cjs && npm run app:pack`.
@@ -93,11 +93,11 @@ What bites:
 
 | before you | read |
 |---|---|
-| change a room or door | skill `terrain-doors` |
-| edit or find code | skill `engine-map` |
+| change a room, door | skill `terrain-doors` |
+| find code | skill `engine-map` |
 | ship an asset | skill `platform-delivery`, `docs/DELIVERY.md` |
 | make art | skills `art-bible`, `art-prompts`; `ART_BIBLE.md` |
-| give a body a move | skill `rig-animation` |
+| make a move | skill `rig-animation` |
 | build a fight | skills `combat-design`, `boss-*` |
 | his orders | `docs/OWNER_ORDERS.md` |
 | branch history | `docs/SESSION_FLEET.md` |
