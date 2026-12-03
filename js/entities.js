@@ -153,7 +153,7 @@ function foeHitSound(e, big) {
   // (each guardian rings in its own metal: audio.js HIT_BANK; each body its own recording: js/juice.js wraps this)
   if (big) return e && e.kind ? 'bosshit_' + e.kind : 'bosshit';
   if (!e) return 'hit';
-  if (typeof isCheetah === 'function' && isCheetah(e)) return 'hit_cat';
+  if (typeof isCheetah === 'function' && isCheetah(e)) return typeof kbVoice === 'function' ? kbVoice(e, 'hit_cat', 'hit_wolf') : 'hit_cat';
   if (typeof isWolf === 'function' && isWolf(e)) return 'hit_wolf';
   switch (e.kind) {
     case 'bat': case 'flier': return 'hit_wing';
@@ -9504,7 +9504,7 @@ class Enemy {
             // sound"). 'jump' is the sound of HER legs. A beast leaves the
             // ground with its throat: the pack's lunge for a wolf, the cat's
             // own for a cat; a machine that is neither keeps a plain servo kick.
-            sfx(typeof isCheetah === 'function' && isCheetah(this) ? 'cat_leap'
+            sfx(typeof isCheetah === 'function' && isCheetah(this) ? (typeof kbVoice === 'function' ? kbVoice(this, 'cat_leap', 'wolf_lunge') : 'cat_leap')
               : typeof isWolf === 'function' && isWolf(this) ? 'wolf_lunge' : 'hop');
           } else if (this.markX != null && !this.wasAir) {
             // A MARK IS A PROMISE ABOUT A JUMP. If the crouch finished and the
@@ -9973,7 +9973,7 @@ class Enemy {
     const cx = this.x + this.w / 2, cy = this.y + this.h / 2;
     // an animal cries out as it goes down; a machine comes apart in metal (audio.js FIGHT_VOICE)
     // (its own recorded fall, js/juice.js; the shared ones before that file is here)
-    const jdie0 = typeof isWolf === 'function' && isWolf(this) ? 'wolf_die' : typeof isCheetah === 'function' && isCheetah(this) ? 'cat_die' : 'edie';
+    const jdie0 = typeof isWolf === 'function' && isWolf(this) ? 'wolf_die' : typeof isCheetah === 'function' && isCheetah(this) ? (typeof kbVoice === 'function' ? kbVoice(this, 'cat_die', 'wolf_die') : 'cat_die') : 'edie';
     const jdc = typeof juiceDieCue === 'function' ? juiceDieCue(this) : null;
     if (jdc) { this._juiceSaid = 1; juiceDryCue(jdie0); }     // (the fall it replaces still rolls its dice: js/juice.js juiceDry)
     sfx(jdc || jdie0);
@@ -11585,6 +11585,7 @@ const TALON_MINI = {
   chase:  { img: 'talonMiniChase6',  cells: 6, beat: 0.42, w: 2.42 },
 };
 function drawFlierMini(c, e) {
+  if (typeof kbDrawFlier === 'function' && kbFlierHere(e) && kbDrawFlier(c, e)) return true;   // the Foundry's cinder wyrmling (js/wolves.js)
   const fig = ((e.holdT || 0) > 0 || (e.packetT || 0) > 0) ? 'kCharge'
     : (e.riseT || 0) > 0 ? 'kRecover' : e.perched ? 'pRest' : null;
   const cx = e.x + e.w / 2, cy = e.y + e.h / 2;

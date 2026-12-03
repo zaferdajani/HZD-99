@@ -123,7 +123,9 @@ const RETIRED_FILES = ['characters/driller_12x6.webp', 'characters/guardians', '
     hold = false;
     await page.evaluate(async () => {
       const keys = isHero() ? ['houndRun', 'houndIdle', 'skull']
-        : [...new Set([...Object.values(WOLF_ART), ...Object.values(CHEETAH_ART)].map(a => a.img))];
+        : [...new Set([...Object.values(WOLF_ART), ...Object.values(CHEETAH_ART),
+            // ...and the kingdoms' own beasts, which are the cat line in the Foundry and the Archives (js/wolves.js KBEAST_ART)
+            ...(typeof KBEAST_ART !== 'undefined' ? Object.values(KBEAST_ART).flatMap(o => Object.values(o)) : [])].map(a => a.img))];
       for (const k of keys) { delete MEDIA_PEND[k]; delete MEDIA_LOW[k]; mediaFetch(k, false); }
       for (let i = 0; i < 600 && !keys.every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth); i++)
         await new Promise(r => setTimeout(r, 50));

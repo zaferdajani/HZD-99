@@ -309,7 +309,7 @@ function artWarmUnits(id) {
     // the pack and the cheetahs take their own plates in their kingdoms
     if ((kind === 'crawler' || kind === 'hopper') && typeof WOLF_ZONES !== 'undefined'
         && (WOLF_ZONES[def.zone] || CAT_ZONES[def.zone])) {
-      const set = WOLF_ZONES[def.zone] ? WOLF_ART : CHEETAH_ART;
+      const set = WOLF_ZONES[def.zone] ? WOLF_ART : catArt(null, def.zone);
       for (const p in set) add({ k: 'pop:' + set[p].img, img: set[p].img });
       continue;
     }

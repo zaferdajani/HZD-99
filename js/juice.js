@@ -192,7 +192,7 @@ function juiceKey(e) {
   if (typeof Boss !== 'undefined' && e instanceof Boss) return e.kind;
   if (typeof YardWinch !== 'undefined' && e instanceof YardWinch) return 'winch';
   if (typeof isWolf === 'function' && isWolf(e)) return 'wolf';
-  if (typeof isCheetah === 'function' && isCheetah(e)) return 'cat';
+  if (typeof isCheetah === 'function' && isCheetah(e)) return typeof kbVoice === 'function' ? kbVoice(e, 'cat', 'wolf') : 'cat';
   return e.kind;
 }
 function juiceRow(e) {

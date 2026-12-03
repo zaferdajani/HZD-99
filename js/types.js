@@ -193,6 +193,7 @@ function rescueReach(e) {
 }
 function hurtBoxOf(e) {
   const cx2 = e.x + e.w / 2;
+  { const kb = typeof kbHurtBox === 'function' ? kbHurtBox(e) : null; if (kb) return kb; }   // the Foundry's and the Archives' own beasts (js/wolves.js)
   if (e.kind === 'glitch') {            // NULLFANG: long low body, bottom-anchored
     const w = e.w * 2.6, h = e.h * 2.1;
     return { x: cx2 - w / 2, y: e.y + e.h - h, w, h };

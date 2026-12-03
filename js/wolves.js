@@ -123,7 +123,7 @@ function isCheetah(e) {
 // time; a room without one just warms the zone's set at the normal priority.
 function beastPreload(zone, def) {
   if (typeof mediaFetch !== 'function') return;
-  const set = WOLF_ZONES[zone] ? WOLF_ART : (CAT_ZONES[zone] ? CHEETAH_ART : null);
+  const set = WOLF_ZONES[zone] ? WOLF_ART : (CAT_ZONES[zone] ? catArt(null, zone) : null);
   if (!set) return;
   const here = !!(def && (def.ents || []).some(e => e[0] === 'crawler' || e[0] === 'hopper'
     || (e[0] === 'boss' && e[3] === 'alpha')));
@@ -139,7 +139,7 @@ function groundBeastReady(e) {
     const keys = e.kind === 'hopper' ? ['skull'] : ['houndIdle', 'houndRun'];
     return keys.some(k => sheetReady(k));
   }
-  const set = isWolf(e) ? WOLF_ART : isCheetah(e) ? CHEETAH_ART : null;
+  const set = isWolf(e) ? WOLF_ART : isCheetah(e) ? catArt(e) : null;
   if (!set) return false;
   if (mediaHas(set.rest.img)) return true;
   if (typeof mediaFetch === 'function') mediaFetch(set.rest.img, true);
@@ -179,6 +179,113 @@ const CAT_SIZE = 1.5;
 // runs a rotary gallop — longer reach, deeper back flexion, harder suspension
 const WOLF_GAIT = { strideMul: 1.0, pitch: 0.065, runAmp: 2.6, susp: 1.4 };
 const CAT_GAIT = { strideMul: 1.22, pitch: 0.10, runAmp: 3.0, susp: 2.2 };
+
+// THE KINGDOMS' OWN BEASTS (owner, 2026-12-03: "analyze whatever you have so far from GPT that you
+// approve and push it to the game"). The cat line held every hunter of the back kingdoms; two of
+// them now have their own animal, drawn whole by ChatGPT from the plates the owner has on his page
+// and cut by tools/kbeast-strips.py into strips at one scale and one floor line
+// (assets/characters/beasts/kbeast.json holds the measures these numbers come from):
+//   the Foundry (C)          — the SALAMANDER: long, low, lava in its seams; it hunts as the cat
+//                              hunts (the creep, the coil, the lunge, the winded opening)
+//   the Frozen Archives (D)  — the FENRIR PUP: a wolf of ice plates; the same hunt, a wolf's voice
+// The caves (X) and the Nest (E) keep the cheetah. Its size is the cat's box (CAT_SIZE); its picture
+// is set from the cat's: the salamander a third LONGER than the cheetah (it is a low animal: matching
+// heights would have made it twice the cat's length), the pup a little TALLER.
+const KBEAST_ZONE = { C: 'salamander', D: 'icewolf' };
+const KBEAST_CH = 256, KBEAST_PAD = 6;
+// k = drawn cell height / hitbox height, from the idle body measured in the strip (kbeast.json):
+// salamander 537 px long in a 256 cell -> 4.46 box heights long; pup 205 px tall -> 2.30 tall
+const KBEAST_K = { salamander: 2.13, icewolf: 2.88 };
+const KBEAST_BODY = { salamander: { l: 537.2, h: 143.4 }, icewolf: { l: 289.2, h: 204.6 }, wyrmling: { l: 249.6, h: 199.9 } };
+function kbStrip(b, move, cells, o) {
+  return Object.assign({ img: 'kb_' + b + '_' + move, cells, k: KBEAST_K[b], pad: KBEAST_PAD / KBEAST_CH }, o || {});
+}
+function kbArt(b) {
+  return {
+    rest: kbStrip(b, 'idle', 8, { loop: 2.4 }),
+    walkStrip: kbStrip(b, 'walk', 8),
+    runStrip: kbStrip(b, 'run', 8),
+    // the attack sheet in two: its wind-up is the tell, its strike the lunge
+    coil: kbStrip(b, 'coil', 4, { once: 'coilT' }),
+    crouch: kbStrip(b, 'coil', 4, { once: 'crouchT' }),
+    lunge: kbStrip(b, 'lunge', 4, { once: 'lungeT' }),
+    leap: kbStrip(b, 'air', 8, { air: 1 }),
+    // the openings wear their own bodies: spent after the lunge (the hurt's low middle, head down, a
+    // breath on the winded clock) and the landing that takes the drop
+    windedStrip: kbStrip(b, 'winded', 4),
+    landStrip: kbStrip(b, 'land', 4),
+    recoil: kbStrip(b, 'hurt', 8, { once: 'kbT' }),
+    hurt: kbStrip(b, 'hurt', 8, { once: 'hurtT', upto: 4 }),
+    // BOUND, WAITING FOR THE BLADE: its own filmed fall, played once from the blow, the last cell held
+    down: kbStrip(b, 'end', 8, { fall: 0.9, recover: { rot: 0, kx: 1, ky: 1, dx: 0, heave: 1.4, always: 1 } }),
+  };
+}
+const KBEAST_ART = { salamander: kbArt('salamander'), icewolf: kbArt('icewolf') };
+const KBEAST_GAIT = {
+  salamander: { strideMul: 1.5, pitch: 0.04, runAmp: 1.6, susp: 0.6 },
+  icewolf: { strideMul: 1.3, pitch: 0.07, runAmp: 2.6, susp: 1.6 },
+};
+function kbSpecies(e, zone) {
+  if (typeof isHero === 'function' && isHero()) return null;
+  const z = zone || (G.roomDef && G.roomDef.zone);
+  return KBEAST_ZONE[z] || null;
+}
+// the cat line's picture for this body (or for a zone, for the preloaders)
+function catArt(e, zone) {
+  const b = kbSpecies(e, zone);
+  return b ? KBEAST_ART[b] : CHEETAH_ART;
+}
+// ...its voice: the pup is a wolf; the salamander hisses as the cat does
+function kbVoice(e, catCue, wolfCue) {
+  return kbSpecies(e) === 'icewolf' ? wolfCue : catCue;
+}
+// THE FOUNDRY'S FLIER IS THE CINDER WYRMLING. Everywhere else the flying minion is the small
+// TALONHOST, drawn front-on (entities.js drawFlierMini); in the Foundry it is the wyrmling, side-on
+// and mirrored to its heading like the beasts: the glide at patrol pace, the hard beat flat out, its
+// talon dive's wind-up for the stop in the air that is its tell, the take-off's climb for the spent
+// rise, standing on its ledge when it perches, and its own fall when it is down.
+const KBEAST_FLY = { zone: 'C', len: 3.0, beat: 0.8, fast: 0.5 };
+function kbFlierHere(e) {
+  return !!e && e.kind === 'flier' && !(typeof isHero === 'function' && isHero()) && !!G.roomDef && G.roomDef.zone === KBEAST_FLY.zone;
+}
+function kbDrawFlier(c, e) {
+  if (!kbFlierHere(e) || typeof drawStripCell !== 'function' || !KBEAST_BODY.wyrmling) return false;
+  const k = 'kb_wyrmling_';
+  const sh = e.w * KBEAST_FLY.len * KBEAST_CH / KBEAST_BODY.wyrmling.l;
+  const cx = e.x + e.w / 2, cy = e.y + e.h / 2, t = e.anim || 0;
+  const loop = (per, n) => Math.floor(((t / per) % 1 + 1) % 1 * n);
+  let key, n, cell, foot = cy + sh / 2;
+  if (e.disabled || e.dead) {
+    key = 'end'; n = 8;
+    cell = e._fallAt != null ? Math.min(n - 1, Math.floor(clamp((t - e._fallAt) / 0.9, 0, 0.999) * n)) : n - 1;
+    foot = e.y + e.h;
+  } else if (e.perched) { key = 'idle'; n = 8; cell = loop(2.4, n); foot = e.y + e.h; }
+  else if ((e.holdT || 0) > 0 || (e.packetT || 0) > 0) { key = 'coil'; n = 4; cell = loop(0.6, n); if (typeof drawEnemyTell === 'function') drawEnemyTell(c, e, cx); }
+  else if ((e.riseT || 0) > 0) { key = 'air'; n = 8; cell = loop(0.9, n); }
+  else if ((e.hurtT || 0) > 0) { key = 'hurt'; n = 8; cell = loop(0.5, 4); }
+  else {
+    const fast = (e.vy || 0) > 120 || Math.hypot(e.vx || 0, e.vy || 0) > Math.max(90, (e.spd || 60) * 1.4);
+    key = fast ? 'fly' : 'glide'; n = 8; cell = loop(fast ? KBEAST_FLY.fast : KBEAST_FLY.beat, n);
+  }
+  if (typeof mediaHas === 'function' && !mediaHas(k + key)) { if (typeof mediaFetch === 'function') mediaFetch(k + key, true); return false; }
+  if (e.hurtT > 0) c.globalAlpha = 0.72;
+  if (e.hypnoT > 0) c.globalAlpha = 0.85;
+  const dir = (e.faceVis != null ? e.faceVis : e.dir) || -1;
+  const ok = drawStripCell(c, k + key, cell, n, cx, foot, sh, dir > 0);
+  c.globalAlpha = 1;
+  e._shownImg = k + key; e._shownCell = cell;
+  return ok;
+}
+// ...and the box a blow has to find: the drawn body, not the cat's box
+function kbHurtBox(e) {
+  if (kbFlierHere(e)) { const w = e.w * KBEAST_FLY.len * 0.8, h = e.h * 1.9; return { x: e.x + e.w / 2 - w / 2, y: e.y + e.h / 2 - h / 2, w, h }; }
+  if (!e || (e.kind !== 'crawler' && e.kind !== 'hopper') || typeof isCheetah !== 'function' || !isCheetah(e)) return null;
+  const b = kbSpecies(e);
+  if (!b) return null;
+  const k = KBEAST_K[b], B = KBEAST_BODY[b];
+  const w = e.h * k * B.l / KBEAST_CH * 0.82, h = e.h * k * B.h / KBEAST_CH * 0.92;
+  return { x: e.x + e.w / 2 - w / 2, y: e.y + e.h - h, w, h };
+}
 
 // THE PACK, FILMED WHOLE (2026-10-09 — the owner's new wolf design).
 //
@@ -456,10 +563,11 @@ function wolfPose(e, ART, tame) {
 function drawWolf(c, e) { return drawBeastPlate(c, e, WOLF_ART, packTamed()); }
 // The cheetah rides the same renderer, and can never be tamed — the `tame`
 // argument is the only difference between the two animals in this file.
-function drawCheetah(c, e) { return drawBeastPlate(c, e, CHEETAH_ART, false); }
+function drawCheetah(c, e) { return drawBeastPlate(c, e, catArt(e), false); }
 const BEAST_TILT_MAX = 0.42;   // ~24 degrees: the steepest ground the curve draws
 function drawBeastPlate(c, e, ART, tame) {
-  const GAIT = ART === CHEETAH_ART ? CAT_GAIT : WOLF_GAIT;
+  const kbG = ART !== CHEETAH_ART && ART !== WOLF_ART ? KBEAST_GAIT[kbSpecies(e)] : null;
+  const GAIT = kbG || (ART === CHEETAH_ART ? CAT_GAIT : WOLF_GAIT);
   e._strideMul = GAIT.strideMul;
   // the moment the pack turns, a wolf that was seen wild plays the purify
   // once before it sits; one first met already tame simply is tame

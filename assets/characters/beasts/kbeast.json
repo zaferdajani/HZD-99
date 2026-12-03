@@ -1,0 +1,147 @@
+{
+ "salamander": {
+  "cell": [
+   600,
+   256
+  ],
+  "pad": 6,
+  "bodyH": 143.4,
+  "bodyL": 537.2,
+  "strips": {
+   "idle": {
+    "file": "assets/characters/beasts/salamander_idle8.webp",
+    "cells": 8
+   },
+   "walk": {
+    "file": "assets/characters/beasts/salamander_walk8.webp",
+    "cells": 8
+   },
+   "run": {
+    "file": "assets/characters/beasts/salamander_run8.webp",
+    "cells": 8
+   },
+   "coil": {
+    "file": "assets/characters/beasts/salamander_coil4.webp",
+    "cells": 4
+   },
+   "lunge": {
+    "file": "assets/characters/beasts/salamander_lunge4.webp",
+    "cells": 4
+   },
+   "air": {
+    "file": "assets/characters/beasts/salamander_air8.webp",
+    "cells": 8
+   },
+   "hurt": {
+    "file": "assets/characters/beasts/salamander_hurt8.webp",
+    "cells": 8
+   },
+   "end": {
+    "file": "assets/characters/beasts/salamander_end8.webp",
+    "cells": 8
+   },
+   "winded": {
+    "file": "assets/characters/beasts/salamander_winded4.webp",
+    "cells": 4
+   },
+   "land": {
+    "file": "assets/characters/beasts/salamander_land4.webp",
+    "cells": 4
+   }
+  }
+ },
+ "icewolf": {
+  "cell": [
+   417,
+   256
+  ],
+  "pad": 6,
+  "bodyH": 204.6,
+  "bodyL": 289.2,
+  "strips": {
+   "idle": {
+    "file": "assets/characters/beasts/icewolf_idle8.webp",
+    "cells": 8
+   },
+   "walk": {
+    "file": "assets/characters/beasts/icewolf_walk8.webp",
+    "cells": 8
+   },
+   "run": {
+    "file": "assets/characters/beasts/icewolf_run8.webp",
+    "cells": 8
+   },
+   "coil": {
+    "file": "assets/characters/beasts/icewolf_coil4.webp",
+    "cells": 4
+   },
+   "lunge": {
+    "file": "assets/characters/beasts/icewolf_lunge4.webp",
+    "cells": 4
+   },
+   "air": {
+    "file": "assets/characters/beasts/icewolf_air8.webp",
+    "cells": 8
+   },
+   "hurt": {
+    "file": "assets/characters/beasts/icewolf_hurt8.webp",
+    "cells": 8
+   },
+   "end": {
+    "file": "assets/characters/beasts/icewolf_end8.webp",
+    "cells": 8
+   },
+   "winded": {
+    "file": "assets/characters/beasts/icewolf_winded4.webp",
+    "cells": 4
+   },
+   "land": {
+    "file": "assets/characters/beasts/icewolf_land4.webp",
+    "cells": 4
+   }
+  }
+ },
+ "wyrmling": {
+  "cell": [
+   326,
+   256
+  ],
+  "pad": 6,
+  "bodyH": 199.9,
+  "bodyL": 249.6,
+  "strips": {
+   "idle": {
+    "file": "assets/characters/beasts/wyrmling_idle8.webp",
+    "cells": 8
+   },
+   "glide": {
+    "file": "assets/characters/beasts/wyrmling_glide8.webp",
+    "cells": 8
+   },
+   "fly": {
+    "file": "assets/characters/beasts/wyrmling_fly8.webp",
+    "cells": 8
+   },
+   "coil": {
+    "file": "assets/characters/beasts/wyrmling_coil4.webp",
+    "cells": 4
+   },
+   "lunge": {
+    "file": "assets/characters/beasts/wyrmling_lunge4.webp",
+    "cells": 4
+   },
+   "air": {
+    "file": "assets/characters/beasts/wyrmling_air8.webp",
+    "cells": 8
+   },
+   "hurt": {
+    "file": "assets/characters/beasts/wyrmling_hurt8.webp",
+    "cells": 8
+   },
+   "end": {
+    "file": "assets/characters/beasts/wyrmling_end8.webp",
+    "cells": 8
+   }
+  }
+ }
+}
