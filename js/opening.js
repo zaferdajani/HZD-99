@@ -470,13 +470,8 @@ function opGoalRect(w) {
   const chip = G.tutChip;
   if (chip && chip.at === (G.simClock || 0) && hit(chip)) y = chip.y + chip.h + 8;
   // ...and never under a notice: step below the stack instead
-  const toastY = 146;
-  (G.toasts || []).forEach((tt, i) => {
-    c.font = '700 15px "Segoe UI", Tahoma, sans-serif';
-    const tw = Math.min(880, c.measureText(tt.text).width + 34);
-    const r = { x: 480 - tw / 2, y: toastY + i * 30 - 14, w: tw, h: 28 };
-    if (hit(r)) y = r.y + r.h + 6;
-  });
+  // (the stack as game.js lays it out — toastLayout — so the two never disagree)
+  if (typeof toastLayout === 'function') for (const r of toastLayout()) if (hit(r)) y = r.y + r.h + 6;
   return { x, y, w, h };
 }
 function drawOpeningHUD() {

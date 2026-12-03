@@ -596,12 +596,13 @@ function drawProgressGround(c) {
     if (!broken && player) {
       const d = Math.abs(player.x + player.w / 2 - cx);
       if (d > 140 && d < 470) {
-        c.save(); c.globalAlpha = Math.min(1, (470 - d) / 120) * 0.92;
+        const al = Math.min(1, (470 - d) / 120) * 0.92;
         // one sentence a line: the caption stands over the crack, inside the
-        // light, and never runs off the side of a phone's frame
+        // light, and never runs off the side of a phone's frame — and in front of
+        // the palms (js/game.js worldPrompt: a trunk used to cut it in half)
         const lines = pgSentences(t('pg_marble_here'));
-        lines.forEach((ln, i) => ftxt(ln, cx, fy - 3.9 * TILE + (i - (lines.length - 1)) * 16, 12, '#f4f7f2', 'center', 'rgba(200,225,215,0.9)'));
-        c.restore(); c.globalAlpha = 1;
+        lines.forEach((ln, i) => (typeof worldPrompt === 'function' ? worldPrompt(ln, cx, fy - 3.9 * TILE + (i - (lines.length - 1)) * 20, 13, '#f4f7f2', 'rgba(200,225,215,0.9)', al)
+          : ftxt(ln, cx, fy - 3.9 * TILE + (i - (lines.length - 1)) * 16, 12, '#f4f7f2', 'center', 'rgba(200,225,215,0.9)')));
       }
     }
   }

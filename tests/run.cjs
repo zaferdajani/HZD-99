@@ -303,6 +303,12 @@ const SUITE = [
   ['cover',     'the platform she is standing on stops a shot, from either side'],
   ['tap',       'tap where a thing is drawn and that thing happens'],
   ['menu-close', 'the phone\'s ✕ closes every menu screen — the System page too'],
+  // the three players' pass of 2026-12-03 — phone, menus and on-screen text
+  ['phone-hold', 'upright, the rotate screen takes every touch (a tap on it changes nothing on the title) and the game holds — clock, machines, a playing film — until the phone is turned back'],
+  ['touch-gutter', 'every touch control in the margins on six phones and a tablet: the action cluster\'s two columns fit the gutter without overlapping, the stick a thumb raises on the picture is drawn in the gutter, a tap goes to the nearer button'],
+  ['touch-menus', 'on a phone: ▐▌ opens the System page (a keyboard\'s Options keeps the last page), the title shows no ✕ that does nothing, the MAP button closes the map it opened'],
+  ['prompt-read', 'the map\'s foot, the film\'s skip line, notices and the room\'s words are readable, drawn in front of the scenery and clear of the chip and the arrow, and name the control in her hands — five languages'],
+  ['puzzle-read', 'the memory lights are each lit at least half a second, a dark beat apart, and lit is a different thing from dark; the repair\'s arrow keys move the highlight the way they point'],
   ['textreveal','words typed at a reading pace, paged, read before they turn, one overlay at a time'],
   ['text-rules', 'cards pause combat; one tap/press never reveals and dismisses; numbers stay immediate; five languages at phone width'],
   ['servo-presence', 'Old Servo stood beside, not inside: prompt before contact, talk stand-off, grounded, whole arc on desktop and phone'],
