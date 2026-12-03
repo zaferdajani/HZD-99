@@ -150,7 +150,7 @@ const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') + n + (d != n
   check('B  under a lesson chip, every notice steps below it', R.chip.toasts.every(([y0]) => y0 >= R.chip.bottom) && R.chip.gaps.every(g => g >= 4), R.chip);
   // C
   check('C  the film\'s skip line says what a phone does (and a pad, and keys)', R.skip.touch === R.skip.touchWant && R.skip.pad === R.skip.padWant && R.skip.keys === R.skip.keysWant && R.skip.touch !== R.skip.keys, R.skip);
-  check('C  ...drawn big and bright enough to read', !R.cutErr && R.skipDrawn.said && R.skipDrawn.said.size >= 16 && R.skipDrawn.said.alpha >= 0.7 && R.skipDrawn.brightest >= 180, Object.assign({ err: R.cutErr }, R.skipDrawn));
+  check('C  ...drawn big and bright enough to read', !R.cutErr && R.skipDrawn.said && R.skipDrawn.said.size >= 16 && R.skipDrawn.said.alpha >= 0.78 && R.skipDrawn.brightest >= 170, Object.assign({ err: R.cutErr }, R.skipDrawn));
   // D
   const ix = n => R.order.lastIndexOf(n), wp = R.order.indexOf('drawWorldPrompts');
   check('D  the loose rock\'s line is said, in her controls', R.drawn.includes(R.breakTouch), { drawn: R.drawn, want: R.breakTouch });

@@ -6669,7 +6669,7 @@ function drawCut() {
     const sw2 = c.measureText(skipTxt).width + 28;
     c.globalAlpha = k > 0 ? 0.8 : 0.6;
     c.fillStyle = 'rgba(4,8,12,0.85)'; rr(c, 480 - sw2 / 2, 503, sw2, 26, 8); c.fill();
-    c.globalAlpha = k > 0 ? 1 : 0.82 + Math.sin(performance.now() / 420) * 0.12;
+    c.globalAlpha = k > 0 ? 1 : 0.88 + Math.sin(performance.now() / 420) * 0.08;   // breathes, never dim
     ftxt(skipTxt, 480, 516, 16, k > 0 ? '#ffffff' : '#dce8f2', 'center');
     if (k > 0) {
       const W = 96, H = 3, X = 480 - W / 2, Y = 524;
