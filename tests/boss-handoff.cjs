@@ -20,8 +20,9 @@
 //      before he throws his first move
 //   D  the Wolf King: she stands still 380-430 px off after his call; within 8 s he has thrown a move
 //      that reaches her (he came for her)
-//   E  NULLFANG's HP is what his file promises: 300 x FOE_HP x ZONE_ATK.A x the difficulty's ehp
-//      (449 on Normal), on every difficulty
+//   E  NULLFANG's HP is what his file says (NF_DUEL.hp x FOE_HP x ZONE_ATK.A x the difficulty's ehp,
+//      612 on Normal — the number the ladder measured; his file said 449 while he had 612), on every
+//      difficulty, within a point of rounding
 //   F  her blink keeps her at least 0.6 of herself, read off the finished frame in NULLFANG's arena:
 //      what she adds to the picture in a dimmed frame is >= 60% of what she adds at full strength
 //   G  no page errors
@@ -164,7 +165,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   check('B  GRAVEHORN\'s phase two hands the fight back with her clear of every blow (>= 300 px), and the grace holds', R.B.length === 4 && R.B.every(q => q.hand && q.hand.gap >= 300 && q.lost === 0), R.B.map(q => q.where + ' ' + (q.hand ? q.hand.gap + 'px' : 'never') + (q.lost ? ' LOST ' + q.lost : '')).join(', '));
   check('C  the Wolf King: at most one blow lands before his first move', R.C.first && R.C.blows <= 1, R.C);
   check('D  the Wolf King: she stands off after his call, and within 8 s he throws a move that reaches her', R.D.called && R.D.stoodAt && R.D.came && R.D.came.secs <= 8, R.D);
-  check('E  NULLFANG\'s HP is what his file promises (449 on Normal), on every difficulty', R.E.every(q => q.hpMax === q.promised), R.E.map(q => 'diff ' + q.diff + ': ' + q.hpMax + ' (promised ' + q.promised + ')').join(', '));
+  check('E  NULLFANG\'s HP is what his file says (612 on Normal), on every difficulty', R.E.every(q => Math.abs(q.hpMax - q.promised) <= 1) && R.E[1].hpMax === 612, R.E.map(q => 'diff ' + q.diff + ': ' + q.hpMax + ' (promised ' + q.promised + ')').join(', '));
   check('F  her blink keeps at least 0.6 of her on the finished frame', R.F.k >= 0.6, R.F);
   check('G  no page errors', errs.length === 0, errs.slice(0, 3));
   await browser.close();

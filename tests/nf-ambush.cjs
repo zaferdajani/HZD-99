@@ -47,8 +47,11 @@ const PORT = process.env.TEST_PORT || 8220;
     player.x = 14 * TILE; player.y = 14 * TILE - player.h;
     bo.st = 'dorm';
     const hold = () => { player.iT = 99; player.hp = 999; player.dead = false; player.cores = player.maxCores(); };
-    loop(60, hold);
+    // (the exploration frame is read with her out of his waking distance: since 2026-12-03 his wake is
+    // framed as his fight is — tests/boss-handoff.cjs A2 — and at 14 tiles he woke inside the 60 frames)
+    player.x = 2 * TILE; loop(60, hold);
     out.zExplore = +cam.zoom.toFixed(3);
+    player.x = 14 * TILE;
     bo.st = 'idle'; bo.t = 0.3;
     let zMin = 9, zMax = 0, dzMax = 0, zPrev = cam.zoom;
     loop(240, () => { hold(); zMin = Math.min(zMin, cam.zoom); zMax = Math.max(zMax, cam.zoom); dzMax = Math.max(dzMax, Math.abs(cam.zoom - zPrev)); zPrev = cam.zoom; });
