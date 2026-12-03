@@ -531,7 +531,7 @@ function wolfPose(e, ART, tame) {
   // plates come off THE FIRING LIST (ART_QUEUE §2cc).
   // the bite landed: it has not let go yet — the head of the winded window
   if (!tame && (e.thrashT || 0) > 0 && ART && ART.thrash) return 'thrash';
-  if ((e.windedT || 0) > 0) return 'winded';
+  if ((e.windedT || 0) > 0 || (e.panT || 0) > 0) return 'winded';
   if ((e.landT || 0) > 0) return 'land';
   // KNOCKED BACK, it staggers; HIT where it stands, it flinches. Both after
   // the tells and openings on purpose: a hit during a wind-up must not hide

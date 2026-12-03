@@ -71,6 +71,12 @@ const CAT_HUNT = {
   // the leaping cat's pacing, in px and px/s (its `spd` is its leap, not its legs)
   paceV: 78, paceSpan: [0.8, 1.5], closeV: 90, closeFrom: 210, tooNear: 96,
   settle: 0.18,            // s before the gather in which it stops walking: the crouch starts from a stand
+  // FAIR TO FIGHT (playtest, 2026-12-03: "lunges from off-screen and chains hits: 3 cores
+  // to dead in ~2 s ... the punish window was unclear"). Measured with the bots in
+  // tests/cat-fair.cjs, before -> after:
+  framePad: 24,            // px: it breaks into the sprint, and coils, only this far inside the frame (it sprinted 1.45 s out of the picture)
+  spent: 1.0,              // s: a cat that has lunged lies there spent this long — its winded window, then the pant (0.75 in all)
+  rebite: 2.4,             // s: after a bite that LANDED, the least time before its next coil (it could come again inside 1.3)
 };
 function catHunter(e) { return !!e && e.kind === 'crawler' && typeof isCheetah === 'function' && isCheetah(e); }
 // feet that may go AGAINST the face: enemyGait stops any speed that runs
@@ -82,6 +88,20 @@ function catStep(e, want, dt) {
   e.vx = Math.abs(d) <= a ? want : (e.vx || 0) + Math.sign(d) * a;
 }
 function catGuard(e, side) { e.guardFace = side; e.guardT = CAT_HUNT.guard; }
+// IT HAS HER, SO ITS RUN IS OVER (the wolf's rule, js/wolfhunt.js wolfBit): the lunge
+// ends on the bite, right in front of her, and it lies there spent — the opening is
+// where she is, not 150 px past her — and it will not coil again for CAT_HUNT.rebite.
+function catBit(e) {
+  if (!catHunter(e)) return;
+  if ((e.lungeT || 0) > 0) {
+    e.lungeT = 0; e.vx = 0;
+    e.windedT = Math.max(e.windedT || 0, 0.5, 0.75 - (e.iq || 0) * 0.22);   // the crawler's own window...
+    e.panT = Math.max(0, CAT_HUNT.spent - e.windedT);                      // ...and the pant after it
+    if (typeof e.shear === 'function') e.shear();
+  }
+  e.atkCD = Math.max(e.atkCD || 0, CAT_HUNT.rebite);
+  e.running = 0;
+}
 function catFloor(e, dir) { return groundAhead(e, dir) && groundAhead({ x: e.x + dir * 14, y: e.y, w: e.w, h: e.h }, dir); }
 // how far its lunge really goes: the crawler's numbers, and a cheetah's half-again commit
 function catReach(e) { return e.spd * 4.2 * (0.22 + (e.iq || 0) * 0.06) * 1.5 + CAT_HUNT.reachPad; }
@@ -97,6 +117,9 @@ function catWatched(e, px, py, cx, cy) {
 function catHunt(e, dt, px, py, cx, cy) {
   if (!catHunter(e) || player.dead) { if (e && catHunter(e)) { e.hunt = 0; e.huntHold = false; } return 0; }
   const H = CAT_HUNT, dx = px - cx, ad = Math.abs(dx), dy = Math.abs(py - cy);
+  // ---- spent: after its winded window a cat that has run stays down panting, still, until
+  // CAT_HUNT.spent is up — nothing arms, nothing moves (catBit, the crawler's lunge end) ----
+  if ((e.panT || 0) > 0) { e.panT -= dt; catStep(e, 0, dt); return 2; }
   // ---- the skid owns the frame while it lasts ----
   if ((e.skidT || 0) > 0) {
     e.skidT -= dt;
@@ -134,7 +157,8 @@ function catHunt(e, dt, px, py, cx, cy) {
   if (!(ad < reach && dy < 70) && (e.atkCD || 0) > 0) e.atkCD -= dt;
   let v = 0;
   if (edge) { v = 0; e.running = 0; }
-  else if (e.running || ad <= H.sprintFrom) {
+  // (it BREAKS only inside the picture: out of it, it creeps on in until she can see it come)
+  else if (e.running || (ad <= H.sprintFrom && (typeof foeInFrame !== 'function' || foeInFrame(e, H.framePad)))) {
     // THE BREAK. Once it has gone it does not go back to creeping.
     e.running = 1;
     if ((e.atkCD || 0) > H.ready) {
@@ -166,8 +190,8 @@ function catHunt(e, dt, px, py, cx, cy) {
     v = 0;                                                    // seen: it stops dead
   } else {
     if (!catWatched(e, px, py, cx, cy)) e.frozeT = Math.max(0, (e.frozeT || 0) - dt * 0.5);
-    // out of patience, it comes at a run from wherever it is
-    if ((e.frozeT || 0) >= H.patience) e.running = 1;
+    // out of patience, it comes at a run from wherever it is — once it is in the picture
+    if ((e.frozeT || 0) >= H.patience && (typeof foeInFrame !== 'function' || foeInFrame(e, H.framePad))) e.running = 1;
     v = e.spd * H.creep;
   }
   // forward, toward her: the ordinary gait (a back-step still in its legs is

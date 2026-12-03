@@ -425,6 +425,16 @@ const SUITE = [
   ['denlight',  'every interior at full glow, the way a strong phone shows it: lit, not a disc'],
   ['bake3d',    'any authored GLB bakes to a turnaround the atlas can wear: grounded, rotating, silhouettes apart'],
   ['forge',     'the Forge: gated to the owner, every op changes the live world, main rooms edit like DLCs'],
+  // the playtest of 2026-12-03 (three gamer agents on the live build; the owner: "fix all")
+  ['cat-fair',  'the cave cat is fair to fight: it sprints and coils only inside the picture, only its bite hurts and never twice inside 2.4 s, it lies spent (winded, then panting) a full second after every lunge (at her feet when it bit), the skilled bot kills it in a few swings and the masher still wins', { timeout: 300000 }],
+  ['hazard-reset', 'a reset from the teeth sets her down two tiles clear facing away, and the stick that carried her in is let go of first: B2 and E2 held right reset her once, not over and over', { timeout: 300000 }],
+  ['fair-hits', 'what hits her is in the picture and named: the Foundry shaft gun never locks from above or below the frame, every bolt and touch has a source, and WAXWARD never repeats one attack three times running', { timeout: 300000 }],
+  ['guard-fair', 'the meadow\'s shielded walker backs off from under a palm she is perched on, and keeps the wounds she gave it until she dies or rests', { timeout: 300000 }],
+  ['checkpoint', 'the pod she walks past is where she wakes (and where Continue starts), at full cores and no more lives; one heal\'s charge comes back between fights; a run that reached the booth continues in the booth with its scrap', { timeout: 300000 }],
+  ['slump',     'at one core she slumps only at rest: never with a direction held, never with a machine near or after her', { timeout: 300000 }],
+  ['perch-cam', 'landing on a palm\'s crown does not re-aim the frame, and stepping back down does not jump it', { timeout: 300000 }],
+  ['archives-climb', 'D1\'s way up to C2 is two ordinary jumps, on ledges that stand on stems', { timeout: 300000 }],
+  ['mem-trim',  'a long walk on a phone holds what is near her, not every sheet she has seen: under the device ceiling, under 640 MB alive after 60 rooms, her body kept, a room walked back into drawn again', { timeout: 600000 }],
 ];
 
 const want = process.argv.slice(2);

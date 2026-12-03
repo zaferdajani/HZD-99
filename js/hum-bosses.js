@@ -109,7 +109,7 @@ function hbDraw(b, deck) {
     if (R[0] === k && R[1] === k) x = 0;
     w[k] = x; tot += x;
   }
-  if (tot <= 0) { const ks = Object.keys(deck).filter(k => deck[k] > 0); return ks[0]; }
+  if (tot <= 0) { const ks = Object.keys(deck).filter(k => deck[k] > 0); if (ks[0]) { R.unshift(ks[0]); R.length = Math.min(R.length, 3); } return ks[0]; }
   let r = Math.random() * tot;
   for (const k in w) { r -= w[k]; if (r <= 0) { R.unshift(k); R.length = Math.min(R.length, 3); return k; } }
   const k = Object.keys(w)[0]; R.unshift(k); return k;
@@ -288,6 +288,7 @@ const WX = {
   stingWarn: 0.48, sting: 0.18, stingReach: 118, stingSpent: 0.62,
   turn: 0.55, notice: 0.9, decide: [0.75, 1.05], decide2: [0.6, 0.85],
   liftWarn: 0.7, hover: 0.55, slamWarn: 0.5, slam: 0.32, slamSpent: 1.0, hoverH: 210,
+  backoff: 1.0,
   stuck: 0.95, dazeT: 1.7, buzzWarn: 0.4, buzz: 0.2, buzzSpent: 0.55, wave: 380, waveT: 0.85, stingAt2: 0.72,
 };
 // the bee's plates, in body units (x forward from the thorax, y up from the ground, z toward the camera)
@@ -388,9 +389,16 @@ HB_STEP.waxward = function (b, dt, pure) {
           ram: her.ad < 230 ? 0 : (H.wallN < WX.walls ? 3 : 1.6) * (room ? 1 : 0.3),   // (a ram needs a run at her: closer, it butts)
           butt: near ? 2.6 : her.ad < 230 ? 1.2 : 0.2,
           lift: p2 ? 1.4 : 0,
+          // NO ONE MOVE OVER AND OVER (the ledger, row 2; playtest 2026-12-03: "WAXWARD took her
+          // from 10 cores in ~10 s"): with her in its face the deck held nothing but the butt, the
+          // recency rule zeroed it and the empty deck fell back to... the butt — nine in a row,
+          // a core every two seconds against a wall. Once it has butted, it backs off to where a
+          // run can start from, face to her, and the fight moves on (tests/fair-hits.cjs)
+          back: her.ad < 230 && H.recent[0] === 'butt' ? 2.2 : 0,
         };
         const mv = hbDraw(b, deck);
         if (mv === 'ram') { H.ramDir = f; hbSet(b, 'ramwarn', WX.ramWarn); }
+        else if (mv === 'back') hbSet(b, 'backoff', WX.backoff);
         else if (mv === 'butt') hbSet(b, 'buttwarn', WX.buttWarn);
         else hbSet(b, 'liftwarn', WX.liftWarn);
       } else b.st = Math.abs(vx) > 0 ? 'walk' : 'idle';
@@ -460,6 +468,14 @@ HB_STEP.waxward = function (b, dt, pure) {
       break;
     }
     case 'buttspent': want.head = -0.2; if (b.t <= 0) decide(); break;
+    // GIVING GROUND: it walks backwards on its six legs, plated face still to her, to a run's length
+    case 'backoff': {
+      want.head = 0.1; want.wing = 0.3;
+      const room = f > 0 ? R.x - BL : BR - R.x;
+      if (room > 70 * S && her.ad < 300) vx = -f * WX.walk * 1.4;
+      if (b.t <= 0 || room <= 70 * S) decide();
+      break;
+    }
     // HER ON ITS BACK IS NO HIDING PLACE: the wings flare (the tell) and beat down hard — thrown off
     case 'buzzwarn': { const k = humK(b); want.wing = 1; want.beat = 0.3 + 0.7 * k; want.tell = k; if (b.t <= 0) { hbSet(b, 'buzz', WX.buzz); humVoice('wx_wing'); H.hitBuzz = 0; } break; }
     case 'buzz': {

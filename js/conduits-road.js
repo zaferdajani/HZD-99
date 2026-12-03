@@ -207,7 +207,7 @@ function k2Update(dt) {
     }
   }
   // THE SPILLWAY IS HARD (the errand): any fall goes back to where she dropped in
-  if (id === 'SW5' && player && player.x < 40 * TILE) player.lastSafe = { x: 4 * TILE, y: 15 * TILE - player.h };
+  if (id === 'SW5' && player && player.x < 40 * TILE) player.lastSafe = { x: 4 * TILE, y: 15 * TILE - player.h, room: G.roomId };
   // Bilge rides the raft; the raft goes when she stands on it with her fare paid
   const r = k2Raft(), bil = G.statics.find(s => s.type === 'ferry');
   if (r && bil) { bil.x = r.x + 6; bil.y = r.y - bil.h; }

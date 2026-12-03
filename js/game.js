@@ -1152,6 +1152,8 @@ function drawTinker(c, s, talking) {
 // card takes the screen, and taking the screen mid-swing is its own bug.
 function bankScrap(v) {
   G.save.scrap += v;
+  // (written soon, not at the next door: a run quit in the room it was earned in kept 0 scrap)
+  if (typeof persistSoon === 'function') persistSoon();
   if (G.save.flags.sawScrap) return;
   if (G.state !== 'PLAY' || G.dialog || G.cut || G.bossEntry || (G.boss && !G.boss.dead)) return;
   G.save.flags.sawScrap = 1;
@@ -1455,10 +1457,14 @@ function loadRoom(id) {
   // very next poll of each to read the current physical state as fresh,
   // without asking the player to actually let go first.
   keys.VU = 0; GP_PREV.GP_U = false;
+  G.rescue = null;                     // a reset in the dark belongs to its room: it never lands her in the next one
+  foeWoundsKeep();                     // a machine she hurt stays hurt while she lives (below)
   G.roomId = id; G.roomDef = ROOMS[id]; G.grid = buildRoom(id);
   surfCurve = null; surfRoom = null;   // the surface curve belongs to the room
   // re-aim the prefetcher: the art for the rooms she can now REACH
   if (typeof preloadRoom === 'function') { try { preloadRoom(id); } catch (e) {} }
+  // ...and what she has left far behind is let go of, over the device's ceiling (js/media.js artTrim)
+  if (typeof artTrim === 'function') { try { artTrim(); } catch (e) {} }
   if (typeof k2RoomLoaded === 'function') k2RoomLoaded(id);   // the swamp's raft and its insects (conduits-road.js)
   if (typeof swRoomLoaded === 'function') swRoomLoaded(id);   // the sewer's lift and its air (sewer.js)
   G.enemies = []; G.projs = []; G.pickups = []; G.statics = []; G.boss = null; G.crescents = [];
@@ -1533,6 +1539,8 @@ function loadRoom(id) {
         : new Enemy(kind, tx * TILE + (TILE - k.w) / 2, ty * TILE - k.h);
       if (kind === 'turret' && typeof mountTurret === 'function') mountTurret(en);
       en.actorRole = STORY_ACTOR_ROLES[kind]; en.storyKey = storyKey;
+      en.spawnI = i;
+      foeWoundsApply(en, id);
       if (rescueState === 'disabled') { en.disabled = true; en.hp = 1; }
       if (rescueState === 'rescued') { en.rescued = true; en.calm = true; en.hypnoT = 1e9; }
       // a purified sage STAYS purified: the tame is a save fact, re-applied
@@ -1801,7 +1809,7 @@ function startGame(save) {
   G.dialog = null; G.toasts = []; G.zoneToast = null; G.lastZone = ''; G.menuMsg = null; G.sceneCaps = null;
   if (typeof overlayClear === 'function') overlayClear();
   G.tut = null; G.wake = null; G.meet = null; G.break = null; G.trans = null; G.gateWalk = null;
-  G.coreFlash = null; G.coresFullT = 0; G.bolt = null;
+  G.coreFlash = null; G.coresFullT = 0; G.bolt = null; G.wounds = {};
   cam.shake = 0;
   migrateWeapons(save);
   if (typeof migrateSkills === 'function') migrateSkills(save);
@@ -1817,6 +1825,7 @@ function startGame(save) {
   // (js/progress.js) — a hand-edited or pre-gate save wakes at the camp
   if (typeof progressBenchGuard === 'function') progressBenchGuard(save);
   loadRoom(save.bench.room);
+  foeWoundsClear(); foeWoundsResetHere();   // (a new run carries no wounds from the last one)
   G.packCarry = null;                // a load is not a crossing: no wolf comes with her
   player = new Player(save.bench.x, save.bench.y);
   player.cores = player.maxCores(); player.volts = 33;
@@ -1825,10 +1834,36 @@ function startGame(save) {
   // is asking the player to read the thing they were watching a second ago.
   G.state = 'PLAY';
 }
+// A MACHINE SHE HURT STAYS HURT (playtest, 2026-12-03, of the meadow's shielded walker: "its
+// health was back to full when she returned"). Leaving a room used to forget every blow she had
+// landed in it. Now what is left of each wounded machine is kept, per room and per its place in the
+// room's list, for as long as she lives: waking at a pod (a death) or resting in one clears it, and
+// the machines are whole again. tests/guard-fair.cjs
+function foeWoundsKeep() {
+  if (!G.roomId || !G.enemies) return;
+  const w = (G.wounds = G.wounds || {}), here = {};
+  for (const e of G.enemies) {
+    // (an agent keeps its own fight's clock — its floor, its lock, its purification: not this)
+    if (!e || e.spawnI == null || e.kind === 'sage' || e.dead || e.disabled || e.rescued || !(e.hpMax0 > 0)) continue;
+    if (e.hp < e.hpMax0) here[e.spawnI] = Math.max(0.05, e.hp / e.hpMax0);
+  }
+  if (Object.keys(here).length) w[G.roomId] = here; else delete w[G.roomId];
+}
+function foeWoundsApply(en, id) {
+  const w = G.wounds && G.wounds[id];
+  if (!w || w[en.spawnI] == null || !(en.hp > 0)) return;
+  en.hp = Math.max(1, Math.round(en.hp * w[en.spawnI]));
+}
+function foeWoundsClear() { G.wounds = {}; }
+// (the room just loaded was given its wounds before they were cleared: whole again)
+function foeWoundsResetHere() {
+  for (const e of G.enemies || []) if (e && e.spawnI != null && !e.disabled && !e.rescued && e.hpMax0 > 0 && e.hp < e.hpMax0 && e.hp > 0) e.hp = e.hpMax0;
+}
 function respawn() {
   if (G.save.diff === 2 && G.save.lives >= 9) { G.state = 'GAMEOVER'; return; }
   if (typeof progressBenchGuard === 'function') progressBenchGuard(G.save);
   loadRoom(G.save.bench.room);
+  foeWoundsClear(); foeWoundsResetHere();   // waking at the pod: the machines are whole again
   G.packCarry = null;                // nor is waking at the bench
   player = new Player(G.save.bench.x, G.save.bench.y);
   player.cores = player.maxCores(); player.volts = 33;
@@ -2161,7 +2196,7 @@ function demoStop(side) {
   else if (side === 'B') { player.y = H - player.h - 8; player.vy = 0; }
   else if (side === 'L') { player.x = 8; player.vx = 40; }
   else { player.x = W - player.w - 8; player.vx = -40; }
-  player.lastSafe = { x: player.x, y: player.y };
+  player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
   G.state = 'MORE'; G.moreIdx = 0;
   sfx('ui');
 }
@@ -2230,7 +2265,15 @@ function moreLayout() {
 // it comes back, and the first time it is said in words what happened.
 function hazardRescue(p) {
   if (!p || p.dead || G.rescue) return;
-  G.rescue = { t: 0, T: 0.7, at: 0.24, done: false, x: p.lastSafe.x, y: p.lastSafe.y, hx: p.x, hy: p.y };
+  // the clear footing of THIS room first; else the looser one of this room; else where she came in
+  const S = p.lastSafe && p.lastSafe.room === G.roomId ? p.lastSafe
+    : p.lastSafeNear && p.lastSafeNear.room === G.roomId ? p.lastSafeNear : p.lastSafe;
+  G.rescue = { t: 0, T: 0.7, at: 0.24, done: false, x: S.x, y: S.y, hx: p.x, hy: p.y };
+  // set down FACING AWAY from the teeth, and the stick that carried her in held off until it
+  // is let go (Player.update hzLatch): "reset to the same spot, again and again" (playtest,
+  // 2026-12-03). Only when the footing is this room's and she is really moved: a spot carried in
+  // from elsewhere says nothing of where the teeth are, and one she stands on needs no turning.
+  if (S.room === G.roomId && Math.abs(p.x - S.x) > 8) { const into = Math.sign(p.x - S.x); p.hzLatch = into; G.rescue.face = -into; }
   p.vx = 0; p.vy = 0; p.stunT = Math.max(p.stunT || 0, 0.7); p.iT = Math.max(p.iT || 0, 1.6);
   if (G.save && G.save.flags && !G.save.flags.hzTold) { G.save.flags.hzTold = 1; G.toast(t('hz_back')); }
 }
@@ -2241,6 +2284,7 @@ function hazardRescueStep(dt) {
     player.x = r.hx; player.y = r.hy; player.vx = 0; player.vy = 0;       // held where it caught her, in the dark
     if (r.t >= r.at) {
       r.done = true; player.x = r.x; player.y = r.y; player.on = true;
+      if (r.face) { player.face = r.face; if (player.faceVis != null) player.faceVis = r.face; }
       if (typeof updateCam === 'function') updateCam(player.x, player.y, G.roomDef.w * TILE, G.grid.length * TILE, 1);
       sfx('land');
     }
@@ -2264,7 +2308,7 @@ function checkTransitions() {
   // reset, no death. That is the softlock.
   const inBoss = bossActive();
   if (player.y > H + 40 && (inBoss || !ex.B)) {
-    if (!G.rescue) { player.hurt(1, player.x); if (!player.dead) hazardRescue(player); }
+    if (!G.rescue) { player.hurt(1, player.x, 'hazard.fall'); if (!player.dead) hazardRescue(player); }
     player.vx = 0; player.vy = 0; player.y = Math.min(player.y, H + 60);
     return;
   }
@@ -2410,7 +2454,7 @@ function applyTransition() {
     player.tCarry = 1.0;
   }
   else { player.x = clamp(from.x, 40, W - 60); player.y = 4; player.vy = Math.max(from.vy, 80); }
-  player.vx = from.vx; player.lastSafe = { x: player.x, y: player.y };
+  player.vx = from.vx; player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
   // ...and the carry is now the FALLBACK: where the room above has a ledge
   // beside the hole she is lifted onto it (climbStart), the way the owner
   // asked for, and the state-based carry only runs where it does not.
@@ -2426,7 +2470,7 @@ function applyTransition() {
     G.climb = null;              // the bridge places her, not a ledge arc
     player.tCarry = 0;           // the bridge places her; no shaft to climb
     player.y = 15 * TILE - player.h; player.vy = 0;
-    player.lastSafe = { x: player.x, y: player.y };
+    player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
     sfx('cast'); cam.shake = Math.max(cam.shake, 3);
     for (let i = 0; i < 12; i++)
       addPart(6 * TILE + rnd(0, 3 * TILE), 15 * TILE + rnd(-3, 3),
@@ -2584,7 +2628,7 @@ function vlinkHandover(side, dest) {
   vlinkFadeArm(ox, oy);                             // the last frame of this room, kept to ease out of
   loadRoom(dest);
   player.x = px - ox; player.y = py - oy;
-  player.lastSafe = { x: player.x, y: Math.max(0, Math.min(player.y, G.roomDef.h * TILE - player.h - 4)) };
+  player.lastSafe = { x: player.x, y: Math.max(0, Math.min(player.y, G.roomDef.h * TILE - player.h - 4)), room: G.roomId };
   cam.x = cx - ox; cam.y = cy - oy; cam.look = look; cam.lead = lead; cam.zoom = zoom;
   cam.lookDir = ld; cam.lookHold = lh;
   cam.room = G.roomId;                              // no snap: updateCam keeps lerping
@@ -2889,7 +2933,7 @@ function climbStep(dt) {
     // her, so the landing squash, dust and sound are the ordinary ones
     player.x = k.x1; player.y = k.y1 - 0.5;
     player.vy = 90; player.vx *= 0.25;
-    player.lastSafe = { x: player.x, y: k.y1 };
+    player.lastSafe = { x: player.x, y: k.y1, room: G.roomId };
     G.climb = null;
   }
 }
@@ -3329,6 +3373,7 @@ function doInteract(s) {
     }
   } else if (s.type === 'bench') {
     G.save.bench = { room: G.roomId, x: s.x, y: s.y + s.h - 38 };
+    foeWoundsClear();                // a rest is a new day for them too
     G.save.usedNine = false; G.save.usedAegis = false;
     starRestock(); persist(); sfx('bench');
     // A rest used to raise the fork too. It is a checkpoint — the place you go
@@ -3688,6 +3733,8 @@ function update(dt) {
       // chapter one's road: the wards' faces, the quarry's return, the bound
       // machines waiting, the cleansing light (js/progress.js)
       if (typeof progressTick === 'function') progressTick(dt);
+      // the pod she passed is where she wakes; one heal's charge comes back between fights
+      if (typeof pgCheckpointTick === 'function') pgCheckpointTick(dt);
       if (G.winT > 0) {
         G.winT -= dt;
         // the reel plays in the gap the win screen was already waiting through
@@ -13810,7 +13857,7 @@ function updateGateWalk(dt) {
       player.vx = 0; player.vy = 0;
       player.face = player.faceVis = 1;
       if (g.def && g.def.ax != null) gateSetDown();   // a door with no declared arrival keeps the drop it always had
-      player.lastSafe = { x: player.x, y: player.y };
+      player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
     }
     if (typeof packCarryArm === 'function') packCarryArm();   // through the ring with her
   }
