@@ -13723,7 +13723,9 @@ class Boss {
       // player a guaranteed free punish exactly where frustration peaks, and
       // makes the change of gear something you SEE rather than something you
       // slowly infer from being hit more.
-      this.phase = 2; this.stagT = Math.max(this.stagT || 0, 1.5); this.t = 1.2; this.vx = 0; this.vy = 0;
+      this.phase = 2; this.stagT = Math.max(this.stagT || 0, 1.5); this.t = 1.2;
+      // (GLACIERE struck mid-leap keeps her arc and staggers where it lands: zeroing her speed held her in the air)
+      if (!(this.kind === 'zero' && this.loco)) { this.vx = 0; this.vy = 0; }
       burst(this.cx(), this.cy(), 30, '#ffffff', 320, 0.7, 200, 4, true);
       burst(this.cx(), this.cy(), 22, TELL_COL, 240, 0.9, 60, 3, true);
       cam.shake = 12; sfx('phase'); G.flash = Math.max(G.flash, 0.35);

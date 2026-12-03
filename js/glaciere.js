@@ -140,12 +140,12 @@ function glcCellOf(b) {
     if (R && age < 0.2) return [R[0], age < 0.1 ? R[3] : R[4]];          // the release itself
     if (R && age < 0.34) return [R[0], age < 0.26 ? R[5] : R[6]];          // its recoil, on planted hooves
     if (b.recLow) {
-      if ((b.hurtT || 0) > 0) return ['hurt', Math.min(3, Math.floor((0.15 - b.hurtT) / 0.04))];
+      if ((b.hurtT || 0) > 0) return ['hurt', clamp(Math.floor((0.2 - b.hurtT) / 0.05), 0, 3)];
       return ['brace', glcPing(4, 6, age, 4)];                             // spent: low, open, breathing hard
     }
     return ['brace', 4];
   }
-  if ((b.hurtT || 0) > 0 && (b.st === 'idle' || b.st === 'leap')) return ['hurt', Math.min(3, Math.floor((0.15 - b.hurtT) / 0.04))];
+  if ((b.hurtT || 0) > 0 && (b.st === 'idle' || b.st === 'leap')) return ['hurt', clamp(Math.floor((0.2 - b.hurtT) / 0.05), 0, 3)];
   return ['idle', Math.floor((b.anim || 0) * 5) % 8];
 }
 

@@ -362,6 +362,7 @@ const ENEMY_CAST = [
         + (typeof alphaStep === 'function' ? alphaStep.toString() : '')
         + (typeof ghStep === 'function' ? ghStep.toString() + ghPose.toString() : '')
         + (typeof fcStep === 'function' ? fcStep.toString() + fcStart.toString() : '')
+        + (typeof glcFight === 'function' ? glcFight.toString() : '')   // (GLACIERE's machine, js/glaciere-perch.js)
         + (Boss.prototype.__aaaOriginalUpdate ? Boss.prototype.__aaaOriginalUpdate.toString() : '');
       const kit = (typeof MINI_KIT !== 'undefined' && MINI_KIT[S.kind]) || null;
       const built = kit ? [kit.close, kit.far, kit.close + 'warn', kit.far + 'warn'] : [];

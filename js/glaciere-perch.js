@@ -663,8 +663,11 @@ function glcHazards(b, dt, px, py) {
 function glcStaggerStep(b, dt) {
   if (!b.glcStag) {
     b.glcStag = { t: 0 };
-    b.loco = null;
-    if (b.surf && !b.surf.floor) {
+    // a leap already in the air finishes its arc (it was committed at takeoff) and she staggers where it lands
+    if (b.loco && (b.loco.ph === 'air' || b.loco.ph === 'fall')) { /* keep it */ }
+    else b.loco = null;
+    if (b.loco) { /* landing first */ }
+    else if (b.surf && !b.surf.floor) {
       const mid = (b.surf.x0 + b.surf.x1) / 2, out = Math.sign(b.cx() - mid) || 1;
       glcFall(b, out * 150, -220);
     } else if (!b.surf) glcFall(b, (b.vx || 0) * 0.5, Math.max(0, b.vy || 0));   // struck mid-leap: she falls, never hangs
