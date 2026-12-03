@@ -23,7 +23,7 @@ Release certification remains blocked by this host's browser. `/usr/bin/chromium
 | Clean source commit audited | `8c8a2ee548160e4d29cc8f76d732dfa99dd31a6e` |
 | Clean source tree audited | `5c1dc53c8ef83c29467ea56c3e7314e898637dc3` |
 | Review branch URL | https://github.com/zaferdajani/HZD-99/tree/codex/studio-review-2026-12-03 |
-| Remote delivery commit | Recorded after branch publication |
+| Remote delivery commit | `6ca03a60f93748d564fb6146ee787dce2f81ea8d` (initial published review tree) |
 | Served build ID | `ad6b41c31a08` |
 | Served `index.html` SHA-256 | `1355eca729a362786f1bca3f21dd28918cf99a6a830022c4c5a18ea090dd91fa` |
 | Served `odyssey.html` SHA-256 | `c8820b399e774f4cd49f64f4cdaca3b4e19d1dd32abab9091d9779f07bebc2ac` |
