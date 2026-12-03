@@ -9961,7 +9961,10 @@ class Enemy {
     // skidding past her, its body is a body. Touch counted in every state, so a cat that
     // ran on through her or lay spent against her could take a core outside any warning —
     // playtest 2026-12-03, "chains hits"; js/cheetahhunt.js, tests/cat-fair.cjs)
-    const catBody = typeof catHunter === 'function' && catHunter(this) && !((this.lungeT || 0) > 0);
+    // (...and the leaping cat the same: its leap and its landing are its blows — hopper.landing —
+    // its body pacing on guard between them is not)
+    const catBody = (typeof catHunter === 'function' && catHunter(this) && !((this.lungeT || 0) > 0))
+      || (this.kind === 'hopper' && typeof isCheetah === 'function' && isCheetah(this) && this.on !== false);
     if (!player.dead && !this.meek && !catBody && !((this.vaultT || 0) > 0) && aabb(this, player) && (!sageContact||sageDuelContact(this))) {
       const cores0 = player.cores;
       // (every touch is named — a hit the damage log called "unknown" is one nobody could find)

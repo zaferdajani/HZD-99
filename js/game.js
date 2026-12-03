@@ -2196,9 +2196,9 @@ function hazardRescue(p) {
     : p.lastSafeNear && p.lastSafeNear.room === G.roomId ? p.lastSafeNear : p.lastSafe;
   G.rescue = { t: 0, T: 0.7, at: 0.24, done: false, x: S.x, y: S.y, hx: p.x, hy: p.y };
   // set down FACING AWAY from the teeth, and the stick that carried her in held off until it
-  // is let go (Player.update hzLatch): "reset to the same spot, again and again" (playtest, 2026-12-03)
-  // (set down where she already stands, nothing is turned or held)
-  // (and only on footing she found in this room: a spot carried in from elsewhere says nothing of where the teeth are)
+  // is let go (Player.update hzLatch): "reset to the same spot, again and again" (playtest,
+  // 2026-12-03). Only when the footing is this room's and she is really moved: a spot carried in
+  // from elsewhere says nothing of where the teeth are, and one she stands on needs no turning.
   if (S.room === G.roomId && Math.abs(p.x - S.x) > 8) { const into = Math.sign(p.x - S.x); p.hzLatch = into; G.rescue.face = -into; }
   p.vx = 0; p.vy = 0; p.stunT = Math.max(p.stunT || 0, 0.7); p.iT = Math.max(p.iT || 0, 1.6);
   if (G.save && G.save.flags && !G.save.flags.hzTold) { G.save.flags.hzTold = 1; G.toast(t('hz_back')); }
