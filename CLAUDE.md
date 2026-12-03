@@ -18,7 +18,7 @@ ALREADY corrected, in his words, and how often.
 | 16× | **A character looks like itself at its own size, assembled as its plate, holds only what it has and wears what it has on: the crystal sword from its plates** | "more like a ninja, not like my hero" · "holding my sword when i dont have it yet" · "a very big, oversized lion instead of its actual size" · "the same size as the wolf I am summoning" · "wrong versions of the sword" · "This is a wrong art" · "hero should change look according to gear" · "failing at actually putting them together in a natural way" · "should actually replace the parts it is covering" · "Widow looks like an ant" · "changes its size from big to small" | `fired-art` `artbible` `panels` `panel-continuity` `glimpse` `nf-break` `purify-stage` `weapon-canon` `gear-look` `venomspire-art` `gear-worn` `spider-cave` `tinker` |
 | 15× | **A boss is beaten by fighting it: no one move repeated, no place to hide, never easy, never long, built on its signature move and its weak point; its arena framed 15% in from whole, sliding sideways only** — sweep every boss with the bot that does it | "a easy hack" · "I can just simply hide where the crystal is" · "he was super easy to beat" · "a place where the lion goes inside and hide" · "the sword is weak" · "should not move with me" · "decrease zoom in with 15%" | `boss-skill` `gravehorn` `gravehorn-ground` `alpha-run` `fight-seal` `tallyman` `nf-dash` `nf-phase2` `mirejaw` `boss-ladder` `nf-ambush` `boss-cam` `hit-count` `alpha-reach` |
 | 12× | **Terrain is shaped ground she stands on, in every kingdom** — never squares, straight lines or decoration; a deck only where it is the way up, and solid; its grass painted, edgeless, bending under what walks in it | "No 90-degree elevation or walls in all game" · "instead of these green lines" · "squares stuck together" · "patches of square-shaped grasses stuck together" · "segments and fragments" · "missing the bottom segment" · "sharp edges and straight lines for the ground" | `kingdom-ground` `seam` `ring-pads` `fired-art` `grass` `palm-ledges` `ground-seamless` `palm-trunk` `arena-ground` · skill `terrain-doors` |
-| 10× | **All art, video and structures come from Higgsfield or GPT, never faked by code, in its own colour, never washed grey; keep only what he agreed and the game uses; every prompt he pastes exact** — CC0 sounds and art he asks for, credited | "You are not good at it. You can create the code... but not the art." · "boss attk graphics so basic" · "only keep the ones that we agreed on" · "absolutely not a crocodile skin" · "still using the linear circles and linear attacks" · "color saturation and contrast is horrible" · "instead of the actual power" · "The splash needs a real animation, not one picture growing" · "not very precise and accurate" | `water` `artbible` `boss-vfx` `archive-clean` `sewer` `neural-tree` `grade` `prompt-paste` · skills `art-bible` `rig-animation` |
+| 11× | **All art, video and structures come from Higgsfield or GPT, never faked by code, in its own colour, never washed grey; keep only what he agreed and the game uses; every prompt he pastes exact** — CC0 sounds and art he asks for, credited | "You are not good at it. You can create the code... but not the art." · "boss attk graphics so basic" · "only keep the ones that we agreed on" · "absolutely not a crocodile skin" · "still using the linear circles and linear attacks" · "color saturation and contrast is horrible" · "instead of the actual power" · "The splash needs a real animation, not one picture growing" · "not very precise and accurate" · "code drawn shapes instead of actual ones" | `water` `artbible` `boss-vfx` `archive-clean` `sewer` `neural-tree` `grade` `prompt-paste` · skills `art-bible` `rig-animation` |
 | 9× | **Tell the player what they have, where to go and why** | "I'm confused. I have no idea where I am" · "the arrow keeps directing me back to the gate entrance" · "no direct way that tells me how to switch" · "to direct the player to it" · "does not show any life" · "instead of these silly tags" · "The purpose is unclear" · "does not tell how to unlock it" | `shop-ask` `gear-how` `map-read` `route-arrow` `arm-lesson` `marble-glint` `foe-bar` `char-menu` `neural-tree` |
 | 9× | **An enemy is HEARD over the score, on a phone, as a real animal or a real material — recorded, never oscillators, never the same hit twice; the score never dies** — measure the level, never trust the number typed | "There is no sound for the howling" · "alfa still has no sound" · "why music stoped ?" · "why arent you looking for free libraries for voices ???" · "the old geeky useless sounds" · "keep the music playing under the roar" · "I need juice to be in the game for all kingdoms and enemies" | `juice` `meet` `voice-heard` `whatplays` `media-container` `hit-voices` `nf-phase2` `fight-foley` `howl-pace` |
 | 8× | **A door is an object that leads somewhere new; in a floor, a hole in broken ground; one ring to a frame, nothing in it** | "neon doors?" · "pods... superimposed on doors" · "a hole in the ground" · "The city gate now is gone" | `ring-gate` `city-gate` `ring-pads` `ring-wake` `pod-door` `purify-stage` `sewer` |
@@ -41,7 +41,7 @@ ALREADY corrected, in his words, and how often.
 2. **Sweep.** Fix every other place breaking the rule in the same change;
    never ask what a line above decides.
 3. **Put it in this table**, in his words: a new row, or a repeat's count
-   raised and his words added (the last fix was too narrow).
+   raised and his words added (the last fix was narrow).
 4. **Give it a harness** that fails if it returns; name it in the row.
 5. **Tell him what the sweep found**, briefly; never why.
 
@@ -53,8 +53,8 @@ He asks: **"Be honest."** · "I'm looking for your honest description."
 
 - **Plain and true, even unflattering.** Do not sell.
 - **Answer first, short.** No agent-speak or defence.
-- **He plays the game; you cannot.** His report outranks a harness.
-- **The work grows with him** here, in skills and tests. Public repo: nothing personal.
+- **He plays it; you cannot.** His report outranks a harness.
+- **The work grows** here, in skills and tests. Public repo: nothing personal.
 
 ## How to work here
 
@@ -62,15 +62,15 @@ He asks: **"Be honest."** · "I'm looking for your honest description."
   Never claim it unverified, cut scope silently or weaken a test.
 - **Report what shipped**; he decides: `docs/ART_QUEUE.md`.
 - **One branch**: `claude/clawbyte-repo-migration-byhyl8`. Fetch first.
-  Verify, push, mirror to `main` and `odyssey` (authorized).
+  Verify, push, mirror to `main` and `odyssey`.
   Never force-push, branch or reset others' work.
   Built pages: rebuild, not hand-merge.
 - **Live:** https://zaferdajani.github.io/HZD-99/ (the only URL).
 - **Story**: `docs/STORY_CANON.md` wins. **Studio**: VibeSolutions (`STUDIO`).
-- **RULE ZERO**: author at full quality; a tool derives cheaper tiers.
-- **RULE ONE**: web, phone, app and desktop shell are ONE build. After
+- **RULE ZERO**: author full quality; tools derive cheaper tiers.
+- **RULE ONE**: web, phone, app, desktop are ONE build. After
   assets, pages or input change: `node build.cjs && npm run app:pack`.
-- **Text**: `js/i18n.js`, 5 languages.
+- **Text**: `js/i18n.js`, 5 tongues.
 
 ## Commands
 
