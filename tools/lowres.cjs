@@ -85,6 +85,10 @@ function manifest() {
     if (!fs.existsSync(abs)) continue;
     const size = fs.statSync(abs).size;
     if (SKIP.has(key)) { skipped++; continue; }
+    // THE KINGDOMS' OWN BEASTS (js/wolves.js KBEAST_ART) take no small copy: the front-loaded tier's budget
+    // (tests/lowres.cjs, 2 MB) is spent, their strips are cut small already (160 px cells, at most 150 KB),
+    // and a cat-line body draws NOTHING until its own rest strip is here (groundBeastReady), never another animal
+    if (/^kb_/.test(key)) { skipped++; continue; }
     // (the bosses' effect strips, js/bossvfx.js: light added over the scene, fetched when a fight
     // begins. A quarter-size stand-in of a flash buys nothing, and two of them were what pushed the
     // tier over its 2 MB on 2026-11-25)

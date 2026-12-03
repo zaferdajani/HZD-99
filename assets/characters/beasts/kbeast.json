@@ -1,12 +1,12 @@
 {
  "salamander": {
   "cell": [
-   600,
-   256
+   373,
+   160
   ],
-  "pad": 6,
-  "bodyH": 143.4,
-  "bodyL": 537.2,
+  "pad": 4,
+  "bodyH": 87.7,
+  "bodyL": 328.5,
   "strips": {
    "idle": {
     "file": "assets/characters/beasts/salamander_idle8.webp",
@@ -52,12 +52,12 @@
  },
  "icewolf": {
   "cell": [
-   417,
-   256
+   262,
+   160
   ],
-  "pad": 6,
-  "bodyH": 204.6,
-  "bodyL": 289.2,
+  "pad": 4,
+  "bodyH": 125.1,
+  "bodyL": 176.8,
   "strips": {
    "idle": {
     "file": "assets/characters/beasts/icewolf_idle8.webp",
@@ -103,12 +103,12 @@
  },
  "wyrmling": {
   "cell": [
-   326,
-   256
+   206,
+   160
   ],
-  "pad": 6,
-  "bodyH": 199.9,
-  "bodyL": 249.6,
+  "pad": 4,
+  "bodyH": 122.3,
+  "bodyL": 152.6,
   "strips": {
    "idle": {
     "file": "assets/characters/beasts/wyrmling_idle8.webp",

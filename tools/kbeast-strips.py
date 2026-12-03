@@ -33,8 +33,8 @@ from scipy import ndimage
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = os.path.join(ROOT, 'assets/source/logbook')
 OUT = os.path.join(ROOT, 'assets/characters/beasts')
-CH = 256          # the cell height every strip is cut at (RULE ZERO: full quality; tools/lowres.cjs derives the rest)
-PAD = 6           # px left under the floor line
+CH = 160          # the cell height every strip is cut at: the beasts are drawn 45-115 px tall at the game's 540 lines, and the phone's front-loaded low tier has a fixed budget (tests/lowres.cjs); the masters stay in assets/source
+PAD = 4           # px left under the floor line
 A_MIN = 40        # alpha that counts as body
 
 # move -> (sheet, cells taken, grounded?)

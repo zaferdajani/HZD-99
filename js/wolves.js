@@ -192,11 +192,11 @@ const CAT_GAIT = { strideMul: 1.22, pitch: 0.10, runAmp: 3.0, susp: 2.2 };
 // is set from the cat's: the salamander a third LONGER than the cheetah (it is a low animal: matching
 // heights would have made it twice the cat's length), the pup a little TALLER.
 const KBEAST_ZONE = { C: 'salamander', D: 'icewolf' };
-const KBEAST_CH = 256, KBEAST_PAD = 6;
+const KBEAST_CH = 160, KBEAST_PAD = 4;
 // k = drawn cell height / hitbox height, from the idle body measured in the strip (kbeast.json):
-// salamander 537 px long in a 256 cell -> 4.46 box heights long; pup 205 px tall -> 2.30 tall
-const KBEAST_K = { salamander: 2.13, icewolf: 2.88 };
-const KBEAST_BODY = { salamander: { l: 537.2, h: 143.4 }, icewolf: { l: 289.2, h: 204.6 }, wyrmling: { l: 249.6, h: 199.9 } };
+// salamander 328.5 px long in a 160 cell -> 4.46 box heights long; pup 125.1 px tall -> 2.30 tall
+const KBEAST_K = { salamander: 2.172, icewolf: 2.942 };
+const KBEAST_BODY = { salamander: { l: 328.5, h: 87.7 }, icewolf: { l: 176.8, h: 125.1 }, wyrmling: { l: 152.6, h: 122.3 } };
 function kbStrip(b, move, cells, o) {
   return Object.assign({ img: 'kb_' + b + '_' + move, cells, k: KBEAST_K[b], pad: KBEAST_PAD / KBEAST_CH }, o || {});
 }
