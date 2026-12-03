@@ -345,7 +345,7 @@
    ],
    [
     "Moves",
-    "charge \u00b7 horn toss \u00b7 horn missile \u00b7 rear kick \u00b7 the BUCK \u00b7 the RAGE"
+    "charge · horn toss · horn missile · rear kick · the BUCK · the RAGE"
    ],
    [
     "Weak point",
@@ -400,7 +400,7 @@
    ],
    [
     "Moves",
-    "ring of notes \u00b7 aimed notes \u00b7 the TOLL \u00b7 the PEAL"
+    "ring of notes · aimed notes · the TOLL · the PEAL"
    ],
    [
     "Art in",
@@ -451,7 +451,7 @@
    ],
    [
     "Moves",
-    "claw rake \u00b7 bite \u00b7 corkscrew leap \u00b7 clinch and shake \u00b7 rend \u00b7 the HOWL that calls the pack \u00b7 the ROAR that stuns \u00b7 the FURY QUAKE"
+    "claw rake · bite · corkscrew leap · clinch and shake · rend · the HOWL that calls the pack · the ROAR that stuns · the FURY QUAKE"
    ],
    [
     "Weak point",
@@ -506,7 +506,7 @@
    ],
    [
     "Moves",
-    "staff lunge \u00b7 ember ring \u00b7 the COUNT \u00b7 the SIGHTING \u00b7 the PLUMB \u00b7 the VAULT \u00b7 the UNBINDING"
+    "staff lunge · ember ring · the COUNT · the SIGHTING · the PLUMB · the VAULT · the UNBINDING"
    ],
    [
     "Art in",
@@ -557,7 +557,7 @@
    ],
    [
     "Moves",
-    "chain lash \u00b7 collar throw \u00b7 ember ring \u00b7 the LEASH CALL"
+    "chain lash · collar throw · ember ring · the LEASH CALL"
    ],
    [
     "Art in",
@@ -608,7 +608,7 @@
    ],
    [
     "Moves",
-    "paw swipe \u00b7 heavy rake \u00b7 pounce \u00b7 bite \u00b7 rear-up slam \u00b7 null bolts \u00b7 the ROAR that freezes her \u00b7 the AMBUSH from the leaves"
+    "paw swipe · heavy rake · pounce · bite · rear-up slam · null bolts · the ROAR that freezes her · the AMBUSH from the leaves"
    ],
    [
     "Weak point",
@@ -1011,7 +1011,7 @@
    ],
    [
     "Moves",
-    "parcel toss \u00b7 route lunge \u00b7 the PEAL"
+    "parcel toss · route lunge · the PEAL"
    ],
    [
     "Art in",
@@ -1062,7 +1062,7 @@
    ],
    [
     "Moves",
-    "leap bite \u00b7 death roll \u00b7 tail slam \u00b7 the BELLOW"
+    "leap bite · death roll · tail slam · the BELLOW"
    ],
    [
     "Weak point",
@@ -1117,7 +1117,7 @@
    ],
    [
     "Moves",
-    "staff lunge \u00b7 drowning wave \u00b7 the UNDERTOW"
+    "staff lunge · drowning wave · the UNDERTOW"
    ],
    [
     "Art in",
@@ -1168,7 +1168,7 @@
    ],
    [
     "Moves",
-    "feather volley \u00b7 swoop \u00b7 talon strike \u00b7 the BROODCALL"
+    "feather volley · swoop · talon strike · the BROODCALL"
    ],
    [
     "Art in",
@@ -1473,11 +1473,11 @@
    ],
    [
     "Moves",
-    "ember spit \u00b7 tail lash \u00b7 lunge bite \u00b7 the WALL-RUN"
+    "ember spit · tail lash · lunge bite · the WALL-RUN"
    ],
    [
-    "Being made",
-    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move (with Grok)"
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
    ],
    [
     "Effects",
@@ -1486,13 +1486,14 @@
    [
     "Built",
     "Not built yet: art and plan only"
-   ],
-   [
-    "Picture",
-    "none yet: in the queue"
    ]
   ],
-  "images": []
+  "images": [
+   {
+    "url": "/_blob/a5d8ff5414a6c0c3fa9bde25a7b658c8",
+    "label": "its picture"
+   }
+  ]
  },
  {
   "char": "wyrmling",
@@ -1518,11 +1519,11 @@
    ],
    [
     "Moves",
-    "fire breath \u00b7 dive claw \u00b7 tail barb \u00b7 the SCREECH"
+    "fire breath · dive claw · tail barb · the SCREECH"
    ],
    [
-    "Being made",
-    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move (with Grok)"
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
    ],
    [
     "Effects",
@@ -1531,13 +1532,14 @@
    [
     "Built",
     "Not built yet: art and plan only"
-   ],
-   [
-    "Picture",
-    "none yet: in the queue"
    ]
   ],
-  "images": []
+  "images": [
+   {
+    "url": "/_blob/81b72ddc5ae5c22bb3f70c6799d0e80d",
+    "label": "its picture"
+   }
+  ]
  },
  {
   "char": "orthrus",
@@ -1563,15 +1565,11 @@
    ],
    [
     "Moves",
-    "double bite \u00b7 charge \u00b7 maul \u00b7 the TWIN HOWL"
+    "double bite · charge · maul · the TWIN HOWL"
    ],
    [
     "Art in",
-    "attack, attack 2, attack 3, guard, special 1"
-   ],
-   [
-    "Being made",
-    "its picture, jump and fall, wake-up, defeat, hurt and stun, idle, run, move (with Grok)"
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
    ],
    [
     "Effects",
@@ -1583,10 +1581,15 @@
    ],
    [
     "Picture",
-    "none yet: in the queue"
+    "TWO DESIGNS: ChatGPT drew a grey two-headed hound with purple seams (its picture, idle, move); Grok drew its other ten moves earlier, with no picture to follow, as a leaner rust-brown dog. One has to go."
    ]
   ],
-  "images": []
+  "images": [
+   {
+    "url": "/_blob/df5787ba6fd7b01f43ba6f05f4ffeb75",
+    "label": "its picture"
+   }
+  ]
  },
  {
   "char": "basilisk",
@@ -1612,7 +1615,7 @@
    ],
    [
     "Moves",
-    "petrifying gaze \u00b7 strike \u00b7 constrict \u00b7 the BURROW"
+    "petrifying gaze · strike · constrict · the BURROW"
    ],
    [
     "Being made",
@@ -1657,7 +1660,7 @@
    ],
    [
     "Moves",
-    "anvil smash \u00b7 backhand \u00b7 molten vent \u00b7 the STOMP"
+    "anvil smash · backhand · molten vent · the STOMP"
    ],
    [
     "Being made",
@@ -1702,7 +1705,7 @@
    ],
    [
     "Moves",
-    "cinder shower \u00b7 drop \u00b7 the PEAL"
+    "cinder shower · drop · the PEAL"
    ],
    [
     "Art in",
@@ -1753,7 +1756,7 @@
    ],
    [
     "Moves",
-    "spike volley \u00b7 pounce \u00b7 tail sting \u00b7 wing buffet \u00b7 the ROAR \u00b7 the AIR DIVE"
+    "spike volley · pounce · tail sting · wing buffet · the ROAR · the AIR DIVE"
    ],
    [
     "Weak point",
@@ -1802,7 +1805,7 @@
    ],
    [
     "Moves",
-    "ladle swing \u00b7 slag pour \u00b7 the CASTING"
+    "ladle swing · slag pour · the CASTING"
    ],
    [
     "Art in",
@@ -1853,7 +1856,7 @@
    ],
    [
     "Moves",
-    "fireball lob \u00b7 tail slam \u00b7 nose-dive drop \u00b7 bellows blast \u00b7 the FORGE BELL \u00b7 the MELTDOWN"
+    "fireball lob · tail slam · nose-dive drop · bellows blast · the FORGE BELL · the MELTDOWN"
    ],
    [
     "Art in",
@@ -2107,7 +2110,7 @@
    ],
    [
     "Moves",
-    "antler charge \u00b7 rear and stamp \u00b7 antler toss \u00b7 the FROST BELL"
+    "antler charge · rear and stamp · antler toss · the FROST BELL"
    ],
    [
     "Art in",
@@ -2152,15 +2155,11 @@
    ],
    [
     "Moves",
-    "ice boulder throw \u00b7 double-fist slam \u00b7 swipe \u00b7 the CHEST-BEAT ROAR"
+    "ice boulder throw · double-fist slam · swipe · the CHEST-BEAT ROAR"
    ],
    [
     "Art in",
-    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, guard, hurt and stun, idle, run, special 1, move"
-   ],
-   [
-    "Being made",
-    "defeat (with Grok)"
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
    ],
    [
     "Effects",
@@ -2169,13 +2168,14 @@
    [
     "Built",
     "Not built yet: art and plan only"
-   ],
-   [
-    "Picture",
-    "none yet: in the queue"
    ]
   ],
-  "images": []
+  "images": [
+   {
+    "url": "/_blob/cdee6fce72971e88b6c31e85c3a1e661",
+    "label": "its picture"
+   }
+  ]
  },
  {
   "char": "frostwyrm",
@@ -2201,7 +2201,7 @@
    ],
    [
     "Moves",
-    "burst from the snow \u00b7 frost breath \u00b7 tail sweep \u00b7 the WHITEOUT"
+    "burst from the snow · frost breath · tail sweep · the WHITEOUT"
    ],
    [
     "Art in",
@@ -2246,7 +2246,7 @@
    ],
    [
     "Moves",
-    "silent swoop \u00b7 talon grab \u00b7 frost shriek \u00b7 the HEAD TURN"
+    "silent swoop · talon grab · frost shriek · the HEAD TURN"
    ],
    [
     "Art in",
@@ -2291,15 +2291,11 @@
    ],
    [
     "Moves",
-    "lunge bite \u00b7 frost breath \u00b7 pack howl rush \u00b7 the HOWL"
+    "lunge bite · frost breath · pack howl rush · the HOWL"
    ],
    [
     "Art in",
-    "its picture, idle, move"
-   ],
-   [
-    "Being made",
-    "jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, run, special 1 (with Grok)"
+    "its picture, jump and fall, attack, attack 2, attack 3, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
    ],
    [
     "Effects",
@@ -2308,13 +2304,14 @@
    [
     "Built",
     "Not built yet: art and plan only"
-   ],
-   [
-    "Picture",
-    "none yet: in the queue"
    ]
   ],
-  "images": []
+  "images": [
+   {
+    "url": "/_blob/5788b79c253ec9117282b6ed224e1e0e",
+    "label": "its picture"
+   }
+  ]
  },
  {
   "char": "lattice",
@@ -2340,7 +2337,7 @@
    ],
    [
     "Moves",
-    "ice columns \u00b7 spike shots \u00b7 the PEAL"
+    "ice columns · spike shots · the PEAL"
    ],
    [
     "Art in",
@@ -2391,15 +2388,15 @@
    ],
    [
     "Moves",
-    "ice dive \u00b7 feather blades \u00b7 talon rake \u00b7 beak strike \u00b7 the BLIZZARD WINGS \u00b7 the SCREECH"
+    "ice dive · feather blades · talon rake · beak strike · the BLIZZARD WINGS · the SCREECH"
    ],
    [
     "Weak point",
     "its wing joints after a dive"
    ],
    [
-    "Being made",
-    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move (with Grok)"
+    "Art in",
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
    ],
    [
     "Effects",
@@ -2408,13 +2405,14 @@
    [
     "Built",
     "Not built yet: art and plan only"
-   ],
-   [
-    "Picture",
-    "none yet: in the queue"
    ]
   ],
-  "images": []
+  "images": [
+   {
+    "url": "/_blob/400f2ad1db13b38f0e30ea91ca940754",
+    "label": "its picture"
+   }
+  ]
  },
  {
   "char": "redactor",
@@ -2440,7 +2438,7 @@
    ],
    [
     "Moves",
-    "stylus thrust \u00b7 redaction bar \u00b7 ERASURE"
+    "stylus thrust · redaction bar · ERASURE"
    ],
    [
     "Art in",
@@ -2491,7 +2489,7 @@
    ],
    [
     "Moves",
-    "void lance \u00b7 shard fan \u00b7 frost dash \u00b7 nova \u00b7 ABSOLUTE ZERO \u00b7 the INFORMATION PRISON"
+    "void lance · shard fan · frost dash · nova · ABSOLUTE ZERO · the INFORMATION PRISON"
    ],
    [
     "Art in",
@@ -2678,7 +2676,7 @@
    ],
    [
     "Moves",
-    "wheel cut \u00b7 shard spray \u00b7 the FACET"
+    "wheel cut · shard spray · the FACET"
    ],
    [
     "Art in",
@@ -2729,7 +2727,7 @@
    ],
    [
     "Moves",
-    "dash slash \u00b7 pounce \u00b7 refracted spread \u00b7 the LIGHT-SPLIT VANISH \u00b7 the ARC OVERLOAD"
+    "dash slash · pounce · refracted spread · the LIGHT-SPLIT VANISH · the ARC OVERLOAD"
    ],
    [
     "Art in",
@@ -3380,7 +3378,7 @@
    ],
    [
     "Moves",
-    "ram \u00b7 backwards sting \u00b7 head-butt \u00b7 slam \u00b7 the WAX SEAL"
+    "ram · backwards sting · head-butt · slam · the WAX SEAL"
    ],
    [
     "Weak point",
@@ -3434,19 +3432,15 @@
    ],
    [
     "Moves",
-    "drop and bite \u00b7 swing \u00b7 foreleg stab \u00b7 floor bite \u00b7 STRINGING threads \u00b7 the WRAP"
+    "drop and bite · swing · foreleg stab · floor bite · STRINGING threads · the WRAP"
    ],
    [
     "Weak point",
-    "its thread \u2014 cut it and she falls on her back"
+    "its thread — cut it and she falls on her back"
    ],
    [
     "Art in",
-    "its picture, jump and fall, attack, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
-   ],
-   [
-    "Being made",
-    "attack 2 (with Grok)"
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
    ],
    [
     "Effects",
@@ -3459,12 +3453,12 @@
   ],
   "images": [
    {
-    "url": "/_blob/a89a633df18ab3bbb36633a0fd6bda5a",
-    "label": "A"
+    "label": "A",
+    "url": "/_blob/a89a633df18ab3bbb36633a0fd6bda5a"
    },
    {
-    "url": "/_blob/c9431675532f96b8ed187a811722bd02",
-    "label": "B"
+    "label": "B",
+    "url": "/_blob/c9431675532f96b8ed187a811722bd02"
    }
   ]
  },
@@ -3492,7 +3486,7 @@
    ],
    [
     "Moves",
-    "censer lash \u00b7 hip swing \u00b7 the PUFF \u00b7 the HOOK \u00b7 the SMOKE BANK"
+    "censer lash · hip swing · the PUFF · the HOOK · the SMOKE BANK"
    ],
    [
     "Art in",
@@ -3542,7 +3536,7 @@
    ],
    [
     "Moves",
-    "tail strike \u00b7 pincer grab \u00b7 claw sweep \u00b7 rear lash \u00b7 three-stab fury \u00b7 the BURROW \u00b7 the SAND-SWEEP"
+    "tail strike · pincer grab · claw sweep · rear lash · three-stab fury · the BURROW · the SAND-SWEEP"
    ],
    [
     "Weak point",
@@ -3859,15 +3853,11 @@
    ],
    [
     "Moves",
-    "sand flick \u00b7 surge bite \u00b7 DIGGING the funnel"
+    "sand flick · surge bite · DIGGING the funnel"
    ],
    [
     "Art in",
-    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, idle, run, special 1"
-   ],
-   [
-    "Being made",
-    "hurt and stun, move (with Grok)"
+    "its picture, jump and fall, attack, attack 2, wake-up, defeat, guard, hurt and stun, idle, run, special 1, move"
    ],
    [
     "Effects",
@@ -3880,12 +3870,12 @@
   ],
   "images": [
    {
-    "url": "/_blob/2f00939dd63306b3f2dbb10d950768f6",
-    "label": "A"
+    "label": "A",
+    "url": "/_blob/2f00939dd63306b3f2dbb10d950768f6"
    },
    {
-    "url": "/_blob/0494d5e065ed30d398eb165113e66778",
-    "label": "B"
+    "label": "B",
+    "url": "/_blob/0494d5e065ed30d398eb165113e66778"
    }
   ]
  },
@@ -3913,7 +3903,7 @@
    ],
    [
     "Moves",
-    "ball roll \u00b7 rebound \u00b7 growing the ball"
+    "ball roll · rebound · growing the ball"
    ],
    [
     "Art in",
@@ -3963,7 +3953,7 @@
    ],
    [
     "Moves",
-    "pin fan \u00b7 aimed pin \u00b7 the RELOAD"
+    "pin fan · aimed pin · the RELOAD"
    ],
    [
     "Art in",
@@ -4013,7 +4003,7 @@
    ],
    [
     "Moves",
-    "the SNAP \u00b7 the FLIGHT"
+    "the SNAP · the FLIGHT"
    ],
    [
     "Art in",
@@ -4203,7 +4193,7 @@
    ],
    [
     "Moves",
-    "focused beam \u00b7 lunge \u00b7 the PEAL"
+    "focused beam · lunge · the PEAL"
    ],
    [
     "Art in",
@@ -4254,7 +4244,7 @@
    ],
    [
     "Moves",
-    "gaze \u00b7 staff lunge \u00b7 the STARE"
+    "gaze · staff lunge · the STARE"
    ],
    [
     "Art in",
@@ -4309,7 +4299,7 @@
    ],
    [
     "Moves",
-    "null wave \u00b7 tendril lash \u00b7 amplifier beam \u00b7 song rings \u00b7 the HIJACKED SONG \u00b7 TOTAL NULL \u00b7 SHEDDING a band"
+    "null wave · tendril lash · amplifier beam · song rings · the HIJACKED SONG · TOTAL NULL · SHEDDING a band"
    ],
    [
     "Art in",
@@ -4360,15 +4350,11 @@
    ],
    [
     "Moves",
-    "the gaze \u00b7 scan \u00b7 crane clamp \u00b7 arm sweep \u00b7 THE STOLEN SONG \u00b7 THE CONSTRUCTS"
+    "the gaze · scan · crane clamp · arm sweep · THE STOLEN SONG · THE CONSTRUCTS"
    ],
    [
     "Art in",
-    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, defeat, guard, idle, run, special 1, special 2, move"
-   ],
-   [
-    "Being made",
-    "wake-up, hurt and stun (with Grok)"
+    "its picture, jump and fall, attack, attack 2, attack 3, attack 4, wake-up, defeat, guard, hurt and stun, idle, run, special 1, special 2, move"
    ],
    [
     "Effects",
@@ -4381,12 +4367,12 @@
   ],
   "images": [
    {
-    "url": "/_blob/adf80bb0c48967b9049c94ed7a36c261",
-    "label": "A"
+    "label": "A",
+    "url": "/_blob/adf80bb0c48967b9049c94ed7a36c261"
    },
    {
-    "url": "/_blob/ca3c58e478391d1c27a85e37338a6023",
-    "label": "B"
+    "label": "B",
+    "url": "/_blob/ca3c58e478391d1c27a85e37338a6023"
    }
   ]
  },
@@ -4540,7 +4526,7 @@
    ],
    [
     "Moves",
-    "THE STEP-DOWN - it notices her and comes for her \u00b7 HUSH, the three-cut phrase \u00b7 the lunge that crosses the screen \u00b7 the falling cut from above \u00b7 THE CADENCE (its signature) \u00b7 THE AGENTS' TOOLS (it calls them from its sleeve)"
+    "THE STEP-DOWN - it notices her and comes for her · HUSH, the three-cut phrase · the lunge that crosses the screen · the falling cut from above · THE CADENCE (its signature) · THE AGENTS' TOOLS (it calls them from its sleeve)"
    ],
    [
     "Built",

@@ -11,7 +11,7 @@ const RAW = 'https://raw.githubusercontent.com/zaferdajani/HZD-99/main/';
 const takes = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/logbook/takes.json'), 'utf8'));
 const ASCII = t => t.replace(/[—–]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/×/g, 'x').replace(/→/g, '->');
 // the pictures that came back wrong and are drawn again even though a take is archived
-const AGAIN = new Set(['hero.sheet.wake', 'hero.sheet.unplug', 'hero.sheet.cable_tug', 'hero.sheet.first_steps', 'final.paint.ending', 'final.world.ledges',
+const AGAIN = new Set(['hero.sheet.wake', 'hero.sheet.unplug', 'hero.sheet.cable_tug', 'hero.sheet.first_steps', 'final.world.ledges',
   'world.dragon.ledges', 'world.dragon.ground_fringe',
   // 2026-12-02, the last eleven off the pack: all six hero sheets carry the sword on her back (the old wording ran), the Cradle's
   // layers and its first three kingdom looks were drawn from the draft chair and are a different machine from the approved plate,

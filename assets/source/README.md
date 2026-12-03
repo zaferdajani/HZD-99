@@ -762,6 +762,14 @@ an approved one is the reference every later picture of that character is drawn 
 `logbook/refs/` holds reference copies resized to what Higgsfield accepts (at least 640 px, aspect
 0.5–2.3), and `guard_turn.jpg`, the shield-walker's row cut from `characters/npc_6yaw.webp`.
 
+**ChatGPT round (2026-12-03), NOT SHIPPED.** 65 pictures the owner made in ChatGPT (OpenAI GPT Image) from
+`docs/logbook/chatgpt/CLAWBYTE_CHATGPT.md` and sent back as verified zips with SHA256 sums (all matched): the
+plates and full move sets of the salamander, the cinder wyrmling and HOARFROST, Orthrus's plates with idle and
+move, ten Fenrir-pup moves, the yeti's defeat, WIDOWLOOM's attack 2, PITMAW's move and hurt, THE EYE's wake-up
+and hurt, and the ending painting drawn again. Taken in by file name with `tools/chatgpt-take.cjs`; in
+`docs/logbook/takes.json` their `hf` reads `gpt:<file name>`. Orthrus now has two designs (ChatGPT's grey plate,
+Grok's earlier rust-brown sheets): the owner picks.
+
 `logbook/cave/` is THE SPIDER CAVE's environment set (2026-11-29, the same website round, GPT Image
 2.6, two takes each; ids in `docs/logbook/takes.json` under `cave.env.*`): the far cave, the middle
 plane of rock, silk drapes, sheet, funnel and orb webs, a sheet of strands, and the faded background
