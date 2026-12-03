@@ -176,9 +176,10 @@ player's input rules.
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
 |---|---|---|---|---|
-| 1 | `assets/manhua/ch1/clean/p14.webp` (p14 panel 1) | [23, 18, 1154, 334] | — (silent) |  |
-| 2 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk) | [0, 0, 1600, 1075] | — (silent) |  |
-| 3 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk (his face)) | [650, 215, 900, 452] | `pc_bored` | She was nothing to it. It got bored of her. |
+| 1 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk) | [0, 0, 1600, 1075] | — (silent) |  |
+| 2 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk (his face)) | [650, 215, 900, 452] | `pc_bored` | She was nothing to it. It got bored of her. |
+
+The former p14 swipe crop is deliberately not part of this automatic meeting: the current entry has no contact beat. Its original fired source remains under `assets/source/manhua/ch1/clean/` for parity review, but is not shipped as an in-game panel.
 
 ### break — NULLFANG resists
 

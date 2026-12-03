@@ -1,0 +1,32 @@
+
+── prompt-paste  — every prompt handed over to be pasted into Higgsfield is exact (owner, 2026-12-02: "not very precise and accurate"): each reference a real link to a picture in the repo, each prompt plain ASCII and short enough to paste whole
+── prompt-paste — every prompt handed over is exact, whole and pasteable
+ok   A  finalboss.md: every reference is a link to a picture in the repo  "41 blocks"
+ok   B  finalboss.md: every prompt is plain ASCII
+ok   C  finalboss.md: every prompt pastes whole (at most 2600 characters)
+ok   A  finalboss_redo.md: every reference is a link to a picture in the repo  "3 blocks"
+ok   B  finalboss_redo.md: every prompt is plain ASCII
+ok   C  finalboss_redo.md: every prompt pastes whole (at most 2600 characters)
+ok   A  terrain_redo.md: every reference is a link to a picture in the repo  "8 blocks"
+ok   B  terrain_redo.md: every prompt is plain ASCII
+ok   C  terrain_redo.md: every prompt pastes whole (at most 2600 characters)
+ok   A  terrain_kit.md: every reference is a link to a picture in the repo  "42 blocks"
+ok   B  terrain_kit.md: every prompt is plain ASCII
+ok   C  terrain_kit.md: every prompt pastes whole (at most 2600 characters)
+ok   A  wake_room.md: every reference is a link to a picture in the repo  "15 blocks"
+ok   B  wake_room.md: every prompt is plain ASCII
+ok   C  wake_room.md: every prompt pastes whole (at most 2600 characters)
+ok   A  gaps.md: every reference is a link to a picture in the repo  "40 blocks"
+ok   B  gaps.md: every prompt is plain ASCII
+ok   C  gaps.md: every prompt pastes whole (at most 2600 characters)
+ok   A  units.md: every reference is a link to a picture in the repo  "257 blocks"
+ok   B  units.md: every prompt is plain ASCII
+ok   C  units.md: every prompt pastes whole (at most 2600 characters)
+ok   D  chatgpt/CLAWBYTE_CHATGPT.md: every attachment is a link to a picture in the repo, or a picture saved from an earlier block  "425 blocks"
+ok   E  chatgpt/CLAWBYTE_CHATGPT.md: every prompt is plain ASCII, whole, and names nothing ChatGPT does not have
+ok   F  chatgpt/CLAWBYTE_CHATGPT.md: every block names the file its picture is saved as
+
+OK — every prompt handed over is exact, whole and pasteable
+   (prompt-paste: 0.1 s)
+
+all 1 harnesses ran
