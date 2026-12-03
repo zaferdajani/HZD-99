@@ -6128,6 +6128,18 @@
    "hf": "71670ae9-ebfa-4648-bb28-17035309884a",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake7/lb/world.dragon.ledges_2.jpg",
    "asset": "/_blob/ce3ad6579f639e7459c6849266fa3bfb"
+  },
+  {
+   "file": "assets/source/logbook/world/dragon_ledges_3.webp",
+   "hf": "gpt:world.dragon.ledges__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/world.dragon.ledges_3.jpg",
+   "asset": "/_blob/dd0690e8eee935c305bbd8c71e53868f"
+  },
+  {
+   "file": "assets/source/logbook/world/dragon_ledges_4.webp",
+   "hf": "gpt:world.dragon.ledges__B.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/world.dragon.ledges_4.jpg",
+   "asset": "/_blob/ceb95dffbae70bb215abb183d9c862c2"
   }
  ],
  "world.dragon.ground_fringe": [
@@ -6980,6 +6992,12 @@
    "hf": "fc083c76-9586-48fd-9460-4eda8ae2a367",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake7/lb/final.world.ledges_3.jpg",
    "asset": "/_blob/77e9689f5b1ec4c6d5350680165b95c0"
+  },
+  {
+   "file": "assets/source/logbook/final/world_ledges_4.webp",
+   "hf": "gpt:final.world.ledges__B.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/final.world.ledges_4.jpg",
+   "asset": "/_blob/87e0406843825128c243da33ecb7dca1"
   }
  ],
  "wake.fx.unplug": [
@@ -8373,6 +8391,12 @@
    "hf": "gpt:salamander.approve.plate__B.png",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/salamander.approve.plate_0.jpg",
    "asset": "/_blob/a5d8ff5414a6c0c3fa9bde25a7b658c8"
+  },
+  {
+   "file": "assets/source/logbook/salamander/approve_plate_1.webp",
+   "hf": "gpt:salamander.approve.plate__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/salamander.approve.plate_1.jpg",
+   "asset": "/_blob/28aa844b7e25eb127607e9ef0989a6a7"
   }
  ],
  "salamander.sheet.air": [
@@ -8611,6 +8635,14 @@
    "hf": "gpt:yeti.sheet.end__A.png",
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/yeti.sheet.end_0.jpg",
    "asset": "/_blob/8b903e28ab80a2bd3453727f775d4af4"
+  }
+ ],
+ "world.nest.ledges": [
+  {
+   "file": "assets/source/logbook/world/nest_ledges_0.webp",
+   "hf": "gpt:world.nest.ledges__B.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/world.nest.ledges_0.jpg",
+   "asset": "/_blob/d305a39824a89ccbc487937226867356"
   }
  ]
 }

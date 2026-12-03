@@ -126,5 +126,53 @@
    1024
   ],
   "bytes": 102014
+ },
+ "C/ledge_s.webp": {
+  "src": "dragon_ledges_4",
+  "size": [
+   404,
+   107
+  ],
+  "bytes": 13246
+ },
+ "C/ledge_m.webp": {
+  "src": "dragon_ledges_4",
+  "size": [
+   724,
+   128
+  ],
+  "bytes": 25556
+ },
+ "C/ledge_l.webp": {
+  "src": "dragon_ledges_4",
+  "size": [
+   909,
+   76
+  ],
+  "bytes": 21102
+ },
+ "E/ledge_s.webp": {
+  "src": "nest_ledges_0",
+  "size": [
+   474,
+   124
+  ],
+  "bytes": 24300
+ },
+ "E/ledge_m.webp": {
+  "src": "nest_ledges_0",
+  "size": [
+   746,
+   135
+  ],
+  "bytes": 33012
+ },
+ "E/ledge_l.webp": {
+  "src": "nest_ledges_0",
+  "size": [
+   913,
+   87
+  ],
+  "bytes": 32708
  }
 }
