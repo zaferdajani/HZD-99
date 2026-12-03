@@ -94,7 +94,7 @@
     if (G.roomId === want && player) {
       const s = stand();
       player.x = s.x; player.y = s.y; player.vx = 0; player.vy = 0;
-      player.lastSafe = { x: player.x, y: player.y };
+      player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
       updateCam(player.x, player.y, G.roomDef.w * TILE, G.roomDef.h * TILE, 1);
     }
     G.state = 'PLAY';

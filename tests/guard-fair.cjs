@@ -1,8 +1,8 @@
 // THE MEADOW'S SHIELDED WALKER CANNOT BE FARMED FROM A PALM, AND REMEMBERS ITS WOUNDS — playtest,
 // 2026-12-03: "The A1 shield guard can be cheesed from a palm top (it can't reach, she heals there,
 // pogoes it); its health was back to full when she returned. Also it blocks the route back after a death."
-//   A  with her on the palm's crown over it, it does not stand under her: it backs off, face to her,
-//      to where she has to come down to fight it (before: it stood under the crown the whole time)
+//   A  with her on the palm's crown over it, it does not stand under her: it walks off to where she
+//      has to come down to fight it and stands there facing her (before: it stood under the crown)
 //   B  a blow she landed is still there when she comes back through the door (before: whole again)
 //   C  ...and after she dies and wakes at a pod, it is whole again (a death is a new start for it)
 //   D  no page errors
@@ -55,7 +55,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
     out.C = { full, afterDeath: gd.hp };
     return out;
   });
-  check('A  on the palm\'s crown over it, it does not stand under her: it backs off, face to her', R.A.underShare <= 0.1 && R.A.endDx >= 130 && R.A.faces, R.A);
+  check('A  on the palm\'s crown over it, it does not stand under her: it walks off and stands facing her', R.A.underShare <= 0.1 && R.A.endDx >= 130 && R.A.faces, R.A);
   check('B  a wound she left is there when she comes back', R.B.back === Math.round(R.B.full / 2), R.B);
   check('C  after a death it is whole again', R.C.afterDeath === R.C.full, R.C);
   check('D  no page errors', errs.length === 0, errs.slice(0, 2));

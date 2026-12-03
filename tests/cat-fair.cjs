@@ -12,8 +12,9 @@
 //   C  no chain: standing still with her back to it for 14 s, never two cat-bites closer than
 //      2.4 s (CAT_HUNT.rebite), nothing but the bite hurts her (its body touching her used to count
 //      in every state: spent, backing off, skidding past), and she is not dead at the end
-//   D  the opening is clear: after every lunge it lies spent for CAT_HUNT.spent, and after a bite
-//      that landed it lies right in front of her (within 90 px), not a lunge's length past her
+//   D  the opening is clear: after every lunge it lies spent (its winded window, then the pant) for
+//      CAT_HUNT.spent — 0.75 s before — and after a bite that landed it lies right in front of her
+//      (within 90 px), not a lunge's length past her
 //   E  a sane fight: the skilled bot (steps out of the coil, punishes the spent window) kills it in
 //      at most 10 real swings, losing at most one core, in both caves. Before: it never won in 30 s —
 //      0.75 s of pant, a lunge's length past her, then straight back off to 265 px, so a player who
@@ -50,7 +51,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
       t = f / 60;
       G.dialog = G.cut = G.panels = G.meet = G.wake = null; G.state = 'PLAY'; G.toasts = [];
       for (const k in keys) keys[k] = 0; for (const k in keysP) keysP[k] = 0;
-      hist.push({ coil: cat.coilT > 0, lunge: cat.lungeT > 0, winded: cat.windedT > 0, cx: cat.x + cat.w / 2 });
+      hist.push({ coil: cat.coilT > 0, lunge: cat.lungeT > 0, winded: cat.windedT > 0 || (cat.panT || 0) > 0, cx: cat.x + cat.w / 2 });   // (down: drawn winded, as a person sees it)
       const seen = hist[Math.max(0, hist.length - 16)];
       const pcx = player.x + player.w / 2, dx = seen.cx - pcx, ad = Math.abs(dx);
       if (mode === 'away') { if (f % 3 === 0) keys.ArrowLeft = 1; }          // ambling off with her back to it
@@ -70,8 +71,10 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
       update(1 / 60);
       if (bites.length > nb) nearAfterBite.push(Math.round(Math.abs(cat.x + cat.w / 2 - (player.x + player.w / 2))));
       if (player.swing && player.swing !== lastSw) swings++; lastSw = player.swing;
-      if (cat.windedT > 0) spentF++; else if (wasW) { spent.push(+(spentF / 60).toFixed(2)); spentF = 0; }
-      wasW = cat.windedT > 0;
+      // (spent = its winded window and the pant after it: down, still, open)
+      const down = cat.windedT > 0 || (cat.panT || 0) > 0;
+      if (down) spentF++; else if (wasW) { spent.push(+(spentF / 60).toFixed(2)); spentF = 0; }
+      wasW = down;
       if (player.dead || cat.dead || cat.disabled) break;
     }
     let minGap = 99; for (let i = 1; i < bites.length; i++) minGap = Math.min(minGap, bites[i].t - bites[i - 1].t);

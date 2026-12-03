@@ -735,6 +735,7 @@ function camJumping(p) {
 // a guardian's fight frames its arena fitted, then this much closer (owner, 2026-11-28: 15%)
 const BOSS_FRAME_IN = 1.15;
 function updateCam(px, py, rw, rh, dt) {
+  cam.aimX = px; cam.aimY = py;   // who it was last aimed at (js/sight.js foeInFrame reads a stale frame by it)
   const robo = !(typeof isHero === 'function' && isHero()) && !(typeof window !== 'undefined' && window.EDITOR);
   const baseZoom = robo && typeof PRESENTATION !== 'undefined' ? PRESENTATION.explorationZoom : 1;
   let wantZoom = baseZoom;

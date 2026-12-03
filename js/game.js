@@ -1383,6 +1383,7 @@ function loadRoom(id) {
   // very next poll of each to read the current physical state as fresh,
   // without asking the player to actually let go first.
   keys.VU = 0; GP_PREV.GP_U = false;
+  G.rescue = null;                     // a reset in the dark belongs to its room: it never lands her in the next one
   foeWoundsKeep();                     // a machine she hurt stays hurt while she lives (below)
   G.roomId = id; G.roomDef = ROOMS[id]; G.grid = buildRoom(id);
   surfCurve = null; surfRoom = null;   // the surface curve belongs to the room
@@ -2121,7 +2122,7 @@ function demoStop(side) {
   else if (side === 'B') { player.y = H - player.h - 8; player.vy = 0; }
   else if (side === 'L') { player.x = 8; player.vx = 40; }
   else { player.x = W - player.w - 8; player.vx = -40; }
-  player.lastSafe = { x: player.x, y: player.y };
+  player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
   G.state = 'MORE'; G.moreIdx = 0;
   sfx('ui');
 }
@@ -2190,11 +2191,15 @@ function moreLayout() {
 // it comes back, and the first time it is said in words what happened.
 function hazardRescue(p) {
   if (!p || p.dead || G.rescue) return;
-  G.rescue = { t: 0, T: 0.7, at: 0.24, done: false, x: p.lastSafe.x, y: p.lastSafe.y, hx: p.x, hy: p.y };
+  // the clear footing of THIS room first; else the looser one of this room; else where she came in
+  const S = p.lastSafe && p.lastSafe.room === G.roomId ? p.lastSafe
+    : p.lastSafeNear && p.lastSafeNear.room === G.roomId ? p.lastSafeNear : p.lastSafe;
+  G.rescue = { t: 0, T: 0.7, at: 0.24, done: false, x: S.x, y: S.y, hx: p.x, hy: p.y };
   // set down FACING AWAY from the teeth, and the stick that carried her in held off until it
   // is let go (Player.update hzLatch): "reset to the same spot, again and again" (playtest, 2026-12-03)
-  const into = Math.sign(p.x - p.lastSafe.x) || p.face || 1;
-  p.hzLatch = into; G.rescue.face = -into;
+  // (set down where she already stands, nothing is turned or held)
+  // (and only on footing she found in this room: a spot carried in from elsewhere says nothing of where the teeth are)
+  if (S.room === G.roomId && Math.abs(p.x - S.x) > 8) { const into = Math.sign(p.x - S.x); p.hzLatch = into; G.rescue.face = -into; }
   p.vx = 0; p.vy = 0; p.stunT = Math.max(p.stunT || 0, 0.7); p.iT = Math.max(p.iT || 0, 1.6);
   if (G.save && G.save.flags && !G.save.flags.hzTold) { G.save.flags.hzTold = 1; G.toast(t('hz_back')); }
 }
@@ -2375,7 +2380,7 @@ function applyTransition() {
     player.tCarry = 1.0;
   }
   else { player.x = clamp(from.x, 40, W - 60); player.y = 4; player.vy = Math.max(from.vy, 80); }
-  player.vx = from.vx; player.lastSafe = { x: player.x, y: player.y };
+  player.vx = from.vx; player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
   // ...and the carry is now the FALLBACK: where the room above has a ledge
   // beside the hole she is lifted onto it (climbStart), the way the owner
   // asked for, and the state-based carry only runs where it does not.
@@ -2391,7 +2396,7 @@ function applyTransition() {
     G.climb = null;              // the bridge places her, not a ledge arc
     player.tCarry = 0;           // the bridge places her; no shaft to climb
     player.y = 15 * TILE - player.h; player.vy = 0;
-    player.lastSafe = { x: player.x, y: player.y };
+    player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
     sfx('cast'); cam.shake = Math.max(cam.shake, 3);
     for (let i = 0; i < 12; i++)
       addPart(6 * TILE + rnd(0, 3 * TILE), 15 * TILE + rnd(-3, 3),
@@ -2549,7 +2554,7 @@ function vlinkHandover(side, dest) {
   vlinkFadeArm(ox, oy);                             // the last frame of this room, kept to ease out of
   loadRoom(dest);
   player.x = px - ox; player.y = py - oy;
-  player.lastSafe = { x: player.x, y: Math.max(0, Math.min(player.y, G.roomDef.h * TILE - player.h - 4)) };
+  player.lastSafe = { x: player.x, y: Math.max(0, Math.min(player.y, G.roomDef.h * TILE - player.h - 4)), room: G.roomId };
   cam.x = cx - ox; cam.y = cy - oy; cam.look = look; cam.lead = lead; cam.zoom = zoom;
   cam.lookDir = ld; cam.lookHold = lh;
   cam.room = G.roomId;                              // no snap: updateCam keeps lerping
@@ -2854,7 +2859,7 @@ function climbStep(dt) {
     // her, so the landing squash, dust and sound are the ordinary ones
     player.x = k.x1; player.y = k.y1 - 0.5;
     player.vy = 90; player.vx *= 0.25;
-    player.lastSafe = { x: player.x, y: k.y1 };
+    player.lastSafe = { x: player.x, y: k.y1, room: G.roomId };
     G.climb = null;
   }
 }
@@ -13778,7 +13783,7 @@ function updateGateWalk(dt) {
       player.vx = 0; player.vy = 0;
       player.face = player.faceVis = 1;
       if (g.def && g.def.ax != null) gateSetDown();   // a door with no declared arrival keeps the drop it always had
-      player.lastSafe = { x: player.x, y: player.y };
+      player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
     }
     if (typeof packCarryArm === 'function') packCarryArm();   // through the ring with her
   }

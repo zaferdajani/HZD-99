@@ -2140,11 +2140,11 @@ const HERO_EYE = {
 // Every row was checked on tools/moodshot.cjs, and two were rewritten because
 // of it: `sad` first differed from `calm` only in brightness (a droop the eye
 // cannot see is not a droop) and `curious` was a second `excited`.
-// THE SLUMP IS A REST'S POSE: one core left, on her feet, standing still with nothing held
-// for this long, and nothing hunting her (tests/slump.cjs)
-const HERO_SLUMP_AFTER = 1.2;
+// THE SLUMP IS A REST'S POSE: one core left, on her feet, standing still with no direction held,
+// and nothing near her or hunting her (tests/slump.cjs)
 function heroSlumps(p) {
-  if (!p || p.cores > 1 || !p.on || Math.abs(p.vx || 0) > 2 || (p.idleT || 0) < HERO_SLUMP_AFTER) return false;
+  if (!p || p.cores > 1 || !p.on || Math.abs(p.vx || 0) > 2) return false;
+  if (typeof IN_D === 'function' && typeof G !== 'undefined' && G.state === 'PLAY' && (IN_D('LEFT') || IN_D('RIGHT'))) return false;
   if (typeof pgThreat === 'function' && pgThreat()) return false;
   return true;
 }
@@ -2192,7 +2192,7 @@ class Player {
     this.dashT = 0; this.dashCD = 0; this.iT = 0; this.atkCD = 0; this.guardT = 0;
     this.swing = null; this.healT = 0; this.castCD = 0;
     this.dead = false; this.wallSlide = 0; this.trail = [];
-    this.lastSafe = { x, y }; this.anim = 0; this.landT = 0;
+    this.lastSafe = { x, y, room: typeof G !== 'undefined' ? G.roomId : null }; this.anim = 0; this.landT = 0;
     this.lean = 0; this.flipT = 0; this.jetT = 0; this.skidT = 0;
     this.combo = 0; this.comboT = 0; this.dashVX = 0; this.dashVY = 0; this.rechargeT = 0;
     this.chargeT = 0; this.chargeTick = 0; this.healTick = 0;
@@ -3060,12 +3060,19 @@ class Player {
       // straight back down at the lip of the pit from (playtest, 2026-12-03, B2 and E2:
       // "holding right drops her into a saw pit, fade to black, reset to the same spot,
       // again and again, a core each time"): no teeth within HAZARD_CLEAR tiles of her
-      // feet. (The feet are read 12 px down: on the rolling ground she stands up to a
-      // third of a tile over the tile that holds the mound up, and a +4 probe found
-      // air there — B2's whole floor never counted, so the reset went back to the ledge.)
-      const bx = Math.floor((this.x + this.w / 2) / TILE), by = Math.floor((this.y + this.h + 12) / TILE);
+      // feet. (The feet are read a row deeper too: on the rolling ground she stands up to a
+      // tile over the tile that holds the mound up, and a +4 probe found air there —
+      // B2's whole floor never counted, so the reset went back to the ledge: the row
+      // under her feet or the one below it.)
+      const bx = Math.floor((this.x + this.w / 2) / TILE), fy = Math.floor((this.y + this.h + 2) / TILE);
+      const by = (solidAt(bx, fy) || tileAt(bx, fy) === '=') ? fy : fy + 1;
       if ((solidAt(bx, by) || tileAt(bx, by) === '=') && !hazardNear(bx, by, HAZARD_CLEAR))
-        this.lastSafe = { x: this.x, y: this.y };
+        this.lastSafe = { x: this.x, y: this.y, room: G.roomId };
+      // ...and the old, looser footing (no teeth in the tile beside her feet), kept as the fallback
+      // for a room whose only ground is close to its teeth: never a reset to another room's spot
+      const by4 = Math.floor((this.y + this.h + 4) / TILE);
+      if (solidAt(bx, by4) && tileAt(bx, by4 - 1) !== '^' && tileAt(bx - 1, by4) !== '^' && tileAt(bx + 1, by4) !== '^')
+        this.lastSafeNear = { x: this.x, y: this.y, room: G.roomId };
     }
     // swing hits
     if (this.swing && this.swing.t > 0) {
@@ -3975,8 +3982,8 @@ class Player {
     // ...AND ONLY AT REST (playtest, 2026-12-03: "at low health the hero stays in a
     // crouched pose for long stretches, even walking and standing"). It took any speed
     // under 20 px/s — the first and last frames of every walk, a stand-off with a
-    // machine — and held her on all fours for them. Now it is a rest's pose: she has
-    // stood still with nothing held for HERO_SLUMP_AFTER seconds, and nothing is after her.
+    // machine — and held her on all fours for them. Now it is a rest's pose: she stands
+    // still with no direction held, and no machine is near her or after her.
     if (heroSlumps(this)) return 'slump';
     if (Math.abs(this.vx) > 12) {
       // THE RUN PAIR, RE-FIRED AND UNPARKED (2026-08-20). The last firing
@@ -8282,25 +8289,23 @@ function emberTell(x, y, rate, dt) {
 //   noticeY  px: and its taller middle
 // (coil is TELL_SWIPE's 0.5 s, written out: that constant is declared further
 // down this file and a top-level const cannot read it before its line runs)
-const GUARD = { size: 3.0, lungeK: 2.0, coil: 0.5, winded: 0.2, notice: 210, noticeY: 90, perchX: 150 };
+const GUARD = { size: 3.0, lungeK: 2.0, coil: 0.5, winded: 0.2, notice: 210, noticeY: 90, perchX: 150, perchHold: 70 };
 // IT DOES NOT STAND UNDER HER (playtest, 2026-12-03: "the A1 shield guard can be cheesed from a
 // palm top — it can't reach, she heals there, pogoes it"). Its whole question is "can you wait
 // for the opening", and a perch over its head answered it for nothing: it stood under her, its
 // plate facing the way she was not, and took every blow from above. With her feet over its head
-// it backs off from under the perch, face to her, to where she has to come down to fight it —
-// and nothing arms while it does. tests/guard-fair.cjs
+// it walks off from under the perch to where she has to come down to fight it, and stands there
+// facing her — and nothing arms while it does. tests/guard-fair.cjs
 function guardPerch(e, dt, px, py, cx) {
   if (e.kind !== 'guard' || !player || player.dead) return false;
   const dx = px - cx, ad = Math.abs(dx);
-  // (perched: her feet on something above its shoulders — the palm's crown is barely over the
-  // head of a walker this size — and close enough over it to strike down at it)
-  if (!player.on || !(player.y + player.h < e.y + e.h * 0.35) || ad > GUARD.perchX) return false;
+  if (!player.on || !(player.y + player.h < e.y + e.h * 0.35) || ad > GUARD.perchX + GUARD.perchHold) return false;
   const want = Math.sign(dx) || e.dir || 1, away = -want;
-  e.dir = want; e.guardFace = want; e.guardT = 0.12;
   e.lostT = 0;                                   // (she is right over its head: it does not lose her)
-  const v = ad < GUARD.perchX - 8 && groundAhead(e, away) ? away * e.spd * 1.25 : 0;
-  const a = Math.max(24, e.spd || 24) / 0.14 * dt, d = v - (e.vx || 0);
-  e.vx = Math.abs(d) <= a ? v : (e.vx || 0) + Math.sign(d) * a;
+  // it WALKS off — a machine, not a cat: it turns and goes, then turns back and stands (no backwards
+  // walk it has no picture for). Past perchX it holds there, plate to her, until she comes down.
+  if (ad < GUARD.perchX && groundAhead(e, away)) { e.dir = away; enemyGait(e, away * e.spd * 1.25, dt); }
+  else { e.dir = want; enemyGait(e, 0, dt); }
   return true;
 }
 const EKIND = {
@@ -8810,9 +8815,11 @@ class Enemy {
           if (this.lungeT <= 0) {
             this.windedT = Math.max(0.5, 0.75 - this.iq * 0.22)
               + (this.kind === 'guard' ? GUARD.winded : 0); this.vx = 0;
-            // A CAT THAT HAS RUN LIES THERE PANTING, and that is the whole opening
-            // (js/cheetahhunt.js CAT_HUNT.spent): long enough to walk to it and land two
-            if (typeof catHunter === 'function' && catHunter(this)) this.windedT = Math.max(this.windedT, CAT_HUNT.spent);
+            // A CAT THAT HAS RUN LIES THERE PANTING (js/cheetahhunt.js CAT_HUNT.spent): the
+            // winded window is the crawler's own, and after it the cat stays down, still and
+            // open, panting, until CAT_HUNT.spent has passed — long enough to walk to it and
+            // land two — before it gets up and backs off
+            if (typeof catHunter === 'function' && catHunter(this)) this.panT = Math.max(0, CAT_HUNT.spent - this.windedT);
             this.shear();
           }
         } else if (this.windedT > 0) {                      // the punish window
@@ -9327,7 +9334,7 @@ class Enemy {
         } else if (this.t <= 0 && !player.dead && seesHer && dist2(cx, cy, px, py) < 440 * 440
             // ...and only from INSIDE THE PICTURE: a gun 300 px under the frame took her
             // cores in the Foundry shaft with nothing on screen to read (js/sight.js foeInFrame)
-            && (typeof foeInFrame !== 'function' || foeInFrame(this, 8))) {
+            && (typeof foeInFrame !== 'function' || foeInFrame(this, 8, true))) {
           // the train PAYS for declaring its count with a longer warning
           this.lockT = this.lock0 = this.hasMove('train') ? CONDUIT_TRAIN_LOCK : 0.55;
           sfx('ui');
@@ -11824,7 +11831,7 @@ function enemyAtlasPose(e) {
     case 'guard':
       if ((e.coilT || 0) > 0 || (e.crouchT || 0) > 0) return 'coil';
       if ((e.lungeT || 0) > 0) return 'lunge';
-      if ((e.windedT || 0) > 0) return 'winded';
+      if ((e.windedT || 0) > 0 || (e.panT || 0) > 0) return 'winded';
       return null;
     case 'flier':
       if ((e.holdT || 0) > 0 || (e.packetT || 0) > 0) return 'coil';

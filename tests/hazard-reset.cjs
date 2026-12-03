@@ -27,7 +27,7 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
     R[room] = await page.evaluate((room) => {
       window.requestAnimationFrame = () => 0;
       const sv = newSave(1); sv.time = 99; Object.assign(sv.flags, { tut: 1, woke: 1, 'on_A0B|ratchet': 1, ratchetRepaired: 1, heal: 1, nfMeet: 1, hzTold: 1 });
-      startGame(sv); loadRoom(room, 'L'); G.state = 'PLAY'; G.enemies = [];
+      G.trans = null; startGame(sv); G.trans = null; loadRoom(room, 'L'); G.state = 'PLAY'; G.enemies = [];   // (no crossing left over from the last room's walk)
       const teeth = (x) => { const tx = Math.floor((x + player.w / 2) / TILE), ty = Math.floor((player.y + player.h + 12) / TILE); let d = 99;
         for (let y = ty - 1; y <= ty + 1; y++) for (let xx = tx - 12; xx <= tx + 12; xx++) { const c2 = tileAt(xx, y); if (c2 === '^' || c2 === 'v') d = Math.min(d, Math.abs(xx - tx)); } return d; };
       const step = (dir) => { G.dialog = G.cut = G.panels = G.meet = G.wake = null; G.state = 'PLAY'; G.toasts = [];

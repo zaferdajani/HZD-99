@@ -75,7 +75,7 @@ const CAT_HUNT = {
   // to dead in ~2 s ... the punish window was unclear"). Measured with the bots in
   // tests/cat-fair.cjs, before -> after:
   framePad: 24,            // px: it breaks into the sprint, and coils, only this far inside the frame (it sprinted 1.45 s out of the picture)
-  spent: 1.0,              // s: a cat that has lunged lies there panting this long, bite or miss (0.75)
+  spent: 1.0,              // s: a cat that has lunged lies there spent this long — its winded window, then the pant (0.75 in all)
   rebite: 2.4,             // s: after a bite that LANDED, the least time before its next coil (it could come again inside 1.3)
 };
 function catHunter(e) { return !!e && e.kind === 'crawler' && typeof isCheetah === 'function' && isCheetah(e); }
@@ -93,7 +93,12 @@ function catGuard(e, side) { e.guardFace = side; e.guardT = CAT_HUNT.guard; }
 // where she is, not 150 px past her — and it will not coil again for CAT_HUNT.rebite.
 function catBit(e) {
   if (!catHunter(e)) return;
-  if ((e.lungeT || 0) > 0) { e.lungeT = 0; e.vx = 0; e.windedT = Math.max(e.windedT || 0, CAT_HUNT.spent); }
+  if ((e.lungeT || 0) > 0) {
+    e.lungeT = 0; e.vx = 0;
+    e.windedT = Math.max(e.windedT || 0, 0.5, 0.75 - (e.iq || 0) * 0.22);   // the crawler's own window...
+    e.panT = Math.max(0, CAT_HUNT.spent - e.windedT);                      // ...and the pant after it
+    if (typeof e.shear === 'function') e.shear();
+  }
   e.atkCD = Math.max(e.atkCD || 0, CAT_HUNT.rebite);
   e.running = 0;
 }
@@ -112,6 +117,9 @@ function catWatched(e, px, py, cx, cy) {
 function catHunt(e, dt, px, py, cx, cy) {
   if (!catHunter(e) || player.dead) { if (e && catHunter(e)) { e.hunt = 0; e.huntHold = false; } return 0; }
   const H = CAT_HUNT, dx = px - cx, ad = Math.abs(dx), dy = Math.abs(py - cy);
+  // ---- spent: after its winded window a cat that has run stays down panting, still, until
+  // CAT_HUNT.spent is up — nothing arms, nothing moves (catBit, the crawler's lunge end) ----
+  if ((e.panT || 0) > 0) { e.panT -= dt; catStep(e, 0, dt); return 2; }
   // ---- the skid owns the frame while it lasts ----
   if ((e.skidT || 0) > 0) {
     e.skidT -= dt;

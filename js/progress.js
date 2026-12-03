@@ -866,7 +866,8 @@ TEXT_LAYERS.push({
 //
 //   THE POD SHE PASSED IS WHERE SHE WAKES. A pod used to count only once she sat
 //   in it, so a player who walked by every pod in the meadow woke at the first
-//   one, a kingdom back. Now walking past a pod, on her feet and out of a fight,
+//   one, a kingdom back. Now walking past a pod, on her feet and out of a fight (no machine near or
+//   after her for PG_CALM.podCalm s — a swing at a machine beside it is not a visit),
 //   makes it her waking place (and the place Continue starts from) — the save is
 //   written and says so ("Progress saved"). Resting in it is still the only thing
 //   that restocks and clears the once-per-rest charms; waking (respawn) was
@@ -878,12 +879,14 @@ TEXT_LAYERS.push({
 //   only way to charge is still to land blows.
 // tests/checkpoint.cjs
 // ===========================================================================
-const PG_CALM = { podR: 90, podY: 60, after: 4, rate: 3 };
+const PG_CALM = { podR: 90, podY: 60, podCalm: 0.5, after: 4, rate: 3, near: 320 };
 function pgThreat() {
   if (typeof bossActive === 'function' && bossActive()) return true;
   for (const e of G.enemies || []) {
-    if (!e || e.dead || e.disabled || e.calm || e.friendly || e.tame) continue;
+    if (!e || e.dead || e.disabled || e.calm || e.friendly || e.tame || e.rescued || e.mechanism) continue;   // (a jammed winch is a machine, not a fight)
     if ((e.aware || 0) > 0 || (e.hunt || 0) > 0 || (e.coilT || 0) > 0 || (e.lungeT || 0) > 0) return true;
+    // (and a hostile machine close by is a fight about to happen, seen or not)
+    if (player && Math.abs(e.x + e.w / 2 - (player.x + player.w / 2)) < PG_CALM.near && Math.abs(e.y - player.y) < 200) return true;
   }
   return false;
 }
@@ -901,8 +904,14 @@ function pgCheckpointTick(dt) {
     const s = (G.statics || []).find(q => q.type === 'bench');
     if (s) { G.save.bench = { room: G.roomId, x: s.x, y: s.y + s.h - 38 }; if (typeof persist === 'function') persist(); }
   }
+  // the charge for one heal, between fights (and the calm is counted afresh in each room)
+  if (G.pgCalmRoom !== G.roomId) { G.pgCalmRoom = G.roomId; G.pgCalmT = 0; }
+  const c0 = G.pgCores == null ? player.cores : G.pgCores;
+  if (threat || player.cores < c0) G.pgCalmT = 0;
+  else G.pgCalmT = (G.pgCalmT || 0) + dt;
+  G.pgCores = player.cores;
   // the pod she walks past
-  if (player.on && !threat) {
+  if (player.on && !threat && G.pgCalmT >= PG_CALM.podCalm) {
     const pcx = player.x + player.w / 2, feet = player.y + player.h;
     for (const s of G.statics || []) {
       if (s.type !== 'bench') continue;
@@ -915,11 +924,6 @@ function pgCheckpointTick(dt) {
       break;
     }
   }
-  // the charge for one heal, between fights
-  const c0 = G.pgCores == null ? player.cores : G.pgCores;
-  if (threat || player.cores < c0) G.pgCalmT = 0;
-  else G.pgCalmT = (G.pgCalmT || 0) + dt;
-  G.pgCores = player.cores;
   const want = typeof player.healCost === 'function' ? player.healCost() : 33;
   if (G.pgCalmT >= PG_CALM.after && player.volts < want && player.cores < player.maxCores())
     player.volts = Math.min(want, player.volts + PG_CALM.rate * dt);
