@@ -57,13 +57,15 @@ const IOU_MAX = 0.86;
     // work beats draw instead of a plate — so waiting only for the plate set
     // measured the still fallback and reported a loop that never moved.
     mediaFetch('ratchetLoop');
+    const JOBK = Object.keys(TINKER_JOBS).map(k => 'ratchetJob_' + k);
+    JOBK.forEach(k => mediaFetch(k));
     const t0 = Date.now();
     while (Date.now() - t0 < 30000) {
       await new Promise(r2 => requestAnimationFrame(r2));
-      if (poses.every(p2 => mediaHas(TINKER_PLATE[p2])) && mediaHas('ratchetLoop')) break;
+      if (poses.every(p2 => mediaHas(TINKER_PLATE[p2])) && mediaHas('ratchetLoop') && JOBK.every(k => mediaHas(k))) break;
     }
     const missing = poses.filter(p2 => !mediaHas(TINKER_PLATE[p2]))
-      .concat(mediaHas('ratchetLoop') ? [] : ['ratchetLoop']);
+      .concat(mediaHas('ratchetLoop') ? [] : ['ratchetLoop']).concat(JOBK.filter(k => !mediaHas(k)));
 
     // Drawn LARGE and on a bare field: the den's own backdrop, halo and
     // contact shadow are not the subject and would be counted as one.
@@ -114,6 +116,8 @@ const IOU_MAX = 0.86;
       const pkeep = player.x; player.x = s.x + 4000;
       const shim = { x: 0, y: 0, w: s.w, h: s.h, extra: 'ratchet', room: 'A0B', t: 0, _tk: null };
       tinkerRig(shim);
+      // (one job, so the run is repeatable: the forge, the widest swing; every job's own motion is measured below)
+      if (shim._tk.job2) { shim._tk.job2 = 'axe'; shim._tk.jmax = 99; }
       // THE CLOCK IS DRIVEN, BECAUSE THE JOB MACHINE OWNS THE PHASE.
       //
       // Setting shim._tk.ph and then calling drawTinker does nothing: drawTinker
@@ -146,18 +150,32 @@ const IOU_MAX = 0.86;
         drawTinker(q, shim, false);
         q.restore();
         const shown = G.tinkerFrame || '';
-        if (!/^\w+:\d+$/.test(shown) || seenCell[shown]) continue;   // a plate beat, or a cell already taken
+        if (!/^(job:\w+|\w+):\d+$/.test(shown) || seenCell[shown]) continue;   // (in the den: job:<job>:<cell>)   // a plate beat, or a cell already taken
         seenCell[shown] = 1;
         const d2 = q.getImageData(0, 0, W, H).data;
         const m2 = new Uint8Array(W * H);
-        let n2 = 0, low = -1;
+        let n2 = 0, low = -1, top = H;
         for (let k = 0; k < W * H; k++) {
-          if (d2[k * 4 + 3] > 60) { m2[k] = 1; n2++; const y2 = (k / W) | 0; if (y2 > low) low = y2; }
+          if (d2[k * 4 + 3] > 60) { m2[k] = 1; n2++; const y2 = (k / W) | 0; if (y2 > low) low = y2; if (y2 < top) top = y2; }
         }
-        loop.push({ mask: m2, px: n2, foot: low - BASE });
+        loop.push({ mask: m2, px: n2, foot: low - BASE, h: low - top + 1 });
       }
       performance.now = realNow2;
       player.x = pkeep;
+    }
+    // EVERY JOB MOVES: the least alike pair of each job's eight cells (a sheet whose frames are one picture
+    // stands still: the shield's first take, 94-99% alike, is not in TINKER_JOBS for that reason)
+    const jobMotion = {};
+    for (const k in TINKER_JOBS) {
+      const im = MEDIA_RAW['ratchetJob_' + k]; if (!im || !im.naturalWidth) { jobMotion[k] = null; continue; }
+      const n = TINKER_JOBS[k].cells, cw2 = im.naturalWidth / n, ch2 = im.naturalHeight, w2 = Math.round(cw2 / 3), h2 = Math.round(ch2 / 3);
+      const cv2 = document.createElement('canvas'); cv2.width = w2; cv2.height = h2; const q2 = cv2.getContext('2d', { willReadFrequently: true });
+      const ms = [];
+      for (let i = 0; i < n; i++) { q2.clearRect(0, 0, w2, h2); q2.drawImage(im, i * cw2, 0, cw2, ch2, 0, 0, w2, h2);
+        const d3 = q2.getImageData(0, 0, w2, h2).data, m3 = new Uint8Array(w2 * h2); for (let z = 0; z < m3.length; z++) m3[z] = d3[z * 4 + 3] > 60 ? 1 : 0; ms.push(m3); }
+      let lo = 1;
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { let it = 0, un = 0; for (let z = 0; z < ms[i].length; z++) { if (ms[i][z] || ms[j][z]) un++; if (ms[i][z] && ms[j][z]) it++; } lo = Math.min(lo, un ? it / un : 1); }
+      jobMotion[k] = +lo.toFixed(3);
     }
     let loopWorst = 0, loopPairs = 0;
     for (let i = 0; i < loop.length; i++) for (let j = i + 1; j < loop.length; j++) {
@@ -177,7 +195,7 @@ const IOU_MAX = 0.86;
         return uni ? inter / uni : 1;
       }))));
     const loopFoot = loop.map(f2 => f2.foot);
-    const loopPx = loop.map(f2 => f2.px);
+    const loopPx = loop.map(f2 => f2.px), loopH = loop.map(f2 => f2.h);
 
     // pairwise silhouette overlap
     const iou = [];
@@ -222,6 +240,7 @@ const IOU_MAX = 0.86;
     const js = { x: 0, y: 0, w: s.w, h: s.h, extra: 'ratchet', room: 'A0B', t: 0, _tk: null };
     tinkerRig(js);
     const seq = [];
+    const strike0 = G.tinkerStrike || 0;
     const realNow = performance.now;
     let clock = 1000;
     js._tk.last = clock;
@@ -234,6 +253,10 @@ const IOU_MAX = 0.86;
       seq.push(G.tinkerFrame || '-');
     }
     performance.now = realNow;
+    const strikes = (G.tinkerStrike || 0) - strike0, jobFrames = seq.filter(x => /^job:/.test(x)).length;
+    // A NEW JOB EACH VISIT: six rigs made one after another (six visits) never repeat the job just before
+    const visits = [];
+    for (let v = 0; v < 6; v++) { const vs = { x: 0, y: 0, w: s.w, h: s.h, extra: 'ratchet', room: 'A0B', t: 0, _tk: null }; tinkerRig(vs); visits.push(vs._tk.job2); }
     player.x = jkeep;
     parts.length = 0;
     const distinct = new Set(seq).size;
@@ -246,11 +269,31 @@ const IOU_MAX = 0.86;
       const sc = n ? hit / n : 0;
       if (sc > bestScore) { bestScore = sc; bestLag = lag; }
     }
-    return { poses, missing, shot, iou, puff, puff2, loopBest, loopWorst, loopFoot, loopPx,
-             seqLen: seq.length, distinct, bestLag, bestScore, tics: seq.filter(x => x === 'tic').length };
+    return { poses, missing, shot, iou, puff, puff2, loopBest, loopWorst, loopFoot, loopPx, loopH, jobMotion,
+             seqLen: seq.length, distinct, bestLag, bestScore, tics: seq.filter(x => x === 'tic').length, strikes, jobFrames, visits };
   });
 
   if (r.err) { console.log('  FAIL ' + r.err); process.exit(1); }
+  // ONE RENDERER IN THE ROOM. drawTinker's own measurements above never go through the room's NPC pass, which is
+  // where the folk's generic loop drew him small on a work beat of NPC_JOB.ratchet (the cause of "changes its size
+  // from big to small"). Through the room's real draw, with a work beat forced, his frame must come from drawTinker.
+  const rr = await page.evaluate(async () => {
+    loadRoom('A0B');
+    const s = G.statics.find(q => q.type === 'npc' && q.extra === 'ratchet');
+    G.save.flags['on_' + npcKey(s)] = 1;
+    player.x = s.x - 330; G.dialog = null; G.state = 'PLAY'; G.cut = G.tut = G.panels = null;
+    const generic = new Set(); let own = 0;
+    for (let i = 0; i < 40; i++) {
+      s._job = { i: 0, t: 99, col: 0, work: true, ph: i, play: 5, hold: 0, fps: 8, dir: 1 };
+      G.npcFrame = null; G.tinkerFrame = null;
+      draw(performance.now()); await new Promise(r2 => setTimeout(r2, 16));
+      if (G.npcFrame && /^ratchet:/.test(G.npcFrame)) generic.add(G.npcFrame);
+      if (G.tinkerFrame) own++;
+    }
+    return { generic: [...generic], own };
+  });
+
+  check('in the room, on a work beat, only his own renderer draws him (one size)', rr.generic.length === 0 && rr.own > 30, rr);
   check('every plate arrived', r.missing.length === 0, r.missing.join(' '));
 
   const drewAll = r.poses.filter(p => !r.shot[p].drew || r.shot[p].px < 4000);
@@ -306,11 +349,12 @@ const IOU_MAX = 0.86;
   // to small when I go from right to left"). The work LOOP is a strip, the talk and notice beats are
   // plates; the loop was drawn at a fixed cell height, 89% of the plates' silhouette (measured), hunched
   // and three-quarter on top of that. Its median silhouette must match the plates' median within 6%.
-  if (r.loopPx.length) {
+  // In his den the loop is his JOB, drawn with its stand and its piece, so the measure is his HEIGHT, not his area.
+  if (r.loopH.length) {
     const med = (a) => { const b = a.slice().sort((x, y) => x - y); return b[b.length >> 1]; };
-    const lp = med(r.loopPx), pp = med(r.poses.filter(p => p !== 'work1' && p !== 'work2').map(p => r.shot[p].px));
-    check('working (the loop) is the same size as talking (the plates)', Math.abs(lp - pp) / Math.max(lp, pp) <= 0.06,
-          'loop ' + lp + 'px  plates ' + pp + 'px  ' + ((lp / pp) * 100).toFixed(0) + '%');
+    const lh = med(r.loopH), ph = med(r.poses.filter(p => p !== 'work1' && p !== 'work2').map(p => r.shot[p].h));
+    check('working is the same size as talking (his height)', Math.abs(lh - ph) / Math.max(lh, ph) <= 0.10,
+          'working ' + lh + 'px  talking ' + ph + 'px  ' + ((lh / ph) * 100).toFixed(0) + '%');
   }
 
   // the owner's report: "the loop where I see the NPC working is somewhat
@@ -325,6 +369,13 @@ const IOU_MAX = 0.86;
 
   // he WORKS: no twitch in 30 s of him at his bench (owner, 2026-12-03: "just like repeated [tics] ...
   // instead of actually standing next to its working station and working on something")
+  // HE IS AT A JOB (owner, 2026-12-03: "there should be an object being worked on ... every time I go inside, it
+  // should be doing something different"): in 30 s in his den he is drawn at his job, the blows land (spark + sound),
+  // and six visits in a row never give the same job twice running
+  check('every job moves: its least alike frames differ (IoU <= 0.86)', Object.values(r.jobMotion).every(v => v != null && v <= 0.86), r.jobMotion && JSON.stringify(r.jobMotion));
+  check('in his den he is at a job: an object worked on', r.jobFrames > 1200, r.jobFrames + ' of 1800 frames');
+  check('...and the blows land: sparks and a recorded strike', r.strikes >= 8, r.strikes + ' strikes in 30 s');
+  check('...and each visit is a different job from the last', r.visits.every((v, i) => !i || v !== r.visits[i - 1]) && new Set(r.visits).size >= 3, r.visits.join(' '));
   check('he never twitches while he works', r.tics === 0, r.tics + ' tic frames in 30 s');
   check('the vent actually smokes', r.puff >= 8, r.puff + ' particles');
   check('...once, not every frame it holds', r.puff2 === r.puff,

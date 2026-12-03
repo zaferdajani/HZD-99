@@ -89,6 +89,9 @@ function manifest() {
     // (tests/lowres.cjs, 2 MB) is spent, their strips are cut small already (160 px cells, at most 150 KB),
     // and a cat-line body draws NOTHING until its own rest strip is here (groundBeastReady), never another animal
     if (/^kb_/.test(key)) { skipped++; continue; }
+    // Ratchet's jobs: one is fetched per visit to his den, ~200 KB, and his plates (which have low copies) stand in
+    // while it lands; five low copies would put the front-loaded tier over its budget (tests/lowres.cjs)
+    if (/^ratchetJob_/.test(key)) { skipped++; continue; }
     // (the bosses' effect strips, js/bossvfx.js: light added over the scene, fetched when a fight
     // begins. A quarter-size stand-in of a flash buys nothing, and two of them were what pushed the
     // tier over its 2 MB on 2026-11-25)

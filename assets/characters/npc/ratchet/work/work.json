@@ -1,0 +1,159 @@
+{
+ "boot": {
+  "file": "assets/characters/npc/ratchet/work/boot8.webp",
+  "cells": 8,
+  "cell": [
+   268,
+   300
+  ],
+  "bodyFrac": 0.857,
+  "bodyX": 0.517,
+  "strikes": {
+   "2": [
+    0.7,
+    0.55
+   ],
+   "4": [
+    0.7,
+    0.55
+   ]
+  },
+  "sound": "tink_strike",
+  "gutters": {
+   "cols": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "row": 0.0
+  }
+ },
+ "axe": {
+  "file": "assets/characters/npc/ratchet/work/axe8.webp",
+  "cells": 8,
+  "cell": [
+   295,
+   300
+  ],
+  "bodyFrac": 0.852,
+  "bodyX": 0.519,
+  "strikes": {
+   "2": [
+    0.64,
+    0.61
+   ],
+   "5": [
+    0.64,
+    0.61
+   ]
+  },
+  "sound": "tink_strike",
+  "gutters": {
+   "cols": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "row": 0.0
+  }
+ },
+ "gauntlet": {
+  "file": "assets/characters/npc/ratchet/work/gauntlet8.webp",
+  "cells": 8,
+  "cell": [
+   266,
+   300
+  ],
+  "bodyFrac": 0.965,
+  "bodyX": 0.498,
+  "strikes": {
+   "1": [
+    0.66,
+    0.47
+   ],
+   "2": [
+    0.66,
+    0.47
+   ],
+   "6": [
+    0.66,
+    0.47
+   ]
+  },
+  "sound": "tink_screw",
+  "gutters": {
+   "cols": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "row": 0.0
+  }
+ },
+ "blade": {
+  "file": "assets/characters/npc/ratchet/work/blade8.webp",
+  "cells": 8,
+  "cell": [
+   339,
+   300
+  ],
+  "bodyFrac": 0.967,
+  "bodyX": 0.521,
+  "strikes": {
+   "1": [
+    0.61,
+    0.56
+   ],
+   "2": [
+    0.61,
+    0.56
+   ],
+   "4": [
+    0.61,
+    0.56
+   ]
+  },
+  "sound": "tink_grind",
+  "gutters": {
+   "cols": [
+    0.0271,
+    0.0,
+    0.0324
+   ],
+   "row": 0.0
+  }
+ },
+ "helmet": {
+  "file": "assets/characters/npc/ratchet/work/helmet8.webp",
+  "cells": 8,
+  "cell": [
+   289,
+   300
+  ],
+  "bodyFrac": 0.94,
+  "bodyX": 0.534,
+  "strikes": {
+   "1": [
+    0.77,
+    0.48
+   ],
+   "3": [
+    0.77,
+    0.48
+   ],
+   "5": [
+    0.77,
+    0.48
+   ]
+  },
+  "sound": "tink_tap",
+  "gutters": {
+   "cols": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "row": 0.0
+  }
+ }
+}

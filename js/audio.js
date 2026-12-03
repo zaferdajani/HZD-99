@@ -1228,6 +1228,10 @@ function sfx(n) {
 // a blow like one. [group, level]; the synthesised voice stays for animals
 // (the yelp, the spit) and for a recording that has not arrived yet.
 const HIT_BANK = {
+  // RATCHET AT HIS JOBS (js/game.js TINKER_JOBS): a hammer on a boot sole or an axe head, a rivet set, a screw
+  // biting, a blade on the wheel, a tap on a helmet — the recorded impacts, quiet, under the score
+  tink_strike: ['metal_heavy', 0.32], tink_rivet: ['metal_medium', 0.28], tink_screw: ['tin_medium', 0.18],
+  tink_grind: ['metal_light', 0.2], tink_tap: ['plate_light', 0.24],
   hit: ['metal_light', 0.62], hit_housing: ['plate_medium', 0.7], hit_robe: ['punch_medium', 0.75],
   hit_wolf: ['plate_light', 0.62, 1], hit_cat: ['tin_medium', 0.72, 1],   // (B[2]: its own voice rides over it — fightVoice; the levels measured over the score, tests/juice.cjs E) hit_ice: ['glass_light', 0.6],
   hit_soft: ['soft_medium', 0.55], hit_wing: ['generic_light', 0.6], hit_spark: ['metal_light', 0.55],

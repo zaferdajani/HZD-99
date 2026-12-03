@@ -618,6 +618,29 @@ const TINKER_HOLD = {
   work1: 1.15, work2: 1.55, tic: 0.42, notice: 1.0,
   talk1: 1.6, talk2: 1.35, vent: 1.1,
 };
+// HIS JOBS (owner, 2026-12-03: "give it multiple tasks to be doing in the background as if it's actually doing
+// something until I talk to it ... every time I go inside, it should be doing something different"). Six loops of
+// him at a real piece on his stand (ChatGPT's sheets, cut by tools/ratchet-work.py; work.json): one is picked per
+// visit, never the one he was at last time. On a strike frame the blow lands: a generated spark burst where the
+// tool meets the piece (bossvfx jfx_ strips) and a recorded strike (HIT_BANK). bodyX / bodyFrac: where his body
+// stands across the cell and how tall it is, so his feet sit where he stands and he is his plates' size.
+// (the shield's sheet is not here: its eight frames came back 94-99% the same picture, a loop that would stand
+// still; it is drawn again — docs/logbook/web/npc_work.md)
+const TINKER_JOBS = {
+  boot: { cells: 8, bodyX: 0.517, bodyFrac: 0.857, strikes: {2: [0.7, 0.55], 4: [0.7, 0.55]}, sound: 'tink_strike' },
+  axe: { cells: 8, bodyX: 0.519, bodyFrac: 0.852, strikes: {2: [0.62, 0.65], 5: [0.62, 0.65]}, sound: 'tink_strike' },
+  gauntlet: { cells: 8, bodyX: 0.498, bodyFrac: 0.965, strikes: {1: [0.6, 0.52], 2: [0.6, 0.52], 6: [0.6, 0.52]}, sound: 'tink_screw' },
+  blade: { cells: 8, bodyX: 0.516, bodyFrac: 0.967, strikes: {1: [0.61, 0.56], 2: [0.61, 0.56], 4: [0.61, 0.56]}, sound: 'tink_grind' },
+  helmet: { cells: 8, bodyX: 0.534, bodyFrac: 0.94, strikes: {1: [0.77, 0.48], 3: [0.77, 0.48], 5: [0.77, 0.48]}, sound: 'tink_tap' },
+};
+let TINKER_LAST_JOB = null;
+function tinkerPickJob() {
+  const ks = Object.keys(TINKER_JOBS).filter(k => k !== TINKER_LAST_JOB && (typeof G === 'undefined' || !G.save || G.save.tinkerJob !== k));
+  const k = ks[Math.floor(Math.random() * ks.length)] || 'boot';
+  TINKER_LAST_JOB = k;
+  if (typeof G !== 'undefined' && G.save) G.save.tinkerJob = k;
+  return k;
+}
 function tinkerRig(s) {
   if (!s._tk) {
     s._tk = { pose: 'work1', t: 0.6, last: 0, tic: rnd(3, 7), vent: rnd(9, 16), blew: false,
@@ -628,6 +651,10 @@ function tinkerRig(s) {
     // standing and talking, so the three work plates are never asked for and
     // must not be fetched.
     const all = npcKey(s) === 'A0B|ratchet';
+    if (all) {
+      Object.assign(s._tk, { job2: tinkerPickJob(), jc: 0, jlast: -1, jloops: 0, jmax: Math.floor(rnd(3, 6)), jrun: 0, jhold: 0, jfps: 7 });
+      mediaFetch('ratchetJob_' + s._tk.job2);
+    }
     for (const k in TINKER_PLATE) {
       if (all || k === 'talk1' || k === 'talk2' || k === 'notice' || k === 'tic') mediaFetch(TINKER_PLATE[k]);
     }
@@ -1022,7 +1049,48 @@ function drawTinker(c, s, talking) {
   // Falls back to the stills whenever the strip has not landed, which is the
   // same deal every other sheet in this file has.
   let drew = false;
-  if (working && (r.pose === 'work1' || r.pose === 'work2')) {
+  // IN HIS DEN HE IS AT ONE OF HIS JOBS: the job's loop, at his plates' size, his feet where he stands
+  if (working && inDen && r.job2 && r.pose !== 'vent') {
+    const J = TINKER_JOBS[r.job2], key = 'ratchetJob_' + r.job2, im = MEDIA_RAW[key];
+    if (J && im && im.naturalWidth) {
+      // NOT A METRONOME: strokes come in bursts at a tempo re-rolled each burst, he dwells on the frame where he
+      // holds the piece up to look at it (cell 6), and after a few rounds he puts it down and takes up another job
+      if (r.jhold > 0) r.jhold -= dt;
+      else {
+        if (!(r.jrun > 0)) { r.jrun = rnd(5, 12); r.jfps = rnd(5, 8.5); }
+        const st = dt * r.jfps;
+        const before = Math.floor(r.jc);
+        r.jc += st; r.jrun -= st;
+        const now = Math.floor(r.jc);
+        if (now !== before && now % J.cells === 6) r.jhold = rnd(0.5, 1.5);          // he looks at his work
+        else if (r.jrun <= 0) r.jhold = rnd(0.15, 0.5);
+        if (now !== before && now % J.cells === 0 && ++r.jloops >= r.jmax) {     // done with this piece
+          r.job2 = tinkerPickJob(); r.jc = 0; r.jloops = 0; r.jmax = Math.floor(rnd(3, 6)); r.jlast = -1;
+          mediaFetch('ratchetJob_' + r.job2);
+        }
+      }
+      const cell = Math.floor(r.jc) % J.cells;
+      const h = (s.h * 2.6) / J.bodyFrac;
+      const cw = h * (im.naturalWidth / J.cells) / im.naturalHeight;
+      const ccx = cx + (0.5 - J.bodyX) * cw;          // the cell's centre, so his body's centre is on cx
+      drew = drawStripCell(c, key, cell, J.cells, ccx, base + 2, h, false);
+      if (drew) {
+        G.tinkerFrame = 'job:' + r.job2 + ':' + cell;
+        G.tinkerJobH = h;
+        if (cell !== r.jlast) {
+          r.jlast = cell;
+          const st = J.strikes[cell];
+          if (st && !G.artProbe) {
+            const sx = ccx - cw / 2 + st[0] * cw, sy = base + 2 - h + st[1] * h;
+            if (typeof juicePic === 'function') juicePic(r.job2 === 'blade' || r.job2 === 'gauntlet' ? 'spark_impact' : 'metal_impact', sx, sy, { h: s.h * 0.8 });
+            if (typeof sfx === 'function') sfx(J.sound);
+            G.tinkerStrike = (G.tinkerStrike || 0) + 1;
+          }
+        }
+      }
+    }
+  }
+  if (!drew && working && (r.pose === 'work1' || r.pose === 'work2')) {
     // CHECK is the one stage that is a PLATE: he folds over the piece and turns
     // it, which is a different silhouette rather than a different frame of the
     // same swing, and an act wants a held frame (§3.3 is the same law).
@@ -14745,7 +14813,11 @@ function drawStatics(P) {
       }
       let stripDrew = false;
       const tall = NPC_TALL[s.extra] && !(typeof isHero === 'function' && isHero()) ? NPC_TALL[s.extra] : null;
-      if (npcBusy && s._job && s._job.work && !(typeof isHero === 'function' && isHero())) {
+      // (never Ratchet while he is awake: drawTinker owns all of him, at his jobs and talking, at ONE size. This
+      // path drew his old work loop at the folk's height on every work beat of NPC_JOB.ratchet, and drawTinker drew
+      // his talking plates at his — so he shrank as she walked away and grew as she came near. Owner, 2026-12-03:
+      // "explain why the MPC changes its size from big to small when I go from right to left". tests/tinker.cjs)
+      if (npcBusy && s._job && s._job.work && !(live && s.extra === 'ratchet') && !(typeof isHero === 'function' && isHero())) {
         const A = typeof atlasOf === 'function' && atlasOf(s.extra);
         const kk = (A && A.sub[s.extra] && A.sub[s.extra].k) || 1.4;
         const nc = npcLoopCells(s.extra);

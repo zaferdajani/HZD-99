@@ -437,6 +437,12 @@ const MEDIA_SRC = {
     // this same body working, cut and keyed by tools/vidstrip.cjs — one
     // image, bottom-aligned, so the feet never move between cells.
     ratchetLoop: 'assets/characters/npc/ratchet/work_loop_six.webp',
+    // his six jobs in the den, one picked per visit (js/game.js TINKER_JOBS; tools/ratchet-work.py)
+    ratchetJob_boot: 'assets/characters/npc/ratchet/work/boot8.webp',
+    ratchetJob_axe: 'assets/characters/npc/ratchet/work/axe8.webp',
+    ratchetJob_gauntlet: 'assets/characters/npc/ratchet/work/gauntlet8.webp',
+    ratchetJob_blade: 'assets/characters/npc/ratchet/work/blade8.webp',
+    ratchetJob_helmet: 'assets/characters/npc/ratchet/work/helmet8.webp',
     ratchetWristRelease: 'assets/characters/npc/ratchet/wrist_release.webp',
     yardWinchBase: 'assets/characters/props/winch/base.png',
     yardWinchArm: 'assets/characters/props/winch/arm.png',

@@ -8684,5 +8684,47 @@
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/griffin.fx.screech_0.jpg",
    "asset": "/_blob/de963e818d70e0730f28861ecef43533"
   }
+ ],
+ "ratchet.work.axe": [
+  {
+   "file": "assets/source/logbook/ratchet/work_axe_0.webp",
+   "hf": "gpt:ratchet.work.axe__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/ratchet.work.axe_0.jpg"
+  }
+ ],
+ "ratchet.work.blade": [
+  {
+   "file": "assets/source/logbook/ratchet/work_blade_0.webp",
+   "hf": "gpt:ratchet.work.blade__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/ratchet.work.blade_0.jpg"
+  }
+ ],
+ "ratchet.work.boot": [
+  {
+   "file": "assets/source/logbook/ratchet/work_boot_0.webp",
+   "hf": "gpt:ratchet.work.boot__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/ratchet.work.boot_0.jpg"
+  }
+ ],
+ "ratchet.work.gauntlet": [
+  {
+   "file": "assets/source/logbook/ratchet/work_gauntlet_0.webp",
+   "hf": "gpt:ratchet.work.gauntlet__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/ratchet.work.gauntlet_0.jpg"
+  }
+ ],
+ "ratchet.work.helmet": [
+  {
+   "file": "assets/source/logbook/ratchet/work_helmet_0.webp",
+   "hf": "gpt:ratchet.work.helmet__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/ratchet.work.helmet_0.jpg"
+  }
+ ],
+ "ratchet.work.shield": [
+  {
+   "file": "assets/source/logbook/ratchet/work_shield_0.webp",
+   "hf": "gpt:ratchet.work.shield__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/ratchet.work.shield_0.jpg"
+  }
  ]
 }

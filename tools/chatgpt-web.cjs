@@ -11,8 +11,8 @@ const RAW = 'https://raw.githubusercontent.com/zaferdajani/HZD-99/main/';
 const takes = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/logbook/takes.json'), 'utf8'));
 const ASCII = t => t.replace(/[—–]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/×/g, 'x').replace(/→/g, '->');
 // the pictures that came back wrong and are drawn again even though a take is archived
-const AGAIN = new Set(['hero.sheet.wake', 'hero.sheet.unplug', 'hero.sheet.cable_tug', 'hero.sheet.first_steps', 'final.world.ledges',
-  'world.dragon.ledges', 'world.dragon.ground_fringe',
+const AGAIN = new Set(['ratchet.work.shield', 'hero.sheet.wake', 'hero.sheet.unplug', 'hero.sheet.cable_tug', 'hero.sheet.first_steps',
+  'world.dragon.ground_fringe',
   // 2026-12-02, the last eleven off the pack: all six hero sheets carry the sword on her back (the old wording ran), the Cradle's
   // layers and its first three kingdom looks were drawn from the draft chair and are a different machine from the approved plate,
   // and the save flash drew a lamp inside the effect
@@ -62,7 +62,9 @@ PARTS.forEach(([name, what, list], pi) => {
   body += `\n# Part ${pi + 1} - ${what} (${L.length} blocks, ${pics} pictures)\n`;
   for (const b of L) {
     for (const r of b.refs) if (r.startsWith(RAW) && !fs.existsSync(path.join(ROOT, r.slice(RAW.length)))) { missing++; console.error('missing reference', b.id, r); }
-    const names = Array.from({ length: b.n }, (_, k) => `${b.id}__${'ABCD'[k]}.png`);
+    // a picture drawn AGAIN is saved under the next letter: chatgpt-take skips a name it has already taken in
+    const off = (takes[b.id] || []).filter(t => t && String(t.hf || '').startsWith('gpt:')).length;
+    const names = Array.from({ length: b.n }, (_, k) => `${b.id}__${'ABCDEFGH'[k + off]}.png`);
     body += `\n## ${String(++num).padStart(3, '0')} - ${b.id}\n\n- Save as: ${names.map(x => '`' + x + '`').join(' and ')}\n- Attach, in this order:\n${b.refs.map((r, k) => `  ${k + 1}. ${r}`).join('\n') || '  (nothing)'}\n- Say first: **Use this prompt exactly, do not rewrite it. Make ${b.n} separate image${b.n > 1 ? 's' : ''}, ${SHAPE[b.aspect] || b.aspect}.**\n- The prompt ends with: *${b.prompt.split(' ').slice(-6).join(' ')}*\n\n\`\`\`text\n${b.prompt}\n\`\`\`\n`;
   }
 });

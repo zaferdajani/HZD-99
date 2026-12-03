@@ -43,7 +43,8 @@ for (const f of fs.readdirSync(GPT).filter(x => /\.md$/.test(x)).sort()) {
     const top = Math.max(0, ...[...p.matchAll(/IMAGE (\d)/g)].map(m => +m[1]));
     if (top > refs.length) refBad.push(id + ': the prompt speaks of IMAGE ' + top + ', ' + refs.length + ' attached');
     if (/[^\x20-\x7e]/.test(p) || /<<<|Higgsfield|FIRST picture of block/i.test(p) || p.length > 4000) textBad.push(id);
-    if (!new RegExp('Save as: `' + id.replace(/\./g, '\\.') + '__A\\.png`').test(head)) nameBad.push(id);
+    // (__A, or the next letter for a picture drawn again: chatgpt-take skips a name it has already taken in)
+    if (!new RegExp('Save as: `' + id.replace(/\./g, '\\.') + '__[A-H]\\.png`').test(head)) nameBad.push(id);
     saved.add(id);
   }
   check(`D  chatgpt/${f}: every attachment is a link to a picture in the repo, or a picture saved from an earlier block`, blocks.length > 0 && !refBad.length, refBad.length ? refBad : blocks.length + ' blocks');
