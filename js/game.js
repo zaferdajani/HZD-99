@@ -1489,7 +1489,7 @@ function loadRoom(id) {
   setTimeout(() => {
     if (G.boss && typeof BOSS_ART !== 'undefined' && BOSS_ART[G.boss.kind]
         && typeof mediaFetch === 'function') mediaFetch(BOSS_ART[G.boss.kind]);
-    if (G.boss?.kind === 'zero') glcThunderWarm();
+    if (G.boss?.kind === 'zero') { glcThunderWarm(); glcWarm(); }
     // ...and the lion's filmed moves, so the first swipe is the take and not
     // the rig popping into the take a second later
     if (G.boss && G.boss.kind === 'glitch' && typeof BEAST_STRIPS !== 'undefined'
@@ -1649,7 +1649,7 @@ function loadRoom(id) {
   }
   // the freed guardians stay home: every purified boss lives on in its
   // old arena as her pet, forever
-  const PET_HOMES = { A4: ['glitch', 20], B4: ['brood', 15], C3: ['atlas', 15], D3: ['zero', 15], X1: ['prism', 20],
+  const PET_HOMES = { A4: ['glitch', 20], B4: ['brood', 15], C3: ['atlas', 15], D3: ['zero', 26], X1: ['prism', 20],
                       A10: ['alpha', 20] };
   const ph2 = PET_HOMES[id];
   if (ph2 && G.save.flags['boss' + ph2[0].charAt(0).toUpperCase() + ph2[0].slice(1)] && !G.boss

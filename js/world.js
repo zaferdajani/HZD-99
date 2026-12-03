@@ -1705,9 +1705,26 @@ const ROOMS = {
       // way — by reading the built rows, not the graph).
       rect(g, 15, 19, 18, 20, '.');
     } },
-  D3: { zone: 'D', w: 32, h: 17, exits: { L: 'D2', B: { to: 'E1', flag: 'bossZero' } }, ice: true,
-    ents: [['boss', 15, 15, 'zero']],
-    build(g) { frame(g); openL(g); hline(g, 5, 8, 11, '='); hline(g, 21, 24, 11, '='); rect(g, 15, 15, 17, 16, '.'); } },
+  // GLACIERE'S ICE (owner, 2026-12-03: "a unicorn that jumps between ice platforms in a snowy environment.
+  // Now, since we are able to zoom out a little bit in bosses, we can make the boss fight for this one a
+  // bigger scene, a bigger space ... it should lead the character to find and reach and jump after the
+  // unicorn to hit it"). Wider (44, NULLFANG's A4: the fight's frame is the arena fitted, 15% in, sliding
+  // sideways — js/engine.js BOSS_FRAME_IN) and grown to the right, so the door to D2 and the floor's way
+  // down to E1 (cols 15-17, sealed until she is purified) stand where they always stood. Five perches of
+  // ice, each the way up to the next (terrain-doors: a deck only where it is the way up), each one the
+  // player can reach with what she has by now — the low pair 4 tiles over the floor (one jump), the middle
+  // pair 3 over those (one jump from a low perch, or the jets from the floor), the crown 2 over the middle
+  // (one jump from either middle perch) — and each wide enough for the unicorn's hooves (6 tiles). The
+  // claw (js/grapple.js) bites HER wherever she stands. tests/glaciere-perch.cjs climbs every one.
+  D3: { zone: 'D', w: 44, h: 17, exits: { L: 'D2', B: { to: 'E1', flag: 'bossZero' } }, ice: true,
+    ents: [['boss', 26, 15, 'zero']],
+    build(g) {
+      frame(g); openL(g);
+      hline(g, 3, 8, 11, '='); hline(g, 35, 40, 11, '=');      // the low pair
+      hline(g, 10, 15, 8, '='); hline(g, 28, 33, 8, '=');      // the middle pair
+      hline(g, 19, 24, 6, '=');                                 // the crown
+      rect(g, 15, 15, 17, 16, '.');
+    } },
   // ============ ZONE E — The Virus Nest ============
   // Lumen no longer stands in the corridor. Her HOLLOW is the depth door at
   // mid-room (GATE_ROOM E1, the A0/A0B booth pattern, style 'hollow'): walk

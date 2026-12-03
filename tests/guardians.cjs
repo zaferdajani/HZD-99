@@ -46,10 +46,10 @@ const FIGHTS_ALL = [
     pick: { slamwarn: 'slam', lobwarn: 'lob', hymn: 'hymn', dropcrouch: 'drop' }, decide: ['idle'] },
   { name: 'GLACIERE', kind: 'zero', room: 'D3', minHold: 600,
     release: { lancewarn: 'lance', shardwarn: 'shard', dash: 'dash', prisonwarn: 'prison',
-               orbs: 'orbs', novawarn: 'nova', azhush: 'hush', dccast: 'corrupt', thunderwarn: 'thunder' },
-    tell: ['lancewarn', 'shardwarn', 'dashwarn', 'prisonwarn', 'orbs', 'novawarn', 'azhush', 'dccast', 'thunderwarn'],
+               orbs: 'orbs', novawarn: 'nova', azhush: 'hush', dccast: 'corrupt', thunderwarn: 'thunder', stormwarn: 'storm' },
+    tell: ['lancewarn', 'shardwarn', 'dashwarn', 'prisonwarn', 'orbs', 'novawarn', 'azhush', 'dccast', 'thunderwarn', 'stormwarn'],
     hit: ['dash'],
-    pick: { lancewarn: 'lance', shardwarn: 'shard', dashwarn: 'dash', orbs: 'orbs', prisonwarn: 'prison', thunderwarn: 'thunder' },
+    pick: { lancewarn: 'lance', shardwarn: 'shard', dashwarn: 'dash', orbs: 'orbs', prisonwarn: 'prison', thunderwarn: 'thunder', stormwarn: 'storm' },
     decide: ['idle'] },
   { name: 'PRISM PROWLER', kind: 'prism', room: 'X1',
     release: { dashslash: 'dash', pounce: 'pounce', spreadwarn: 'spread' },
@@ -293,7 +293,7 @@ const FIGHTS = process.env.GUARDIANS
     const res = [];
     const DT = 1 / 60;
     for (const phase of [1, 2]) for (const [st, t] of [['lancewarn', 0.7], ['shardwarn', 0.5], ['dashwarn', 0.55],
-      ['prisonwarn', 0.5], ['orbs', 1.0], ['novawarn', 0.6], ['azhush', 1.1], ['dccast', 0.9]]) {
+      ['prisonwarn', 0.5], ['orbs', 1.0], ['novawarn', 0.6], ['azhush', 1.1], ['dccast', 0.9], ['stormwarn', 0.95]]) {
       const sv = newSave(1); sv.time = 99; sv.flags.tut = 1; Object.assign(sv.flags, { crystal: 1, crystal2: 1, connector: 1 });   // (TALONHOST is home once the throw is hers)
       startGame(sv); loadRoom('D3');
       G.dialog = null; G.state = 'PLAY';

@@ -211,8 +211,8 @@ function hurtBoxOf(e) {
     const w = e.w * 1.2, h = e.h * 1.8; // (assets/bodybox.json: drawn 113 wide, 124 tall on its 90 x 66)
     return { x: cx2 - w / 2, y: e.y + e.h - h, w, h };
   }
-  if (e.kind === 'zero') {              // GLACIERE: the drawn unicorn, horn to tail
-    const w = e.w * 1.5, h = e.h * 1.9;
+  if (e.kind === 'zero') {              // GLACIERE: the drawn unicorn, horn to tail (standing on the ice, 136 px tall: js/glaciere-perch.js GLC_WORLD_H)
+    const w = e.w * 1.55, h = e.h * 2.1;
     return { x: cx2 - w / 2, y: e.y + e.h - h, w, h };
   }
   if (typeof G !== 'undefined' && G.roomDef && G.roomDef.zone === 'A'

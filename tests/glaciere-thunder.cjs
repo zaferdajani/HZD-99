@@ -41,8 +41,10 @@ const port = process.env.TEST_PORT || 8220;
     await page.waitForFunction(() => MUS.name === 'boss_zero' && RECNODE?.el && !RECNODE.el.paused);
     const deck = await page.evaluate(() => {
       const b=G.boss;
-      Object.assign(b,{x:480,y:240,vx:0,vy:0,hp:b.hpMax,phase:1,st:'idle',t:0,azCD:99,novaCD:99,dcUsed:true});
-      Object.assign(player,{x:345,y:480-player.h,vx:0,vy:0});
+      // (D3 since 2026-12-03 is 44 wide with five perches: she stands on the floor at its middle, the player in the
+      // column between the low-left perch and the middle-left one, open to the sky; glcPlan 'cast': she has settled)
+      Object.assign(b,{x:860,y:480-b.h,vx:0,vy:0,hp:b.hpMax,phase:1,st:'idle',t:0,azCD:99,novaCD:99,dcUsed:true,glcPlan:'cast',loco:null,surf:null});
+      Object.assign(player,{x:545,y:480-player.h,vx:0,vy:0});
       G.state='PLAY'; G.wake=G.dialog=G.cut=G.trans=G.meet=G.gateWalk=G.bossEntry=null;
       const original = bossDraw, reads = [];
       bossDraw = (boss, deck) => {
@@ -51,14 +53,14 @@ const port = process.env.TEST_PORT || 8220;
       };
       b.update(1/60);
       const p1=b.st;
-      Object.assign(b,{st:'idle',t:0,hp:b.hpMax*.45,phase:2,glcThunderCD:0});
+      Object.assign(b,{st:'idle',t:0,hp:b.hpMax*.45,phase:2,glcThunderCD:0,glcPlan:'cast'});
       b.orbs=[{x:b.cx(),y:b.cy(),a:0,cd:95,t:90}];
       b.update(1/60); const withOrbs=b.st;
-      b.orbs=null; b.st='idle'; b.t=0;
+      b.orbs=null; b.st='idle'; b.t=0; b.glcPlan='cast';
       b.update(1/60); const p2=b.st;
       bossDraw=original;
       b.st='idle'; b.t=99; b.glcThunderAim=null;
-      return {reads,p1,withOrbs,p2,ledge:glcThunderTarget(192).y,floor:glcThunderTarget(360).y};
+      return {reads,p1,withOrbs,p2,ledge:glcThunderTarget(192).y,floor:glcThunderTarget(560).y};
     });
     assert.equal(deck.p1,'lancewarn'); assert.equal(deck.withOrbs,'lancewarn');
     assert.equal(deck.p2,'thunderwarn'); assert.deepEqual(deck.reads.slice(0,2),[0,0]); assert.ok(deck.reads[2]>0);
@@ -98,8 +100,8 @@ const port = process.env.TEST_PORT || 8220;
         const b=G.boss;
         G.save.opts={...G.save.opts,reduceMotion:!dodge}; G.hitStop=0; cam.shake=0; G.projs=[]; clearBossVfx();
         gtc.audio.length=gtc.hit.length=gtc.draw.length=0; gtc.stops=0;
-        Object.assign(player,{x:342,y:480-player.h,vx:0,vy:0,cores:5,iT:0,dead:false,guardT:0,knockT:0,slowT:0,on:true});
-        Object.assign(b,{x:461,y:245,vx:0,vy:0,hp:b.hpMax*.45,phase:2,st:'idle',t:99,azCD:99,novaCD:99,stagger:0,dazeReq:false,stagT:0,recLow:false,dcUsed:true});
+        Object.assign(player,{x:545,y:480-player.h,vx:0,vy:0,cores:5,iT:0,dead:false,guardT:0,knockT:0,slowT:0,on:true});
+        Object.assign(b,{x:860,y:480-b.h,vx:0,vy:0,hp:b.hpMax*.45,phase:2,st:'idle',t:99,azCD:99,novaCD:99,stagger:0,dazeReq:false,stagT:0,recLow:false,dcUsed:true,loco:null,surf:null});
         const p=glcThunderTarget(player.x+player.w/2);
         if(!glcThunderCast(b,p.x,p)) throw new Error('cast failed');
         return {x:p.x,y:p.y,cores:player.cores,cue:b.t,dip:musDipK()};

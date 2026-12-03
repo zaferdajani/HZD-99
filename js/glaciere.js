@@ -67,342 +67,138 @@ function glcFig(c, key, rot, shake, alpha) {
   return true;
 }
 
-// the horn tip in hero-figure local space (art faces LEFT, bottom-anchored):
-// measured off the sheet — the spiral horn ends near the top-left corner
-function glcHornLocal() { return { x: -GLC_P.hero[2] * 0.44, y: -GLC_P.hero[3] * 0.94 }; }
-
-// an additive ghost echo of a HERO-figure sub-rect, drawn at its authored
-// position in hero-local space plus a phase offset — the classic way to sell
-// the baked-in mane/tail motion without repainting a pixel of it
-function glcGhost(c, r, dx, dy, alpha) {
-  const im = glcImg(); if (!im || !im.naturalWidth) return;
-  const h = GLC_P.hero;
-  c.save();
-  c.globalCompositeOperation = 'lighter';
-  c.globalAlpha *= alpha;
-  c.drawImage(im, r[0], r[1], r[2], r[3],
-    r[0] - h[0] - h[2] / 2 + dx, r[1] - h[1] - h[3] + dy, r[2], r[3]);
-  c.restore();
-}
-
 // ---------------------------------------------------------------------------
-// THE AIR-GALLOP RIG — her legs are no longer frozen in the baked gallop.
-// The hero figure keeps its head, mane, body, spine crystals and tail, but
-// the baked legs are lifted out and the sheet's own two leg pieces (front
-// and hind, each a full hip-ball/knee-ball/hoof limb) are hung back on
-// nested pivots — near and far pairs — cycling on NULLFANG's rotary-gallop
-// clock. Idle she paddles slowly on the hover; the dash is a full gallop.
+// HER BODY IS ITS SHEETS (owner, 2026-12-03: "previously the art was so bad that it did not actually move.
+// It floated without any motions"). The old figure here was ONE galloping plate hung in the air with its
+// legs swung on pivots; it is gone. Every pose she shows now is a real frame of one of ChatGPT's sheets
+// (tools/glaciere-cut.py -> assets/characters/glaciere/glc_<move>.webp, measured in GLC_ART), and which
+// frame is read off her LIVE state each time she is drawn (glcCellOf): the ice she stands on, the step of
+// the route she is on, how far into a tell she is, how long since the release, how fast she is falling.
+// Nothing holds one picture through a wind-up, and nothing moves her that is not her own legs or a jump.
+// The atlas above stays only for her projectiles and crystals (drawGlcProj, drawGlcOrb, drawGlcCrystal)
+// and as the last stand-in while her strips are still on the wire.
 // ---------------------------------------------------------------------------
-const GLC_CACHE = {};
-// per-piece skeleton, measured off the sheet: hip and knee ball centres
-const GLC_LEG = {
-  legF: { hip: [26, 24], knee: [52, 57] },
-  legH: { hip: [33, 20], knee: [55, 55] },
-};
-// hip anchors in hero-local space (origin bottom-centre, art faces LEFT):
-// [f near, h near, f far, h far], each [x, y, part, scale]
-const GLC_HIPS = [
-  [-145, -135, 'legF', 1.12], [40, -113, 'legH', 0.9],
-  [-127, -138, 'legF', 1.05], [56, -116, 'legH', 0.84],
-];
-// cool-shadowed atlas for the far pair, so depth reads
-function glcDark() {
-  const slot = GLC_PURE ? 'darkPure' : 'dark';
-  if (GLC_CACHE[slot]) return GLC_CACHE[slot];
-  const im = glcImg(); if (!im || (!im.naturalWidth && !im.getContext)) return null;
-  const cv = document.createElement('canvas');
-  cv.width = im.naturalWidth; cv.height = im.naturalHeight;
-  const x = cv.getContext('2d');
-  x.drawImage(im, 0, 0);
-  x.globalCompositeOperation = 'source-atop';
-  x.fillStyle = 'rgba(9,11,26,0.45)'; x.fillRect(0, 0, cv.width, cv.height);
-  GLC_CACHE[slot] = cv;
-  return cv;
+function glcStripImg(mv) {
+  if (typeof MEDIA_IMG === 'undefined') return null;
+  const key = 'glcStrip_' + mv, im = MEDIA_IMG[key];
+  if (im && (im.naturalWidth || im.width)) return im;
+  if (typeof mediaFetch === 'function') mediaFetch(key);
+  return null;
 }
-// the hero figure with its baked legs erased — mane, belly lightning and the
-// whole tail chain survive untouched; rig legs hang over the cut
-function glcHeroCut() {
-  const slot = GLC_PURE ? 'heroCutPure' : 'heroCut';
-  if (GLC_CACHE[slot]) return GLC_CACHE[slot];
-  const im = glcImg(); if (!im || (!im.naturalWidth && !im.getContext)) return null;
-  const s = GLC_P.hero;
-  const cv = document.createElement('canvas');
-  cv.width = s[2]; cv.height = s[3];
-  const x = cv.getContext('2d');
-  x.drawImage(im, s[0], s[1], s[2], s[3], 0, 0, s[2], s[3]);
-  x.globalCompositeOperation = 'destination-out';
-  x.fillRect(122, 285, 128, 128);               // the front legs and both hoofs
-  x.fillRect(326, 296, 106, 117);               // the hind leg under the tail
-  GLC_CACHE[slot] = cv;
-  return cv;
+// a ping-pong over [a..b] at `fps`
+function glcPing(a, b2, t, fps) {
+  const n = b2 - a; if (n <= 0) return a;
+  const k = Math.floor(t * fps) % (2 * n);
+  return a + (k <= n ? k : 2 * n - k);
 }
-// one authored leg split at its knee ball — upper drives from the hip, the
-// shank folds about the knee, overlapped 14 rows through the ball
-function glcLegDraw(c, key, ax, ay, a1, a2, sc, dark) {
-  const im = dark ? glcDark() : glcImg();
-  if (!im || !(im.naturalWidth || im.width)) return;
-  const s = GLC_P[key], L = GLC_LEG[key];
-  const cutUp = Math.min(s[3], L.knee[1] + 7), cutLo = Math.max(0, L.knee[1] - 7);
-  c.save();
-  c.translate(ax, ay); c.rotate(a1);
-  c.drawImage(im, s[0], s[1], s[2], cutUp,
-    -L.hip[0] * sc, -L.hip[1] * sc, s[2] * sc, cutUp * sc);
-  c.translate((L.knee[0] - L.hip[0]) * sc, (L.knee[1] - L.hip[1]) * sc);
-  c.rotate(a2);
-  c.drawImage(im, s[0], s[1] + cutLo, s[2], s[3] - cutLo,
-    -L.knee[0] * sc, (cutLo - L.knee[1]) * sc, s[2] * sc, (s[3] - cutLo) * sc);
-  c.restore();
-}
-// the assembled hero with living legs. gait is the accumulated clock phase,
-// k 0..1 scales paddle → full gallop, tuck 0..1 folds the legs up (the
-// coiled dash tell). Falls back to the whole authored figure untouched.
-function glcHeroRig(c, rot, shake, gait, k, tuck) {
-  const cut = glcHeroCut();
-  if (!cut) { glcFig(c, 'hero', rot, shake); return; }
-  const s = GLC_P.hero;
-  c.save();
-  if (shake) c.translate((bossPoseNoise(GLC_DRAW_TIME,3)*2-1)*shake, (bossPoseNoise(GLC_DRAW_TIME,7)*2-1)*shake);
-  if (rot) c.rotate(rot);
-  // NULLFANG's rotary-gallop timing: hind pair near-together, front pair
-  // staggered off-beat — the off-beat is what reads as a living stride
-  const PH = [0, 1.18 * Math.PI, 0.42 * Math.PI, 1.46 * Math.PI];
-  const legs = PH.map(p => {
-    const w = gait + p;
-    let a1 = (Math.sin(w) + 0.22 * Math.sin(w * 2 + 0.6)) * (0.10 + 0.30 * k);
-    let a2 = (Math.sin(w + 1.25) * 0.55 + Math.max(0, Math.sin(w + 2.1)) * 0.5) * (0.2 + 0.45 * k);
-    if (tuck > 0) {                             // gathered: hoofs drawn up
-      a1 += (-0.30 - a1) * tuck;
-      a2 += (0.85 - a2) * tuck;
+// [move, cell] for the body as it is this frame
+function glcCellOf(b) {
+  const A = typeof GLC_ART !== 'undefined' ? GLC_ART : null;
+  const age = b._gAge || 0, T0 = b._gT0 || 0.5;
+  if (b.dead && !b.purified) return ['collapse', Math.min(7, Math.floor((b.glcDeathT || 0) / 0.2))];
+  if (b.purified) {
+    const pt = b.pureT || 0;
+    if (pt < 1.7 && !b.glcPetHome) return ['purify', Math.min(7, Math.floor(pt / 0.21))];
+    if (b.petWalk) return [b.glcGaitKind === 'run' ? 'run' : 'walk', Math.floor((b.glcDist || 0) / ((b.glcGaitKind === 'run' ? 300 : 150) / 8)) % 8];
+    return ['idle', Math.floor((b.anim || 0) * 4) % 8];
+  }
+  if (b.st === 'dorm') return ['awake', 0];
+  if (b.st === 'intro') return ['awake', Math.min(7, Math.floor(clamp(1 - (b.t || 0) / 2, 0, 1) * 8))];
+  if ((b.stagT || 0) > 0 && b.glcStag) {
+    if (b.loco && b.loco.ph !== 'land') return ['stagger', (b.vy || 0) < 0 ? 0 : 1];
+    return ['stagger', Math.min(7, 2 + Math.floor(b.glcStag.t / 0.2))];
+  }
+  if (b.st === 'daze') {
+    const floorY = (G.roomDef.h - 2) * TILE - b.h;
+    if (b.y < floorY - 3) return ['stagger', 1];
+    const into = Math.max(0, (b.dazeDur || 1.8) - (b.t || 0));
+    return ['hurt', Math.min(7, 4 + Math.floor(into / 0.22))];
+  }
+  const L = b.loco;
+  if (L) {
+    if (L.ph === 'walk') {
+      const run = b.glcGaitKind === 'run', stride = run ? 300 : 150;
+      return [run ? 'run' : 'walk', Math.floor((b.glcDist || 0) / (stride / 8)) % 8];
     }
-    return { a1, a2 };
-  });
-  const far = [GLC_HIPS[2], GLC_HIPS[3]], near = [GLC_HIPS[0], GLC_HIPS[1]];
-  glcLegDraw(c, far[0][2], far[0][0], far[0][1], legs[2].a1, legs[2].a2, far[0][3], true);
-  glcLegDraw(c, far[1][2], far[1][0], far[1][1], legs[3].a1, legs[3].a2, far[1][3], true);
-  c.drawImage(cut, -s[2] / 2, -s[3]);
-  // the cut is the hero figure minus its legs, in the hero's own frame: its
-  // eye is the hero's eye (the rig path drew no eye at all — tests/infection-roster)
-  infEyeArt(c, 'glaciereParts:hero', 0, -s[2] / 2, -s[3], s[2], s[3]);
-  glcLegDraw(c, near[1][2], near[1][0], near[1][1], legs[1].a1, legs[1].a2, near[1][3], false);
-  glcLegDraw(c, near[0][2], near[0][0], near[0][1], legs[0].a1, legs[0].a2, near[0][3], false);
-  c.restore();
+    if (L.ph === 'crouch') return ['air', L.t < (L.dur || 0.3) * 0.55 ? 0 : 1];
+    if (L.ph === 'land') return ['air', L.t < (L.dur || 0.3) * 0.45 ? 6 : 7];
+    if (L.ph === 'air' || L.ph === 'fall') {
+      if (b.st === 'dash') return ['atk3', 5];
+      const vy = b.vy || 0, v0 = Math.abs(b.glcAirVy0 || 700);
+      return ['air', vy < -0.45 * v0 ? 2 : vy < 60 ? 3 : vy < 0.55 * v0 ? 4 : 5];
+    }
+  }
+  const TA = typeof GLC_TELL_ART !== 'undefined' ? GLC_TELL_ART[b.st] : null;
+  if (TA) {
+    // the tell runs through its cells over the tell's own length, so the wind-up GROWS to the release
+    const k = clamp(age / T0, 0, 1);
+    return [TA[0], Math.min(TA[2], TA[1] + Math.floor(k * (TA[2] - TA[1] + 1)))];
+  }
+  if (b.st === 'dash') return ['atk3', 4 + (Math.floor((b.glcDist || 0) / 46) % 2)];
+  if (b.st === 'recover') {
+    const R = b.glcCastArt ? GLC_TELL_ART[b.glcCastArt] : null;
+    if (R && age < 0.2) return [R[0], age < 0.1 ? R[3] : R[4]];          // the release itself
+    if (R && age < 0.5) return [R[0], age < 0.35 ? R[5] : R[6]];          // its recoil, on planted hooves
+    if (b.recLow) {
+      if ((b.hurtT || 0) > 0) return ['hurt', Math.min(3, Math.floor((0.15 - b.hurtT) / 0.04))];
+      return ['brace', glcPing(4, 6, age, 4)];                             // spent: low, open, breathing hard
+    }
+    return ['brace', 4];
+  }
+  if ((b.hurtT || 0) > 0 && (b.st === 'idle' || b.st === 'perch')) return ['hurt', Math.min(3, Math.floor((0.15 - b.hurtT) / 0.04))];
+  return ['idle', Math.floor((b.anim || 0) * 5) % 8];
 }
 
 function drawGlaciere(c, b) {
   GLC_DRAW_TIME = b.anim || 0;
   GLC_PURE = !!b.purified;
-  const im = glcImg(); if (!im || (!im.naturalWidth && !im.getContext)) return false;
+  if (typeof GLC_ART === 'undefined') return false;
+  let q = glcCellOf(b), im = glcStripImg(q[0]);
+  if (!im) { const idle = glcStripImg('idle'); if (idle) { q = ['idle', Math.floor((b.anim || 0) * 5) % 8]; im = idle; } }
+  const A = GLC_ART, k = GLC_WORLD_H / A.bodyPx;
+  const fv = b.faceVis == null ? (b.face || 1) : b.faceVis;
+  const sgn = fv < 0 ? 1 : -1, ta = Math.max(0.001, Math.abs(fv));
+  const cx = b.x + b.w / 2, footY = b.y + b.h;
   c.save();
   try {
-    const H = b.h * 1.9;                       // drawn height over the hitbox
-    const S = H / GLC_P.hero[3];
-    const cx = b.x + b.w / 2, footY = b.y + b.h;
-    const fv = b.faceVis == null ? (b.face || 1) : b.faceVis;
-    const sgn = fv < 0 ? 1 : -1;               // authored art faces LEFT
-    const ta = Math.max(0.001, Math.abs(fv));
-    const vxV = b.glcVX || 0, vyV = b.glcVY || 0;
+    let alpha = 1;
+    if (b.dead && !b.purified) alpha = clamp(1 - ((b.glcDeathT || 0) - 2.6) / 1.1, 0, 1);
+    // her shadow lies on the ice under her (the surface below while she is in the air, smaller the higher)
+    if (!G.artProbe && typeof glcSurfUnder === 'function' && G.roomDef) {
+      const s = glcSurfUnder(cx, footY - 2), sy = glcSurfY(s, cx), up = Math.max(0, sy - footY);
+      const sk = clamp(1 - up / 320, 0.25, 1);
+      c.save(); c.globalAlpha *= 0.28 * sk * alpha; c.fillStyle = '#04070b';
+      c.beginPath(); c.ellipse(cx, sy - 1, 84 * sk, 9 * sk, 0, 0, 7); c.fill(); c.restore();
+    }
     c.translate(cx, footY);
-    // THE TURN LAW, tier 3: no authored front exists, so the flex never
-    // drops below 0.85, the pivot crouches into the hooves, and the update
-    // side kicks dust on the crossing frame
-    c.translate(0, (1 - ta) * 6);
-    const sclX = sgn * (0.85 + 0.15 * ta) * S, sclY = (1 - (1 - ta) * 0.05) * S;
-    c.scale(sclX, sclY);
-    // Opaque armour; recoil and foeDraw own hit feedback.
-    // dormant/wake clock: she KNEELS on the arena floor before the fight —
-    // the standing assembly, dark and still — and RISES to hover height as
-    // she wakes, the ignition timed to the roar
-    const wakeK = b.st === 'intro' ? clamp(1 - (b.t || 0) / 2, 0, 1) : (b.st === 'dorm' ? 0 : 1);
-    const rE = clamp((wakeK - 0.4) / 0.5, 0, 1);
-    const riseK = b.st === 'dorm' ? 0 : (b.st === 'intro' ? rE * rE * (3 - 2 * rE) : 1);
-    const groundOff = 90 * (1 - riseK);
-    // hover shadow, faint — tight underfoot while she is grounded
-    c.save(); c.globalAlpha *= 0.22; c.fillStyle = '#04070b';
-    c.beginPath(); c.ellipse(0, 2 + groundOff, 200 * (0.55 + 0.45 * riseK), 16, 0, 0, 7); c.fill(); c.restore();
-    if (b.dead && !b.purified) {
-      // DEATH: she breaks into the sheet's own parts row — and the pieces
-      // FALL: gravity takes them, each bounces once on the floor line, and
-      // they settle where they lie with dying spin. Nothing drifts forever.
-      const fade = clamp(1 - ((b.glcDeathT || 0) - 1.6) / 1.1, 0, 1);
-      for (const sh of b.glcShatter || []) {
-        const sp = GLC_P[sh.pk];
-        c.save();
-        c.globalAlpha *= fade;
-        c.translate(sh.x, sh.y);
-        c.rotate(sh.rot);
-        c.drawImage(im, sp[0], sp[1], sp[2], sp[3], -sp[2] / 2, -sp[3] / 2, sp[2], sp[3]);
-        c.restore();
-      }
-      c.restore(); return true;
+    c.globalAlpha *= alpha;
+    if (!im) {
+      // her strips are still on the wire: the plate's standing figure, on the ice, never in the air
+      const s0 = GLC_WORLD_H / GLC_P.asm[3];
+      c.scale(sgn * s0, s0);
+      const ok = glcFig(c, 'asm', 0, 0);
+      c.restore(); return ok;
     }
-    // FLIGHT LIFE: layered hover — a slow body swell under a faster
-    // mane-frequency shimmer, and a bank rolled into her glide direction
-    const bob = Math.sin(b.anim * 1.7) * 7 + Math.sin(b.anim * 4.6) * 2;
-    const roll = clamp(vxV / 2600, -0.085, 0.085) * sgn;
-    // the gait clock: her legs cycle faster the faster she actually moves —
-    // a slow hover-paddle at rest, a full airborne gallop on the charge
-    const spdG = Math.hypot(vxV, vyV);
-    const gaitK = b.st === 'dash' ? 1 : clamp(spdG / 620, 0, 1);
-    const gait = b.glcGait || 0;
-    const pitch = clamp((b.vy || 0) / -1400, -0.16, 0.16) + Math.sin(b.anim * 1.1) * 0.022;
-    c.translate(0, (-14 + bob) * riseK + groundOff);   // grounded → riding the air
-    const swell = Math.sin(b.anim * 0.9);      // the slow body swell, breathing
-    c.scale(1 + swell * 0.008, 1 - swell * 0.009);
-    const heroFig = !(b.st === 'novawarn' || b.st === 'orbs' || b.st === 'azhush'
-      || b.st === 'dorm' || b.st === 'daze' || (b.st === 'intro' && wakeK < 0.5)
-      || ((b.glcStamp || 0) > 0 && b.st === 'idle'));
-    if (b.st === 'dorm') {
-      // ASLEEP ON HER HOOVES: head bowed, one ember alive in the horn.
-      // Drawn a third over fight scale so the sleeping shape OWNS the room,
-      // over a pool of ground frost that marks her cold
-      const br2 = Math.sin(b.anim * 0.9) * 0.006;
-      c.scale(1.32 * (1 + br2), 1.32 * (1 - br2));
-      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= 0.16 + Math.sin(b.anim * 0.7) * 0.05;
-      const fg = c.createRadialGradient(0, 0, 8, 0, 0, 190);
-      fg.addColorStop(0, 'rgba(165,216,255,0.8)'); fg.addColorStop(1, 'rgba(165,216,255,0)');
-      c.fillStyle = fg; c.beginPath(); c.ellipse(0, 0, 190, 26, 0, 0, 7); c.fill();
-      c.restore();
-      glcFig(c, 'asm', 0.025, 0, 0.92);
+    // THE TURN LAW, tier 3 (no front view was drawn): the body narrows through the crossing, never below 0.85
+    c.scale(sgn * (0.85 + 0.15 * ta) * k, k);
+    c.drawImage(im, q[1] * A.cw, 0, A.cw, A.ch, -A.ax, -A.ay, A.cw, A.ch);
+    const cell = A.moves[q[0]] && A.moves[q[0]].cells[q[1]];
+    // the thunderbolt's charge gathers at the horn tip of the frame being shown (per-frame anchor, both facings)
+    if (b.st === 'thunderwarn' && cell && typeof GLC_THUNDER !== 'undefined') {
+      const kk = clamp(1 - b.t / GLC_THUNDER.tell, 0, 1);
+      drawBossVfxCell(c, 'glc_thunder_charge', Math.min(6, kk * 7), cell.horn[0], cell.horn[1],
+        ((b.t < 0.19 ? 260 : 200) + kk * 95) * 0.44, false, 0, reduceMotion() ? 0.64 : 0.9);
+    }
+    // the lance's warning colour arrives AT THE HORN TIP as the shot nears (ART_BIBLE §3.5, on the weapon)
+    if (b.st === 'lancewarn' && cell) {
+      const kk = clamp(1 - (b.t || 0) / 0.7, 0, 1), hx = cell.horn[0], hy = cell.horn[1];
       c.save(); c.globalCompositeOperation = 'lighter';
-      const hg = c.createRadialGradient(-150, -240, 1, -150, -240, 16);
-      hg.addColorStop(0, 'rgba(240,160,255,' + (0.16 + Math.max(0, Math.sin(b.anim * 0.9)) * 0.12) + ')');
-      hg.addColorStop(1, 'rgba(120,30,200,0)');
-      c.fillStyle = hg; c.beginPath(); c.arc(-150, -240, 16, 0, 7); c.fill();
-      c.restore();
-    } else if (b.st === 'intro') {
-      if (wakeK < 0.5) {
-        // the stir: the sleeping figure trembles harder as the cold gathers,
-        // easing back down from the dormant scale as she braces to lift
-        const sc2 = 1.32 - (wakeK / 0.5) * 0.32;
-        c.scale(sc2, sc2);
-        glcFig(c, 'asm', 0.025 - wakeK * 0.05, wakeK * 4.5);
-        // Rising frost is emitted by glaciereMotionTick, once per simulation step.
-      } else {
-        // IGNITION: she is airborne in the hero figure, the horn flaring
-        // with the shriek, frost blown off the lift
-        glcFig(c, 'hero', -0.05, (1 - wakeK) * 3);
-        const hp2 = glcHornLocal();
-        const fl = Math.max(0, 1 - Math.abs(wakeK - 0.62) / 0.3);
-        if (fl > 0.01) {
-          c.save(); c.globalCompositeOperation = 'lighter';
-          const g = c.createRadialGradient(hp2.x, hp2.y, 2, hp2.x, hp2.y, 30 + fl * 70);
-          g.addColorStop(0, 'rgba(240,190,255,' + 0.85 * fl + ')');
-          g.addColorStop(0.5, 'rgba(190,80,240,' + 0.5 * fl + ')');
-          g.addColorStop(1, 'rgba(120,30,200,0)');
-          c.fillStyle = g; c.beginPath(); c.arc(hp2.x, hp2.y, 30 + fl * 70, 0, 7); c.fill();
-          c.restore();
-        }
-      }
-    } else if (b.st === 'daze') {
-      // BROKEN OPEN (the hit-group break): out of the air and down on her
-      // hooves on the ice — the standing assembly, grounded, head bowed. The
-      // hover lift above is cancelled so the hooves meet the floor she fell
-      // to; the jolt of the fall shakes out in the first third of a second.
-      c.translate(0, 14 - bob);
-      const into = Math.max(0, (b.dazeDur || 1.8) - (b.t || 0));
-      glcFig(c, 'asm', 0.06, Math.max(0, 0.3 - into) * 8);
-    } else if (b.st === 'recover') {
-      // SPENT: she has sunk to your height and it shows — nose down, legs
-      // hanging out of the gallop, the body heaving on a slow breath. The
-      // opening has to LOOK open or nobody learns to take it.
-      const br = Math.sin(b.anim * 4.2);
-      const recoil = (b.glcRecoil || 0) ** 2;
-      const stamp = (b.glcStamp || 0) ** 2;
-      // Recoil belongs to the actual recovered action. The old draw-side
-      // latch only played after idle; these moves now enter recover instead.
-      c.translate(recoil * 20, 5 + br * 1.6 + stamp * 7);
-      c.scale(1 + stamp * .08, 1 - stamp * .10);
-      glcHeroRig(c, -0.1 + br * 0.012 + roll * 0.5 + recoil * .05, 0, gait, 0, 0.14);
-    } else if (b.st === 'novawarn' || b.st === 'orbs' || b.st === 'azhush') {
-      // gathered: the standing assembly, trembling as power collects
-      glcFig(c, 'asm', 0, b.st === 'novawarn' ? 2 : 0.8);
-    } else if ((b.glcStamp || 0) > 0 && b.st === 'idle') {
-      // THE STAMP: the nova has just released — the standing figure drives
-      // down into a squash beat and eases back to height
-      const q = b.glcStamp * b.glcStamp;
-      c.translate(0, 9 * q);
-      c.scale(1 + 0.15 * q, 1 - 0.19 * q);
-      glcFig(c, 'asm', 0, 0);
-    } else if (b.st === 'dash') {
-      // the charge: stretched into her own speed, nose into the line —
-      // with a MOTION SMEAR of two fading authored copies hung along it
-      for (let i = 2; i >= 1; i--) {
-        c.save();
-        c.translate(-(b.vx || 0) * 0.02 * i / sclX, -(b.vy || 0) * 0.02 * i / sclY);
-        glcFig(c, 'hero', clamp((b.vy || 0) / 2200, -0.3, 0.3), 0, i === 1 ? 0.22 : 0.11);
-        c.restore();
-      }
-      c.scale(1.07, 0.96);
-      glcHeroRig(c, clamp((b.vy || 0) / 2200, -0.3, 0.3), 0, gait, 1, 0);
-      // the tail crystals drag a wake of themselves through the line
-      for (let i = 1; i <= 3; i++)
-        glcGhost(c, GLC_P.tailW, i * 15 + Math.sin(b.anim * 9 - i * 1.1) * 5,
-          Math.sin(b.anim * 7 - i * 1.4) * 6, 0.22 - i * 0.055);
-    } else if (b.st === 'dashwarn') {
-      // coiling, aimed — the tell: the legs GATHER UP under her as she loads
-      const tk = clamp(1 - (b.t || 0) / 0.6, 0, 1);
-      glcHeroRig(c, -0.06, 1.6, gait, 0, 0.4 + tk * 0.6);
-    } else if (b.st === 'thunderwarn') {
-      const k = clamp(1 - b.t / GLC_THUNDER.tell, 0, 1);
-      const pitch = 0.13 + Math.pow(k, 0.62) * 0.16; // lift horn, unlike the lance's forward coil
-      glcHeroRig(c, pitch, 0, gait, 0, 0.32 + k * 0.26);
-      const tip = glcHornLocal();
-      c.save(); c.rotate(pitch);
-      drawBossVfxCell(c, 'glc_thunder_charge', Math.min(6, k * 7), tip.x, tip.y,
-        (b.t < 0.19 ? 260 : 200) + k * 95, false, 0, reduceMotion() ? 0.64 : 0.9);
-      c.restore();
-    } else if (b.st === 'lancewarn' || b.st === 'shardwarn') {
-      glcHeroRig(c, -0.03, 1.2, gait, 0.1, 0.35);
-    } else {
-      // LANCE RECOIL: the body is punched back a few px along the shot line
-      // the instant the lance leaves, nose kicked up, settling as it decays
-      const rq = (b.glcRecoil || 0) * (b.glcRecoil || 0);
-      if (rq > 0.001) c.translate(rq * 26, 0);
-      // DASH ARRIVAL: she overshoots the stop and springs back
-      const st2 = b.glcSettle || 0;
-      if (st2 > 0.001) {
-        const w = Math.sin(st2 * 9) * st2 * st2;
-        c.translate(w * -14, 0);
-        c.scale(1 + w * 0.09, 1 - w * 0.07);
-      }
-      glcHeroRig(c, pitch + roll + rq * 0.07, 0, gait, gaitK, 0);
-    }
-    // VOID MANE FLOW: 2-3 additive ghost echoes of the authored tendrils,
-    // offset on a phase wave — the baked mane appears to stream and coil
-    if (heroFig) {
-      const mph = b.anim * 3.2;
-      for (let i = 1; i <= 3; i++)
-        glcGhost(c, GLC_P.mane,
-          i * 4 + Math.sin(mph - i * 0.8) * 4.5,
-          Math.cos(mph - i * 1.1) * 3.5 - i * 1.5,
-          0.15 - i * 0.033);
-    }
-    // horn charge glow: the lance tell builds at the horn tip
-    if (b.st === 'lancewarn') {
-      const hp2 = glcHornLocal();
-      const k = clamp(1 - (b.t || 0) / 0.7, 0, 1);
-      c.save(); c.globalCompositeOperation = 'lighter';
-      // the WARNING colour arrives at the tip as the shot nears (ART_BIBLE §3.5: a tell raises the
-      // reserved amber). It used to be lent by a bloom round her whole body, removed 2026-11-24 —
-      // light round a body — so it is said here, on the weapon, where the lance comes from.
-      const R = 24 + k * 54, kk = Math.min(1, k * 2.5), mix = (a, b2) => Math.round(a + (b2 - a) * kk);   // (amber from the first third of the tell: §3.6, lit from the first frames)
-      const g = c.createRadialGradient(hp2.x, hp2.y, 2, hp2.x, hp2.y, R);
-      g.addColorStop(0, 'rgba(255,' + mix(200, 236) + ',' + mix(255, 170) + ',' + (0.6 + k * 0.4) + ')');
-      g.addColorStop(0.45, 'rgba(' + mix(200, 255) + ',' + mix(90, 194) + ',' + mix(240, 74) + ',' + (0.4 + k * 0.5) + ')');
+      const R = 30 + kk * 60, m = Math.min(1, kk * 2.5), mix = (a, b2) => Math.round(a + (b2 - a) * m);
+      const g = c.createRadialGradient(hx, hy, 2, hx, hy, R);
+      g.addColorStop(0, 'rgba(255,' + mix(200, 236) + ',' + mix(255, 170) + ',' + (0.6 + kk * 0.4) + ')');
+      g.addColorStop(0.45, 'rgba(' + mix(200, 255) + ',' + mix(90, 194) + ',' + mix(240, 74) + ',' + (0.4 + kk * 0.5) + ')');
       g.addColorStop(1, 'rgba(255,150,40,0)');
-      c.fillStyle = g;
-      c.beginPath(); c.arc(hp2.x, hp2.y, R, 0, 7); c.fill();
-      c.restore();
-    }
-    if (b.st === 'shardwarn') {
-      // ice gathers along the spine crystals — the shard tell
-      c.save(); c.globalCompositeOperation = 'lighter';
-      // (glints AT the crystals, not a wash over her back: a 150 px glow there was light round a body)
-      c.strokeStyle = 'rgba(205,236,255,0.9)'; c.lineWidth = 2;
-      for (let i = 0; i < 5; i++) {
-        const gx = 30 + (i - 2) * 46, gy = -300 + Math.sin(i * 1.7) * 26, L = 6 + 7 * Math.abs(Math.sin(b.anim * 11 + i * 1.3));
-        c.beginPath(); c.moveTo(gx - L, gy); c.lineTo(gx + L, gy); c.moveTo(gx, gy - L); c.lineTo(gx, gy + L); c.stroke();
-      }
+      c.fillStyle = g; c.beginPath(); c.arc(hx, hy, R, 0, 7); c.fill();
       c.restore();
     }
     c.restore();
