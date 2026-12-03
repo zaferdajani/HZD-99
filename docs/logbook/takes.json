@@ -8644,5 +8644,13 @@
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/world.nest.ledges_0.jpg",
    "asset": "/_blob/d305a39824a89ccbc487937226867356"
   }
+ ],
+ "rider.plate": [
+  {
+   "file": "assets/source/logbook/rider/plate__0.webp",
+   "hf": "gpt:rider.plate__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/rider.plate_0.jpg",
+   "asset": "/_blob/0ca36a67321deeca9a37a94682db97d0"
+  }
  ]
 }
