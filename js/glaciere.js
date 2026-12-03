@@ -138,7 +138,7 @@ function glcCellOf(b) {
   if (b.st === 'recover') {
     const R = b.glcCastArt ? GLC_TELL_ART[b.glcCastArt] : null;
     if (R && age < 0.2) return [R[0], age < 0.1 ? R[3] : R[4]];          // the release itself
-    if (R && age < 0.5) return [R[0], age < 0.35 ? R[5] : R[6]];          // its recoil, on planted hooves
+    if (R && age < 0.34) return [R[0], age < 0.26 ? R[5] : R[6]];          // its recoil, on planted hooves
     if (b.recLow) {
       if ((b.hurtT || 0) > 0) return ['hurt', Math.min(3, Math.floor((0.15 - b.hurtT) / 0.04))];
       return ['brace', glcPing(4, 6, age, 4)];                             // spent: low, open, breathing hard
@@ -183,6 +183,9 @@ function drawGlaciere(c, b) {
     c.scale(sgn * (0.85 + 0.15 * ta) * k, k);
     c.drawImage(im, q[1] * A.cw, 0, A.cw, A.ch, -A.ax, -A.ay, A.cw, A.ch);
     const cell = A.moves[q[0]] && A.moves[q[0]].cells[q[1]];
+    // the infection's eye: the shown frame's own eye (GLC_ART, placed from the head), where her smoke leaves from
+    if (cell && cell.eye && typeof infEyeMark === 'function' && typeof INF_CUR !== 'undefined' && INF_CUR
+        && !((INF_CUR._blinkK || 0) > 0.5)) infEyeMark(c, cell.eye[0], cell.eye[1], null, null);
     // the thunderbolt's charge gathers at the horn tip of the frame being shown (per-frame anchor, both facings)
     if (b.st === 'thunderwarn' && cell && typeof GLC_THUNDER !== 'undefined') {
       const kk = clamp(1 - b.t / GLC_THUNDER.tell, 0, 1);

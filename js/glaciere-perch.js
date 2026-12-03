@@ -269,7 +269,7 @@ function glcRecoverStep(b, dt) {
     return;
   }
   if (b.loco) return;                                   // on her way (glcLoco moves her)
-  if ((b._gAge || 0) < 0.45 && b.glcCastArt) return;    // the release and its recoil play on planted hooves first
+  if ((b._gAge || 0) < 0.32 && b.glcCastArt) return;    // the release and its recoil play on planted hooves first
   if (b.glcRecGo) { b.recLow = true; return; }          // arrived: the hold starts now
   b.glcRecGo = true;
   const spot = glcRecSpot(b);

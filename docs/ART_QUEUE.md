@@ -21,6 +21,21 @@ in `assets/source/`, wire it, photograph it, and run `node tests/run.cjs`.
 
 ---
 
+## 2cn. GLACIERE ON THE ICE ✱ HER BODY SHIPPED FROM CHATGPT'S SHEETS 2026-12-03, TWO PICTURES WAITING (owner: "flying like a floating leaflet instead of actually unicorn flying ... a unicorn that jumps between ice platforms in a snowy environment" · "It floated without any motions")
+
+She stands, walks, runs and JUMPS between D3's five ice perches now (`js/glaciere-perch.js`), every pose a frame of
+ChatGPT's 19 move sheets (`tools/glaciere-cut.py`); the snowstorm that slows the player is drawn from the Frozen
+Archives' own generated snow and gust. Two things are not drawn yet, written for ChatGPT on
+`docs/logbook/web/glaciere_ice.md` (and in `docs/logbook/chatgpt/CLAWBYTE_CHATGPT.md`, part 00):
+
+- **001 `world.unicorn.perches`** — solid shelves of glacier ice for `assets/world/D/ledge_*.webp`. Until it lands
+  the perches are a crown of the Archives' generated ground on a stem (both earlier takes of `world.unicorn.ledges`
+  were floating islands with icicles under them, refused).
+- **002 `glaciere.fx.tornado`** — the tornado the owner named. NOT in the game: no generated art exists for it.
+
+Reference-only sheets archived and not wired: airgallop, hover, bank, recover, airlance, airshard (the flight-era
+studies), hide (concept), end (the combined collapse/rise; the split collapse and purify are wired).
+
 ## 2cm. THE WATER'S EFFECTS AND THE FOUNDRY'S MELT ✱ WATER SHIPPED FROM THE PLATES 2026-11-30, SEQUENCES WAITING (owner: "water that has lines in it instead of actual water texture with water effects, maybe some waves" · "splashing sounds, ripple in the water ... I need juice to be in the game for all kingdoms")
 
 Every liquid is drawn from the owner's surface plates now (`js/water.js`, cut by `tools/waterfx.py`). Two
