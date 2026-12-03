@@ -8652,5 +8652,37 @@
    "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/rider.plate_0.jpg",
    "asset": "/_blob/0ca36a67321deeca9a37a94682db97d0"
   }
+ ],
+ "griffin.fx.ice_feather": [
+  {
+   "file": "assets/source/logbook/griffin/fx_ice_feather_0.webp",
+   "hf": "gpt:griffin.fx.ice_feather__B.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/griffin.fx.ice_feather_0.jpg",
+   "asset": "/_blob/8b3b753a3539bd4d78dacaa4e28d2cfd"
+  }
+ ],
+ "griffin.fx.dive_impact": [
+  {
+   "file": "assets/source/logbook/griffin/fx_dive_impact_0.webp",
+   "hf": "gpt:griffin.fx.dive_impact__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/griffin.fx.dive_impact_0.jpg",
+   "asset": "/_blob/02d29d66e316075d73d3441094db1dbd"
+  }
+ ],
+ "griffin.fx.hail_gust": [
+  {
+   "file": "assets/source/logbook/griffin/fx_hail_gust_0.webp",
+   "hf": "gpt:griffin.fx.hail_gust__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/griffin.fx.hail_gust_0.jpg",
+   "asset": "/_blob/36a0dd41d9e80cdc01138dd65af4df92"
+  }
+ ],
+ "griffin.fx.screech": [
+  {
+   "file": "assets/source/logbook/griffin/fx_screech_0.webp",
+   "hf": "gpt:griffin.fx.screech__A.png",
+   "page": "/tmp/claude-0/-home-user-HZD-99/87bd6b90-baa7-53ea-b36e-f67dae4d4adc/scratchpad/intake_gpt1/lb/griffin.fx.screech_0.jpg",
+   "asset": "/_blob/de963e818d70e0730f28861ecef43533"
+  }
  ]
 }

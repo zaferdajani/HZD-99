@@ -770,6 +770,13 @@ and hurt, and the ending painting drawn again. Taken in by file name with `tools
 `docs/logbook/takes.json` their `hf` reads `gpt:<file name>`. Orthrus now has two designs (ChatGPT's grey plate,
 Grok's earlier rust-brown sheets): the owner picks.
 
+**The CLAWBYTE-Art handoff (2026-12-03).** ChatGPT's next 598 pictures came as a private release
+(`zaferdajani/CLAWBYTE-Art`, tag `art-handoff-2026-12-03`, two zips and every file's SHA256 checked) with a
+consolidated index naming each file by its folder and hash. One take per asset was chosen by path and hash
+(file names repeat across folders). Taken in so far: HOARFROST's four effects, `logbook/griffin/fx_*_0.webp`
+(the ice feather is take B, which turns end over end), keyed and cut by `tools/hoarfrost-fx.py`, whose header
+lists the drawing faults measured and left as drawn. The other 383 chosen takes wait for review.
+
 `logbook/cave/` is THE SPIDER CAVE's environment set (2026-11-29, the same website round, GPT Image
 2.6, two takes each; ids in `docs/logbook/takes.json` under `cave.env.*`): the far cave, the middle
 plane of rock, silk drapes, sheet, funnel and orb webs, a sheet of strands, and the faded background
