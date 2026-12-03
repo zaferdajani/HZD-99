@@ -13192,7 +13192,7 @@ const BREAK_KIT = {
   atlas:  { dur: [1.6, 1.3],  cd: [6, 7.5], fly: false, after: 'idle', col: '#ffb060',
             busy: { meltwarn: 1, ventwarn: 1, vent: 1, rise: 1, droplock: 1, dive: 1 } },
   zero:   { dur: [1.8, 1.5],  cd: [6, 7.5], fly: true,  after: 'idle', col: '#a5d8ff',
-            busy: { dash: 1, dccast: 1, perch: 1 } },
+            busy: { dash: 1, dccast: 1, leap: 1 } },
   prism:  { dur: [1.5, 1.2],  cd: [5.5, 7], fly: false, after: 'rest', col: '#37ffd0',
             busy: { dashslash: 1, pounce: 1, lsvanish: 1, arcspin: 1, arcstorm: 1 } },
   mother: { dur: [1.7, 1.35], cd: [7, 8.5], fly: true,  after: 'idle', col: '#b48cff',

@@ -421,7 +421,7 @@ function glcFight(b, dt, px, py, spd) {
   if (free && b.st !== 'dashwarn' && b.st !== 'thunderwarn') b.face = Math.sign(px - b.cx()) || b.face || 1;
   const moving = glcLoco(b, dt);
 
-  if (b.st === 'perch') {
+  if (b.st === 'leap') {
     // the leap away is its own state: walk to the takeoff, crouch, arc, land, settle — then she may tell
     if (!moving && !b.loco) { b.st = 'idle'; b.t = GLC_SETTLE[p2]; b.glcPlan = 'cast'; }
   } else if (b.st === 'idle') {
@@ -443,7 +443,7 @@ function glcFight(b, dt, px, py, spd) {
           const pick = rnd(0, wl + 1.2) < wl ? glcPickPerch(b) : null;
           if (pick) {
             glcChaseHint(b);
-            b.st = 'perch'; b.glcPerchLast = [pick[0].id].concat(b.glcPerchLast || []).slice(0, 2);
+            b.st = 'leap'; b.glcPerchLast = [pick[0].id].concat(b.glcPerchLast || []).slice(0, 2);
             glcGo(b, pick[2], null);
             return glcHazards(b, dt, px, py);
           }

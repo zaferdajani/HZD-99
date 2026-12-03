@@ -145,7 +145,7 @@ function glcCellOf(b) {
     }
     return ['brace', 4];
   }
-  if ((b.hurtT || 0) > 0 && (b.st === 'idle' || b.st === 'perch')) return ['hurt', Math.min(3, Math.floor((0.15 - b.hurtT) / 0.04))];
+  if ((b.hurtT || 0) > 0 && (b.st === 'idle' || b.st === 'leap')) return ['hurt', Math.min(3, Math.floor((0.15 - b.hurtT) / 0.04))];
   return ['idle', Math.floor((b.anim || 0) * 5) % 8];
 }
 
