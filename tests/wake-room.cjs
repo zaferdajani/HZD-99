@@ -2,24 +2,24 @@
 // happens, in the wiring that produces the surge in electricity that wakes up the character ... asking the
 // player to press a certain key to unplug from the mainframe and then start moving and go out"; 2026-12-03,
 // the order: black, a bulb breaks, the surge into the chair, the machine starts and its gauge goes green,
-// her eyes open and the black fades into light, she looks round, a key — she stands, the key again — she
-// unplugs, she leaves by either edge and comes out of a door in the background of the next screen; the key
+// her eyes open and the black fades into light, she looks round, one key press unplugs her while seated, then she
+// gets down by herself, leaves by the right edge and comes out of a door in the background of the next screen; the key
 // is the picture of the player's own button; "I do not want code drawn. I prefer image generated").
 // js/wakeroom.js, js/glyphs.js, docs/WAKE_ROOM.md.
 //
 // From a fresh save, stepping the real game:
 //   A  the game opens in W1, in the dark, with her in the Cradle (her own cells); the five wake panels are
 //      gone from the game and no page opens while she wakes
-//   B  the beats in order — black, the bulb, the surge, the power, her eyes, the look round, STAND — the
+//   B  the beats in order — black, the bulb, the surge, the power, her eyes, the look round, UNPLUG — the
 //      bulb's break, the arc and the machine are recordings; the Cradle goes dark -> charging -> green;
 //      the screen is black until her eyes open and is the room's own light a second after; her controls
 //      are held throughout (right held and jump pressed move her not a pixel); asked within eight seconds
 //   C  each question is ONE word beside the PICTURE of her own control: a keyboard key's glyph for the
 //      bound key, the pad's own button (a PlayStation pad's Circle, an Xbox pad's B), the phone's tap — and
 //      the press works from all three
-//   D  STAND gets her down onto her feet on the ground; then UNPLUG, the same way; the plug pops, the
-//      Cradle lets its cables hang, she stands there, the save remembers, and the next word is MOVE
-//   E  on real keys: her first steps are the unsteady ones, and walking off EITHER edge takes her to the
+//   D  UNPLUG happens in the chair; the plug pops, the Cradle lets its cables hang, she gets down by herself,
+//      the save remembers, and the next word is MOVE
+//   E  on real keys: her first steps are the unsteady ones, and walking off the RIGHT edge takes her to the
 //      road (W2), out of the door in the background, on all fours and up; then the road's own lessons
 //   F  every picture and every recording the scene names is on disk, and its sounds are credited CC0
 //

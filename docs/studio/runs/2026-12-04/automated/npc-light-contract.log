@@ -1,0 +1,6 @@
+
+── npc-light-contract  — live NPCs use authored value, room lighting and contact shadows without a body-centred disc, halo or rim
+PASS live NPCs use authored/room lighting without a body-centred halo or rim
+   (npc-light-contract: 0.1 s)
+
+all 1 harnesses ran

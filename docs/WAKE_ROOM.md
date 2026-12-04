@@ -1,19 +1,18 @@
 # The wake room: the first thirty seconds, played
 
-## AS BUILT (2026-12-03, `js/wakeroom.js`, `tests/wake-room.cjs`)
+## AS BUILT (updated 2026-12-04, `js/wakeroom.js`, `tests/wake-room.cjs`)
 
-The owner's order of 2026-12-03 supersedes the beats below where they differ. One room (W1, one screen and a bit,
+The owner's 2026-12-04 correction supersedes the earlier two-press/two-exit wording below where they differ. One room (W1, one screen and a bit,
 close up like Ratchet's den), a painting with depth (wake far + mid planes), the Cradle in the middle of it:
 1. **Black.** The bulb hung over the Cradle flickers on in the dark, burns, over-brightens and **breaks** (recorded
    glass), its burst throwing an arc down the cable (wake.prop.bulb, wake.fx.bulb_burst).
 2. The **surge** runs down into the Cradle's pod (wake.fx.surge, a recorded arc); the **machine starts** (recorded) and
    its **gauge fills red, amber, green** (the gauge light on the pod, then the Cradle's full state).
 3. **Her eyes open** and the black fades into the room's light with them. She **looks round** (her trills).
-4. **STAND** — her interact key, shown as the picture of her own key or button (js/glyphs.js): she sits forward and
-   gets down onto her feet.
-5. **UNPLUG** — the same key again: her hand to her shoulder, the plug pops with a spark at her back, the Cradle lets
-   its cables hang.
-6. **MOVE**: her first steps are the unsteady ones. Off **either edge** the room goes dark, and on the road (W2) the
+4. **UNPLUG** — one press of her interact key, shown as the picture of her own key or button (`js/glyphs.js`), while
+   she is still seated: her hand reaches behind her shoulder, the plug pops at her back, and the Cradle lets its
+   cables hang. She then gets down by herself.
+5. **MOVE**: her first steps are the unsteady ones. The **right edge** is the one way out; the room goes dark, and on the road (W2) the
    storage's hatch, in the background, opens and she comes out of it on all fours and stands up. JUMP, the first
    fight and the gates go on as before.
 
@@ -32,8 +31,8 @@ The prompts are in `docs/logbook/web/wake_room.md` (`tools/wake-web.cjs`).
 
 ## What it replaces
 
-Today the game opens on five comic panels: she is in the chair, her eyes open, she sits up, she unplugs, the room is
-quiet. Then she is held still for two seconds. The player watches her wake and is given her body afterwards.
+The retired opening used five comic panels: she was in the chair, her eyes opened, she sat up, unplugged, and stood
+in the quiet. Those panels no longer play; the current build performs the same beat in W1.
 
 From now on **the player wakes her**. The comic's panel of her in the chair becomes the room's look. The five panels go
 once the room plays them, because the ledger says no comic where the game already shows it.
@@ -53,8 +52,8 @@ by luck.
 
 ## The beats, panel by panel from the comic we agreed (owner, 2026-12-02)
 
-The game starts here: no film first. The comic's five wake panels (`w_cradle`, `w_eyes`, `w_sit`, `w_unplug`,
-`w_quiet`) are recreated in the game with her own moves, and then they go.
+The playable wake starts after the opening film and difficulty card. The comic's five wake panels (`w_cradle`,
+`w_eyes`, `w_sit`, `w_unplug`, `w_quiet`) are recreated in the game with her own moves and do not play as panels.
 
 | beat | the comic | in the game | her art |
 |---|---|---|---|
@@ -82,13 +81,12 @@ She learns by doing, in the order the way out asks for it, one word each, nothin
 1. **UNPLUG** (interact): in the chair. It is also the key she rests with at every Cradle.
 2. **MOVE**: across the storage floor past the empty chairs (the step is done when she moves).
 3. **JUMP**: a fallen chair across the aisle.
-4. **OUT**: the round hatch jammed half open, daylight behind it.
+4. **OUT**: the right-hand exit, daylight beyond the storage door.
 5. On the road to the city (W2), as now: **the first fight** (her claws on one small hostile machine), then the
    gates.
 
 The game has no crouch, ledge grab or wall cling at the start (the wall is earned later), so the opening teaches
-only what she can do. **The opening film** no longer comes before the game. Proposed: it plays the first time she
-steps out of the hatch into the daylight, as what happened while she slept. Your call.
+only what she can do. The opening film remains before the difficulty card and W1 wake.
 
 ## THE CRADLE: one machine, the standard
 

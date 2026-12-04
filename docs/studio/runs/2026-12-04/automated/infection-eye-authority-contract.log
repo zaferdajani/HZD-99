@@ -1,0 +1,6 @@
+
+── infection-eye-authority-contract  — only infected bodies receive red or purple finite eye trails
+PASS infected ordinary bodies are red, bosses are purple, and cured bodies stop emitting
+   (infection-eye-authority-contract: 0.1 s)
+
+all 1 harnesses ran

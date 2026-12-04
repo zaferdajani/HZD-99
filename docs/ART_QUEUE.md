@@ -80,15 +80,15 @@ takes a fired plate the moment it is on disk, without touching a fight; the hook
   spider's coil and leap; the trapdoor spider bursting from its lid; the orb-weaver plucking its web; the
   huntsman dropping off a ceiling. Show the owner each as a clip with its sheet in.
 
-## 2cj. THE SKILL EFFECTS ✱ READY FOR GROK 2026-11-30 (owner: "the line coming up from the character instead of the actual power, which has its own special effects")
+## 2cj. THE SKILL EFFECTS ✔ LANDED AND WIRED 2026-12-01 (owner: "the line coming up from the character instead of the actual power, which has its own special effects")
 
-`docs/logbook/web/skillfx.md` (from `tools/skillfx-web.cjs`): nine generated effect sheets on the Unlimited pack, 8 frames
-each on black, style-anchored on her own claw-light sheet: Rising Cut's launcher arc, Purifier Plunge's floor
-shock, Purity Edge's cleansing cut, Quantum Claw's wave, Long Rake's full arc, the EMP bolt, the thruster burst,
-Predictive Reflex's deflection, the Returning Blade's spin. When they come back: cut with `tools/gridstrip.cjs`,
-draw each over its move as light (as `js/bossvfx.js` draws the bosses'), re-film the reels with
-`tools/skillreel.cjs` (with the foe's eye-smoke left out — that red trail is what read as "the line"), and
-show the owner the cards as clips. Until then the cards show the plain in-game move.
+`docs/logbook/web/skillfx.md` (from `tools/skillfx-web.cjs`) produced nine 8-frame sheets on the Unlimited pack,
+style-anchored on her own claw-light sheet: Rising Cut's launcher arc, Purifier Plunge's floor shock, Purity
+Edge's cleansing cut, Quantum Claw's wave, Long Rake's full arc, the EMP bolt, the thruster burst, Predictive
+Reflex's deflection and the Returning Blade's spin. Their archived takes are under
+`assets/source/logbook/skillfx/`; the cut strips and metadata are under `assets/fx/skill/`; `js/media.js` and
+`js/bossvfx.js` wire all nine, and `tools/skillreel.cjs` rebuilt the affected cards. Do not regenerate these
+sheets. Fresh gameplay-size motion approval remains separate from source integration evidence.
 
 ### (the earlier note, 2026-11-29: blocked on credits)
 
@@ -7250,20 +7250,21 @@ The cover itself LANDED (metal banana clumps and six leaves, `assets/source/nfco
 
 Built (owner, 2026-11-30: "a watery challenge or passage or chapter in the kingdom that has
 piranha"): SW6 the drowned canal, SW7 the culvert run, SW8 the weir head, between the reedbank
-and MIREJAW (`js/drowned.js`, `js/piranha.js`, `tests/piranha.cjs`). Everything below is a
-CODE STAND-IN today and is owed as fired art. The hook is one folder: a `.webp` dropped into
+and MIREJAW (`js/drowned.js`, `js/piranha.js`, `tests/piranha.cjs`). Three authored piranha strips
+(`piranha_swim`, `piranha_leap`, `piranha_bite`) landed and are wired; the remaining items below are
+still stand-ins or missing art. The hook is one folder: a `.webp` dropped into
 `assets/characters/swamp/water/` under the name given here replaces its stand-in on the next
 `node build.cjs` (build.cjs hands the page `window.SWAMP_WATER_ART`; nothing is named that is
 not on disk).
 
-1. **THE MACHINE PIRANHA — its whole move set first** (the rule of 2026-11-22,
+1. **THE MACHINE PIRANHA — PARTIAL, DO NOT REGENERATE THE THREE LANDED STRIPS** (the rule of 2026-11-22,
    `docs/SPECIES_MOVESET.md`; a real red-bellied piranha's deep short body, blunt head, the
    UNDERBITE with a row of triangular teeth, forked tail — built of riveted gunmetal plate, a red
    belly, the infection's red eye; side view facing right, on black, square cells):
    `piranha_swim` (8, loop: tail-driven, never sliding), `piranha_leap` (6: bursting the surface,
-   body arched, jaws opening), `piranha_bite` (4: the jaws snapping shut), plus for the template:
-   the fin breaking the surface (its tell), hurt/broken in the air, sinking dead. Higgsfield
-   design still first (GPT Image 2.6), then takes (Kling 3.0 Turbo) of a real piranha school.
+   body arched, jaws opening) and `piranha_bite` (8: the jaws snapping shut) are credited and wired in
+   `assets/characters/swamp/water/`. Still owed for the template: the fin breaking the surface (its tell),
+   hurt/broken in the air and sinking dead. Preserve the landed strips while completing only those gaps.
 2. **Flotsam plates** (one each, the deck line at a quarter of the plate's height): `drum` (a
    rusted oil drum on its side), `crate` (a riveted machine crate), `buoy` (a red-and-white
    channel buoy), `lid` (a rusted round hatch lid, the sinking pad), `plank` (a waterlogged
@@ -7275,14 +7276,15 @@ not on disk).
 5. **Recorded already** (no work owed): the bites, fin, leap and the school's chatter are CC0
    recordings cut by `tools/piranha-audio.py` (`assets/CREDITS.md`).
 
-## THE JUICE — impact bursts, breaks and her footstep dust — on THE FIRING LIST (2026-11-30)
+## THE JUICE — impact bursts, breaks and her footstep dust ✔ LANDED AND WIRED 2026-12-01
 
 Built (owner, 2026-11-30: "I need juice to be in the game for all kingdoms and enemies"): every enemy and
 boss of every kingdom now answers a blow in its own material and falls in it, and her feet answer every dry
 surface (`js/juice.js`, `tests/juice.cjs`). The SOUND is recorded and done (CC0, `assets/CREDITS.md`). The
-PICTURES are small code-drawn debris today (metal shards and screws, glass slivers, ice chips, slag clods
-with glowing cracks, ichor drops that splat, chitin flakes, wax flakes, cloth fibres; grass blades, grit,
-cinders, snow puffs, nest drops, silk fibres, sand puffs) and are owed as fired art:
+PICTURES landed as 28 cut 8-frame strips in `assets/fx/juice/`, with archived masters under
+`assets/source/logbook/juicefx/`. `js/media.js`, `js/bossvfx.js` and `js/juice.js` wire the material impact,
+break and surface dust families over the bounded code particles. Do not regenerate these sheets; fresh
+gameplay-size motion approval remains separate from source integration evidence:
 
 1. **One IMPACT burst and one BREAK per material** (8-frame 4×2 sheets on pure black, played as light):
    metal, heavy plate, electric (the breaker), crystal/glass, ice, slag and embers, the nest's ichor,
@@ -7290,6 +7292,6 @@ cinders, snow puffs, nest drops, silk fibres, sand puffs) and are owed as fired 
 2. **Her footstep dust per surface** (a step, a landing, a dash's scuff in one sheet): grass, metal deck,
    rock, slag, ice and snow, the nest, silk, sand — 8 sheets.
 
-The prompts, ready for the browser agent: `docs/logbook/web/juicefx.md` (GPT Image 2.6, Unlimited pack,
-16:9, 2 images each, the style reference `assets/source/logbook/refs/slash_style.jpg`). Nothing is wired to
-these names yet: they land as the approved sheets are cut, the code stand-in staying until then.
+The production prompts remain archived at `docs/logbook/web/juicefx.md` (GPT Image 2.6, Unlimited pack,
+16:9, 2 images each, the style reference `assets/source/logbook/refs/slash_style.jpg`) for provenance, not as
+an open firing order.

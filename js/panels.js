@@ -187,9 +187,8 @@ const PANEL_SEQ = [
     when: f => !!f.nfMeet,
     past: f => !!f.nfMeet,
     panels: [
-      { ref: 'p14 panel 1', src: PANEL_CLEAN(14), crop: [23, 18, 1154, 334], cap: null, hold: 1.4, move: 'left', focus: [0.5, 0.5] },
-      // (the panel of her lying in the scrap is gone with the swipe that put her there: the meeting
-      // no longer touches her — owner, 2026-11-30)
+      // The entry now has no contact beat. Page 14 panel 1 reads as a swipe/impact,
+      // so the automatic meeting uses only the authored stalking art.
       // (2026-11-17: page 14's own panels 3 and 4 drew him WHITE — "does not look like the
       // actual Nilfang". One new panel in his gunmetal, seen twice: the whole of him, then his face.)
       { ref: 'game: m_stalk', src: PANEL_GAME('m_stalk'), crop: [0, 0, 1600, 1075], cap: null, move: 'right', focus: [0.6, 0.45] },

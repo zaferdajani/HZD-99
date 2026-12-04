@@ -87,14 +87,16 @@ def snd(path, at, dur, rate=1.0, high=60, low=9000):
     return v / (np.max(np.abs(v)) + 1e-7)
 
 
-def mix(name, layers, seconds, peak=0.85):
+def mix(name, layers, seconds, peak=0.85, tail_seconds=0.05):
     out = np.zeros(round(seconds * SR))
     for t, amp, v in layers:
         i = round(t * SR); n = min(out.size - i, v.size)
         if n > 0:
             out[i:i + n] += v[:n] * amp
-    out *= np.clip(np.arange(len(out))[::-1] / (SR * 0.05), 0, 1)
     out = np.tanh(out * 1.6); out *= peak / (np.max(np.abs(out)) + 1e-7)
+    # Fade after the limiter: limiting after the fade can lift a busy last
+    # transient back above the release-tail threshold and make a tell cut.
+    out *= np.clip(np.arange(len(out))[::-1] / (SR * tail_seconds), 0, 1)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-',
                     '-c:a', 'libvorbis', '-q:a', '5', os.path.join(SFX, name + '.ogg')], input=out.astype('<f4').tobytes(), check=True)
     print(name + '.ogg', round(seconds, 2), 's')
@@ -116,7 +118,7 @@ def audio():
     for i, (ma, sa) in enumerate([(0.58, 10.0), (1.6, 12.76)]):
         mix('glc_hoof%d' % i, [(0, 0.9, snd(metal, ma, 0.22, [0.62, 0.58][i], 60, 5000)), (0, 0.8, snd(snow, sa, 0.24, 0.9, 100))], 0.3, 0.7)
     mix('glc_storm_tell', [(t, g, snd(swish, 0.0, 0.85, r, 150, 7000)) for t, g, r in [(0, 0.5, 0.55), (0.22, 0.6, 0.66), (0.42, 0.75, 0.8), (0.6, 0.9, 0.95)]]
-        + [(0.1, 0.45, snd(ice, 0.0, 1.0, 0.8, 300)), (0.55, 0.5, snd(ice, 1.0, 0.9, 0.85, 300))], 1.5, 0.8)
+        + [(0.1, 0.45, snd(ice, 0.0, 1.0, 0.8, 300)), (0.55, 0.5, snd(ice, 1.0, 0.9, 0.85, 300))], 1.5, 0.8, 0.25)
     for i in range(2):
         mix('glc_storm_gust%d' % i, [(0, 1, snd(swish, 0.0, 0.9, [0.42, 0.37][i], 80, 3800)),
                                      (0.25, 0.9, snd(swish, 0.0, 0.9, [0.47, 0.4][i], 80, 3400)),

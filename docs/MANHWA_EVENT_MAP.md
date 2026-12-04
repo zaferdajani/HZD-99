@@ -72,19 +72,6 @@ player's input rules.
 
 ## The map
 
-### wake — The cradle
-
-- **Event / trigger:** new game: after the difficulty card, before the waking (wakeStart). Played by its own moment (see the trigger).
-- **Completion flag:** `G.save.panels.seen.wake` (set when it starts; `past.wake` if the save had already passed the event).
-
-| # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
-|---|---|---|---|---|
-| 1 | `assets/manhua/ch1/game/w_cradle.webp` (game: w_cradle) | [0, 0, 1600, 1600] | `pc_w_cradle` | Forgotten in a service cradle, a small maintenance cat slept through the broadcast. |
-| 2 | `assets/manhua/ch1/game/w_eyes.webp` (game: w_eyes) | [0, 0, 1600, 1986] | `pc_w_wake` | Then her eyes came on. |
-| 3 | `assets/manhua/ch1/game/w_sit.webp` (game: w_sit) | [0, 0, 1600, 679] | — (silent) |  |
-| 4 | `assets/manhua/ch1/game/w_unplug.webp` (game: w_unplug) | [0, 0, 1600, 1600] | — (silent) |  |
-| 5 | `assets/manhua/ch1/game/w_quiet.webp` (game: w_quiet) | [0, 0, 1600, 893] | `pc_quiet` | ...quiet. |
-
 ### gate — The city gate
 
 - **Event / trigger:** gateOpened — through the gates, first arrival inside the city (W2 → A0). Played by its own moment (see the trigger).
@@ -176,9 +163,8 @@ player's input rules.
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
 |---|---|---|---|---|
-| 1 | `assets/manhua/ch1/clean/p14.webp` (p14 panel 1) | [23, 18, 1154, 334] | — (silent) |  |
-| 2 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk) | [0, 0, 1600, 1075] | — (silent) |  |
-| 3 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk (his face)) | [650, 215, 900, 452] | `pc_bored` | She was nothing to it. It got bored of her. |
+| 1 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk) | [0, 0, 1600, 1075] | — (silent) |  |
+| 2 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk (his face)) | [650, 215, 900, 452] | `pc_bored` | She was nothing to it. It got bored of her. |
 
 ### break — NULLFANG resists
 
