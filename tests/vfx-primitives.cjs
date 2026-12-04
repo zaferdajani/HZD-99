@@ -13,7 +13,8 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), BASE = path.join(ROOT, 'docs/VFX_BLOCKED.json');
 // (landing.js is the owner's TEST-ONLY menu of landing points, removed whole with LP_ON — a UI button, not a combat effect)
 const SKIP = /^(vendor-|editor|i18n|landing\.js$|.*-art\.js$)/;
-const KINDS = { arc: /\.arc\(/g, ellipse: /\.ellipse\(/g, radial: /createRadialGradient\(/g, blur: /shadowBlur\s*=\s*(?!0[\s;,)])[^;,)\n]+/g };
+// (shadowBlur set from a bare variable is a save/restore, not a glow)
+const KINDS = { arc: /\.arc\(/g, ellipse: /\.ellipse\(/g, radial: /createRadialGradient\(/g, blur: /shadowBlur\s*=(?!\s*0[\s;,)])(?!\s*[A-Za-z_$][\w$.]*\s*[;,)\n])[^;,)\n]+/g };
 const now = {};
 for (const f of fs.readdirSync(path.join(ROOT, 'js')).sort()) {
   if (!f.endsWith('.js') || SKIP.test(f)) continue;

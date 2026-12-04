@@ -15,7 +15,7 @@
   "arc": 7,
   "ellipse": 5,
   "radial": 9,
-  "blur": 2
+  "blur": 1
  },
  "boss_aaa_fix.js": {
   "arc": 3,
@@ -24,7 +24,7 @@
  "braid.js": {
   "arc": 2,
   "ellipse": 2,
-  "blur": 4
+  "blur": 2
  },
  "charmenu.js": {
   "arc": 16,
@@ -42,7 +42,7 @@
  },
  "diag.js": {
   "arc": 4,
-  "blur": 4
+  "blur": 3
  },
  "drowned.js": {
   "arc": 7,
@@ -57,13 +57,13 @@
   "arc": 2,
   "ellipse": 8,
   "radial": 1,
-  "blur": 2
+  "blur": 1
  },
  "entities.js": {
   "arc": 122,
   "ellipse": 71,
   "radial": 35,
-  "blur": 110
+  "blur": 58
  },
  "furnace-fight.js": {
   "arc": 1,
@@ -81,7 +81,7 @@
   "arc": 141,
   "ellipse": 71,
   "radial": 81,
-  "blur": 104
+  "blur": 55
  },
  "glaciere.js": {
   "arc": 2,
@@ -140,7 +140,7 @@
   "arc": 6,
   "ellipse": 1,
   "radial": 1,
-  "blur": 4
+  "blur": 2
  },
  "mirejaw.js": {
   "ellipse": 1
@@ -169,7 +169,7 @@
  },
  "parry.js": {
   "arc": 5,
-  "blur": 3
+  "blur": 2
  },
  "pets.js": {
   "ellipse": 3
@@ -182,12 +182,12 @@
   "arc": 4,
   "ellipse": 12,
   "radial": 1,
-  "blur": 8
+  "blur": 4
  },
  "progress.js": {
   "ellipse": 6,
   "radial": 2,
-  "blur": 6
+  "blur": 4
  },
  "purification.js": {
   "arc": 1,
@@ -197,7 +197,7 @@
  "riddles.js": {
   "arc": 3,
   "radial": 1,
-  "blur": 2
+  "blur": 1
  },
  "ripple.js": {
   "arc": 5,
@@ -226,11 +226,11 @@
  "trials.js": {
   "arc": 5,
   "radial": 1,
-  "blur": 4
+  "blur": 2
  },
  "types.js": {
   "arc": 2,
-  "blur": 6
+  "blur": 3
  },
  "venom.js": {
   "ellipse": 2
