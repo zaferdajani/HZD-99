@@ -17,14 +17,22 @@
 //   THE CENSER (his weak point). Strike it as he swings it — on the lash, on its way
 //     back, circling at the edge, or on the floor where a hook left it — and its
 //     fire goes out: the smoke falls for a beat, and he is BARED, knocked to one
-//     knee, open (three blows; then he gathers the smoke back). Struck nowhere else,
-//     in the smoke he cannot be touched.
+//     knee, open (1.9 s, 1.5 in phase two: three blows, two in phase two; then he
+//     gathers the smoke back). Struck nowhere else, in the smoke he cannot be touched.
+//     (It was 1.4/1.1 s, and the censer is cut at the smoke's edge while he kneels
+//     seventy pixels inside it: the reader spent most of it crossing to him and landed
+//     one and a half of the three blows it promised — 2026-12-04, tests/boss-ladder.cjs G.)
 //   Out of the smoke, three more, never the same one twice running:
 //     the SWING — the censer drawn back low behind him (0.45 s), then round at the
 //       hip in front of him; spent, the chain winds back (0.7 s: the opening)
 //     the PUFF — the censer raised to his hood, a breath in (0.5 s), and a cloud of
 //       burning smoke rolled along the floor at her (jump it, or be back from it);
-//       he coughs it out (0.7 s: the opening). Phase two: two of them, 0.6 s apart (a jump between them).
+//       he coughs it out (1.0 s: the opening — it was 0.7, which ended while the cloud
+//       was still rolling at a player standing off him at his chain's length: an opening
+//       she could not use, and the reader took nothing in it). Phase two: two of them,
+//       0.7 s apart — over both and in at him (she lands in his cough), or the first late
+//       and the second the moment she lands. (At 0.6 the second was born where any jump
+//       over the first came down: the reader took it every time and died of it.)
 //     the HOOK — the censer whirled overhead (0.6 s; it picks her spot at 0.4 s and
 //       holds it) and brought down on it; it lies there while he hauls on the chain
 //       (0.85 s: strike the CENSER on the floor and he is bared)
@@ -34,9 +42,13 @@
 //   PHASE TWO at half: he GASPS the censer full (1 s, untouchable), and from then the
 //     bank lasts longer, he lashes out of it faster and his beat quickens.
 //   NO PLACE TO HIDE FROM IT: past the chain's reach of its edge the cloud drifts after her.
+//   NO PLACE FOR HER TO HIDE FROM HIM EITHER: the pocket in his chamber's roof is rock while
+//     he fights (entities.js agentHoldsRock).
 //   A decision every 0.65 s (0.5 in phase two). Tuned against the gauntlet's players
-//   (tests/hum-foes.cjs L, tests/boss-ladder.cjs): the reader wins in 70-80 s losing one to
-//   four cores; the masher, the back-bouncer and the heal-trader die.
+//   (tests/hum-foes.cjs L, tests/boss-ladder.cjs; 2026-12-04, hp 980 -> 860 with the openings
+//   that can now be used): the reader wins two in three in about 60-65 s losing one to three
+//   cores, and dies when phase two's clouds catch her; the masher, the back-bouncer and the
+//   heal-trader die.
 //   THE LOCK at 30% like every agent (entities.js sageStruck), and the crystal
 //     PURIFIES him: sageTame_GF1D, and the fragment he kept, THE CARRIER NOTE
 //     (G.save.flags.carrierNote — js/hum-road.js makes the map read it).
@@ -56,14 +68,14 @@
 // every other chamber is untouched. tests/hum-foes.cjs, tests/boss-ladder.cjs.
 // ===========================================================================
 const SMOKER = Object.freeze({
-  room: 'GF1D', hp: 980,
+  room: 'GF1D', hp: 860,
   beat1: 0.65, beat2: 0.5, hold: [130, 300],
   swingprep: 0.45, swing: 0.32, swingR: 128, swingRec: 0.7,
-  puffprep: 0.5, puff: 0.22, puffV: 300, puffLife: 0.95, puffR: 30, puffH: 58, puffRec: 0.7, puffGap: 0.6,
+  puffprep: 0.5, puff: 0.22, puffV: 300, puffLife: 0.95, puffR: 30, puffH: 58, puffRec: 1.0, puffGap: 0.7,
   hookprep: 0.6, hookLock: 0.4, hook: 0.42, hookH: 150, hookR: 50, hookRec: 0.85,
   bankprep: 0.7, bankGrow: 0.6, bank1: 5.0, bank2: 6.2, bankCd: 5.0, bankH: 2.35,
   lashEvery1: 1.15, lashEvery2: 0.85, lashprep: 0.5, lashLock: 0.3, lash: 0.28, lashBack: 0.36, lashR: 330, lashHit: 18, lurk: 70,
-  drift: 70, bared1: 1.4, bared2: 1.1, douse: 0.3, regather: 0.6, bankEnd: 0.5, smokeHug: 0.45, smokeNear: 84,
+  drift: 70, bared1: 1.9, bared2: 1.5, douse: 0.3, regather: 0.6, bankEnd: 0.5, smokeHug: 0.45, smokeNear: 84,
   censerR: 34, armIdle: 0.1, armBraced: 0.5, regatherK: 0.3,
   greed: 2, greed2: 1, baredGreed: 3, baredGreed2: 2, idleGreed: 2, idleWin: 1.2,
   shoveprep: 0.4, shove: 0.2, shoveR: 78, p2: 0.5, gasp: 1.0, hug: 0.7, backstep: 0.35, bsDist: 150,
