@@ -10851,7 +10851,7 @@ const GATE_ROOM = {
   A10: [{ at: 0.12, to: 'A10R', ax: 0.93, style: 'den' }, { at: 40 / 46, to: 'GA2', gx: 0.50, gy: 0.86, ax: 0.06, lock: 'alpha', lockLine: 'ring_dormant' }],   // at the FAR end of his floor, never in a frame with the mouth she came in by ("why two portals")
   B4:  { at: 0.62, to: 'GB1', gx: 0.50, gy: 0.86, ax: 0.06, need: 'bossBrood' },
   C3:  { at: 0.31, to: 'GC1', gx: 0.50, gy: 0.86, ax: 0.06, need: 'bossAtlas' },
-  D3:  { at: 0.62, to: 'GD1', gx: 0.50, gy: 0.86, ax: 0.06, need: 'bossZero' },
+  D3:  { at: 0.47, to: 'GD1', gx: 0.50, gy: 0.86, ax: 0.06, need: 'bossZero' },   // (0.47: flat ice clear of GLACIERE's spot in the 44-wide arena)
   X1:  { at: 0.45, to: 'GX1', gx: 0.50, gy: 0.86, ax: 0.06, need: 'bossPrism' },
   E3:  { at: 0.59, to: 'GE1', gx: 0.50, gy: 0.86, ax: 0.06, need: 'bossMother' },
   // THE GROTTO DOES NOT OPEN INTO THE LAIR BEFORE THE LAIR IS OPEN (owner,
@@ -10864,7 +10864,7 @@ const GATE_ROOM = {
   GA2: { at: 0.06, to: 'A10', gx: 0.50, gy: 0.86, ax: 40 / 46 },
   GB1: { at: 0.06, to: 'B4',  gx: 0.50, gy: 0.86, ax: 0.62 },
   GC1: { at: 0.06, to: 'C3',  gx: 0.50, gy: 0.86, ax: 0.31 },
-  GD1: { at: 0.06, to: 'D3',  gx: 0.50, gy: 0.86, ax: 0.62 },
+  GD1: { at: 0.06, to: 'D3',  gx: 0.50, gy: 0.86, ax: 0.47 },
   GX1: { at: 0.06, to: 'X1',  gx: 0.50, gy: 0.86, ax: 0.45 },
   GE1: { at: 0.06, to: 'E3',  gx: 0.50, gy: 0.86, ax: 0.59 },
 };
