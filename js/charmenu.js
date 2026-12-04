@@ -245,6 +245,8 @@ function cmTabGeom() {
 function cmBumperLabel(side) {
   if (typeof PAD !== 'undefined' && PAD && PAD.on) return padLabel(side < 0 ? (PAD.map.ARM != null && PAD.map.ARM >= 0 ? PAD.map.ARM : 4) : (PAD.map.DASH != null && PAD.map.DASH >= 0 ? PAD.map.DASH : 5));
   if (typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled) return side < 0 ? '◂' : '▸';
+  // the keys cmTabPress reads, as their own caps (js/glyphs.js)
+  if (typeof glyphKey === 'function') return glyphKey(side < 0 ? 'KeyQ' : 'KeyE');
   return side < 0 ? 'Q' : 'E';
 }
 function cmIcon(kind, x, y, r, on, now) {
@@ -316,10 +318,16 @@ function cmMedallion(x, y, r, on, now) {
 function cmBumper(x, y, side, now) {
   const lab = cmBumperLabel(side);
   c.save();
-  c.fillStyle = 'rgba(10,17,24,0.92)'; c.strokeStyle = 'rgba(233,226,208,0.45)'; c.lineWidth = 1.2;
-  const w = Math.max(34, 14 + lab.length * 9), h = 22;
-  rr(c, x - w / 2, y - h / 2, w, h, 6); c.fill(); c.stroke();
-  c.font = '800 12px "Segoe UI", Tahoma, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = CM_IVORY;
+  c.font = '800 12px "Segoe UI", Tahoma, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  // a key or a pad button is its own picture (js/glyphs.js), never a box drawn round a letter; the phone's
+  // two page arrows are the drawn tabs they always were
+  const pic = typeof glyphHas === 'function' && glyphHas(lab);
+  const w = pic ? Math.max(34, c.measureText(lab).width) : Math.max(34, 14 + lab.length * 9), h = 22;
+  if (!pic) {
+    c.fillStyle = 'rgba(10,17,24,0.92)'; c.strokeStyle = 'rgba(233,226,208,0.45)'; c.lineWidth = 1.2;
+    rr(c, x - w / 2, y - h / 2, w, h, 6); c.fill(); c.stroke();
+  }
+  c.fillStyle = CM_IVORY;
   c.fillText(lab, x, y + 0.5);
   // the arrow it turns the page by
   const ax = x + side * (w / 2 + 10), pul = 0.5 + 0.5 * Math.sin(now / 300);
@@ -365,8 +373,12 @@ function cmHints(list) {
   const rtl = typeof isRTL === 'function' && isRTL();
   for (const p of (rtl ? parts.slice().reverse() : parts)) {
     const cw = Math.max(24, c.measureText(p.cap).width + 14);
-    c.fillStyle = 'rgba(14,22,30,0.95)'; c.strokeStyle = 'rgba(233,226,208,0.4)'; c.lineWidth = 1;
-    rr(c, x, y - 10, cw, 20, 5); c.fill(); c.stroke();
+    // THE CAP IS THE KEY'S OWN PICTURE (owner, 2026-12-03): a cap carrying a glyph (js/glyphs.js) is drawn
+    // as that picture alone; only a cap with no picture (the phone's ✕ while it arrives) keeps a plate
+    if (!(typeof glyphHas === 'function' && glyphHas(p.cap))) {
+      c.fillStyle = 'rgba(14,22,30,0.95)'; c.strokeStyle = 'rgba(233,226,208,0.4)'; c.lineWidth = 1;
+      rr(c, x, y - 10, cw, 20, 5); c.fill(); c.stroke();
+    }
     c.fillStyle = CM_IVORY; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(p.cap, x + cw / 2, y + 0.5);
     c.fillStyle = '#9fb3c2'; c.textAlign = 'left'; c.fillText(p.txt, x + cw + 6, y + 0.5);
     x += p.w + 26;
@@ -377,8 +389,18 @@ function cmCap(action) {
   if (typeof howToOpen !== 'function') return action;
   const h = howToOpen(action); return String(h).split(' ▸ ')[0];
 }
-function cmOkCap() { return typeof PAD !== 'undefined' && PAD && PAD.on ? padLabel(0) : typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled ? '☝' : 'Enter'; }
-function cmBackCap() { return typeof PAD !== 'undefined' && PAD && PAD.on ? padLabel(PAD.map.PAUSE != null ? PAD.map.PAUSE : 9) : typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled ? '✕' : 'Esc'; }
+// OK and the way out, as the pictures of this player's own controls (js/glyphs.js): Enter / Esc, the pad's
+// confirm and its Options, the phone's tap and its ✕
+function cmOkCap() {
+  if (typeof PAD !== 'undefined' && PAD && PAD.on) return padLabel(0);
+  if (typeof glyphCtl === 'function') return glyphCtl('OK') || 'Enter';
+  return typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled ? '☝' : 'Enter';
+}
+function cmBackCap() {
+  if (typeof PAD !== 'undefined' && PAD && PAD.on) return padLabel(PAD.map.PAUSE != null ? PAD.map.PAUSE : 9);
+  if (typeof glyphCtl === 'function') return glyphCtl('BACK') || 'Esc';
+  return typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled ? '✕' : 'Esc';
+}
 
 // ---------- the whole menu, drawn ------------------------------------------------------------
 function cmDraw() {

@@ -94,11 +94,21 @@ function ratchetStandingKey(f, tierKey) {
 // bound button (howToOpen reads PAD.map), the on-screen glyph on touch, the
 // key otherwise — so the words can never describe a control she does not have.
 // (ARM and CAST live on the power wheel: its button, then the seat — touch.js WHEEL)
-const CTL_TOUCH = { MOVE: '◀ ▶', JUMP: '⤒', HEAL: '✚', DOWN: '▼', UP: '▲', INT: 'E', ARM: '✦ ▸ ⬡', CAST: '✦ ▸ ◎' };   // INT: the on-screen button's own letter
+const CTL_TOUCH = { MOVE: '◀ ▶', JUMP: '⤒', HEAL: '✚', DOWN: '▼', UP: '▲', INT: 'E', ARM: '✦ ▸ ⬡', CAST: '✦ ▸ ◎', DASH: '≫' };   // the on-screen button's own mark
 const CTL_PAD_DIR = { UP: '▲', DOWN: '▼', LEFT: '◀', RIGHT: '▶' };
+// AND THE NAME IS A PICTURE (owner, 2026-12-03: "actual graphics of keyboard key or controller button with
+// the shape on it"). Wherever the control has one, ctlName returns the token of its CC0 glyph (js/glyphs.js:
+// the bound key's cap, the pad button with its own shape, the finger's gesture on a phone), which every
+// canvas line draws as the picture. On a phone a button with a mark of its own is the tap's picture and
+// that mark ("tap ⤒"). The words below are only for a control there is no picture of.
 function ctlName(a) {
   const touch = typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled;
   const pad = typeof PAD !== 'undefined' && PAD && PAD.on;
+  if (typeof glyphCtl === 'function') {
+    if (pad || !touch) { const g = glyphCtl(a); if (g) return g; }
+    else if (GLYPH_TOUCH[a]) return glyphCtl(a);
+    else if (CTL_TOUCH[a]) return glyphTok('touch_tap', '') + CTL_TOUCH[a];
+  }
   // the d-pad is not remappable (engine.js reads buttons 14/15 directly)
   if (a === 'MOVE') return touch ? CTL_TOUCH.MOVE : pad ? '◀ ▶' : '← →';   // stick or d-pad: the direction itself, not a button's name
   // ...and so is every direction on a pad: down is the stick or the d-pad pushed down, not a button to
@@ -113,7 +123,10 @@ function ctlName(a) {
   if (k && ARROW[k]) return ARROW[k];
   return k ? k.replace(/^Key/, '') : t('pa_' + a);
 }
+// a line's {ACTION}s, each the picture of this player's own control (js/glyphs.js glyphFill: every
+// action KEYB knows, MOVE, and {K:KeyQ} for a raw key a screen reads itself)
 function ctlFill(line) {
+  if (typeof glyphFill === 'function') return glyphFill(line);
   return typeof line === 'string' && line.indexOf('{') >= 0
     ? line.replace(/\{(MOVE|JUMP|ATK|HEAL|DOWN|UP|INT|DASH|CAST|ARM|STAR)\}/g, (m, a) => ctlName(a)) : line;
 }

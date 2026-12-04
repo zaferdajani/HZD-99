@@ -60,10 +60,12 @@ function grapControlHint() {
     return padLabel(PAD.map.PAUSE) + ' ▸ ' + t('menu_controls') + ' ▸ ' + t('pa_GRAPPLE');
   }
   if (typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled)
-    return '✦ ▸ ' + (G.save && G.save.theme === 'hero' ? '⚓' : '⟟');
+    return (typeof glyphTok === 'function' ? glyphTok('touch_tap', '') : '') + '✦ ▸ ' + (G.save && G.save.theme === 'hero' ? '⚓' : '⟟');
   const codes = (typeof KEYB !== 'undefined' && KEYB.GRAPPLE) || [];
   const k = codes.find(c => /^Key|^Digit/.test(c));
-  return k ? k.replace(/^Key/, '').replace(/^Digit/, '') : 'U';
+  // the key's own cap (js/glyphs.js): D since the arrows walk alone (owner, 2026-12-03)
+  if (k && typeof glyphKey === 'function') return glyphKey(k);
+  return k ? k.replace(/^Key/, '').replace(/^Digit/, '') : 'D';
 }
 function grapIntroText() {
   return grapTxt('grap_on', 'GRAPPLE CLAW online — press {GRAPPLE}')
@@ -283,13 +285,13 @@ function grapDraw(c, p) {
 TEXT_LAYERS.push({
   robo: true,
   en: { pa_GRAPPLE: 'Grapple Claw', grap_on: 'GRAPPLE CLAW online — press {GRAPPLE}',
-    m_grapple: 'Grapple Claw', m_grappled: 'Press U to fire the claw: it reels you to walls and into enemies. Hold UP to aim it high; JUMP during the reel to vault.' },
+    m_grapple: 'Grapple Claw', m_grappled: 'Press {GRAPPLE} to fire the claw: it reels you to walls and into enemies. Hold {UP} to aim it high; {JUMP} during the reel to vault.' },
   ar: { pa_GRAPPLE: 'مخلب الخطّاف', grap_on: 'مخلب الخطّاف جاهز — اضغط {GRAPPLE}',
-    m_grapple: 'مخلب الخطّاف', m_grappled: 'اضغط U لإطلاق المخلب: يسحبك إلى الجدران ونحو الأعداء. اضغط للأعلى لتصويبه عاليًا، والقفز أثناء السحب ليقذفك.' },
+    m_grapple: 'مخلب الخطّاف', m_grappled: 'اضغط {GRAPPLE} لإطلاق المخلب: يسحبك إلى الجدران ونحو الأعداء. اضغط للأعلى لتصويبه عاليًا، والقفز أثناء السحب ليقذفك.' },
   tr: { pa_GRAPPLE: 'Kanca Pençe', grap_on: 'KANCA PENÇE hazır — {GRAPPLE} tuşuna bas',
-    m_grapple: 'Kanca Pençe', m_grappled: 'Pençeyi fırlatmak için U’ya bas: seni duvarlara ve düşmanlara çeker. Yükseğe nişan almak için YUKARI’yı tut; çekiş sırasında ZIPLA ile sıçra.' },
+    m_grapple: 'Kanca Pençe', m_grappled: 'Pençeyi fırlatmak için {GRAPPLE} tuşuna bas: seni duvarlara ve düşmanlara çeker. Yükseğe nişan almak için YUKARI’yı tut; çekiş sırasında ZIPLA ile sıçra.' },
   zh: { pa_GRAPPLE: '抓钩爪', grap_on: '抓钩爪已就绪——按 {GRAPPLE}',
-    m_grapple: '抓钩爪', m_grappled: '按 U 射出抓钩爪：它会把你拉向墙壁或敌人。按住“上”向高处瞄准；收绳时按“跳跃”可借力跃出。' },
+    m_grapple: '抓钩爪', m_grappled: '按 {GRAPPLE} 射出抓钩爪：它会把你拉向墙壁或敌人。按住“上”向高处瞄准；收绳时按“跳跃”可借力跃出。' },
   ru: { pa_GRAPPLE: 'Коготь-крюк', grap_on: 'КОГОТЬ-КРЮК готов — нажми {GRAPPLE}',
-    m_grapple: 'Коготь-крюк', m_grappled: 'Нажми U, чтобы выпустить коготь: он подтягивает тебя к стенам и к врагам. Держи ВВЕРХ, чтобы целиться выше; ПРЫЖОК во время подтягивания — отскок.' },
+    m_grapple: 'Коготь-крюк', m_grappled: 'Нажми {GRAPPLE}, чтобы выпустить коготь: он подтягивает тебя к стенам и к врагам. Держи ВВЕРХ, чтобы целиться выше; ПРЫЖОК во время подтягивания — отскок.' },
 });

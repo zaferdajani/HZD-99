@@ -15682,6 +15682,14 @@ function tutHand(st) {
   if (typeof ctlName === 'function') return ctlName(st.action);
   return st.action;
 }
+// THE HAND AS ITS PICTURE (owner, 2026-12-03). tutHand says a walk as a direction ('→', '←', '← →' — what
+// tutDir reads to aim the arrow); the chip shows the control that walks that way: the arrow key's own cap,
+// the d-pad, the finger dragged (js/glyphs.js through ctlName). Anything else is already a control's name.
+const TUT_HAND_ACT = { '→': 'RIGHT', '←': 'LEFT', '← →': 'MOVE' };
+function tutHandPic(h) {
+  const a = TUT_HAND_ACT[h];
+  return a && typeof ctlName === 'function' ? ctlName(a) : h;
+}
 // THE NEXT ACTION, AND WHERE. One target, one control: far from the target the
 // chip points the way (an arrow, "follow the gold marker"); at it, the chip
 // names the one control that does the step. A step whose destination is in
@@ -16022,7 +16030,7 @@ function drawTutor() {
   // One marker agrees with the one action card, including inside the booth.
   const pv0 = tutPrompt(st), dir0 = tutDir(st, pv0);
   const target = pv0.target;
-  if (target) mark(target.x, target.y, target.radius, target.color, dir0, dir0 === 'up' ? tutHand(pv0) : null);
+  if (target) mark(target.x, target.y, target.radius, target.color, dir0, dir0 === 'up' ? tutHandPic(tutHand(pv0)) : null);
   // WALKING HAS A DIRECTION, so it is drawn at her feet: three chevrons running
   // ahead of her the way she should go, the moment a step asks her to walk.
   if ((dir0 === 'right' || dir0 === 'left') && !learned) {
@@ -16093,7 +16101,7 @@ function drawTutor() {
   const lite = !(typeof isHero === 'function' && isHero());
   // (only while the chip asks for the held button itself — not the door or the walk the step sends her through first)
   const holdStep = (st.id === 'heal' && prompt.action === 'HEAL') || (st.id === 'burst' && prompt.action === 'ATK');
-  tutCard(px, py, tutHand(prompt), t(prompt.label), lite ? '' : fill(t(prompt.hint)), learned, Math.max(0, T.hold / 0.7), lite && holdStep);
+  tutCard(px, py, tutHandPic(tutHand(prompt)), t(prompt.label), lite ? '' : fill(t(prompt.hint)), learned, Math.max(0, T.hold / 0.7), lite && holdStep);
 }
 // A PICTURE ABOVE THE WORDS. One per line at most, looked up by the line's
 // index (d.shots, aligned with d.lines — js/overlay.js dlgClean keeps them
@@ -16164,8 +16172,13 @@ function tutCard(px, py, key, label, hint, learned, fade, hold) {
   const oneLine = !hint;
   const height = oneLine ? (touch ? 72 : 58) : (touch ? 88 : 70);
   c.save();
-  c.font = '700 ' + keySize + 'px "Segoe UI", Tahoma, sans-serif';
-  const kw = Math.min(240, c.measureText(key).width + 28);
+  // THE KEY IS ITS PICTURE (owner, 2026-12-03: "actual graphics of keyboard key or controller button ...
+  // instead of code drawn shapes"): a key carrying a glyph (js/glyphs.js) is drawn as the glyph, filling
+  // the card's height, with no plate drawn round it; a key with no picture keeps the old cap
+  const pic = typeof glyphHas === 'function' && glyphHas(key);
+  const keyPx = pic ? Math.round((height - 20) / (typeof GLYPH_K === 'number' ? GLYPH_K : 1.5)) : keySize;
+  c.font = '700 ' + keyPx + 'px "Segoe UI", Tahoma, sans-serif';
+  const kw = Math.min(240, c.measureText(key).width + (pic ? 4 : 28));
   c.font = '600 ' + titleSize + 'px "Segoe UI", Tahoma, sans-serif';
   const titleWidth = c.measureText(label).width;
   c.font = '700 ' + helpSize + 'px "Segoe UI", Tahoma, sans-serif';
@@ -16180,8 +16193,12 @@ function tutCard(px, py, key, label, hint, learned, fade, hold) {
   c.globalAlpha = learned ? Math.max(0, fade) : 1;
   c.fillStyle = 'rgba(6,14,20,0.92)'; rr(c, x, y, w, height, 8); c.fill();
   const keyX = rtl ? x + w - kw - 14 : x + 14;
-  c.fillStyle = '#e7edef'; rr(c, keyX, y + 16, kw, height - 32, 5); c.fill();
-  ftxt(key, keyX + kw/2, y + height/2 + keySize*.32, keySize, '#17262d', 'center', null, '700');
+  if (pic) ftxt(key, keyX + kw / 2, y + height / 2, keyPx, '#e7edef', 'center', null, '700');
+  else {
+    c.fillStyle = '#e7edef'; rr(c, keyX, y + 16, kw, height - 32, 5); c.fill();
+    ftxt(key, keyX + kw/2, y + height/2 + keySize*.32, keySize, '#17262d', 'center', null, '700');
+  }
+  G.tutChipKey = { key, pic };
   const textX = rtl ? keyX - 14 : keyX + kw + 14, align = rtl ? 'right' : 'left';
   const maxText = w - kw - 44;
   c.font = '600 ' + titleSize + 'px "Segoe UI", Tahoma, sans-serif';
@@ -16269,7 +16286,7 @@ function drawLesson() {
   // same bottom-centre spot), and tutHand(M) — M has no action — named the
   // key '→'. The readout plays first; the chip names the bound DASH control.
   if (G.brDelta) return;
-  const hand = M.vb ? tutHand({ action: M.vb.slice(1) }) : '← →';
+  const hand = tutHandPic(M.vb ? tutHand({ action: M.vb.slice(1) }) : '← →');
   tutCard(typeof worldScreenX==='function'?worldScreenX(player.x+player.w/2):player.x+player.w/2-cam.x, typeof worldScreenY==='function'?worldScreenY(player.y-12):player.y-cam.y, hand,
     t('m_' + L.id), t('les_' + L.id), L.hold > 0, L.hold / 1.1);
 }
@@ -16455,9 +16472,14 @@ function drawHUD() {
         const kw = c.measureText(key).width + 10;
         // (the phone's seat already IS the glyph: ✦ ▸ ◎)
         if (key.indexOf(glyph) < 0) ftxt(glyph, hx + 6, 146, 12, '#9fb4c4', 'center'); else hx -= 14;
-        c.fillStyle = 'rgba(8,14,20,0.72)'; rr(c, hx + 14, 137, kw, 14, 3); c.fill();
-        c.strokeStyle = 'rgba(159,180,196,0.55)'; c.lineWidth = 1; rr(c, hx + 14, 137, kw, 14, 3); c.stroke();
-        ftxt(key, hx + 14 + kw / 2, 148, 11, '#d6e2ea', 'center', null, '700');
+        // the control is the picture of the key or the button (js/glyphs.js), no box drawn round it;
+        // only a control with no picture keeps the little cap
+        if (typeof glyphHas === 'function' && glyphHas(key)) ftxt(key, hx + 14 + kw / 2, 145, 11, '#d6e2ea', 'center', null, '700');
+        else {
+          c.fillStyle = 'rgba(8,14,20,0.72)'; rr(c, hx + 14, 137, kw, 14, 3); c.fill();
+          c.strokeStyle = 'rgba(159,180,196,0.55)'; c.lineWidth = 1; rr(c, hx + 14, 137, kw, 14, 3); c.stroke();
+          ftxt(key, hx + 14 + kw / 2, 148, 11, '#d6e2ea', 'center', null, '700');
+        }
         hx += 14 + kw + 8;
       };
       const fire = ctlName('CAST'), swap = ctlName('ARM');
@@ -18890,7 +18912,7 @@ function draw(tms) {
         ftxt(has ? '● ' + t('who_cont') : t('who_new'), x, 418, 12, has ? (i ? '#ffd98a' : '#37ffd0') : '#66788a');
         if (sel) ftxt('▸', x, 438, 18, i ? '#ffd98a' : '#37ffd0');
       }
-      ftxt('← → · Enter', 480, 500, 13, '#546b7d');
+      ftxt('{MOVE} · {OK}', 480, 500, 13, '#546b7d');   // her own controls' pictures (js/glyphs.js)
       return;
     }
     if (st === 'MENU') {
@@ -19319,7 +19341,9 @@ function draw(tms) {
     if (view.done) {
       const pu = 0.55 + Math.sin(performance.now() / 260) * 0.35;
       c.save(); c.globalAlpha = pu;
-      ftxt(view.more ? '▼' : '■', 480, 494, 13, '#9fb8c8');
+      // ...beside the picture of the control that turns it (OK: Enter, the pad's confirm, the tap)
+      const okc = typeof glyphCtl === 'function' ? glyphCtl('OK') : null;
+      ftxt((okc ? okc + ' ' : '') + (view.more ? '▼' : '■'), 480, 494, 13, '#9fb8c8');
       c.restore();
       if (view.pages.length > 1) {
         for (let k = 0; k < view.pages.length; k++) {
@@ -20404,7 +20428,7 @@ function drawCtrl() {
   // controller" is useless advice to somebody who has connected one
   const diag = typeof padDiag === 'function' ? padDiag() : '';
   ftxt(diag || t('ctl_nopad'), 480, PY + PH - 30, 12, diag ? '#8a7a5e' : '#66788a');
-  ftxt(t('back') + ' — Esc / Enter', 480, PY + PH - 12, 13, '#7d93a8');
+  ftxt(t('back') + ' — {BACK} / {OK}', 480, PY + PH - 12, 13, '#7d93a8');
 }
 function drawPadCfg() {
   dimPanel(96, 42, 768, 464);
@@ -20554,7 +20578,7 @@ function mapOpen() {
 }
 function updateMap(dt) {
   if (!mapView.ready) mapOpen();
-  // steering: stick, arrows or WASD push the chart around
+  // steering: the stick or the arrows push the chart around
   const sp = 620 * dt;
   if (inD('LEFT')) mapView.x += sp;
   if (inD('RIGHT')) mapView.x -= sp;
@@ -20731,7 +20755,7 @@ function drawMap() {
     rr(c, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2, 8); c.fill();
     c.strokeStyle = 'rgba(120,220,255,0.5)'; c.lineWidth = 1.5;
     rr(c, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2, 8); c.stroke();
-    ftxt(b.icon, b.x, b.y, b.icon.length > 1 ? 12 : 19, '#cfe8ff', 'center');
+    ftxt(b.icon, b.x, b.y, b.icon.length > 1 && !(typeof glyphHas === 'function' && glyphHas(b.icon)) ? 12 : 19, '#cfe8ff', 'center');
   }
   ftxt(Math.round(mapView.z * 100) + '%', 900, 96, 12, '#7d93a8', 'center');
   // THE FOOT OF THE MAP, READABLE AND IN HER OWN CONTROLS (playtest, 2026-12-03: a phone was told
@@ -20765,7 +20789,7 @@ function mapButtons() {
     { code: 'ZFIT', x: 900, y: 222, r: 19, icon: '⤢' },
     { code: 'ZME', x: 900, y: 268, r: 19, icon: '◉' },
     // always reachable by thumb: a chart you cannot close is a trap
-    { code: 'ZBACK', x: 44, y: 38, r: 19, icon: '✕' },
+    { code: 'ZBACK', x: 44, y: 38, r: 19, icon: typeof glyphTok === 'function' ? glyphTok('touch_close', '✕') : '✕' },   // Kenney's cross, CC0 (js/glyphs.js)
   ];
 }
 // a tap or click on one of them, in 960x540 screen coordinates

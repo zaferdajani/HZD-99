@@ -5,7 +5,7 @@ const GEAR_TEXT = {
     combat_rate: '%s swings/s | Special %b',
     combat_pass: ' / pass',
     crest_title: 'Gear', pm_crests: 'Gear', pa_CREST: 'Gear', crest_slots: 'Power capacity',
-    crest_full: 'Not enough power capacity', crest_hint: 'Select a part · Enter to install / remove · Back to return',
+    crest_full: 'Not enough power capacity', crest_hint: 'Select a part · {OK} to install / remove · Back to return',
     crest_lore: 'Your body is built to be repaired and upgraded. Salvage useful parts, bring materials to the forge, and install the equipment you earn.',
     crest_none: 'Standard boots are installed. Defeat NULLFANG to recover dash jets; later upgrades add an air jump and new abilities.',
     crest_port: 'Traversal hardware stays installed. Optional equipment shares your power capacity.',
@@ -41,7 +41,7 @@ const GEAR_TEXT = {
     combat_rate: '%s ضربة/ث | الضربة الخاصة %b',
     combat_pass: ' / مرور',
     crest_title: 'التجهيزات', pm_crests: 'التجهيزات', pa_CREST: 'التجهيزات', crest_slots: 'سعة الطاقة',
-    crest_full: 'سعة الطاقة غير كافية', crest_hint: 'اختر قطعة · Enter للتركيب أو النزع · رجوع',
+    crest_full: 'سعة الطاقة غير كافية', crest_hint: 'اختر قطعة · {OK} للتركيب أو النزع · رجوع',
     crest_lore: 'جسمك قابل للإصلاح والتطوير. اجمع القطع المفيدة وأعد المواد إلى الحداد وركّب المعدات التي تكسبها.',
     crest_none: 'حذاء القفز الأساسي مركّب. اهزم نولفانغ للحصول على نفاثات الاندفاع، ثم طوّر الحذاء للقفز في الهواء.',
     crest_port: 'معدات التنقل الأساسية تبقى مركّبة. القطع الاختيارية تتشارك سعة الطاقة.',
@@ -73,7 +73,7 @@ const GEAR_TEXT = {
   // languages the game speaks (found by the loadout pass, C2)
   tr: {
     crest_title: 'Teçhizat', pm_crests: 'Teçhizat', pa_CREST: 'Teçhizat', crest_slots: 'Güç kapasitesi',
-    crest_full: 'Yeterli güç kapasitesi yok', crest_hint: 'Bir parça seç · Enter ile tak / çıkar · Geri ile dön',
+    crest_full: 'Yeterli güç kapasitesi yok', crest_hint: 'Bir parça seç · {OK} ile tak / çıkar · Geri ile dön',
     crest_lore: 'Gövden onarılmak ve geliştirilmek için yapıldı. İşe yarar parçaları topla, malzemeleri demirciye getir ve kazandığın teçhizatı tak.',
     crest_none: 'Standart botlar takılı. Atılma jetlerini almak için NULLFANG’ı yen; sonraki geliştirmeler havada zıplama ve yeni yetenekler ekler.',
     crest_port: 'Hareket donanımı takılı kalır. İsteğe bağlı teçhizat güç kapasitesini paylaşır.',
@@ -106,7 +106,7 @@ const GEAR_TEXT = {
   },
   zh: {
     crest_title: '装备', pm_crests: '装备', pa_CREST: '装备', crest_slots: '能量容量',
-    crest_full: '能量容量不足', crest_hint: '选择部件 · Enter 安装 / 卸下 · 返回',
+    crest_full: '能量容量不足', crest_hint: '选择部件 · {OK} 安装 / 卸下 · 返回',
     crest_lore: '你的身体生来就能被修复和升级。收集有用的零件，把材料带去锻炉，安装你赢得的装备。',
     crest_none: '已安装标准靴。击败 NULLFANG 以取回冲刺喷射器；之后的升级会加入空中跳跃和新能力。',
     crest_port: '移动硬件始终安装。可选装备共享你的能量容量。',
@@ -139,7 +139,7 @@ const GEAR_TEXT = {
   },
   ru: {
     crest_title: 'Снаряжение', pm_crests: 'Снаряжение', pa_CREST: 'Снаряжение', crest_slots: 'Запас мощности',
-    crest_full: 'Недостаточно мощности', crest_hint: 'Выберите деталь · Enter — установить / снять · Назад',
+    crest_full: 'Недостаточно мощности', crest_hint: 'Выберите деталь · {OK} — установить / снять · Назад',
     crest_lore: 'Ваше тело создано, чтобы его чинили и улучшали. Собирайте полезные детали, несите материалы в кузню и ставьте заслуженное снаряжение.',
     crest_none: 'Установлены обычные ботинки. Победите NULLFANG, чтобы вернуть рывковые двигатели; позже улучшения добавят прыжок в воздухе и новые умения.',
     crest_port: 'Ходовое оборудование остаётся установленным. Дополнительное снаряжение делит запас мощности.',

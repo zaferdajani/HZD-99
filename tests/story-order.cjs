@@ -507,9 +507,12 @@ const SHEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'story-sheet.json'
       G.save = JSON.parse(snap);
       const keyH = KEYB.HEAL.find(c => /^Key/.test(c)).replace('Key', '');
       const keyA = KEYB.ATK.find(c => /^Key/.test(c)).replace('Key', '');
-      const holds = k => new RegExp('\\bhold ' + k + '\\b', 'i').test(kb);
-      check('Ratchet names the keyboard\'s own heal and attack keys and no placeholder survives',
-        kb.indexOf('{') < 0 && holds(keyH) && holds(keyA), kb.slice(0, 200));
+      // (each key rides as the picture of its cap, js/glyphs.js: read the line as its words, and see the pictures are there)
+      const kbW = typeof glyphPlain === 'function' ? glyphPlain(kb) : kb;
+      const holds = k => new RegExp('\\bhold ' + k + '\\b', 'i').test(kbW);
+      const pics = k => typeof glyphPlain !== 'function' || kb.indexOf('\uE000key_' + k.toLowerCase() + '\uE002') >= 0;
+      check('Ratchet names the keyboard\'s own heal and attack keys (as their pictures) and no placeholder survives',
+        kb.indexOf('{') < 0 && holds(keyH) && holds(keyA) && pics(keyH) && pics(keyA), kbW.slice(0, 200));
       const wasOn = PAD.on, wasH = PAD.map.HEAL;
       PAD.on = true; PAD.map.HEAL = 3;
       doInteract(r);

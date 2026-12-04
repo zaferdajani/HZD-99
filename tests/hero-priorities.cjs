@@ -46,7 +46,7 @@ fs.mkdirSync(output,{recursive:true});
    reset();player.x=320;player.y=(G.roomDef.h-2)*TILE-player.h;player.volts=99;player.chargeT=0;
    let landingFrames=0, bad=0, moving=0;const begin=player.x, trace=[];
    for(let i=0;i<150;i++) {
-     keys.KeyD=1;keys.KeyX=1;
+     keys.ArrowRight=1;keys.KeyX=1;   // (the arrows walk alone since 2026-12-03: D fires the claw)
      if(i===0)keysP.KeyX=1;
      if(i===35){keys.KeyZ=1;keysP.KeyZ=1;}
      if(i===58)keys.KeyZ=0;
@@ -96,9 +96,9 @@ fs.mkdirSync(output,{recursive:true});
  const blocked=await page.evaluate(()=>{
    loadRoom('A0B');G.state='PLAY';G.dialog=null;G.trans=null;G.gateWalk=null;G.wake=null;
    delete MEDIA_RAW.gaitRun;delete MEDIA_PEND.gaitRun;MEDIA_LOW.gaitRun=0;
-   const x=player.x;keys.KeyD=1;update(1/60);draw(4000);
+   const x=player.x;keys.ArrowRight=1;update(1/60);draw(4000);
    const stopped=player.x===x&&heroMotionLoad.active;
-   keysP.Escape=1;update(1/60);const escapable=G.state==='PAUSE';keys.KeyD=0;
+   keysP.Escape=1;update(1/60);const escapable=G.state==="PAUSE";keys.ArrowRight=0;
    return {stopped,escapable,state:G.state};
  });
  result.checks.push({name:'slow/missing art visibly waits instead of legacy fallback',ok:blocked.stopped,detail:blocked});

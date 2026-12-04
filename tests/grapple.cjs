@@ -295,8 +295,10 @@ const check = (name, ok, detail) => {
     check('two grapples in the air, the third waits for ground', JSON.stringify(r.airUses) === '[true,true,false]', JSON.stringify(r.airUses));
   }
   check('controller screen lists GRAPPLE, unbound, clear of the footer (row < 397)', r.pad.listed && r.pad.unbound && r.pad.lastRowY < 397, JSON.stringify(r.pad));
-  check('keyboard: U and 3', JSON.stringify(r.keyb) === JSON.stringify(['KeyU', 'Digit3', 'VGRAPPLE', 'GP_GRAPPLE']), JSON.stringify(r.keyb));
-  check('first-use prompt follows keyboard, touch, bound pad and unbound pad', /U/.test(r.hints.keyboard)
+  // (owner, 2026-12-03: the arrows walk alone and D, under the left hand, fires the claw; U and 3 still do)
+  check('keyboard: D, U and 3', JSON.stringify(r.keyb) === JSON.stringify(['KeyD', 'KeyU', 'Digit3', 'VGRAPPLE', 'GP_GRAPPLE']), JSON.stringify(r.keyb));
+  // (the key is the picture of D's cap, js/glyphs.js: its token carries the glyph id)
+  check('first-use prompt follows keyboard, touch, bound pad and unbound pad', /\uE000key_d\uE002/.test(r.hints.keyboard)
     && /⟟|⚓/.test(r.hints.touch) && /Controls|أزرار|Kontroller|操作|Управ/.test(r.hints.padUnbound)
     && !/\{GRAPPLE\}/.test(Object.values(r.hints).join(' ')) && r.hints.padBound !== r.hints.padUnbound,
     JSON.stringify(r.hints));

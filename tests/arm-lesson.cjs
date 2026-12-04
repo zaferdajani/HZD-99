@@ -25,7 +25,7 @@
 //   H  WORDS     each chip is the control and at most a few words, in five
 //                languages (the pop-up budget of tests/text-budget.cjs)
 //   I  OWED      a lesson not finished is still owed after a reload; owed
-//                while another arm is worn it asks to WEAR it first (G, then V)
+//                while another arm is worn it asks to WEAR it first (S, then V)
 //   J  STARS     the first time she plays on a pad the ninja stars are taught
 //                on the pad's own button (R3), and the HUD names it there
 //
@@ -88,7 +88,7 @@ const SHOTS = process.env.SHOTS || '';
       };
       // after a press: until the lesson moves on (its tick held, then the next step), at most 5 s
       W.next = () => { const L0 = G.armLesson, i0 = L0 && L0.i; for (let i = 0; i < 300; i++) { W.frame(); if (G.armLesson !== L0 || (G.armLesson && G.armLesson.i !== i0)) return; } };
-      W.chip = () => { G.armLessonChip = null; drawArmLesson(); const c0 = G.armLessonChip; return c0 ? { key: c0.key, label: c0.label, act: c0.act, step: c0.step, id: c0.id } : null; };
+      W.chip = () => { G.armLessonChip = null; drawArmLesson(); const c0 = G.armLessonChip; return c0 ? { key: typeof glyphPlain === 'function' ? glyphPlain(c0.key) : c0.key, label: c0.label, act: c0.act, step: c0.step, id: c0.id } : null; };
       // a lesson run to its end, by the controls the chip names
       W.run = (scheme) => {
         const seen = [];
@@ -141,7 +141,7 @@ const SHOTS = process.env.SHOTS || '';
     for (const r of [K, P, T]) r.steps = r.steps.filter(s => s.id === 'pack');
     const keysOf = (r) => r.steps.map(s => s.key + ' ' + s.label).join(' / ');
     check('A. keyboard: the Alpha\'s pack opens a lesson once the card is closed, never over it', K.cardUp && !K.overCard && K.begun && K.owed.includes('pack'), JSON.stringify({ cardUp: K.cardUp, over: K.overCard, owed: K.owed }));
-    check('   ...it names the cast key, then the switch key (V, then G)', K.steps.length === 2 && K.steps[0].key === 'V' && K.steps[0].act === 'CAST' && K.steps[1].key === 'G' && K.steps[1].act === 'ARM', keysOf(K));
+    check('   ...it names the cast key, then the switch key (V, then S — the arrows walk alone since 2026-12-03)', K.steps.length === 2 && K.steps[0].key === 'V' && K.steps[0].act === 'CAST' && K.steps[1].key === 'S' && K.steps[1].act === 'ARM', keysOf(K));
     check('   ...the keys she presses satisfy it: the wolf comes, the wheel turns, the lesson is done for good', K.done && K.wolf && !K.left && K.worn !== 'pack', JSON.stringify({ done: K.done, wolf: K.wolf, worn: K.worn }));
     check('B. pad: the same lesson names R2 then L1, and the pad\'s own buttons satisfy it', P.steps.length === 2 && P.steps[0].key === 'R2' && P.steps[1].key === 'L1' && P.done && P.wolf, keysOf(P) + ' done ' + P.done + ' wolf ' + P.wolf);
     check('C. phone: the wheel seats (✦ ▸ ◎, ✦ ▸ ⬡), the wheel button and the seat rung, and the taps satisfy it',
@@ -184,7 +184,7 @@ const SHOTS = process.env.SHOTS || '';
       }
       return out;
     });
-    const dOK = (r) => !r.err && r.begun && r.done && r.cast > 0 && r.steps.length === 2 && r.steps[0].key === 'V' && r.steps[1].key === 'G';
+    const dOK = (r) => !r.err && r.begun && r.done && r.cast > 0 && r.steps.length === 2 && r.steps[0].key === 'V' && r.steps[1].key === 'S';
     check('D. the horn-star and every guardian\'s suit open their own lesson, and each ends in a real cast', D.length === 5 && D.every(dOK),
       D.map(r => r.id + (r.err ? ' ERR ' + r.err : ': ' + (r.steps || []).map(s => s.key).join('>') + (r.done ? ' done' : ' NOT DONE') + ' cast ' + r.cast)).join(' | '));
     const paid = D.filter(r => r.voltsAtCast != null);
@@ -247,7 +247,7 @@ const SHOTS = process.env.SHOTS || '';
       W.frame = () => { if (window.FAKE_PAD) window.FAKE_PAD.timestamp = performance.now(); pollGamepad(); pollInput(); player.iT = 99; G.enemies = [foe]; foe.hypnoT = 1e9; foe.hp = 999; update(1 / 60); clearP(); };
       W.frames(3); for (let i = 0; i < 900 && !G.armLesson; i++) W.frame();
       const c0 = W.chip(); out.star = { chip: c0 && c0.key, act: c0 && c0.act, label: c0 && c0.label };
-      G.hudArmCtl = null; drawHUD(); out.star.hudSays = ctlName('STAR');
+      G.hudArmCtl = null; drawHUD(); out.star.hudSays = typeof glyphPlain === 'function' ? glyphPlain(ctlName('STAR')) : ctlName('STAR');
       W.run('pad'); out.star.done = !!G.save.flags.les_arm_star; out.star.thrown = G.starN | 0;
       W.frame = f0;
       W.fresh('keys'); W.frames(3); out.star.keys = !!G.armLesson;
@@ -261,7 +261,7 @@ const SHOTS = process.env.SHOTS || '';
     const long = F.words.filter(w => w.n > 3 || (w.g !== 'en' && w.len > w.en * 2.2 + 8) || !w.s || w.s === w.k);
     check('H. each chip\'s words: at most three after the arm\'s name, in five languages', long.length === 0, long.map(w => w.g + ':' + w.k + '=' + w.s).join(' ') || F.words.filter(w => w.g === 'en').map(w => w.s).join(' / '));
     check('I. a lesson not finished is still owed after a reload', F.owed.list.includes('pack') && F.owed.begun, JSON.stringify(F.owed));
-    check('   ...owed while another arm is worn, it asks to wear it first: G, then V', F.other.join(',') === 'G ARM,V CAST' && F.otherDone && F.otherWorn === 'pack', F.other.join(' > ') + ' worn ' + F.otherWorn);
+    check('   ...owed while another arm is worn, it asks to wear it first: S, then V', F.other.join(',') === 'S ARM,V CAST' && F.otherDone && F.otherWorn === 'pack', F.other.join(' > ') + ' worn ' + F.otherWorn);
     check('J. on a pad the ninja stars are taught on its own button (R3), the press throws one, and the keyboard is not asked', F.star.chip === 'R3' && F.star.act === 'STAR' && F.star.hudSays === 'R3' && F.star.done && F.star.thrown > 0 && !F.star.keys && !F.star0, JSON.stringify(F.star) + ' before a target: ' + F.star0);
     check('no page errors', errs.length === 0, errs.slice(0, 2).join(' | '));
   } finally { await browser.close(); }

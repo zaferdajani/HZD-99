@@ -69,7 +69,8 @@ function repairOpen(npc, onComplete) {
   root.querySelector('.repair-kicker').textContent = t('repair_kicker');
   root.querySelector('h2').textContent = t('repair_title');
   root.querySelector('[data-repair-close]').textContent = t('repair_close');
-  root.querySelector('.repair-help').textContent = t('repair_help');
+  // the keys it names are their own pictures (js/glyphs.js): the arrows and Enter as CC0 key caps
+  { const h = root.querySelector('.repair-help'); if (typeof glyphHTML === 'function') h.innerHTML = glyphHTML(t('repair_help')); else h.textContent = t('repair_help'); }
   root.querySelector('.repair-safe').textContent = t('repair_safe');
   root.querySelector('.repair-power').textContent = t('repair_power');
   const board = root.querySelector('.repair-board');
