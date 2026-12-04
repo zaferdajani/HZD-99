@@ -17,11 +17,11 @@ function tutorialStep() {
 // kept saying "follow the marker" while the marker sat under her feet —
 // forever. A '=' shelf cannot be walked onto, only jumped onto, so standing on
 // the lesson's shelf IS the successful action and completes the step.
+// (W2's way up is the road's own rise now, tiles 12-24 standing at row 12: on top of it, she has made the jump)
 function tutOnJumpShelf() {
-  if (!player || !player.on || G.roomId !== 'W2' || typeof tileAt !== 'function') return false;
-  const feet = player.y + player.h, row = Math.round(feet / TILE);
-  if (Math.abs(feet - row * TILE) > 4 || row !== 11) return false;
-  return tileAt(Math.floor((player.x + player.w / 2) / TILE), row) === '=';
+  if (!player || !player.on || G.roomId !== 'W2') return false;
+  const feet = player.y + player.h, cx = player.x + player.w / 2;
+  return cx >= 12 * TILE && cx < 25 * TILE && feet <= 12 * TILE + 8;
 }
 // the room the jump lesson is taught in (TUT_STEPS' own `room`, never a second copy of it)
 function tutJumpRoom() { const st = typeof TUT_STEPS !== 'undefined' && TUT_STEPS.find(q => q.id === 'jump'); return (st && st.room) || 'W2'; }

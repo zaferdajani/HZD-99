@@ -259,7 +259,7 @@ function wrStepOut(W, dt) {
 })();
 
 // ---- her, drawn ------------------------------------------------------------------------------------
-const WR_DH = () => HERO_DH * HERO_DELIVERY_K;     // her strip's cell, drawn at her own size
+const WR_DH = () => HERO_DH * HERO_DELIVERY_K * playerVisK();     // her strip's cell, drawn at her own size (with her presence scale, as Player.draw does)
 // which of her cells the scene is on, and where (seat: on the Cradle's seat)
 function wrSceneCell() {
   const W = G.wake, A = WR.at;

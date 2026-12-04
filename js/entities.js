@@ -1432,6 +1432,12 @@ const HERO_POSE_K = {};
 // the dirt and the front grass blades brush her ankles, which is what
 // standing IN a meadow looks like.
 const HERO_DH = 60, HERO_FLOOR = 6;
+// HER PRESENCE SCALE, shared (owner, from his phone: "my hero is so small... increase by twenty to thirty percent";
+// grows with her evolution). Player.draw applies it; anything else that draws HER in the world (js/wakeroom.js) must
+// apply the same, or she changes size the moment the other path takes over (owner, 2026-12-04: "Why is the hero in
+// two sizes? Whenever it leaves the chair, it starts as small and then suddenly it grows bigger").
+const PLAYER_VIS = 1.25;
+function playerVisK() { const evo = typeof evoTier === 'function' ? evoTier() : 0; return PLAYER_VIS * (1 + evo * 0.07); }
 // 1.78 read as oversized against NPCs and enemies (owner, 2026-09-11); cut
 // 25% to 1.335, still too big by the owner's own follow-up the same day —
 // a second 25% cut lands at 1.00125, effectively the ORIGINAL unscaled
@@ -5001,7 +5007,7 @@ class Player {
     // so small... increase by twenty to thirty percent"). Visual only, feet
     // anchored at the origin, hitbox untouched — the same contract as the
     // evolution growth, so she is easier to hit exactly never.
-    const VIS = 1.25;
+    const VIS = PLAYER_VIS;
     c.scale(VIS * (1 + evo * 0.07), VIS * (1 + evo * 0.07));
     const hero = typeof isHero === 'function' && isHero();
     const spdK = Math.min(1, Math.abs(this.vx) / 360);

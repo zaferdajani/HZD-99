@@ -43,9 +43,10 @@ const BASE = "{ tut: 1, woke: 1, \x27on_A0B|ratchet\x27: 1, ratchetRepaired: 1, 
         x = x1; } }
     out.decks = decks;
     const has = (id, x, y) => buildRoom(id)[y][x] === '=';
-    // (the first-jump step is the road's shelf, W2 10..15 at row 11: W1 is the Sleep Storage now, one room
-    // with the Cradle in it and no deck at all — js/wakeroom.js, 2026-12-03)
-    out.step = has('W2', 13, 11); out.table = has('A0B', 22, 13);
+    // (the first jump is the road's own rise, W2 tiles 12-24 standing three tiles up at row 12, the road going on
+    // along its top — owner, 2026-12-04: "jumping up for a higher terrain to continue running"; no shelf in the air)
+    out.step = (() => { const g = buildRoom('W2'), so = c => c === '#'; return so(g[12][12]) && so(g[12][24]) && !so(g[11][12]) && !so(g[14][11]) && !g[11].slice(8, 30).some(c => c === '='); })();
+    out.table = has('A0B', 22, 13);
     // D: the teeth
     loadRoom('A7'); G.state = 'PLAY'; G.wake = G.dialog = G.cut = G.trans = null; G.enemies = [];
     const quiet = () => { if (G.dialog) { let n = 0; while (G.dialog && n++ < 9) dialogClose(G.dialog); } if (G.state !== 'PLAY') G.state = 'PLAY'; };
@@ -86,7 +87,7 @@ const BASE = "{ tut: 1, woke: 1, \x27on_A0B|ratchet\x27: 1, ratchetRepaired: 1, 
   // ("why two portals", owner, 2026-11-16: two lit rings nine tiles apart beside the marble)
   check('   ...nor side by side in one frame: two thirds of a screen between any two', pairs.every(r => r.pair >= 640), 'nearest ' + JSON.stringify(near));
   check('C  no deck hangs over ground that rose under it', R.decks.length === 0, R.decks.slice(0, 6));
-  check('   ...the first-jump step stays', R.step === true);
+  check('   ...the first jump is the road rising (W2), not a shelf in the air', R.step === true);
   check("   ...and so does the top of Ratchet's table", R.table === true);
   check('D  the teeth catch her and hold the picture before she moves', R.spike && R.D.caught >= 0 && R.D.jumpAt > R.D.caught + 6, R.D);
   check('   ...she is set down where she last stood, in the same room', R.D.sameRoom && R.D.end.dSafe < 40, R.D.end);

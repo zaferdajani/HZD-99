@@ -468,11 +468,12 @@ const ROOMS = {
   W1: { zone: 'A', w: 30, h: 17, exits: { R: 'W2' },
     ents: [],                                 // nothing. That is the point.
     build(g) {
-      frame(g); seamR(g);
+      frame(g); seamR(g); seamL(g);
       // THE SLEEP STORAGE (owner, 2026-12-03; js/wakeroom.js): one room, close up like Ratchet's den,
       // the Cradle in the middle of it. She leaves by the RIGHT edge, the way the arrow points (owner,
       // 2026-12-04: "there should be one direction"), and comes out of a door in the background of the road;
-      // the left is the room's wall. wrExitCheck (game.js checkTransitions) takes the crossing.
+      // the left is closed (no exit there: the room's bound stops her; the seam stays open so the floor runs
+      // on to the edge as it always did). wrExitCheck (game.js checkTransitions) takes the right crossing.
       // (2026-12-03: the paragraph below was the room before the wake was played)
       // THE ONLY ROOM THAT STAYS SMALL, AND THE ONLY ONE WITH NO TERRAIN IN IT.
       // She is still in the cradle and the world has not opened yet, so this is
@@ -506,34 +507,14 @@ const ROOMS = {
       // before the door instead of twenty, which is a full screen of seeing
       // where she is going before she arrives at it.
       //
-      // first the hop is offered, then it is asked for, and the gate stands
-      // alone with neither of them on it
-      hline(g, 10, 15, 11, '=');
-      // THE STEP — TWO tiles now, and the second one is what makes it a step.
-      //
-      // One tile stopped being a step the day the surface curve became a
-      // heightfield. Measured against a body standing on the curve in front of
-      // it, a one-tile rise here presented ELEVEN PIXELS: the curve had already
-      // carried her most of the way up its own face, so the tutorial was asking
-      // for a jump over a kerb. Meanwhile the same eleven pixels, and less —
-      // 2.9 px of tile in CV2 — were stopping her dead everywhere the terrain
-      // merely breathed, which is the owner's report (2026-08-24): irregularity
-      // is not elevation.
-      //
-      // entities.js now walks any body up 20 px without a jump. That frees the
-      // terrain, and it costs this step its authority — so the step earns back
-      // what it can. Two tiles is 43 px of rise: a chassis lying in the road,
-      // one course higher, which still READS as something in her way.
-      //
-      // Being honest about what it is not: hull() lays a heapProfile, so it
-      // ramps a tile at a time by construction and she runs up it rather than
-      // being stopped by it. That is deliberate (the widening made every heap
-      // climbable on purpose) and it is fine, because the jump lesson has never
-      // been taught by a wall — it completes on the player actually pressing
-      // jump (tests/lesson.cjs), and the shelf at row 11 above is what offers
-      // the hop. The step's job is to be the beat where the road stops being
-      // flat, and at two tiles it still is one.
-      hull(g, 18, 23, 2, 5);
+      // THE JUMP HAS A PURPOSE (owner, 2026-12-04: "the jump ... shouldn't be just to reach a higher platform. It
+      // should be for a purpose. For example, jumping up for a higher terrain to continue running, and which means you
+      // will have to raise the terrain upward or build a obstacle to jump and pass it"). The road itself climbs: at
+      // tile 12 the ground rises three tiles (96 px, four times the 24 px she walks up), so the only way on is UP onto
+      // it; it runs on at that height and comes back down a tile at a time towards the gates. No shelf in the air.
+      rect(g, 12, 12, 24, 14, '#');
+      rect(g, 25, 13, 26, 14, '#');
+      rect(g, 27, 14, 28, 14, '#');
       // ...and the THRESHOLD, where the comment always said it should be: the
       // ground rises a step AS SHE REACHES THE GATES, so the approach ends on
       // a made surface rather than on more of the same dirt. Walk-up height —

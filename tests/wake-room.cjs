@@ -153,13 +153,29 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   check('E  her first steps are the unsteady ones', right.drawn.includes('wake:steps'), right.drawn);
   check('E  off the RIGHT edge: out of the door in the background of the road, on all fours and up', right.room === 'W2' && right.drawn.includes('wake:emerge') && right.end.door && right.end.on, right);
   check('E  ...and the road\'s own lessons go on (JUMP next)', right.end.step === 'jump', right.end);
+  // THE JUMP HAS A PURPOSE (owner, 2026-12-04: "jumping up for a higher terrain to continue running, and which means you
+  // will have to raise the terrain upward or build a obstacle to jump and pass it"): the road rises; running into it
+  // without a jump she stops at its foot, and the jump is what takes her on along it towards the gates
+  const rise = await p.evaluate(() => {
+    const step = (n, f) => { for (let i = 0; i < n; i++) { if (f) f(i); update(1 / 60); clearP(); } };
+    const sv = newSave(1); sv.flags.woke = 1; startGame(sv); G.wake = null; loadRoom('W2'); G.state = 'PLAY';
+    player.x = 4 * TILE; player.y = 15 * TILE - player.h - 1; player.vx = player.vy = 0; step(20);
+    step(180, () => { keys.ArrowRight = 1; keys.Space = 0; });
+    const blocked = Math.round(player.x + player.w); const ask = G.tutorialLock && G.tutorialLock.action;
+    step(40, (i) => { keys.ArrowRight = 1; if (i === 0) { keysP.Space = 1; } keys.Space = i < 14 ? 1 : 0; });
+    step(220, () => { keys.ArrowRight = 1; keys.Space = 0; });
+    keys.ArrowRight = 0;
+    return { blocked, face: 12 * TILE, ask, after: Math.round(player.x), gateAt: Math.round(G.roomDef.w * TILE * 0.5), room: G.roomId };
+  });
+  check('E  the jump has a purpose: the road RISES; running into it she stops at its foot (no walking up it)', rise.blocked <= rise.face + 2, rise);
+  check('E  ...and the jump takes her up onto it and on along the road to the gates', rise.after > 26 * 32, rise);
   // ONE WAY OUT, the way the arrow points (owner, 2026-12-04: "there should be one direction, either left or right,
   // because the arrow is directing to the right while your video is going to the left")
   await p.evaluate(() => { const sv = newSave(1); sv.flags.woke = 1; startGame(sv); G.wake = null; player.x = 300; for (let i = 0; i < 30; i++) { update(1 / 60); clearP(); } });
   await p.keyboard.down('ArrowLeft');
   const left = await p.evaluate(() => { const r = []; for (let i = 0; i < 60 * 6; i++) { update(1 / 60); clearP(); if (G.roomId !== 'W1' || (G.wake && G.wake.ph === 'out')) return { room: G.roomId, out: true }; } return { room: G.roomId, out: false, x: Math.round(player.x) }; });
   await p.keyboard.up('ArrowLeft');
-  check('E  the LEFT edge is the room\'s wall: walking into it for six seconds she stays in the room', left.room === 'W1' && !left.out, left);
+  check('E  the LEFT edge is the room\'s wall: walking into it for six seconds she stays in the room', left.room === 'W1' && !left.out && left.x >= 0, left);
   const exits = await p.evaluate(() => { loadRoom('W1'); return Object.keys(G.roomDef.exits || {}); });
   check('E  ...the room has the one exit, the right, where the lesson\'s arrow points', JSON.stringify(exits) === '["R"]', exits);
 
@@ -178,6 +194,25 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   check('B  the surge is SEEN: it lasts at least 1.4 s, and on each leg (bulb to pod, pod to her) it lights the dark far beyond what is left after it',
     surge.T >= 1.4 && surge.leg1 > 600 && surge.leg2 > 600 && surge.leg1 > 4 * (surge.after + 50) && surge.leg2 > 4 * (surge.after + 50), surge);
 
+  // ONE SIZE (owner, 2026-12-04: "Why is the hero in two sizes? Whenever it leaves the chair, it starts as small and
+  // then suddenly it grows bigger"): her wake cells are drawn as tall on screen as her own body is
+  const size = await p.evaluate(() => {
+    startGame(newSave(1));
+    while (G.wake && G.wake.ph !== 'unplug?') { update(1 / 60); clearP(); }
+    keysP.KeyE = 1; keys.KeyE = 1; update(1 / 60); clearP(); keys.KeyE = 0;
+    while (G.wake) { update(1 / 60); clearP(); }
+    for (let i = 0; i < 10; i++) { update(1 / 60); clearP(); }
+    const log = []; const orig = drawStripCell;
+    drawStripCell = function (c, key, i, cells, x, base, h) { log.push({ key, h: h * c.getTransform().d }); return orig.apply(this, arguments); };
+    draw(performance.now()); const wake = log.find(l => /^wr/.test(l.key));
+    keys.ArrowRight = 1; for (let i = 0; i < 150; i++) { update(1 / 60); clearP(); } keys.ArrowRight = 0;
+    for (let i = 0; i < 200; i++) { update(1 / 60); clearP(); }
+    log.length = 0; draw(performance.now()); const own = log.find(l => /^hzd|^gait|^hero/.test(l.key));
+    drawStripCell = orig;
+    return { wake: wake && Math.round(wake.h), own: own && Math.round(own.h), ownKey: own && own.key, room: G.roomId, drawn: G.heroDrawn };
+  });
+  check('D  ONE SIZE: standing up out of the chair she is as tall on screen as her own body walking on (within 3%)',
+    size.wake && size.own && Math.abs(size.wake / size.own - 1) <= 0.03, size);
   // ---- C: the pad and the phone --------------------------------------------------------------------
   const toAsk = () => p.evaluate(() => {
     startGame(newSave(1));
