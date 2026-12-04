@@ -4786,8 +4786,11 @@ class Player {
       if (gy !== null) {
         const air = clamp((gy - this.y - this.h) / 200, 0, 1);
         const throwX = (G._shadX || 0) * 9;
+        // (owner, 2026-12-04: "Create shadow for both") sized to the body that is DRAWN — her collider is a third of
+        // her drawn width, and a 14 px shadow under a 75 px cat did not read on the darker kingdoms
+        const drawnW = Math.max(this.w * 0.6, 26 * (typeof playerVisK === 'function' ? playerVisK() : 1));
         contactShadow(c, this.x + this.w / 2 + throwX, gy,
-          this.w * (0.6 - air * 0.25) * (1 + Math.abs(throwX) * 0.03), 0.45 * (1 - air * 0.7));
+          drawnW * (1 - air * 0.4) * (1 + Math.abs(throwX) * 0.03), 0.6 * (1 - air * 0.7));
       }
     }
     // where the paws finish this frame, recorded as they are drawn and read back
@@ -16097,8 +16100,23 @@ class Boss {
       c.fillRect(this.beam.x, this.beam.y, this.beam.w, this.beam.h);
     }
     // bosses get a heavy contact shadow too (grounded ones)
-    if (this.kind === 'glitch' || this.kind === 'atlas' || this.kind === 'prism')
+    if (this.kind === 'glitch' || this.kind === 'prism')
       contactShadow(c, cx, this.y + this.h, this.w * 0.6, 0.45);
+    // FURNACE CHOIR'S SHADOW (owner, 2026-12-04: "Create shadow for both"): sized to the body that is DRAWN (his
+    // MOTION_B frame, ~2x his collider), and on the real ground under him even when he is in the air — smaller and
+    // fainter the higher he is, so the landing of the drop is read on the floor before he arrives (shadowGroundY:
+    // never on an imaginary floor over a pit)
+    if (this.kind === 'atlas' && !(this.dead && !this.purified) && this.st !== 'dorm') {
+      const gy = shadowGroundY(this, 900);
+      if (gy !== null) {
+        const q = typeof fcCellOf === 'function' && typeof FC_ART !== 'undefined' ? fcCellOf(this) : null;
+        const cell = q && FC_ART.moves[q[0]] && FC_ART.moves[q[0]].cells[q[1]];
+        const S = (this.h * 1.9) / (typeof FC_ART !== 'undefined' ? FC_ART.bodyPx : 170);
+        const bodyW = cell ? cell.box[2] * S : this.w * 2;
+        const up = clamp((gy - this.y - this.h) / 420, 0, 1);
+        contactShadow(c, cx, gy, bodyW * 0.42 * (1 - up * 0.45), 0.65 * (1 - up * 0.6));
+      }
+    }
     // ---- hero world: real hand-animated boss beasts ----
     if (typeof isHero === 'function' && isHero()) {
       const BSPR = {
