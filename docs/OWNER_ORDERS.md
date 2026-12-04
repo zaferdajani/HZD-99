@@ -477,3 +477,38 @@ present Glaciere art is NOT reused for anything (too close to the real boss).
 
 *"So what kept you from doing the keyboard, read button, bosses, hoarfrost fight? Adjusting the site's size,
 removing any unneeded assets."* → nothing did: work he has already asked for is done, not listed back to him.
+
+## 2026-12-04 — MOTION_B arrives; the art record; moves come in packs
+
+The MOTION_B zips (Glaciere body ×2 + VFX, Furnace Choir body ×3 + VFX, handover) → verified, archived in the
+private art record *"GPT already created a new one on my GitHub for Claude artwork. And in it has, I think, branches
+that you can upload those art on it as a record"*: zaferdajani/CLAWBYTE-Art, branch handoff/motion-b-sages-20261204.
+Cut by tools/glaciere-cut.py and tools/furnace-cut.py at one scale. *"I hope you know which one does which attack is
+assigned to how many frames. I don't want you to miss a mix. They should come in packs"* → every move plays its own
+eight-frame pack; tests/furnace.cjs fails if a state borrows another move's pack.
+
+## 2026-12-04 — the dragon breathes fire; the joined sword answers it
+
+*"Make sure you have fire breathing skill for this dragon. Probably will happen when it's on the ground, gathering
+fire, then shoots a beam of fire that I need to jump and evade. Unless I do have the throwing sword skill. When I
+connect them together, then I can throw it as a boomerang that fights the fire while moving, cutting it into two
+lines, up and down, going up and down at the end of it, just like a snake tongue."* and *"The throwing sword exists
+as the supercharged two swords stuck together with the piece that we will find later, that we did not specify when
+... which challenge will bring it to me, which NPC will forge it."* → the breath: grounded gather, a low beam she
+jumps. The joined sword's returning throw splits the beam in two, forking up and down at its end. Open: where the
+connector is found, by which challenge, and who forges it (canon: the connector unlocks the joined weapon; today it
+is gated AFTER the Furnace, so it must move before him for the counter to exist).
+
+## 2026-12-04 — the sages wait for her, and speak once
+
+*"instead of appearing randomly, they will appear in their own platform, doing their own waiting, saying one
+catchphrase. So Nilfang will be saying, I've been expecting you, or what took you so long? Glacier will say, I've
+been expecting you. And for the dragon ... it says, who do we have here? And it wakes up. So GPT will hand you all
+the prompts and the graphics needed for this and how to apply it."* → wait for GPT's hand-over; then each sage's
+entrance is its own platform, its own waiting loop, one line (5 tongues), and the dragon wakes on his.
+
+## 2026-12-04 — landing points for testing
+
+*"add in the main menu something that we can remove later on ... saving points ... landing points that I can
+choose from. When I click it, I load the game starting from there. Fully loaded with whatever skills and items
+that can be found previously"* → a test-only title-menu list of every save place, behind one flag.

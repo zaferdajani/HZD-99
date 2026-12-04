@@ -40,6 +40,7 @@ function blocks(file) {
 const need = b => AGAIN.has(b.id) || !takes[b.id];
 const from = (file, keep) => blocks(file).filter(b => need(b) && (!keep || keep(b)));
 const PARTS = [
+  ['00_furnace_breath', 'FIRST: the dragon\'s fire breath - the fire gathering in his jaws, the beam she jumps, and the beam the thrown sword cuts in two', from('fire_breath')],
   ['00_wake_room_3', 'FIRST: her unplugging in the Cradle, with the cable she pulls out', from('wake_room3')],
   ['00_wake_room_2', 'FIRST: the played opening - the bulb, its burst, the Cradle\'s gauge, the hatch from outside', from('wake_room2')],
   ['00_glaciere_ice', 'FIRST: Glaciere\'s fight - the ice perches she leaps between, and her tornado', from('glaciere_ice')],
