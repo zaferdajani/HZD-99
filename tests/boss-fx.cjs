@@ -12,7 +12,10 @@
 //
 //   node tests/boss-fx.cjs
 const { chromium } = require('playwright');
-const FIGHTS = [['B4', 'brood'], ['X1', 'prism'], ['C3', 'atlas'], ['D3', 'zero'], ['E3', 'mother'],
+// (GLACIERE and FURNACE CHOIR left this list on 2026-12-04: their bodies are the MOTION_B sheets and every warning
+// they give is in their own art — the shared shader ring round the body was the owner's "remove the ring" again, and
+// the hand-over forbids drawing an old warning over the new one. They are held to BOSS_FX_OWN below, like NULLFANG.)
+const FIGHTS = [['B4', 'brood'], ['X1', 'prism'], ['E3', 'mother'],
   ['CV3', 'horn'], ['A9', 'chime'], ['B8', 'carrier'], ['C7', 'moth'], ['D6', 'lattice'], ['E6', 'lens']];
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
@@ -97,8 +100,9 @@ const FIGHTS = [['B4', 'brood'], ['X1', 'prism'], ['C3', 'atlas'], ['D3', 'zero'
       }
       check(kind + ': the effect list stays inside its ceiling', R.listMax <= R.max, R.listMax + ' of ' + R.max);
     }
-    const own = await page.evaluate(() => ({ glitch: !!BOSS_FX_OWN.glitch, alpha: !!BOSS_FX_OWN.alpha }));
+    const own = await page.evaluate(() => ({ glitch: !!BOSS_FX_OWN.glitch, alpha: !!BOSS_FX_OWN.alpha, zero: !!BOSS_FX_OWN.zero, atlas: !!BOSS_FX_OWN.atlas }));
     check('NULLFANG and the Alpha keep their own hand-placed effects', own.glitch && own.alpha);
+    check('GLACIERE and FURNACE CHOIR keep their own art: no shared ring or light is drawn round them', own.zero && own.atlas);
     check('no page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
   } finally { await browser.close(); }
   console.log(fails.length ? '\nFAILED ' + fails.length + ': ' + fails.join('; ') : '\nboss-fx: all checks passed');

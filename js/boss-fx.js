@@ -26,10 +26,12 @@
 //     hard, sends a wave along the terrain it landed on and cracks it — the
 //     same terrain-following effect the lion's landing has.
 //
-// NULLFANG and the Alpha keep their own hand-placed effects and are skipped.
+// NULLFANG, the Alpha, GLACIERE and FURNACE CHOIR keep their own effects and are skipped.
 // Ground-anchored light respects G.artProbe, like all of it.
 // ===========================================================================
-const BOSS_FX_OWN = { glitch: 1, alpha: 1 };
+// GLACIERE and FURNACE CHOIR too (2026-12-04): their MOTION_B bodies carry every warning in their own art, and a
+// shared ring of light round a body is the owner's "remove the ring" (ledger) — never drawn over them again
+const BOSS_FX_OWN = { glitch: 1, alpha: 1, zero: 1, atlas: 1 };
 // [the effect's colour, its hot core] — each guardian's own light. The Eye's
 // constructs share the Eye's violet.
 const BOSS_FX_COL = {

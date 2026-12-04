@@ -316,10 +316,48 @@ function fcTint(mv, im, hot) {
   const cv = document.createElement('canvas');
   cv.width = im.naturalWidth || im.width; cv.height = im.naturalHeight || im.height;
   const x = cv.getContext('2d');
+  if (hot === 'stoke') {
+    // the STOKE keeps his shading: his own pixels as light and dark (grey), coloured amber by multiply, so a lit
+    // plate heats toward the warning amber and a shadow stays a shadow (a flat amber fill made him a gold statue)
+    x.filter = 'grayscale(1) contrast(1.25)'; x.drawImage(im, 0, 0); x.filter = 'none';
+    x.globalCompositeOperation = 'multiply'; x.fillStyle = '#ffc24a'; x.fillRect(0, 0, cv.width, cv.height);
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0);
+    return (DRG_CACHE[k] = cv);
+  }
   x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop';
-  x.fillStyle = hot === 'stoke' ? 'rgba(255,194,74,0.9)' : hot ? 'rgba(255,245,224,0.85)' : 'rgba(24,7,4,0.45)'; x.fillRect(0, 0, cv.width, cv.height);
+  x.fillStyle = hot ? 'rgba(255,245,224,0.85)' : 'rgba(24,7,4,0.45)'; x.fillRect(0, 0, cv.width, cv.height);
   return (DRG_CACHE[k] = cv);
 }
+// THE CORE, BLAZING (owner, 2026-12-04: "You already have a bright chest. Make it brighter when the firing is
+// happening. Shinier, glowing. Just before it shoots the fire."): the hottest pixels of the frame itself — the lit
+// chest core and throat seams, bright yellow-orange, in front of the body's middle (the tail's flame and the wing
+// membranes are left out) — lifted out once per strip, sharp and as a soft bloom of the same pixels, and added back
+// as light while a fire move winds up. His own art, brighter; no circle or painted glow.
+function fcCore(mv, im) {
+  const k = mv + ':core';
+  if (DRG_CACHE[k] !== undefined) return DRG_CACHE[k];
+  const A = FC_ART, M = A.moves[mv]; if (!M) return (DRG_CACHE[k] = null);
+  const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+  const src = document.createElement('canvas'); src.width = w; src.height = h;
+  const sx = src.getContext('2d', { willReadFrequently: true }); sx.drawImage(im, 0, 0);
+  let d; try { d = sx.getImageData(0, 0, w, h); } catch (e) { return (DRG_CACHE[k] = null); }
+  const px = d.data;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, cell = Math.floor(x / A.cw), C = M.cells[cell];
+    const lx = x - cell * A.cw - A.ax, back = C ? C.com[0] - A.cw * 0.06 : -9999;
+    const r = px[i], g = px[i + 1], b = px[i + 2], a = px[i + 3];
+    const hot = a > 120 && r > 205 && g > 95 && b < 120 && r - b > 120 && lx > back;
+    if (!hot) { px[i + 3] = 0; continue; }
+    px[i + 3] = Math.min(255, (g - 80) * 2.4); px[i] = 255; px[i + 1] = Math.min(255, g + 60); px[i + 2] = Math.min(255, b + 40);
+  }
+  sx.putImageData(d, 0, 0);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const x2 = cv.getContext('2d');
+  x2.filter = 'blur(10px)'; x2.drawImage(src, 0, 0); x2.drawImage(src, 0, 0); x2.filter = 'blur(4px)'; x2.drawImage(src, 0, 0); x2.filter = 'none';
+  x2.drawImage(src, 0, 0);
+  return (DRG_CACHE[k] = cv);
+}
+const FC_FIRE = { lobwarn: 1, breathwarn: 1, ventwarn: 1, hymn: 1, meltwarn: 1 };
 const fcSpan = (a, b2, k) => Math.min(b2, a + Math.floor(clamp(k, 0, 0.999) * (b2 - a + 1)));
 function fcPing(a, b2, t, fps) { const n = b2 - a; if (n <= 0) return a; const k = Math.floor(t * fps) % (2 * n); return a + (k <= n ? k : 2 * n - k); }
 const FC_TURN_S = 0.5;
@@ -451,24 +489,17 @@ function drawFurnaceBody(c, b) {
     // THE STOKING (ART_BIBLE §3.5): through every wind-up his own plates heat toward the warning amber, the
     // furnace drawn up before it is spent — his pixels pushed, nothing painted round him (ledger: no light round a body)
     const tk = !b.dead ? fcTellK(b) : 0;
-    if (tk > 0) { c.save(); c.globalAlpha *= Math.pow(tk, 0.6) * 0.6; c.drawImage(fcTint(q[0], im, 'stoke'), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
+    if (tk > 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= Math.pow(tk, 0.6) * 0.55; c.drawImage(fcTint(q[0], im, 'stoke'), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
+    // ...and as the fire comes due, the core blazes: rising through the wind-up, brightest in its last instant
+    if (FC_FIRE[b.st] && tk > 0) {
+      const core = fcCore(q[0], im);
+      if (core) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= Math.min(1, Math.pow(tk, 1.6) * 1.25); c.drawImage(core, sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); if (tk > 0.75) c.drawImage(core, sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
+    }
     const cell = A.moves[q[0]] && A.moves[q[0]].cells[q[1]];
     if (cell && cell.eye && q[0] !== 'turn' && !b.dead && typeof infEyeMark === 'function' && typeof INF_CUR !== 'undefined' && INF_CUR
         && !((INF_CUR._blinkK || 0) > 0.5)) infEyeMark(c, cell.eye[0], cell.eye[1], null, null);
-    // THE TELL AT THE MOUTH (ART_BIBLE §3.5, on the weapon): heat gathers in his jaws as the lob comes due, and
-    // flashes on every peal of the hymn — at the muzzle of the frame being shown
-    if (cell && cell.mouth && !b.dead && q[0] !== 'turn') {
-      const m = cell.mouth;
-      if (b.st === 'lobwarn') { const k = fcTellK(b); drgGlow(c, m[0], m[1], 8 + k * 14, 0.25 + k * 0.45, k > 0.7); }
-      // the hymn draws the fire up into his throat before the roar
-      if (b.st === 'hymn') { const k = fcTellK(b); drgGlow(c, m[0], m[1], 10 + k * 26, 0.3 + k * 0.55, k > 0.6); }
-      if ((fc.pulseT || 0) > 0 && (b.hymn || b.st === 'hymn')) drgGlow(c, m[0], m[1], 12 + fc.pulseT * 50, 0.3 + fc.pulseT * 1.6, true);
-    }
-    // the slam's tell is ON THE WEAPON: the flame at his tail's tip flares as it coils overhead
-    if (cell && cell.tail && b.st === 'slamwarn' && !b.dead) {
-      const k = fcTellK(b);
-      drgGlow(c, cell.tail[0], cell.tail[1], 12 + k * 26, 0.3 + k * 0.55, k > 0.6);
-    }
+    // (no glow is drawn at his mouth or tail: the project's VFX rule, 2026-12-04 — no primitive circles or glows as
+    // combat effects. The wind-up is his own heated plates, the stoke above, and the breath's gather is GPT's art.)
     c.restore();
     return true;
   } catch (e) { c.restore(); return false; }
