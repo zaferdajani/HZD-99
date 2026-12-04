@@ -494,7 +494,7 @@ function drawFurnaceBody(c, b) {
     // THE STOKING (ART_BIBLE §3.5): through every wind-up his own plates heat toward the warning amber, the
     // furnace drawn up before it is spent — his pixels pushed, nothing painted round him (ledger: no light round a body)
     const tk = !b.dead ? fcTellK(b) : 0;
-    if (tk > 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= Math.pow(tk, 0.6) * 0.55; c.drawImage(fcTint(q[0], im, 'stoke'), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
+    if (tk > 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= Math.pow(tk, 0.6) * 0.3; c.drawImage(fcTint(q[0], im, 'stoke'), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
     // ...and as the fire comes due, the core blazes: rising through the wind-up, brightest in its last instant
     if (FC_FIRE[b.st] && tk > 0) {
       const core = fcCore(q[0], im);
