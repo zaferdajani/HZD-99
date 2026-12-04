@@ -46,13 +46,19 @@ const FC = {
   // THE DROP — phase two takes distance away
   dropTell: 0.60, rise: 0.45, riseH: 150, riseSpd: 560, lockT: 0.38, fallV: 1500,
   splashR: 66, dropWave: 300, dropWaveLife: 0.55,
+  // THE BREATH (owner, 2026-12-04: "on the ground, gathering fire, then shoots a beam of fire that I need to jump and
+  // evade"): planted, he draws the fire into his jaws, then a LOW beam runs along the floor at her knees and chest —
+  // a jump clears it. The joined swords' returning throw cuts it: past the cut it forks up and down like a snake's
+  // tongue, and the space between the two lines is safe.
+  breathTell: 0.9, breath: 1.15, breathGrow: 0.16, breathLen: 560, breathY: 34, breathR: 15,
+  breathCutRise: 0.62, breathCutFall: 0.62,
 };
 // [hold p1, hold p2, the rest beat that follows as a bossRest multiple]. The
 // planted beat is a thing he DOES (the tail driven into the floor, the bells
 // ringing down, the vents cooling, the wings sprawled after the drop).
 const FURN_REC = {
   slam: [0.5, 0.42, 0.7], hymn: [0.55, 0.45, 0.95], melt: [0.45, 0.4, 0.8],
-  vent: [0.6, 0.5, 0.8], drop: [0.7, 0.62, 0.8],
+  vent: [0.6, 0.5, 0.8], drop: [0.7, 0.62, 0.8], breath: [0.6, 0.5, 0.8],
 };
 // openings the bellows guards in phase one: the planted ones, where taking
 // the whole window is the temptation. Phase two guards every opening.
@@ -73,6 +79,8 @@ function fcVeto(b, mv) {
   if (mv === 'drop' && b.forge && b.forge.length) return true;
   if (mv === 'drop' && ((b.dropCD || 0) > 0 || b.fcLast === 'drop')) return true;
   if (mv === 'hymn' && (b.hymnCD || 0) > 0) return true;
+  // the breath: never over the slag (the floor is already the danger), never twice running, and only once its art is in
+  if (mv === 'breath' && (b.slag || !fcBreathReady() || (b.breathCD || 0) > 0 || b.fcLast === 'breath')) return true;
   if (mv === 'slam' && b.fcLast === 'drop' && (b.openT || 0) > 0) return true;
   return false;
 }
@@ -149,7 +157,67 @@ function fcStart(b, mv) {
     if (G.save && G.save.flags && !G.save.flags.fcBellowsTold) { G.save.flags.fcBellowsTold = 1; G.toast(t('fc_bellows')); }
   } else if (mv === 'drop') {
     fcBegin(b, mv); b.st = 'dropcrouch'; b.t = FC.dropTell; b.dropFloor = b.y + b.h;
+  } else if (mv === 'breath') {
+    fcBegin(b, mv); b.st = 'breathwarn'; b.t = FC.breathTell; b.breathCD = rnd(6, 8.5); b.breath = null; sfx('castfire');
   }
+}
+
+// ---------------------------------------------------------------- THE BREATH
+// Its pictures are GPT's (docs/logbook/web/fire_breath.md: the gather, the beam, the fork, and his own breath
+// pack). Until every one of them is in the game the move is never dealt (fcVeto): no fire is drawn by code.
+const FC_BREATH_FX = ['fc_breath_gather', 'fc_breath_beam', 'fc_breath_fork'];
+function fcBreathReady() {
+  if (typeof window !== 'undefined' && window.FC_BREATH_FORCE) return true;    // the harness, measuring the rules
+  return typeof FC_ART !== 'undefined' && !!FC_ART.moves.breath
+    && typeof BOSS_VFX !== 'undefined' && FC_BREATH_FX.every(k => !!BOSS_VFX[k]);
+}
+// the beam's line in the world: from his mouth, low and level, toward where he faces
+function fcBreathLine(b) {
+  const f = b.face || 1, feet = b.y + b.h;
+  const x0 = b.cx() + f * b.w * 0.75, y = feet - FC.breathY;
+  const k = b.st === 'breath' ? clamp((FC.breath - b.t) / FC.breathGrow, 0, 1) : 0;
+  const W = G.roomDef ? G.roomDef.w * TILE : 9999;
+  const len = Math.min(FC.breathLen * k, f > 0 ? W - x0 : x0);
+  return { x0, y, f, len };
+}
+// the points that burn, as circles along the line(s): one line, or — cut — one line to the cut and two beyond it,
+// the upper rising and the lower falling into the floor, the tips lashing apart and together
+function fcBreathBurns(b) {
+  const L = fcBreathLine(b), out = [], R = FC.breathR, cut = b.breath && b.breath.cut;
+  const lash = Math.sin((b.anim || 0) * 14) * 0.12;
+  for (let d = 0; d <= L.len; d += R) {
+    const x = L.x0 + L.f * d;
+    if (cut == null || d <= cut) { out.push([x, L.y]); continue; }
+    const e = d - cut;
+    out.push([x, L.y - e * (FC.breathCutRise + lash)]);
+    const yl = L.y + e * (FC.breathCutFall + lash);
+    if (yl < L.y + FC.breathY - 4) out.push([x, yl]);                 // the lower line goes into the floor
+  }
+  return out;
+}
+function fcBreathStep(b, dt) {
+  b.vx = 0; b.t -= dt;
+  const B = b.breath || (b.breath = { cut: null, hit: false });
+  const L = fcBreathLine(b);
+  // THE CUT: the joined swords' returning throw crossing the beam, going or coming, splits it where it crossed
+  const bo = G.boomer;
+  if (B.cut == null && bo && L.len > 0) {
+    const d = (bo.x - L.x0) * L.f;
+    if (d > 20 && d < L.len && Math.abs(bo.y - L.y) < FC.breathR + 18) {
+      B.cut = d; sfx('bosshit'); cam.shake = Math.max(cam.shake, 4);
+      burst(bo.x, L.y, 14, MAT.molten.mid, 260, 0.4, 80, 3, true);
+    }
+  }
+  if (!B.hit && !player.dead && player.iT <= 0) {
+    const R = FC.breathR;
+    for (const [x, y] of fcBreathBurns(b)) {
+      if (aabb({ x: x - R, y: y - R, w: 2 * R, h: 2 * R }, player)) {
+        B.hit = true; player.hurt(DF().edmg, b.cx(), 'atlas.breath', b); break;
+      }
+    }
+  }
+  if (chance(0.7) && L.len > 0) addPart(L.x0 + L.f * rnd(0, L.len), L.y + rnd(-10, 10), L.f * rnd(60, 180), rnd(-90, -20), 0.35, MAT.molten.mid, 2.6, -40, true);
+  if (b.t <= 0) furnRecover(b, 'breath');
 }
 
 // where the backdraft burns: out of the front of him, chest to floor
@@ -181,6 +249,7 @@ function fcDraw(b, fdx) {
   const deck = [
     ['hymn', fcVeto(b, 'hymn') ? 0 : [3, 1, 0.5][band]],
     ['lob', (p2 ? [1, 1.5, 1.5] : [1, 2, 3])[band]],
+    ['breath', fcVeto(b, 'breath') ? 0 : [0.5, 2, 2][band]],
   ];
   if (p2) deck.push(['drop', fcVeto(b, 'drop') ? 0 : [0, 1.5, 2.5][band]]);
   return bossDraw(b, deck);
@@ -191,7 +260,7 @@ function fcStep(b, dt, px, py, spd) {
   if (!b.onStruck) b.onStruck = () => fcStruck(b);
   if (!b.parryAt) { b.parryAt = () => fcChest(b); b.onParried = (p, how) => fcClashed(b, p, how); }
   if (!FC_AIR[b.st]) b.vy += 2100 * dt;
-  if (b.st !== 'ventwarn' && b.st !== 'vent' && !FC_AIR[b.st]) b.face = Math.sign(px - b.cx()) || 1;
+  if (b.st !== 'ventwarn' && b.st !== 'vent' && b.st !== 'breathwarn' && b.st !== 'breath' && !FC_AIR[b.st]) b.face = Math.sign(px - b.cx()) || 1;
   // the ledger the cold-dice floor reads: did the last move reach her?
   if (b._fcCores != null && player.cores < b._fcCores) b.fcGotHer = true;
   b._fcCores = player.cores;
@@ -205,6 +274,7 @@ function fcStep(b, dt, px, py, spd) {
   b.slamCD = b.slamCD == null ? 0 : b.slamCD - dt;
   b.hymnCD = Math.max(0, (b.hymnCD || 0) - dt);
   b.dropCD = b.dropCD == null ? 2 : Math.max(0, b.dropCD - dt);
+  b.breathCD = b.breathCD == null ? 3 : Math.max(0, b.breathCD - dt);
   const fdx = Math.abs(px - b.cx());
   // THE BELLOWS: the third hit inside a guarded opening. Out of his recovery
   // or his walk-in only — never out of a wind-up or a blow already going off.
@@ -296,6 +366,18 @@ function fcStep(b, dt, px, py, spd) {
       }
       break;
     }
+    // ---------------------------------------------------- THE BREATH
+    case 'breathwarn': {
+      // planted, the fire drawn into his jaws; he does not turn once it has begun
+      b.vx = 0; b.t -= dt; b.windT = 0.3;
+      if (b.t <= 0) {
+        b.st = 'breath'; b.t = FC.breath; b.breath = { cut: null, hit: false };
+        sfx('castfire'); sfx('blast'); cam.shake = Math.max(cam.shake, 5);
+        if (typeof padRumble === 'function') padRumble(0.5, 0.4, 300);
+      }
+      break;
+    }
+    case 'breath': fcBreathStep(b, dt); break;
     // ---------------------------------------------------- THE BELLOWS
     case 'ventwarn': {
       // he draws breath: the chest swells, the plates lift, the core goes
@@ -442,6 +524,28 @@ function fcDrawFx(c, b, layer) {
       }
     }
     c.restore();
+  }
+  // THE BREATH, as light: GPT's gather in his jaws through the wind-up, then the beam — or, cut, the beam to the
+  // cut and the forked tongue beyond it. (Its art is gated: fcBreathReady; nothing is drawn without it.)
+  if (layer === 'over' && (st === 'breathwarn' || st === 'breath') && fcBreathReady()) {
+    const L = fcBreathLine(b), ft = b.anim || 0, flip = L.f < 0;
+    if (st === 'breathwarn') {
+      const k = clamp(1 - b.t / FC.breathTell, 0, 1);
+      drawBossVfxCell(c, 'fc_breath_gather', k * 8.99, L.x0, L.y, 70 + 40 * k, flip, 0, 0.95);
+    } else if (L.len > 4) {
+      const cut = b.breath && b.breath.cut, H = FC.breathR * 4.2;
+      const seg = (name, d0, d1) => {
+        const V = BOSS_VFX[name], im = bossVfxReady(name); if (!V || !im) return;
+        const n = V.cells, i = Math.floor(ft * (V.fps || 14)) % n, sw = im.naturalWidth / n, sh = im.naturalHeight;
+        const hh = name === 'fc_breath_fork' ? H * 3.2 : H;
+        c.save(); c.globalCompositeOperation = 'lighter';
+        c.translate(L.x0 + L.f * d0, L.y); if (flip) c.scale(-1, 1);
+        c.drawImage(im, i * sw, 0, sw, sh, 0, -hh / 2, d1 - d0, hh);
+        c.restore();
+      };
+      if (cut == null) seg('fc_breath_beam', 0, L.len);
+      else { seg('fc_breath_beam', 0, cut); if (L.len > cut) seg('fc_breath_fork', cut, L.len); }
+    }
   }
   if (layer === 'over' && st === 'vent') {
     const box = fcVentBox(b), f = b.face || 1, ch = fcChest(b);

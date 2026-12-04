@@ -44,11 +44,15 @@ MOVES = {
     'hurt': {'src': 'defense_and_hurt'}, 'stagger': {'src': 'parry_stagger'},
     'turn': {'src': 'ground_yaw_turn'},
     'collapse': {'src': 'collapse'}, 'purify': {'src': 'purify'},
+    # GPT's breath sheet (docs/logbook/web/fire_breath.md 004), cut only once it is archived (`!` = a path in this repo)
+    'breath': {'src': '!assets/source/logbook/furnace/sheet_fire_breath_0.webp', 'optional': 1},
 }
 
 
 def master(mv):
     src = MOVES[mv]['src']
+    if src.startswith('!'):
+        return os.path.join(ROOT, src[1:])
     p = os.path.join(SRC, src[1:]) if src.startswith('@') else os.path.join(SRC, 'furnace/body/furnace.body.%s__%s.png' % (src, 'MOTION_B01' if src in ('collapse', 'purify') else 'R01'))
     if not os.path.exists(p):
         raise SystemExit('missing MOTION_B sheet %s (check out zaferdajani/CLAWBYTE-Art beside this repo)' % p)
@@ -94,7 +98,9 @@ def measure(C):
 def main():
     os.makedirs(OUT, exist_ok=True)
     cut = {}
-    for mv in MOVES:
+    for mv in list(MOVES):
+        if MOVES[mv].get('optional') and not os.path.exists(master(mv)):
+            print('%-9s not drawn yet, skipped' % mv); del MOVES[mv]; continue
         A = GC.key(np.asarray(Image.open(master(mv)).convert('RGB')))
         cut[mv] = [(C, measure(C)) for C in GC.frames_of(A)]
     h_idle = float(np.median([m['h'] for _, m in cut['idle']]))

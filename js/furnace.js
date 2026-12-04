@@ -343,7 +343,7 @@ function fcClock(b) {
   return now - (b._fcT0 || 0);
 }
 // how far into his wind-up he is, 0..1, read off the fight's own clock (b.t counts the tell down)
-const FC_TELLS = { lobwarn: 'lobTell', slamwarn: 'slamTell', hymn: 'hymnTell', meltwarn: 'meltTell', dropcrouch: 'dropTell', forgebell: 'bellTell' };
+const FC_TELLS = { breathwarn: 'breathTell', lobwarn: 'lobTell', slamwarn: 'slamTell', hymn: 'hymnTell', meltwarn: 'meltTell', dropcrouch: 'dropTell', forgebell: 'bellTell' };
 function fcTellK(b) {
   if (b.st === 'ventwarn') return clamp(1 - (b.t || 0) / (b.phase === 2 ? FC.ventTell2 : FC.ventTell), 0, 1);
   const d = FC_TELLS[b.st] && FC[FC_TELLS[b.st]];
@@ -381,6 +381,9 @@ function fcCellOf(b) {
     case 'slamwarn': return ['slam', fcSpan(1, 3, fcTellK(b))];
     case 'ventwarn': return ['vent', fcSpan(1, 3, fcTellK(b))];
     case 'vent': return ['vent', (b.t || 0) > FC.vent / 2 ? 4 : 5];
+    // the breath has its OWN pack (fc_breath, GPT's sheet): plant and draw in 0-3, the sustained jet 4-6, 7 spent
+    case 'breathwarn': return ['breath', fcSpan(0, 3, fcTellK(b))];
+    case 'breath': return ['breath', (b.t || 0) < 0.12 ? 7 : fcPing(4, 6, FC.breath - (b.t || 0), 8)];
     case 'hymn': return ['hymn', fcSpan(1, 3, fcTellK(b))];
     case 'meltwarn': return ['melt', fcSpan(0, 3, fcTellK(b))];
     case 'forgebell': {
@@ -401,6 +404,7 @@ function fcCellOf(b) {
       if (mv === 'hymn') return ['hymn', rAge < 0.15 ? 4 : rAge < 0.3 ? 5 : left < 0.2 ? 7 : 6];
       if (mv === 'melt') return ['melt', left < 0.25 ? 7 : 6];
       if (mv === 'vent') return ['vent', left < 0.25 ? 7 : 6];
+      if (mv === 'breath') return ['breath', 7];
       if (mv === 'drop') return rAge < 0.12 ? ['drop', 6] : left < 0.22 ? ['land', 7] : ['drop', 7];
       return ['stagger', 7];
     }

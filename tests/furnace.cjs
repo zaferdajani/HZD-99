@@ -499,6 +499,44 @@ const check = (name, ok, detail) => {
   const mixed = Object.keys(PACK).filter(k => !(drawn.pack[k] === PACK[k] || (k === 'idle' && drawn.pack[k] === 'walk'))).map(k => k + ' drew ' + drawn.pack[k] + ', not ' + PACK[k]);
   check('every move plays its own pack of frames, none borrowed', !mixed.length, mixed.join('; ') || Object.keys(PACK).length + ' states, each its own pack');
 
+  // ======================================================================
+  // 8. THE BREATH (owner, 2026-12-04: "gathering fire, then shoots a beam of fire that I need to jump and evade ...
+  //    throw it as a boomerang that fights the fire ... cutting it into two lines, up and down ... like a snake tongue")
+  // ======================================================================
+  const br = await page.evaluate(() => {
+    F.unpin();
+    const gated = (() => { window.FC_BREATH_FORCE = 0; const b = F.stage(400, 700, { phase: 1 }); return fcBreathReady() || fcVeto(b, 'breath') === true; })();
+    window.FC_BREATH_FORCE = 1;
+    const run = (d, lift, cutAt) => {
+      const b = F.stage(400, 700, { phase: 1 });
+      b.face = 1; fcStart(b, 'breath');
+      const tell = b.t, L0 = fcBreathLine(b);
+      const c0 = player.cores; let cut = null, sawBeam = false;
+      for (let i = 0; i < 240 && (b.st === 'breathwarn' || b.st === 'breath'); i++) {
+        F.clear(); player.iT = 0; player.vx = 0; player.guardT = 0;
+        player.x = L0.x0 + d - player.w / 2;
+        if (lift) { player.y = F.floor - player.h - lift; player.vy = 0; player.on = false; } else { player.y = F.floor - player.h; player.vy = 0; player.on = true; }
+        if (cutAt != null && b.st === 'breath' && !G.boomer && !(b.breath && b.breath.cut != null) && fcBreathLine(b).len > cutAt + 20)
+          G.boomer = { x: L0.x0 + cutAt, y: L0.y, vx: 0, vy: 0, t: 0.6, spin: 0, out: false, set: new Set(), impactDone: true };
+        if (b.st === 'breath') sawBeam = true;
+        update(F.DT);
+        if (b.breath && b.breath.cut != null) cut = Math.round(b.breath.cut);
+      }
+      G.boomer = null;
+      return { tell, hit: player.cores < c0, cut, sawBeam, ended: b.st };
+    };
+    const out = { gated, stand: run(200, 0), jump: run(200, 110), cutFar: run(340, 0, 150), cutNear: run(90, 0, 150) };
+    window.FC_BREATH_FORCE = 0; F.pin();
+    return out;
+  });
+  check('the breath is never dealt until its pictures are in the game', br.gated, br.gated);
+  check('the breath is told: the fire is drawn into his jaws for >= 0.6 s before the beam', br.stand.tell >= 0.6, br.stand.tell);
+  check('the beam burns her standing in it', br.stand.sawBeam && br.stand.hit, br.stand);
+  check('a jump clears the beam', br.jump.sawBeam && !br.jump.hit, br.jump);
+  check('the thrown sword cuts the beam where it crosses it', br.cutFar.cut != null && Math.abs(br.cutFar.cut - 150) < 40, br.cutFar);
+  check('past the cut the two lines part and she stands safe between them', !br.cutFar.hit, br.cutFar);
+  check('short of the cut the beam still burns', br.cutNear.hit, br.cutNear);
+
   await page.evaluate(() => F.unpin());
   check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
 
