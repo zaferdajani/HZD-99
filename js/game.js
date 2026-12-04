@@ -3816,6 +3816,7 @@ function update(dt) {
   else if (G.state === 'PANELS') updatePanels(dt);
   else if (G.state === 'PANELLIST') updatePanelList();
   else if (G.state === 'MENU') updateMenu();
+  else if (G.state === 'LANDING' && typeof lpUpdate === 'function') lpUpdate();
   else if (G.state === 'LANGSEL') updateLangSel();
   else if (G.state === 'DIFF') updateDiff();
   else if (G.state === 'WHO') updateWho();
@@ -3860,7 +3861,10 @@ function menuOptions() {
     // person who has been testing the game all week. It is a piece of the game,
     // not a one-time gate: it belongs on the menu like everything else.
     if (lk !== 'hero') opts.push('film');
-    return opts.concat(['controls', 'lang', 'bright', 'sound', 'music']);
+    const out = opts.concat(['controls', 'lang', 'bright', 'sound', 'music']);
+    // LANDING POINTS, a test feature (js/landing.js: LP_ON is its one switch)
+    if (typeof lpOn === 'function' && lpOn()) out.push('landing');
+    return out;
   }
   return ['play', 'controls', 'lang', 'bright', 'sound', 'music'];
 }
@@ -3984,6 +3988,7 @@ function drawScreenLift() {
 }
 function gameLock() { return (typeof window !== 'undefined' && window.GAME_LOCK) || null; }
 function updateMenu() {
+  if (typeof lpMenuTick === 'function') lpMenuTick();   // the title's slot is the player's own (js/landing.js)
   const opts = menuOptions();
   // U (or the on-screen banner) takes the newer build
   if (G.updateReady && inP('CLAW')) { sfx('ok'); applyUpdate(); return; }
@@ -4011,6 +4016,7 @@ function updateMenu() {
       } else G.state = 'DIFF';
     }
     else if (o === 'film') { G.afterCine = null; startCine(); }
+    else if (o === 'landing') { if (typeof lpOpen === 'function') lpOpen(); }
     else if (o === 'controls') { G.ctrlBack = 'MENU'; G.state = 'CTRL'; }
     else if (o === 'lang') { openLangSel('MENU'); }
     else if (o === 'bright') {
@@ -18851,6 +18857,7 @@ function draw(tms) {
   // right after the difficulty choice, an arrival's pages while they finish
   // loading (js/panels.js panelsCovering) — black, never the game underneath
   if (st === 'PLAY' && typeof panelsCovering === 'function' && panelsCovering()) { c.fillStyle = '#000'; c.fillRect(0, 0, 960, 540); return; }
+  if (st === 'LANDING' && typeof lpDraw === 'function') { drawMenuBG(tsec); lpDraw(tsec); return; }
   if (st === 'MENU' || st === 'LANGSEL' || st === 'DIFF' || st === 'WHO' || (st === 'CTRL' && G.ctrlBack === 'MENU') || st === 'GAMEOVER') {
     drawMenuBG(tsec);
     if (st === 'LANGSEL') {
@@ -18900,6 +18907,7 @@ function draw(tms) {
       };
       opts.forEach((o, i) => {
         const sel = i === G.menuIdx;
+        if (o === 'landing') { if (typeof lpMenuDraw === 'function') lpMenuDraw(sel); return; }   // its own corner (js/landing.js)
         ftxt((sel ? '▸ ' : '') + labels[o], 340, 250 + i * 40, 22, sel ? '#eef3fa' : '#7d93a8', 'center', sel ? '#37ffd0' : null);
       });
       // the studio and the build stamp — who made it, and which one you are running

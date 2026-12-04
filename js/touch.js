@@ -394,7 +394,7 @@ function tStateKind() {
   if (s === 'TCFG') return 'tcfg';
   if (s === 'MAP') return 'map';
   if (s === 'OFFER') return 'offer';
-  if (s === 'MENU' || s === 'LANGSEL' || s === 'DIFF' || s === 'WHO' || s === 'PAUSE' || s === 'CREST' || s === 'SHOP' || s === 'SKILLS' || s === 'TREE' || s === 'BAG' || s === 'RELICS' || s === 'CMAP' || s === 'TRIAL' || s === 'FILMS' || s === 'PANELLIST') return 'menu';
+  if (s === 'MENU' || s === 'LANGSEL' || s === 'DIFF' || s === 'WHO' || s === 'PAUSE' || s === 'CREST' || s === 'SHOP' || s === 'SKILLS' || s === 'TREE' || s === 'BAG' || s === 'RELICS' || s === 'CMAP' || s === 'TRIAL' || s === 'FILMS' || s === 'PANELLIST' || s === 'LANDING') return 'menu';
   return 'tap';
 }
 // layout-editor chrome: fixed controls that are not part of the layout
@@ -447,9 +447,13 @@ function tapMenu(x, y) {
       if (typeof applyUpdate === 'function') applyUpdate();
       return;
     }
+    // the landing points' corner (a test feature, js/landing.js)
+    if (typeof lpMenuTap === 'function' && lpMenuTap(x, y)) return;
     const opts = menuOptions();
     const i = Math.round((y - 250) / 40);
-    if (i >= 0 && i < opts.length && Math.abs(y - (250 + i * 40)) <= 20) { G.menuIdx = i; tPress('VOK'); }
+    if (i >= 0 && i < opts.length && opts[i] !== 'landing' && Math.abs(y - (250 + i * 40)) <= 20) { G.menuIdx = i; tPress('VOK'); }
+  } else if (st === 'LANDING') {
+    if (typeof lpTap === 'function') lpTap(x, y);
   } else if (st === 'WHO') {
     if (y > 140 && y < 460) { G.whoIdx = x < 480 ? 0 : 1; tPress('VOK'); }
   } else if (st === 'LANGSEL') {
