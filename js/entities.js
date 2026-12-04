@@ -226,6 +226,20 @@ function d3KernelShut() {
   if (!f || !f.bossZero) return true;
   return typeof hwNestShut === 'function' && hwNestShut();
 }
+// AN AGENT'S CHAMBER KEEPS ITS ROCK WHOLE WHILE HE FIGHTS (2026-12-04; the ledger's boss row, "no place
+// to hide"). Every deep chamber (js/world.js GROTTOES, GF1D in js/hum-world.js) keeps a pocket in its roof
+// over the duel floor, sealed behind a bite: broken from below it was a room out of the agent's reach —
+// the reader climbed into GF1D's and stood there untouched while SMOKER worked the floor under her, and
+// the duel never ended (tests/boss-ladder.cjs G). While an agent stands unbeaten in the room the bite is
+// rock; once he is locked or purified it is the bite again, and the tile layer and the ground are re-read.
+let agentRockWas = null;
+function agentHoldsRock() {
+  let on = false;
+  for (const e of G.enemies || []) if (e.kind === 'sage' && !e.dead && !e.tame && !e.locked) { on = true; break; }
+  const key = on ? G.roomId : null;
+  if (key !== agentRockWas) { agentRockWas = key; tileDirty = true; surfRoom = null; }
+  return on;
+}
 function tileAt(tx, ty) {
   const g = G.grid;
   if (ty < 0 || ty >= g.length || tx < 0 || tx >= g[0].length) {
@@ -243,6 +257,7 @@ function tileAt(tx, ty) {
       && ty >= 15 && tx >= 6 && tx <= 8) return '#';
   const c = g[ty][tx];
   if ((c === 'B' || c === 'v') && G.save.broken[G.roomId + ':' + tx + ',' + ty]) return '.';
+  if (c === 'B' && agentHoldsRock()) return '#';
   // THE HUB'S HATCH IS ROCK UNTIL THE STORY MAKES IT A HATCH (js/progress.js
   // pgHubSealed) — the same shape as D3's sealed floor above. One answer here
   // is the whole seal: the drawing, the knock, the prompt and the blade all ask.
@@ -11934,6 +11949,14 @@ const MINI_GREED_N = { chime: 2 };
 // either side of where it lands; rest: how long it sits on the floor, open; greed: inside this, two blows
 // in a breath are answered with the toll; cores: what it costs her to be under it when it lands
 const CHIME_TOLL = { under: 60, dwell: 0.27, tell: 0.5, v: 980, ring: 64, rest: 0.42, greed: 110, slide: 0, cores: 2, mend: 260 };
+// THE CHORD (2026-12-04; tests/boss-ladder.cjs C — the reader beat CHIME 3/3 losing a third of a core, no
+// harder than the rhino): its one ring of eight left a road between every two notes, and a player who had
+// read the ring walked out through one untouched — its song, the thing it IS, never touched her. So the
+// ring answers itself: `gap` s after the first, a second ring of eight from where the bell then hangs,
+// turned half a step into the first ring's roads and sung a little faster (`v`), so it closes on the first
+// and the two ring out as one of sixteen. A road through the first meets a note of the second: read the
+// second ring, step again. The same notes (the generated shards), the same ring sound, no new tell.
+const CHIME_CHORD = { gap: 0.24, v: 230 };
 function isMini(b) { return !!(b && MINIS[b.kind]); }
 // TWO AUTHORED PLATES EACH, and the reason there are two is the silhouette law.
 //
@@ -12118,8 +12141,8 @@ function miniFire0(b, st, K) {
   // fight was ever played.
   const pcx = player.x + player.w / 2, pcy = player.y + player.h / 2;
   if (st === 'ring') {
-    // a ring of eight notes, slow enough to walk out of
-    b.ring(8, 180, b.anim);
+    // a ring of eight notes, slow enough to walk out of — and its answer, the chord, follows (CHIME_CHORD)
+    b.ring(8, 180, b.anim); b.ringOff = b.anim; b.chordDone = false;
     sfx('ringshot');
   } else if (st === 'note') {
     // three aimed notes in a narrow fan
@@ -15362,6 +15385,13 @@ class Boss {
               for (let i = n0; i < G.projs.length; i++) { const q = G.projs[i]; if (!q.friendly) { q.vx *= MINI_GREED.spd; q.vy *= MINI_GREED.spd; } }
               for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 8 + (this.anim || 0); this.shoot(Math.cos(a) * 207, Math.sin(a) * 207, 6); }
               cam.shake = Math.max(cam.shake, 4); }
+          }
+          // THE CHORD: CHIME's ring answers itself — a second ring a beat behind the first, turned half a
+          // step into its gaps (CHIME_CHORD)
+          if (this.kind === 'chime' && this.st === 'ring' && this.fired && !this.chordDone && this.t <= K.dur - CHIME_CHORD.gap) {
+            this.chordDone = true; const n0 = G.projs.length;
+            this.ring(8, CHIME_CHORD.v, (this.ringOff || 0) + Math.PI / 8);
+            for (let i = n0; i < G.projs.length; i++) { const q = G.projs[i]; if (!q.friendly) { q.vfx = 'chime_shard'; q.vfxEnd = 'chime_burst'; } }
           }
           if (this.st === 'lunge' && !this.lunged) {
             this.lunged = true; this.vx = this.face * K.lungeV; if (K.fly) this.vy = 0;
