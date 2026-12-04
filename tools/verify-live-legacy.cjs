@@ -35,15 +35,11 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 // that rots: the interesting files change every time the art does. Sorting by a
 // hash of the path gives a spread across the whole tree that is stable between
 // runs and impossible to curate around.
+// Drawn from what Pages PUBLISHES (_config.yml's exclude list, tools/site-files.cjs): a file
+// kept in the repository but not served (the archive, a .motion.json) is a 404 live by design.
 function sampleAssets(n) {
-  const all = [];
-  (function walk(dir) {
-    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-      const p = dir + '/' + e.name;
-      if (e.isDirectory()) { if (e.name !== 'source') walk(p); }
-      else if (/\.(webp|png|jpg|json)$/.test(e.name)) all.push(p.replace(/^\.\//, ''));
-    }
-  })('assets');
+  const all = require('./site-files.cjs').siteFiles().files.map(o => o.f)
+    .filter(f => f.startsWith('assets/') && /\.(webp|png|jpg|json)$/.test(f));
   return all.sort((a, b) => sha(a).localeCompare(sha(b))).slice(0, n);
 }
 

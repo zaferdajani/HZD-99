@@ -111,8 +111,10 @@ jobs:
       - name: Stage only release content and stamp its identity
         if: steps.fresh.outputs.fresh == 'true'
         run: |
+          # the same tree the legacy (Jekyll) publisher serves: _config.yml's exclude list,
+          # read by tools/site-files.cjs over the tracked files (tests/site-size.cjs)
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '.codex' --exclude '_site' --exclude 'node_modules' --exclude 'tests' --exclude 'tools' --exclude 'release-evidence' --exclude 'www' --exclude 'build' --exclude 'desktop' --exclude 'android' --exclude 'ios' --exclude 'assets/source' --exclude 'docs/archive' ./ _site/
+          node tools/site-files.cjs --stage _site
           touch _site/.nojekyll
           node tools/stamp-pages.cjs _site
       # Re-read main right before publishing: the tests above take minutes and

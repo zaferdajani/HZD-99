@@ -360,3 +360,61 @@ device that cannot decode it simply walks on to the next one.
 `-movflags +faststart` is not optional here: without the index at the front of
 the file, a streamed mp4 must arrive completely before it can start, which would
 undo the whole point.
+
+---
+
+## 8. The published site (2026-12-04)
+
+Owner: *"Adjusting the site's size, removing any unneeded assets."*
+
+**How Pages is set up.** The live site is served by GitHub Pages' **legacy branch
+publisher** (build type `legacy`, source `main`, root). On every push it runs the
+`pages build and deployment` workflow: `actions/jekyll-build-pages` (Jekyll 3.10,
+github-pages gem, theme primer) over the repository root, then uploads `_site`.
+There is no `.nojekyll` at the root, so **Jekyll runs** — which is what makes the
+fix below possible without touching a repository setting. `.github/workflows/pages.yml`
+publishes only if the owner switches Settings › Pages › Source to GitHub Actions;
+until then it verifies (`tools/verify-live-legacy.cjs`).
+
+**What it was publishing.** Everything git tracks. The upload of 2026-12-04 12:32
+was **1,765,373,008 bytes**, over GitHub's 1 GB guideline; one deploy timed out.
+1.37 GB of it was `assets/source/` (the generation archive), 78 MB `docs/`, 46 MB
+the native shells, 14.6 MB an old PDF of the comic, 6.4 MB the unbuilt `js/`.
+
+**What it publishes now.** `_config.yml`'s `exclude:` list: the archive, the studio
+folders (`docs tools tests scripts output`), the native shells, the sources (`js`,
+`dev.html`, `source-files.json` — `build.cjs` compiles them into the pages), the root's working notes and build files, `*.motion.json` (pipeline
+provenance a harness reads) and `manhua/clawbyte-chapter-one.pdf` (linked from
+nothing since the reader shows the 32 revised pages). **1,895 files, 331.9 MB.**
+All of it stays in the repository.
+
+| | before | after |
+|---|---|---|
+| published | 6,645 files, 1,827 MB (upload 1,765 MB) | **1,895 files, 332 MB** |
+| assets the game loads | 305 MB | 305 MB (one unreferenced 0.1 MB image removed) |
+| `assets/source/` | published | kept in git, not published |
+
+- `tools/site-files.cjs` reads the list the way Jekyll 3.10's `EntryFilter` does;
+  checked against a real `jekyll build` of this tree: the same files,
+  byte-identical. `--stage DIR` copies the tree; pages.yml stages its artifact
+  with it, so both publishers ship the same files.
+- `tests/site-size.cjs` holds it under **360 MB** and fails on a published file
+  nothing names (see its header for what "names" means).
+- Served alone (only the published tree on a local server), the opening, the wake
+  and the comic reader play with no request missing but `/favicon.ico`, which the
+  site never had.
+
+**What is left, and the decision it needs.** The 32 revised comic pages
+(`assets/manhua/revised-2026-09/`, shown by the reader and the earned memories) are
+**lossless** WebP: 75.7 MB, 23% of the site, 2.4 MB a page at 1024×1536. Every
+other comic page in the game is lossy. RULE ZERO's way: move these masters into
+`assets/source/manhua/revised-2026-09/` and derive the shipped copies with a tool.
+Measured at q90 (same size in pixels): 75.7 → 17.4 MB, PSNR 30.8–35 dB, mean
+difference 2.7–4.5 of 255 — visible on a close look at the grain. Not done: the
+picture is the owner's to judge. With it the site would be about 274 MB.
+
+`index.html` is 6.8 MB of which 1.3 MB is the four hero sheets embedded as base64
+(`EMBEDDED_MEDIA`); the page then fetches nothing for her body. Over the wire
+(gzip) the embed costs what fetching the four files would (webp does not
+compress), so it is not a duplication worth removing; the rest of the page is the
+compiled code, comments included.

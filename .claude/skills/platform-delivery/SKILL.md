@@ -26,7 +26,7 @@ The masters are the archive; the shipped tiers are generated:
 | art sheets | `assets/characters`, `assets/backgrounds`, … | `assets/lowres/` — 0.55 MB for 24.2 MB | `tools/lowres.cjs` |
 | films | `assets/video/*.mp4` | `assets/video/light/` — about half | `tools/lightvid.cjs` |
 | rendering | the full effect stack | the quality dial: resolution, ceilings, weather, glow, bloom | `js/perf.js` |
-| generation plates | `assets/source/` — 11 MB, never shipped | the composited sheets | `tools/*.cjs` |
+| generation plates | `assets/source/` — 1.37 GB (2026-12-04), never shipped or published | the composited sheets | `tools/*.cjs` |
 
 Consequences that bind every change:
 
@@ -74,8 +74,12 @@ So the ways this rule actually gets broken are narrow, and they are what
   a feature reachable by only one of them is broken on the platforms that lack
   it. Every new screen needs a touch hit-box derived from its own drawing (see
   `tests/tap.cjs`) and a pad binding.
-- **Weight.** `assets/source/` is the generation archive, 11 MB that nothing
-  loads. It is excluded from the package by name.
+- **Weight.** `assets/source/` is the generation archive, 1.37 GB that nothing
+  loads. It is excluded from the package by name, and from the published site
+  by `_config.yml` (the Pages build is Jekyll; `tools/site-files.cjs` reads the
+  list, `tests/site-size.cjs` holds the site under its budget and fails on a
+  published file nothing names). Add a folder of non-game files at the root?
+  Add it to that list. `docs/DELIVERY.md` §8.
 
 After any change that touches assets, pages or input: `node build.cjs && npm
 run app:pack && node tests/run.cjs`.
