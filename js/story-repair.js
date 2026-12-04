@@ -112,9 +112,8 @@ function repairOpen(npc, onComplete) {
   root.addEventListener('keydown',e=>{
     e.stopPropagation();
     if(e.code==='Escape'){e.preventDefault();repairClose();return;}
-    if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Tab'].includes(e.code)){
-      e.preventDefault();repairFocus((e.shiftKey||['ArrowLeft','ArrowUp'].includes(e.code))?-1:1);
-    } else if(e.code==='Enter'||e.code==='Space'){e.preventDefault();if(!e.repeat)document.activeElement?.click();}
+    if(e.code==='Tab'){e.preventDefault();repairFocus(e.shiftKey?-1:1);}
+    else if(REPAIR_ARROW[e.code]){e.preventDefault();repairNav(...REPAIR_ARROW[e.code]);} else if(e.code==='Enter'||e.code==='Space'){e.preventDefault();if(!e.repeat)document.activeElement?.click();}
   });
   repairRender(); root.querySelector('[data-piece="'+REPAIR_PARTS[Math.min(step,3)]+'"]').focus();
   if(step===4)root.querySelector('.repair-power').focus();
@@ -123,6 +122,30 @@ function repairFocus(dir) {
   if(!repairSession)return;
   const list=[...repairSession.root.querySelectorAll('button:not(:disabled)')].filter(x=>!x.hidden);
   const i=list.indexOf(document.activeElement);list[(i+dir+list.length)%list.length]?.focus();
+}
+// THE ARROWS MOVE WHERE THEY POINT (playtest, 2026-12-03: Left/Right walked the highlight in the
+// order the buttons were made — a part, then a socket across the board, then back — so a key gave no
+// idea where the light would land). An arrow now goes to the nearest live button that lies that way
+// on the board (within a cone round the arrow), preferring one in the same row or column; with
+// nothing that way it stays put. Tab keeps the document's order.
+const REPAIR_ARROW={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
+function repairNav(dx,dy) {
+  const s=repairSession;if(!s)return null;
+  const list=[...s.root.querySelectorAll('button:not(:disabled)')].filter(x=>!x.hidden&&x.getClientRects().length);
+  if(!list.length)return null;
+  const cur=list.includes(document.activeElement)?document.activeElement:null;
+  if(!cur){const f=s.root.querySelector('[data-piece]:not(:disabled)')||list[0];f.focus();return f;}
+  const mid=b=>{const r=b.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2];};
+  const [cx,cy]=mid(cur);let best=null,bs=1e9;
+  for(const b of list){
+    if(b===cur)continue;
+    const [bx,by]=mid(b),along=(bx-cx)*dx+(by-cy)*dy,across=Math.abs((bx-cx)*dy)+Math.abs((by-cy)*dx);
+    if(along<=4||across>along*1.5)continue;    // not that way (within a cone round the arrow)
+    const sc=along+across*2;
+    if(sc<bs){bs=sc;best=b;}
+  }
+  if(best)best.focus();
+  return best||cur;
 }
 function repairActivate(name,source) {
   const s=repairSession;if(!s)return;
@@ -176,8 +199,10 @@ function updateRepair(dt) {
     if(s.boot>=1.3){const done=s.onComplete;repairClose();done();}
     return;
   }
-  if(inP('RIGHT')||inP('DOWN'))repairFocus(1);
-  else if(inP('LEFT')||inP('UP'))repairFocus(-1);
+  if(inP('RIGHT'))repairNav(1,0);
+  else if(inP('LEFT'))repairNav(-1,0);
+  else if(inP('DOWN'))repairNav(0,1);
+  else if(inP('UP'))repairNav(0,-1);
   else if(inP('OK')||inP('INT'))document.activeElement?.click();
 }
 

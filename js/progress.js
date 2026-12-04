@@ -596,12 +596,13 @@ function drawProgressGround(c) {
     if (!broken && player) {
       const d = Math.abs(player.x + player.w / 2 - cx);
       if (d > 140 && d < 470) {
-        c.save(); c.globalAlpha = Math.min(1, (470 - d) / 120) * 0.92;
+        const al = Math.min(1, (470 - d) / 120) * 0.92;
         // one sentence a line: the caption stands over the crack, inside the
-        // light, and never runs off the side of a phone's frame
+        // light, and never runs off the side of a phone's frame — and in front of
+        // the palms (js/game.js worldPrompt: a trunk used to cut it in half)
         const lines = pgSentences(t('pg_marble_here'));
-        lines.forEach((ln, i) => ftxt(ln, cx, fy - 3.9 * TILE + (i - (lines.length - 1)) * 16, 12, '#f4f7f2', 'center', 'rgba(200,225,215,0.9)'));
-        c.restore(); c.globalAlpha = 1;
+        lines.forEach((ln, i) => (typeof worldPrompt === 'function' ? worldPrompt(ln, cx, fy - 3.9 * TILE + (i - (lines.length - 1)) * 20, 13, '#f4f7f2', 'rgba(200,225,215,0.9)', al)
+          : ftxt(ln, cx, fy - 3.9 * TILE + (i - (lines.length - 1)) * 16, 12, '#f4f7f2', 'center', 'rgba(200,225,215,0.9)')));
       }
     }
   }
@@ -858,3 +859,73 @@ TEXT_LAYERS.push({
     s_core_wait: 'Только после падения мудреца. У Рэтчета одно запасное.',
     sage_life: 'ЗАСЛУЖЕННАЯ ЖИЗНЬ', sage_lifed: 'Мудрец пал. Ещё одно ядро — навсегда.' },
 });
+
+// ===========================================================================
+// DYING AND HEALING DO NOT WASTE HER TIME (playtest, 2026-12-03: "death sends
+// her to Ratchet's pod, ~90 s walk back to the cave ... Healing costs 33 volts
+// that come only from landing hits, so once low there is often no way to heal").
+//
+//   THE POD SHE PASSED IS WHERE SHE WAKES. A pod used to count only once she sat
+//   in it, so a player who walked by every pod in the meadow woke at the first
+//   one, a kingdom back. Now walking past a pod, on her feet and out of a fight (no machine near or
+//   after her for PG_CALM.podCalm s — a swing at a machine beside it is not a visit),
+//   makes it her waking place (and the place Continue starts from) — the save is
+//   written and says so ("Progress saved"). Resting in it is still the only thing
+//   that restocks and clears the once-per-rest charms; waking (respawn) was
+//   already a full refill. Lives are untouched: nothing here raises the most
+//   cores she can hold (the ledger: "Lives should not be easy to obtain").
+//   THE CHARGE FOR ONE HEAL COMES BACK BETWEEN FIGHTS. Out of every fight — no
+//   machine aware of her, no guardian up, unhurt for PG_CALM.after seconds — her
+//   volts creep back up to the price of ONE heal and no further. In a fight the
+//   only way to charge is still to land blows.
+// tests/checkpoint.cjs
+// ===========================================================================
+const PG_CALM = { podR: 90, podY: 60, podCalm: 0.5, after: 4, rate: 3, near: 320 };
+function pgThreat() {
+  if (typeof bossActive === 'function' && bossActive()) return true;
+  for (const e of G.enemies || []) {
+    if (!e || e.dead || e.disabled || e.calm || e.friendly || e.tame || e.rescued || e.mechanism) continue;   // (a jammed winch is a machine, not a fight)
+    if ((e.aware || 0) > 0 || (e.hunt || 0) > 0 || (e.coilT || 0) > 0 || (e.lungeT || 0) > 0) return true;
+    // (and a hostile machine close by is a fight about to happen, seen or not)
+    if (player && Math.abs(e.x + e.w / 2 - (player.x + player.w / 2)) < PG_CALM.near && Math.abs(e.y - player.y) < 200) return true;
+  }
+  return false;
+}
+function pgCheckpointTick(dt) {
+  if (!G.save || !player || player.dead || G.trans || G.state !== 'PLAY' || G.rescue) return;
+  if (typeof isHero === 'function' && isHero()) return;
+  const threat = pgThreat();
+  // CONTINUE DOES NOT PUT HER BACK IN THE CRADLE (playtest, 2026-12-03: "after a restart,
+  // Continue put the player back at W1 with 0 scrap though they had reached Ratchet's booth
+  // and read the letter"). A new save wakes in the cradle (W1) until she rests in a pod —
+  // and the opening teaches the pod only after the letter, the repair and the explanation.
+  // So the first room with a pod she reaches while the cradle is still her waking place
+  // takes over at once, wherever in the room she is.
+  if (G.save.bench && G.save.bench.room === 'W1' && G.roomId !== 'W1') {
+    const s = (G.statics || []).find(q => q.type === 'bench');
+    if (s) { G.save.bench = { room: G.roomId, x: s.x, y: s.y + s.h - 38 }; if (typeof persist === 'function') persist(); }
+  }
+  // the charge for one heal, between fights (and the calm is counted afresh in each room)
+  if (G.pgCalmRoom !== G.roomId) { G.pgCalmRoom = G.roomId; G.pgCalmT = 0; }
+  const c0 = G.pgCores == null ? player.cores : G.pgCores;
+  if (threat || player.cores < c0) G.pgCalmT = 0;
+  else G.pgCalmT = (G.pgCalmT || 0) + dt;
+  G.pgCores = player.cores;
+  // the pod she walks past
+  if (player.on && !threat && G.pgCalmT >= PG_CALM.podCalm) {
+    const pcx = player.x + player.w / 2, feet = player.y + player.h;
+    for (const s of G.statics || []) {
+      if (s.type !== 'bench') continue;
+      if (Math.abs(pcx - (s.x + s.w / 2)) > PG_CALM.podR || Math.abs(feet - (s.y + s.h)) > PG_CALM.podY) continue;
+      const b = G.save.bench, y = s.y + s.h - 38;
+      if (b && b.room === G.roomId && Math.abs(b.x - s.x) < 4 && Math.abs(b.y - y) < 4) break;
+      G.save.bench = { room: G.roomId, x: s.x, y };
+      if (typeof progressBenchGuard === 'function') progressBenchGuard(G.save);
+      if (typeof persist === 'function') persist();
+      break;
+    }
+  }
+  const want = typeof player.healCost === 'function' ? player.healCost() : 33;
+  if (G.pgCalmT >= PG_CALM.after && player.volts < want && player.cores < player.maxCores())
+    player.volts = Math.min(want, player.volts + PG_CALM.rate * dt);
+}

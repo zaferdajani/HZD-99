@@ -1,9 +1,52 @@
 # BOSS_GLACIERE
 
 Measured from `js/entities.js` case `'zero'` (search `case 'zero': {`). Timings in **ms**.
-Size class: **giant** (boss-scale §1) — a long floating quadruped, 112×62 collider,
-drawn 1.9× its collider height. Arena: D3, one screen (32×17), two four-tile ledges
-at row 11, floor hole cols 15–17 down to E1 (sealed until `bossZero`).
+Size class: **giant** (boss-scale §1) — a long quadruped that STANDS ON THE ICE, 112×62 collider,
+drawn 136 px tall horn to hoof (hurt box 1.55 × 2.1 of the collider, horn to tail). Arena: D3, 44×17
+since 2026-12-03 (framed whole, 15% in, sliding sideways), five six-tile perches of ice (low pair row 11,
+middle pair row 8, crown row 6), floor hole cols 15–17 down to E1 (sealed until `bossZero`).
+
+> **2026-12-03 — ON THE ICE (owner: "flying like a floating leaflet instead of actually unicorn flying
+> ... a unicorn that jumps between ice platforms in a snowy environment ... it should lead the character
+> to find and reach and jump after the unicorn to hit it").** She never flies. `js/glaciere-perch.js`
+> (glcFight) is her whole machine; `js/glaciere.js` draws her from ChatGPT's 19 move strips
+> (`tools/glaciere-cut.py`), the cell read off her live state (glcCellOf).
+>
+> - **Locomotion.** Planted on the floor or a perch (`b.surf`); walk 170 / run 430 px/s along it (walk
+>   and run strips by distance); height changes ONLY by a jump: a crouch on planted legs (air cells 0-1,
+>   280 / 230 ms), a ballistic arc whose takeoff and landing points are chosen before she leaves the ice
+>   and that clears every other perch (glcPlanJump, gravity 2400, nothing else moves her in the air; air
+>   cells 2-5 by vertical speed), a hooves-first landing (cells 6-7, 280 ms, recorded `glc_land`) and a
+>   settle (380 / 300 ms) before she may tell anything. Off a perch's end (the charge), or struck at the
+>   midpoint, she falls to the ice under her — never hangs.
+> - **The sentence.** Rest → she LEAPS AWAY to a perch (away from the player, a short run to its takeoff,
+>   recency kept) or, sometimes, stays → settles → tells → casts from planted hooves → **comes down to the
+>   player's ice** beside her (a run on the same ice, a leap from a perch; any clear arc down, or a step
+>   off the end) → holds spent on the brace strip's open cells (the opening, GLC_HOLD) → short beat → leaps
+>   away again. Climbing after her while she settles and tells is the other window.
+> - **The kit that reaches her.** Every perch is climbed with plain single jumps (low pair from the floor,
+>   middle from a low, crown from a middle — `tests/glaciere-perch.cjs` B); the jets lift the player floor
+>   → middle in one go; the claw (js/grapple.js, unlocked with the dash) bites the unicorn on any perch
+>   in reach and reels the player up into the strike. Said once, the first time she leaps, in the player's
+>   own controls (`glc_chase*`, 5 tongues).
+> - **Every power cast planted**, wired to its sheet (GLC_TELL_ART: tell cells over the tell's own length,
+>   release, recoil): lance atk1, shard fan atk2, frost dash atk3 (now a charge ALONG her ice, the frost
+>   line drawn on it; off a perch's end it becomes a leap down), nova atk4 (reactive when crowded on her
+>   ice as she settles), absolute zero special1, the cage special2, orbs, data corruption, thunderbolt
+>   (cells 2-4 rear with the hind hooves planted, charge at the shown frame's horn tip; only where its column
+>   reaches the player's ice, never into a perch over her head) and the SNOWSTORM.
+> - **The snowstorm** (`stormwarn`, 950 ms tell: special1's horn rising, the band's first gusts already
+>   blowing where it will be; recorded `glc_storm_tell`): a band of the kingdom's own generated snow and
+>   gust (`fx/boss/glc_storm_*`), 420 px of a 1408 px arena, centred on the player when told, blowing
+>   4.2 / 5.0 s; inside it her run is halved (`player.slowT`), outside nothing; it hurts nothing. While it
+>   blows the cage, the bolt, the hush and another storm are not drawn (glcStormFree), and none of them may
+>   be standing when it is cast: a lane is always open. Cooldown 12 / 10 s. Recovery: absolute zero's hold.
+> - **Her body hurts only in the charge** (GLC_BODY_HURTS): standing, walking, leaping, telling and spent
+>   she is a body you can stand against; her blows are the drawn lance, shards, ring, cage, bolt, trail.
+> - **Purified** she walks with the player on her arena's floor (glcPetStep), the purify strip as she rises;
+>   **destroyed** she plays the collapse strip and fades — two outcomes, the clip/reward/clear flags unchanged.
+> - **Not yet:** the tornado (no generated art; `docs/logbook/web/glaciere_ice.md` 002) and ice art for the
+>   perches (drawn today as the Archives' generated ground on a stem; block 001).
 
 > **2026-10-08 — the punish-window pass (the Hollow Knight study, plan §3).**
 > The B1–B3 tables below are rewritten for it; §B7 is the pass itself, and the
@@ -220,3 +263,19 @@ expected idle after release, which is no longer the fight's state machine.
 The authored recovered pose now visibly carries that recoil. Damage, decks,
 chain tells, sink-to-reach recovery and rewards are unchanged. Opacity no longer
 drops on impact beneath the existing confirmed-hit flash.
+
+## Phase-two thunderbolt (candidate)
+
+A solo answer added to the phase-two deck, not a rename or replacement for the
+Void Lance. It is ineligible while an orb, ice trail, projectile, prison or
+ground mark is live. It also requires all three effect strips to be decoded.
+It counts against the normal recency debt and has a 9 s cooldown.
+
+| phase | tell | active | answer | opening |
+|---|---|---|---|---|
+| 2 | 850 ms; raises the horn, visible frost-electric light at its tip and an amber strike footprint committed on the first frame; foley snap ~190 ms before impact | one 76 px wide ground-aligned strike column, one contact event, no damage through the target ledge; ice trail and outer forks are dissipating light only | step out of the fixed footprint; jumping in place does not clear the column | normal sink to claw height, then 900 ms hold |
+
+The horn wind-up cue, snap and alternating crack/ice tails are separate
+original edits from recorded CC0 foley. The soundtrack is not stopped or
+ducked by the new cues. Reduced motion tones down local light and disables the
+new camera/buzz accents; the lock time and hit geometry do not change.

@@ -20,9 +20,13 @@ const identity = require('./served-identity.cjs');
 // server now: before every harness it checks :8220 and revives it if it has
 // gone, which turns "restart the server and rerun" from a human chore into a
 // line of code.
+// (TEST_PORT, as every harness reads it: a worktree serving itself on its own port is checked and
+// revived THERE — the runner used to ask :8220 whatever the harnesses were pointed at)
+const SUITE_PORT = +(process.env.TEST_PORT || 8220);
+if (!process.env.SERVED_BASE && SUITE_PORT !== 8220) process.env.SERVED_BASE = 'http://127.0.0.1:' + SUITE_PORT + '/';
 function ensureServer() {
   try {
-    execFileSync('curl', ['--noproxy', '*', '-fs', '-o', require('os').devNull, '-m', '2', 'http://127.0.0.1:8220/index.html'], { stdio: 'ignore' });
+    execFileSync('curl', ['--noproxy', '*', '-fs', '-o', require('os').devNull, '-m', '2', 'http://127.0.0.1:' + SUITE_PORT + '/index.html'], { stdio: 'ignore' });
     return;
   } catch (e) { /* dead or never started */ }
   const child = spawn(process.execPath, [path.join(__dirname, 'serve.cjs')],
@@ -31,11 +35,11 @@ function ensureServer() {
   for (let attempt = 0; attempt < 20; attempt++) {
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
     try {
-      execFileSync('curl', ['--noproxy', '*', '-fs', '-o', require('os').devNull, '-m', '2', 'http://127.0.0.1:8220/index.html'], { stdio: 'ignore' });
+      execFileSync('curl', ['--noproxy', '*', '-fs', '-o', require('os').devNull, '-m', '2', 'http://127.0.0.1:' + SUITE_PORT + '/index.html'], { stdio: 'ignore' });
       return;
     } catch (_) { /* wait for the local server */ }
   }
-  throw new Error('Local test server failed to start on 127.0.0.1:8220');
+  throw new Error('Local test server failed to start on 127.0.0.1:' + SUITE_PORT);
 }
 
 // ...AND A LIVE SERVER IS NOT NECESSARILY OURS. ensureServer() only asks
@@ -111,6 +115,8 @@ const SUITE = [
   ['sharp', 'a projectile that wears a sprite hurts along its whole drawn length: the eagle feather, the void lance and the ice shard are drawn, measured off the pixels and set against where they hurt, at the tip and the tail and not beside; a plain round shot is unchanged'],
   ['no-rim-baked', 'no keyed character plate carries a cyan rim on its outer edge that its inside does not have: the cheetah, the guard and the roster sheet stay clean, and what is cyan by design is still cyan'],
   ['no-body-light', 'no light round a body: every boss after the rhino, and the rhino, drawn at rest and in its strikes, adds no light round its body (a wind-up wears its chakra, by the owner\'s order of 2026-11-20), and a roar draws no ring round the one roaring'],
+  ['boss-handoff', 'a hand-off never leaves her in reach and no fight opens free (the playtest, 2026-12-03): every woken guardian is a wall she cannot walk into and its body holds its blow for the first beat, its wake is framed on screen, GRAVEHORN\'s phase two throws her clear (>= 300 px) and waits, the Wolf King answers her first blow and comes for her when she stands off, NULLFANG has the HP his file says (612 on Normal, the number the ladder measured), and her blink never fades her into the leaves', { timeout: 600000 }],
+  ['gh-read', 'GRAVEHORN\'s fight reads (the playtest, 2026-12-03): the charge and the horn missile each have their own tell (head down and scraping, rock dust, the flame along his back / head reared, the flame at the horn), the horn in flight is seen and cuts where it is drawn, he never stands in the ring\'s frame, she is never left inside him, and both of them are on the screen all fight', { timeout: 900000 }],
   ['no-comic-fx', 'a hit and a dash look like a game, not a comic panel: no white-out or action lines over the fight, the edges darken toward the blow, no speed lines across the screen, no ring round her when hit'],
   ['palm-ledges', 'the meadow\'s ledges are small palms: every run in A4, A1, A2, A8 drawn as palms (never the old slab), the crown\'s level top where her feet stand, spanning the run, every trunk down to the ground, no lawn along a crown'],
   ['insects', 'the small life of a place: butterflies in the meadow, dragonflies over the swamp, moths in caves, none indoors; small, flying in the open air, away from her, touching nothing; the art archived and credited'],
@@ -121,6 +127,8 @@ const SUITE = [
   ['marble-glint', 'the raw marble shines from a screen away on a phone: a good part of the stone changes over three seconds (the glint, the breathing glow, the twinkle), and the frame with and without it differs only on the stone itself, with no light laid round it: no ring, halo or outline'],
   ['pod-strike', 'her blows fill the volt ring (every machine kind struck pays volts), and a save pod she strikes is a pod she uses: in every room of both builds one blow at it rests her, fills cores and volts, saves there and says so; not with a hostile beside it, and not when the blow lands on a machine'],
   ['qual-default', 'a new player starts on the LOW tier on a phone and a desktop and stays there; his own pick of a tier or of auto is remembered, and an older save the adaptor wrote auto into comes back on low'],
+  ['glaciere-perch', 'GLACIERE ON THE ICE (owner, 2026-12-03: "flying like a floating leaflet"): D3 is wider with five perches and framed zoomed out; a real player climbs every perch with plain jumps; the jets and the claw reach her; in a long fight her hooves are on the ice whenever she is not mid-jump, every jump crouches first and lands after, nothing but her weight moves her in the air, she casts from perches, nothing three times running, every tell plays its frames; the snowstorm slows only inside its band and leaves a lane; the thunderbolt lands once in its marked column; her body hurts only in the charge'],
+  ['glaciere-thunder', 'phase-two thunderbolt: fixed readable footprint, actual dodge/hit, recovery and recorded cues without score interruption'],
   ['boss-vfx', 'the bosses\' attacks are generated effects: every strip on disk with its master clip and credited, every one asked for by an attack, every one loads, and the agent\'s bolt, pillar, staff cut and ground wave draw their strips'],
   ['boss-ladder', 'the rhino is the floor and the kingdom climbs: five player bots fight every chapter-one boss at a human reaction time; nothing after the rhino falls to the masher, to bouncing on its back or to healing between trades, each costs a skilled player more than the rhino did and is open less, rhino -> NULLFANG -> the Wolf King -> the agent never gets easier, and NULLFANG is open the least; the Hum\'s three lose to no blind bot, fall to the reader, are open less than the rhino, and VENOMSPIRE is the hardest of them', { timeout: 3600000 }],
   // the owner's iPad pass of 2026-11-27
@@ -133,6 +141,7 @@ const SUITE = [
   ['ground-fx', 'what runs along the floor runs on it: the agent\'s fire waves and ember ring, the Wolf King\'s rends and NULLFANG\'s shocks ride the surface over a rolling meadow, and every generated floor strip is drawn lying along the curve', { timeout: 300000 }],
   ['foe-bar', 'every boss and every agent fight draws the health bar with its foe\'s name, its lit length its share, and a blow shortens it', { timeout: 420000 }],
   ['hit-count', 'a chapter-one guardian falls to fewer blows (the owner asked for a stronger sword, 2026-11-27) and never to a handful: the rhino, CHIME, the agent, the Wolf King and NULLFANG each within its band, measured with the ladder\'s skilled bots', { timeout: 1800000 }],
+  ['touch-wake', 'on a phone, both builds: a page opened without focus, or that lost it to the address bar, still answers the first tap; a hidden page stays suspended'],
   ['rotate', 'on a phone, both builds: opened upright it asks to be turned, turned it brings the game up and a tap reaches it, upright and round again it follows every time, and opened in landscape it never asks'],
   ['archive-clean', 'only the art he agreed on and the game uses is kept: nothing refused, superseded, trial, draft, before or review under assets/, and no comic page the game never shows', {noBrowser:true}],
   ['weapon-canon', 'every image of her weapon is made from the crystal sword plates: each weapon-tier art key is registered as canon (with its crystal reference and job) or in a queue that only shrinks', {noBrowser:true}],
@@ -304,6 +313,12 @@ const SUITE = [
   ['cover',     'the platform she is standing on stops a shot, from either side'],
   ['tap',       'tap where a thing is drawn and that thing happens'],
   ['menu-close', 'the phone\'s ✕ closes every menu screen — the System page too'],
+  // the three players' pass of 2026-12-03 — phone, menus and on-screen text
+  ['phone-hold', 'upright, the rotate screen takes every touch (a tap on it changes nothing on the title) and the game holds — clock, machines, a playing film — until the phone is turned back'],
+  ['touch-gutter', 'every touch control in the margins on six phones and a tablet: the action cluster\'s two columns fit the gutter without overlapping, the stick a thumb raises on the picture is drawn in the gutter, a tap goes to the nearer button'],
+  ['touch-menus', 'on a phone: ▐▌ opens the System page (a keyboard\'s Options keeps the last page), the title shows no ✕ that does nothing, the MAP button closes the map it opened'],
+  ['prompt-read', 'the map\'s foot, the film\'s skip line, notices and the room\'s words are readable, drawn in front of the scenery and clear of the chip and the arrow, and name the control in her hands — five languages'],
+  ['puzzle-read', 'the memory lights are each lit at least half a second, a dark beat apart, and lit is a different thing from dark; the repair\'s arrow keys move the highlight the way they point'],
   ['textreveal','words typed at a reading pace, paged, read before they turn, one overlay at a time'],
   ['text-rules', 'cards pause combat; one tap/press never reveals and dismisses; numbers stay immediate; five languages at phone width'],
   ['servo-presence', 'Old Servo stood beside, not inside: prompt before contact, talk stand-off, grounded, whole arc on desktop and phone'],
@@ -419,6 +434,16 @@ const SUITE = [
   ['denlight',  'every interior at full glow, the way a strong phone shows it: lit, not a disc'],
   ['bake3d',    'any authored GLB bakes to a turnaround the atlas can wear: grounded, rotating, silhouettes apart'],
   ['forge',     'the Forge: gated to the owner, every op changes the live world, main rooms edit like DLCs'],
+  // the playtest of 2026-12-03 (three gamer agents on the live build; the owner: "fix all")
+  ['cat-fair',  'the cave cat is fair to fight: it sprints and coils only inside the picture, only its bite hurts and never twice inside 2.4 s, it lies spent (winded, then panting) a full second after every lunge (at her feet when it bit), the skilled bot kills it in a few swings and the masher still wins', { timeout: 300000 }],
+  ['hazard-reset', 'a reset from the teeth sets her down two tiles clear facing away, and the stick that carried her in is let go of first: B2 and E2 held right reset her once, not over and over', { timeout: 300000 }],
+  ['fair-hits', 'what hits her is in the picture and named: the Foundry shaft gun never locks from above or below the frame, every bolt and touch has a source, and WAXWARD never repeats one attack three times running', { timeout: 300000 }],
+  ['guard-fair', 'the meadow\'s shielded walker backs off from under a palm she is perched on, and keeps the wounds she gave it until she dies or rests', { timeout: 300000 }],
+  ['checkpoint', 'the pod she walks past is where she wakes (and where Continue starts), at full cores and no more lives; one heal\'s charge comes back between fights; a run that reached the booth continues in the booth with its scrap', { timeout: 300000 }],
+  ['slump',     'at one core she slumps only at rest: never with a direction held, never with a machine near or after her', { timeout: 300000 }],
+  ['perch-cam', 'landing on a palm\'s crown does not re-aim the frame, and stepping back down does not jump it', { timeout: 300000 }],
+  ['archives-climb', 'D1\'s way up to C2 is two ordinary jumps, on ledges that stand on stems', { timeout: 300000 }],
+  ['mem-trim',  'a long walk on a phone holds what is near her, not every sheet she has seen: under the device ceiling, under 640 MB alive after 60 rooms, her body kept, a room walked back into drawn again', { timeout: 600000 }],
 ];
 
 const want = process.argv.slice(2);

@@ -23,12 +23,18 @@ const SOAR = {
 function soarUnlocked() {
   return typeof grapUnlocked === 'function' && grapUnlocked() && !!(G.save && G.save.abil && (G.save.abil.soar || G.save.abil.emp));
 }
+// the unlock line with this player's own controls in it: UP as her hands know it, and the claw
+function soarIntroText() {
+  const up = typeof ctlName === 'function' ? ctlName('UP') : 'UP';
+  const claw = typeof grapControlHint === 'function' ? grapControlHint() : '';
+  return t('soar_on').replace('{UP}', up).replace('{GRAPPLE}', claw);
+}
 // grapUpdate, before anything else: true while the soar owns her motion,
 // null when there is no soar.
 function soarStep(p, dt) {
   if (soarUnlocked() && G.save.flags && !G.save.flags.soarSeen) {
     G.save.flags.soarSeen = 1;
-    if (G.toast) G.toast(t('soar_on'));
+    if (G.toast) G.toast(soarIntroText());
   }
   const s = p.soar;
   if (!s) return null;
@@ -83,9 +89,9 @@ function soarTry(p, ax, ay) {
 }
 
 TEXT_LAYERS.push({
-  en: { soar_on: 'VOLT SOAR online: hold UP and fire the claw on the ground to launch straight up.' },
-  ar: { soar_on: 'الانطلاق الكهربائي جاهز: اضغط للأعلى وأطلق المخلب وأنت على الأرض لتنطلق عموديًا.' },
-  tr: { soar_on: 'VOLT YÜKSELİŞİ hazır: yerdeyken YUKARI’yı tut ve pençeyi ateşle, dimdik fırla.' },
-  zh: { soar_on: '电弧腾跃已就绪：站在地面上按住“上”并发射抓钩，即可垂直冲天。' },
-  ru: { soar_on: 'ВОЛЬТ-ВЗЛЁТ готов: на земле зажмите ВВЕРХ и выпустите коготь — взлёт строго вверх.' },
+  en: { soar_on: 'VOLT SOAR online: on the ground, hold {UP} and fire the claw ({GRAPPLE}) to launch straight up.' },
+  ar: { soar_on: 'الانطلاق الكهربائي جاهز: على الأرض اضغطي {UP} وأطلقي المخلب ({GRAPPLE}) لتنطلقي عموديًا.' },
+  tr: { soar_on: 'VOLT YÜKSELİŞİ hazır: yerdeyken {UP} tut ve pençeyi ateşle ({GRAPPLE}), dimdik fırla.' },
+  zh: { soar_on: '电弧腾跃已就绪：站在地面上按住 {UP} 并发射抓钩（{GRAPPLE}），即可垂直冲天。' },
+  ru: { soar_on: 'ВОЛЬТ-ВЗЛЁТ готов: на земле зажмите {UP} и выпустите коготь ({GRAPPLE}) — взлёт строго вверх.' },
 });

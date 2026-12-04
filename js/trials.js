@@ -253,7 +253,7 @@ function triGen() {
     TRI.memSeq = [];
     for (let i = 0; i < len; i++) TRI.memSeq.push(irnd(0, 3));
     TRI.memIn = 0; TRI.memPhase = 'show'; TRI.memShow = -1;
-    TRI.memShowT = 0.35;
+    TRI.memShowT = 0.5;            // the dark before the first light
     // A NEW QUESTION STARTS DARK (owner, 2026-11-19: "it starts with one
     // virtual click on the top one ... it confuses the player to think there are
     // 4 clicks. It only should show the actual clicks"). The press that answered
@@ -357,7 +357,13 @@ function triEatDirs() {
 // simply dropped, in the one place a child is most likely to be pressing early.
 // A press is held for a beat here too, and spent the moment input opens.
 let TRI_BUF = -1, TRI_BUF_T = 0;
-const MEM_GAP = 0.1;   // the dark between two notes of the memory lights, seconds
+// THE LIGHTS ARE SHOWN LONG ENOUGH TO FOLLOW (playtest, 2026-12-03: each glyph was lit for about a
+// third of a second and the lit node barely changed — "too fast to follow"). A note is lit for
+// MEM_ON (a little less as the levels climb, never under MEM_ON_MIN), then dark for MEM_GAP so the
+// same node twice running is two flashes; a lit node is drawn as a different object (memDrawPad).
+const MEM_GAP = 0.18;   // the dark between two notes of the memory lights, seconds
+const MEM_ON = 0.78, MEM_ON_MIN = 0.55;
+function memNoteT(level) { return MEM_GAP + Math.max(MEM_ON_MIN, MEM_ON - (level || 0) * 0.025); }
 function triBuffer(dt) { if (TRI_BUF >= 0) { TRI_BUF_T -= dt; if (TRI_BUF_T <= 0) TRI_BUF = -1; } }
 function triDir(n) {
   const pad = typeof PAD !== 'undefined' && PAD && PAD.on;
@@ -437,7 +443,7 @@ function updateTrial(dt) {
             TRI.memGo = 0.9; TRI.memHit = null;     // the "your turn" cue
           }
           else {
-            TRI.memShowT = Math.max(0.24, 0.42 - TRI.level * 0.02);
+            TRI.memShowT = memNoteT(TRI.level);
             sfxMemNote(TRI.memSeq[TRI.memShow], false);
           }
         }
@@ -693,14 +699,23 @@ function drawTrial() {
       // second rather than for one frame — a flash you can miss is not feedback
       const own = hit && hit.i === i ? clamp(hit.t / 0.3, 0, 1) : 0;
       const k = lit ? 1 : own;
-      c.fillStyle = k ? 'rgba(180,140,255,' + (0.28 + k * 0.57).toFixed(3) + ')' : 'rgba(30,45,62,0.9)';
-      if (k) { c.shadowColor = '#b48cff'; c.shadowBlur = 8 + k * 14; }
-      c.beginPath(); c.arc(px2, py2, 38, 0, 7); c.fill();
+      // LIT IS ANOTHER THING ENTIRELY: dark slate at rest, and lit a full white-violet disc a size
+      // bigger with its glyph in black — not a tint of the same disc
+      const R = 38 + k * 8;
+      if (k) {
+        const gr = c.createRadialGradient(px2, py2, 4, px2, py2, R);
+        gr.addColorStop(0, 'rgba(255,250,255,' + (0.55 + k * 0.45).toFixed(3) + ')');
+        gr.addColorStop(0.55, 'rgba(214,180,255,' + (0.45 + k * 0.5).toFixed(3) + ')');
+        gr.addColorStop(1, 'rgba(150,100,255,' + (0.4 + k * 0.5).toFixed(3) + ')');
+        c.fillStyle = gr; c.shadowColor = '#c9a6ff'; c.shadowBlur = 14 + k * 22;
+      } else c.fillStyle = 'rgba(22,32,46,0.95)';
+      c.beginPath(); c.arc(px2, py2, R, 0, 7); c.fill();
       c.shadowBlur = 0;
-      c.strokeStyle = k ? 'rgba(214,188,255,' + (0.5 + k * 0.5).toFixed(3) + ')' : 'rgba(120,200,240,0.5)';
-      c.lineWidth = 1.6 + k * 1.8;
-      c.beginPath(); c.arc(px2, py2, 38 + own * 5, 0, 7); c.stroke();
-      if (typeof drawGlyphText === 'function') drawGlyphText(c, 'krum'[i], px2, py2, 20, k > 0.5 ? '#0a1420' : '#8aa2b5');
+      c.strokeStyle = k ? 'rgba(255,255,255,' + (0.6 + k * 0.4).toFixed(3) + ')' : 'rgba(120,200,240,0.45)';
+      c.lineWidth = 1.6 + k * 2.6;
+      c.beginPath(); c.arc(px2, py2, R + own * 5, 0, 7); c.stroke();
+      if (typeof drawGlyphText === 'function') drawGlyphText(c, 'krum'[i], px2, py2, 20 + k * 6, k > 0.5 ? '#0a1420' : '#8aa2b5');
+      if (lit) TRI.memLitDraw = { i, R, at: TRI.memShow };     // what was drawn lit, for tests/phone-text.cjs
       ftxt(keys[i], px2, py2 + 54, 12, '#7d93a8');
     }
     // HOW MANY PRESSES IS THIS? One pip per note in the sequence, filled as she

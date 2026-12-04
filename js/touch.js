@@ -86,6 +86,41 @@ function tcSetup() {
   tc.addEventListener('touchcancel', tCancel, { passive: false });
   tGestureSetup();
 }
+// ---------------------------------------------------------------------------
+// THE ROTATE SCREEN OWNS THE GLASS, AND THE GAME WAITS BEHIND IT (playtest,
+// 2026-12-03, on a phone held upright: one tap on "Rotate your phone" switched
+// Music: Off on the title underneath, and turned upright mid-fight the machines
+// kept walking at her). Upright, a touch reaches nothing but the browser's own
+// fullscreen and orientation request; and the world stands still — no step of
+// the simulation, a playing film paused where it is — until she turns the phone
+// back, when everything carries on from the same frame. (A pad needs no
+// rotation: with one connected there is no rotate screen, so nothing waits.)
+// ---------------------------------------------------------------------------
+function tUpright() {
+  if (!TOUCH.enabled || !tc) return false;
+  if (typeof PAD !== 'undefined' && PAD.on) return false;
+  const vv = window.visualViewport;
+  const w = Math.round(vv ? vv.width : innerWidth), h = Math.round(vv ? vv.height : innerHeight);
+  if (w !== TOUCH.rawW || h !== TOUCH.rawH) tcResize();
+  return (TOUCH.vh || h) > (TOUCH.vw || w);
+}
+// called once a frame by mainLoop: true while the game must not step
+function tUprightStep() {
+  const up = tUpright();
+  if (up && !TOUCH.upHold) {
+    TOUCH.upHold = { vids: [] };
+    tCancelAll();
+    if (typeof releaseInput === 'function') { try { releaseInput(); } catch (e) {} }
+    const ct = typeof G !== 'undefined' && G && G.cut;
+    for (const v of ct ? [ct.v, ct.prevV] : []) {
+      if (v && !v.paused) { try { v.pause(); TOUCH.upHold.vids.push(v); } catch (e) {} }
+    }
+  } else if (!up && TOUCH.upHold) {
+    const was = TOUCH.upHold; TOUCH.upHold = null;
+    for (const v of was.vids) { try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+  }
+  return up;
+}
 function tcResize() {
   // no touch layer (desktop): nothing to lay out — without this guard a
   // CONNECTED GAMEPAD crashed every frame on non-touch devices
@@ -120,7 +155,11 @@ function tcResize() {
   // a connected pad means nothing needs finger room: drop the gutters entirely
   // and let the frame take the whole viewport
   const padOn = (typeof PAD !== 'undefined') && PAD.on;
-  TOUCH.gut = padOn ? 0 : Math.max(96, Math.min(190, W * 0.15));
+  // ...and wide enough for BOTH columns of the action cluster, so not one
+  // default button sits over the picture (playtest, 2026-12-03, 844x390: the
+  // guard and the dash were drawn across a saw pit in B2). tGutNeed is the
+  // same geometry tLayout lays the buttons out with.
+  TOUCH.gut = padOn ? 0 : Math.max(96, Math.min(190, W * 0.15), tGutNeed(tUnit(H)));
   // the game frame always fits fully inside the visible area, no scrolling
   const availW = Math.max(300, W - TOUCH.gut * 2 - (padOn ? 0 : 8));
   const cw = Math.min(availW, H * 16 / 9), ch = cw * 9 / 16;
@@ -212,6 +251,31 @@ function wheelPick(L, x, y) {
   }
   return bd < 0.42 ? best : null;
 }
+// THE ACTION CLUSTER, AS GEOMETRY. Two columns in the right gutter: the outer
+// one (jump, attack, heal, wheel) and the inner one (dash, interact, guard) set
+// between its rows. Each seat is [height above the foot, radius], in units of
+// tUnit. The inner column stands as close to the outer as it can without two
+// circles meeting (TOUCH_GAP apart); the gutter is then made wide enough to
+// hold both, which is what keeps every default button off the picture.
+const TOUCH_OUT = { VJUMP: [60, 44], VATK: [148, 33], VHEAL: [230, 27], VWHEEL: [306, 27] };
+const TOUCH_IN = { VDASH: [100, 30], VINT: [196, 26], VGUARD: [268, 26] };
+const TOUCH_GAP = 6, TOUCH_EDGE = 6;
+function tUnit(H) { return clamp(H / 460, 0.6, 1); }
+// how far the inner column stands in from the outer one
+function tColDx(u) {
+  let dx = 0;
+  for (const k in TOUCH_IN) for (const q in TOUCH_OUT) {
+    const a = TOUCH_IN[k], b = TOUCH_OUT[q];
+    const reach = (a[1] + b[1]) * u + TOUCH_GAP, dy = Math.abs(a[0] - b[0]) * u;
+    if (reach > dy) dx = Math.max(dx, Math.sqrt(reach * reach - dy * dy));
+  }
+  return dx;
+}
+// the gutter that holds both columns with an edge either side
+function tGutNeed(u) {
+  let rIn = 0; for (const k in TOUCH_IN) rIn = Math.max(rIn, TOUCH_IN[k][1]);
+  return Math.ceil(TOUCH_EDGE * 2 + (rIn + TOUCH_OUT.VJUMP[1]) * u + tColDx(u));
+}
 function tLayout() {
   const W = TOUCH.vw || innerWidth, H = TOUCH.vh || innerHeight;
   const rb = cv.getBoundingClientRect();
@@ -221,24 +285,30 @@ function tLayout() {
     top: rb.top - TOUCH.oy, bottom: rb.bottom - TOUCH.oy,
     width: rb.width, height: rb.height,
   };
-  const rgx = (r.right + W) / 2, lgx = Math.max(28, r.left / 2);
   // compress spacing on short screens so buttons can never overlap
-  const u = clamp(H / 460, 0.6, 1);
-  const half = TOUCH.gut / 4 + 2;
+  const u = tUnit(H);
+  // the two columns as one block, centred in the right gutter (tGutNeed made
+  // the gutter at least as wide as the block plus an edge either side)
+  let rIn = 0; for (const k in TOUCH_IN) rIn = Math.max(rIn, TOUCH_IN[k][1]);
+  const dxCol = tColDx(u), blockW = (rIn + TOUCH_OUT.VJUMP[1]) * u + dxCol;
+  const gutR = W - r.right;
+  const rgx = r.right + Math.max(TOUCH_EDGE, (gutR - blockW) / 2) + rIn * u + dxCol;
+  const igx = rgx - dxCol, lgx = Math.max(28, r.left / 2);
+  const oy = code => H - TOUCH_OUT[code][0] * u, iy = code => H - TOUCH_IN[code][0] * u;
   const L0 = {
-    r, W, H, rgx, lgx, u,
+    r, W, H, rgx, igx, lgx, u,
     btns: [
-      { code: 'VJUMP', x: rgx, y: H - 60 * u, r: Math.min(44 * u, TOUCH.gut / 2 - 8), icon: '⤒',
+      { code: 'VJUMP', x: rgx, y: oy('VJUMP'), r: TOUCH_OUT.VJUMP[1] * u, icon: '⤒',
         show: () => tAllow('JUMP') },
-      { code: 'VATK', x: rgx, y: H - 148 * u, r: 33 * u, sym: 'claw',
+      { code: 'VATK', x: rgx, y: oy('VATK'), r: TOUCH_OUT.VATK[1] * u, sym: 'claw',
         tint: { fill: 'rgba(255,150,150,0.95)', ring: 'rgba(255,110,110,0.7)' }, show: () => tAllow('ATK') },
-      { code: 'VHEAL', x: rgx, y: H - 230 * u, r: 27 * u, icon: '✚', show: () => tAllow('HEAL') && (typeof healUnlocked !== 'function' || healUnlocked()) },
+      { code: 'VHEAL', x: rgx, y: oy('VHEAL'), r: TOUCH_OUT.VHEAL[1] * u, icon: '✚', show: () => tAllow('HEAL') && (typeof healUnlocked !== 'function' || healUnlocked()) },
       // THE POWER WHEEL. Everything situational used to be its own button, and
       // they were added one per power as the game grew: six of them stacked up
       // the right edge, the topmost sitting in the upper fifth of a phone
       // screen where a resting thumb cannot reach, each shrunk to twenty pixels
       // to make room, and the last two overlapping. They live in one ring now.
-      { code: 'VWHEEL', x: rgx, y: H - 306 * u, r: 27 * u, icon: '✦',
+      { code: 'VWHEEL', x: rgx, y: oy('VWHEEL'), r: TOUCH_OUT.VWHEEL[1] * u, icon: '✦',
         show: () => tAllow('WHEEL') && wheelItems().length > 0 },
       // THE DASH IS A BUTTON, NOT A WHEEL SEAT. It sat only in the wheel, and
       // the owner earned it and reported it "did not show in the controllers"
@@ -246,18 +316,18 @@ function tLayout() {
       // when the seat exists. It appears the moment the power does, inner
       // diagonal by the jump where the resting thumb already is. (The wheel
       // seat stays; a wheel throw is still a valid way to fire it.)
-      { code: 'VDASH', x: rgx - 88 * u, y: H - 100 * u, r: 30 * u, icon: '≫',
+      { code: 'VDASH', x: igx, y: iy('VDASH'), r: TOUCH_IN.VDASH[1] * u, icon: '≫',
         show: () => tAllow('DASH') && !!(G.save && G.save.abil && G.save.abil.dash) },
       // INTERACT lives in the ACTION cluster now. Its old berth (left column,
       // H*0.28) sat exactly between the crest and skill corner buttons, and
       // the owner caught it rendering on top of the skills button. Inner
       // column, between the attack and heal rows, clear of everything.
-      { code: 'VINT', x: rgx - 84 * u, y: H - 196 * u, r: 26 * u, icon: 'E',
+      { code: 'VINT', x: igx, y: iy('VINT'), r: TOUCH_IN.VINT[1] * u, icon: 'E',
         show: () => (!!G.near || (typeof wrAsk === 'function' && wrAsk())) && tAllow('INT') },   // (UNPLUG, in the Cradle: js/wakeroom.js)
       // GUARD (owner sheet, 2026-09-15). Inner column, between heal and the
       // wheel — the only clear diagonal left, measured against every other
       // seat here so it cannot land inside another circle's reach.
-      { code: 'VGUARD', x: rgx - 86 * u, y: H - 268 * u, r: 26 * u, sym: 'shield',
+      { code: 'VGUARD', x: igx, y: iy('VGUARD'), r: TOUCH_IN.VGUARD[1] * u, sym: 'shield',
         tint: { fill: 'rgba(150,210,255,0.95)', ring: 'rgba(120,190,255,0.7)' },
         show: () => tAllow('GUARD') && (typeof guardUnlocked !== 'function' || guardUnlocked()) },
     ],
@@ -486,6 +556,8 @@ function tStart(e) {
       if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
     } catch (err) {}
   }
+  // upright, the rotate screen is all there is: nothing under it is touched
+  if (tUpright()) return;
   const L = tLayout(), kind = tStateKind();
   for (const t of e.changedTouches) {
     const x = t.clientX - TOUCH.ox, y = t.clientY - TOUCH.oy;
@@ -512,7 +584,17 @@ function tStart(e) {
           if (d < b.r + 9 && d < best) { best = d; hit = b; }
         }
       }
-      if (!hit) for (const b of L.btns) if (b.show() && Math.hypot(x - b.x, y - b.y) < b.r + 9) { hit = b; break; }
+      // ...and the same for the action cluster: its two columns stand close
+      // enough that a thumb's slack round one button can reach the next, so
+      // the button whose centre is nearer the thumb is the one it meant
+      if (!hit) {
+        let best = 1e9;
+        for (const b of L.btns) {
+          if (!b.show()) continue;
+          const d = Math.hypot(x - b.x, y - b.y);
+          if (d < b.r + 9 && d - b.r < best) { best = d - b.r; hit = b; }
+        }
+      }
       if (hit && hit.code === 'VWHEEL') {
         TOUCH.wheel = { id: t.identifier, sel: null, moved: false, open: false };
         tBuzz(10);
@@ -557,6 +639,11 @@ function tStart(e) {
         if (offerTap(gx, gy)) { tBuzz(12); continue; }
       }
     } else if (kind === 'map') {
+      // THE MAP BUTTON THAT OPENED IT CLOSES IT (playtest, 2026-12-03: only the
+      // ✕ inside the chart did). It stays drawn in its own place in the gutter
+      // while the map is open, and a tap on it is MAP, which toggles.
+      const mb = L.corners.find(b => b.code === 'VMAP');
+      if (mb && Math.hypot(x - mb.x, y - mb.y) < mb.r + 9) { tPress('VMAP'); continue; }
       // the chart is driven directly: tap a control, drag the paper, pinch to
       // zoom. Nothing here presses a game button, so a stray tap can never
       // close the map by accident.
@@ -571,7 +658,7 @@ function tStart(e) {
         TOUCH.mapPinch = Math.hypot(a.x - b.x, a.y - b.y) || 1;
       }
     } else if (kind === 'menu') {
-      if (Math.hypot(x - L.lgx, y - 28) < 28) { tPress('VBACK'); continue; }
+      if (tBackShown() && Math.hypot(x - L.lgx, y - 28) < 28) { tPress('VBACK'); continue; }
       if (x >= L.r.left && x <= L.r.right && y >= L.r.top && y <= L.r.bottom) {
         tapMenu((x - L.r.left) * 960 / L.r.width, (y - L.r.top) * 540 / L.r.height);
       }
@@ -824,6 +911,19 @@ function drawWheel(L) {
   tcx.fillText('✕', g.cx, g.cy);
   tcx.restore();
 }
+// where the live stick is drawn: centred in the left gutter, at the thumb's
+// height clear of the corner buttons, scaled so base and knob at full push
+// (56 + 27 px from the centre) fit inside the gutter
+function tJoyDraw(L) {
+  const j = TOUCH.joy, gw = Math.max(0, L.r.left);
+  const k = Math.max(0.35, Math.min(1, (gw / 2 - 4) / 83)), reach = 83 * k;
+  let top = 0;
+  for (const b of L.corners) if (b.show()) top = Math.max(top, b.y + b.r);
+  const lo = top + 6 + reach, hi = L.H - 4 - reach;
+  const x = gw / 2, y = lo > hi ? hi : clamp(j ? j.oy : hi, lo, hi);
+  const dx = j ? j.dx : 0, dy = j ? j.dy : 0;
+  return { x, y, R: 50 * k, kx: x + dx * k, ky: y + dy * k, kr: 27 * k, k };
+}
 function drawTouchUI() {
   if (!TOUCH.enabled || !tcx) return;
   if (typeof PAD !== 'undefined' && PAD.on) { tcx.clearRect(0, 0, TOUCH.vw || innerWidth, TOUCH.vh || innerHeight); return; }
@@ -892,13 +992,19 @@ function drawTouchUI() {
     }
     if (TOUCH.wheel) drawWheel(L);
     // floating stick, alive under the thumb
+    // ...DRAWN IN THE GUTTER, NEVER OVER THE PICTURE (playtest, 2026-12-03:
+    // the stick that rose under a thumb landing on the picture hid what was
+    // there). The thumb still steers from wherever it landed; what is drawn is
+    // the stick's state, in the left gutter at the thumb's height, scaled so
+    // the knob at full push stays inside the gutter.
     if (TOUCH.joy) {
-      tCircle(TOUCH.joy.ox, TOUCH.joy.oy, 50, false, null);
+      const S = tJoyDraw(L);
+      tCircle(S.x, S.y, S.R, false, null);
       tcx.save(); tcx.globalAlpha = 0.35;
-      tcx.beginPath(); tcx.arc(TOUCH.joy.ox, TOUCH.joy.oy, 56, 0, 7);
+      tcx.beginPath(); tcx.arc(S.x, S.y, S.R * 56 / 50, 0, 7);
       tcx.strokeStyle = 'rgba(120,220,255,0.8)'; tcx.lineWidth = 1.5; tcx.stroke();
       tcx.restore();
-      tCircle(TOUCH.joy.ox + TOUCH.joy.dx, TOUCH.joy.oy + TOUCH.joy.dy, 27, true, null);
+      tCircle(S.kx, S.ky, S.kr, true, null);
     } else {
       tcx.globalAlpha = 0.5;
       tCircle(L.lgx, H - 110, Math.min(42, TOUCH.gut / 2 - 10), false, '✥');
@@ -955,9 +1061,27 @@ function drawTouchUI() {
       }
       tCircle(b.x, b.y, b.r, !!keys[b.code], b.icon, null, b.sym, b.tint);
     }
+  } else if (kind === 'map') {
+    // the button that opened the map, lit: tapping it again closes it
+    const mb = L.corners.find(b => b.code === 'VMAP');
+    if (mb) {
+      tCircle(mb.x, mb.y, mb.r, true, mb.icon, 12);
+      tcx.save();
+      tcx.font = '700 10px "Segoe UI", sans-serif';
+      tcx.textAlign = 'center'; tcx.textBaseline = 'middle';
+      tcx.fillStyle = '#eaffff';
+      tcx.fillText(t('map_btn'), mb.x, mb.y + mb.r + 9);
+      tcx.restore();
+    }
   } else if (kind === 'menu') {
-    tCircle(L.lgx, 28, 18, false, '✕', 14);
+    if (tBackShown()) tCircle(L.lgx, 28, 18, false, '✕', 14);
   }
+}
+// EVERY ✕ CLOSES SOMETHING (ledger). The title screen is the floor of the
+// menus: there is nothing behind it to go back to, so it shows no ✕ at all
+// rather than one that does nothing (playtest, 2026-12-03).
+function tBackShown() {
+  return !(typeof G !== 'undefined' && G && G.state === 'MENU');
 }
 
 // ---------------------------------------------------------------------------
@@ -994,7 +1118,7 @@ const TGEST = { on: null, drag: null, charge: false };
 const TGEST_HOLD_MS = 420, TGEST_SWIPE_PX = 34;
 function gestureAllowed() {
   return !!(TOUCH.enabled && typeof G !== 'undefined' && G.state === 'PLAY'
-    && !inputSuspended && !TOUCH.wheel && !G.dialog && !G.cut && !G.wake
+    && !inputSuspended && !TOUCH.upHold && !tUpright() && !TOUCH.wheel && !G.dialog && !G.cut && !G.wake
     && !(G.save && G.save.gestOff));
 }
 // Is this landing point the gesture layer's business? Inside the picture, right

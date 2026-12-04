@@ -34,7 +34,7 @@
 //      openings (recover, the rest after a move, the break, the null crash);
 //   4. the swipe is a LUNGE: it swings from 215 px and carries him 75 px
 //      into the blow, and the claw arc drawn is the box that hits;
-//   5. 449 HP on Normal (BSTAT 220 -> 300);
+//   5. 612 HP on Normal (see NF_DUEL.hp: it is what the boss ladder has always measured);
 //   6. greed is answered: three turned blows and he BITES — a 950 px/s lunge
 //      along the floor (jump it), then a 260 ms stop you may punish once;
 //   7. no place is safe: the turning RAKE for her behind him, the REAR-UP for
@@ -60,7 +60,12 @@
 // standing pose in the middle of a strike.
 // ===========================================================================
 const NF_DUEL = Object.freeze({
-  hp: 300,                       // BSTAT base (x FOE_HP 1.15 x ZONE_ATK 1.3 = 449 on Normal); was 220
+  // 612 on Normal (x FOE_HP 1.15 x ZONE_ATK 1.3). It read "300 ... = 449 on Normal" here while he had
+  // 612: BSTAT.glitch had been raised 220 -> 300 four days before this file, and the scale below still
+  // divided by 220, so the raise was paid twice. The ladder was measured at 612 from the start; at 449
+  // the button-masher kills him in 12.9 s (measured 2026-12-03, two seeds) — "never easy" breaks — and at
+  // 612 it dies having taken half. So 612 is the number, said here once: tests/boss-handoff.cjs E
+  hp: 409.1,
   dazeAt: 7,                     // was 5 (the rhino: 6)
   daze: [1.2, 0.9, 0.7],         // by phase (three = fury); was 1.7 / 1.25
   midStag: 0.6, furyStag: 0.5,   // the phase breaks; were 1.5 and 1.2, and they rewrote `t`
@@ -511,7 +516,10 @@ function nfDuelUpdate(U, b, dt) {
   const N = NF_DUEL;
   if (!b._nfInit) {
     b._nfInit = true;
-    const k = N.hp / 220;                      // BSTAT.glitch.hp, which the NOSTOS boar still uses
+    // scaled from what the Boss was BUILT with (BSTAT.glitch.hp), never from a number written here
+    // (it divided by 220, BSTAT's old value: NF_DUEL.hp above)
+    const base = (typeof BSTAT !== 'undefined' && BSTAT.glitch && BSTAT.glitch.hp) || 220;
+    const k = N.hp / base;
     b.hp = Math.round(b.hp * k); b.hpMax = Math.round(b.hpMax * k);
     b.dazeAt = N.dazeAt; b.dazeWhole = true;
     b.spitCD = 3; b.rakeCD = 0; b.rearCD = 0;

@@ -92,6 +92,10 @@ function manifest() {
     // Ratchet's jobs: one is fetched per visit to his den, ~200 KB, and his plates (which have low copies) stand in
     // while it lands; five low copies would put the front-loaded tier over its budget (tests/lowres.cjs)
     if (/^ratchetJob_/.test(key)) { skipped++; continue; }
+    // GLACIERE'S STRIPS (js/glaciere.js, tools/glaciere-cut.py): nineteen 3 MB-wide moves, fetched as her fight is
+    // entered and from the room before it; until her own strip is here she draws her idle strip, then her plate's
+    // standing figure (never another body, never in the air). Nineteen small copies would spend the tier's 2 MB
+    if (/^glcStrip_/.test(key)) { skipped++; continue; }
     // (the bosses' effect strips, js/bossvfx.js: light added over the scene, fetched when a fight
     // begins. A quarter-size stand-in of a flash buys nothing, and two of them were what pushed the
     // tier over its 2 MB on 2026-11-25)

@@ -599,6 +599,10 @@ const JUMP_CUT = 280;      // a released button still leaves a usable hop
 // terrain". What it can walk up, it can walk down. Two tiles is still a drop.)
 const STEP_DOWN = 34;
 const PLAYER_STEP_UP = 24;
+// her i-frame blink: the dimmed frames' alpha (js/game.js, the world pass). Never so low she is lost in what she stands in front of
+const PLAYER_BLINK_A = 0.7;
+// a guardian's wake hands her the fight with this many seconds before its body strikes (Boss.update)
+const BOSS_HAND_GRACE = 0.6;
 const ENEMY_STEP_UP = TILE + 2;
 // The obstruction's top in this column, if the body can climb onto it: returns
 // the new feet Y, or null. Solid tiles only — never '=' — and it must be able
@@ -801,6 +805,12 @@ function shotSweep(x0, y0, x1, y1) {
     px = x; py = y;
   }
   return null;
+}
+// HOW FAR FROM THE TEETH A RESET SETS HER DOWN, in tiles each way (js/game.js hazardRescue)
+const HAZARD_CLEAR = 2;
+function hazardNear(tx, ty, r) {
+  for (let y = ty - 1; y <= ty + 1; y++) for (let x = tx - r; x <= tx + r; x++) { const c2 = tileAt(x, y); if (c2 === '^' || c2 === 'v') return true; }
+  return false;
 }
 function onSpike(e) {
   const x0 = Math.floor((e.x + 5) / TILE), x1 = Math.floor((e.x + e.w - 5) / TILE);
@@ -2134,6 +2144,14 @@ const HERO_EYE = {
 // Every row was checked on tools/moodshot.cjs, and two were rewritten because
 // of it: `sad` first differed from `calm` only in brightness (a droop the eye
 // cannot see is not a droop) and `curious` was a second `excited`.
+// THE SLUMP IS A REST'S POSE: one core left, on her feet, standing still with no direction held,
+// and nothing near her or hunting her (tests/slump.cjs)
+function heroSlumps(p) {
+  if (!p || p.cores > 1 || !p.on || Math.abs(p.vx || 0) > 2) return false;
+  if (typeof IN_D === 'function' && typeof G !== 'undefined' && G.state === 'PLAY' && (IN_D('LEFT') || IN_D('RIGHT'))) return false;
+  if (typeof pgThreat === 'function' && pgThreat()) return false;
+  return true;
+}
 const HERO_MOOD = {
   //            squash tilt    glow  ar    pulse  asym
   calm:       { sq: 1.00, tl:  0.00, gl: 1.00, ar: 1.00, pu: 0.00, as: 1.00 },
@@ -2178,7 +2196,7 @@ class Player {
     this.dashT = 0; this.dashCD = 0; this.iT = 0; this.atkCD = 0; this.guardT = 0;
     this.swing = null; this.healT = 0; this.castCD = 0;
     this.dead = false; this.wallSlide = 0; this.trail = [];
-    this.lastSafe = { x, y }; this.anim = 0; this.landT = 0;
+    this.lastSafe = { x, y, room: typeof G !== 'undefined' ? G.roomId : null }; this.anim = 0; this.landT = 0;
     this.lean = 0; this.flipT = 0; this.jetT = 0; this.skidT = 0;
     this.combo = 0; this.comboT = 0; this.dashVX = 0; this.dashVY = 0; this.rechargeT = 0;
     this.chargeT = 0; this.chargeTick = 0; this.healTick = 0;
@@ -2450,7 +2468,15 @@ class Player {
     // a loading screen with a picture on it.
     const held = !!G.bossEntry || !!G.wake || !!G.gateWalk || !!(G.meet && !G.meet.interactive) || !!G.ghHold;
     // MOTHER'S SONG mirrors your inputs for its few seconds — fight it
-    const dirRaw = held ? 0 : (inD('RIGHT') ? 1 : 0) - (inD('LEFT') ? 1 : 0);
+    let dirRaw = held ? 0 : (inD('RIGHT') ? 1 : 0) - (inD('LEFT') ? 1 : 0);
+    // THE STICK THAT CARRIED HER INTO THE TEETH IS LET GO OF FIRST (js/game.js
+    // hazardRescue): set down after a reset, the direction she was holding does not
+    // walk her straight back in. She moves that way again once she has let it go.
+    // (read off the device itself: through the stun of the reset `inD` reads nothing held)
+    if (this.hzLatch) {
+      const real = (IN_D('RIGHT') ? 1 : 0) - (IN_D('LEFT') ? 1 : 0);
+      if (real !== this.hzLatch) this.hzLatch = 0; else if (dirRaw === this.hzLatch) dirRaw = 0;
+    }
     const dir = (G.revT || 0) > 0 ? -dirRaw : dirRaw;
     const healing = this.healT > 0;
 
@@ -3031,13 +3057,26 @@ class Player {
         rnd(-40, 40), rnd(-70, -20), 0.3, chance(0.5) ? '#9fe8ff' : '#ffffff', 2, 90, true);
       this.groundedOn = true;
     } else if (onSpike(this)) {
-      if (!(typeof G !== 'undefined' && G.rescue)) this.hurt(1, this.x - this.vx);
+      if (!(typeof G !== 'undefined' && G.rescue)) this.hurt(1, this.x - this.vx, 'hazard.teeth');
       if (!this.dead) hazardRescue(this);
     } else if (this.on && this.vy === 0) {
-      // remember a safe spot (solid, non-hazard footing)
-      const bx = Math.floor((this.x + this.w / 2) / TILE), by = Math.floor((this.y + this.h + 4) / TILE);
-      if (solidAt(bx, by) && tileAt(bx, by - 1) !== '^' && tileAt(bx - 1, by) !== '^' && tileAt(bx + 1, by) !== '^')
-        this.lastSafe = { x: this.x, y: this.y };
+      // remember a safe spot (solid, non-hazard footing) — and one she is not set
+      // straight back down at the lip of the pit from (playtest, 2026-12-03, B2 and E2:
+      // "holding right drops her into a saw pit, fade to black, reset to the same spot,
+      // again and again, a core each time"): no teeth within HAZARD_CLEAR tiles of her
+      // feet. (The feet are read a row deeper too: on the rolling ground she stands up to a
+      // tile over the tile that holds the mound up, and a +4 probe found air there —
+      // B2's whole floor never counted, so the reset went back to the ledge: the row
+      // under her feet or the one below it.)
+      const bx = Math.floor((this.x + this.w / 2) / TILE), fy = Math.floor((this.y + this.h + 2) / TILE);
+      const by = (solidAt(bx, fy) || tileAt(bx, fy) === '=') ? fy : fy + 1;
+      if ((solidAt(bx, by) || tileAt(bx, by) === '=') && !hazardNear(bx, by, HAZARD_CLEAR))
+        this.lastSafe = { x: this.x, y: this.y, room: G.roomId };
+      // ...and the old, looser footing (no teeth in the tile beside her feet), kept as the fallback
+      // for a room whose only ground is close to its teeth: never a reset to another room's spot
+      const by4 = Math.floor((this.y + this.h + 4) / TILE);
+      if (solidAt(bx, by4) && tileAt(bx, by4 - 1) !== '^' && tileAt(bx - 1, by4) !== '^' && tileAt(bx + 1, by4) !== '^')
+        this.lastSafeNear = { x: this.x, y: this.y, room: G.roomId };
     }
     // swing hits
     if (this.swing && this.swing.t > 0) {
@@ -3944,7 +3983,12 @@ class Player {
     if (this.landT > 0 && Math.abs(this.vx) <= 34) return 'land';
     // one core left and standing still: the carriage sags. Moving cancels it —
     // a limp that survives a sprint reads as a bug, not as damage.
-    if (this.cores <= 1 && Math.abs(this.vx) < 20) return 'slump';
+    // ...AND ONLY AT REST (playtest, 2026-12-03: "at low health the hero stays in a
+    // crouched pose for long stretches, even walking and standing"). It took any speed
+    // under 20 px/s — the first and last frames of every walk, a stand-off with a
+    // machine — and held her on all fours for them. Now it is a rest's pose: she stands
+    // still with no direction held, and no machine is near her or after her.
+    if (heroSlumps(this)) return 'slump';
     if (Math.abs(this.vx) > 12) {
       // THE RUN PAIR, RE-FIRED AND UNPARKED (2026-08-20). The last firing
       // failed three ways — long legs, a facing that read backward, and a
@@ -4790,7 +4834,7 @@ class Player {
     // ONE CORE LEFT: she is hurt and it shows between fights — shoulders
     // dropped, carriage low, the run unaffected (a limp that slows the PLAYER
     // is punishing the state twice; this is body language, not a debuff).
-    const lowK = (this.cores <= 1 && this.on && !run && this.dashT <= 0
+    const lowK = (heroSlumps(this) && !run && this.dashT <= 0
                   && !this.swingVis && this.healT <= 0) ? 1 : 0;
     // AIRBORNE — the find that put this block under a harness: mid-air she
     // measured 0.92 IoU against standing still. A standing picture on a
@@ -6434,7 +6478,7 @@ class Proj {
       }
     } else if (!player.dead && this.touches(player)) {
       this.dead = true;
-      player.hurt(DF().edmg, this.x);
+      player.hurt(DF().edmg, this.x, this.src);
       if (this.vfxEnd && typeof bossVfx === 'function' && !G.artProbe) bossVfx(this.vfxEnd, this.x, this.y, { h: this.r * 12 });
       if (this.frost) {                          // Archivist beam: frozen joints
         player.slowT = Math.max(player.slowT, 2);
@@ -6670,7 +6714,7 @@ class SawRig {
     if (!player.dead && player.iT <= 0
         && Math.abs(player.x + player.w / 2 - this.x) < this.r + player.w * 0.4
         && Math.abs(player.y + player.h / 2 - this.y) < this.r + player.h * 0.4) {
-      player.hurt(DF().edmg, this.x);
+      player.hurt(DF().edmg, this.x, 'saw.blade');
       burst(this.x, this.y, 10, '#ff8a4a', 240, 0.5, 700, 3, true);
     }
   }
@@ -7714,7 +7758,9 @@ function turretShot(e, cx, cy, px, py) {
   // inherits it rather than restating it
   const aimX = leadX(px, e.iq * 0.42);
   const d = Math.hypot(aimX - cx, py - cy) || 1;
-  G.projs.push(new Proj(cx, cy - 6, (aimX - cx) / d * 340, (py - cy) / d * 340, false, 1, 6, '#ff5c6c'));
+  const shot = new Proj(cx, cy - 6, (aimX - cx) / d * 340, (py - cy) / d * 340, false, 1, 6, '#ff5c6c');
+  shot.src = 'turret.shot';          // what hit her has a name (js/dmglog.js; tests/fair-hits.cjs)
+  G.projs.push(shot);
   sfx('shoot');
   // the lead the bolt was given, handed back: the Archives' REDACT lays its bar
   // on the ground the shot is going to, and it has to be the SAME number or the
@@ -8247,7 +8293,25 @@ function emberTell(x, y, rate, dt) {
 //   noticeY  px: and its taller middle
 // (coil is TELL_SWIPE's 0.5 s, written out: that constant is declared further
 // down this file and a top-level const cannot read it before its line runs)
-const GUARD = { size: 3.0, lungeK: 2.0, coil: 0.5, winded: 0.2, notice: 210, noticeY: 90 };
+const GUARD = { size: 3.0, lungeK: 2.0, coil: 0.5, winded: 0.2, notice: 210, noticeY: 90, perchX: 150, perchHold: 70 };
+// IT DOES NOT STAND UNDER HER (playtest, 2026-12-03: "the A1 shield guard can be cheesed from a
+// palm top — it can't reach, she heals there, pogoes it"). Its whole question is "can you wait
+// for the opening", and a perch over its head answered it for nothing: it stood under her, its
+// plate facing the way she was not, and took every blow from above. With her feet over its head
+// it walks off from under the perch to where she has to come down to fight it, and stands there
+// facing her — and nothing arms while it does. tests/guard-fair.cjs
+function guardPerch(e, dt, px, py, cx) {
+  if (e.kind !== 'guard' || !player || player.dead) return false;
+  const dx = px - cx, ad = Math.abs(dx);
+  if (!player.on || !(player.y + player.h < e.y + e.h * 0.35) || ad > GUARD.perchX + GUARD.perchHold) return false;
+  const want = Math.sign(dx) || e.dir || 1, away = -want;
+  e.lostT = 0;                                   // (she is right over its head: it does not lose her)
+  // it WALKS off — a machine, not a cat: it turns and goes, then turns back and stands (no backwards
+  // walk it has no picture for). Past perchX it holds there, plate to her, until she comes down.
+  if (ad < GUARD.perchX && groundAhead(e, away)) { e.dir = away; enemyGait(e, away * e.spd * 1.25, dt); }
+  else { e.dir = want; enemyGait(e, 0, dt); }
+  return true;
+}
 const EKIND = {
   crawler: { w: 28, h: 20, hp: 30, spd: 62 },
   // THE ARMOURED WALKER. These are its numbers at the size it was MEASURED at
@@ -8755,6 +8819,11 @@ class Enemy {
           if (this.lungeT <= 0) {
             this.windedT = Math.max(0.5, 0.75 - this.iq * 0.22)
               + (this.kind === 'guard' ? GUARD.winded : 0); this.vx = 0;
+            // A CAT THAT HAS RUN LIES THERE PANTING (js/cheetahhunt.js CAT_HUNT.spent): the
+            // winded window is the crawler's own, and after it the cat stays down, still and
+            // open, panting, until CAT_HUNT.spent has passed — long enough to walk to it and
+            // land two — before it gets up and backs off
+            if (typeof catHunter === 'function' && catHunter(this)) this.panT = Math.max(0, CAT_HUNT.spent - this.windedT);
             this.shear();
           }
         } else if (this.windedT > 0) {                      // the punish window
@@ -8822,7 +8891,8 @@ class Enemy {
           chase = 0;
           if (!hunting) {
             const aw = typeof foeAware === 'function' ? foeAware(this, dt, px, py, cx, 0) : 0;
-            if (aw) chase = foeChase(this, dt, px, cx, aw);
+            if (aw && guardPerch(this, dt, px, py, cx)) chase = 2;
+            else if (aw) chase = foeChase(this, dt, px, cx, aw);
             else enemyGait(this, this.dir * this.spd, dt);
           }
           const big = this.kind === 'guard';
@@ -8832,6 +8902,8 @@ class Enemy {
           // TURNS to face her first and lunges on the following pass, so the
           // turn itself becomes part of the warning.
           if (!player.dead && hunting !== 2 && chase !== 2
+              // (a cat coils only where she can see it do it: js/sight.js foeInFrame)
+              && (!cat || typeof foeInFrame !== 'function' || foeInFrame(this, CAT_HUNT.framePad))
               && Math.abs(px - cx) < (hunting ? (cat ? catReach(this) : wolfReach(this)) : big ? GUARD.notice : 160)
               && Math.abs(py - cy) < (big ? GUARD.noticeY : 70)
               && (this.atkCD -= attackDt) <= 0) {
@@ -9263,7 +9335,10 @@ class Enemy {
               this.burst = 0; this.t = 2.0 / DF().espd;
             }
           }
-        } else if (this.t <= 0 && !player.dead && seesHer && dist2(cx, cy, px, py) < 440 * 440) {
+        } else if (this.t <= 0 && !player.dead && seesHer && dist2(cx, cy, px, py) < 440 * 440
+            // ...and only from INSIDE THE PICTURE: a gun 300 px under the frame took her
+            // cores in the Foundry shaft with nothing on screen to read (js/sight.js foeInFrame)
+            && (typeof foeInFrame !== 'function' || foeInFrame(this, 8, true))) {
           // the train PAYS for declaring its count with a longer warning
           this.lockT = this.lock0 = this.hasMove('train') ? CONDUIT_TRAIN_LOCK : 0.55;
           sfx('ui');
@@ -9886,11 +9961,23 @@ class Enemy {
     // (a MEEK body has lost its sting and nothing else: the opening's first
     // machine, once she is down to two cores — js/game.js tutStep)
     // (a pack wolf going over her head to her other side is not a blow: js/wolfmind.js)
-    if (!player.dead && !this.meek && !((this.vaultT || 0) > 0) && aabb(this, player) && (!sageContact||sageDuelContact(this))) {
+    // (a CAT hurts with its bite and nothing else: lying spent, backing off on guard or
+    // skidding past her, its body is a body. Touch counted in every state, so a cat that
+    // ran on through her or lay spent against her could take a core outside any warning —
+    // playtest 2026-12-03, "chains hits"; js/cheetahhunt.js, tests/cat-fair.cjs)
+    // (...and the leaping cat the same: its leap and its landing are its blows — hopper.landing —
+    // its body pacing on guard between them is not)
+    const catBody = (typeof catHunter === 'function' && catHunter(this) && !((this.lungeT || 0) > 0))
+      || (this.kind === 'hopper' && typeof isCheetah === 'function' && isCheetah(this) && this.on !== false);
+    if (!player.dead && !this.meek && !catBody && !((this.vaultT || 0) > 0) && aabb(this, player) && (!sageContact||sageDuelContact(this))) {
       const cores0 = player.cores;
-      player.hurt(DF().edmg,cx,sageContact?'sage.lunge':undefined,this);
+      // (every touch is named — a hit the damage log called "unknown" is one nobody could find)
+      player.hurt(DF().edmg,cx,sageContact?'sage.lunge':(typeof catHunter === 'function' && catHunter(this) ? 'cat.bite' : this.kind + '.body'),this);
       // a wolf's bite that LANDED is held and worried (js/wolfhunt.js)
       if (player.cores < cores0 && typeof wolfBit === 'function') wolfBit(this);
+      // ...and a cat's that landed ENDS its run where it bit: it lies there spent, and
+      // it cannot bite again until it has backed off and come round (js/cheetahhunt.js)
+      if (player.cores < cores0 && typeof catBit === 'function') catBit(this);
     }
   }
   // VOLATILE: it takes the room with it. Telegraphed by its own colour on the
@@ -11751,7 +11838,7 @@ function enemyAtlasPose(e) {
     case 'guard':
       if ((e.coilT || 0) > 0 || (e.crouchT || 0) > 0) return 'coil';
       if ((e.lungeT || 0) > 0) return 'lunge';
-      if ((e.windedT || 0) > 0) return 'winded';
+      if ((e.windedT || 0) > 0 || (e.panT || 0) > 0) return 'winded';
       return null;
     case 'flier':
       if ((e.holdT || 0) > 0 || (e.packetT || 0) > 0) return 'coil';
@@ -13067,26 +13154,6 @@ function bossRest(b, k) {
   const base = b.phase === 2 ? rnd(0.45, 0.62) : rnd(0.74, 0.98);
   return base * (k || 1);
 }
-// ---------------------------------------------------------------------------
-// GLACIERE IN THE AIR. She flies — she does not glide on a lerp. A lerp
-// toward a target reaches its top speed on the first frame and eases forever,
-// so she read as a cursor being dragged: no launch, no brake, no weight. This
-// is arrive steering: the velocity she WANTS points at the target and shrinks
-// as she gets there, and the velocity she HAS may only change by `acc` per
-// second — so she accelerates out, cruises, and brakes in. The bank and the
-// lean follow from a velocity that is now real (the weight pass in update(),
-// and the roll in js/glaciere.js), and everything is dt-scaled.
-const GLC_CRUISE = 420, GLC_ACCEL = 1500;
-function glcFly(b, tx, ty, vmax, acc, dt, gain) {
-  const g = gain || 3.2;
-  let wx = (tx - b.cx()) * g, wy = (ty - b.y) * g;
-  const wm = Math.hypot(wx, wy);
-  if (wm > vmax) { wx *= vmax / wm; wy *= vmax / wm; }
-  let ax = wx - (b.vx || 0), ay = wy - (b.vy || 0);
-  const am = Math.hypot(ax, ay), cap = acc * dt;
-  if (am > cap) { ax *= cap / am; ay *= cap / am; }
-  b.vx = (b.vx || 0) + ax; b.vy = (b.vy || 0) + ay;
-}
 // a held wind-up glides to a stop rather than stopping dead — the tell is
 // still a stillness, it just arrives like one
 function glcBrake(b, k, dt) { const f = Math.exp(-k * dt); b.vx *= f; b.vy *= f; }
@@ -13100,16 +13167,13 @@ const GLC_HOLD = {
   lance: [0.8, 0.7], shard: [0.8, 0.7], dash: [0.8, 0.65], prison: [0.75, 0.65],
   orbs: [0.95, 0.75], nova: [0.9, 0.75], az: [1.0, 0.85], dc: [0.65, 0.65],
 };
-function glcRecover(b, hold) {
-  const s = bossRecSpot(b);
-  b.st = 'recover'; b.t = hold; b.recX = s.x; b.recY = s.y; b.recLow = false; b.recSink = 0.6;
-}
+// (glcRecover, the recovery that comes down to her ice: js/glaciere-perch.js)
 // every power's wind-up, in one place, so a chained power is told exactly as
 // fully as a drawn one — a chain may add a link, never shorten a tell
 function glcCast(b, mv, px, py) {
   if (mv === 'lance') { b.st = 'lancewarn'; b.t = 0.7; b.windT = 0.5; sfx('castice'); }
   else if (mv === 'shard') { b.st = 'shardwarn'; b.t = 0.5; b.windT = 0.4; sfx('castice'); }
-  else if (mv === 'dash') { b.st = 'dashwarn'; b.t = 0.55; b.windT = 0.5; b.dashAng = NaN; sfx('dash'); }
+  else if (mv === 'dash') { b.st = 'dashwarn'; b.t = 0.55; b.windT = 0.5; b.glcDashDir = 0; sfx('dash'); }
   else if (mv === 'orbs') { b.st = 'orbs'; b.t = 1.0; b.windT = 0.5; sfx('castice'); }
   else {
     // THE PRISON GETS ITS OWN STATE. It used to be cast from inside `idle`,
@@ -13156,7 +13220,7 @@ function motherRecover(b, mv) {
 // 72-183 px hover already asked of her and what the recovery exists to fix.
 const BOSS_REC_LIFT = 40;
 // the guardians that hang in the air rather than stand on the floor
-const BOSS_FLIES = { brood: 1, zero: 1, mother: 1 };
+const BOSS_FLIES = { brood: 1, mother: 1 };   // (GLACIERE stands on the ice since 2026-12-03: js/glaciere-perch.js)
 // THE DECK (.claude/skills/boss-patterns §1). Weights, never dice across the
 // whole moveset, and RECENCY DEBT: the last two moves drawn are worth half for
 // the next draw, which kills the double-lunge feel-bad without forbidding it.
@@ -13215,7 +13279,7 @@ const BREAK_KIT = {
   atlas:  { dur: [1.6, 1.3],  cd: [6, 7.5], fly: false, after: 'idle', col: '#ffb060',
             busy: { meltwarn: 1, ventwarn: 1, vent: 1, rise: 1, droplock: 1, dive: 1 } },
   zero:   { dur: [1.8, 1.5],  cd: [6, 7.5], fly: true,  after: 'idle', col: '#a5d8ff',
-            busy: { dash: 1, dccast: 1 } },
+            busy: { dash: 1, dccast: 1, leap: 1 } },
   prism:  { dur: [1.5, 1.2],  cd: [5.5, 7], fly: false, after: 'rest', col: '#37ffd0',
             busy: { dashslash: 1, pounce: 1, lsvanish: 1, arcspin: 1, arcstorm: 1 } },
   mother: { dur: [1.7, 1.35], cd: [7, 8.5], fly: true,  after: 'idle', col: '#b48cff',
@@ -13242,7 +13306,8 @@ function guardBreak(b, dt) {
     const cx = b.cx(), cy = b.cy();
     if (b.kind === 'zero') {
       if (b.orbs) for (const ob of b.orbs) burst(ob.x, ob.y, 8, '#d24bff', 160, 0.4, 0, 2.5, true);
-      b.orbs = null; b.nova = null; b.azR = 0; b.marks.length = 0; b.iceTrail = null; b.glcShardQ = null;
+      b.orbs = null; b.nova = null; b.azR = 0; b.marks.length = 0; b.iceTrail = null; b.glcShardQ = null; b.glcThunderAim = null;
+      b.loco = null; b.surf = null;                    // (she falls off whatever ice she was on: glcFight puts her back on the ice under her)
     } else if (b.kind === 'mother') {
       b.beam = null; b.lash = null; b.nwave = null;
     } else if (b.kind === 'brood') {
@@ -13374,7 +13439,6 @@ class Boss {
     this.windT = 0; this.overdriveT = 0;
     if (kind === 'brood') { this.y = 60; this.homeY = 60; }
     if (kind === 'atlas') { this.nestX = this.x + s.w / 2; this.nestFootY = y; }
-    if (kind === 'zero') this.y -= 90;
     if (kind === 'mother') { this.y = 110; this.x = G.roomDef.w * TILE / 2 - s.w / 2; }
     // recorded AFTER the per-kind placement, or the flyers get sent back to a
     // position they never actually occupied
@@ -13399,7 +13463,7 @@ class Boss {
       this._tellDur = !this.dead && TELL_ST.test(this.st || '')
         ? Math.max(.18, this.st === 'nwcharge' ? this.nwT || .4 : this.t || .4) : 0;
       if (!this.dead) {
-        if (TELL_ST.test(this.st || '')) sfx(this.tellCue());
+        if (this.st !== 'thunderwarn' && TELL_ST.test(this.st || '')) sfx(this.tellCue());
       }
     }
   }
@@ -13532,14 +13596,8 @@ class Boss {
           }
           if (this.kind === 'atlas') { this.st = 'idle'; this.t = 5; this.vy = 0; }
         } else if (this.kind === 'zero') {
-          this.st = 'idle';
-          if (settled) {
-            // at her shoulder: a half-length behind, riding the air
-            const tx2 = px2 - (Math.sign(pd) || 1) * 120 - this.w / 2;
-            const ty2 = floorY2 - 130;
-            this.x += (tx2 - this.x) * Math.min(1, dt * 1.6);
-            this.y += (ty2 - this.y) * Math.min(1, dt * 1.1);
-          }
+          // she walks at her side ON THE ICE — never riding the air (js/glaciere-perch.js glcPetStep)
+          if (typeof glcPetStep === 'function') glcPetStep(this, dt, settled, pd);
         } else if (this.kind === 'brood') {
           this.st = 'restlow'; this.t = 5;
           this.y = floorY2 + 4; this.vy = 0; this.cabV = this.cabV || 0;
@@ -13604,7 +13662,8 @@ class Boss {
         // needed a jump to collect. The fliers sag to the player's level for
         // it now (bossRecSpot: beside her, underside over her head). Not
         // mid-swoop: TALONHOST's swoop is a fixed curve it would snap back to.
-        if (BOSS_FLIES[this.kind] && this.st !== 'swoop' && this.st !== 'cfcrash') {
+        if (this.kind === 'zero' && typeof glcStaggerStep === 'function') glcStaggerStep(this, dt);
+        else if (BOSS_FLIES[this.kind] && this.st !== 'swoop' && this.st !== 'cfcrash') {
           const s = bossRecSpot(this);
           this.y += (s.y - this.y) * (1 - Math.exp(-6 * dt));
           this.x += (s.x - this.cx()) * (1 - Math.exp(-4 * dt));
@@ -13613,6 +13672,8 @@ class Boss {
         return;
       }
     }
+    // GLACIERE sleeps and wakes standing ON her ice (js/glaciere-perch.js glcSeat), never a pixel in it
+    if (this.kind === 'zero' && (this.st === 'dorm' || this.st === 'intro') && typeof glcSeat === 'function') glcSeat(this);
     if (this.st === 'dorm') {
       // THE EYE'S CONSTRUCTS DO NOT GET A GUARDIAN'S AWAKENING. The shared
       // handler below rises, ROARS, shakes the room and starts a named boss
@@ -13709,7 +13770,10 @@ class Boss {
           burst(this.cx(), this.y + this.h, 18, '#c8925c', 220, 0.5, 400, 3);
         }
       }
-      if (this.t <= 0) { this.st = 'idle'; this.t = 0.8; this.vy = 0; }
+      // THE HAND-OFF (2026-12-03, the playtest: the fight began with her inside the lion and his body
+      // struck before she could act): the waking body is a wall to her (js/solid.js), and for the first
+      // beat of the fight its body does not strike — she is eased out of it instead
+      if (this.t <= 0) { this.st = 'idle'; this.t = 0.8; this.vy = 0; this.handT = BOSS_HAND_GRACE; }
       return;
     }
     // ---- THE FORK ---------------------------------------------------------
@@ -13749,7 +13813,9 @@ class Boss {
       // player a guaranteed free punish exactly where frustration peaks, and
       // makes the change of gear something you SEE rather than something you
       // slowly infer from being hit more.
-      this.phase = 2; this.stagT = Math.max(this.stagT || 0, 1.5); this.t = 1.2; this.vx = 0; this.vy = 0;
+      this.phase = 2; this.stagT = Math.max(this.stagT || 0, 1.5); this.t = 1.2;
+      // (GLACIERE struck mid-leap keeps her arc and staggers where it lands: zeroing her speed held her in the air)
+      if (!(this.kind === 'zero' && this.loco)) { this.vx = 0; this.vy = 0; }
       burst(this.cx(), this.cy(), 30, '#ffffff', 320, 0.7, 200, 4, true);
       burst(this.cx(), this.cy(), 22, TELL_COL, 240, 0.9, 60, 3, true);
       cam.shake = 12; sfx('phase'); G.flash = Math.max(G.flash, 0.35);
@@ -14783,326 +14849,14 @@ class Boss {
       }
       // ---- Archivist Zero: teleporting caster ----
       case 'zero': {
-        // ---- GLACIERE, THE FROZEN PURIFIER: she FLIES, holding a station off
-        // your shoulder, and answers with the sheet's five powers — VOID LANCE,
-        // ICE SHARDS, FROST NOVA, DASH CHARGE, VOID ORBS — every one told.
-        // ABSOLUTE ZERO, DATA CORRUPTION and the prison remain her rites. ----
-        //
-        // THE PUNISH WINDOW IS THE FIGHT NOW (2026-10-08, the Hollow Knight
-        // study, plan §3). Measured before: only the dash had a recovery, and
-        // she floated back up during it; every other power went straight back
-        // to gliding away 72-183 px above the floor. Now EVERY power ends in
-        // `recover`: she sinks to hitting height (glcRecover) — feet 40 px
-        // over her ground, beside her, never on her — and holds there, spent,
-        // for 0.6-1.0 s. The sentence a player learns is the same after every
-        // move: dodge it, then she comes down to you.
-        //
-        // THE SENTENCES (boss-patterns §2). One closer — the recovery — and
-        // the deck decides the opener from where you stand:
-        //   near  (< 200 px)  "the fan"           shards, then she comes down
-        //   mid               "the lance"         lance or dash, then down
-        //   far   (> 380 px)  "the charge"        dash, lance or orbs, then down
-        //   above her floor (on a ledge): lance, dash and the cage lean in,
-        //   because those are the powers that aim
-        // Phase two RECOMBINES, it does not add (plan §3.3, boss-patterns §4.5):
-        //   "dash, then the fan"   — every dash in phase two is followed by
-        //                            shards from where the charge ended
-        //   "lance, then the dash" — at range, the lance is followed by a dash
-        // and only the LAST link carries the recovery, so the chain's end is
-        // the thing to learn. No tell shortens; the cold rites ride on top.
-        this.azCD = this.azCD == null ? 10 : this.azCD - dt;
-        this.novaCD = Math.max(0, (this.novaCD || 0) - dt);
-        // the shard fan's second rank: queued arrows leave a couple frames
-        // after the first — the ripple launch (angles/speeds unchanged)
-        if (this.glcShardQ && this.glcShardQ.length) {
-          for (let i = this.glcShardQ.length - 1; i >= 0; i--) {
-            const q = this.glcShardQ[i]; q.d -= dt;
-            if (q.d <= 0) {
-              const pr = new Proj(this.cx(), this.cy(), Math.cos(q.a) * 350, Math.sin(q.a) * 350, false, 1, 8, '#a5d8ff', 0, 2.2);
-              pr.glcFx = 'shard'; pr.frost = true; G.projs.push(pr);
-              this.glcShardQ.splice(i, 1);
-            }
-          }
-        }
-        const gW = G.roomDef.w * TILE;
-        const gFloor = (G.roomDef.h - 2) * TILE;
-        const hovY = clamp(py - 130, 80, 330);
-        const p2 = this.phase === 2 ? 1 : 0;
-        const adist = Math.abs(px - this.cx());
-        if (this.st !== 'dash' && this.st !== 'dashwarn')
-          this.face = Math.sign(px - this.cx()) || this.face || 1;
-        // leaving idle forgets the station, so coming back picks a new one
-        if (this.st !== 'idle') { this.glcStat = null; this._glcWas = this.st; }
-        if (this.st === 'idle') {
-          // THE STATION. She picks a fresh one each time she comes to rest —
-          // which side, how high, how far out — and FLIES to it (glcFly:
-          // she accelerates out, cruises, and brakes into it, banking with
-          // the turn; the old lerp glide reached full speed in one frame and
-          // eased forever, which is how a guardian reads as a cursor).
-          if (this.glcStat == null || this.st !== this._glcWas) {
-            this.glcStat = { side: this.cx() < px ? -1 : 1, out: rnd(150, 230), up: rnd(-40, 95) };
-          }
-          this._glcWas = 'idle';
-          const S = this.glcStat;
-          const tx2 = clamp(px + S.side * S.out, 70, gW - 70);
-          const ty2 = clamp(hovY - S.up, 70, 14 * TILE - this.h - 40);
-          glcFly(this, tx2, ty2, GLC_CRUISE * spd, GLC_ACCEL * spd, dt);
-          // DATA CORRUPTION makes the whole unit run hotter while your HUD lies
-          this.t -= dt * ((G.hudGlitchT || 0) > 0 ? 1.45 : 1);
-          if (!this.dcUsed && this.hp <= this.hpMax * 0.4) {
-            // DATA CORRUPTION: once, below 40% — the void uploads itself
-            // into your visor and scrambles everything you trust
-            this.dcUsed = true;
-            this.st = 'dccast'; this.t = 0.9; sfx('castnull'); this.windT = 0.5;
-          } else if (this.azCD <= 0 && this.t <= 0.4) {
-            // ABSOLUTE ZERO: the purifier's hush — the expanding frost aura
-            // is the tell; be outside it when the silence lands
-            this.st = 'azhush'; this.t = 1.1; this.azCD = rnd(13, 17); this.windT = 0.5;
-            sfx('castice');
-          } else if (adist < 140 && Math.abs(py - this.cy()) < 120 && this.novaCD <= 0) {
-            // FROST NOVA is reactive: crowd her and the cold answers — she
-            // drops onto the standing frame and gathers, that is the tell
-            this.st = 'novawarn'; this.t = 0.6; this.novaCD = 7; sfx('castice'); this.windT = 0.5;
-          } else if (this.t <= 0) {
-            // THE DECK, by range and by height — never `cycle++ % 5` again.
-            // The rotation was learnable and it was also deaf: she threw the
-            // same five beats at a player beside her and a player across the
-            // room. Weights per band [near, mid, far]; the cage and the orbs
-            // drop out while one is still standing.
-            const band = adist < 200 ? 0 : adist < 380 ? 1 : 2;
-            const high = (player.y + player.h) < gFloor - 40 ? 1 : 0;
-            const mv = bossDraw(this, [
-              ['lance', [1, 3, 2][band] + high],
-              ['shard', [4, 2, 0.5][band]],
-              ['dash', [1, 2, 3][band] + high],
-              ['orbs', (this.orbs && this.orbs.length) ? 0 : [0.5, 1, 2][band]],
-              ['prison', this.prison ? 0 : 1 + high],
-            ]);
-            this.glcBand = band;
-            glcCast(this, mv, px, py);
-          }
-        } else if (this.st === 'lancewarn') {
-          // the horn drinks void light — hold, watch, then move OFF the line
-          this.t -= dt; glcBrake(this, 6, dt);
-          if (this.t <= 0) {
-            const n2 = p2 ? 2 : 1;
-            for (let k = 0; k < n2; k++) {
-              const a = Math.atan2(py + (k ? -70 : 0) - this.cy(), px - this.cx());
-              const pr = new Proj(this.cx() + this.face * this.w * 0.55, this.y + this.h * 0.18,
-                Math.cos(a) * 185, Math.sin(a) * 185, false, 1, 13, '#d24bff', 0, 4.2);
-              pr.glcFx = 'lance'; G.projs.push(pr);
-            }
-            sfx('lance'); cam.shake = 4;
-            // "lance, then the dash": phase two, at range, the lance is the
-            // opener and the charge is its closer
-            if (p2 && adist >= 380 && !this.chain) { this.chain = 'lance'; glcCast(this, 'dash', px, py); }
-            else glcRecover(this, GLC_HOLD.lance[p2]);
-          }
-        } else if (this.st === 'shardwarn') {
-          // ice condenses along the spine crystals, then the fan flies
-          this.t -= dt; glcBrake(this, 6, dt);
-          if (this.t <= 0) {
-            const n2 = p2 ? 7 : 5;
-            const base = Math.atan2(py - this.cy(), px - this.cx());
-            // the fan leaves in a RIPPLE, not a wall: even ranks fire now,
-            // odd ranks a couple frames later — same angles, same speeds
-            this.glcShardQ = this.glcShardQ || [];
-            for (let k = 0; k < n2; k++) {
-              const a = base + (k - (n2 - 1) / 2) * 0.19;
-              if (k % 2 === 0) {
-                const pr = new Proj(this.cx(), this.cy(), Math.cos(a) * 350, Math.sin(a) * 350, false, 1, 8, '#a5d8ff', 0, 2.2);
-                pr.glcFx = 'shard'; pr.frost = true; G.projs.push(pr);
-              } else this.glcShardQ.push({ a, d: 0.07 });
-            }
-            sfx('shard');
-            glcRecover(this, GLC_HOLD.shard[p2]);
-          }
-        } else if (this.st === 'dashwarn') {
-          // she squares up and coils; the charge line is drawn in the air
-          this.t -= dt; glcBrake(this, 9, dt);
-          // The line commits for the final 300 ms. Tracking until the launch
-          // frame made a correct sidestep move the advertised line with her.
-          if (this.t > 0.3 || !Number.isFinite(this.dashAng))
-            this.dashAng = Math.atan2(py - this.cy(), px - this.cx());
-          this.face = Math.abs(Math.cos(this.dashAng)) > 0.05 ? (Math.cos(this.dashAng) > 0 ? 1 : -1) : this.face;
-          if (this.t <= 0) {
-            this.st = 'dash'; this.t = 0.62;
-            this.vx = Math.cos(this.dashAng) * 640 * spd;
-            this.vy = Math.sin(this.dashAng) * 640 * spd;
-            sfx('dash'); cam.shake = 5;
-          }
-        } else if (this.st === 'dash') {
-          // DASH CHARGE: through where you stood, authored crystals hanging
-          // in her wake — the trail itself bites. The line is committed, so
-          // the velocity is held, not steered.
-          this.t -= dt;
-          this.trailT = (this.trailT || 0) - dt;
-          if (this.trailT <= 0) {
-            this.trailT = 0.07;
-            this.iceTrail = this.iceTrail || [];
-            this.iceTrail.push({ x: this.cx() - this.vx * 0.06, y: this.cy() + rnd(-8, 8), t: 2.4 });
-          }
-          if (chance(0.8)) addPart(this.cx() - this.vx * 0.04, this.cy() + rnd(-16, 16),
-            -this.vx * 0.2 + rnd(-40, 40), rnd(-40, 40), 0.3, '#bfe8ff', 2.5, 0, true);
-          if (this.t <= 0) {
-            // she does not stop dead at the end of a 640 px/s charge: the
-            // speed bleeds off in the recovery's sink (glcFly brakes it),
-            // which is the overshoot the draw side used to fake with a spring
-            // "dash, then the fan": in phase two the charge is an opener
-            if (p2 && !this.chain) { this.chain = 'dash'; glcCast(this, 'shard', px, py); }
-            else glcRecover(this, GLC_HOLD.dash[p2]);
-          }
-        } else if (this.st === 'recover') {
-          // SPENT — your window. Sink first (fast, braking into place), then
-          // HOLD: nose down, legs hanging, close enough to hit from the floor.
-          // The hold only counts once she is down; the sink is capped, so a
-          // recovery that starts at the ceiling still opens on time.
-          bossRecTrack(this);
-          if (!this.recLow) {
-            // a stiff arrive (gain 8): a soft one spends its last 40 px
-            // creeping, and the window would be spent before she got there
-            glcFly(this, this.recX, this.recY, 640, 3200, dt, 8);
-            this.recSink -= dt;
-            // ARRIVED means there and STOPPED: a charge that ends at 800 px/s
-            // passes through hitting height on its way somewhere else
-            if ((Math.abs(this.y - this.recY) < 8 && Math.abs(this.cx() - this.recX) < 24
-                 && Math.hypot(this.vx, this.vy) < 140) || this.recSink <= 0)
-              this.recLow = true;
-          } else {
-            glcFly(this, this.recX, this.recY, 90, 3200, dt, 8);
-            this.t -= dt;
-            if (this.t <= 0) { this.st = 'idle'; this.t = glcRest(this); this.chain = null; }
-          }
-        } else if (this.st === 'prisonwarn') {
-          // the void gathers around where she is looking, then closes
-          this.t -= dt; glcBrake(this, 6, dt);
-          const aim = this.prisonAim || (this.prisonAim = { x: px, y: py });
-          if (chance(0.7)) {
-            const aa = rnd(0, 6.28), rr2 = 44 + rnd(-8, 8);
-            addPart(aim.x + Math.cos(aa) * rr2, aim.y + Math.sin(aa) * rr2,
-              -Math.cos(aa) * 90, -Math.sin(aa) * 90, 0.3, '#c88cff', 2.2, 0, true);
-          }
-          if (this.t <= 0) {
-            this.prison = { x: aim.x, y: aim.y, t: 0, life: p2 ? 3.4 : 2.6, held: 0 };
-            this.prisonAim = null;
-            sfx('prison');
-            glcRecover(this, GLC_HOLD.prison[p2]);
-          }
-        } else if (this.st === 'novawarn') {
-          this.t -= dt; glcBrake(this, 8, dt);
-          if (this.t <= 0) {
-            this.nova = { r: 24 };
-            burst(this.cx(), this.cy(), 26, '#e0f7fa', 380, 0.6, 0, 3.5, true);
-            cam.shake = 7; sfx('break'); G.flash = Math.max(G.flash, 0.18);
-            // the nova was "a 0.55 s stagger" — stagT, which FROZE her in the
-            // air where she stood, usually out of reach. It is the same
-            // recovery as everything else now, and the longest of them: the
-            // power you earned by crowding her pays you for having done it.
-            glcRecover(this, GLC_HOLD.nova[p2]);
-          }
-        } else if (this.st === 'orbs') {
-          // VOID ORBS: she stands and calls them out of the dark
-          this.t -= dt; glcBrake(this, 6, dt);
-          if (this.t <= 0) {
-            this.orbs = [];
-            const n2 = p2 ? 4 : 3;
-            for (let k = 0; k < n2; k++)
-              this.orbs.push({ a: k / n2 * Math.PI * 2, cd: 1.4 + k * 0.5, t: 9, x: this.cx(), y: this.cy() });
-            sfx('phase');
-            glcRecover(this, GLC_HOLD.orbs[p2]);
-          }
-        } else if (this.st === 'azhush') {
-          this.t -= dt; glcBrake(this, 6, dt);
-          this.azR = 40 + (1.1 - this.t) * 190;      // the aura swelling outward
-          if (chance(0.8)) {
-            const aa = rnd(0, 6.28);
-            addPart(this.cx() + Math.cos(aa) * this.azR, this.cy() + Math.sin(aa) * this.azR,
-              -Math.cos(aa) * 60, -Math.sin(aa) * 60, 0.35, '#bfe8ff', 2, 0, true);
-          }
-          if (this.t <= 0) {
-            const d2 = Math.hypot(px - this.cx(), py - this.cy());
-            burst(this.cx(), this.cy(), 30, '#e0f7fa', 420, 0.7, 0, 3.5, true);
-            cam.shake = 8; sfx('break'); G.flash = Math.max(G.flash, 0.2);
-            if (d2 < this.azR && !player.dead) {
-              player.slowT = Math.max(player.slowT, 2.4);
-              player.hurt(1, this.cx());
-            }
-            // two follow-up beams while you are slowed — dodge on half speed
-            this.marks.push({ x: px, t: 0.55 }, { x: px + (Math.sign(player.vx) || 1) * 70, t: 0.85 });
-            this.azR = 0;
-            glcRecover(this, GLC_HOLD.az[p2]);   // her biggest rite earns the longest breath
-          }
-        } else if (this.st === 'dccast') {
-          this.t -= dt; glcBrake(this, 6, dt);
-          // a stream of cyan digits pouring from the tablet into your visor
-          if (chance(0.9)) {
-            const k = rnd(0, 1);
-            addPart(lerp(this.cx(), px, k), lerp(this.cy(), py, k) + rnd(-8, 8),
-              (px - this.cx()) * 0.4, (py - this.cy()) * 0.4, 0.25, '#8ff6ff', 2, 0, true);
-          }
-          if (this.t <= 0) {
-            G.hudGlitchT = 8; G.toast(t('dc_warn')); sfx('phase');
-            glcRecover(this, GLC_HOLD.dc[p2]);
-          }
-        }
-        // ONE INTEGRATION for every state: whatever the state asked of the
-        // velocity, this is the only place it becomes position, so nothing
-        // can move her twice in a frame or skip dt
-        this.x += this.vx * dt; this.y += this.vy * dt;
-        {
-          const yMax = this.st === 'dash' ? 14 * TILE - this.h : gFloor - this.h - 18;
-          if (this.y < 50) { this.y = 50; if (this.vy < 0) this.vy = 0; }
-          if (this.y > yMax) { this.y = yMax; if (this.vy > 0) this.vy = 0; }
-        }
-        for (let i = this.marks.length - 1; i >= 0; i--) {
-          const m = this.marks[i]; m.t -= dt;
-          if (m.t <= 0) {
-            const pr = new Proj(m.x, 15 * TILE - 6, 0, -520, false, 1, 8, '#eefcff', 0, 0.9);
-            pr.frost = true;                       // contact freezes the joints
-            G.projs.push(pr);
-            sfx('shard'); this.marks.splice(i, 1);
-          }
-        }
-        // FROST NOVA in flight: a ring of biting cold, jump it or wear it
-        if (this.nova) {
-          const nv = this.nova; nv.r += 300 * dt;
-          const d2 = Math.hypot(px - this.cx(), py - this.cy());
-          if (Math.abs(d2 - nv.r) < 17 && !player.dead && player.iT <= 0) {
-            player.hurt(DF().edmg, this.cx());
-            player.slowT = Math.max(player.slowT, 1.6);
-          }
-          if (nv.r > 250) this.nova = null;
-        }
-        // VOID ORBS: they orbit her and take their shots; they burn out
-        if (this.orbs && this.orbs.length) {
-          for (let i = this.orbs.length - 1; i >= 0; i--) {
-            const ob = this.orbs[i];
-            ob.a += dt * 1.7; ob.t -= dt; ob.cd -= dt;
-            ob.x = this.cx() + Math.cos(ob.a) * 80;
-            ob.y = this.cy() + Math.sin(ob.a) * 54;
-            if (ob.cd <= 0) {
-              ob.cd = this.phase === 2 ? 1.5 : 2.1;
-              const a = Math.atan2(py - ob.y, px - ob.x);
-              G.projs.push(new Proj(ob.x, ob.y, Math.cos(a) * 300, Math.sin(a) * 300, false, 1, 6, '#d24bff', 0, 2));
-              sfx('orbshot');
-            }
-            if (ob.t <= 0) {
-              burst(ob.x, ob.y, 8, '#d24bff', 160, 0.4, 0, 2.5, true);
-              this.orbs.splice(i, 1);
-            }
-          }
-        }
-        // the DASH CHARGE's hanging ice: authored crystals that bite and fade
-        if (this.iceTrail && this.iceTrail.length) {
-          for (let i = this.iceTrail.length - 1; i >= 0; i--) {
-            const tr = this.iceTrail[i]; tr.t -= dt;
-            if (tr.t <= 0) { this.iceTrail.splice(i, 1); continue; }
-            if (!player.dead && player.iT <= 0 && Math.abs(px - tr.x) < 20 && Math.abs(py - tr.y) < 26) {
-              player.hurt(1, tr.x);
-              player.slowT = Math.max(player.slowT, 1.2);
-            }
-          }
-        }
+        // ---- GLACIERE, THE FROZEN PURIFIER, ON THE ICE (owner, 2026-12-03: "flying like a floating
+        // leaflet instead of actually unicorn flying ... a unicorn that jumps between ice platforms").
+        // Her whole machine is js/glaciere-perch.js glcFight: she stands, walks, runs and JUMPS between
+        // D3's perches — never hovers — tells every power from planted hooves (lance, shard fan, frost
+        // dash, nova, orbs, the cage, absolute zero, data corruption, phase two's thunderbolt and the
+        // snowstorm that slows her), and after each one comes down to the player's ice and holds there,
+        // spent: the opening. docs/combat/BOSS_GLACIERE.md, tests/glaciere-perch.cjs ----
+        glcFight(this, dt, px, py, spd);
         break;
       }
       // ---- Prism Prowler: rival robo-cat ----
@@ -15659,9 +15413,11 @@ class Boss {
       this.x = this.spawnX; this.y = this.spawnY; this.vx = 0; this.vy = 0;
       burst(this.cx(), this.cy(), 14, '#ffffff', 200, 0.5, 0, 3, true);
     }
-    if (!player.dead && aabb(this, player) && this.st !== 'intro'
+    if ((this.handT || 0) > 0) this.handT -= dt;
+    if (!player.dead && aabb(this, player) && this.st !== 'intro' && !((this.handT || 0) > 0)
       && this.st !== 'lsvanish' && this.st !== 'arcstorm' && !(typeof nfHidden === 'function' && nfHidden(this)) && !(this.kind === 'glitch' && this.st === 'lurkpounce')
       && !(this.kind === 'alpha' && typeof ALPHA_SOFT !== 'undefined' && ALPHA_SOFT[this.st])
+      && !(this.kind === 'zero' && typeof GLC_BODY_HURTS !== 'undefined' && !GLC_BODY_HURTS[this.st])
       && !(this.kind === 'chime' && this.st === 'tollrest')) player.hurt(DF().edmg, this.cx(), this.kind + '.body');   // (named: the gauntlet counted 5 of 15 lost cores as '?')
       // (NULLFANG's burst from the leaves hurts with its drawn body only, js/nullfang-duel.js nfBurstBox:
       // the plain box sits in the clump while the drawn lion is still coming out of it — ledger, the hit
@@ -15860,6 +15616,7 @@ class Boss {
       c.restore();
     }
     // GLACIERE's telegraphs and standing hazards -------------------------
+    if (this.kind === 'zero' && !this.dead) { glcThunderWarn(c, this); if (typeof glcStormDraw === 'function') glcStormDraw(c, this); }
     if (this.nova) {
       c.save(); c.globalAlpha = clamp(1 - this.nova.r / 260, 0, 1);
       c.strokeStyle = '#e0f7fa'; c.lineWidth = 4;
@@ -15874,12 +15631,13 @@ class Boss {
         drawGlcCrystal(c, tr.x, tr.y + 16, 0.34, clamp(tr.t * 0.9, 0, 1));
     if (this.orbs && typeof drawGlcOrb === 'function')
       for (const ob of this.orbs) if (ob.x != null) drawGlcOrb(c, ob.x, ob.y, this.anim + ob.a, 9 - ob.t);
-    if (this.st === 'dashwarn' && this.dashAng != null) {
-      // the charge line, sketched in frost before she takes it
+    if (this.kind === 'zero' && this.st === 'dashwarn' && this.glcDashDir) {
+      // the charge line, sketched in frost along HER ICE before she takes it (it runs where her hooves will)
+      const s0 = this.surf, d = this.glcDashDir, y0 = this.y + this.h - 3;
+      const end = s0 && !s0.floor ? (d > 0 ? s0.x1 : s0.x0) : this.cx() + d * 420;
       c.save(); c.globalAlpha = 0.3 + Math.sin(this.anim * 14) * 0.15;
       c.strokeStyle = '#a5d8ff'; c.lineWidth = 2; c.setLineDash([12, 9]);
-      c.beginPath(); c.moveTo(this.cx(), this.cy());
-      c.lineTo(this.cx() + Math.cos(this.dashAng) * 460, this.cy() + Math.sin(this.dashAng) * 460);
+      c.beginPath(); c.moveTo(this.cx(), y0); c.lineTo(d > 0 ? Math.min(end, this.cx() + 420) : Math.max(end, this.cx() - 420), y0);
       c.stroke(); c.setLineDash([]); c.restore();
     }
     // ABSOLUTE ZERO hush aura — the swelling frost ring is the whole tell
@@ -16118,7 +15876,10 @@ class Boss {
     // not. Nothing in the game ever sets it.)
     // (and a STAGED body — the first meeting, the break — warns of no blow: its roar and its
     // crouch to leave carry no wash; owner's ledger, no light round a body)
-    if (!this.dead && !G.artProbe && this.kind !== 'mirejaw' && !this.meet && this.st && TELL_ST.test(this.st)) {   // (MIREJAW tells with the water itself: no light round a body)
+    // (and the Wolf King's CALL is no blow's wind-up: the howl that summons the pack is told by his head
+    // going back and the breath drawn in, and wears no light — 2026-12-03, the playtest's pink column)
+    if (!this.dead && !G.artProbe && this.kind !== 'mirejaw' && this.st !== 'thunderwarn' && !this.meet && this.st && TELL_ST.test(this.st)
+        && !(this.kind === 'alpha' && this.st === 'broodcall')) {   // (MIREJAW tells with the water itself: no light round a body)
       // ramp over the wind-up's own length, so the bloom grows as the blow
       // approaches instead of switching on
       const dur = Math.max(0.18, this._tellDur || this.t || 0.4);
@@ -16138,7 +15899,12 @@ class Boss {
       // tongues of light (fxgl.js drawChakra), as tall as the body is and a
       // floor for the small ones, growing with the wind-up
       // (the Alpha's burns in its own colours, as its howl does)
-      if (typeof drawChakra === 'function')
+      // GRAVEHORN's wind-ups each burn in their own place (js/gravehorn.js ghTellWash): the horn
+      // missile from the head he rears, the charge trailing off his back as if he already ran
+      const gw = this.kind === 'horn' && typeof ghTellWash === 'function' ? ghTellWash(this) : null;
+      if (typeof drawChakra === 'function' && gw)
+        drawChakra(c, gw.x, gw.y, gw.w, gw.h, Math.min(1.2, 0.5 + e * 0.85), [255, 176, 64], this.anim || 0, gw.vx);
+      else if (typeof drawChakra === 'function')
         drawChakra(c, bx, this.y + this.h, Math.max(this.w, R * 0.6), Math.max(this.h, R * 0.55), this.kind === 'alpha' ? 0.35 + e * 0.75 : Math.min(1.2, 0.5 + e * 0.85),
           this.kind === 'alpha' ? [255, 95, 138] : [255, 176, 64], this.anim || 0, this.vx || 0);
       // and the floor under it takes the light — the one place a wind-up is
@@ -16146,7 +15912,7 @@ class Boss {
       // THE FLOOR, not an ellipse at the foot line (owner, 2026-11-14: "looks
       // fake and not blended with terrain"): the amber follows the ground that
       // is actually under the body (js/fxgl.js tellFloorLight).
-      if (typeof tellFloorLight === 'function')
+      if (typeof tellFloorLight === 'function' && !(gw && gw.noFloor))
         tellFloorLight(c, bx, this.y + this.h - 2, this.w * (0.6 + e * 0.5) + 14, e);
       c.restore();
     } // The simulation owns the ramp; outline/extra draws cannot reset it.

@@ -721,7 +721,7 @@ function padRumble(strong, weak, ms) {
     if (typeof TOUCH !== 'undefined' && TOUCH.enabled && typeof tBuzz === 'function') tBuzz(duration);
   } catch (e) {}
 }
-const cam = { x:0, y:0, shake:0, zoom:1, lead:0, shakeX:0, shakeY:0, room:null, look:0, lookHold:0, lookDir:0, extUp:0, extDn:0, soft:0 };
+const cam = { x:0, y:0, gy:null, ground:null, perch:false, shake:0, zoom:1, lead:0, shakeX:0, shakeY:0, room:null, look:0, lookHold:0, lookDir:0, extUp:0, extDn:0, soft:0 };
 // the look: seconds of standing still on UP/DOWN before the frame pans, and
 // how far it pans as a fraction of the visible height
 const LOOK_HOLD = 0.35, LOOK_SPAN = 0.32;
@@ -729,6 +729,15 @@ let prevShake = 0;
 // how close her head may come to the top of the frame, in screen px, before a
 // free jump starts to lift it
 const CAM_TOP = 46;
+// a deck within this many px above the aimed ground is a perch: the frame stays (updateCam)
+const CAM_PERCH = 230;
+// is she standing on a one-way deck (a palm's crown, a ledge), not on ground?
+function camOnDeck(p) {
+  if (typeof tileAt !== 'function' || typeof TILE !== 'number') return false;
+  const ty = Math.floor((p.y + p.h + 3) / TILE);
+  for (const x of [p.x + 4, p.x + p.w / 2, p.x + p.w - 4]) if (tileAt(Math.floor(x / TILE), ty) === '=') return true;
+  return false;
+}
 // Is she off the ground in the plain sense — a jump or a fall — rather than
 // climbing or flying? See the note in updateCam.
 function camJumping(p) {
@@ -743,12 +752,15 @@ function camJumping(p) {
 // a guardian's fight frames its arena fitted, then this much closer (owner, 2026-11-28: 15%)
 const BOSS_FRAME_IN = 1.15;
 function updateCam(px, py, rw, rh, dt) {
+  cam.aimX = px; cam.aimY = py;   // who it was last aimed at (js/sight.js foeInFrame reads a stale frame by it)
   const robo = !(typeof isHero === 'function' && isHero()) && !(typeof window !== 'undefined' && window.EDITOR);
   const baseZoom = robo && typeof PRESENTATION !== 'undefined' ? PRESENTATION.explorationZoom : 1;
   let wantZoom = baseZoom;
   const p = typeof player !== 'undefined' && player && !player.dead ? player : null;
   // (the first meeting's lion, once he has turned to go, no longer holds the frame: it goes back to her)
-  const boss = typeof G !== 'undefined' && G.boss && !G.boss.dead && !['dorm','intro'].includes(G.boss.st)
+  // (its WAKE is framed as its fight is — 2026-12-03, the playtest: NULLFANG rose and roared off the edge
+  // of her close exploration frame, ~450 px from her, and the fight frame only came after it)
+  const boss = typeof G !== 'undefined' && G.boss && !G.boss.dead && G.boss.st !== 'dorm'
     && !(G.meet && G.boss.meet && G.meet.ph === 'leave') ? G.boss : null;
   // A close exploration camera must not crop the tell of a much larger foe.
   // Fit both bodies during real encounters, and settle back after the fight.
@@ -830,8 +842,22 @@ function updateCam(px, py, rw, rh, dt) {
   // climbing, a flight verb (glide, grapple, the soar), and the mouth of a room
   // that continues upward — she has to see where she is going in all of them.
   const free=!!(p&&!boss&&!p.on&&!snap&&camJumping(p));
-  if(p&&(!free||cam.gy==null||py>cam.gy)) cam.gy=py;
-  const aimY=free?cam.gy:py;
+  // A PERCH DOES NOT MOVE THE FRAME EITHER (playtest, 2026-12-03: "landing on palm tops in A2/A5
+  // cuts the camera to a different vertical slice of the room"). Landed on a deck she jumped up
+  // to — a palm's crown, a ledge — within a jump of the ground the frame is aimed at, the aim
+  // stays on that ground and the band below lets her stand high in the picture, exactly as it
+  // does at the top of the jump that put her there. Walk off it, or land on ground, and the
+  // frame takes the new ground as it always did. (It swung up to 170 px in eight frames.)
+  // (the ground is remembered apart from the aim: a jump near a way up follows her body for a moment,
+  // and the perch she lands on is measured against the ground she jumped from, not that)
+  const deck=!!(p&&p.on&&camOnDeck(p));
+  if(p&&p.on&&!deck) cam.ground=py;
+  if(snap) cam.ground=null;
+  const perch=!!(p&&!boss&&!snap&&deck&&cam.ground!=null&&py<cam.ground&&cam.ground-py<=CAM_PERCH);
+  cam.perch=perch;
+  if(perch) cam.gy=cam.ground;
+  else if(p&&(!free||cam.gy==null||py>cam.gy)) cam.gy=py;
+  const aimY=(free||perch)?cam.gy:py;
   const fall=p ? clamp(p.vy/980,free?0:-1,1)*20*(free&&py<cam.gy-4?0:1) : 0;
   // LOOKING UP AND DOWN (owner, 2026-09-27: "looking down should move the
   // screen down or show me part of the down area; looking up does the same").
@@ -866,7 +892,7 @@ function updateCam(px, py, rw, rh, dt) {
     const lk=cam.look||0;
     // in a free jump the band's top is the top of the frame itself: she may rise
     // until her head is CAM_TOP from the edge before anything moves
-    const hi=free?Math.max(centre-270+120/z,topY-oy-CAM_TOP/z):rTop!=null?Math.min(centre-270+120/z,topY-oy-CAM_TOP/z):centre-270+120/z;
+    const hi=(free||perch)?Math.max(centre-270+120/z,topY-oy-CAM_TOP/z):rTop!=null?Math.min(centre-270+120/z,topY-oy-CAM_TOP/z):centre-270+120/z;
     const banded=boundY(clamp(cam.y,centre-270-155/z+Math.min(0,lk),hi+Math.max(0,lk)));
     // A SILENT ROOM CHANGE (game.js vlinkHandover) can leave her outside the
     // band for a moment — the old room's floor held the frame while she fell

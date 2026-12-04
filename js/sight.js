@@ -147,6 +147,35 @@ function foeAware(e, dt, px, py, cx, omni) {
   return e.aware;
 }
 
+// IS IT IN THE PICTURE? (playtest, 2026-12-03: "the cave cheetah lunges from
+// off-screen"; "in the Foundry she lost 8 of 10 cores without seeing what hit
+// her" — the shaft's gun locked on her from 300 px below the frame.) A blow is
+// only fair if its wind-up is on the screen she is looking at, so a machine
+// may BEGIN an attack — a lock, a coil, a sprint — only with its whole body
+// inside the frame, `pad` px in from its edges. (`yOnly`: within the frame's
+// height — a gun along the floor she is crossing may cover the ground just past
+// the edge she is walking to, the bolt crosses into the picture; one above or
+// below the picture may not.) The frame is the camera's own
+// (engine.js updateCam: centred zoom on the 960x540 design frame). With no
+// camera yet (a body stepped before the first frame) it is in the picture.
+function foeInFrame(e, pad, yOnly) {
+  if (typeof cam === 'undefined' || !cam || cam.room == null) return true;
+  const z = cam.zoom || 1, p = pad == null ? 8 : pad, W = 960 / z, H = 540 / z;
+  let x0 = cam.x + 480 * (1 - 1 / z), y0 = cam.y + 270 * (1 - 1 / z);
+  // (the frame is always on her: a camera that was last aimed somewhere she no longer is — nothing
+  // has stepped it since she was moved — is read as the frame it would aim at her, inside the room)
+  if (typeof player !== 'undefined' && player) {
+    const pcx = player.x + player.w / 2, pcy = player.y + player.h / 2;
+    if (cam.room !== G.roomId || cam.aimX == null || Math.abs(cam.aimX - pcx) > 48 || Math.abs(cam.aimY - pcy) > 48) {
+      const rw = G.roomDef ? G.roomDef.w * TILE : W, rh = G.grid ? G.grid.length * TILE : H;
+      x0 = rw <= W ? (rw - W) / 2 : clamp(pcx - W / 2, 0, rw - W);
+      y0 = rh <= H ? (rh - H) / 2 : clamp(pcy - (270 + 112) / z, 0, rh - H);
+    }
+  }
+  const inY = e.y + e.h >= y0 + p && e.y <= y0 + H - p;
+  return yOnly ? inY : inY && e.x >= x0 + p && e.x + e.w <= x0 + W - p;
+}
+
 // A WALL IT CANNOT STEP: solid in the column just ahead of it, above the
 // height its feet climb (moveEnt's step-up).
 function foeWallAhead(e, dir) {

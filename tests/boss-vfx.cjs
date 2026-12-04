@@ -20,6 +20,8 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   // three families, each with its own folder and master: the bosses' strips (cut from clips), HER SKILLS
   // (sk_, cut from skillfx.md sheets) and THE JUICE (jfx_, cut from juicefx.md sheets) — tools/fxsheets.py
   const fam = n => n.startsWith('sk_') ? { strip: 'assets/fx/skill/' + n.slice(3) + '.webp', master: f => f.startsWith(n.slice(3) + '__'), dir: 'assets/source/logbook/skillfx', credit: 'fx/skill/' }
+    : n.startsWith('glc_storm_') ? { strip: 'assets/fx/boss/' + n + '.webp', master: f => f === 'unicorn_fx_' + n.slice(10) + '_0.webp', dir: 'assets/source/logbook/world', credit: 'fx/boss/glc_storm_' }
+    : n.startsWith('glc_thunder_') ? { strip: 'assets/fx/boss/' + n + '.webp', master: f => f === n + '.png', dir: 'assets/source/vfx/glaciere-thunderbolt', credit: 'fx/boss/glc_thunder_' }
     : n.startsWith('jfx_') ? { strip: 'assets/fx/juice/' + n.slice(4) + '.webp', master: f => f.startsWith(n.slice(4) + '_') && /_\d+\.webp$/.test(f), dir: 'assets/source/logbook/juicefx', credit: 'fx/juice/' }
     : { strip: 'assets/fx/boss/' + n + '.webp', master: f => f === n + '.mp4', dir: 'assets/source/vfx/boss-2026-11-24', credit: 'fx/boss/' };
   const missing = names.filter(n => { const F = fam(n), d = path.join(ROOT, F.dir);

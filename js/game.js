@@ -1152,6 +1152,8 @@ function drawTinker(c, s, talking) {
 // card takes the screen, and taking the screen mid-swing is its own bug.
 function bankScrap(v) {
   G.save.scrap += v;
+  // (written soon, not at the next door: a run quit in the room it was earned in kept 0 scrap)
+  if (typeof persistSoon === 'function') persistSoon();
   if (G.save.flags.sawScrap) return;
   if (G.state !== 'PLAY' || G.dialog || G.cut || G.bossEntry || (G.boss && !G.boss.dead)) return;
   G.save.flags.sawScrap = 1;
@@ -1455,10 +1457,14 @@ function loadRoom(id) {
   // very next poll of each to read the current physical state as fresh,
   // without asking the player to actually let go first.
   keys.VU = 0; GP_PREV.GP_U = false;
+  G.rescue = null;                     // a reset in the dark belongs to its room: it never lands her in the next one
+  foeWoundsKeep();                     // a machine she hurt stays hurt while she lives (below)
   G.roomId = id; G.roomDef = ROOMS[id]; G.grid = buildRoom(id);
   surfCurve = null; surfRoom = null;   // the surface curve belongs to the room
   // re-aim the prefetcher: the art for the rooms she can now REACH
   if (typeof preloadRoom === 'function') { try { preloadRoom(id); } catch (e) {} }
+  // ...and what she has left far behind is let go of, over the device's ceiling (js/media.js artTrim)
+  if (typeof artTrim === 'function') { try { artTrim(); } catch (e) {} }
   if (typeof k2RoomLoaded === 'function') k2RoomLoaded(id);   // the swamp's raft and its insects (conduits-road.js)
   if (typeof swRoomLoaded === 'function') swRoomLoaded(id);   // the sewer's lift and its air (sewer.js)
   G.enemies = []; G.projs = []; G.pickups = []; G.statics = []; G.boss = null; G.crescents = [];
@@ -1489,6 +1495,7 @@ function loadRoom(id) {
   setTimeout(() => {
     if (G.boss && typeof BOSS_ART !== 'undefined' && BOSS_ART[G.boss.kind]
         && typeof mediaFetch === 'function') mediaFetch(BOSS_ART[G.boss.kind]);
+    if (G.boss?.kind === 'zero') { glcThunderWarm(); glcWarm(); }
     // ...and the lion's filmed moves, so the first swipe is the take and not
     // the rig popping into the take a second later
     if (G.boss && G.boss.kind === 'glitch' && typeof BEAST_STRIPS !== 'undefined'
@@ -1533,6 +1540,8 @@ function loadRoom(id) {
         : new Enemy(kind, tx * TILE + (TILE - k.w) / 2, ty * TILE - k.h);
       if (kind === 'turret' && typeof mountTurret === 'function') mountTurret(en);
       en.actorRole = STORY_ACTOR_ROLES[kind]; en.storyKey = storyKey;
+      en.spawnI = i;
+      foeWoundsApply(en, id);
       if (rescueState === 'disabled') { en.disabled = true; en.hp = 1; }
       if (rescueState === 'rescued') { en.rescued = true; en.calm = true; en.hypnoT = 1e9; }
       // a purified sage STAYS purified: the tame is a save fact, re-applied
@@ -1648,7 +1657,7 @@ function loadRoom(id) {
   }
   // the freed guardians stay home: every purified boss lives on in its
   // old arena as her pet, forever
-  const PET_HOMES = { A4: ['glitch', 20], B4: ['brood', 15], C3: ['atlas', 15], D3: ['zero', 15], X1: ['prism', 20],
+  const PET_HOMES = { A4: ['glitch', 20], B4: ['brood', 15], C3: ['atlas', 15], D3: ['zero', 26], X1: ['prism', 20],
                       A10: ['alpha', 20] };
   const ph2 = PET_HOMES[id];
   if (ph2 && G.save.flags['boss' + ph2[0].charAt(0).toUpperCase() + ph2[0].slice(1)] && !G.boss
@@ -1804,7 +1813,7 @@ function startGame(save) {
   G.dialog = null; G.toasts = []; G.zoneToast = null; G.lastZone = ''; G.menuMsg = null; G.sceneCaps = null;
   if (typeof overlayClear === 'function') overlayClear();
   G.tut = null; G.wake = null; G.meet = null; G.break = null; G.trans = null; G.gateWalk = null;
-  G.coreFlash = null; G.coresFullT = 0; G.bolt = null;
+  G.coreFlash = null; G.coresFullT = 0; G.bolt = null; G.wounds = {};
   cam.shake = 0;
   migrateWeapons(save);
   if (typeof migrateSkills === 'function') migrateSkills(save);
@@ -1820,6 +1829,7 @@ function startGame(save) {
   // (js/progress.js) — a hand-edited or pre-gate save wakes at the camp
   if (typeof progressBenchGuard === 'function') progressBenchGuard(save);
   loadRoom(save.bench.room);
+  foeWoundsClear(); foeWoundsResetHere();   // (a new run carries no wounds from the last one)
   G.packCarry = null;                // a load is not a crossing: no wolf comes with her
   player = new Player(save.bench.x, save.bench.y);
   player.cores = player.maxCores(); player.volts = 33;
@@ -1828,10 +1838,36 @@ function startGame(save) {
   // is asking the player to read the thing they were watching a second ago.
   G.state = 'PLAY';
 }
+// A MACHINE SHE HURT STAYS HURT (playtest, 2026-12-03, of the meadow's shielded walker: "its
+// health was back to full when she returned"). Leaving a room used to forget every blow she had
+// landed in it. Now what is left of each wounded machine is kept, per room and per its place in the
+// room's list, for as long as she lives: waking at a pod (a death) or resting in one clears it, and
+// the machines are whole again. tests/guard-fair.cjs
+function foeWoundsKeep() {
+  if (!G.roomId || !G.enemies) return;
+  const w = (G.wounds = G.wounds || {}), here = {};
+  for (const e of G.enemies) {
+    // (an agent keeps its own fight's clock — its floor, its lock, its purification: not this)
+    if (!e || e.spawnI == null || e.kind === 'sage' || e.dead || e.disabled || e.rescued || !(e.hpMax0 > 0)) continue;
+    if (e.hp < e.hpMax0) here[e.spawnI] = Math.max(0.05, e.hp / e.hpMax0);
+  }
+  if (Object.keys(here).length) w[G.roomId] = here; else delete w[G.roomId];
+}
+function foeWoundsApply(en, id) {
+  const w = G.wounds && G.wounds[id];
+  if (!w || w[en.spawnI] == null || !(en.hp > 0)) return;
+  en.hp = Math.max(1, Math.round(en.hp * w[en.spawnI]));
+}
+function foeWoundsClear() { G.wounds = {}; }
+// (the room just loaded was given its wounds before they were cleared: whole again)
+function foeWoundsResetHere() {
+  for (const e of G.enemies || []) if (e && e.spawnI != null && !e.disabled && !e.rescued && e.hpMax0 > 0 && e.hp < e.hpMax0 && e.hp > 0) e.hp = e.hpMax0;
+}
 function respawn() {
   if (G.save.diff === 2 && G.save.lives >= 9) { G.state = 'GAMEOVER'; return; }
   if (typeof progressBenchGuard === 'function') progressBenchGuard(G.save);
   loadRoom(G.save.bench.room);
+  foeWoundsClear(); foeWoundsResetHere();   // waking at the pod: the machines are whole again
   G.packCarry = null;                // nor is waking at the bench
   player = new Player(G.save.bench.x, G.save.bench.y);
   player.cores = player.maxCores(); player.volts = 33;
@@ -2164,7 +2200,7 @@ function demoStop(side) {
   else if (side === 'B') { player.y = H - player.h - 8; player.vy = 0; }
   else if (side === 'L') { player.x = 8; player.vx = 40; }
   else { player.x = W - player.w - 8; player.vx = -40; }
-  player.lastSafe = { x: player.x, y: player.y };
+  player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
   G.state = 'MORE'; G.moreIdx = 0;
   sfx('ui');
 }
@@ -2233,7 +2269,15 @@ function moreLayout() {
 // it comes back, and the first time it is said in words what happened.
 function hazardRescue(p) {
   if (!p || p.dead || G.rescue) return;
-  G.rescue = { t: 0, T: 0.7, at: 0.24, done: false, x: p.lastSafe.x, y: p.lastSafe.y, hx: p.x, hy: p.y };
+  // the clear footing of THIS room first; else the looser one of this room; else where she came in
+  const S = p.lastSafe && p.lastSafe.room === G.roomId ? p.lastSafe
+    : p.lastSafeNear && p.lastSafeNear.room === G.roomId ? p.lastSafeNear : p.lastSafe;
+  G.rescue = { t: 0, T: 0.7, at: 0.24, done: false, x: S.x, y: S.y, hx: p.x, hy: p.y };
+  // set down FACING AWAY from the teeth, and the stick that carried her in held off until it
+  // is let go (Player.update hzLatch): "reset to the same spot, again and again" (playtest,
+  // 2026-12-03). Only when the footing is this room's and she is really moved: a spot carried in
+  // from elsewhere says nothing of where the teeth are, and one she stands on needs no turning.
+  if (S.room === G.roomId && Math.abs(p.x - S.x) > 8) { const into = Math.sign(p.x - S.x); p.hzLatch = into; G.rescue.face = -into; }
   p.vx = 0; p.vy = 0; p.stunT = Math.max(p.stunT || 0, 0.7); p.iT = Math.max(p.iT || 0, 1.6);
   if (G.save && G.save.flags && !G.save.flags.hzTold) { G.save.flags.hzTold = 1; G.toast(t('hz_back')); }
 }
@@ -2244,6 +2288,7 @@ function hazardRescueStep(dt) {
     player.x = r.hx; player.y = r.hy; player.vx = 0; player.vy = 0;       // held where it caught her, in the dark
     if (r.t >= r.at) {
       r.done = true; player.x = r.x; player.y = r.y; player.on = true;
+      if (r.face) { player.face = r.face; if (player.faceVis != null) player.faceVis = r.face; }
       if (typeof updateCam === 'function') updateCam(player.x, player.y, G.roomDef.w * TILE, G.grid.length * TILE, 1);
       sfx('land');
     }
@@ -2268,7 +2313,7 @@ function checkTransitions() {
   // reset, no death. That is the softlock.
   const inBoss = bossActive();
   if (player.y > H + 40 && (inBoss || !ex.B)) {
-    if (!G.rescue) { player.hurt(1, player.x); if (!player.dead) hazardRescue(player); }
+    if (!G.rescue) { player.hurt(1, player.x, 'hazard.fall'); if (!player.dead) hazardRescue(player); }
     player.vx = 0; player.vy = 0; player.y = Math.min(player.y, H + 60);
     return;
   }
@@ -2414,7 +2459,7 @@ function applyTransition() {
     player.tCarry = 1.0;
   }
   else { player.x = clamp(from.x, 40, W - 60); player.y = 4; player.vy = Math.max(from.vy, 80); }
-  player.vx = from.vx; player.lastSafe = { x: player.x, y: player.y };
+  player.vx = from.vx; player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
   if (typeof wrCrossed === 'function') wrCrossed(fromRoom, G.roomId);   // up out of the hatch (js/wakeroom.js)
   // ...and the carry is now the FALLBACK: where the room above has a ledge
   // beside the hole she is lifted onto it (climbStart), the way the owner
@@ -2431,7 +2476,7 @@ function applyTransition() {
     G.climb = null;              // the bridge places her, not a ledge arc
     player.tCarry = 0;           // the bridge places her; no shaft to climb
     player.y = 15 * TILE - player.h; player.vy = 0;
-    player.lastSafe = { x: player.x, y: player.y };
+    player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
     sfx('cast'); cam.shake = Math.max(cam.shake, 3);
     for (let i = 0; i < 12; i++)
       addPart(6 * TILE + rnd(0, 3 * TILE), 15 * TILE + rnd(-3, 3),
@@ -2589,7 +2634,7 @@ function vlinkHandover(side, dest) {
   vlinkFadeArm(ox, oy);                             // the last frame of this room, kept to ease out of
   loadRoom(dest);
   player.x = px - ox; player.y = py - oy;
-  player.lastSafe = { x: player.x, y: Math.max(0, Math.min(player.y, G.roomDef.h * TILE - player.h - 4)) };
+  player.lastSafe = { x: player.x, y: Math.max(0, Math.min(player.y, G.roomDef.h * TILE - player.h - 4)), room: G.roomId };
   cam.x = cx - ox; cam.y = cy - oy; cam.look = look; cam.lead = lead; cam.zoom = zoom;
   cam.lookDir = ld; cam.lookHold = lh;
   cam.room = G.roomId;                              // no snap: updateCam keeps lerping
@@ -2894,7 +2939,7 @@ function climbStep(dt) {
     // her, so the landing squash, dust and sound are the ordinary ones
     player.x = k.x1; player.y = k.y1 - 0.5;
     player.vy = 90; player.vx *= 0.25;
-    player.lastSafe = { x: player.x, y: k.y1 };
+    player.lastSafe = { x: player.x, y: k.y1, room: G.roomId };
     G.climb = null;
   }
 }
@@ -3334,6 +3379,7 @@ function doInteract(s) {
     }
   } else if (s.type === 'bench') {
     G.save.bench = { room: G.roomId, x: s.x, y: s.y + s.h - 38 };
+    foeWoundsClear();                // a rest is a new day for them too
     G.save.usedNine = false; G.save.usedAegis = false;
     starRestock(); persist(); sfx('bench');
     // A rest used to raise the fork too. It is a checkpoint — the place you go
@@ -3694,6 +3740,8 @@ function update(dt) {
       // chapter one's road: the wards' faces, the quarry's return, the bound
       // machines waiting, the cleansing light (js/progress.js)
       if (typeof progressTick === 'function') progressTick(dt);
+      // the pod she passed is where she wakes; one heal's charge comes back between fights
+      if (typeof pgCheckpointTick === 'function') pgCheckpointTick(dt);
       if (G.winT > 0) {
         G.winT -= dt;
         // the reel plays in the gap the win screen was already waiting through
@@ -3710,7 +3758,9 @@ function update(dt) {
         else if (inP('TREE') && typeof ptOpen === 'function') ptOpen('PLAY');
         // OPTIONS / START OPENS HER CHARACTER MENU (js/charmenu.js, owner 2026-11-28), on the page she
         // last had open; the hero's world keeps its pause list
-        else if (inP('PAUSE')) { if (typeof cmOpen === 'function' && !isHero()) cmOpen(); else { G.state = 'PAUSE'; G.pauseIdx = 0; sfx('ui'); } }
+        // (the phone's ▐▌ is a pause button and opens on the System page, Resume first — playtest,
+        // 2026-12-03: it opened the Neural Tree, the page last looked at, which no pause button should)
+        else if (inP('PAUSE')) { if (typeof cmOpen === 'function' && !isHero()) cmOpen(keysP.VPAUSE ? 'PAUSE' : null); else { G.state = 'PAUSE'; G.pauseIdx = 0; sfx('ui'); } }
       }
     }
     if (player && G.roomDef) vlinkCam(dt);
@@ -6495,6 +6545,12 @@ const CUT_SKIP_HOLD = 0.8;
 // The next shot starts while this one still has CUT_XF seconds to run, and the two are dissolved
 // with BOTH moving — the outgoing picture is never a frozen still and there is never black between.
 const CUT_XF = 1.1;
+// the hold-to-skip line, in this player's own terms
+function cutSkipText() {
+  if (typeof PAD !== 'undefined' && PAD && PAD.on) return t('cut_skip_pad');
+  if (typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled) return t('cut_skip_touch');
+  return t('cut_skip');
+}
 function updateCut(dt) {
   const ct = G.cut;
   if (!ct) { G.state = 'PLAY'; return; }
@@ -6734,8 +6790,15 @@ function drawCut() {
     // prompt brightens the moment contact starts and a bar fills under it, so
     // the second of deliberate pressure reads as progress rather than as the
     // game ignoring them — and letting go visibly costs nothing.
-    c.globalAlpha = k > 0 ? 1 : 0.35 + Math.sin(performance.now() / 420) * 0.12;
-    ftxt(t('cut_skip'), 480, 516, 15, k > 0 ? '#eaf4ff' : '#9fb8c8', 'center');
+    // (said for the hands she has — a phone is held, not keyed — and on a plate at a strength a
+    // player can read: at 0.35 of a grey it was nearly invisible — playtest, 2026-12-03)
+    const skipTxt = cutSkipText();
+    c.font = '700 16px "Segoe UI", Tahoma, sans-serif';
+    const sw2 = c.measureText(skipTxt).width + 28;
+    c.globalAlpha = k > 0 ? 0.8 : 0.6;
+    c.fillStyle = 'rgba(4,8,12,0.85)'; rr(c, 480 - sw2 / 2, 503, sw2, 26, 8); c.fill();
+    c.globalAlpha = k > 0 ? 1 : 0.88 + Math.sin(performance.now() / 420) * 0.08;   // breathes, never dim
+    ftxt(skipTxt, 480, 516, 16, k > 0 ? '#ffffff' : '#dce8f2', 'center');
     if (k > 0) {
       const W = 96, H = 3, X = 480 - W / 2, Y = 524;
       c.fillStyle = 'rgba(160,190,210,0.28)';
@@ -13455,7 +13518,7 @@ function rubbleTick(dt) {
     if (d < nd) { nd = d; near = r; }
     // the nudge, once: she is standing at a hole she cannot enter, and the
     // game has never asked her to hit scenery before
-    if (!r.told && d < 150) { r.told = 1; G.toast(t('rub_hint')); }
+    if (!r.told && d < 150) { r.told = 1; G.toast(ctlFill(t('rub_hint'))); }
   }
   G.rubble = near || G.rubbles[0] || null;
 }
@@ -13548,7 +13611,7 @@ function gateEnter() {
   if (gateLocked(G2) || ringAsleep(G2) || (G.ringWake && G.ringWake.def === G2)) {
     if (!gateLocked(G2)) return false;                 // unlocked and waking: wait for it
     sfx('no'); cam.shake = Math.max(cam.shake, 1.6);
-    if ((G._rubToldT || 0) <= 0) { G._rubToldT = 2.2; G.toast(t(G2.lockLine || 'rub_hint')); }
+    if ((G._rubToldT || 0) <= 0) { G._rubToldT = 2.2; G.toast(ctlFill(t(G2.lockLine || 'rub_hint'))); }
     return false;
   }
   const buried = rubbleFor(G2);
@@ -13557,7 +13620,7 @@ function gateEnter() {
     buried.shake = Math.max(buried.shake, 0.35);
     cam.shake = Math.max(cam.shake, 2.4);
     burst(buried.x, buried.y - 90, 6, '#8b7d68', 120, 0.6, 40, 2.2, true);
-    if ((G._rubToldT || 0) <= 0) { G._rubToldT = 2.2; G.toast(t('rub_hint')); }
+    if ((G._rubToldT || 0) <= 0) { G._rubToldT = 2.2; G.toast(ctlFill(t('rub_hint'))); }
     return false;
   }
   // the vanishing point: the gap between the doors, in SCREEN space, since the
@@ -13818,7 +13881,7 @@ function updateGateWalk(dt) {
       player.vx = 0; player.vy = 0;
       player.face = player.faceVis = 1;
       if (g.def && g.def.ax != null) gateSetDown();   // a door with no declared arrival keeps the drop it always had
-      player.lastSafe = { x: player.x, y: player.y };
+      player.lastSafe = { x: player.x, y: player.y, room: G.roomId };
     }
     if (typeof packCarryArm === 'function') packCarryArm();   // through the ring with her
   }
@@ -15045,7 +15108,7 @@ function drawStatics(P) {
       if (NPC_TALL[s.extra] && !(typeof isHero === 'function' && isHero())) ly = Math.min(ly, s.y + s.h - NPC_TALL[s.extra].h - 8);
     }
     const lt = ol || label;
-    ftxt(typeof ctlFill === 'function' ? ctlFill(lt) : lt, s.x + s.w / 2, ly, 13, '#eef3fa', 'center', 'rgba(120,220,255,0.8)');
+    worldPrompt(typeof ctlFill === 'function' ? ctlFill(lt) : lt, s.x + s.w / 2, ly, 14, '#eef3fa', 'rgba(120,220,255,0.8)');
   }
 }
 // ---------------------------------------------------------------------------
@@ -15086,6 +15149,49 @@ function drawSpikeMenace() {
     c.fillRect(X + 2, Y + TILE - 10, TILE - 4, 2);
   }
   c.restore();
+}
+// ---------------------------------------------------------------------------
+// A PROMPT STANDS IN FRONT OF THE SCENERY (playtest, 2026-12-03). The words a
+// room says to her — the loose rock's "stand on it, hold ▼ and strike", the
+// pod's "E — Rest", the marble's caption — were drawn in the world pass at
+// their own depth, so the palm trunks and the near plate drawn after them cut
+// straight through the sentence, and the tutorial's arrow sat on the pod's
+// label. They are queued where they are worked out and drawn together after
+// the last of the scenery, on a plate of their own, and stepped up clear of
+// the tutorial's arrow when it stands where they would.
+// ---------------------------------------------------------------------------
+const WPROMPTS = [];
+function worldPrompt(text, x, y, size, color, glow, alpha) {
+  if (!text) return;
+  WPROMPTS.push({ text: String(text), x, y, size: size || 13, color: color || '#eef3fa', glow: glow || null,
+    alpha: alpha == null ? 1 : alpha });
+}
+function drawWorldPrompts() {
+  if (!WPROMPTS.length) return;
+  const z = typeof worldZoom === 'function' ? worldZoom() : 1;
+  const A = G.tutArrowPrev;
+  c.save();
+  c.translate(-Math.round(camSX()), -Math.round(camSY()));
+  for (const P of WPROMPTS) {
+    c.font = '700 ' + P.size + 'px "Segoe UI", Tahoma, sans-serif';
+    const w = c.measureText(P.text).width + 16, h = P.size + 10;
+    let y = P.y;
+    if (A && typeof worldScreenX === 'function') {
+      const sx = worldScreenX(P.x), sy = worldScreenY(y);
+      if (sx + w * z / 2 > A.x0 && sx - w * z / 2 < A.x1 && sy + h * z / 2 > A.y0 && sy - h * z / 2 < A.y1)
+        y -= (sy + h * z / 2 - A.y0 + 6) / Math.max(0.2, z);
+    }
+    P.drawnY = y;
+    c.globalAlpha = P.alpha * 0.72;
+    c.fillStyle = 'rgba(4,8,14,0.85)';
+    rr(c, P.x - w / 2, y - h / 2, w, h, 7); c.fill();
+    c.globalAlpha = P.alpha;
+    ftxt(P.text, P.x, y + 1, P.size, P.color, 'center', P.glow);
+  }
+  c.restore();
+  c.globalAlpha = 1;
+  G.wPromptsDrawn = WPROMPTS.map(P => ({ text: P.text, x: P.x, y: P.drawnY, size: P.size }));
+  WPROMPTS.length = 0;
 }
 function drawBreakHint() {
   if (!player || player.dead || !G.grid) return;
@@ -15140,7 +15246,8 @@ function drawBreakHint() {
   let rang = false;
   if (rangMap) for (const k2 in rangMap) { const tx2 = (+k2) % 4096, ty2 = ((+k2) - tx2) / 4096; if (Math.abs(tx2 - best.tx) <= 2 && Math.abs(ty2 - top) <= 2) { rang = true; break; } }
   const say = rang || BREAK_LINGER.t >= BREAK_LINGER_S;
-  const msg = t(below ? 'break_down' : 'break_hit');
+  // (the control as THIS player holds it: ▼ and the claw on a phone, the keys on a keyboard, the pad's buttons)
+  const msg = typeof ctlFill === 'function' ? ctlFill(t(below ? 'break_down' : 'break_hit')) : t(below ? 'break_down' : 'break_hit');
   // a floor block sits at her feet, so the line has to clear her head
   const bx = best.tx * TILE + 16, by = top * TILE - (below ? 46 : 16);
   const pu = 0.55 + Math.sin(performance.now() / 260) * 0.45;
@@ -15151,7 +15258,7 @@ function drawBreakHint() {
   gr.addColorStop(0, PAL[G.roomDef.zone].edge); gr.addColorStop(1, 'rgba(0,0,0,0)');
   c.fillStyle = gr; c.beginPath(); c.arc(bx, top * TILE + 16, 34, 0, 7); c.fill();
   c.restore();
-  if (say) ftxt(msg, bx, by, 12, '#eef3fa', 'center', 'rgba(120,220,255,0.85)');
+  if (say) worldPrompt(msg, bx, by, 14, '#eef3fa', 'rgba(120,220,255,0.85)');
 }
 // how long she may stand by an unopened rock before the words come, and the
 // clock that counts it (per rock: walking to another one starts it again)
@@ -16536,12 +16643,10 @@ function drawHUD() {
     // on — a plate makes it legible, it does not make it welcome there. The band
     // under the HUD is the one part of the frame that is empty in almost every
     // room, and it is where the eye already goes for the zone name.
-    const toastY = (G.state === 'DIALOG' || G.state === 'OFFER') ? 178 : 146;
-    G.toasts.forEach((tt, i) => {
-      // stacked DOWNWARD from the band: upward walked them into the zone banner
-      const a = clamp(tt.t, 0, 1), y = toastY + i * 30;
+    toastLayout().forEach(R => {
+      const tt = R.tt, y = R.y + 14, w = R.w;
+      const a = clamp(tt.t, 0, 1);
       c.font = '700 15px "Segoe UI", Tahoma, sans-serif';
-      const w = Math.min(880, c.measureText(tt.text).width + 34);
       c.globalAlpha = a * 0.86;
       c.fillStyle = 'rgba(6,10,17,0.9)';
       rr(c, 480 - w / 2, y - 14, w, 28, 8); c.fill();
@@ -16575,6 +16680,31 @@ function drawHUD() {
     }
     c.restore();
   }
+}
+// WHERE EACH NOTICE STANDS, worked out once for everything that must keep out
+// of its way (the goal line, js/opening.js opGoalRect). Stacked DOWNWARD from
+// the band under the HUD (upward walked them into the zone banner), each on its
+// own plate with a clear gap between plates — two notices at 30 px on 28 px
+// plates touched, and read as one smeared line (playtest, 2026-12-03: the
+// grapple's and the soar's arrived together in the Hum) — and never on the
+// lesson chip: on a phone the chip stands in this very band, and "Solved! +10
+// IQ" was printed across "Into the meadow". The stack steps below the chip.
+const TOAST_H = 28, TOAST_STEP = 36;
+function toastLayout() {
+  let y0 = ((G.state === 'DIALOG' || G.state === 'OFFER') ? 178 : 146) - TOAST_H / 2;
+  const chip = G.tutChip;
+  const n = Math.max(1, (G.toasts || []).length);
+  if (chip && chip.at === (G.simClock || 0) && y0 < chip.y + chip.h + 6 && y0 + (n - 1) * TOAST_STEP + TOAST_H > chip.y - 6)
+    y0 = chip.y + chip.h + 10;
+  const out = [];
+  c.save();
+  c.font = '700 15px "Segoe UI", Tahoma, sans-serif';
+  (G.toasts || []).forEach((tt, i) => {
+    const w = Math.min(880, c.measureText(tt.text).width + 34);
+    out.push({ tt, x: 480 - w / 2, y: y0 + i * TOAST_STEP, w, h: TOAST_H });
+  });
+  c.restore();
+  return out;
 }
 function lightAt(x, y, r, color, a) {
   if (!color) return;
@@ -16792,6 +16922,8 @@ function drawGroundBelow() {
 }
 function drawWorldFrame() {
   const P = PAL[G.roomDef.zone];
+  // this frame's world prompts start empty; the tutorial arrow drawn last frame is what they keep clear of
+  WPROMPTS.length = 0; G.tutArrowPrev = G.tutArrowBox; G.tutArrowBox = null;
   // the world's own view: at a zoom below 1 the world is drawn small about the frame's centre
   // (js/presentation.js WORLD_VIEW); the backdrop stays the picture's, on the canvas itself
   worldViewBegin(c);
@@ -17256,7 +17388,10 @@ function drawWorldFrame() {
     // balanced by construction — draw() is hundreds of lines with its own
     // nested transforms, and an alpha set inside it has no single safe place
     // to be put back.
-    if (player.iT > 0 && Math.floor(player.iT * 18) % 2 === 0) c.globalAlpha = 0.4;
+    // ...and 0.4 was still too far (2026-12-03, the playtest): struck in NULLFANG's leaves or in the
+    // lion's own body, her dimmed frames let the metal leaves show through and she was lost in them.
+    // 0.7 still blinks; she never fades into what she stands in front of (tests/boss-handoff.cjs)
+    if (player.iT > 0 && Math.floor(player.iT * 18) % 2 === 0) c.globalAlpha = PLAYER_BLINK_A;
     c.translate(-Math.round(camSX()), -Math.round(camSY()));
     // (in MIREJAW's jaws she is drawn by him, under his teeth: js/mirejaw.js mjHoldsHer)
     if(!(typeof drawRatchetReleaseHero==='function'&&drawRatchetReleaseHero(c))&&!(typeof mjHoldsHer==='function'&&mjHoldsHer())&&!(typeof wrDrawHer==='function'&&wrDrawHer(c)))player.draw(c);
@@ -17385,6 +17520,7 @@ function drawWorldFrame() {
     }
     scanOverlay();
   });
+  drawWorldPrompts();               // the room's words, in front of every piece of scenery
   drawHazardRescue();               // the way back from a hazard is a cut, shown (hazardRescue)
   drawVLinkFade();                  // just crossed a seamless seam: the room she left, easing out (finished frame over finished frame)
   worldViewEnd(c);
@@ -20589,8 +20725,28 @@ function drawMap() {
     ftxt(b.icon, b.x, b.y, b.icon.length > 1 ? 12 : 19, '#cfe8ff', 'center');
   }
   ftxt(Math.round(mapView.z * 100) + '%', 900, 96, 12, '#7d93a8', 'center');
-  ftxt('◎ ' + t('map_here') + '   ◇ ' + t('map_goal') + '   ◆ ' + t('rest').replace(/^(E|\{INT\}) — /, '') + '   ☠ ' + t('map_boss') + '   ⚙ ' + t('map_shop') + '   ∩ ' + t('map_cave'), 480, 502, 13, '#7d93a8');
-  ftxt(t('map_ctl'), 480, 522, 12, '#5f7488');
+  // THE FOOT OF THE MAP, READABLE AND IN HER OWN CONTROLS (playtest, 2026-12-03: a phone was told
+  // "wheel / Z·X zoom · E fit · Q recentre · M close" in 12 px of grey). The legend and the help sit
+  // on one plate at a size a phone can read; the help is the keyboard's, the pad's or the fingers'.
+  const legend = '◎ ' + t('map_here') + '   ◇ ' + t('map_goal') + '   ◆ ' + t('rest').replace(/^(E|\{INT\}) — /, '') + '   ☠ ' + t('map_boss') + '   ⚙ ' + t('map_shop') + '   ∩ ' + t('map_cave');
+  const help = mapCtlText();
+  c.save();
+  c.font = '700 15px "Segoe UI", Tahoma, sans-serif';
+  const fw = Math.min(940, Math.max(c.measureText(legend).width, c.measureText(help).width) + 36);
+  c.fillStyle = 'rgba(5,9,14,0.8)'; rr(c, 480 - fw / 2, 484, fw, 52, 9); c.fill();
+  c.restore();
+  ftxt(legend, 480, 500, 14, '#c3d2de');
+  c.font = '700 15px "Segoe UI", Tahoma, sans-serif';
+  const hs = help ? Math.min(15, 15 * 900 / Math.max(1, c.measureText(help).width)) : 0;
+  if (help) ftxt(help, 480, 522, hs, '#e6eef5');
+  G.mapHelp = { text: help, size: hs };          // what the foot said, for tests/phone-text.cjs
+}
+// the map's help line for the hands on the controls now
+function mapCtlText() {
+  if (typeof PAD !== 'undefined' && PAD && PAD.on)
+    return t('map_ctl_pad').replace(/\{([A-Z]+)\}/g, (m, a) => typeof ctlName === 'function' ? ctlName(a) : a);
+  if (typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled) return t('map_ctl_touch');
+  return t('map_ctl');
 }
 // the three on-screen controls, shared by the mouse and the touch layer
 function mapButtons() {
@@ -20853,6 +21009,9 @@ function mainLoop(tms) {
   // wall and any harness weighting by real elapsed ms is charging the fight for
   // time it never got. tests/bosspace.cjs did exactly that and carried a
   // documented flake for it. One addition per frame, no branch, no allocation.
+  // A PHONE HELD UPRIGHT HOLDS THE WORLD (js/touch.js tUprightStep): the rotate
+  // screen is up, so nothing steps — not a machine, not a timer, not a film.
+  if (typeof tUprightStep === 'function' && tUprightStep()) acc = 0;
   G.simClock = (G.simClock || 0) + acc;
   while (acc > 1e-4) {
     const st = Math.min(acc, SIM_STEP);

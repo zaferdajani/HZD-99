@@ -193,7 +193,7 @@ function swHatchStep(g, dt) {
       player.x = (L.tx + L.wT / 2) * TILE - player.w / 2;
       player.y = 1 * TILE; player.vx = 0; player.vy = 60; player.on = false;
       player.face = player.faceVis = 1;
-      player.lastSafe = { x: player.x, y: (L.top) * TILE - player.h - 4 };
+      player.lastSafe = { x: player.x, y: (L.top) * TILE - player.h - 4, room: G.roomId };
     }
     SW.hatchArrive = false;
     if (typeof packCarryArm === 'function') packCarryArm();   // down the hatch with her, once she lands

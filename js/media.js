@@ -708,6 +708,26 @@ const MEDIA_SRC = {
     eagleParts: 'assets/characters/eagle_parts.webp',
     // the frost boss: GLACIERE, corrupted unicorn — figures, parts and fx
     glaciereParts: 'assets/characters/glaciere_parts.webp',
+    // GLACIERE'S BODY: ChatGPT's sheets cut into one strip per move (tools/glaciere-cut.py, measured in js/glaciere-art.js)
+    glcStrip_idle: 'assets/characters/glaciere/glc_idle.webp',
+    glcStrip_walk: 'assets/characters/glaciere/glc_walk.webp',
+    glcStrip_run: 'assets/characters/glaciere/glc_run.webp',
+    glcStrip_air: 'assets/characters/glaciere/glc_air.webp',
+    glcStrip_awake: 'assets/characters/glaciere/glc_awake.webp',
+    glcStrip_atk1: 'assets/characters/glaciere/glc_atk1.webp',
+    glcStrip_atk2: 'assets/characters/glaciere/glc_atk2.webp',
+    glcStrip_atk3: 'assets/characters/glaciere/glc_atk3.webp',
+    glcStrip_atk4: 'assets/characters/glaciere/glc_atk4.webp',
+    glcStrip_special1: 'assets/characters/glaciere/glc_special1.webp',
+    glcStrip_special2: 'assets/characters/glaciere/glc_special2.webp',
+    glcStrip_hurt: 'assets/characters/glaciere/glc_hurt.webp',
+    glcStrip_stagger: 'assets/characters/glaciere/glc_stagger.webp',
+    glcStrip_orbs: 'assets/characters/glaciere/glc_orbs.webp',
+    glcStrip_datacorrupt: 'assets/characters/glaciere/glc_datacorrupt.webp',
+    glcStrip_thunderbolt: 'assets/characters/glaciere/glc_thunderbolt.webp',
+    glcStrip_collapse: 'assets/characters/glaciere/glc_collapse.webp',
+    glcStrip_purify: 'assets/characters/glaciere/glc_purify.webp',
+    glcStrip_brace: 'assets/characters/glaciere/glc_brace.webp',
     // the forge boss: FURNACE CHOIR, corrupted mecha dragon — poses, parts,
     // the glow core and the lava ring
     dragonParts: 'assets/characters/dragon_parts.webp',
@@ -737,6 +757,12 @@ const MEDIA_SRC = {
     bugDragonfly: 'assets/fx/insects/dragonfly.webp',
     bugMoth: 'assets/fx/insects/moth.webp',
     // the bosses' attacks, generated and drawn as light (js/bossvfx.js, tools/vfxstrip.py)
+    // GLACIERE'S SNOWSTORM: the Frozen Archives' own generated snow and gust (tools/glaciere-storm-fx.py)
+    bvfx_glc_storm_snow: 'assets/fx/boss/glc_storm_snow.webp',
+    bvfx_glc_storm_gust: 'assets/fx/boss/glc_storm_gust.webp',
+    bvfx_glc_thunder_charge: 'assets/fx/boss/glc_thunder_charge.webp',
+    bvfx_glc_thunder_bolt: 'assets/fx/boss/glc_thunder_bolt.webp',
+    bvfx_glc_thunder_ice: 'assets/fx/boss/glc_thunder_ice.webp',
     bvfx_agent_bolt: 'assets/fx/boss/agent_bolt.webp',
     bvfx_agent_burst: 'assets/fx/boss/agent_burst.webp',
     bvfx_agent_pillar: 'assets/fx/boss/agent_pillar.webp',
@@ -848,6 +874,19 @@ const MEDIA_SRC = {
     hz_winsting: 'assets/sfx/hz_winsting.ogg',
   },
   audio: {
+    // her hooves on the ice and the snowstorm: edits of the archived CC0 foley (tools/glaciere-storm-fx.py)
+    glc_push: 'assets/sfx/glaciere/glc_push.ogg',
+    glc_land0: 'assets/sfx/glaciere/glc_land0.ogg',
+    glc_land1: 'assets/sfx/glaciere/glc_land1.ogg',
+    glc_hoof0: 'assets/sfx/glaciere/glc_hoof0.ogg',
+    glc_hoof1: 'assets/sfx/glaciere/glc_hoof1.ogg',
+    glc_storm_tell: 'assets/sfx/glaciere/glc_storm_tell.ogg',
+    glc_storm_gust0: 'assets/sfx/glaciere/glc_storm_gust0.ogg',
+    glc_storm_gust1: 'assets/sfx/glaciere/glc_storm_gust1.ogg',
+    glc_thunder_tell: 'assets/sfx/glaciere/thunder_tell.ogg',
+    glc_thunder_snap: 'assets/sfx/glaciere/thunder_snap.ogg',
+    glc_thunder_crack0: 'assets/sfx/glaciere/thunder_crack0.ogg',
+    glc_thunder_crack1: 'assets/sfx/glaciere/thunder_crack1.ogg',
     // THE ALPHA'S OWN VOICE (owner, 2026-11-20: "It sounds like I'm listening
     // to piano or electric ... instead of an actual animalistic, wolf-like
     // howlings"). The howl and the far howl are real wolves — public-domain
@@ -1356,11 +1395,96 @@ function artBmTick() {
   P.drawImage = function (im, a, b, c2, d, e, f, g, h) {
     const bm = im && im.__bm;
     if (bm) { im.__use = ART_BM.t; im = bm; }
+    else if (im && im.__k !== undefined) im.__use = ART_BM.t;     // a sheet or a copy of one, drawn now (artTrim)
     const n = arguments.length;
     return n >= 9 ? raw.call(this, im, a, b, c2, d, e, f, g, h) : n >= 5 ? raw.call(this, im, a, b, c2, d) : raw.call(this, im, a, b);
   };
   P.drawImage.__artBm = 1;
 })();
+// ===========================================================================
+// WHAT SHE HAS LEFT BEHIND IS LET GO (playtest, 2026-12-03: "on a phone emulation
+// the renderer reached 1.3 GB and the page crashed twice").
+//
+// Measured before (tests/mem-trim.cjs, a phone-sized page walked through every
+// room once): 400 MB of live canvases and 345 sheets held, growing with every new
+// room and never coming down — the sheets themselves (MEDIA_RAW) and the graded
+// copies made of them (the backdrop lift, the pop grade, the soft edge, the cut
+// atlas: one full-size canvas each) were kept for the whole session, so a long
+// run held every picture it had ever drawn, twice. Only the decoded bitmaps
+// (ART_BM above) had a ceiling.
+//
+// Now each sheet's footprint is counted with its copies, and when the total is
+// over the device's ceiling the least recently drawn are forgotten — never one
+// within a door of her (ART_BM.near: this room, its neighbours and her own body),
+// never the four that must never pop in, never one drawn in the last
+// ART_TRIM.idle frames. Forgotten means: the bitmap closed and the entries
+// dropped, so the sheet and its copies are the collector's (a body that still
+// holds one keeps drawing it — nothing is emptied under it). The next time anything asks for the sheet the lazy map fetches it
+// again — the quarter-scale copy first (mediaLow), from the HTTP cache — so a
+// room she walks back into is drawn, at worst a beat soft. Checked on loadRoom.
+// ===========================================================================
+const ART_TRIM = { idle: 1800, evicted: 0, bytes: 0, cap: 0,
+  keep: { roster: 1, npcs: 1, platforms: 1, slashFx: 1 } };
+function artTrimCap() {
+  if (ART_TRIM.cap) return ART_TRIM.cap;
+  const nav = typeof navigator !== 'undefined' ? navigator : {};
+  const mem = nav.deviceMemory || 0, touch = (nav.maxTouchPoints || 0) > 0;
+  ART_TRIM.cap = (touch ? (mem && mem <= 2 ? 160 : mem >= 8 ? 320 : 240) : 640) * 1048576;
+  return ART_TRIM.cap;
+}
+const artPx = (c) => (c && (c.naturalWidth || c.width) || 0) * (c && (c.naturalHeight || c.height) || 0) * 4;
+// the full-size copies made of sheet `k` (each a canvas of its own, or the sheet itself when tainted)
+function artCopies(k) {
+  const out = [], im = MEDIA_RAW[k];
+  const add = (c) => { if (c && c !== im && c.getContext && out.indexOf(c) < 0) out.push(c); };
+  try { for (const ck in BG_LIFT) if (ck.slice(0, ck.lastIndexOf('@')) === k) add(BG_LIFT[ck]); } catch (e) {}
+  try { add(POP_ART[k]); add(POP_ART['soft:' + k]); } catch (e) {}
+  try { add(SOFT_ART[k]); } catch (e) {}
+  try { if (typeof ATLAS_PROC !== 'undefined') add(ATLAS_PROC[k]); } catch (e) {}
+  return out;
+}
+function artForget(k) {
+  const im = MEDIA_RAW[k];
+  try { for (const ck in BG_LIFT) if (ck.slice(0, ck.lastIndexOf('@')) === k) { delete BG_LIFT[ck]; delete BG_LIFT_SRC[ck]; } } catch (e) {}
+  try { delete POP_ART[k]; delete POP_RUN[k]; delete POP_ART['soft:' + k]; } catch (e) {}
+  try { delete SOFT_ART[k]; } catch (e) {}
+  try { if (typeof ATLAS_PROC !== 'undefined') delete ATLAS_PROC[k]; } catch (e) {}
+  if (im) {
+    artBmDrop(im);
+    const i = ART_BM.items.indexOf(im); if (i >= 0) ART_BM.items.splice(i, 1);
+    im.__blob = null; im.onload = null;
+  }
+  delete MEDIA_RAW[k]; delete MEDIA_LOW[k]; delete MEDIA_PEND[k];
+  ART_TRIM.evicted++;
+}
+// loadRoom: over the ceiling, forget the least recently drawn of what she has left behind
+function artTrim() {
+  const cap = artTrimCap(), now = ART_BM.t, list = [];
+  let total = 0;
+  for (const k in MEDIA_RAW) {
+    const im = MEDIA_RAW[k];
+    if (!im || !im.naturalWidth) continue;
+    const cps = artCopies(k);
+    // (a sheet never drawn holds its file, not its pixels: it counts once drawn)
+    let bytes = im.__use != null ? artPx(im) : 0, use = im.__use != null ? im.__use : -1;
+    for (const c of cps) { bytes += artPx(c); if (c.__use != null) use = Math.max(use, c.__use); }
+    if (!bytes) continue;
+    total += bytes;
+    list.push({ k, bytes, use });
+  }
+  ART_TRIM.bytes = total;
+  if (total <= cap) return 0;
+  list.sort((a, b) => a.use - b.use);
+  let n = 0;
+  for (const it of list) {
+    if (total <= cap) break;
+    if (ART_TRIM.keep[it.k] || ART_BM.near[it.k] || now - it.use < ART_TRIM.idle) continue;
+    if (typeof BODY_KEYS !== 'undefined' && BODY_KEYS.indexOf(it.k) >= 0) continue;
+    artForget(it.k); total -= it.bytes; n++;
+  }
+  ART_TRIM.bytes = total;
+  return n;
+}
 function mediaLow(k) {
   const L = (typeof window !== 'undefined') && window.LOWRES;
   if (!L || !L[k] || MEDIA_RAW[k] || MEDIA_LOW[k]) return;
@@ -1532,6 +1656,7 @@ function softArt(key) {
     cv.naturalWidth = W; cv.naturalHeight = H;
     out = cv;
   } catch (e) { out = im; }                              // tainted canvas: ship it raw
+  if (out !== im) out.__k = key;          // (a copy of the sheet: artTrim counts it with it)
   SOFT_ART[key] = out;
   return out;
 }
@@ -1635,6 +1760,7 @@ function bgLift(key, src, gamma) {
     }
     x.putImageData(id, 0, 0);
     cv.naturalWidth = cv.width; cv.naturalHeight = cv.height;
+    cv.__k = key;
     out = cv;
   } catch (e) {}                                           // tainted: ship it raw
   BG_LIFT[ck] = out;
@@ -1687,6 +1813,7 @@ function* popArtSteps(key, src, lift) {
       }
     }
     cv.naturalWidth = cv.width; cv.naturalHeight = cv.height;
+    cv.__k = key;
     out = cv;
   } catch (e) {}                                           // tainted: ship it raw
   if (!src && MEDIA_RAW[key] !== im) return null;          // replaced while it ran
