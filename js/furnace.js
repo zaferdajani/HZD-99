@@ -308,7 +308,12 @@ function fcStripImg(mv) {
   if (typeof mediaFetch === 'function') mediaFetch(key);
   return null;
 }
-function fcWarm() { if (typeof mediaFetch === 'function' && typeof FC_ART !== 'undefined') for (const mv in FC_ART.moves) mediaFetch('fcStrip_' + mv); }
+function fcWarm() {
+  if (typeof mediaFetch === 'function' && typeof FC_ART !== 'undefined') for (const mv in FC_ART.moves) mediaFetch('fcStrip_' + mv);
+  // his effects too, the moment the fight is entered, so a front never waits on the wire (and the circle is never shown)
+  if (typeof bossVfxPrefetch === 'function' && typeof BOSS_VFX !== 'undefined')
+    bossVfxPrefetch(['fc_hymn_front', 'fc_hymn_haze', 'fc_hymn_break', 'fc_breath_gather', 'fc_breath_beam', 'fc_breath_fork'].filter(k => BOSS_VFX[k]));
+}
 // the sheet's own pixels, pushed hot (meltdown) or cooled (an opening): a tinted copy of the strip, never a glow
 function fcTint(mv, im, hot) {
   const k = mv + ':' + (hot === 'stoke' ? 'stoke' : hot ? 'hot' : 'cool');

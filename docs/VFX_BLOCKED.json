@@ -1,0 +1,264 @@
+{
+ "agentrig.js": {
+  "arc": 1,
+  "radial": 1
+ },
+ "alphakit.js": {
+  "arc": 1,
+  "radial": 1
+ },
+ "atlas.js": {
+  "ellipse": 1,
+  "radial": 1
+ },
+ "beast.js": {
+  "arc": 7,
+  "ellipse": 5,
+  "radial": 9,
+  "blur": 2
+ },
+ "boss_aaa_fix.js": {
+  "arc": 3,
+  "blur": 3
+ },
+ "braid.js": {
+  "arc": 2,
+  "ellipse": 2,
+  "blur": 4
+ },
+ "charmenu.js": {
+  "arc": 16,
+  "ellipse": 3,
+  "radial": 5
+ },
+ "conduits-road.js": {
+  "ellipse": 2
+ },
+ "data_conduits_npc_fix.js": {
+  "arc": 1,
+  "ellipse": 1,
+  "radial": 1,
+  "blur": 1
+ },
+ "diag.js": {
+  "arc": 4,
+  "blur": 4
+ },
+ "drowned.js": {
+  "arc": 7,
+  "ellipse": 8
+ },
+ "eagle.js": {
+  "arc": 2,
+  "radial": 2,
+  "blur": 2
+ },
+ "engine.js": {
+  "arc": 2,
+  "ellipse": 8,
+  "radial": 1,
+  "blur": 2
+ },
+ "entities.js": {
+  "arc": 122,
+  "ellipse": 71,
+  "radial": 35,
+  "blur": 110
+ },
+ "furnace-fight.js": {
+  "arc": 1,
+  "ellipse": 2
+ },
+ "furnace.js": {
+  "arc": 1,
+  "ellipse": 2,
+  "radial": 2
+ },
+ "fxgl.js": {
+  "ellipse": 1
+ },
+ "game.js": {
+  "arc": 141,
+  "ellipse": 71,
+  "radial": 81,
+  "blur": 104
+ },
+ "glaciere.js": {
+  "arc": 2,
+  "ellipse": 1,
+  "radial": 2,
+  "blur": 1
+ },
+ "glimpse.js": {
+  "arc": 1,
+  "radial": 1
+ },
+ "grapple.js": {
+  "arc": 1
+ },
+ "gravehorn.js": {
+  "arc": 11,
+  "ellipse": 10,
+  "radial": 4
+ },
+ "hum-bosses.js": {
+  "ellipse": 1
+ },
+ "hum-foes.js": {
+  "arc": 5,
+  "ellipse": 10,
+  "radial": 1
+ },
+ "hum-rig.js": {
+  "arc": 1,
+  "ellipse": 4
+ },
+ "hum-road.js": {
+  "arc": 5,
+  "ellipse": 7
+ },
+ "hum-spiders.js": {
+  "arc": 11,
+  "ellipse": 22,
+  "radial": 7
+ },
+ "hum-world.js": {
+  "ellipse": 3,
+  "radial": 3
+ },
+ "infection-eyes.js": {
+  "radial": 1
+ },
+ "lang.js": {
+  "arc": 1,
+  "blur": 1
+ },
+ "loadout.js": {
+  "arc": 2
+ },
+ "mat.js": {
+  "arc": 6,
+  "ellipse": 1,
+  "radial": 1,
+  "blur": 4
+ },
+ "mirejaw.js": {
+  "ellipse": 1
+ },
+ "mobility_fix.js": {
+  "ellipse": 1
+ },
+ "model3d.js": {
+  "arc": 2
+ },
+ "mother.js": {
+  "arc": 23,
+  "ellipse": 8,
+  "radial": 8
+ },
+ "nfcover.js": {
+  "arc": 1,
+  "radial": 1
+ },
+ "opening.js": {
+  "arc": 1,
+  "radial": 1
+ },
+ "panels.js": {
+  "blur": 1
+ },
+ "parry.js": {
+  "arc": 5,
+  "blur": 3
+ },
+ "pets.js": {
+  "ellipse": 3
+ },
+ "piranha.js": {
+  "arc": 5,
+  "ellipse": 1
+ },
+ "prism.js": {
+  "arc": 4,
+  "ellipse": 12,
+  "radial": 1,
+  "blur": 8
+ },
+ "progress.js": {
+  "ellipse": 6,
+  "radial": 2,
+  "blur": 6
+ },
+ "purification.js": {
+  "arc": 1,
+  "radial": 1,
+  "blur": 1
+ },
+ "riddles.js": {
+  "arc": 3,
+  "radial": 1,
+  "blur": 2
+ },
+ "ripple.js": {
+  "arc": 5,
+  "radial": 2
+ },
+ "sewer.js": {
+  "ellipse": 1
+ },
+ "smoker.js": {
+  "arc": 7,
+  "ellipse": 5,
+  "radial": 4
+ },
+ "spider-cave.js": {
+  "ellipse": 6,
+  "radial": 1
+ },
+ "story-repair.js": {
+  "arc": 1
+ },
+ "touch.js": {
+  "arc": 13,
+  "radial": 3,
+  "blur": 1
+ },
+ "trials.js": {
+  "arc": 5,
+  "radial": 1,
+  "blur": 4
+ },
+ "types.js": {
+  "arc": 2,
+  "blur": 6
+ },
+ "venom.js": {
+  "ellipse": 2
+ },
+ "venomspire.js": {
+  "arc": 2,
+  "ellipse": 3
+ },
+ "water.js": {
+  "arc": 1,
+  "ellipse": 1,
+  "radial": 1
+ },
+ "webs.js": {
+  "arc": 2,
+  "ellipse": 3,
+  "radial": 1
+ },
+ "widowloom.js": {
+  "arc": 1,
+  "ellipse": 4,
+  "radial": 4
+ },
+ "winch.js": {
+  "arc": 1
+ },
+ "wolves.js": {
+  "arc": 1,
+  "radial": 1
+ }
+}

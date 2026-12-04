@@ -162,6 +162,46 @@ function fcStart(b, mv) {
   }
 }
 
+// ---------------------------------------------------------------- THE FORGE HYMN'S FRONTS
+// GPT's three sheets (docs/logbook/web/forge_hymn.md): the front, its spent haze, and its break under the Song.
+// SHIPPED is "its strips are in the build" — not "loaded": once shipped, the circle is never drawn again, and a frame
+// whose strip has not arrived yet draws nothing (they are fetched when the fight is entered, fcWarm).
+const FC_HYMN_FX = ['fc_hymn_front', 'fc_hymn_haze', 'fc_hymn_break'];
+function fcHymnArtShipped() { return typeof BOSS_VFX !== 'undefined' && FC_HYMN_FX.every(k => !!BOSS_VFX[k]); }
+// the hit is |distance - r| < 16 for a grounded body: on the floor, two fronts at his centre ± r. Each front's
+// bright leading edge is drawn ON the outer edge of that band; its body trails back toward him; the spent haze
+// lies behind it, all the way back to him, dull. Mirrored for the left-hand front.
+function fcDrawHymn(c, b) {
+  const floor = b.y + b.h, cx = b.cx(), t = b.anim || 0;
+  const cellOf = (name, k, loop) => { const V = BOSS_VFX[name]; return loop ? Math.floor(t * (V.fps || 12)) : clamp(k, 0, 0.999) * V.cells; };
+  const strip = (name, cell, x0, x1, h, a, flip) => {
+    const V = BOSS_VFX[name], im = bossVfxReady(name); if (!V || !im || !(a > 0.01) || Math.abs(x1 - x0) < 2) return;
+    const n = V.cells, i = V.loop ? ((Math.floor(cell) % n) + n) % n : clamp(Math.floor(cell), 0, n - 1);
+    const sw = im.naturalWidth / n, sh = im.naturalHeight;
+    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(1, a);
+    c.translate(x0, floor); if (flip) c.scale(-1, 1);
+    c.drawImage(im, i * sw, 0, sw, sh, 0, -h, Math.abs(x1 - x0), h);
+    c.restore();
+  };
+  const FW = 150, FH = 66;
+  if (b.hymn) {
+    const r = b.hymn.r, fade = clamp(1 - (r - 470) / 60, 0, 1);
+    for (const s of [1, -1]) {
+      const lead = cx + s * (r + 16), back = lead - s * FW;
+      // the spent haze behind it: from him out to the back of the front, dull and low
+      strip('fc_hymn_haze', cellOf('fc_hymn_haze', r / 520, false), cx, back, FH * 0.55, 0.55 * fade, s < 0);
+      strip('fc_hymn_front', cellOf('fc_hymn_front', 0, true), back, lead, FH, fade, s < 0);
+    }
+  }
+  if (b._hymnBroke) {
+    const r = b._hymnBroke.r, k = b._hymnBroke.t / 0.7;
+    for (const s of [1, -1]) {
+      const lead = cx + s * (r + 16);
+      strip('fc_hymn_break', cellOf('fc_hymn_break', k, false), lead - s * FW, lead, FH * 1.2, 1, s < 0);
+    }
+  }
+}
+
 // ---------------------------------------------------------------- THE BREATH
 // Its pictures are GPT's (docs/logbook/web/fire_breath.md: the gather, the beam, the fork, and his own breath
 // pack). Until every one of them is in the game the move is never dealt (fcVeto): no fire is drawn by code.

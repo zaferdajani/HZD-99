@@ -15491,10 +15491,12 @@ class Boss {
     }
     // the hymn: expanding rings. The Song cancels it — dissonance. That is the
     // whole reason this boss has bells.
+    if (this._hymnBroke && (this._hymnBroke.t += dt) > 0.7) this._hymnBroke = null;
     if (this.hymn) {
       const h = this.hymn;
       h.t += dt; h.r += 260 * dt;
       if (player.songT > 0) {                        // she sings over it
+        this._hymnBroke = { r: h.r, t: 0 };          // (the fronts break where they stood: fcDrawHymn)
         this.hymn = null;
         this.stagT = Math.max(this.stagT, 1.1);
         G.elemPop = { t: 0.6, x: this.cx(), y: this.y - 12, el: 'murr' };
@@ -15595,7 +15597,13 @@ class Boss {
       c.restore(); c.globalAlpha = 1;
       c.save(); c.translate(b.x, gy - 8); tendrils(c, 3, 16, b.t, b.x, 0.35 * glow); c.restore();
     }
-    if (this.hymn) {                                  // the ring of the bells
+    // THE FORGE HYMN'S FRONTS (owner via GPT, 2026-12-04: "two low, uneven fronts of hot air, embers, and grit
+    // running along the floor ... the dangerous edge aligned to the actual hit band"): GPT's sheets, once shipped,
+    // replace the circle outright (fcDrawHymn, js/furnace-fight.js) — and from then on the circle is never drawn,
+    // not even while the sheets are still loading. Until they ship the move is BLOCKED (docs/VFX_BLOCKED.md) and the
+    // old circle below stays as its readable warning.
+    if ((this.hymn || this._hymnBroke) && typeof fcHymnArtShipped === 'function' && fcHymnArtShipped()) fcDrawHymn(c, this);
+    else if (this.hymn) {                             // the ring of the bells (BLOCKED: the stand-in until the fronts land)
       const h = this.hymn;
       c.save(); c.globalAlpha = clamp(1 - h.r / 560, 0, 1);
       c.strokeStyle = MAT.molten.mid; c.lineWidth = 7;

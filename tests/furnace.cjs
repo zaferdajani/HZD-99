@@ -537,6 +537,33 @@ const check = (name, ok, detail) => {
   check('past the cut the two lines part and she stands safe between them', !br.cutFar.hit, br.cutFar);
   check('short of the cut the beam still burns', br.cutNear.hit, br.cutNear);
 
+  // ======================================================================
+  // 9. THE FORGE HYMN'S PICTURE (owner via GPT, 2026-12-04: "Replace that art, not the attack logic ... Don't remove a
+  //    readable warning until the replacement works ... loading never flashes the old circle")
+  // ======================================================================
+  const hy = await page.evaluate(() => {
+    F.unpin();
+    const b = F.stage(560, 300, { phase: 1 });
+    b.hymn = { t: 0, r: 120, n: 2 };
+    const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 600; const c = cv.getContext('2d');
+    let arcs = 0; const arc0 = c.arc; c.arc = function () { arcs++; return arc0.apply(this, arguments); };
+    const count = () => { arcs = 0; b.drawAbilities(c); return arcs; };
+    const shipped = fcHymnArtShipped();
+    const before = count();                                     // as the build is now
+    // the fronts SHIPPED but not yet on the wire: nothing is drawn, and never the circle
+    const saved = {};
+    for (const k of FC_HYMN_FX) { saved[k] = BOSS_VFX[k]; if (!BOSS_VFX[k]) BOSS_VFX[k] = { cells: 8, cw: 256, ch: 144, hot: [0.5, 1], loop: 1, fps: 12 }; }
+    const shippedArcs = count();
+    for (const k of FC_HYMN_FX) { if (saved[k]) BOSS_VFX[k] = saved[k]; else delete BOSS_VFX[k]; }
+    // the attack itself is untouched: a grounded body on the band is hurt, one in the air is not
+    const hit = (air) => { const c0 = player.cores; player.iT = 0; player.on = !air; player.x = b.cx() + 300 - player.w / 2; player.y = F.floor - player.h - (air ? 100 : 0); b.hymn = { t: 0, r: 300 - 4, n: 1 }; b.update(F.DT); return player.cores < c0; };
+    const out = { shipped, before, shippedArcs, ground: hit(false), air: hit(true) };
+    b.hymn = null; F.pin(); return out;
+  });
+  check('the hymn: until GPT\'s fronts ship, the old circle stays as its readable warning (the move is BLOCKED)', hy.shipped || hy.before > 0, hy);
+  check('the hymn: once its fronts ship, no circle is drawn - not even while they load', hy.shippedArcs === 0, hy);
+  check('the hymn: the attack is unchanged - the band burns a grounded body, a jump clears it', hy.ground && !hy.air, hy);
+
   await page.evaluate(() => F.unpin());
   check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
 
