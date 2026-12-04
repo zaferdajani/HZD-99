@@ -1,0 +1,57 @@
+# WHAT GITHUB PAGES PUBLISHES (owner, 2026-12-04: "Adjusting the site's size, removing any unneeded assets.")
+#
+# The live site is built by Pages' legacy branch publisher, which runs Jekyll over the
+# repository root on every push to main. Jekyll reads this file; its `exclude:` list keeps
+# what the game never loads in the repository and out of the site. Without it Jekyll
+# published the whole checkout: 1.77 GB, over GitHub's 1 GB guideline (a deploy timed out).
+#
+# This list is the one definition of the published tree: tools/site-files.cjs reads it (and
+# stages the Actions route's artifact from it, .github/workflows/pages.yml), and
+# tests/site-size.cjs holds the result under its budget and fails on any published file
+# nothing references. Keep it to `exclude:` and `- item` lines; site-files.cjs refuses
+# anything else. An entry drops every path that starts with it or fnmatches it (* crosses /).
+exclude:
+  # the generation archive: every master, take, sheet and recording the art and sound
+  # pipeline produced (assets/source/README.md). Kept in git; nothing in the game loads it.
+  - assets/source
+  # pipeline provenance (tools/vidstrip.cjs, tools/lion-studio.py); read by tests, not the game
+  - "*.motion.json"
+  # the studio's records, tools and harnesses
+  - docs
+  - tools
+  - tests
+  - scripts
+  - output
+  # the native shells: their own builds package the game (tools/pack-www.cjs)
+  - android
+  - ios
+  - desktop
+  - native
+  # the comic reader's old print edition: 27 pages of an earlier draft, linked from nothing
+  # now that the reader shows the 32 revised pages (manhua/index.html)
+  - manhua/clawbyte-chapter-one.pdf
+  # the game's sources: build.cjs concatenates js/ (in source-files.json's order) into
+  # index.html, odyssey.html and the two Forge pages, which are what is played; dev.html is
+  # the build's shell and loads only 48 of the 122 sources on its own. (loader.html, also
+  # compiled in, stays: tools/stamp-pages.cjs hashes it into the Actions route's release.json)
+  - js
+  - dev.html
+  - source-files.json
+  # the repository's working notes and build files, not pages of the site
+  - AGENTS.md
+  - ART_BIBLE.md
+  - BESTIARY.md
+  - CLAUDE.md
+  - DESKTOP.md
+  - DRAWN_BRANCH.md
+  - GAME_DESIGN.md
+  - NATIVE.md
+  - README.md
+  - RUSTSONG.md
+  - STORY.md
+  - TRIALS_RESEARCH.md
+  - build.cjs
+  - perf_tmp.cjs
+  - package.json
+  - package-lock.json
+  - capacitor.config.json
