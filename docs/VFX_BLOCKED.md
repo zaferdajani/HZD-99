@@ -8,7 +8,7 @@ unreadable, mark that move blocked rather than calling it done."* And: *"Don't r
 replacement works."*
 
 So every effect below still draws its old primitive as its readable warning, and is NOT done. `tests/vfx-primitives.cjs`
-holds the line: the count of circles, ovals, radial glows and shadow blurs in js/ (docs/VFX_BLOCKED.json, 1198 on
+holds the line: the count of circles, ovals, radial glows and shadow blurs in js/ (docs/VFX_BLOCKED.json, 1077 on
 2026-12-04 — menus and HUD included, so it is a ratchet, not a combat-only census) may only fall.
 
 | move | what it draws now | the art that unblocks it | where |
