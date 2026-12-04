@@ -108,7 +108,8 @@ async function tapKey(page, code) {
     const newSeq = await page.evaluate(() => {
       // 2026-10-11 (owner): the letter's pages play when it is READ, before the
       // repair; the drawer after the drawer; only his waking after the board
-      const want = { wake: ['w_cradle', 'w_eyes', 'w_unplug'], letter: ['letter', 'l_song', 'l_marble', 'l_cell'],
+      // (the wake's pages are gone: the wake is played, js/wakeroom.js, 2026-12-02 — checked below)
+      const want = { letter: ['letter', 'l_song', 'l_marble', 'l_cell'],
         drawer: ['toolbox'], ratchet: ['r_cell', 'r_marble'], marble: ['marble_a', 'marble_b'], passage: ['passage_a', 'passage_b'],
         break: ['break_a', 'break_b'], sage: ['sage_rev', 'sage_bell'], free: ['fight_a', 'fight_b'], ch2: ['hatch', 'ch2_a', 'ch2_b', 'ch2_c'] };
       const miss = [];
@@ -153,17 +154,17 @@ async function tapKey(page, code) {
       return { past: S.past, seen: S.seen, k: Object.keys(S.k).length };
     });
     check('an old save is not handed the marble, the door or the break as a recap', mig.past.marble && mig.past.passage && mig.past.break && !mig.past.bay, JSON.stringify(mig));
-    check('...nor the wake or the letter', mig.past.wake && mig.past.letter, JSON.stringify(mig.past));
+    check('...nor the letter (the wake has no pages any more: it is played)', mig.past.letter, JSON.stringify(mig.past));
 
     // ---- THE ORDER OF THE OPENING (owner, 2026-10-11): pages prepare an event
     // or follow it, never tell it backwards -----------------------------------
     const order = await page.evaluate(() => {
       const post = panelsSeq('ratchet').panels.map(p => p.src);
       return { postHasLetter: post.some(src => /letter|drawer/.test(src)),
-        letterManual: !!panelsSeq('letter').manual, wakeManual: !!panelsSeq('wake').manual };
+        letterManual: !!panelsSeq('letter').manual, wakeGone: !panelsSeq('wake') };
     });
     check('his letter and drawer are no longer told after the repair', !order.postHasLetter, JSON.stringify(order));
-    check('the wake and the letter are played by their moments, not by a room watch', order.letterManual && order.wakeManual);
+    check('the letter is played by its moment, not by a room watch; the wake\'s five pages are gone from the game (she wakes in it: js/wakeroom.js)', order.letterManual && order.wakeGone);
     // NO COMIC WHERE A FILM TELLS IT (owner, 2026-11-16 at the lion's pages,
     // and 2026-11-19: "When there is a video no need for comic"). The opening
     // film ends on her waking; the forge film is the forging; the lion's
@@ -175,11 +176,11 @@ async function tapKey(page, code) {
       const sv = newSave(1); sv.time = 99; startGame(sv); loadRoom('W1'); G.state = 'PLAY'; G.dialog = null;
       return { filmed, pend: !!(G.wake && G.wake.pend) };
     });
-    const want = { wake: 'intro8', forge: 'gift', free: 'glitch' };
-    check('every beat a film shows has its comic off the room (wake, forge, the lion)',
+    const want = { forge: 'gift', free: 'glitch' };
+    check('every beat a film shows has its comic off the room (the forge, the lion)',
       Object.keys(want).every(id => films.filmed.some(q => q.id === id && q.film === want[id] && q.manual))
       && films.filmed.every(q => q.manual), JSON.stringify(films.filmed));
-    check('...a new game goes from the film to her first step, no wake pages', !films.pend, JSON.stringify(films));
+    check('...a new game goes from the film to her waking in the Cradle, no wake pages', !films.pend && !films.filmed.some(q => q.id === 'wake'), JSON.stringify(films));
     await sleep(1500);
     const w1 = await page.evaluate(() => ({ st: G.state, id: G.panels && G.panels.seq.id }));
     check('...and none open while she wakes', w1.st !== 'PANELS', JSON.stringify(w1));

@@ -185,7 +185,7 @@ function updateRepair(dt) {
 // cause remains visible even on a narrow display. Additive light is an effect;
 // the physical fixture and cradle remain authored artwork.
 function drawWakeCircuit() {
-  if(isHero()||G.roomId!=='W1')return;
+  if(isHero()||G.roomId!=='W1'||!ROOM_PROP.W1)return;   // (the robot world's W1 is js/wakeroom.js)
   mediaFetch('wakeLamp');
   const p=ROOM_PROP.W1,fx=G.roomDef.w*TILE*p.x,fy=15*TILE;
   const lamp=MEDIA_IMG.wakeLamp, x=fx+88,y=fy-148;

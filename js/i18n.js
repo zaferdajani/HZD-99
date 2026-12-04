@@ -2111,3 +2111,12 @@ TEXT_LAYERS.push({
   ru: { al_pick: 'надень', al_cast: 'примени', al_swap: 'Сменить костюм', al_throw: 'брось', al_call: 'позови', al_ride: 'садись',
         arm_how: '{CAST} — выстрел, {ARM} — сменить костюм' },
 });
+// THE WAKE, PLAYED (owner, 2026-12-02/03; js/wakeroom.js): the two words asked in the Cradle — get up,
+// then unplug — each beside the picture of her own control for it (js/glyphs.js)
+TEXT_LAYERS.push({
+  en: { wr_stand: 'Stand', wr_unplug: 'Unplug' },
+  ar: { wr_stand: 'انهضي', wr_unplug: 'افصلي' },
+  tr: { wr_stand: 'Kalk', wr_unplug: 'Çıkar' },
+  zh: { wr_stand: '起身', wr_unplug: '拔出' },
+  ru: { wr_stand: 'Встань', wr_unplug: 'Отключись' },
+});

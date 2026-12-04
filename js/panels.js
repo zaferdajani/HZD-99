@@ -53,25 +53,10 @@ const PANEL_CONDUITS = 'assets/backgrounds/gate_conduits.jpg';
 // what actually happened, ref (page/panel, for the map document).
 const PG_FULL = [0, 0, PANEL_FULL.w, PANEL_FULL.h];
 const PANEL_SEQ = [
-  // 2026-10-11 (owner): "either you use a comic to prepare for an event or to
-  // show an event after it ends." THE WAKE plays before the first step — right
-  // after the difficulty is chosen, ahead of the waking itself (wakeStart
-  // holds her until it ends). It is never room-triggered (`manual`).
-  // OFF THE ROOM (owner, 2026-11-19: "When there is a video no need for
-  // comic"): the opening film's last shot is her waking — eyes on, out of the
-  // corridor — and these pages told the same waking straight after it. `film`
-  // names what shows the beat; a sequence that has one is library only.
-  { id: 'wake', title: 'pn_s_wake', room: 'W1', prefetch: ['W1'], manual: true, film: 'intro8',
-    event: 'new game: after the difficulty card, before the waking (wakeStart)',
-    when: () => false,
-    past: f => !!f.woke,
-    panels: [
-      { ref: 'game: w_cradle', src: PANEL_GAME('w_cradle'), crop: [0, 0, 1600, 1600], cap: 'pc_w_cradle', move: 'in', focus: [0.5, 0.45] },
-      { ref: 'game: w_eyes', src: PANEL_GAME('w_eyes'), crop: [0, 0, 1600, 1986], cap: 'pc_w_wake', move: 'in', focus: [0.5, 0.4] },
-      { ref: 'game: w_sit', src: PANEL_GAME('w_sit'), crop: [0, 0, 1600, 679], cap: null, move: 'in', focus: [0.3, 0.5], hold: 2.2 },
-      { ref: 'game: w_unplug', src: PANEL_GAME('w_unplug'), crop: [0, 0, 1600, 1600], cap: null, move: 'in', focus: [0.6, 0.4], hold: 1.8 },
-      { ref: 'game: w_quiet', src: PANEL_GAME('w_quiet'), crop: [0, 0, 1600, 893], cap: 'pc_quiet', move: 'in', focus: [0.4, 0.45] },
-    ] },
+  // THE WAKE'S FIVE PAGES ARE GONE (owner, 2026-12-02: the wake is played — js/wakeroom.js — and the
+  // ledger says no comic where the game already shows it). Nothing plays its pictures any more (their
+  // masters stay in the archive, assets/source/manhua/ch1/game/redraw-2026-10-11/); 'wake' stays in a
+  // save's panels state as history.
   // NO PAGES ON THE ROAD (owner, 2026-11-19: "the comic that shows before the
   // door, there's no need for it. You only show the comics when I enter the
   // door, the first gate of the city."). The bay sequence — the service-bay
@@ -401,16 +386,7 @@ function panelsTick(dt) {
   }
   if (G.state !== 'PLAY') { PN.ready = 0; PN.arrival = false; return false; }
   const S = panelsState();
-  // THE WAKE'S PAGES come before her first step: wakeStart left her held
-  // (G.wake.pend) and the pages open as soon as they have arrived — or after
-  // a few seconds regardless, so a slow connection never strands her.
-  if (G.wake && G.wake.pend && G.roomId === 'W1') {
-    const w = panelsSeq('wake');
-    if (!w || w.film || S.seen.wake || S.past.wake) { G.wake.pend = false; return false; }
-    panelsLoad(w); G.wake.pendT = (G.wake.pendT || 0) + dt;
-    if (!panelsLoaded(w) && G.wake.pendT < 5) return false;
-    return panelsStart('wake', { then: () => { if (G.wake) G.wake.pend = false; } });
-  }
+
   // A COMIC IS A DOORWAY, NEVER AN INTERRUPTION (owner, 2026-10-12: "the
   // comics do not appear in the middle of the game. It should be either before
   // an event or directly after an event that comes before another screen").
@@ -449,7 +425,6 @@ function panelsTick(dt) {
 }
 // true while a room must stay unseen because its pages are about to open over it
 function panelsCovering() {
-  if (G.wake && G.wake.pend && G.roomId === 'W1') return true;
   return !!(PN.arrival && PN.hold > 0);
 }
 function panelsQueue(id) { if (panelsSeq(id) && PN.queue.indexOf(id) < 0) PN.queue.push(id); }

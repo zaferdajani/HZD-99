@@ -465,13 +465,15 @@ const ROOMS = {
   // Only then does A0 exist, with the trader, the node and the first machine —
   // and by the time she meets it she can already walk and jump, which is the
   // whole reason the order was wrong before. See TUT_ROOMS in game.js.
-  W1: { zone: 'A', w: 40, h: 17, exits: { R: 'W2' },
+  W1: { zone: 'A', w: 30, h: 17, exits: { R: 'W2' },
     ents: [],                                 // nothing. That is the point.
     build(g) {
-      frame(g); seamR(g);
-      // a low shelf on the far wall so the room has a depth to read against,
-      // and nothing to jump onto: this room teaches ONE verb
-      hline(g, 18, 23, 12, '=');
+      frame(g); seamR(g); seamL(g);
+      // THE SLEEP STORAGE (owner, 2026-12-03; js/wakeroom.js): one room, close up like Ratchet's den,
+      // the Cradle in the middle of it. She leaves by EITHER edge ("walking off the left or right edge of
+      // the screen takes her out of the room") and comes out of a door in the background of the road —
+      // the left seam is open for that, and wrExitCheck (game.js checkTransitions) takes both crossings.
+      // (2026-12-03: the paragraph below was the room before the wake was played)
       // THE ONLY ROOM THAT STAYS SMALL, AND THE ONLY ONE WITH NO TERRAIN IN IT.
       // She is still in the cradle and the world has not opened yet, so this is
       // widened just enough to stop the frame being the edge of it — a third of

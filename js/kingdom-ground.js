@@ -371,6 +371,7 @@ const KG_ART = (typeof window !== 'undefined' && window.WORLD_ART) || {};
 function kgWorldKey(id) {
   const def = typeof ROOMS !== 'undefined' && ROOMS[id];
   if (!def) return null;
+  if (id === 'W1') return 'wake';                     // the Sleep Storage wears its own ground (js/wakeroom.js)
   if (def.cave) return 'cave_' + ((typeof CAVE_KINGDOM !== 'undefined' && CAVE_KINGDOM[id]) || def.zone);
   if (/^SW/.test(id)) return 'B_swamp';
   return def.zone;
@@ -420,6 +421,8 @@ function kgUnderWater(x, y) {
 }
 // the swamp's fringe is reeds
 function kgFringeKind() {
+  // the Sleep Storage's floor grows cable ends and grit, not the meadow's lawn (js/wakeroom.js)
+  if (G.roomId === 'W1' && !(typeof isHero === 'function' && isHero())) return 'wake';
   if (G.roomId && /^SW/.test(G.roomId) && !(typeof isHero === 'function' && isHero())) return 'reed';
   return null;
 }

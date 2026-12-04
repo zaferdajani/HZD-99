@@ -23,8 +23,10 @@ function tutOnJumpShelf() {
   if (Math.abs(feet - row * TILE) > 4 || row !== 11) return false;
   return tileAt(Math.floor((player.x + player.w / 2) / TILE), row) === '=';
 }
+// the room the jump lesson is taught in (TUT_STEPS' own `room`, never a second copy of it)
+function tutJumpRoom() { const st = typeof TUT_STEPS !== 'undefined' && TUT_STEPS.find(q => q.id === 'jump'); return (st && st.room) || 'W2'; }
 function tutJumpAtObstacle() {
-  if (!player || !player.on || G.roomId !== 'W2') return false;
+  if (!player || !player.on || G.roomId !== tutJumpRoom()) return false;
   const dir = player.vx < -8 ? -1 : player.vx > 8 ? 1 : player.face || 1;
   const feet = player.y + player.h, row = Math.floor((feet - 1) / TILE);
   const edge = dir > 0 ? player.x + player.w : player.x;
@@ -122,7 +124,10 @@ function tutorialAllows(action) {
   // Menus/dialogue own their controls. A gameplay lesson cannot block buying,
   // choosing a skill, leaving a shop, pausing, or skipping a story film.
   if (action === 'PAUSE' || action === 'BACK' || G.state !== 'PLAY' || G.dialog
-      || G.cut || G.gateWalk || G.wake) return true;
+      || G.cut || G.gateWalk) return true;
+  // IN THE CRADLE ONLY THE UNPLUG ANSWERS (js/wakeroom.js): a jump or a swing from under the seat
+  // would be her body leaving a picture of her that stays in the chair
+  if (G.wake) return !G.wake.wr || action === 'INT';
   const ctx = tutorialContext();
   if (!ctx.step) return true;
   const p = ctx.prompt, i = G.tut.i;

@@ -206,6 +206,7 @@ const SUITE = [
   ['combo-routing', 'real player inputs select jab, cross, uppercut and the charged burst', { noBrowser: true }],
   ['regress',   'boots both builds, walks every room in ROOMS, watches for page errors'],
   ['wake',      'the opening: film, waking floor, move -> jump -> gates -> straight into Ratchet\'s booth'],
+  ['wake-room', 'the wake, played: a new game opens black in the Sleep Storage with her in the Cradle; the bulb breaks, the surge runs into the chair, its gauge fills green (recordings, generated pictures), her eyes open and the black lifts; STAND and UNPLUG are one word each beside the picture of her own key or button and answer on keyboard, PlayStation and Xbox pads and the phone; she stands on the ground; either edge takes her out of the door in the road\'s background; the five wake panels are gone'],
   ['lesson',    'every power teaches itself and completes on real use'],
   ['nodes',     'all eight Mind Nodes open a puzzle and pay out'],
   ['memnode-retry', 'copying the lights never answers, and a miss at a Mind Node asks again instead of ejecting her'],

@@ -512,6 +512,30 @@ const MEDIA_SRC = {
     sewerTunnel: 'assets/backgrounds/sewer_tunnel.jpg',
     sewerCistern: 'assets/backgrounds/sewer_cistern.jpg',
     sewerHatch: 'assets/characters/sewer/hatch.webp',
+    // THE WAKE ROOM (js/wakeroom.js), cut from the archive by tools/wakeart.py: her five moves out of
+    // the Cradle (dark, its gauge green, its cables let go), the hanging bulb whole to broken, the hall's
+    // planes and roof edging, its props, the door on the road she comes out of, the five effects
+    wrSeat: 'assets/characters/hero/wake_seat.webp',
+    wrRise: 'assets/characters/hero/wake_rise.webp',
+    wrUnplug: 'assets/characters/hero/wake_unplug.webp',
+    wrSteps: 'assets/characters/hero/wake_steps.webp',
+    wrHatchHer: 'assets/characters/hero/wake_hatch.webp',
+    wrCradleDark: 'assets/characters/wake/cradle_dark.webp',
+    wrCradleFull: 'assets/characters/wake/cradle_full.webp',
+    wrCradleReleased: 'assets/characters/wake/cradle_released.webp',
+    wrBulb: 'assets/characters/wake/bulb.webp',
+    wrDoorOut: 'assets/characters/wake/door_out.webp',
+    wrProp_chair: 'assets/characters/wake/prop_chair.webp',
+    wrProp_chair2: 'assets/characters/wake/prop_chair2.webp',
+    wrProp_coil: 'assets/characters/wake/prop_coil.webp',
+    wrProp_crate: 'assets/characters/wake/prop_crate.webp',
+    wrFar: 'assets/backgrounds/wake/far.webp',
+    wrMid: 'assets/backgrounds/wake/mid.webp',
+    wrRoof: 'assets/backgrounds/wake/roof.webp',
+    wrFxSurge: 'assets/fx/wake/surge.webp',
+    wrFxUnplug: 'assets/fx/wake/unplug.webp',
+    wrFxBurst: 'assets/fx/wake/burst.webp',
+    wrFxGauge: 'assets/fx/wake/gauge.webp',
     sewerSmithTalk: 'assets/characters/sewer/smith_talk.webp',
     sewerSmith: 'assets/characters/sewer/smith.webp',
     sewerSkin: 'assets/characters/sewer/skin.webp',
@@ -923,6 +947,10 @@ const MEDIA_SRC = {
     // the sewer: a manhole scrape under a rusty gate's groan, a steel door's
     // slam, storm-drain water (Freesound, CC0 — assets/CREDITS.md)
     sw_creak: 'assets/sfx/sewer/sw_creak.ogg', sw_clang: 'assets/sfx/sewer/sw_clang.ogg',
+    // the wake room (js/wakeroom.js): CC0 recordings cut by tools/wake-audio.py — the bulb, the arc, the
+    // Cradle starting up, and her small trills and mew
+    wk_bulb: 'assets/sfx/wake/wk_bulb.ogg', wk_arc: 'assets/sfx/wake/wk_arc.ogg', wk_power: 'assets/sfx/wake/wk_power.ogg',
+    wk_trill: 'assets/sfx/wake/wk_trill.ogg', wk_eyes: 'assets/sfx/wake/wk_eyes.ogg', wk_mew: 'assets/sfx/wake/wk_mew.ogg',
     nf_lroar1: 'assets/sfx/nullfang/lion/roar1.ogg',
     nf_lroar2: 'assets/sfx/nullfang/lion/roar2.ogg',
     nf_lroar3: 'assets/sfx/nullfang/lion/roar3.ogg',

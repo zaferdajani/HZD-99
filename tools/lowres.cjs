@@ -100,6 +100,10 @@ function manifest() {
     // of fog, not a soft copy of itself, and the cave already draws its code stand-in until the art lands;
     // the 0.22 MB they would add is spent on nothing, 2026-11-30)
     if (/^hsc_/.test(key)) { skipped++; continue; }
+    // (the wake room, js/wakeroom.js: the game's first room opens BLACK for four seconds while the bulb,
+    // the surge and the gauge play, and asks for all of its art the moment it starts — its full sheets are
+    // here before the light comes up, and a quarter-size copy would put the tier over its 2 MB, 2026-12-03)
+    if (/^wr[A-Z]/.test(key)) { skipped++; continue; }
     if (size < MIN_BYTES) { small++; continue; }
     const b64 = fs.readFileSync(abs).toString('base64');
     // MIME BY EXTENSION, AND WEBP IS ONE OF THEM NOW. The shipped art tier

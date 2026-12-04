@@ -26,7 +26,7 @@ const OUT = require('node:path').join(__dirname, 'out/');
     while (Date.now() < deadline) {
       const s = await page.evaluate(() => {
         const step=G.tut && TUT_STEPS[G.tut.i], p=step && tutPrompt(step);
-        return {room:G.roomId,state:G.state,wake:!!G.wake,cut:!!G.cut,gate:!!G.gateWalk,
+        return {room:G.roomId,state:G.state,wake:!!G.wake,ask:typeof wrAsk==='function'&&wrAsk(),cut:!!G.cut,gate:!!G.gateWalk,
           step:step && step.id,action:p && p.action,control:p && p.control,
           target:p && p.target && p.target.x,x:player.x+player.w/2,on:player.on,
           hold:G.tut && G.tut.hold,shown:!!(G.tut && G.tut.jumpShown),
@@ -43,6 +43,8 @@ const OUT = require('node:path').join(__dirname, 'out/');
       // held input and confirm on release: a zero-ms synthetic press may occur
       // entirely between frames. Keep a real short press, below the skip hold.
       if (s.state==='PANELS') {await steer(null);await page.keyboard.press('Enter',{delay:60});await page.waitForTimeout(350);continue;}
+      // she wakes in the Cradle and the card asks for the interact key, twice — get up, unplug (js/wakeroom.js): press it
+      if (s.ask) {await steer(null);await page.keyboard.press('KeyE',{delay:60});await page.waitForTimeout(120);continue;}
       if (s.wake || s.cut || s.gate || s.state!=='PLAY') {await page.waitForTimeout(80);continue;}
       // the booth is the first thing past the gates; inside, the letter waits
       if (s.step==='note' && s.room==='A0B') {succeeded=true;break;}

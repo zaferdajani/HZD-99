@@ -1692,7 +1692,10 @@ function loadRoom(id) {
   // the machine lets go of her the first time she stands in the room it kept
   // her in, and never again
   if (id === 'W1' && typeof wakeStart === 'function') wakeStart();
-  if (player) player.oathUsed = false;      // the lion owes her once per room
+  // a load into another room while the wake room's scene is still playing (an old save, a warp) wakes
+  // her there at once, not a frame later (js/wakeroom.js; her own way out is 'out', which loads the road)
+  else if (G.wake && G.wake.wr && G.wake.ph !== 'out' && G.wake.ph !== 'emerge' && typeof wrEnd === 'function') wrEnd(false);
+  if (player) player.oathUsed = false;     // the lion owes her once per room
   G.save.visited[id] = 1;
   if (typeof questVisit === 'function') questVisit(id);
   rubbleInit();          // the buried mouth, if this room has one
@@ -2256,6 +2259,7 @@ function drawHazardRescue() {
 // ---------- transitions ----------
 function checkTransitions() {
   if (G.trans) return;
+  if (typeof wrExitCheck === 'function' && wrExitCheck()) return;   // out of the Sleep Storage by either edge (js/wakeroom.js)
   const W = G.roomDef.w * TILE, H = G.roomDef.h * TILE;
   const ex = G.roomDef.exits || {};
   // The out-of-bounds rescue has to run even mid-boss. It used to sit behind an
@@ -2384,7 +2388,7 @@ function refuseCrossing(side, why) {
   if (why && (!G.gateWhyAt || G.time - G.gateWhyAt > 4)) { G.toast(t(why)); G.gateWhyAt = G.time || 0.001; }
 }
 function applyTransition() {
-  const tr = G.trans, from = { x: player.x, y: player.y, vx: player.vx, vy: player.vy };
+  const tr = G.trans, from = { x: player.x, y: player.y, vx: player.vx, vy: player.vy }, fromRoom = G.roomId;
   const fromAir = (G.roomDef.air | 0) * TILE;
   loadRoom(tr.to);
   const W = G.roomDef.w * TILE, H = G.roomDef.h * TILE;
@@ -2411,6 +2415,7 @@ function applyTransition() {
   }
   else { player.x = clamp(from.x, 40, W - 60); player.y = 4; player.vy = Math.max(from.vy, 80); }
   player.vx = from.vx; player.lastSafe = { x: player.x, y: player.y };
+  if (typeof wrCrossed === 'function') wrCrossed(fromRoom, G.roomId);   // up out of the hatch (js/wakeroom.js)
   // ...and the carry is now the FALLBACK: where the room above has a ledge
   // beside the hole she is lifted onto it (climbStart), the way the owner
   // asked for, and the state-based carry only runs where it does not.
@@ -3627,6 +3632,7 @@ function update(dt) {
       if (typeof updateBrDelta === 'function') updateBrDelta(dt);
       if (typeof updateSpoilQ === 'function') updateSpoilQ(dt);
       if (typeof updateWake === 'function') updateWake(dt);
+      if (typeof wrTick === 'function') wrTick(dt);   // her first steps (js/wakeroom.js)
       if (typeof updateGateWalk === 'function') updateGateWalk(dt);
       G.enemies = G.enemies.filter(e => !e.dead);
       if (G.boss) G.boss.update(dt);
@@ -10442,7 +10448,7 @@ function floraPlan(id) {
 //   par  — parallax factor
 //   dim  — how far it is pushed back into the room's own colour
 const ROOM_PROP = {
-  W1: { key: 'cradle', alt: 'cradleOpen', x: 0.16, k: 6.2, par: 0.90, dim: 0.20 },
+  // (W1, the Sleep Storage, is js/wakeroom.js: the Cradle she wakes in stands in the cast's plane)
   // W2's gates are NOT here. They are a full-frame painting, and a full-frame
   // painting drawn as a prop is a rectangle with a seam down the room — see
   // ROOM_VISTA, where they belong.
@@ -10611,6 +10617,8 @@ function drawFrontier() {
 function drawRoomProp() {
   drawWakeCircuit();
   if (typeof isHero === 'function' && isHero()) return;
+  if (typeof wrHere === 'function' && wrHere()) { wrDrawBack(c); return; }
+  if (typeof wrDrawDoor === 'function') wrDrawDoor(c);   // on the road: the door she came out of (js/wakeroom.js)
   const P = ROOM_PROP[G.roomId];
   if (!P) return;
   if (typeof mediaFetch === 'function') { mediaFetch(P.key); if (P.alt) mediaFetch(P.alt); }
@@ -14122,17 +14130,11 @@ function drawGateWalk() {
 // a loading screen with a picture on it. It happens exactly once per save.
 function wakeStart() {
   if (!G.save || (G.save.flags && G.save.flags.woke)) return;
+  // THE WAKE, PLAYED (owner, 2026-12-02): in the robot world she wakes in the Cradle and the player
+  // unplugs her (js/wakeroom.js) — the five wake pages and the held two seconds are gone
+  if (typeof wrStart === 'function' && typeof wrOn === 'function' && wrOn()) { wrStart(); return; }
   const fault = !isHero();
   G.wake = { t: fault ? 4.2 : 2, total: fault ? 4.2 : 2, fault };
-  // THE WAKE'S PAGES FIRST (owner, 2026-10-11: "the pages for when the hero
-  // unplugs and wakes up should be at the beginning, right after choosing
-  // ... before the game plays"). She is held here; panelsTick opens them on
-  // the first playing frame and lets the waking run when they close.
-  // (never in the Forge: the owner's editor opens straight into the world)
-  if (fault && !(typeof window !== 'undefined' && window.EDITOR) && typeof panelsSeq === 'function' && panelsSeq('wake') && !panelsSeq('wake').film) {
-    const S = typeof panelsState === 'function' ? panelsState() : null;
-    if (S && !S.seen.wake && !S.past.wake) { G.wake.pend = true; return; }
-  }
   narrativeAudioTick();
   if (typeof sfx === 'function') sfx(fault ? 'metal' : 'powerUp');
   if (typeof cam !== 'undefined') cam.shake = Math.max(cam.shake, 4);
@@ -14140,6 +14142,7 @@ function wakeStart() {
 }
 function updateWake(dt) {
   if (!G.wake) return;
+  if (G.wake.wr && typeof wrUpdate === 'function') { wrUpdate(dt); return; }
   // the wake's pages are still to come — in the cradle room only: a save that
   // starts somewhere else (a load straight into another room) wakes as it
   // always did, without them
@@ -15423,7 +15426,7 @@ addEventListener('mousedown', (e) => {
 const TUT_STEPS = [
   { id: 'move', label: 'tut_move', hint: 'tut_move_h', at: 'W1',
     done: () => Math.abs(player.vx) > 40 },
-  // ...and now she has to USE it: the door out of the room she woke in.
+  // ...and now she has to USE it: the way out of the room she woke in (either edge: js/wakeroom.js).
   { id: 'out', label: 'tut_out', hint: 'tut_out_h', at: 'W1',
     done: () => (TUT_ROOMS[G.roomId] || 0) >= 1 },
   { id: 'jump', label: 'tut_jump', hint: 'tut_jump_h', at: 'W2', room: 'W2',
@@ -16865,6 +16868,7 @@ function drawWorldFrame() {
   c.restore();
   drawInteriorFloor();              // a painting-room walks on the painting's floor
   drawFrontier();                   // the next kingdom, seen from the last room
+  if (typeof wrDrawMid === 'function') wrDrawMid(c);   // the Cradle, the fallen chair, the hatch (js/wakeroom.js)
   // X1 hardlight bridge: alive while the Prowler stands, red and flickering
   // through the collapse, gone when the wreck settles
   if (G.roomId === 'X1' && G.x1Bridge && G.boss && (!G.boss.dead || (G.boss.deathAnimT || 0) > 0)) {
@@ -17255,7 +17259,7 @@ function drawWorldFrame() {
     if (player.iT > 0 && Math.floor(player.iT * 18) % 2 === 0) c.globalAlpha = 0.4;
     c.translate(-Math.round(camSX()), -Math.round(camSY()));
     // (in MIREJAW's jaws she is drawn by him, under his teeth: js/mirejaw.js mjHoldsHer)
-    if(!(typeof drawRatchetReleaseHero==='function'&&drawRatchetReleaseHero(c))&&!(typeof mjHoldsHer==='function'&&mjHoldsHer()))player.draw(c);
+    if(!(typeof drawRatchetReleaseHero==='function'&&drawRatchetReleaseHero(c))&&!(typeof mjHoldsHer==='function'&&mjHoldsHer())&&!(typeof wrDrawHer==='function'&&wrDrawHer(c)))player.draw(c);
     if (typeof drawPurificationWorld === 'function') drawPurificationWorld(c);
     c.globalAlpha = 1;
     if (typeof drawHeroHitFlash === 'function') drawHeroHitFlash(c, player);   // struck: her body lights (js/combat-stats.js)
@@ -18918,16 +18922,19 @@ function draw(tms) {
   holdFrameNearExit();
   if (typeof drawBrDelta === 'function') drawBrDelta();
   drawTutor();
+  if (typeof wrDrawHud === 'function') wrDrawHud();   // the wake's dark and its two words, STAND and UNPLUG (js/wakeroom.js)
   if (typeof pgHatchPointer === 'function') pgHatchPointer(c);   // the way down to the marble (js/progress.js)
   if (typeof pgRoutePointer === 'function') pgRoutePointer(c);   // ...and the way to whatever she was asked to do
   if (typeof drawGateWalk === 'function') { if (typeof withWorldProjection === 'function') withWorldProjection(c,drawGateWalk); else drawGateWalk(); }
   drawLesson();
   if (typeof drawArmLesson === 'function') drawArmLesson();
-  drawHUD();
+  // (the wake is a scene, from the dark to her on her feet: no hearts, no goal, no map button over it — js/wakeroom.js)
+  const wrScene = !!(G.wake && G.wake.wr);
+  if (!wrScene) drawHUD();
   if (typeof drawDmgOverlay === 'function') drawDmgOverlay(c);   // the Forge's DAMAGE ranking (js/dmglog.js)
   if (typeof drawSceneCaption === 'function') drawSceneCaption();   // js/overlay.js
-  if (typeof drawOpeningHUD === 'function') drawOpeningHUD();
-  drawMapButton();
+  if (typeof drawOpeningHUD === 'function' && !wrScene) drawOpeningHUD();
+  if (!wrScene) drawMapButton();
   drawMapGive();
   if (typeof drawSoundChip === 'function') drawSoundChip(tsec);
   if (typeof drawSaveFeedback === 'function') drawSaveFeedback();

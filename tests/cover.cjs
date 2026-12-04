@@ -25,12 +25,23 @@ const { chromium } = require('playwright');
 
   const res = await page.evaluate(() => {
     // find a '=' platform run in the live room and put her on top of it
-    const W = G.roomDef.w, H = G.roomDef.h;
-    let plat = null;
-    for (let ty = 0; ty < H && !plat; ty++)
-      for (let tx = 1; tx < W - 1; tx++)
-        if (tileAt(tx, ty) === '=' && tileAt(tx, ty + 1) !== '=' && tileAt(tx, ty + 1) !== '#') { plat = { tx: tx, ty: ty }; break; }
-    if (!plat) return { err: 'no one-way platform in this room' };
+    // (2026-12-03: the first room, the wake room, lost its shelf — js/wakeroom.js — so when the live room
+    // has no platform the test moves to the first room in the world that has one; the checks are the same)
+    const findPlat = () => {
+      const W = G.roomDef.w, H = G.roomDef.h;
+      for (let ty = 0; ty < H; ty++)
+        for (let tx = 1; tx < W - 1; tx++)
+          if (tileAt(tx, ty) === '=' && tileAt(tx, ty + 1) !== '=' && tileAt(tx, ty + 1) !== '#') return { tx: tx, ty: ty };
+      return null;
+    };
+    let plat = findPlat();
+    for (const id of Object.keys(ROOMS)) {
+      if (plat) break;
+      try { loadRoom(id); } catch (e) { continue; }
+      G.state = 'PLAY'; G.wake = G.dialog = G.cut = G.trans = null; G.enemies = [];
+      plat = findPlat();
+    }
+    if (!plat) return { err: 'no one-way platform in any room' };
 
     const cx = plat.tx * TILE + TILE / 2;
     const top = plat.ty * TILE;

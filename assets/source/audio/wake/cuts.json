@@ -1,0 +1,38 @@
+{
+ "wk_bulb": {
+  "source": "bulb_break_rauten02_167695.mp3",
+  "start": 0.696,
+  "length": 1.6,
+  "filter": "afade=t=out:st=1.2:d=0.4"
+ },
+ "wk_arc": {
+  "source": "electric_arc_harrisonlace_871766.mp3",
+  "start": 0.0,
+  "length": 1.5,
+  "filter": "afade=t=in:d=0.03,afade=t=out:st=1.1:d=0.4"
+ },
+ "wk_power": {
+  "source": "mech_powerup_breviceps_557593.mp3",
+  "start": 0.0,
+  "length": 3.2,
+  "filter": "afade=t=out:st=2.8:d=0.4"
+ },
+ "wk_trill": {
+  "source": "cat_trill_catphony_850104.mp3",
+  "start": 0.147,
+  "length": 1.0,
+  "filter": "aresample=48000,asetrate=48000*1.12,aresample=44100,aecho=0.8:0.5:60|120:0.25|0.12,afade=t=out:st=0.85:d=0.15"
+ },
+ "wk_eyes": {
+  "source": "cat_trill_mbpl_668825.mp3",
+  "start": 0.0,
+  "length": 0.9,
+  "filter": "aresample=48000,asetrate=48000*1.08,aresample=44100,aecho=0.8:0.5:60|120:0.25|0.12,afade=t=out:st=0.75:d=0.15"
+ },
+ "wk_mew": {
+  "source": "kitten_mew_xxtamisxx_735643.mp3",
+  "start": 0.241,
+  "length": 0.75,
+  "filter": "aresample=48000,asetrate=48000*1.1,aresample=44100,aecho=0.8:0.5:60|120:0.25|0.12,afade=t=out:st=0.6:d=0.15"
+ }
+}

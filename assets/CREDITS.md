@@ -458,3 +458,40 @@ jump, cloth, plate scratch and body fall) and the Kenney impacts (`sfx/hits/`).
 The debris that flies off a struck body and the dust her feet throw up are small code-drawn pieces (as the
 game's sparks and scrap always were); the bigger impact and break pictures and the ground's dust are the
 generated strips of `fx/juice/` (above), played over them.
+
+## THE WAKE ROOM (2026-12-02/03)
+
+The owner: "a light bulb in the room breaks ... we HEAR the machine starting up". Every take in `sfx/wake/` is cut
+by `tools/wake-audio.py` (cut points in `source/audio/wake/cuts.json`) from **CC0 1.0** recordings on Freesound,
+archived unchanged (the public HQ preview MP3s) in `source/audio/wake/` with `SOURCES.json`, each licence read on
+the sound's own page. Real recordings, never oscillators; her trills and mew are pitched a touch up and given the
+hall's short echo (`tools/wake-audio.py`).
+
+| file | what it is | source |
+|---|---|---|
+| `sfx/wake/wk_bulb.ogg` | the bulb over the Cradle breaking | **"Light Bulb - Round Halogen - Breaking.wav" by R_Auten02** — https://freesound.org/s/167695/ |
+| `sfx/wake/wk_arc.ogg` | the surge down the wire into the chair | **"ELECArc_Sparking Electricity Bed" by harrisonlace** — https://freesound.org/s/871766/ |
+| `sfx/wake/wk_power.ogg` | the Cradle starting up, its gauge filling | **"Mech Power-up" by Breviceps** — https://freesound.org/s/557593/ |
+| `sfx/wake/wk_trill.ogg` | her small wondering trill, looking round | **"Cat trills shortly (calm/quiet)" by CatPhony** — https://freesound.org/s/850104/ |
+| `sfx/wake/wk_eyes.ogg` | her trill as her eyes come on | **"Cat trill 4" by MBPL** — https://freesound.org/s/668825/ |
+| `sfx/wake/wk_mew.ogg` | her startled mew at the plug's spark | **"Kitten mewing / young baby cat meowing" by XxTamisxx** — https://freesound.org/s/735643/ |
+
+The pictures of the wake (her five moves `characters/hero/wake_{seat,rise,unplug,steps,hatch}.webp`, the Cradle in four
+states `characters/wake/cradle_*.webp`, the hall's planes `backgrounds/wake/`, its ground, wall and edging
+`world/wake/`, its props and the hatch `characters/wake/`, the three effects `fx/wake/`) are generated (Higgsfield;
+her moves and the Cradle's states are ChatGPT's verified takes from the CLAWBYTE-Art handoff), archived in
+`source/logbook/{hero,cradle,wake}/` and cut by `tools/wakeart.py` — keyed, trimmed, scaled, nothing drawn.
+Round 2 (`docs/logbook/web/wake_room2.md`, OpenAI GPT Image via ChatGPT, masters unchanged in `source/logbook/`): the
+hanging bulb whole to broken `characters/wake/bulb.webp` (`wake/prop_bulb_0`), its burst with the arc down the cable
+`fx/wake/burst.webp` (`wake/fx_bulb_burst_0`, light on black, added as light), the Cradle's gauge filling red to green
+`fx/wake/gauge.webp` (`cradle/fx_gauge_green_0`, likewise), and the hatch from outside opening, the door she comes out
+of on the road, `characters/wake/door_out.webp` (`wake/prop_door_out_0`) — each a 4x2 sheet cut on its own grid.
+
+## THE BUTTON GLYPHS (2026-12-03)
+
+| file | what it is | source |
+|---|---|---|
+| `ui/prompts/key_*.png`, `xb_*.png`, `touch_tap.png` | the keyboard keys, the Xbox Series buttons (any pad not a PlayStation one wears them) and the touch tap, as the prompts show them (`js/glyphs.js`) | **"Input Prompts" (1.5A) by Kenney** (www.kenney.nl), **CC0 1.0** — https://opengameart.org/content/input-prompts ; originals and `License.txt` in `source/ui/prompts/kenney/` |
+| `ui/prompts/ps_*.png` | the PlayStation (PS5) buttons, which Kenney's pack does not carry | **"Free Controller & Key Prompts" by Xelu** (Those Awesome Guys), **CC0 1.0** — https://thoseawesomeguys.com/prompts/ ; originals and `Readme.txt` in `source/ui/prompts/xelu/` |
+
+Kept by `tools/prompt-glyphs.py`: only the glyphs a binding can name, each at 64 px.

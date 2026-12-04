@@ -247,7 +247,7 @@ function hzdCompletionPlaying() {
 }
 let NARRATIVE_AUDIO_ACTIVE = false;
 function narrativeAudioActive() {
-  return typeof G !== 'undefined' && !!(G.wake || G.cut || ['DIALOG', 'INTRO', 'CUT', 'REPAIR'].includes(G.state));
+  return typeof G !== 'undefined' && !!((G.wake && !G.wake.wr) || G.cut || ['DIALOG', 'INTRO', 'CUT', 'REPAIR'].includes(G.state));
 }
 function hzdQuiet() {
   hzdRelease(0.025);

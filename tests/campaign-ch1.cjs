@@ -422,7 +422,7 @@ async function snap() {
           m: B.missiles.map(m => ({ x: Math.round(m.x), y: Math.round(m.y), vx: Math.round(m.vx), vy: Math.round(m.vy), ph: m.ph, locked: !!m.locked })),
           r: B.rocks.map(r => ({ x: Math.round(r.x), ph: r.ph })) } : null } : null, projs,
       doors, rub, dmg: Object.assign({}, G.dmgLog || {}),
-      busy: { trans: !!G.trans, gate: !!G.gateWalk, wake: !!G.wake, cut: !!G.cut, entry: !!G.bossEntry, meet: G.meet ? { ph: G.meet.ph, inter: !!G.meet.interactive } : null, brk: G.break ? G.break.ph || 1 : null, rech: !!G.recharge, finish: !!G.finish, hitStop: G.hitStop || 0 },
+      busy: { trans: !!G.trans, gate: !!G.gateWalk, wake: !!G.wake, ask: typeof wrAsk === 'function' && wrAsk(), cut: !!G.cut, entry: !!G.bossEntry, meet: G.meet ? { ph: G.meet.ph, inter: !!G.meet.interactive } : null, brk: G.break ? G.break.ph || 1 : null, rech: !!G.recharge, finish: !!G.finish, hitStop: G.hitStop || 0 },
       panels: G.state === 'PANELS',
       lesson: G.lesson && !(G.lesson.hold > 0) ? G.lesson.id : null,
       pan: G.state === 'PANELS' && G.panels && G.panels.seq ? { id: G.panels.seq.id, i: G.panels.i, n: (G.panels.list || []).length } : null,
@@ -1758,6 +1758,8 @@ else (async () => {
       // turns and leaps away (owner, 2026-11-30) — she watches; nothing in it is hers to do
       if (s.busy.meet && !R.meetLogged) { R.meetLogged = 1; log('MEET NULLFANG drops in as she enters ' + s.room + ' (' + s.busy.meet.ph + '): watching'); await frame('nullfang-meet'); }
       if (s.busy.meet && s.busy.meet.ph === 'turn' && R.meetLogged === 1) { R.meetLogged = 2; log('MEET he turns away from her and goes'); await frame('nullfang-meet-turn'); }
+      // she wakes in the Cradle and the card asks for the interact key, twice — get up, unplug (js/wakeroom.js)
+      if (s.busy.ask) { await hold([]); await sleep(300); await tap('KeyE', 60); await sleep(200); prevS = s; continue; }
       if (s.busy.trans || s.busy.gate || s.busy.wake || s.busy.cut || s.busy.entry || s.busy.brk || s.busy.meet) { if (!flight) await hold([]); await sleep(60); prevS = s; continue; }
       // A NEW POWER'S CHIP (the dash jets after the lion): it waits until she
       // has done it once, so she does it — the chip names the key

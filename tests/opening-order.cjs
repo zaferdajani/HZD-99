@@ -112,7 +112,7 @@ async function play(browser, mode) {
         dialog: G.dialog ? { name: G.dialog.name, line: G.dialog.lines[G.dialog.i], i: G.dialog.i, n: G.dialog.lines.length, art: G.dialog.art, demo: G.dialog.demo, shot: G.dialog.shots ? G.dialog.shots[G.dialog.i] : null } : null,
         pan: G.state === 'PANELS' && G.panels ? { id: G.panels.seq.id, i: G.panels.i, cap: (G.panels.list[G.panels.i] || {}).cap || null } : null,
         blk: !!(typeof player !== 'undefined' && player && player.bodyBlock) && (player.bodyBlock.kind || true),
-        shopIdx: G.shopIdx, rech: !!G.recharge, wake: !!G.wake, cut: !!G.cut, gate: !!G.gateWalk, trans: !!G.trans,
+        shopIdx: G.shopIdx, rech: !!G.recharge, wake: !!G.wake, ask: typeof wrAsk === 'function' && wrAsk(), cut: !!G.cut, gate: !!G.gateWalk, trans: !!G.trans,
         overlays, goal, goalRect: gr, chip,
         bench: G.save.bench && G.save.bench.room, podBanner: typeof OP !== 'undefined' && OP.podBanner > 0,
         flagsTut: !!G.save.flags.tut, mem: typeof TRI !== 'undefined' && G.state === 'TRIAL' ? { phase: TRI.memPhase, seq: TRI.memSeq && TRI.memSeq.slice(), st: TRI.st, game: TRI.game } : null,
@@ -231,6 +231,8 @@ async function play(browser, mode) {
       continue;
     }
     if (s.state === 'COMICS') { R.comics = (R.comics || 0) + 1; await steer(null); await page.keyboard.press('Escape'); await page.waitForTimeout(200); continue; }
+    // she wakes in the Cradle and the card asks for the interact key, twice — get up, unplug (js/wakeroom.js): press it
+    if (s.ask) { await steer(null); await page.keyboard.press('KeyE', { delay: 60 }); await page.waitForTimeout(150); continue; }
     if (s.state !== 'PLAY' || s.wake || s.cut || s.gate || s.trans) { await steer(null); await page.waitForTimeout(90); continue; }
     if (s.flagsTut || !s.step) { if (s.room === 'A1') break; }
     if (s.hold > 0 || s.rech) { await steer(null); await page.waitForTimeout(90); continue; }

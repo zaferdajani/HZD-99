@@ -253,7 +253,7 @@ function tLayout() {
       // the owner caught it rendering on top of the skills button. Inner
       // column, between the attack and heal rows, clear of everything.
       { code: 'VINT', x: rgx - 84 * u, y: H - 196 * u, r: 26 * u, icon: 'E',
-        show: () => !!G.near && tAllow('INT') },
+        show: () => (!!G.near || (typeof wrAsk === 'function' && wrAsk())) && tAllow('INT') },   // (UNPLUG, in the Cradle: js/wakeroom.js)
       // GUARD (owner sheet, 2026-09-15). Inner column, between heal and the
       // wheel — the only clear diagonal left, measured against every other
       // seat here so it cannot land inside another circle's reach.

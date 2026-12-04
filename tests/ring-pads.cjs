@@ -43,7 +43,9 @@ const BASE = "{ tut: 1, woke: 1, \x27on_A0B|ratchet\x27: 1, ratchetRepaired: 1, 
         x = x1; } }
     out.decks = decks;
     const has = (id, x, y) => buildRoom(id)[y][x] === '=';
-    out.step = has('W1', 20, 12); out.table = has('A0B', 22, 13);
+    // (the first-jump step is the road's shelf, W2 10..15 at row 11: W1 is the Sleep Storage now, one room
+    // with the Cradle in it and no deck at all — js/wakeroom.js, 2026-12-03)
+    out.step = has('W2', 13, 11); out.table = has('A0B', 22, 13);
     // D: the teeth
     loadRoom('A7'); G.state = 'PLAY'; G.wake = G.dialog = G.cut = G.trans = null; G.enemies = [];
     const quiet = () => { if (G.dialog) { let n = 0; while (G.dialog && n++ < 9) dialogClose(G.dialog); } if (G.state !== 'PLAY') G.state = 'PLAY'; };

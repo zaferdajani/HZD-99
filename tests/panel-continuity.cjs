@@ -20,7 +20,8 @@ const seqs = {}; marks.forEach(([pos, id], i) => { const end = i + 1 < marks.len
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/source/manhua/continuity.json'), 'utf8'));
 console.log('── panel-continuity — a panel shows only what she has at that point in the story');
 const PRE = C.before_the_blade, missing = [], armed = [], stale = [];
-check('the story order is declared and every sequence in it exists', PRE.length >= 8 && PRE.every(id => seqs[id]), PRE.filter(id => !seqs[id]));
+// (seven since 2026-12-03: the wake's five pages left the game when the wake was played — js/wakeroom.js)
+check('the story order is declared and every sequence in it exists', PRE.length >= 7 && PRE.every(id => seqs[id]), PRE.filter(id => !seqs[id]));
 for (const id of PRE) for (const name of (seqs[id] || { game: [] }).game) {
   const d = C.panels[name]; if (!d) { missing.push(id + ':' + name); continue; }
   if (d.holds !== 'nothing') armed.push(id + ':' + name + ' holds ' + d.holds);

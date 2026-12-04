@@ -165,10 +165,16 @@ agents. The ending answers the opening: the sages fell with the Song; with Mothe
 ## THE WAKE, PLAYED, AND THE CRADLE (owner, 2026-12-02)
 
 The game opens with her asleep in the last occupied chair of the Sleep Storage (the comic's "LEGACY UNITS - SLEEP
-STORAGE"). A cracked pipe drips onto a frayed junction; the short sends one surge into her chair, and the chair wakes
-its sleeper: she wakes by accident, not because anyone came. The player unplugs her (the interact key) and walks her
-out. The chair and its charge pod are THE CRADLE, and every save point in the game is a Cradle: resting is sitting back
+STORAGE"), in the dark. A light bulb by her chair breaks; the break sends one surge down the wires into her chair, the
+machine starts and its gauge goes green, and the chair wakes its sleeper: she wakes by accident, not because anyone
+came (owner, 2026-12-03). The player gets her up and unplugs her (the interact key, twice) and walks her out; on the
+road she comes out of the storage's door. The chair and its charge pod are THE CRADLE, and every save point in the game is a Cradle: resting is sitting back
 in the chair she woke in. `docs/WAKE_ROOM.md`.
+
+## HER NAME IS HAYA (owner, 2026-12-03)
+
+Her name is **Haya**: the H in HZD-99 stands for it. She does not know it when she wakes (she was in maintenance
+for a very long time); it is discovered later in the story. Nothing before that reveal shows or says it.
 
 ## World, song and infection
 

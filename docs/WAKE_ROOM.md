@@ -1,5 +1,26 @@
 # The wake room: the first thirty seconds, played
 
+## AS BUILT (2026-12-03, `js/wakeroom.js`, `tests/wake-room.cjs`)
+
+The owner's order of 2026-12-03 supersedes the beats below where they differ. One room (W1, one screen and a bit,
+close up like Ratchet's den), a painting with depth (wake far + mid planes), the Cradle in the middle of it:
+1. **Black.** The bulb hung over the Cradle flickers on in the dark, burns, over-brightens and **breaks** (recorded
+   glass), its burst throwing an arc down the cable (wake.prop.bulb, wake.fx.bulb_burst).
+2. The **surge** runs down into the Cradle's pod (wake.fx.surge, a recorded arc); the **machine starts** (recorded) and
+   its **gauge fills red, amber, green** (the gauge light on the pod, then the Cradle's full state).
+3. **Her eyes open** and the black fades into the room's light with them. She **looks round** (her trills).
+4. **STAND** — her interact key, shown as the picture of her own key or button (js/glyphs.js): she sits forward and
+   gets down onto her feet.
+5. **UNPLUG** — the same key again: her hand to her shoulder, the plug pops with a spark at her back, the Cradle lets
+   its cables hang.
+6. **MOVE**: her first steps are the unsteady ones. Off **either edge** the room goes dark, and on the road (W2) the
+   storage's hatch, in the background, opens and she comes out of it on all fours and stands up. JUMP, the first
+   fight and the gates go on as before.
+
+The five wake pages are gone from the game. The opening film still plays before it (title → film → difficulty →
+the black of the wake). Her name (Haya) is not shown: she does not know it yet.
+
+
 The owner's order, 2026-12-02: *"start the game with the character being on the chair, using the artwork of the comic
 ... to generate the scenery where the character wakes up, short happens, in the wiring that produces the surge in
 electricity that wakes up the character from its slumber, while asking the player to press a certain key to unplug

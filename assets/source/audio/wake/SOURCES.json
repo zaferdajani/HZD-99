@@ -1,0 +1,65 @@
+{
+ "note": "THE WAKE ROOM (2026-12-03): Freesound HQ preview MP3s, archived unchanged; cut by tools/wake-audio.py.",
+ "files": [
+  {
+   "file": "bulb_break_rauten02_167695.mp3",
+   "used_for": "the bulb over the Cradle breaks",
+   "title": "Light Bulb - Round Halogen - Breaking.wav",
+   "author": "R_Auten02",
+   "page": "https://freesound.org/s/167695/",
+   "download": "https://cdn.freesound.org/previews/167/167695_2799430-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:04.128"
+  },
+  {
+   "file": "electric_arc_harrisonlace_871766.mp3",
+   "used_for": "the surge running down the wire into the chair",
+   "title": "ELECArc_Sparking Electricity Bed",
+   "author": "harrisonlace",
+   "page": "https://freesound.org/s/871766/",
+   "download": "https://cdn.freesound.org/previews/871/871766_9839964-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:10.714"
+  },
+  {
+   "file": "mech_powerup_breviceps_557593.mp3",
+   "used_for": "the Cradle starting up, its gauge filling",
+   "title": "Mech Power-up",
+   "author": "Breviceps",
+   "page": "https://freesound.org/s/557593/",
+   "download": "https://cdn.freesound.org/previews/557/557593_9159316-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:03.485"
+  },
+  {
+   "file": "cat_trill_catphony_850104.mp3",
+   "used_for": "her: a small wondering trill as she looks round",
+   "title": "Cat trills shortly (calm/quiet)",
+   "author": "CatPhony",
+   "page": "https://freesound.org/s/850104/",
+   "download": "https://cdn.freesound.org/previews/850/850104_18444603-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:00.997"
+  },
+  {
+   "file": "cat_trill_mbpl_668825.mp3",
+   "used_for": "her: a trill as her eyes come on",
+   "title": "Cat trill 4",
+   "author": "MBPL",
+   "page": "https://freesound.org/s/668825/",
+   "download": "https://cdn.freesound.org/previews/668/668825_14585550-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:00.860"
+  },
+  {
+   "file": "kitten_mew_xxtamisxx_735643.mp3",
+   "used_for": "her: the startled mew at the spark of the plug",
+   "title": "Kitten mewing / young baby cat meowing",
+   "author": "XxTamisxx",
+   "page": "https://freesound.org/s/735643/",
+   "download": "https://cdn.freesound.org/previews/735/735643_15456922-hq.mp3",
+   "licence": "Creative Commons 0 (CC0 1.0), per page licence link http://creativecommons.org/publicdomain/zero/1.0/",
+   "duration_on_page": "0:08.209"
+  }
+ ]
+}

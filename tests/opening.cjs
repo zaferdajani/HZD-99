@@ -97,8 +97,12 @@ const { chromium } = require('playwright');
     let moved = 0;
     for (let f = 0; f < 30; f++) { player.update(1 / 60); updateWake(1 / 60); }
     moved = Math.abs(player.x - x0);
-    // ...and it ends
-    for (let f = 0; f < 60 * 4; f++) { player.update(1 / 60); updateWake(1 / 60); }
+    // ...and it ends — once she is up and unplugged: the card asks for the interact key twice
+    // (js/wakeroom.js), and the player presses it when asked, as a player does
+    for (let f = 0; f < 60 * 16 && G.wake; f++) {
+      if (typeof wrAsk === 'function' && wrAsk() && G.wake.asked !== G.wake.ph) { keysP.KeyE = 1; G.wake.asked = G.wake.ph; }
+      player.update(1 / 60); updateWake(1 / 60); keysP.KeyE = 0;
+    }
     const stillHeld = !!G.wake;
     const x1 = player.x;
     for (let f = 0; f < 30; f++) player.update(1 / 60);
@@ -158,7 +162,8 @@ const { chromium } = require('playwright');
 
   // ---- 4. THE PROPS ------------------------------------------------------
   const props = await page.evaluate(async () => {
-    const keys = ['cradle', 'cradleOpen', 'gateCity'];
+    // (the Cradle she wakes in is js/wakeroom.js's, in the cast's plane: 2026-12-02)
+    const keys = ['wrCradleDark', 'wrCradleFull', 'gateCity'];
     const out = [];
     for (const k of keys) {
       const src = MEDIA_SRC.images[k];
@@ -170,7 +175,7 @@ const { chromium } = require('playwright');
     // W1's cradle is a PROP standing in the room; W2's gates are the room's own
     // BACKDROP. Two different jobs, checked as two different things — a
     // full-frame painting drawn as a prop is the rectangle-with-a-seam bug.
-    return { out, placed: { W1: !!ROOM_PROP.W1, W2: ROOM_VISTA.W2 === 'gateCity' } };
+    return { out, placed: { W1: typeof wrDrawMid === 'function' && !ROOM_PROP.W1, W2: ROOM_VISTA.W2 === 'gateCity' } };
   });
   const bad = props.out.filter(o => o.err || !o.ok);
   check('the cradle and the gates exist and decode', !bad.length,
@@ -214,6 +219,10 @@ const { chromium } = require('playwright');
       const phase = f % 26;
       if (!gateNear && phase < 10) { keys.KeyZ = 1; if (phase === 0) keysP.KeyZ = 1; }
       else { keys.KeyZ = 0; keysP.KeyZ = 0; }
+      // ...and coming down at the doors she lets go of right until her feet are on the ground there, as
+      // a player does: which hop happened to carry her over the gap was the same phase luck (the walk
+      // through the wake room, 2026-12-02, shifted the phase and she flew past the doors in the air)
+      if (gateNear && !player.on) keys.ArrowRight = 0;
       update(1 / 60);
       if (seen[seen.length - 1] !== G.roomId) seen.push(G.roomId);
     }
