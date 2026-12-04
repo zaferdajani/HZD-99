@@ -81,7 +81,10 @@ function preloadPolicy() {
   if (packaged) return { depth: 99, far: true, max: 4, lowAll: false };  // no race to win locally
   const c = (typeof navigator !== 'undefined') &&
     (navigator.connection || navigator.mozConnection || navigator.webkitConnection);
-  if (!c) return { depth: 3, far: true, max: 2, lowAll: true };            // unknown: assume desktop-ish
+  // unknown: a desktop guesses desktop. A TOUCH device that will not say (every iPhone: Safari has no
+  // navigator.connection) is a phone on whatever line it is on — it fetches what is near, not the whole game
+  // (owner, 2026-12-04, on his phone: "most of the assets are not showing in the game")
+  if (!c) return (navigator.maxTouchPoints || 0) > 0 ? { depth: 2, far: false, max: 2, lowAll: true } : { depth: 3, far: true, max: 2, lowAll: true };
   if (c.saveData) return { depth: 1, far: false, max: 1, lowAll: false };  // they asked. Respect it.
   const t = c.effectiveType || '4g';
   if (t === 'slow-2g' || t === '2g') return { depth: 1, far: false, max: 1, lowAll: true };
@@ -208,6 +211,8 @@ function preloadBoot() {
 // network or the main thread genuinely belongs to something else.
 function preloadIdle() {
   if (typeof G === 'undefined') return false;
+  // the waking room is waiting for its own pictures: nothing else is fetched until they are in
+  if (G.wake && G.wake.wr && !G.wake.ready) return false;
   if (G.trans) return false;                     // mid-transition: the visible moment
   if (typeof bossActive === 'function' && bossActive()) return false;
   // A FILM IS THE OTHER CLAIM ON THE NETWORK. Two minutes of opening is the
@@ -231,6 +236,11 @@ function preloadTick() {
   // checked) but it is still the thing the bandwidth belongs to
   const max = (typeof G !== 'undefined' && G.state === 'CUT') ? 1 : PRE.max;
   if (PRE.inflight >= max) return;
+  // ...AND ONLY AS MANY AS ARE REALLY ON THE WIRE. The slots below are freed on a timer, not when the sheet
+  // lands, so on a slow line the timer let ~9 a second out and hundreds of sheets piled up on the wire,
+  // sharing it with the room she was standing in (measured at 250 KB/s: 415 requests in flight after a
+  // minute, the waking room's own pictures still not in). A full-size fetch waits while 3 are in flight.
+  let onWire = 0; if (typeof MEDIA_PEND !== 'undefined') for (const k in MEDIA_PEND) { if (++onWire >= 3) break; }
   const M = (typeof window !== 'undefined') && window.ROOM_ASSETS;
   const src = (typeof MEDIA_SRC !== 'undefined') && MEDIA_SRC.images;
   if (!src) return;
@@ -249,6 +259,8 @@ function preloadTick() {
     }
     if (typeof mediaHas === 'function' && mediaHas(key)
         && !(typeof MEDIA_LOW !== 'undefined' && MEDIA_LOW[key] === 2)) continue;
+    if (onWire >= 3) { PRE.q.unshift([key, pri, low]); break; }
+    onWire++;
     PRE.inflight++;
     // Going through the lazy map rather than around it: mediaFetch() is what
     // owns the pending set, the onload bookkeeping and the tile-repaint hook,

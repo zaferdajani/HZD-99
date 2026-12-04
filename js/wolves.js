@@ -127,7 +127,9 @@ function beastPreload(zone, def) {
   if (!set) return;
   const here = !!(def && (def.ents || []).some(e => e[0] === 'crawler' || e[0] === 'hopper'
     || (e[0] === 'boss' && e[3] === 'alpha')));
-  for (const k in set) mediaFetch(set[k].img, here);
+  // (a room without them only PREFETCHES them: through the paced queue, never all at once onto the wire)
+  for (const k in set) { if (here) mediaFetch(set[k].img, true); else if (typeof preloadPush === 'function') preloadPush(set[k].img, 3); else mediaFetch(set[k].img, false); }
+  if (!here && typeof PRE !== 'undefined' && PRE.q) PRE.q.sort((a, b) => a[1] - b[1]);
 }
 // IS THE BODY HERE? A crawler or hopper has no stand-in (Enemy.draw), so it
 // draws nothing — not even its shadow — until its own art can: the pack's or

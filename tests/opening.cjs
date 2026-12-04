@@ -80,6 +80,10 @@ const { chromium } = require('playwright');
   // A release the player can walk out of halfway through is a loading screen
   // with a picture on it. A release that never ends is a soft lock, and the
   // second is far worse than the first — so both ends are measured.
+  // (the waking room's own pictures first, as a real page has them while the title is up: the scene holds its black
+  // until they are in — js/wakeroom.js WR_NEED — and this loop steps faster than any picture can land)
+  await page.evaluate(() => { if (typeof WR_NEED !== 'undefined') for (const k of WR_NEED) mediaFetch(k, 1); });
+  await page.waitForFunction(() => typeof WR_NEED === 'undefined' || WR_NEED.every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth), null, { timeout: 30000, polling: 250 });
   const wake = await page.evaluate(async () => {
     const sv = newSave(1); sv.time = 99;
     startGame(sv); loadRoom('W1');

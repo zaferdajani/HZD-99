@@ -2148,9 +2148,9 @@ TEXT_LAYERS.push({
 // THE WAKE, PLAYED (owner, 2026-12-02/03; js/wakeroom.js): the two words asked in the Cradle — get up,
 // then unplug — each beside the picture of her own control for it (js/glyphs.js)
 TEXT_LAYERS.push({
-  en: { wr_unplug: 'Unplug' },
-  ar: { wr_unplug: 'افصلي' },
-  tr: { wr_unplug: 'Çıkar' },
-  zh: { wr_unplug: '拔出' },
-  ru: { wr_unplug: 'Отключись' },
+  en: { wr_unplug: 'Unplug', wr_loading: 'Loading' },
+  ar: { wr_unplug: 'افصلي', wr_loading: 'جارٍ التحميل' },
+  tr: { wr_unplug: 'Çıkar', wr_loading: 'Yükleniyor' },
+  zh: { wr_unplug: '拔出', wr_loading: '加载中' },
+  ru: { wr_unplug: 'Отключись', wr_loading: 'Загрузка' },
 });

@@ -69,6 +69,7 @@ const WR = {
   // `mouth` of its width and its sill at `sill` of its height; then her coming out of it
   door: { x: 70, h: 150, mouth: 0.5, sill: 0.86, dim: 0.82, room: 'W2', open: [0.2, 1.0] },
   emerge: 2.6, crawl: [1.0, 2.1],
+  wait: 40,               // the longest the scene holds its black for its pictures before it goes on without them
 };
 const WR_KEYS = { seat: 'wrSeat', unplug: 'wrUnplug', steps: 'wrSteps', hatch: 'wrHatchHer' };
 function wrOn() { return !(typeof isHero === 'function' && isHero()) && !(typeof window !== 'undefined' && window.EDITOR); }
@@ -104,6 +105,16 @@ function wrBulbCell(t) {
   if (t < A.bulb + 1.3) return 6;
   return 7;
 }
+// the pictures the scene cannot be shown without (a quarter-size copy counts: it is the real picture, a beat soft)
+const WR_NEED = ['wrSeat', 'wrUnplug', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrFar', 'wrMid', 'wrBulb',
+  'wrFxBurst', 'wrFxSurge', 'wrFxGauge', 'world_wake/ground_body', 'world_wake/wall_body', 'world_wake/fringe'];
+function wrArtReady() {
+  if (typeof MEDIA_RAW === 'undefined') return true;
+  let n = 0;
+  for (const k of WR_NEED) { const im = MEDIA_RAW[k]; if (im && (im.naturalWidth || im.width)) n++; else if (typeof mediaFetch === 'function') mediaFetch(k, 1); }
+  WR.have = n;
+  return n === WR_NEED.length;
+}
 function wrSay(key, vol, rate) { if (typeof playBuf === 'function') playBuf(key, vol, rate); }
 function wrCross(t0, t1, at) { return t0 < at && t1 >= at; }
 // the two questions the scene asks
@@ -129,6 +140,8 @@ function wrStart() {
   for (const k of ['wrSeat', 'wrUnplug', 'wrSteps', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrBulb',
     'wrFxBurst', 'wrFxGauge', 'wrFxSurge', 'wrFar', 'wrMid'])
     if (typeof mediaFetch === 'function') mediaFetch(k, 1);
+  // ...and everything the scene waits for (its ground among it), now, not at its first frame
+  if (typeof mediaFetch === 'function') for (const k of WR_NEED) mediaFetch(k, 1);
   if (typeof glyphImg === 'function' && typeof promptGlyph === 'function') glyphImg(promptGlyph('INT'));   // the question's picture, ahead of it
   if (typeof mediaAudio === 'function') for (const a of ['wk_bulb', 'wk_arc', 'wk_power', 'wk_eyes', 'wk_trill', 'wk_mew', 'wk_unplug', 'wk_cables']) mediaAudio(a);
   G.wrStand = 0; G.wrSteps = null; G.wrCr = 'dark';
@@ -148,6 +161,17 @@ function wrUpdate(dt) {
   if (W.ph === 'out' || W.ph === 'emerge') return wrStepOut(W, dt);
   // a load into another room (a harness's warp, an old save) wakes her where she is, without the scene
   if (G.roomId !== WR_ROOM || !player) { wrEnd(false); return true; }
+  // THE SCENE WAITS FOR ITS PICTURES (owner, 2026-12-04, on his phone: "most of the assets are not showing in
+  // the game"): on a slow line the art was still on its way while the scene ran on without it. It holds on its
+  // opening black until the room, the Cradle, her and the effects are in (or WR.wait seconds have passed).
+  if (!W.ready) {
+    W.wait = (W.wait || 0) + dt;
+    if (!(W.ready = wrArtReady() || W.wait >= WR.wait)) {
+      wrPlace();
+      if (typeof TOUCH !== 'undefined' && TOUCH) { TOUCH.hi = null; TOUCH.hiDir = null; }   // (nothing is asked of her yet)
+      return true;
+    }
+  }
   const t0 = W.t; W.t += dt; W.pt += dt;
   const A = WR.at, x = (a) => wrCross(t0, W.t, a);
   if (W.ph !== 'down') wrPlace();
@@ -517,6 +541,13 @@ function wrDrawHud() {
   const dk = wrDark();
   if (dk > 0) {
     c.save(); c.globalAlpha = dk; c.fillStyle = '#000'; c.fillRect(0, 0, 960, 540); c.restore();
+  }
+  if (!W.ready && G.roomId === WR_ROOM) {
+    c.save(); c.globalAlpha = 0.55 + 0.25 * Math.sin(performance.now() / 300);
+    c.font = '600 14px "Segoe UI", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#9fb9c4';
+    c.fillText((typeof t === 'function' ? t('wr_loading') : 'Loading') + '  ' + (WR.have || 0) + ' / ' + WR_NEED.length, 480, 300);
+    c.restore();
+    return;
   }
   if (G.roomId === WR_ROOM && W.ph !== 'out') {
     // over the dark, in the world's own projection: the bulb and the surge, and the Cradle as its own
