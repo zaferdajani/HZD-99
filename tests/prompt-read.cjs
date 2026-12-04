@@ -157,9 +157,9 @@ const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') + n + (d != n
   check('D  the room\'s words are drawn after the palms, the near plate, the fringe and the light', wp > 0 && ['platPalmFront', 'drawDepthPlane', 'drawFringe', 'lightPass', 'drawCaveDark', 'drawStatics', 'drawBreakHint'].every(n => ix(n) < 0 || ix(n) < wp), R.order);
   check('D  the pod\'s label stands clear of the tutorial arrow pointing at the pod', R.pod && R.podLabel && (!R.podLabel.overlapX || R.podLabel.bottom <= R.podLabel.arrowTop), R.podLabel);
   // E
-  check('E  the loose rock names ▼ and the attack on a phone, the keys on a keyboard, the pad\'s own on a pad', /▼/.test(R.breakTouch) && !/\{/.test(R.breakTouch + R.breakKeys + R.breakPad) && R.breakKeys !== R.breakTouch && R.breakPad !== R.breakTouch, { touch: R.breakTouch, keys: R.breakKeys, pad: R.breakPad });
+  check('E  the loose rock names ▼ (its picture: the finger swiped down, js/glyphs.js) and the attack on a phone, the keys on a keyboard, the pad\'s own on a pad', /▼|\uE000touch_swipe_down\uE002/.test(R.breakTouch) && !/\{/.test(R.breakTouch + R.breakKeys + R.breakPad) && R.breakKeys !== R.breakTouch && R.breakPad !== R.breakTouch, { touch: R.breakTouch, keys: R.breakKeys, pad: R.breakPad });
   check('E  the buried gate says with what: the attack', R.rub.touch.includes(R.rub.atkWord) && R.rub.keys.includes(R.rub.atkKey) && !/\{/.test(R.rub.touch + R.rub.keys), R.rub);
-  check('E  on a phone the claw is the wheel\'s seat, and the soar says ▲ and the seat', /✦ ▸ ⟟/.test(R.claw.touch) && /▲/.test(R.claw.soar) && /✦ ▸ ⟟/.test(R.claw.soar) && !/\{/.test(R.claw.soar + R.claw.soarKeys), R.claw);
+  check('E  on a phone the claw is the wheel\'s seat, and the soar says ▲ and the seat', /✦ ▸ ⟟/.test(R.claw.touch) && /▲|\uE000touch_swipe_up\uE002/.test(R.claw.soar) && /✦ ▸ ⟟/.test(R.claw.soar) && !/\{/.test(R.claw.soar + R.claw.soarKeys), R.claw);
   // F
   check('F  every new line in all five languages, placeholders kept', R.langMissing.length === 0, R.langMissing);
   check('no page errors', errs.length === 0, errs.slice(0, 2));

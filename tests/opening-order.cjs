@@ -417,7 +417,7 @@ async function play(browser, mode) {
       check('...no trip out to the winch and back: no counter opens, no "it bit you" pitch, nothing to pay',
         !R.shopRow && lines.findIndex(l => /It bit you/.test(l)) < 0 && R.scrapAtShop == null, { shop: R.shopRow, scrapAtShop: R.scrapAtShop });
       const iCard = R.dialogs.findIndex(d => d.demo === 'pack');
-      check('...and its card shows the two verbs with her controls', iCard > iPack && /hold F/i.test(lines[iCard]) && /hold X/i.test(lines[iCard]), lines[iCard]);
+      check('...and its card shows the two verbs with her controls (each key its own picture, js/glyphs.js)', iCard > iPack && /hold (F|\uE000key_f\uE002)/i.test(lines[iCard]) && /hold (X|\uE000key_x\uE002)/i.test(lines[iCard]), lines[iCard]);
     }
     // (what the winch and the first machine threw out pays for it — or he makes up
     // the difference — and no scrap pile lying in a room is ever needed)

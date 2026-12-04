@@ -52,10 +52,13 @@ const { chromium } = require('playwright');
 
     // ---- THE SHAPES --------------------------------------------------------
     out.kind = PAD.kind;
-    out.labels = [0, 1, 2, 3].map(padLabel);
-    out.jumpPrompt = ctlName('JUMP'); out.intPrompt = ctlName('INT'); out.movePrompt = ctlName('MOVE');
-    out.filled = ctlFill('{INT} — Talk');
-    PAD.kind = 'xbox'; out.xbox = [0, 1, 2, 3].map(padLabel); PAD.kind = out.kind;
+    // (2026-12-03: a button is the PICTURE of the button, js/glyphs.js — the token carries the glyph's id and
+    // the shape drawn only while the picture is on its way: 'ps_0:✕')
+    const pic = s => { const m = /\uE000([^\uE002]*)\uE002([^\uE001]*)\uE001/.exec(s); return m ? m[1] + ':' + m[2] : s; };
+    out.labels = [0, 1, 2, 3].map(i => pic(padLabel(i)));
+    out.jumpPrompt = pic(ctlName('JUMP')); out.intPrompt = pic(ctlName('INT')); out.movePrompt = pic(ctlName('MOVE'));
+    out.filled = pic(ctlFill('{INT} — Talk'));
+    PAD.kind = 'xbox'; out.xbox = [0, 1, 2, 3].map(i => pic(padLabel(i))); PAD.kind = out.kind;
 
     // ---- THE STICK IN A MIND NODE -----------------------------------------
     // a latched four-way read: far push, one clear axis, centre before the next
@@ -124,10 +127,10 @@ const { chromium } = require('playwright');
   check('the d-pad runs, like a key', r.dpad.moving && r.dpad.run === true, JSON.stringify(r.dpad));
   check('walk and run are two real speeds', r.vWalk > 60 && r.vRun > r.vWalk * 1.5, r.vWalk + ' vs ' + r.vRun + ' px/s');
 
-  check('a PlayStation pad shows the shapes, not their names', r.kind !== 'xbox' && r.labels.join('') === '✕○□△', r.labels.join(' '));
-  check('...in the prompts the game actually draws', r.jumpPrompt === '✕' && r.intPrompt === '○' && r.filled.indexOf('○') === 0 && !/Circle|Triangle|Cross|Square/.test(r.filled + r.movePrompt),
+  check('a PlayStation pad shows the shapes (the pictures of ✕ ○ □ △), not their names', r.kind !== 'xbox' && r.labels.join(' ') === 'ps_0:✕ ps_1:○ ps_2:□ ps_3:△', r.labels.join(' '));
+  check('...in the prompts the game actually draws', r.jumpPrompt === 'ps_0:✕' && r.intPrompt === 'ps_1:○' && r.filled.indexOf('ps_1:○') === 0 && !/Circle|Triangle|Cross|Square/.test(r.filled + r.movePrompt),
     [r.jumpPrompt, r.intPrompt, r.movePrompt, r.filled].join(' | '));
-  check('an Xbox pad keeps the letters printed on it', r.xbox.join('') === 'ABXY', r.xbox.join(' '));
+  check('an Xbox pad keeps the letters printed on it (the pictures of A B X Y)', r.xbox.join(' ') === 'xb_0:A xb_1:B xb_2:X xb_3:Y', r.xbox.join(' '));
 
   check('the stick chooses only when pushed far, on one clear axis', r.s4.near === -1 && r.s4.right === 2 && r.s4.diag === -1, JSON.stringify(r.s4));
   check('...holds its choice while it rolls round the rim', r.s4.rolled === 2 && r.s4.held === 2);

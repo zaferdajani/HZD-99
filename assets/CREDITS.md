@@ -495,8 +495,8 @@ of on the road, `characters/wake/door_out.webp` (`wake/prop_door_out_0`) — eac
 
 | file | what it is | source |
 |---|---|---|
-| `ui/prompts/key_*.png`, `xb_*.png`, `touch_tap.png` | the keyboard keys, the Xbox Series buttons (any pad not a PlayStation one wears them) and the touch tap, as the prompts show them (`js/glyphs.js`) | **"Input Prompts" (1.5A) by Kenney** (www.kenney.nl), **CC0 1.0** — https://opengameart.org/content/input-prompts ; originals and `License.txt` in `source/ui/prompts/kenney/` |
-| `ui/prompts/ps_*.png` | the PlayStation (PS5) buttons, which Kenney's pack does not carry | **"Free Controller & Key Prompts" by Xelu** (Those Awesome Guys), **CC0 1.0** — https://thoseawesomeguys.com/prompts/ ; originals and `Readme.txt` in `source/ui/prompts/xelu/` |
+| `ui/prompts/key_*.png`, `xb_*.png`, `touch_*.png` | the keyboard keys (with the two walking arrows as one cap, `key_arrows_h`, and Page Up/Down), the Xbox Series buttons, d-pad and left stick (any pad not a PlayStation one wears them), and the phone's gestures — tap, hold, the swipes, and the close cross (`touch_close`, Kenney's Flairs `flair_cross`) — as the prompts and the on-screen buttons show them (`js/glyphs.js`) | **"Input Prompts" (1.5A) by Kenney** (www.kenney.nl), **CC0 1.0** — https://opengameart.org/content/input-prompts ; originals and `License.txt` in `source/ui/prompts/kenney/` |
+| `ui/prompts/ps_*.png` | the PlayStation (PS5) buttons, d-pad (`ps_12`-`ps_15`) and left stick, which Kenney's pack does not carry | **"Free Controller & Key Prompts" by Xelu** (Those Awesome Guys), **CC0 1.0** — https://thoseawesomeguys.com/prompts/ ; originals and `Readme.txt` in `source/ui/prompts/xelu/` |
 
 Kept by `tools/prompt-glyphs.py`: only the glyphs a binding can name, each at 64 px.
 

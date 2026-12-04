@@ -198,9 +198,11 @@ shipped code and assets, not from intention.*
   head to reposition → collect scrap/volts from wrecks → hit a bench to bank,
   restock stars, and spend.
 - **Controls:**
-  - *Keyboard:* arrows/WASD move · Z/Space jump · X/J claw · C/K dash ·
-    V/K-cast arm fire · G/1 cycle suit · R/2 shuriken · B/N Song · F claw-mode ·
-    Down+attack pogo · E interact · Esc/P pause · M map · U apply update.
+  - *Keyboard (owner, 2026-12-03: one set of direction keys):* the arrows alone move ·
+    Z/Space jump · X/J claw · C/Shift dash · V/K arm fire · F/H repair · Q feral claws ·
+    W character menu · A guard (hold) · S/G/1 change suit · D/U/3 grapple claw ·
+    R/2 shuriken · B/N Song · Down+attack pogo · E interact · Esc/P pause · Tab/M map ·
+    T Neural Tree · Q apply update. Every prompt shows the key as its CC0 picture (js/glyphs.js).
   - *Touch (COD/PUBG-grade):* floating follow-stick spawns under the thumb
     anywhere on the left half; right-side buttons Jump/Attack/Heal/Dash/Cast/
     Claw/Star; left gutter Interact (28%), Song (42%), Suit (56%); corner menu

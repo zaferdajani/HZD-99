@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
     for (const step of [0,1,2,3]) {
       G.save.pace = step;
       player.x = 60; player.vx = 0; player.vy = 0; player.on = true;
-      keys.ArrowRight = 1; keys.KeyD = 1;
+      keys.ArrowRight = 1;   // (D is the claw since 2026-12-03: the arrows walk alone)
       const x0 = player.x, secs = 1.0, fps = 60;
       let t = performance.now(); lastT = t;
       for (let i = 0; i < secs * fps; i++) {
@@ -24,7 +24,7 @@ const { chromium } = require('playwright');
         while (acc > 1e-4) { const st = Math.min(acc, SIM_STEP); update(st); acc -= st; }
         lastT = t; clearP();
       }
-      keys.ArrowRight = 0; keys.KeyD = 0;
+      keys.ArrowRight = 0;
       out[paceLabel()] = { pxPerRealSecond: Math.round(player.x - x0), vxEnd: Math.round(player.vx), k: paceK() };
     }
     // and the telegraph the whole exercise is about

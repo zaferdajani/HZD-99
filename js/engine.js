@@ -1,7 +1,18 @@
 // CLAWBYTE — input, camera, particles, helpers
+// ONE SET OF DIRECTION KEYS (owner, 2026-12-03: "the keyboards do not need two-side direction keys. So
+// the arrows on the right, while on the left we don't need the W, S, and etc. for moving the character.
+// We can use them as the ones as for skills or menu or whatever"). She walks on the ARROWS only, under the
+// right hand; the left hand holds every verb: Z X C V (jump, strike, dash, cast) on the bottom row and,
+// on the home row above them, the four keys that used to walk:
+//   W  the character menu (CREST: it opens on her equipment; I still does)
+//   A  GUARD, held (it lived on L alone — under the right hand, on the arrows now)
+//   S  ARM: change suit (G and 1 still do)
+//   D  GRAPPLE: fire the claw (U and 3 still do)
+// No key belongs to two of the play's actions (tests/keys-glyphs.cjs); OK and BACK are the menus' own
+// reading of Enter / Z / Space and Esc. There is no keyboard rebinding to migrate: KEYB is not saved.
 const KEYB = {
-  LEFT: ['ArrowLeft', 'KeyA', 'VL', 'GP_L'], RIGHT: ['ArrowRight', 'KeyD', 'VR', 'GP_R'],
-  UP: ['ArrowUp', 'KeyW', 'VU', 'GP_U'], DOWN: ['ArrowDown', 'KeyS', 'VD', 'GP_D'],
+  LEFT: ['ArrowLeft', 'VL', 'GP_L'], RIGHT: ['ArrowRight', 'VR', 'GP_R'],
+  UP: ['ArrowUp', 'VU', 'GP_U'], DOWN: ['ArrowDown', 'VD', 'GP_D'],
   JUMP: ['KeyZ', 'Space', 'VJUMP', 'GP_JUMP'], ATK: ['KeyX', 'KeyJ', 'VATK', 'GP_ATK'],
   DASH: ['KeyC', 'ShiftLeft', 'ShiftRight', 'VDASH', 'GP_DASH'], CAST: ['KeyV', 'KeyK', 'VCAST', 'GP_CAST'],
   HEAL: ['KeyF', 'KeyH', 'VHEAL', 'GP_HEAL'], INT: ['KeyE', 'VINT', 'GP_INT'],
@@ -9,13 +20,13 @@ const KEYB = {
   // button (0-11) already has a home — see PAD_DEFAULT — so like SKILL and
   // CREST before it, it ships unbound (-1) and remappable rather than
   // stealing someone else's slot.
-  GUARD: ['KeyL', 'VGUARD', 'GP_GUARD'],
+  GUARD: ['KeyA', 'KeyL', 'VGUARD', 'GP_GUARD'],
   CLAW: ['KeyQ', 'VCLAW', 'GP_CLAW'],
   // THE GRAPPLING CLAW (js/grapple.js). L went to GUARD; U sits beside I (Crests) and is free.
-  GRAPPLE: ['KeyU', 'Digit3', 'VGRAPPLE', 'GP_GRAPPLE'],
-  ARM: ['KeyG', 'Digit1', 'VARM', 'GP_ARM'], SONG: ['KeyB', 'KeyN', 'VSONG', 'GP_SONG'],
+  GRAPPLE: ['KeyD', 'KeyU', 'Digit3', 'VGRAPPLE', 'GP_GRAPPLE'],
+  ARM: ['KeyS', 'KeyG', 'Digit1', 'VARM', 'GP_ARM'], SONG: ['KeyB', 'KeyN', 'VSONG', 'GP_SONG'],
   STAR: ['KeyR', 'Digit2', 'VSTAR', 'GP_STAR'],
-  MAP: ['Tab', 'KeyM', 'VMAP', 'GP_MAP'], BRAID: ['KeyY', 'VBRAID', 'GP_BRAID'], CREST: ['KeyI', 'VCREST', 'GP_CREST'], SKILL: ['KeyT', 'VSKILL', 'GP_SKILL'],
+  MAP: ['Tab', 'KeyM', 'VMAP', 'GP_MAP'], BRAID: ['KeyY', 'VBRAID', 'GP_BRAID'], CREST: ['KeyW', 'KeyI', 'VCREST', 'GP_CREST'], SKILL: ['KeyT', 'VSKILL', 'GP_SKILL'],
   // HER SKILL TREES (js/packtree.js). O was free; a pad reaches it through Pause ▸ Skill trees
   // (every real button is spoken for — see PAD_DEFAULT), a phone through its own corner button.
   TREE: ['KeyO', 'VTREE'],
@@ -121,7 +132,12 @@ const PAD = {
 };
 function padLabel(i) {
   if (i == null || i < 0) return '—';
-  return (PAD.kind === 'xbox' ? PAD_BTN_XB[i] : PAD_BTN[i]) || ('B' + i);
+  const w = (PAD.kind === 'xbox' ? PAD_BTN_XB[i] : PAD_BTN[i]) || ('B' + i);
+  // THE BUTTON'S OWN PICTURE (owner, 2026-12-03): a PlayStation pad's ✕ ○ □ △ and every other pad's
+  // A B X Y as the CC0 glyphs of those buttons (js/glyphs.js); the mark above is drawn only while the
+  // picture is still on its way
+  if (typeof glyphTok === 'function' && i <= 15) return glyphTok((PAD.kind === 'ps' ? 'ps_' : 'xb_') + i, w);
+  return w;
 }
 // HOW DO I OPEN THIS? — answered for whatever the player is actually holding.
 //
@@ -143,6 +159,7 @@ function howToOpen(action, viaPause) {
     return '☰ ▸ ' + (viaPause || action);
   const codes = KEYB[action] || [];
   const k = codes.find(c => /^Key|^Tab$|^Escape$|^Enter$/.test(c));
+  if (k && typeof glyphKey === 'function') return glyphKey(k);   // the key's own cap (js/glyphs.js)
   return k ? k.replace(/^Key/, '') : (viaPause || action);
 }
 // The same answer, phrased as an instruction rather than as a key. howToOpen

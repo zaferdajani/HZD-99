@@ -322,7 +322,9 @@ function tLayout() {
       // H*0.28) sat exactly between the crest and skill corner buttons, and
       // the owner caught it rendering on top of the skills button. Inner
       // column, between the attack and heal rows, clear of everything.
-      { code: 'VINT', x: igx, y: iy('VINT'), r: TOUCH_IN.VINT[1] * u, icon: 'E',
+      // (its face is Kenney's tap — a finger on glass, CC0, js/glyphs.js — not a keyboard's letter on a phone;
+      // owner, 2026-12-03: "code drawn shapes instead of actual ones")
+      { code: 'VINT', x: igx, y: iy('VINT'), r: TOUCH_IN.VINT[1] * u, icon: tGlyph('touch_tap', 'E'),
         show: () => (!!G.near || (typeof wrAsk === 'function' && wrAsk())) && tAllow('INT') },   // (UNPLUG, in the Cradle: js/wakeroom.js)
       // GUARD (owner sheet, 2026-09-15). Inner column, between heal and the
       // wheel — the only clear diagonal left, measured against every other
@@ -836,6 +838,9 @@ const TSYM = {
     tcx.restore();
   },
 };
+// a button's face as a CC0 picture (js/glyphs.js): the token its fillText draws as the glyph, the mark
+// beside it only while the picture is on its way. The button's place and reach are unchanged.
+function tGlyph(id, mark) { return typeof glyphTok === 'function' ? glyphTok(id, mark) : mark; }
 function tCircle(x, y, r, pressed, icon, iconSize, sym, tint) {
   tcx.beginPath(); tcx.arc(x, y, r, 0, 7);
   tcx.fillStyle = pressed ? 'rgba(120,230,255,0.45)' : 'rgba(18,36,52,0.75)';
@@ -908,7 +913,7 @@ function drawWheel(L) {
   tcx.fillStyle = 'rgba(200,230,245,0.5)';
   tcx.font = '700 10px "Segoe UI", sans-serif';
   tcx.textAlign = 'center'; tcx.textBaseline = 'middle';
-  tcx.fillText('✕', g.cx, g.cy);
+  tcx.fillText(tGlyph('touch_close', '✕'), g.cx, g.cy);
   tcx.restore();
 }
 // where the live stick is drawn: centred in the left gutter, at the thumb's
@@ -1007,7 +1012,7 @@ function drawTouchUI() {
       tCircle(S.kx, S.ky, S.kr, true, null);
     } else {
       tcx.globalAlpha = 0.5;
-      tCircle(L.lgx, H - 110, Math.min(42, TOUCH.gut / 2 - 10), false, '✥');
+      tCircle(L.lgx, H - 110, Math.min(42, TOUCH.gut / 2 - 10), false, tGlyph('touch_swipe_move', '✥'));
       tcx.globalAlpha = 1;
       // THE STICK BEING TAUGHT. A door that asks for UP and a walk that asks
       // for RIGHT are both taught on the stick, which has no button to ring —
@@ -1074,7 +1079,7 @@ function drawTouchUI() {
       tcx.restore();
     }
   } else if (kind === 'menu') {
-    if (tBackShown()) tCircle(L.lgx, 28, 18, false, '✕', 14);
+    if (tBackShown()) tCircle(L.lgx, 28, 18, false, tGlyph('touch_close', '✕'), 14);
   }
 }
 // EVERY ✕ CLOSES SOMETHING (ledger). The title screen is the floor of the

@@ -71,20 +71,25 @@ function drawMechanicalTutorialArrow(target) {
     const pu = 0.6 + Math.sin(performance.now() / 220) * 0.4;
     c.save();
     c.font = '800 22px "Segoe UI", Tahoma, sans-serif';
-    const kw = Math.max(40, c.measureText(target.key).width + 22);
-    c.globalAlpha = 0.95; c.shadowColor = col; c.shadowBlur = 8 + pu * 10;
-    c.fillStyle = '#e7edef';
-    c.beginPath();
-    if (c.roundRect) c.roundRect(x + 30, y - 44, kw, 36, 7); else c.rect(x + 30, y - 44, kw, 36);
-    c.fill();
-    c.shadowBlur = 0; c.fillStyle = '#17262d'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    // the key is the picture of the key (js/glyphs.js): drawn as itself, never a plate round a letter
+    const pic = typeof glyphHas === 'function' && glyphHas(target.key);
+    const kw = pic ? Math.max(40, c.measureText(target.key).width) : Math.max(40, c.measureText(target.key).width + 22);
+    c.globalAlpha = 0.95;
+    if (!pic) {
+      c.shadowColor = col; c.shadowBlur = 8 + pu * 10;
+      c.fillStyle = '#e7edef';
+      c.beginPath();
+      if (c.roundRect) c.roundRect(x + 30, y - 44, kw, 36, 7); else c.rect(x + 30, y - 44, kw, 36);
+      c.fill();
+    }
+    c.shadowBlur = 0; c.fillStyle = pic ? '#e7edef' : '#17262d'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(target.key, x + 30 + kw / 2, y - 25);
     c.restore();
   }
   // where the arrow (and its key cap) stands on screen, so a world prompt is never drawn under it
   // (js/game.js drawWorldPrompts: the pod's "Rest" sat under this arrow — playtest, 2026-12-03)
   if (typeof G !== 'undefined' && G) {
-    const kw2 = dir === 'up' && target.key ? 30 + Math.max(40, target.key.length * 14 + 22) : 0;
+    const kw2 = dir === 'up' && target.key ? 30 + Math.max(40, (typeof glyphHas === 'function' && glyphHas(target.key) ? 22 : target.key.length * 14) + 22) : 0;
     G.tutArrowBox = { x0: x - 54, x1: x + Math.max(54, kw2), y0: y - 56 - (kw2 ? 44 : 0), y1: y + 56 };
   }
   c.save(); c.translate(x,y); if (rot) c.rotate(rot); c.shadowColor=col; c.shadowBlur=13; c.globalAlpha=.96;

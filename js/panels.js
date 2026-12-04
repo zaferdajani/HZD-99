@@ -705,7 +705,8 @@ function panelsDrawCaption(P, p, alpha) {
 }
 function panelsKeyLabel() {
   if (typeof PAD !== 'undefined' && PAD && PAD.on && typeof padLabel === 'function') return padLabel(PAD.map.JUMP);
-  return 'Enter';
+  // the Enter key's own cap (js/glyphs.js), not the word
+  return typeof glyphKey === 'function' ? glyphKey('Enter') : 'Enter';
 }
 function panelsTouch() { return typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled; }
 function drawPanels() {
