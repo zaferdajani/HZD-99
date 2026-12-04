@@ -9,7 +9,7 @@
 
 No session remembers. This is the memory: what he ALREADY corrected,
 in his words, how often.
-**Read first; check your work against every line.**
+**Read first; check your work against each line.**
 
 | said | the rule | his words | held by |
 |---|---|---|---|
@@ -24,10 +24,10 @@ in his words, how often.
 | 6× | **A body stands ON the ground** — never in it, never over it; what it casts there follows the ground | "came out of door glitched and trapped sub terrrain" · "The freed lion now is under the terrain" · "four of its limbs is almost on the air" · "Why floating" · "a straight red line underneath it" | `ring-pads` `gravehorn-ground` `stand-ground` `palm-ledges` `ground-fx` |
 | 6× | **Taps answer; turning the phone brings the game up, plays smooth (low by default), every ✕ closes, a key moves one cell** — on a phone, upright first | "User stuck on rotate with nothing" · "Standard resolution should be low" · "Can't close" · "takes me to the end of the table" · "Screen non responsive" · "most of the assets are not showing" | `rotate` `qual-default` `menu-close` `neural-tree` `touch-wake` `slow-line` |
 | 5× | **No light, rim, halo, outline or ring round any body; no comic devices over the fight** (white-out, action lines) | "Why still framed with light ?!!!" · "remove the ring" · "more like a comic effect than an actual game effect" | `contrast` `fired-art` `no-rim-baked` `pet-motion` `purify-stage` `no-body-light` `no-comic-fx` |
+| 4× | **Do the whole job, and show it as it is: motion as a clip, never a sheet of stills; never recite what is left** | "You are not a kid that I need to keep monitoring." · "a series of duplicate images?" · "what kept you" | no harness — check your report |
 | 4× | **Do not waste the player's time** — and no comic where a film already tells it | "don't waste the player's time" · "When there is a video no need for comic" · "one shot instead of multiple steps" · "go back inside... for no reason" | `campaign-ch1` `panels` `opening-order` `tutor` `checkpoint` `hazard-reset` `perch-cam` `mem-trim` |
 | 4× | **An enemy is big enough, visibly alive or down, and comes for her once it sees her** (never through rock); her own wolf follows her and bites for real | "This enemy is so small" · "its standing still !!!" · "I don't want this small hero" · "once they see me, they come to me" · "The wolf is super weak" | `cheetah-hunt` `fired-art` `enemy-sight` `pack-bite` `pack-follow` `cat-fair` `guard-fair` |
 | 3× | **Few words to read — and a picture or film only at the key moments, never one per line** | "minimize all the text that we see" · "When I say pics I meant generated comics" · "Certain key moments require videos or images" | `text-budget` `campaign-ch1` |
-| 3× | **Do the whole job, and show it as it is: motion as a clip, never a sheet of stills; never recite what is left** | "You are not a kid that I need to keep monitoring." · "a series of duplicate images?" | no harness — check your report |
 | 3× | **A kingdom is played, not walked through** — two mini-bosses that each give a piece and speak of its agent, its agent right before its sage; the six sages stay | "There is no game in the second kingdom" · "we do not change sages, but we add other bosses" · "It should be right before Nilfang" | `ch2-road` `story-order` `mirejaw` `boss-ladder` |
 | 2× | **Nothing opens or buys by surprise** | "And it happened again... suddenly the window opened" | `shop-ask` |
 | 2× | **Lives are hard to get: one for each sage, one dear spare at Ratchet** | "extra lives should be only rewarded when you defeat a sage" · "Lives should not be easy to obtain" | `lives` |
@@ -37,20 +37,20 @@ in his words, how often.
 **When he corrects:**
 
 1. **Fix what he pointed at.**
-2. **Sweep.** Fix every place breaking the rule in the same change;
+2. **Sweep.** Fix every place breaking the rule in one change;
    never ask what a line above decides.
 3. **Put it in this table**, in his words: a new row or a count raised.
 4. **Give it a harness** that fails if it returns; name it in the row.
 5. **Tell him what the sweep found**, briefly; never why.
 
-A row leaves only when he says so.
+A row leaves only if he says so.
 
 ## How to answer him
 
 He asks: **"Be honest."** · "I'm looking for your honest description."
 
-- **Plain, true, even unflattering.** Never sell.
-- **Answer first, short.** No agent-speak, defence.
+- **Plain, true, unflattering.** Never sell.
+- **Answer first, short.** No agent-speak.
 - **He plays it; you can't.** His report beats a test.
 - **Work grows** in skills, tests. Public repo: nothing personal.
 

@@ -462,3 +462,18 @@ wiring that produces the surge in electricity that wakes up the character ... pr
 mainframe and then start moving and go out ... the chair, the charging pod, that should look similar later on in all
 the other charging bots that we find that we use for saving ... This could be the standard."* → `docs/WAKE_ROOM.md`,
 `docs/logbook/web/wake_room.md` (15 blocks, round 1; `tools/wake-web.cjs`).
+
+## 2026-12-04 — Glaciere and the dragon: new art is coming
+
+*"I am rebuilding Glacier and the dragon artwork. The ones we had was basic for a boss. I needed something better
+graphically. So you will be using that new art to replace what we have and ask for anything else you need. But if
+the boss art that we have right now is good, we can use it as base for, if it's a dragon, for a different mini boss.
+As for Glacier, I think we can't remove it, or we can't use it because it's too close to the actual boss."*
+→ When his new sheets arrive they replace GLACIERE's and the dragon's art outright (the perch fight, js/glaciere-perch.js,
+keeps its moves and takes the new bodies). The present dragon art may become the base of a different mini-boss; the
+present Glaciere art is NOT reused for anything (too close to the real boss).
+
+## 2026-12-04 — nothing waits in a list
+
+*"So what kept you from doing the keyboard, read button, bosses, hoarfrost fight? Adjusting the site's size,
+removing any unneeded assets."* → nothing did: work he has already asked for is done, not listed back to him.
