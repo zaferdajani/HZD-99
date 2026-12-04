@@ -1675,7 +1675,11 @@ const ROOMS = {
   // guard's shelf. Threat and peak unchanged (flier and rime are both 2), and
   // the Stacks keep their one disruptor slot empty, which is what the D2
   // audit already demanded of this wing.
-  D4: { zone: 'D', w: 34, h: 21, exits: { B: 'D2' }, ice: true,
+  // ...AND THE STACKS RISE TO THE PEAKS (2026-12-04): the shaft at the top-left corner leads up to D7,
+  // HOARFROST's eyrie (js/hoarfrost.js). One deck is the way up to it: under the hole at row 3, a double jump
+  // over the climb's row-9 deck (a row-6 deck between them was taken away by js/kingdom-ground.js kgDeckPrune:
+  // nothing needed it) — and the shaft is the hole in the Peaks' floor she climbs out of (tests/hoarfrost.cjs A).
+  D4: { zone: 'D', w: 34, h: 21, exits: { B: 'D2', T: 'D7' }, ice: true,
     ents: [['guard', 28, 7], ['rime', 12, 9], ['crawler', 7, 18],
            ['item', 30, 7, 'index'], ['scrap', 4, 12, 40], ['plat', 16, 15, [7, 0, 3.2]]],
     build(g) {
@@ -1691,6 +1695,8 @@ const ROOMS = {
       // and never fall through (the D2 seal's little sibling, found the same
       // way — by reading the built rows, not the graph).
       rect(g, 15, 19, 18, 20, '.');
+      hline(g, 2, 7, 3, '=');                             // the way up to the Peaks
+      rect(g, 3, 0, 6, 0, '.');                           // ...and the shaft (D7's floor, cols 3-6)
     } },
   // GLACIERE'S ICE (owner, 2026-12-03: "a unicorn that jumps between ice platforms in a snowy environment.
   // Now, since we are able to zoom out a little bit in bosses, we can make the boss fight for this one a
@@ -1711,6 +1717,17 @@ const ROOMS = {
       hline(g, 10, 15, 8, '='); hline(g, 28, 33, 8, '=');      // the middle pair
       hline(g, 19, 24, 6, '=');                                 // the crown
       rect(g, 15, 15, 17, 16, '.');
+    } },
+  // THE PEAKS — HOARFROST'S EYRIE (2026-12-04; docs/WORLD_CONCEPTS.md "The Peaks ... HOARFROST, the griffin";
+  // docs/MYTHIC_KINGDOMS.md: the kingdom's second mini-boss beside LATTICE). A griffin's arena is the air over a
+  // long floor: 44 wide like GLACIERE's (framed 15% in from whole, sliding sideways: js/engine.js BOSS_FRAME_IN),
+  // no decks — nothing to stand on that the dive does not reach, no corner the feathers and the gusts do not
+  // cross. She climbs into it through the hole in its floor at the left (cols 3-6, the Stacks' shaft, D4).
+  D7: { zone: 'D', w: 44, h: 17, exits: { B: 'D4' },
+    ents: [['boss', 30, 15, 'hoarfrost']],
+    build(g) {
+      frame(g);
+      rect(g, 3, 15, 6, 16, '.');            // the shaft down to the Stacks
     } },
   // ============ ZONE E — The Virus Nest ============
   // Lumen no longer stands in the corridor. Her HOLLOW is the depth door at
@@ -2290,7 +2307,7 @@ const MAPPOS = {
   C1: [6, 3, 1, 2], C2: [6, 5, 2, 1], C3: [8, 5, 1, 1], C4: [9, 5, 1, 1], C5: [5, 5, 1, 1], C5B: [4, 6, 1, 1],
   C6: [8, 4, 1, 1], C7: [8, 3, 1, 1],
   D1: [6, 6, 1, 1], D1B: [5, 7, 1, 1], D2: [7, 6, 2, 1], D3: [9, 6, 1, 1], D4: [7, 4, 1, 1],
-  D5: [7, 7, 1, 1], D6: [7, 8, 1, 1],
+  D5: [7, 7, 1, 1], D6: [7, 8, 1, 1], D7: [7, 3, 1, 1],
   E1: [9, 7, 1, 1], E1B: [8, 8, 1, 1], E2: [10, 7, 2, 1], E3: [12, 7, 1, 1], E4: [10, 6, 1, 1],
   E5: [10, 8, 1, 1], E6: [10, 9, 1, 1],
 };

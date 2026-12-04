@@ -125,6 +125,7 @@ const JUICE_BOSS = {
   mother:     { mat: 'ichor',   hit: [['jo_slime0'], ['jo_slime1'], ['jo_sq1', 0.9]], die: [['jo_burst1', 0.85], ['jo_slime0', 0.85]] },
   alpha:      { mat: 'plate',   die: [['al_yelp', 0.88], ['al_fall']] },
   horn:       { mat: 'plate',   hit: [['hk_plate_heavy_0', 0.86], ['hk_plate_heavy_1', 0.86], ['js_rock1', 0.9]], die: [['js_rock0', 0.85], ['al_fall', 0.85]] },
+  hoarfrost:  { mat: 'ice',     hit: [['ji_ice0', 0.8], ['ji_ice2', 0.8], ['jg_hit1', 0.7]], die: [['ji_shat0', 0.9], ['al_fall', 0.8]] },
   mirejaw:    { mat: 'plate',   hit: [['hk_plate_heavy_2', 0.85], ['jo_mud', 0.8], ['hk_punch_heavy_1', 0.9]], die: [['al_fall', 0.8], ['jo_mud', 0.8]] },
   waxward:    { mat: 'wax',     hit: [['jc_egg2', 0.9], ['jo_sq1'], ['jc_nut5', 0.9]], die: [['jo_burst0', 0.9], ['jc_brk1', 0.9]] },
   widowloom:  { mat: 'chitin',  hit: [['jc_nut3', 0.9], ['jc_egg1', 0.9], ['hk_punch_heavy_2']], die: [['jc_brk0', 0.85], ['jc_brk1', 0.85], ['jc_brk2', 0.85]] },

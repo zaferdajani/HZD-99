@@ -761,6 +761,8 @@ const MEDIA_SRC = {
     bvfx_glc_thunder_charge: 'assets/fx/boss/glc_thunder_charge.webp',
     bvfx_glc_thunder_bolt: 'assets/fx/boss/glc_thunder_bolt.webp',
     bvfx_glc_thunder_ice: 'assets/fx/boss/glc_thunder_ice.webp',
+    bvfx_hf_ice_feather: 'assets/fx/boss/hf_ice_feather.webp', bvfx_hf_dive_impact: 'assets/fx/boss/hf_dive_impact.webp',
+    bvfx_hf_hail_gust: 'assets/fx/boss/hf_hail_gust.webp', bvfx_hf_screech: 'assets/fx/boss/hf_screech.webp',
     bvfx_agent_bolt: 'assets/fx/boss/agent_bolt.webp',
     bvfx_agent_burst: 'assets/fx/boss/agent_burst.webp',
     bvfx_agent_pillar: 'assets/fx/boss/agent_pillar.webp',

@@ -44,6 +44,12 @@ const BOSS_VFX = {
   alpha_land:   { cells: 10, cw: 338, ch: 160, hot: [0.499, 0.815], foot: 1, ground: 1, dur: 0.6 },
   chime_shard:  { cells: 8,  cw: 299, ch: 128, hot: [0.647, 0.301], loop: 1, fps: 14 },
   chime_burst:  { cells: 10, cw: 256, ch: 256, hot: [0.463, 0.552], dur: 0.5 },
+  // HOARFROST'S FOUR (js/hoarfrost.js): ChatGPT's sheets keyed by tools/hoarfrost-fx.py, scaled by tools/hoarfrost-cut.py.
+  // The feather is a painted object (`solid`: drawn over, not added as light); it turns end over end, frame by frame.
+  hf_ice_feather: { cells: 8, cw: 181, ch: 150, hot: [0.57, 0.499], solid: 1, loop: 1, fps: 14 },
+  hf_dive_impact: { cells: 8, cw: 467, ch: 224, hot: [0.547, 0.932], foot: 1, ground: 1, dur: 0.6 },
+  hf_hail_gust:   { cells: 8, cw: 282, ch: 224, hot: [0.296, 0.79], dur: 1.0 },
+  hf_screech:     { cells: 8, cw: 220, ch: 256, hot: [0.119, 0.364], dur: 0.85 },
   // HER SKILLS (sk_) and THE JUICE (jfx_): the same kind of strip, cut by tools/fxsheets.py from the
   // sheets of docs/logbook/web/skillfx.md and juicefx.md (assets/fx/skill/, assets/fx/juice/cuts.json)
   sk_risecut: { cells: 8, cw: 175, ch: 224, hot: [0.418, 0.634], dur: 0.42 },
@@ -113,7 +119,7 @@ function drawBossVfxCell(c, name, cell, x, y, h, flip, rot, a, wk) {
   const n = V.cells, i = V.loop ? ((Math.floor(cell) % n) + n) % n : clamp(Math.floor(cell), 0, n - 1);
   const sw = im.naturalWidth / n, sh = im.naturalHeight, w = h * sw / sh * (wk || 1);
   c.save();
-  c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(1, a);
+  c.globalCompositeOperation = V.solid ? 'source-over' : 'lighter'; c.globalAlpha = Math.min(1, a);
   const drape = V.ground && !rot && typeof fxSurfaceY === 'function' && typeof G !== 'undefined' && G.grid;
   let draped = false;
   if (drape) {

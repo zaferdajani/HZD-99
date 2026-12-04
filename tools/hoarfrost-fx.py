@@ -2,7 +2,8 @@
 impact on the ground, the hail gust (block 092) and the screech, ChatGPT's sheets from the CLAWBYTE-Art handoff
 (art-handoff-2026-12-03, its own sha256 sums), archived in assets/source/logbook/griffin/fx_*_0.webp.
 The owner reviewed the cut copies and said finish; they go into the game with HOARFROST's fight (js/bossvfx.js
-draws only what an attack asks for: tests/boss-vfx.cjs B), so nothing here is shipped yet.
+draws only what an attack asks for: tests/boss-vfx.cjs B). Shipped since 2026-12-04: tools/hoarfrost-cut.py runs this into a scratch
+folder and scales its strips into assets/fx/boss/hf_*.webp for the fight (js/hoarfrost.js).
 
     python3 -I tools/hoarfrost-fx.py <outdir> [<source dir of griffin.fx.<name>.png originals>]
 
@@ -192,6 +193,16 @@ def main():
                 ox, oy = screech_origin(a); anch.append((ox, oy)); f['origin_sheet'] = (f['x'] + ox, f['y'] + oy)
             else:   # hail: kept where the sheet drew it inside its own cell
                 anch.append((f['cell_x'] - f['x'], f['cell_y'] - f['y']))
+        if name == 'hail_gust':
+            # (2026-12-04, for the fight: the gust is anchored at its ROOT, where the streaks converge — the
+            # lower-left of the peak frame, its brightest light — and every frame keeps its place in its own cell
+            # about that one point, so the drawn wander of the root is left as drawn)
+            pk = max(range(8), key=lambda i: fr[i]['rgba'][..., 3].sum())
+            a = fr[pk]['rgba'][..., 3]; h_, w_ = a.shape
+            ys_, xs_ = np.nonzero(a > 0.5)
+            sel = (ys_ > ys_.max() - 0.2 * h_) & (xs_ < xs_.min() + 0.3 * w_)
+            rx, ry = xs_[sel].mean() + fr[pk]['x'] - fr[pk]['cell_x'], ys_[sel].mean() + fr[pk]['y'] - fr[pk]['cell_y']
+            anch = [(rx - (f['x'] - f['cell_x']), ry - (f['y'] - f['cell_y'])) for f in fr]
         # one cell for all eight: big enough for every frame about the common anchor
         L = max(ax for ax, ay in anch); T = max(ay for ax, ay in anch)
         R = max(f['rgba'].shape[1] - ax for f, (ax, ay) in zip(fr, anch)); B = max(f['rgba'].shape[0] - ay for f, (ax, ay) in zip(fr, anch))
