@@ -44,6 +44,7 @@ const PARTS = [
   ['00_furnace_breath', 'FIRST: the dragon\'s fire breath - the fire gathering in his jaws, the beam she jumps, and the beam the thrown sword cuts in two', from('fire_breath')],
   ['00_wake_room_3', 'FIRST: her unplugging in the Cradle, with the cable she pulls out', from('wake_room3')],
   ['00_wake_room_2', 'FIRST: the played opening - the bulb, its burst, the Cradle\'s gauge, the hatch from outside', from('wake_room2')],
+  ['00_hoarfrost', 'FIRST: HOARFROST\'s fight - its turn, and its purified rise and flight', from('griffin_more')],
   ['00_glaciere_ice', 'FIRST: Glaciere\'s fight - the ice perches she leaps between, and her tornado', from('glaciere_ice')],
   ['00_tinker_at_work', 'FIRST: Ratchet\'s workshop - his four stations, his walk, and a piece of work at each', from('npc_work')],
   ['01_opening', 'the opening: her moves without the sword, the Cradle, and the pictures to draw again', [

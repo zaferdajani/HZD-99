@@ -7293,3 +7293,20 @@ cinders, snow puffs, nest drops, silk fibres, sand puffs) and are owed as fired 
 The prompts, ready for the browser agent: `docs/logbook/web/juicefx.md` (GPT Image 2.6, Unlimited pack,
 16:9, 2 images each, the style reference `assets/source/logbook/refs/slash_style.jpg`). Nothing is wired to
 these names yet: they land as the approved sheets are cut, the code stand-in staying until then.
+
+## HOARFROST, the ice griffin — what its fight uses, and the two sheets it still needs (2026-12-04)
+
+Built: `js/hoarfrost.js`, the Peaks (D7, up the Cold Stacks' shaft). It is drawn ONLY from ChatGPT's fourteen griffin
+sheets of 2026-12-03 (idle, walk, run, air, awake, the four attacks, both specials, hide, hurt, end), cut by
+`tools/hoarfrost-cut.py`, and its four effects (the feather B, the dive impact, the hail gust, the screech), keyed by
+`tools/hoarfrost-fx.py`. Owed (prompts ready, `docs/logbook/web/griffin_more.md`, also in the ChatGPT file):
+
+1. **griffin.sheet.turn** — turning round on the spot through the head-on view. Today it hops on its wings and is
+   MIRRORED at the top of the hop: a flip, which the ledger refuses.
+2. **griffin.sheet.pure** — purified: kneeling, rising, a look back, a bow, then flying off, pale-blue eyes and no
+   purple. Today it rises on the `end` sheet's frame, looks at her with the `awake` sheet's blue-eyed frames and
+   flies off on the `air` sheet (purple eyes).
+
+Drawn as they came, not repainted: the screech sheet (special2) has pale-blue eyes while every other attack sheet has
+the Eye's purple, so the eyes change colour while it screeches.
+
