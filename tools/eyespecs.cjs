@@ -207,6 +207,11 @@ module.exports = [
       ['mjLand', 10], ['mjGape', 16], ['mjDaze', 12], ['mjHurt', 10], ['mjBite', 16], ['mjLeap', 14],
       ['mjTail', 12], ['mjBellow', 14], ['mjDown', 12]].map(([k, n]) =>
     ({ key: k, cells: n, col: 'purple', rule: 'front', region: [0, 0, 0.3, 0.5], fill: true })),
+  // ---- HOARFROST (Frost Peaks mini-boss, js/hoarfrost.js HF_ART): a griffin in profile, beak LEFT. Its eye is a few
+  // near-white lavender pixels the colour search cannot tell from its feathers and seams, so every cell is found by
+  // tools/hoarfrost-eyes.py (a small violet glow standing out from what is round it, on the head) and checked by eye
+  // on its contact sheet. The purified flight ('end') is not mapped: no infection.
+  ...Object.entries(require('./hoarfrost-eyes.json')).map(([k, at]) => ({ key: k, cells: 8, rule: 'none', at })),
   // ---- the NOSTOS creatures (hero world) ---------------------------------------
   // pixel-art NOSTOS creatures: the eye is a single cyan pixel cluster, too
   // small for the detector at their size — placed, and the cells between the

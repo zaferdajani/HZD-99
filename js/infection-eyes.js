@@ -43,6 +43,9 @@ const INF_EYE_SPACING = 2.2;       // px of eye travel per particle at the tip
 const INF_EYE_HOLD = 0.1;          // s: a body counts as travelling this long after it last moved
 const INF_EYE_MIN_V = 10;          // px/s: below this the eye is standing still and emits nothing
 const INF_EYE_JUMP = 90;           // px in one step = a teleport, not a motion
+// px/s: an eye faster than this (a dive, a rise, a lunge) leaves NO thread - incense smoke is torn away at that speed,
+// and a thread laid along a fast eye reads as a bolt of lightning (owner, 2026-12-04: the purple behind the dragon's dive)
+const INF_EYE_FAST = 520;
 // EYES PER BODY. Two is the default and what every face in the game has; a
 // renderer whose body really carries more optics (MOTHER-V's eight shell
 // lenses) raises its own body's allowance with infEyeSetMax, never past this
@@ -185,6 +188,7 @@ function infEyeLay(e, k, x, y, tag) {
   // and keeps just the glow — breathing, idle sway and a head tossed in place
   // leave nothing behind
   if (!(T > 0)) { P.owe[k] = 0; return; }
+  if (d / T > INF_EYE_FAST) { P.owe[k] = 0; return; }                 // too fast to smoke: the glow only
   // a body with more than two eyes lays each thread sparser by sqrt(n/2):
   // eight lenses smoke about twice as much as a two-eyed beast, not four times
   const sp = INF_EYE_SPACING * Math.sqrt(Math.max(1, P.x.length / 2));

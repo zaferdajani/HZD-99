@@ -210,8 +210,8 @@ function drawGlaciere(c, b) {
     else c.scale(sgn * (0.85 + 0.15 * ta) * k, k);
     c.drawImage(im, q[1] * A.cw, 0, A.cw, A.ch, -A.ax, -A.ay, A.cw, A.ch);
     const cell = A.moves[q[0]] && A.moves[q[0]].cells[q[1]];
-    // the infection's eye: the shown frame's own eye (GLC_ART, placed from the head), where her smoke leaves from
-    if (cell && cell.eye && q[0] !== 'turn' && typeof infEyeMark === 'function' && typeof INF_CUR !== 'undefined' && INF_CUR
+    // the infection's eye: the shown frame's own eye (GLC_ART; the turn's read off its art), where her smoke leaves from
+    if (cell && cell.eye && typeof infEyeMark === 'function' && typeof INF_CUR !== 'undefined' && INF_CUR
         && !((INF_CUR._blinkK || 0) > 0.5)) infEyeMark(c, cell.eye[0], cell.eye[1], null, null);
     // the thunderbolt's charge gathers at the horn tip of the frame being shown (per-frame anchor, both facings)
     if (b.st === 'thunderwarn' && cell && typeof GLC_THUNDER !== 'undefined') {

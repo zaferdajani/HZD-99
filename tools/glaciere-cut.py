@@ -52,7 +52,10 @@ MOVES = {
     'atk3': {'src': 'frost_dash', 'hornLow': 1}, 'atk4': {'src': 'frost_nova'},
     'special1': {'src': 'absolute_zero'}, 'special2': {'src': 'ice_cage', 'hornLow': 1}, 'hurt': {'src': 'hurt'},
     'stagger': {'src': 'stagger'}, 'orbs': {'src': 'void_orbs'}, 'datacorrupt': {'src': 'data_corruption'},
-    'thunderbolt': {'src': 'thunderbolt'}, 'snowstorm': {'src': 'snowstorm'}, 'turn': {'src': 'turn', 'rescale': 1},
+    'thunderbolt': {'src': 'thunderbolt'}, 'snowstorm': {'src': 'snowstorm'}, 'turn': {'src': 'turn', 'rescale': 1,
+             # the head swings through a front view, which the muzzle search cannot follow: each cell's eye read off the
+             # art (cell px from the root, the side that faces the player in the 3/4 and front cells)
+             'eyes': [[-90.5, -143], [-66, -139], [-42, -143], [5.5, -155], [42, -146.5], [72, -149], [85, -145], [96, -144]]},
     'collapse': {'src': 'collapse'}, 'purify': {'src': 'purify'}, 'brace': {'src': 'brace'},
 }
 
@@ -198,7 +201,7 @@ def main():
             ox, oy = round(AX - rx * k), round(AY - ry * k)
             strip.alpha_composite(im, (i * CW + ox, oy))
             r2 = lambda p: [round((p[0] - rx) * k, 1), round((p[1] - ry) * k, 1)]
-            cells.append({'air': 1 if air else 0, 'horn': r2(m['horn']), 'eye': r2(m['eye']) if m['eye'] else None, 'foot': round((m['foot'] - ry) * k, 1),
+            cells.append({'air': 1 if air else 0, 'horn': r2(m['horn']), 'eye': MOVES[mv]['eyes'][i] if 'eyes' in MOVES[mv] else (r2(m['eye']) if m['eye'] else None), 'foot': round((m['foot'] - ry) * k, 1),
                           'com': r2(m['com']), 'box': [round(-rx * k, 1), round(-ry * k, 1), round(m['w'] * k, 1), round(m['h'] * k, 1)]})
         name = 'glc_%s.webp' % mv
         strip.save(os.path.join(OUT, name), 'WEBP', quality=86, method=6)

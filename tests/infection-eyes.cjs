@@ -131,6 +131,13 @@ const { chromium } = require('playwright');
     w.x += 400; __frame(w, 0, 0); __frame(w, 0, 0);
     out.tp = { preTp, after: infEyeParticles(w).length };
 
+    // ---- 6e: a fast eye (a dive: 1500 px/s) lays no thread, so nothing reads as lightning
+    for (let i = 0; i < 60 * 2.2; i++) __frame(w, 0, 0);
+    const bornFast = w._eyeBorn || 0;
+    for (let i = 0; i < 6; i++) __frame(w, -25, 0);
+    out.fast = { born: (w._eyeBorn || 0) - bornFast, glow: w._eyeN > 0 && w._eyeDraw === infEyeStats().frame };
+    w.x += 150;                                   // back where it was
+
     // ---- 6c: removal, 6d: room change ------------------------------------------
     for (let i = 0; i < 25; i++) __frame(w, -3, 0);
     const preRm = infEyeParticles(w).length;
@@ -194,6 +201,7 @@ const { chromium } = require('playwright');
   check('...and are gone within their lifetime', R.cure.end === 0, R.cure.end + ' left');
   check('...and a cured machine shows no infected glow', !R.cure.glowAfter);
   check('a teleport clears the trail', R.tp.preTp > 0 && R.tp.after < 4, JSON.stringify(R.tp));
+  check('a fast eye (a dive) lays no thread that reads as lightning, and keeps its glow', R.fast.born === 0 && R.fast.glow, JSON.stringify(R.fast));
   check('removal clears the trail', R.rm.preRm > 0 && R.rm.after === 0, JSON.stringify(R.rm));
   check('a room change clears everything', R.room.preRoom > 0 && R.room.after === 0, JSON.stringify(R.room));
   check('the Alpha burns purple', R.alpha.purple > 5 && R.alpha.red === 0 && R.alpha.eye > 0, JSON.stringify(R.alpha));

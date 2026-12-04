@@ -711,6 +711,8 @@ function hfDraw2(c, b) {
     if (M.tilt) c.rotate(M.tilt);
     if (M.face > 0) c.scale(-1, 1);
     c.drawImage(im, cell * cw, 0, cw, ch, -A.ax * k, -A.ay * k, A.cw * k, A.ch * k);
+    // the infection's eye, where the art has it in this cell (tools/eyemap.cjs): its purple smoke leaves from there
+    if (typeof infEyeArt === 'function' && key !== 'hf_end' && !b.purified) infEyeArt(c, key, cell, -A.ax * k, -A.ay * k, A.cw * k, A.ch * k);
     c.restore();
     M.drawn = { key, cell, x: M.x, y: M.y, flip: M.face > 0, tilt: M.tilt || 0 };
   }
@@ -730,7 +732,13 @@ function hfDraw2(c, b) {
   };
   { const W = Boss.prototype.update; W.toString = () => Function.prototype.toString.call(W) + '\n' + U.toString() + '\n' + hfStep.toString(); }
   Boss.prototype.draw = function (c) {
-    if (this.kind === 'hoarfrost') { if (this.dead && !this.purified) return; if (this.dead && (this.fade || 0) <= 0) return; c.save(); try { hfDraw2(c, this); } catch (e) { (G.hfErrors = G.hfErrors || []).push(String(e)); if (!this._hfDErr) { this._hfDErr = 1; console.error(e); } } c.restore(); return; }
+    if (this.kind === 'hoarfrost') { if (this.dead && !this.purified) return; if (this.dead && (this.fade || 0) <= 0) return; c.save();
+      // bracketed like every body (js/infection-eyes.js): its art reports its eye, where its purple smoke leaves from
+      const eyeOn = typeof infEyeBodyBegin === 'function', pc = eyeOn ? INF_CUR : null, pk = eyeOn ? INF_CUR_CLASS : null;
+      if (eyeOn) infEyeBodyBegin(this);
+      try { hfDraw2(c, this); } catch (e) { (G.hfErrors = G.hfErrors || []).push(String(e)); if (!this._hfDErr) { this._hfDErr = 1; console.error(e); } }
+      finally { if (eyeOn) { INF_CUR = pc; INF_CUR_CLASS = pk; } }
+      c.restore(); return; }
     return D.call(this, c);
   };
   Boss.prototype.die = function () {

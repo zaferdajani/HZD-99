@@ -42,7 +42,10 @@ MOVES = {
     'bell': {'src': 'forge_bell'}, 'hymn': {'src': 'forge_hymn'}, 'melt': {'src': 'meltdown'},
     'drop': {'src': 'drop', 'air': [2, 3, 4, 5]}, 'land': {'src': 'landing_settle', 'air': [0, 1]},
     'hurt': {'src': 'defense_and_hurt'}, 'stagger': {'src': 'parry_stagger'},
-    'turn': {'src': 'ground_yaw_turn'},
+    'turn': {'src': 'ground_yaw_turn',
+             # the head swings through a front view, which the muzzle search cannot follow: each cell's eye read off the
+             # art (cell px from the root, the side that faces the player in the 3/4 and front cells)
+             'eyes': [[73, -120], [63, -132], [50, -134], [28, -137], [-56, -143], [-61.5, -135.5], [-67.5, -132], [-77, -122]]},
     'collapse': {'src': 'collapse'}, 'purify': {'src': 'purify'},
     # GPT's breath sheet (docs/logbook/web/fire_breath.md 004), cut only once it is archived (`!` = a path in this repo)
     'breath': {'src': '!assets/source/logbook/furnace/sheet_fire_breath_0.webp', 'optional': 1},
@@ -130,7 +133,7 @@ def main():
             im = Image.fromarray(C).resize((max(1, round(m['w'] * K)), max(1, round(m['h'] * K))), Image.LANCZOS)
             strip.alpha_composite(im, (i * CW + round(AX - rx * K), round(AY - ry * K)))
             r2 = lambda p: [round((p[0] - rx) * K, 1), round((p[1] - ry) * K, 1)]
-            cells.append({'air': 1 if air else 0, 'mouth': r2(m['mouth']), 'eye': r2(m['eye']) if m['eye'] else None, 'tail': r2(m['tail']), 'com': r2(m['com']),
+            cells.append({'air': 1 if air else 0, 'mouth': r2(m['mouth']), 'eye': MOVES[mv]['eyes'][i] if 'eyes' in MOVES[mv] else (r2(m['eye']) if m['eye'] else None), 'tail': r2(m['tail']), 'com': r2(m['com']),
                           'foot': round((m['foot'] - ry) * K, 1),
                           'box': [round(-rx * K, 1), round(-ry * K, 1), round(m['w'] * K, 1), round(m['h'] * K, 1)]})
         name = 'fc_%s.webp' % mv

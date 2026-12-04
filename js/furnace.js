@@ -501,7 +501,7 @@ function drawFurnaceBody(c, b) {
       if (core) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= Math.min(1, Math.pow(tk, 1.6) * 1.25); c.drawImage(core, sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); if (tk > 0.75) c.drawImage(core, sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
     }
     const cell = A.moves[q[0]] && A.moves[q[0]].cells[q[1]];
-    if (cell && cell.eye && q[0] !== 'turn' && !b.dead && typeof infEyeMark === 'function' && typeof INF_CUR !== 'undefined' && INF_CUR
+    if (cell && cell.eye && !b.dead && typeof infEyeMark === 'function' && typeof INF_CUR !== 'undefined' && INF_CUR
         && !((INF_CUR._blinkK || 0) > 0.5)) infEyeMark(c, cell.eye[0], cell.eye[1], null, null);
     // (no glow is drawn at his mouth or tail: the project's VFX rule, 2026-12-04 — no primitive circles or glows as
     // combat effects. The wind-up is his own heated plates, the stoke above, and the breath's gather is GPT's art.)
