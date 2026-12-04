@@ -477,3 +477,22 @@ present Glaciere art is NOT reused for anything (too close to the real boss).
 
 *"So what kept you from doing the keyboard, read button, bosses, hoarfrost fight? Adjusting the site's size,
 removing any unneeded assets."* → nothing did: work he has already asked for is done, not listed back to him.
+
+## 2026-12-04 — Kingdom 1: the lion's lair (pasted from GPT)
+
+"Implement and test Kingdom 1 only, in the canonical integration workspace. Use the darker distant city and
+the warm lair beyond the cave. Keep A2 as the one pre-fight appearance with the original comic and forward
+retreat. At A4, Nullfang wakes on the higher rock, lands, and starts the real fight without replaying the comic.
+Use continuous foliage cover, with only the chosen exit leaves shaking before the ambush. Move the existing exit
+under the same rock. Test the oblique threshold, vine reveal after purification, old saves, and both return
+anchors. Preserve the dash route toward the water section. Match the painted ground to the real collision surface
+and check near, middle, and far landings. Record the full route, one ambush dodge and one hit, and the door
+opening at phone gameplay scale. Flag what fails or isn't tested. No merge or deployment."
+
+Done in js/lair.js (the lair's plate world-locked to the door under the rock, the wake on the rock, the drop,
+the continuous hedge and the launch point's fronds, the oblique curtain over the socket), js/glimpse.js (the
+A0 glimpse retired), js/story-opening.js (the post-forge break is heard, not seen). Held by tests/k1-lair.cjs,
+tests/glimpse.cjs, tests/nf-break.cjs. BLOCKED on the START HERE pack that has not arrived: the darker distant
+city layer, the cave passage into the lair, the right-side Conduits gate art, the "I've been waiting for you"
+line (no approved recording).
+

@@ -988,8 +988,11 @@ const ROOMS = {
   // covers the whole space"): no stretch of the fight's ground is more than a few strides from one.
   // None under a ledge, none on the hulk's slope. [tile x of the foot, scale, plate, mirrored];
   // coverBack: the meadow beyond, on parallax behind the level [.., parallax].
-  A4: { zone: 'A', sky: 1, w: 44, h: 17, exits: { L: 'A3' },
-    cover: [[3.3, 0.72, 'b', 1], [6.6, 0.95, 'c', 0], [15.2, 0.55, 'd', 1], [20.6, 0.7, 'e', 0], [23.5, 0.88, 'a', 0], [27.9, 0.78, 'e', 1], [35.7, 0.8, 'a', 1]],
+  // THE LION'S LAIR (owner, 2026-12-04; js/lair.js): in the robot story this is the lair's own painting,
+  // world-locked to its door — the ring under the raised rock at the east end (GATE_STORY.A4) — and the
+  // arena's floor runs flat to it; NOSTOS keeps its hulk at the dead end and its ring at 0.23.
+  A4: { zone: 'A', sky: 1, w: 44, h: 17, exits: { L: 'A3' }, lair: 1, roll: 0.22,
+    cover: [[3.3, 0.72, 'b', 1], [6.6, 0.95, 'c', 0], [15.2, 0.55, 'd', 1], [20.6, 0.7, 'e', 0], [23.5, 0.88, 'a', 0], [27.9, 0.78, 'e', 1], [32.3, 0.7, 'a', 1]],   // (the last clear of the lair's door under the rock, 2026-12-04)
     coverBack: [[9.5, 0.62, 'a', 0, 0.9], [13.8, 0.9, 'c', 1, 0.9], [17.5, 0.7, 'b', 1, 0.9], [25.8, 0.7, 'd', 1, 0.9], [30.5, 0.6, 'e', 0, 0.9], [42.5, 0.7, 'a', 1, 0.9]],
     ents: [['boss', 24, 15, 'glitch']],
     build(g) {
@@ -1001,7 +1004,8 @@ const ROOMS = {
       // out into a bare frame column — there is no exit that way, and a dead
       // end should look like something stopped there.
       hline(g, 14, 18, 11, '='); hline(g, 30, 34, 11, '=');   // (the west one clear of the door's ring, 2026-11-25)
-      hull(g, 36, 42, 2, 91);
+      // (the robot story's door stands at the east end now, on the level: the hulk is NOSTOS's alone)
+      if (storyHero()) hull(g, 36, 42, 2, 91);
     } },
   A5: { zone: 'A', w: 48, h: 17, exits: { T: 'A2', B: 'A7' },
     ents: [['chest', 20, 15, 'magnet'], ['term', 25, 15, 1], ['riddle', 15, 15, 0], ['scrap', 5, 15, 30], ['scrap', 7, 15, 25], ['scrap', 17, 15, 20]],

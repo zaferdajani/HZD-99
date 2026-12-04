@@ -194,6 +194,7 @@ function dialogView(d) {
 // (sceneCaptionRead, polled by the scene's own step).
 const STORY_NOTE_KEYS = {
   nf_break1: 'scene', nf_break2: 'scene', nf_break1_road: 'scene', npc_woke: 'always',
+  nf_break_heard: 'scene', nf_break_heard_road: 'scene', nf_break_bell: 'scene',
   gh_marble: 'once', gh_sage: 'once', gh_chime: 'once', sage_need_forge: 'once',
   story_need_blade: 'once', gate_conduits: 'once', q_taken: 'once',
 };

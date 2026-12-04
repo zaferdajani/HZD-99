@@ -377,13 +377,15 @@ async function play(browser, mode) {
       // floors, not averages — a person is slower — but they are the same
       // measurement every time, and the ceilings are the promise:
       //   a kill inside two minutes, with nothing read;
-      //   NULLFANG seen inside three;
+      //   NULLFANG not shown at all before the A2 meeting (owner, 2026-12-04);
       //   the whole opening, to the meadow, in under 330 words of dialogue.
       const H = R.hook || {};
       console.log('\n    THE HOOK  first kill ' + JSON.stringify(H.kill) + '  through the gates ' + JSON.stringify(H.gates)
         + '  NULLFANG seen ' + JSON.stringify(H.glimpse) + '  the winch bites ' + JSON.stringify(H.bite) + '  the meadow ' + JSON.stringify(H.meadow) + '\n');
       check('THE HOOK: her first kill is inside two minutes, with not a word read', H.kill && H.kill.t <= 120 && H.kill.words === 0, H.kill);
-      check('THE HOOK: NULLFANG is seen inside three minutes, still with nothing read', H.glimpse && H.glimpse.t <= 180 && H.glimpse.words === 0, H.glimpse);
+      // (2026-12-04, the owner: "Keep A2 as the one pre-fight appearance" — the road's glimpse of him is
+      // retired, js/glimpse.js; this used to hold "NULLFANG is seen inside three minutes")
+      check('THE HOOK: NULLFANG is NOT shown on the opening road (the A2 meeting is his first appearance)', !H.glimpse, H.glimpse);
       check('THE HOOK: the whole opening reaches the meadow in under 330 words of dialogue and cards', H.meadow && H.meadow.words <= 330, H.meadow);
       // THE FIRST FIGHT comes before any of it: she has broken something
       // before anyone has spoken to her

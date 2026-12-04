@@ -69,7 +69,7 @@ async function cadence(url) {
       // a room three screens tall is a different kind of room: the first climb
       if (d.h >= 20 && first('climb')) fresh.push('a climb');
       for (const side of ['T', 'B', 'L', 'R']) { const v = (d.exits || {})[side]; if (v && typeof v === 'object' && v.flag && first('ward')) fresh.push('a sealed way'); }
-      if (id === 'A0' && first('glimpse')) fresh.push('NULLFANG glimpsed');
+      // (the road's glimpse of NULLFANG is retired: A2's meeting is his first appearance — owner, 2026-12-04)
       if (id === 'A0' && first('prize')) fresh.push('the prize out of reach');
       if (id === 'A2' && first('meet')) fresh.push('NULLFANG met');
       const ex = d.exits || {};

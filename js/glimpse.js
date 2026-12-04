@@ -73,7 +73,15 @@ function glimpseSpot() {
   const z = cam.zoom || 1, sx = typeof camSX === 'function' ? camSX() : cam.x;
   return Math.min(GLIMPSE_AT * TILE, sx + 960 - 480 * (1 - 1 / z) - glimpseH() * 0.7);   // (his tail reaches ~0.62 H past his feet)
 }
+// RETIRED (owner, 2026-12-04: "Keep A2 as the one pre-fight appearance with the original comic and
+// forward retreat"; the handover: "A0: No Nullfang near the first NPC. Disable the A0 nfGlimpse reveal,
+// its lion-only cues and now-unneeded prefetch"). He is first seen at the meeting in A2 and next on his
+// rock in A4. Nothing here runs: no shape in the road, no footfalls, no roar, no art asked for early.
+// A save that already carries `nfGlimpse` keeps it (it changes nothing any more). tests/glimpse.cjs
+// holds the absence.
+const GLIMPSE_RETIRED = true;
 function glimpseTick(dt) {
+  if (GLIMPSE_RETIRED) { GLIMPSE.on = false; return; }
   if (typeof opOn !== 'function' || !opOn() || !player || !G.save) return;
   const f = G.save.flags;
   // his art is asked for a room early, so it has landed by the time she is through the gates

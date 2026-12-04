@@ -1,0 +1,285 @@
+// THE LION'S LAIR (owner, 2026-12-04, js/lair.js): "At A4, Nullfang wakes on the higher rock, lands, and
+// starts the real fight without replaying the comic. Use continuous foliage cover, with only the chosen
+// exit leaves shaking before the ambush. Move the existing exit under the same rock. Test the oblique
+// threshold, vine reveal after purification, old saves, and both return anchors ... Match the painted
+// ground to the real collision surface and check near, middle, and far landings."
+//
+// Played on the real build, not read off a table:
+//   A. THE WAKE: asleep ON the painted rock (his paws on its top, not on the floor, not in the air),
+//      eight poses, the drop on a real arc with his nose, velocity and drawn facing agreeing on every
+//      airborne sample, FORE paws down before HIND, the debris at each contact on the collision ground,
+//      then the native fight (the roar on the ground, idle with the hand-off grace) — and no comic.
+//      Once per entry; a reload mid-wake does not trap her.
+//   B. NEAR / MIDDLE / FAR: three entries with her at three distances — he lands toward her, inside
+//      near..far of the rock, never on her, his feet exactly on the collision surface; and the
+//      painted plate's ground line meets the collision floor at the threshold and along the arena.
+//   C. SLOW MEDIA: with his lair takes missing he still wakes (after the wait) on his filmed takes and
+//      the drop is drawn with the pounce flight facing the way he travels — never a backwards slide.
+//   D. THE EXIT UNDER THE SAME ROCK: the door stands in the plate's socket under the rock he sleeps on,
+//      its trigger only on the floor (not from the air over it), the walk in goes down the socket's
+//      oblique depth path with the threshold rock drawn in front of her; covered by the oblique curtain
+//      until purified (k2-door.cjs plays the roar that tears it).
+//   E. OLD SAVES AND RETURN ANCHORS: a save from before this (door open, nfGlimpse set) opens on the
+//      open door with no curtain and no wake; arrivals from the frontier road (A14) and from the keeper's
+//      grotto (GA1, an old robot save) both stand at the door on the floor; A3 -> A4 lands on the floor.
+//   F. THE COVER: one continuous hedge along the floor (tiles overlap, feet on the ground), and in the
+//      tell only the chosen launch point's fronds bend.
+const { chromium } = require('playwright');
+const fails = [];
+const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name + (info ? '  ' + info : '')); if (!ok) fails.push(name); };
+(async () => {
+  const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
+  const p = await b.newPage({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2 });
+  const errs = []; p.on('pageerror', e => errs.push(String(e)));
+  await p.addInitScript(() => { localStorage.setItem('cb_intro_seen', '1'); window.requestAnimationFrame = () => 0; });
+  await p.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
+  await p.waitForFunction(() => typeof startGame === 'function' && typeof lairStep === 'function', { timeout: 30000 });
+  await p.evaluate(async () => {
+    window.__fresh = (more) => {
+      const sv = newSave(1); sv.time = 99; sv.storyVersion = 2;
+      Object.assign(sv.flags, { woke: 1, tut: 1, gateOpened: 1, heal: 1, crystal: 1, opNote: 1, nfMeet: 1, sageTame_GA1D: 1, bossChime: 1, nfBreak: 1, mapSeen: 1 }, more || {});
+      startGame(sv); G.rescue = null;
+    };
+    window.__clear = () => { if (G.dialog || G.state === 'DIALOG') { G.dialog = null; G.state = 'PLAY'; } G.toasts = []; G.card = null; G.zoneToast = null; };
+    window.__stand = (x) => { player.x = x - player.w / 2; const f = groundColumnAt(x); player.y = Math.min.apply(null, f) - player.h; player.vx = player.vy = 0; player.on = true; player.iT = 99; };
+    __fresh();
+    for (const k of LAIR_KEYS.concat(BEAST_STRIPS)) mediaFetch(k, true);
+    for (const k of ['coverClumpA', 'coverClumpB', 'coverClumpC', 'coverClumpD', 'coverClumpE']) mediaFetch(k, true);
+    for (let i = 0; i < 400 && !LAIR_KEYS.concat(['beastStudioLeap', 'beastStudioIdle', 'beastStudioTurn', 'coverClumpA', 'coverClumpB', 'coverClumpC', 'coverClumpD', 'coverClumpE']).every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth); i++) await new Promise(r => setTimeout(r, 50));
+  });
+
+  // ---- A. THE WAKE ------------------------------------------------------------------------------
+  const A = await p.evaluate(() => {
+    __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY';
+    __stand(3 * TILE);
+    update(1 / 60);                         // (his first step sets him on the rock: js/lair.js lairPlace)
+    const bo = G.boss, rest = lairRest();
+    const out = { st0: bo && bo.st, lair0: !!(bo && bo.lair), feet0: bo ? [bo.cx() - rest[0], bo.y + bo.h - rest[1]] : null,
+      floorY: lairFloorY(), restH: Math.round(lairFloorY() - rest[1]), phases: [], air: [], bad: 0, debris: [], comic: 0, sounds: [], hittable: 0, held: 0, frames: 0 };
+    const ps = panelsStart; panelsStart = function () { out.comic++; return ps.apply(this, arguments); };
+    const bs = beastSound; beastSound = (q) => { out.sounds.push(q); };
+    const scratch = document.createElement('canvas'); scratch.width = 64; scratch.height = 64; const sc = scratch.getContext('2d');
+    for (let i = 0; i < 60 * 12; i++) {
+      __clear(); player.iT = 99;
+      update(1 / 60); out.frames++;
+      const L = bo.lair;
+      const ph = L && L.on ? L.ph : bo.st;
+      if (out.phases[out.phases.length - 1] !== ph) out.phases.push(ph);
+      if (L && L.on && (L.ph === 'wake' || L.ph === 'air' || L.ph === 'rest') && G.enemies.concat([]).length >= 0) {
+        // nothing can hit him on the rock or in the drop: no target list takes a dorm/intro body
+        if (bo.st !== 'dorm' && bo.st !== 'intro') out.hittable++;
+      }
+      if (L && L.on && L.ph === 'air') {
+        G.lastStrip = ''; foeDraw(sc, bo);
+        const f = Math.sign(bo.face), fv = Math.sign(bo.faceVis), v = Math.sign(bo.vx);
+        out.air.push([Math.round(bo.vx), f, fv, String(G.lastStrip).split(':')[0]]);
+        if (v && (v !== f || v !== fv)) out.bad++;
+      }
+      for (const fx of LAIR_FX) if (!fx._seen) { fx._seen = 1; out.debris.push({ x: Math.round(fx.x), y: Math.round(fx.y), g: Math.round(lairGround(fx.x)), w: fx.w }); }
+      if (bo.st === 'idle' && out.idleAt == null) { out.idleAt = i; out.hand = bo.handT; out.feet = Math.round(bo.y + bo.h); out.ground = Math.round(lairGround(bo.cx())); out.dir = bo.lair && bo.lair.dir; }
+      if (out.idleAt != null && i > out.idleAt + 30) break;
+    }
+    out.woke = G.lairWoke || 0;
+    out.awe = (player.aweT || 0);
+    panelsStart = ps; beastSound = bs;
+    return out;
+  });
+  check('A4 opens with him asleep ON the rock: dorm, the lair holding him, his paws on the rock\'s top',
+    A.st0 === 'dorm' && A.lair0 && A.feet0 && Math.abs(A.feet0[0]) < 1 && Math.abs(A.feet0[1]) < 1, JSON.stringify({ st: A.st0, feet: A.feet0 }));
+  check('...the rock is HIGH over the floor (the higher rock): higher than any jump of hers, not a ledge she stands on',
+    A.restH >= 300, A.restH + ' px over the floor');
+  check('the wake runs rest > wake > load > air > fore > hind > settle, then the fight\'s own roar and idle',
+    A.phases.join('>').startsWith('rest>wake>load>air>fore>hind>settle>intro>idle'), A.phases.join('>'));
+  check('...no comic in the lair (the A2 pages are not replayed)', A.comic === 0, 'panelsStart x' + A.comic);
+  check('...nothing can hit him on the rock or in the drop', A.hittable === 0, A.hittable + ' frames');
+  check('...in the air his nose, his velocity and the drawn facing agree on every sample', A.air.length >= 20 && A.bad === 0,
+    A.air.length + ' samples, ' + A.bad + ' bad; ' + JSON.stringify(A.air.slice(0, 2)));
+  check('...the drop is drawn from his lair take (lair-drop), not a stand-in', A.air.every(s => s[3] === 'nfLairDrop'), [...new Set(A.air.map(s => s[3]))].join(','));
+  check('...FORE paws down first, then HIND: two contacts, the first further along his travel',
+    A.debris.length === 2 && (A.debris[0].x - A.debris[1].x) * (A.dir || -1) > 20, JSON.stringify(A.debris));
+  check('...each contact\'s debris lies on the collision ground', A.debris.every(d => Math.abs(d.y - d.g) <= 1), JSON.stringify(A.debris.map(d => [d.y, d.g])));
+  check('...he stands on the collision ground when the fight starts', A.feet === A.ground, A.feet + ' vs ' + A.ground);
+  check('...the fight starts on its own contract: idle with the hand-off grace, once', A.idleAt != null && A.hand > 0 && A.woke === 1, JSON.stringify({ hand: A.hand, woke: A.woke }));
+  check('...heard: the leap, the fore paws\' thud, the softer hind, the roar on the ground',
+    ['leap', 'land', 'step', 'roar'].every(q => A.sounds.includes(q)) && A.sounds.indexOf('land') < A.sounds.indexOf('step') && A.sounds.indexOf('step') < A.sounds.lastIndexOf('roar'), A.sounds.join(','));
+
+  // ---- A2. reload mid-wake -----------------------------------------------------------------------
+  const R = await p.evaluate(() => {
+    __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(3 * TILE);
+    for (let i = 0; i < 60 * 3.6; i++) { __clear(); update(1 / 60); }
+    const mid = G.boss.lair && G.boss.lair.ph;
+    // the save is written and read back as a reload would (the run's flags only: the wake is not saved)
+    const sv = JSON.parse(JSON.stringify(G.save)); startGame(sv); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(3 * TILE);
+    const ph0 = G.boss.lair && G.boss.lair.ph;
+    let moved = 0; keys.ArrowRight = 1;
+    for (let i = 0; i < 60 * 4; i++) { __clear(); const x0 = player.x; update(1 / 60); if (!G.bossEntry) moved += player.x - x0; }
+    keys.ArrowRight = 0;
+    return { mid, ph0, moved: Math.round(moved), st: G.boss.st, comic: typeof panelsCovering === 'function' ? panelsCovering() : false };
+  });
+  check('a reload mid-wake starts him asleep on the rock again and does not hold her: she walks', R.mid && R.mid !== 'rest' && R.ph0 === 'rest' && R.moved > 60 && !R.comic,
+    JSON.stringify(R));
+
+  // ---- B. NEAR / MIDDLE / FAR, and the painted ground --------------------------------------------
+  const B = await p.evaluate(() => {
+    const runs = [];
+    for (const [name, tx] of [['near', 27], ['middle', 18], ['far', 5]]) {
+      __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(tx * TILE);
+      const bo = G.boss, x0 = lairRest()[0];
+      let x1 = null, pcx = null, minGap = 1e9;
+      for (let i = 0; i < 60 * 12; i++) {
+        __clear(); player.iT = 99; player.vx = 0; update(1 / 60);
+        if (bo.lair && bo.lair.ph === 'air' && x1 == null) { x1 = bo.lair.x1; pcx = player.x + player.w / 2; }
+        if (bo.st === 'idle') break;
+        if (bo.lair && !bo.lair.on) minGap = Math.min(minGap, Math.abs(bo.cx() - (player.x + player.w / 2)));
+      }
+      runs.push({ name, her: Math.round(pcx), x0: Math.round(x0), x1: Math.round(x1), run: Math.round(Math.abs(x1 - x0)),
+        feet: Math.round(bo.y + bo.h), col: Math.round(lairGround(bo.cx())), gap: Math.round(Math.abs(bo.cx() - pcx)), toward: Math.sign(x1 - x0) === Math.sign(pcx - x0) });
+    }
+    // the painted plate's ground: its threshold (the path at the socket) is laid on the door and the floor
+    const sockW = lairW(K1LAIR.sock[0], K1LAIR.sock[1]);
+    const ground = [];
+    for (const tx of [4, 12, 20, 28, 36, 39]) ground.push([tx, Math.round(lairGround(tx * TILE + 16) - lairFloorY())]);
+    return { runs, sock: [Math.round(sockW[0] - lairDoorX()), Math.round(sockW[1] - lairFloorY())], ground, near: K1LAIR.near, far: K1LAIR.far };
+  });
+  for (const r of B.runs)
+    check('the ' + r.name + ' landing: toward her, inside near..far of the rock, clear of her, feet on the collision surface',
+      r.toward && r.run >= B.near - 1 && r.run <= B.far + 1 && r.gap >= 60 && r.feet === r.col, JSON.stringify(r));
+  // near: she is under the rock, and he comes down past her; middle and far: in front of her, further as she is
+  const past = (r) => Math.sign(r.x1 - r.her) === Math.sign(r.her - r.x0);
+  check('...three different landings: near comes down past her, middle and far in front of her (far the longer)',
+    past(B.runs[0]) && !past(B.runs[1]) && !past(B.runs[2]) && B.runs[1].run < B.runs[2].run, B.runs.map(r => r.name + ' ' + r.run + (past(r) ? ' past' : ' before')).join(', '));
+  check('the painted threshold is registered on the door and the collision floor', B.sock[0] === 0 && B.sock[1] === 0, JSON.stringify(B.sock));
+  check('...and the collision floor under the painted meadow is the plate\'s level ground (within 6 px) along the arena', B.ground.every(g => Math.abs(g[1]) <= 6), JSON.stringify(B.ground));
+
+  // ---- C. SLOW MEDIA ---------------------------------------------------------------------------------
+  const C = await p.evaluate(() => {
+    __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(3 * TILE);
+    const keep = { w: MEDIA_RAW.nfLairWake, d: MEDIA_RAW.nfLairDrop };
+    MEDIA_RAW.nfLairWake = { naturalWidth: 0 }; MEDIA_RAW.nfLairDrop = { naturalWidth: 0 };
+    const fm = mediaFetch; mediaFetch = (k, u) => (k === 'nfLairWake' || k === 'nfLairDrop') ? null : fm(k, u);
+    const bo = G.boss, sc = document.createElement('canvas').getContext('2d');
+    let wokeAt = null, enteredAt = null, keysDrawn = new Set(), bad = 0, frames = 0;
+    for (let i = 0; i < 60 * 14; i++) {
+      __clear(); update(1 / 60);
+      if (!G.bossEntry && enteredAt == null) enteredAt = i;
+      if (bo.lair && bo.lair.ph === 'wake' && wokeAt == null) wokeAt = i;
+      if (bo.lair && bo.lair.on && bo.lair.ph === 'air') {
+        G.lastStrip = ''; foeDraw(sc, bo); keysDrawn.add(String(G.lastStrip).split(':')[0]); frames++;
+        if (bo.vx && Math.sign(bo.vx) !== Math.sign(bo.faceVis)) bad++;
+      }
+      if (bo.st === 'idle') break;
+    }
+    mediaFetch = fm; MEDIA_RAW.nfLairWake = keep.w; MEDIA_RAW.nfLairDrop = keep.d;
+    return { wait: wokeAt != null && enteredAt != null ? +((wokeAt - enteredAt) / 60).toFixed(2) : null, keys: [...keysDrawn], bad, frames, fought: bo.st };
+  });
+  check('slow media: without his lair takes he still wakes (after the wait) and drops on the filmed pounce, facing his travel',
+    C.wait != null && C.wait >= 0.4 && C.wait <= 3.4 && C.keys.join() === 'beastStudioLeap' && C.bad === 0 && C.fought === 'idle', JSON.stringify(C));
+
+  // ---- D. THE EXIT UNDER THE SAME ROCK ----------------------------------------------------------------
+  const D = await p.evaluate(() => {
+    __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY';
+    const d = gateDoors()[0], gx = gateWorldX(d);
+    const mouth = [lairW(K1LAIR.mouth[0], 0)[0], lairW(K1LAIR.mouth[1], 0)[0]];
+    const rock = [lairW(1000, 0)[0], lairW(1671, 0)[0]], rest = lairRest();
+    // the trigger: on the floor at the door, yes; in the air over it, no
+    __stand(gx); const onFloor = gateHere() === d;
+    player.y -= 120; player.on = false; const inAir = gateHere() === d;
+    // the curtain, before he is purified
+    const box = k2VinesBox(gx, lairFloorY()), ring = k2RingBox(gx, lairFloorY());
+    return { to: d.to, gx: Math.round(gx), mouth: mouth.map(Math.round), rock: rock.map(Math.round), rest: rest.map(Math.round), onFloor, inAir,
+      key: k2VinesKey(), vines: k2VinesOn(d), locked: gateLocked(d),
+      covers: !!(box && ring && box.x0 <= ring.x0 && box.x0 + box.w >= ring.x0 + ring.w && box.y0 <= ring.y0 + ring.h * 0.15),
+      depth: gateTarget(d).x - (gx - camSX()) };
+  });
+  check('the exit stands in the plate\'s socket, under the same rock he sleeps on', D.to === 'A14' && D.gx > D.mouth[0] && D.gx < D.mouth[1] && D.rest[0] > D.rock[0] && D.gx > D.rock[0] && D.rest[1] < 200,
+    JSON.stringify(D));
+  check('...its trigger is on the floor only (not from the air over it, never from the raised rock)', D.onFloor && !D.inAir, JSON.stringify({ floor: D.onFloor, air: D.inAir }));
+  check('...before he is purified it is shut under the oblique curtain, which covers the whole ring', D.locked && D.vines && D.key === 'lairCurtain' && D.covers, JSON.stringify({ locked: D.locked, vines: D.vines, key: D.key, covers: D.covers }));
+  check('...the walk in goes down the socket\'s oblique depth path (into the hill, to the right)', D.depth > 30, 'vanishing point ' + Math.round(D.depth) + ' px past the door');
+
+  const W = await p.evaluate(() => {
+    __fresh({ bossGlitch: 1, 'rw_A4>A14': 1 }); loadRoom('A4'); __clear(); G.state = 'PLAY';
+    const d = gateDoors()[0], gx = gateWorldX(d); __stand(gx);
+    let lip = 0, T = performance.now(); const dl = lairDrawLip; lairDrawLip = function (c2) { if (G.gateWalk) lip++; return dl.apply(this, arguments); };
+    const went = gateEnter(); const ys = [], xs = [];
+    for (let i = 0; i < 60 * 5 && G.roomId === 'A4'; i++) { __clear(); T += 1000 / 60; mainLoop(T); }
+    lairDrawLip = dl;
+    return { went, lip, room: G.roomId, feet: Math.round(player.y + player.h), ground: Math.round(Math.min.apply(null, groundColumnAt(player.x + player.w / 2))), x: Math.round(player.x + player.w / 2), want: Math.round(G.roomDef.w * TILE * 0.07) };
+  });
+  check('...open, she walks in under the threshold rock (drawn in front of her) and comes out on the frontier road on its floor',
+    W.went && W.lip > 10 && W.room === 'A14' && W.feet === W.ground && Math.abs(W.x - W.want) < 24, JSON.stringify(W));
+
+  // ---- E. OLD SAVES AND RETURN ANCHORS ----------------------------------------------------------------
+  const E = await p.evaluate(() => {
+    const out = {};
+    // a save from before the lair: the door open, the glimpse flag set — no curtain, no wake, the door at its new place
+    __fresh({ bossGlitch: 1, 'rw_A4>A14': 1, nfGlimpse: 1 }); loadRoom('A4'); __clear(); G.state = 'PLAY';
+    const d = gateDoors()[0];
+    out.old = { vines: k2VinesOn(d), locked: gateLocked(d), asleep: ringAsleep(d), lair: !!(G.boss && G.boss.lair && G.boss.lair.on), at: d.at };
+    // the frontier road's ring back into the lair
+    const arrive = (from, fromDef) => {
+      __fresh({ bossGlitch: 1, 'rw_A4>A14': 1 }); loadRoom(from); __clear(); G.state = 'PLAY';
+      G.gateWalk = { def: fromDef, to: 'A4', t: 0 };
+      // the walk's own end: through the ring into the far room (game.js gate arrival)
+      const g = G.gateWalk; G.gateWalk = null; loadRoom(g.to);
+      const rw = G.roomDef.w * TILE, axK = (fromDef.ax != null && !isHero()) ? GATE_STORY.A4.at : fromDef.ax;
+      player.x = clamp(Math.round(rw * axK - player.w / 2), TILE + 4, rw - TILE - 4 - player.w); player.vx = player.vy = 0;
+      gateSetDown();
+      return { x: Math.round(player.x + player.w / 2), door: Math.round(gateWorldX(GATE_STORY.A4)), feet: Math.round(player.y + player.h), ground: Math.round(Math.min.apply(null, groundColumnAt(player.x + player.w / 2))) };
+    };
+    out.fromA14 = arrive('A14', GATE_STORY.A14);
+    out.fromGA1 = arrive('GA1', GATE_ROOM.GA1);
+    // the real walk from A14, end to end
+    __fresh({ bossGlitch: 1, 'rw_A4>A14': 1 }); loadRoom('A14'); __clear(); G.state = 'PLAY';
+    const d14 = gateDoors()[0]; __stand(gateWorldX(d14));
+    let T = performance.now(); const went = gateEnter();
+    for (let i = 0; i < 60 * 5 && G.roomId === 'A14'; i++) { __clear(); T += 1000 / 60; mainLoop(T); }
+    for (let i = 0; i < 30; i++) { __clear(); T += 1000 / 60; mainLoop(T); }
+    out.walk = { went, room: G.roomId, x: Math.round(player.x + player.w / 2), door: Math.round(gateWorldX(GATE_STORY.A4)), on: player.on,
+      feet: Math.round(player.y + player.h), ground: Math.round(Math.min.apply(null, groundColumnAt(player.x + player.w / 2))) };
+    // A3 -> A4 across the west edge (the threshold into the lair), walking and in a jump
+    const cross = (vy) => {
+      __fresh(); loadRoom('A3'); __clear(); G.state = 'PLAY';
+      __stand(G.roomDef.w * TILE - 40); player.vy = vy; if (vy) player.on = false;
+      let T2 = performance.now(); keys.ArrowRight = 1;
+      for (let i = 0; i < 60 * 4 && G.roomId === 'A3'; i++) { __clear(); T2 += 1000 / 60; mainLoop(T2); }
+      keys.ArrowRight = 0;
+      for (let i = 0; i < 60 * 1.5; i++) { __clear(); T2 += 1000 / 60; mainLoop(T2); }
+      return { room: G.roomId, on: player.on, feet: Math.round(player.y + player.h), ground: Math.round(Math.min.apply(null, groundColumnAt(player.x + player.w / 2))), x: Math.round(player.x) };
+    };
+    out.walkIn = cross(0); out.jumpIn = cross(-520);
+    return out;
+  });
+  check('an old save (door open, nfGlimpse set) opens on the open door at its new place: no curtain, no wake',
+    !E.old.vines && !E.old.locked && !E.old.asleep && !E.old.lair && Math.abs(E.old.at - 39 / 44) < 1e-6, JSON.stringify(E.old));
+  check('return anchor 1: from the frontier road (A14) she stands at the lair\'s door, on the floor',
+    Math.abs(E.fromA14.x - E.fromA14.door) < 24 && E.fromA14.feet === E.fromA14.ground, JSON.stringify(E.fromA14));
+  check('return anchor 2: from the keeper\'s grotto (GA1, an old robot save) she stands at the same door, on the floor',
+    Math.abs(E.fromGA1.x - E.fromGA1.door) < 24 && E.fromGA1.feet === E.fromGA1.ground, JSON.stringify(E.fromGA1));
+  check('...and the real walk back from A14 through the ring ends at the lair\'s door, standing', E.walk.went && E.walk.room === 'A4' && Math.abs(E.walk.x - E.walk.door) < 30 && E.walk.on && E.walk.feet === E.walk.ground,
+    JSON.stringify(E.walk));
+  check('the threshold from the camp (A3 -> A4) lands her on the lair\'s floor, walking or jumping in', E.walkIn.room === 'A4' && E.walkIn.on && E.walkIn.feet === E.walkIn.ground && E.jumpIn.room === 'A4' && E.jumpIn.on && E.jumpIn.feet === E.jumpIn.ground,
+    JSON.stringify({ walk: E.walkIn, jump: E.jumpIn }));
+
+  // ---- F. THE COVER ------------------------------------------------------------------------------------
+  const F = await p.evaluate(() => {
+    __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(3 * TILE);
+    const tiles = lairHedgeTiles();
+    let gap = -1e9; for (let i = 1; i < tiles.length; i++) gap = Math.max(gap, (tiles[i].x - tiles[i].w / 2) - (tiles[i - 1].x + tiles[i - 1].w / 2));
+    const feet = tiles.map(T => { let g = -1e9; for (let q = -0.4; q <= 0.4001; q += 0.1) g = Math.max(g, lairGround(T.x + q * T.w)); return Math.round(T.gy - g); });
+    // the tell at one launch point: only its fronds bend
+    const cl = nfCoverList(), bo = G.boss; bo.lair.on = false; bo.st = 'lurkwarn'; bo.t = 0.4; bo.coverAt = 2; nfCoverRustle(cl[2], 0.6);
+    const tells = {}; const lf = lairDrawFronds; lairDrawFronds = function (c2, q, tell, t) { tells[cl.indexOf(q)] = tell; return lf.apply(this, arguments); };
+    c.save(); nfCoverDrawFront(c); c.restore();
+    lairDrawFronds = lf;
+    return { n: tiles.length, gap: Math.round(gap), from: Math.round(tiles[0].x - tiles[0].w / 2), to: Math.round(tiles[tiles.length - 1].x + tiles[tiles.length - 1].w / 2), mouth: Math.round(lairW(K1LAIR.mouth[0], 0)[0]), feet, tells };
+  });
+  check('one continuous hedge along the floor: tiles overlap from the west wall to the threshold', F.n >= 4 && F.gap < 0 && F.from <= 0 && F.to >= F.mouth - 120, JSON.stringify({ n: F.n, gap: F.gap, from: F.from, to: F.to, mouth: F.mouth }));
+  check('...every tile stands in the ground (its foot sunk the same small depth below the highest ground under it)', F.feet.every(v => v === F.feet[0] && v > 0 && v <= 16), F.feet.join(','));
+  check('in the tell only the chosen launch point\'s fronds bend', Object.keys(F.tells).length >= 5 && Object.entries(F.tells).every(([i, v]) => (+i === 2) === (v > 0)), JSON.stringify(F.tells));
+
+  check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
+  await b.close();
+  if (fails.length) { console.log('\nFAILED: ' + fails.join(', ')); process.exit(1); }
+  console.log('\nOK — he wakes on his rock, lands on her ground and fights; the door is under the same rock');
+})().catch(e => { console.error(e); process.exit(1); });

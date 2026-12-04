@@ -1318,7 +1318,8 @@ function beastTurnState(b) {
   const to = b.face || 1, fv = b.faceVis == null ? to : b.faceVis;
   if (Math.abs(to - fv) < 0.02) return null;
   // rakewarn: NULLFANG's turning rake (js/nullfang-duel.js) — the filmed turn is its tell
-  if (!/^(idle|stalk|run|perch|recover|crouch|springwarn|nullhop|rakewarn)$/.test(b.st) && !b.purified) return null;
+  if (!/^(idle|stalk|run|perch|recover|crouch|springwarn|nullhop|rakewarn)$/.test(b.st) && !b.purified
+    && !(b.lair && b.lair.on && b.lair.ph === 'turn')) return null;     // (on the lair's rock: js/lair.js)
   const im = (typeof MEDIA_RAW !== 'undefined') && MEDIA_RAW[BEAST_TURN.key];
   if (!im || !im.naturalWidth) { if (typeof mediaFetch === 'function') mediaFetch(BEAST_TURN.key, true); return null; }
   if (typeof G !== 'undefined' && (G.bossRig || G.beastRig)) return null;
@@ -1590,7 +1591,8 @@ function drawBeast(c, b) {
     // he is standing on it — the curve is not consulted in the air.
     {
       const k = S * BEAST_STRIP_PX, fx = cx - sgn * 93 * k, hx = cx + sgn * 54 * k;
-      const seat = (typeof groundSeat === 'function' && b.st !== 'pounce' && b.st !== 'dive' && b.st !== 'spring')
+      const seat = (typeof groundSeat === 'function' && b.st !== 'pounce' && b.st !== 'dive' && b.st !== 'spring'
+        && !(typeof lairPlaced === 'function' && lairPlaced(b)))     // (on the lair's rock and in its drop he is placed: js/lair.js)
         ? groundSeat(cx, footY, fx, hx, 0.5, 80 * k) : null;
       const tT = seat ? seat.tilt : 0, dT = seat ? seat.dy : 0;
       // eased on HIS clock (b.anim, advanced by update), not once per drawn frame: drawn twice
@@ -1611,8 +1613,17 @@ function drawBeast(c, b) {
     c.scale(sgn * (0.85 + 0.15 * ta) * S, (1 - (1 - ta) * 0.06) * S);
     // Keep authored armour opaque; foeDraw supplies the contact flash.
     // ground shadow lives with every representation
-    c.save(); c.globalAlpha *= 0.34; c.fillStyle = '#04070b';
-    c.beginPath(); c.ellipse(0, 4, 205, 17, 0, 0, 7); c.fill(); c.restore();
+    // (not under him in the air off the lair's rock: what he casts lies on the ground, js/lair.js)
+    if (!(b.lair && b.lair.on && b.lair.air)) {
+      c.save(); c.globalAlpha *= 0.34; c.fillStyle = '#04070b';
+      c.beginPath(); c.ellipse(0, 4, 205, 17, 0, 0, 7); c.fill(); c.restore();
+    }
+    // THE LAIR (js/lair.js): asleep on the raised rock, waking, the filmed turn if she is behind him,
+    // the drop and the two contacts — drawn from the lair's own takes, never the sleeping rig
+    if (typeof lairActive === 'function' && lairActive(b) && !b.dead) {
+      const drew = b.lair.ph === 'turn' ? beastStrip(c, b) : lairBeastDraw(c, b);
+      if (drew) { c.restore(); return true; }
+    }
     if (b.stagT > 0 && !b.dead) {
       // staggered by the Song: cowering low, trembling
       BEAST_LIVE.glow = 0.35;

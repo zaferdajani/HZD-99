@@ -1,0 +1,442 @@
+// ===========================================================================
+// THE LION'S LAIR — NULLFANG's arena (A4), robot story.
+//
+// The owner, 2026-12-04 (pasted from GPT): "Use the darker distant city and the warm lair beyond the
+// cave. Keep A2 as the one pre-fight appearance with the original comic and forward retreat. At A4,
+// Nullfang wakes on the higher rock, lands, and starts the real fight without replaying the comic. Use
+// continuous foliage cover, with only the chosen exit leaves shaking before the ambush. Move the
+// existing exit under the same rock. ... Match the painted ground to the real collision surface."
+//
+// The art is the owner's GPT handoff (tools/k1lair-cut.py; private record CLAWBYTE-Art
+// handoff/kingdom1-nullfang-lair-20261204 and handoff/stage-art-20261204). What this file does:
+//
+//   THE ROOM PLATE. The lair's own painting (lairPlate: the warm meadow, the raised rock, and under it
+//     the gate socket with no arch painted in it) is the room's backdrop, WORLD-LOCKED: its socket's
+//     walkable threshold (the path at the cave mouth) is registered on the door's world x and the
+//     room's floor line, at one scale, so the painted ground the plate shows meets the collision
+//     floor at the door and the painted rock is where he sleeps. The live ring stands in the socket.
+//     (The far "darker city" layer is in the START HERE pack that has not arrived: BLOCKED, not drawn.)
+//   THE WAKE. He is not standing on the arena floor waiting: he sleeps on the raised rock — a staged
+//     support, no collision, no fighting box, no perch — wakes in eight poses (lair-wake), turns on the
+//     filmed turn if she is behind him, loads and drops (lair-drop: load, push, flight, FORE paws, then
+//     HIND paws, settle), and the fight starts on its own contract: the native intro roar on the
+//     ground and the hand-off grace (entities.js Boss.update 'intro', BOSS_HAND_GRACE). No comic.
+//     The debris at each paw's contact is the handoff's eight poses, on the ground, harmless.
+//   THE THRESHOLD. The near rock lip (lairLip) stands at the socket's right jamb, behind the bodies —
+//     and in front of her only while she walks into the mountain (the gate walk).
+//   THE CURTAIN is js/k2door.js's (its art and box asked of lairCurtainBox): the oblique vine curtain
+//     over the entrance, torn off by his roar after the purification (k2VinesTear, unchanged).
+//   THE COVER is js/nfcover.js's, with a continuous hedge band (lairHedge) laid along the floor in
+//     front of where he stalks and behind her lane, and at every cover node a frond group (lairFrond)
+//     rooted in the ground; only the chosen launch point's fronds bend before the ambush.
+// Nothing here is drawn in code: every pixel is the handoff's art, placed and bent in bands.
+// Names: `lair`/`LAIR_`/`K1LAIR` (game.js owns `LAIR`, the guardian lairs' plates).
+// ===========================================================================
+const K1LAIR = Object.freeze({
+  room: 'A4',
+  // the plate (1671 x 941 px): the threshold at the cave mouth's path, and the scale it is laid at
+  // (0.75: the rock's top and the lion on it stand inside the fight's frame, under the HUD's row; the
+  // room's margins past the painting are the painting mirrored at its edge)
+  sock: [1440, 705], scale: 0.75,
+  // where he sleeps: the rock's grass top over the socket, toward its lip (plate px, his paws' line)
+  rest: [1100, 172],
+  // the socket's right jamb (plate px), where the threshold's near rock stands; the lip's own inner
+  // face is `lipFace` of its width from its left, and it is as tall as the mouth
+  jamb: [1566, 705], mouthTop: 322, lipFace: 0.72,
+  // the mouth the curtain closes (plate px)
+  mouth: [1322, 1572],
+  wake: 1.4,                       // s, the eight poses from asleep to standing
+  turnRate: 3.85,                  // faceVis per second: the fight's own turn (Boss.update)
+  load: 0.3, air: 0.72, fore: 0.13, hind: 0.15, settle: 0.26,   // the drop's beats, s
+  apex: 46,                        // px the push lifts him over the rock before the fall
+  near: 170, far: 560, keep: 230,  // the landing: at least near from the rock, at most far, keep off her
+  wait: 0.4,                       // s after she has the room before he wakes (her controls are hers throughout)
+  artWait: 2.5,                    // s the wake waits for its strips before it goes on the filmed takes
+  debrisT: 0.62, debrisW: 150,     // the contact debris: its eight poses' time and world width
+});
+const LAIR_KEYS = ['lairPlate', 'lairLip', 'lairCurtain', 'lairHedge', 'lairFrond', 'nfLairWake', 'nfLairDrop', 'nfImpactDebris'];
+const LAIR_FX = [];          // the debris playing: { x, y, t, w, flip }
+
+function lairOn() {
+  return !(typeof isHero === 'function' && isHero()) && typeof G !== 'undefined' && G.roomId === K1LAIR.room
+    && !!(G.roomDef && G.roomDef.lair);
+}
+function lairReady(k) { return typeof MEDIA_RAW !== 'undefined' && !!(MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth); }
+// ---- the plate's place in the world -------------------------------------------------------
+function lairDoorX() {
+  const d = typeof GATE_STORY !== 'undefined' ? GATE_STORY.A4 : null;
+  return d ? G.roomDef.w * TILE * d.at : G.roomDef.w * TILE * 0.886;
+}
+// the threshold's ground: what the ring stands on (the lowest ground under its sill's middle third, as
+// game.js drawGateDoor seats it) — the plate's painted path is laid on THIS, so the painting, the ring and
+// her feet meet on one line
+function lairFloorY() {
+  const fl = (G.roomDef.h - 2) * TILE, x = lairDoorX();
+  if (typeof groundColumnAt !== 'function') return fl;
+  let low = -Infinity;
+  for (const ox of [-34, 0, 34]) { const col = groundColumnAt(x + ox); if (col && col.length) low = Math.max(low, Math.min.apply(null, col)); }
+  return low > -Infinity ? low : fl;
+}
+// plate px -> world px
+function lairW(px, py) {
+  const s = K1LAIR.scale;
+  return [lairDoorX() + (px - K1LAIR.sock[0]) * s, lairFloorY() + (py - K1LAIR.sock[1]) * s];
+}
+function lairPlateRect() {
+  const [x0, y0] = lairW(0, 0), s = K1LAIR.scale;
+  return { x: x0, y: y0, w: LAIR_ART.plate.w * s, h: LAIR_ART.plate.h * s };
+}
+// the rock he sleeps on: his paws' line, in the world
+function lairRest() { return lairW(K1LAIR.rest[0], K1LAIR.rest[1]); }
+
+// ---- THE BACKDROP: the plate, world-locked -------------------------------------------------
+// drawZoneVista draws on the canvas (worldOnScreen), outside the world's transform: the plate is laid
+// through the same view the world is drawn in (WORLD_VIEW's scale about the frame's centre, then the
+// camera), so the socket stays on the door and the floor at every zoom the fight's frame takes.
+function lairDrawPlate() {
+  if (!lairOn() || !lairReady('lairPlate')) return false;
+  const im = (typeof bgLift === 'function' && bgLift('lairPlate', MEDIA_RAW.lairPlate, 1)) || MEDIA_RAW.lairPlate;
+  const R = lairPlateRect(), k = (typeof WORLD_VIEW !== 'undefined' && WORLD_VIEW.k) || 1;
+  c.save();
+  c.translate(480, 270); c.scale(k, k); c.translate(-480, -270);
+  c.translate(-camSX(), -camSY());
+  // past the painting's edges the room is more of the painting: its edge mirrored (a strip of sky over
+  // it, the meadow beyond its left side), never stretched and never a second door
+  const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+  const sx = camSX() - 480 * (1 / k - 1) - 40, ex = sx + 960 / k + 80, sy = camSY() - 270 * (1 / k - 1) - 40;
+  const mir = (dx, dy, fx, fy) => { c.save(); c.translate(dx, dy); c.scale(fx, fy); c.drawImage(im, 0, 0, R.w, R.h); c.restore(); };
+  if (R.x > sx) mir(R.x, R.y, -1, 1);                       // the left side, mirrored about the edge
+  if (R.x + R.w < ex) mir(R.x + 2 * R.w, R.y, -1, 1);      // the right
+  if (R.y > sy) { mir(R.x, R.y, 1, -1); if (R.x > sx) mir(R.x, R.y, -1, -1); }   // the sky over it
+  c.drawImage(im, R.x, R.y, R.w, R.h);
+  c.restore();
+  G._vista = null; G._vistaRoom = G.roomId; G._vistaPainted = G.roomId; G._vistaOwn = G.roomId;
+  return true;
+}
+
+// ---- THE THRESHOLD'S NEAR ROCK -------------------------------------------------------------
+function lairLipRect() {
+  const L = LAIR_ART.lip, s = K1LAIR.scale;
+  const [fx, fy] = lairW(K1LAIR.jamb[0], K1LAIR.jamb[1]);
+  const h = (K1LAIR.jamb[1] - K1LAIR.mouthTop) * s * 1.12, w = h * L.w / L.h;
+  return { x: fx - w * K1LAIR.lipFace, y: fy - h + 6, w, h };
+}
+function lairDrawLip(c2) {
+  if (!lairOn() || !lairReady('lairLip')) return;
+  const R = lairLipRect();
+  c2.drawImage(MEDIA_RAW.lairLip, R.x, R.y, R.w, R.h);
+}
+// the curtain's box over the mouth (js/k2door.js asks it), its foot on the threshold
+function lairCurtainBox(gy) {
+  if (!lairOn()) return null;
+  const C = LAIR_ART.curtain, s = K1LAIR.scale;
+  const [x0] = lairW(K1LAIR.mouth[0], 0), [x1] = lairW(K1LAIR.mouth[1], 0);
+  const w = (x1 - x0) * 1.22, h = w * C.h / C.w;
+  return { x0: (x0 + x1) / 2 - w / 2, y0: gy - h + 10, w, h };
+}
+
+// ---- THE WAKE ON THE ROCK ------------------------------------------------------------------
+// (marked here, as the room loads; set on the rock by his first step — so whatever takes him over
+// between the load and that step, a harness or a warp, finds him where the room spawned him)
+function lairStart(b) {
+  b.lair = { on: true, ph: 'rest', t: 0, room: 0, wait: 0, cell: 0, key: 'nfLairWake', air: false, placed: false, home: { x: b.x, y: b.y } };
+}
+function lairPlace(b) {
+  const [rx, ry] = lairRest();
+  b.x = rx - b.w / 2; b.y = ry - b.h; b.vx = 0; b.vy = 0;
+  b.face = b.faceVis = -1;                       // asleep facing the way she comes in
+  b.st = 'dorm'; b.lair.placed = true;
+}
+function lairActive(b) {
+  if (!(b && b.lair && b.lair.on && b.kind === 'glitch')) return false;
+  // anything that puts him in another state (a harness, a warp, the fight's own code) ends the staging:
+  // on the rock he is 'dorm', from the wake to the settle 'intro', and nothing else
+  // — and if that leaves him standing on the painted rock (which holds nothing up but the staging), he is
+  // put back where the room spawned him, on the arena's floor (never in play: only a takeover does this)
+  if (b.st !== (b.lair.ph === 'rest' ? 'dorm' : 'intro') || b.dead || b.purified) {
+    const onRock = b.lair.placed && Math.abs(b.y + b.h - lairRest()[1]) < 2;
+    b.lair.on = false; b.lair.air = false;
+    if (onRock && !b.dead && b.lair.home) { b.x = b.lair.home.x; b.y = b.lair.home.y; b.vx = b.vy = 0; }
+    return false;
+  }
+  return true;
+}
+// the ground under a point: the collision surface (the heightfield's top)
+function lairGround(x) {
+  const gc = typeof groundColumnAt === 'function' ? groundColumnAt(x) : null;
+  return gc && gc.length ? Math.min.apply(null, gc) : lairFloorY();
+}
+// where he comes down: toward her, never on her, near..far from the rock, inside the arena
+function lairLanding(b, dir) {
+  const pcx = player.x + player.w / 2, x0 = b.cx();
+  const dx = Math.abs(pcx - x0);
+  let run = clamp(dx - K1LAIR.keep, K1LAIR.near, K1LAIR.far);
+  // she is under the rock: he comes down past her, not on her (and turns to her on the ground, filmed)
+  if (dx - K1LAIR.keep < K1LAIR.near && dx < K1LAIR.near + 80) run = Math.min(K1LAIR.far, dx + K1LAIR.keep * 0.8);
+  const W = G.roomDef.w * TILE, m = 3 * TILE + b.w / 2;
+  return clamp(x0 + dir * run, m, W - m);
+}
+function lairDebris(x, y, w, flip) {
+  if (LAIR_FX.length > 6) LAIR_FX.shift();
+  LAIR_FX.push({ x, y, t: 0, w, flip: !!flip, room: G.roomId });
+}
+function lairStep(b, dt) {
+  const L = b.lair;
+  if (!L.placed) lairPlace(b);
+  b.anim += dt; b.hurtT -= dt;
+  if (typeof beastMotionBegin === 'function') beastMotionBegin(b);
+  L.t += dt;
+  const pcx = player ? player.x + player.w / 2 : b.cx();
+  if (L.ph === 'rest') {
+    // he sleeps until she has the room: the dark hold of the chamber is over, nothing else staged
+    const free = G.state === 'PLAY' && !G.bossEntry && !G.dialog && !G.cut && !G.gateWalk && !G.trans && player && !player.dead;
+    if (free) L.room += dt;
+    const arts = lairReady('nfLairWake') && lairReady('nfLairDrop');
+    if (L.room >= K1LAIR.wait && (arts || L.room >= K1LAIR.wait + K1LAIR.artWait)) {
+      L.ph = 'wake'; L.t = 0; L.film = !arts;
+      b.st = 'intro'; b.t = 9; b.roared = false;      // (not hittable, not a blow: Boss.update's own wake state; his roar is on the ground)
+      if (typeof setMusic === 'function') setMusic('boss_' + b.kind);
+      if (G.save && G.save.flags && G.save.flags.nfMeet) {
+        G.toast(t('nf_rematch'));
+        if (typeof brMark === 'function') brMark('rematch', G.roomId);
+      }
+    }
+  } else if (L.ph === 'wake') {
+    L.cell = Math.min(7, Math.floor(L.t / K1LAIR.wake * 8));
+    if (L.t >= K1LAIR.wake) {
+      L.dir = Math.sign(pcx - b.cx()) || -1;
+      L.ph = L.dir === (Math.sign(b.faceVis) || -1) ? 'load' : 'turn'; L.t = 0;
+      b.face = L.dir;
+    }
+  } else if (L.ph === 'turn') {
+    // the filmed turn, on the spot: the face changes before anything moves
+    const fv = b.faceVis == null ? -L.dir : b.faceVis;
+    b.faceVis = fv + clamp(L.dir - fv, -dt * K1LAIR.turnRate, dt * K1LAIR.turnRate);
+    if (Math.abs(b.faceVis - L.dir) <= 0.02) { b.faceVis = L.dir; L.ph = 'load'; L.t = 0; }
+  } else if (L.ph === 'load') {
+    b.face = b.faceVis = L.dir;
+    L.cell = Math.min(1, Math.floor(L.t / K1LAIR.load * 2));
+    if (L.t >= K1LAIR.load) {
+      L.ph = 'air'; L.t = 0; L.air = true;
+      L.x0 = b.cx(); L.y0 = b.y + b.h;
+      L.x1 = lairLanding(b, L.dir); L.y1 = lairGround(L.x1);
+      if (typeof beastSound === 'function') beastSound('leap');
+    }
+  } else if (L.ph === 'air') {
+    // a true arc: up off the rock and down onto the floor, forward at an even pace with the nose
+    const u = clamp(L.t / K1LAIR.air, 0, 1);
+    const x = L.x0 + (L.x1 - L.x0) * u;
+    const y = L.y0 + (L.y1 - L.y0) * u * u - K1LAIR.apex * 4 * u * (1 - u) * (1 - u);
+    const ox = b.cx(), oy = b.y + b.h;
+    b.x = x - b.w / 2; b.y = y - b.h;
+    b.vx = (b.cx() - ox) / Math.max(dt, 1e-4); b.vy = (b.y + b.h - oy) / Math.max(dt, 1e-4);
+    L.cell = 2 + Math.min(2, Math.floor(u * 3));
+    if (u >= 1) {
+      // FORE PAWS DOWN on the floor she stands on, then the hind
+      b.y = lairGround(b.cx()) - b.h; b.vx = 0; b.vy = 0; L.air = false;
+      L.ph = 'fore'; L.t = 0; L.cell = 5;
+      const sk = (b.h * 2.35 / BEAST_H) * BEAST_STRIP_PX, cl = LAIR_ART.moves.drop.cells[5];
+      const fx = b.cx() + (cl ? cl.fore : -90) * sk * (L.dir < 0 ? 1 : -1);
+      lairDebris(fx, lairGround(fx), K1LAIR.debrisW, L.dir > 0);
+      if (typeof beastSound === 'function') beastSound('land');
+      if (typeof padRumble === 'function') padRumble(0.7, 0.5, 260);
+      cam.shake = Math.max(cam.shake, 4);
+    }
+  } else if (L.ph === 'fore') {
+    b.y = lairGround(b.cx()) - b.h;
+    if (L.t >= K1LAIR.fore) {
+      L.ph = 'hind'; L.t = 0; L.cell = 6;
+      const sk = (b.h * 2.35 / BEAST_H) * BEAST_STRIP_PX, cl = LAIR_ART.moves.drop.cells[6];
+      const hx = b.cx() + (cl ? cl.hind : 90) * sk * (L.dir < 0 ? 1 : -1);
+      lairDebris(hx, lairGround(hx), K1LAIR.debrisW * 0.7, L.dir > 0);
+      if (typeof beastSound === 'function') beastSound('step');
+    }
+  } else if (L.ph === 'hind') {
+    b.y = lairGround(b.cx()) - b.h;
+    if (L.t >= K1LAIR.hind) { L.ph = 'settle'; L.t = 0; L.cell = 7; }
+  } else if (L.ph === 'settle') {
+    b.y = lairGround(b.cx()) - b.h;
+    if (L.t >= K1LAIR.settle) {
+      // THE FIGHT, ON ITS OWN CONTRACT: the native wake's last beat — the roar on the ground that holds
+      // her (playerAwe), then idle with the hand-off grace (Boss.update 'intro'). No comic, no retreat.
+      L.on = false; L.ph = 'done';
+      b.st = 'intro'; b.t = 1.0; b.roared = false;
+      // (still facing the way he came down: if she is behind him now the fight turns him on the filmed
+      // turn, never a one-frame flip)
+      b.face = Math.sign(pcx - b.cx()) || L.dir; b.faceVis = L.dir;
+      G.lairWoke = (G.lairWoke || 0) + 1;
+    }
+  }
+  if (typeof beastMotionEnd === 'function') beastMotionEnd(b, dt);
+}
+// what beast.js draws for him while the lair holds him: { key, cell, cells, dy } or null
+function lairStripOf(b) {
+  if (!lairActive(b)) return null;
+  const L = b.lair;
+  if (L.ph === 'turn') return null;                       // the filmed turn (beastTurnState)
+  const wake = L.ph === 'rest' || L.ph === 'wake';
+  const key = wake ? 'nfLairWake' : 'nfLairDrop';
+  if (!lairReady(key)) return { fallback: true };
+  return { key, cell: L.ph === 'rest' ? 0 : L.cell, cells: 8, dy: LAIR_ART.padb };
+}
+function lairBeastDraw(c2, b) {
+  const S = lairStripOf(b);
+  if (!S) return false;
+  if (S.fallback) {
+    // his filmed takes stand in until the lair's strips land: standing on the rock, then the pounce's
+    // flight the way he faces — never a backwards slide
+    const L = b.lair;
+    if (L.ph === 'air') return drawStripCell(c2, 'beastStudioLeap', 11 + Math.min(12, Math.floor(clamp(L.t / K1LAIR.air, 0, 0.999) * 13)), 30,
+      -BEAST_STRIP.pounce.ax * BEAST_STRIP_PX, 0, 256 * BEAST_STRIP_PX, false, beastLook(b));
+    return drawStripCell(c2, 'beastStudioIdle', 0, 24, -BEAST_STRIP.idle.ax * BEAST_STRIP_PX, 0, 256 * BEAST_STRIP_PX, false, beastLook(b));
+  }
+  const px = BEAST_STRIP_PX, h = LAIR_ART.ch * px;
+  const drew = drawStripCell(c2, S.key, S.cell, S.cells, 0, S.dy * px, h, false, beastLook(b));
+  b._stripPose = drew ? { key: S.key, cell: S.cell, cells: S.cells, height: h, ox: 0 } : null;
+  return drew;
+}
+// (the smear, the ground seat and the shadow on the curve are the fight's; on the rock and in the drop
+// he is placed, not simulated)
+function lairPlaced(b) { return lairActive(b); }
+
+// ---- THE DEBRIS AT HIS PAWS ---------------------------------------------------------------
+function lairDrawDebris(c2, dt) {
+  if (!LAIR_FX.length || G.artProbe || !lairReady('nfImpactDebris')) return;
+  const D = LAIR_ART.debris, im = MEDIA_RAW.nfImpactDebris;
+  for (let i = LAIR_FX.length - 1; i >= 0; i--) {
+    const f = LAIR_FX[i];
+    if (f.room !== G.roomId) { LAIR_FX.splice(i, 1); continue; }
+    f.t += dt;
+    const k = f.t / K1LAIR.debrisT;
+    if (k >= 1) { LAIR_FX.splice(i, 1); continue; }
+    // (sliced by proportion, never by the full sheet's pixels: the low tier is a quarter of it)
+    const cell = Math.min(7, Math.floor(k * 8)), h = f.w * D.ch / D.cw, cw = im.naturalWidth / 8, ch = im.naturalHeight;
+    c2.save(); c2.translate(f.x, f.y + 3); if (f.flip) c2.scale(-1, 1);
+    c2.drawImage(im, cell * cw, 0, cw, ch, -f.w * D.cx / D.cw, -h, f.w, h);
+    c2.restore();
+  }
+}
+
+// ---- THE CONTINUOUS COVER AND THE FRONDS (drawn by js/nfcover.js) ---------------------------
+const LAIR_HEDGE = { h: 104, step: 0.72, sink: 12 };
+// the hedge's tiles along the arena floor, from the west wall to short of the threshold
+let LAIR_HEDGE_CACHE = null;
+function lairHedgeTiles() {
+  if (!lairOn() || !LAIR_ART.hedge) return [];
+  if (LAIR_HEDGE_CACHE && LAIR_HEDGE_CACHE.g === G.roomDef && LAIR_HEDGE_CACHE.surf === (typeof surfRoom !== 'undefined' ? surfRoom : 0)) return LAIR_HEDGE_CACHE.list;
+  const H = LAIR_HEDGE.h, w = H * LAIR_ART.hedge.w / LAIR_ART.hedge.h, step = w * LAIR_HEDGE.step;
+  const x1 = lairW(K1LAIR.mouth[0], 0)[0] - 40;
+  const out = [];
+  for (let x = -w * 0.2; x - w / 2 < x1 - w * 0.5; x += step) {
+    const cx = x + w / 2;
+    let gy = -1e9;
+    for (let q = -0.4; q <= 0.4001; q += 0.1) gy = Math.max(gy, lairGround(cx + q * w));
+    out.push({ x: cx, w, h: H, gy: gy + LAIR_HEDGE.sink, flip: (out.length % 2) === 1 });
+  }
+  LAIR_HEDGE_CACHE = { g: G.roomDef, surf: typeof surfRoom !== 'undefined' ? surfRoom : 0, list: out };
+  return out;
+}
+// one tile of the band: in bands from its foot, the crown carried by a slow air that is the same for
+// every tile (no ripple travelling between nodes)
+function lairDrawHedge(c2, T, t) {
+  const im = MEDIA_RAW.lairHedge; if (!im || !im.naturalWidth) return;
+  const n = 8, iw = im.naturalWidth, ih = im.naturalHeight, bh = T.h / n, sh = ih / n;
+  const air = Math.sin(t * 0.6) * 1.6;
+  c2.save();
+  if (T.flip) { c2.translate(T.x * 2, 0); c2.scale(-1, 1); }
+  for (let i = 0; i < n; i++) {
+    const u = 1 - (i + 0.5) / n;
+    c2.drawImage(im, 0, i * sh, iw, sh + 0.5, T.x - T.w / 2 + air * u * u * (T.flip ? -1 : 1), T.gy - T.h + i * bh, T.w, bh + 0.8);
+  }
+  c2.restore();
+}
+// THE FRONDS: three to a cover node, rooted in the ground in front of its clump, of different widths
+// and leans; still but for the air — and at the launch point he chose, bent hard along their length
+// for the whole tell (js/nullfang-duel.js lurkwarn), harder as it builds
+const LAIR_FROND = [[-0.18, 0.95, 1, 0], [0.04, 0.78, -1, 0.7], [0.2, 0.62, 1, 1.9]];   // [x of the clump's width, size, mirror, phase]
+function lairDrawFronds(c2, cl, tell, t) {
+  const im = MEDIA_RAW.lairFrond; if (!im || !im.naturalWidth || !LAIR_ART.frond) return;
+  const F = LAIR_ART.frond, n = 10, iw = im.naturalWidth, ih = im.naturalHeight, sh = ih / n;
+  const rootU = 0.77;                                       // the brass foot's x in the plate (its root)
+  for (const [ox, sz, m, ph] of LAIR_FROND) {
+    const H = cl.h * 0.42 * sz, W = H * F.w / F.h, bh = H / n;
+    const rx = cl.x + ox * cl.w * (cl.flip ? -1 : 1), ry = cl.gy + 4;
+    c2.save(); c2.translate(rx, ry); c2.scale(m, 1);
+    for (let i = 0; i < n; i++) {
+      const u = 1 - (i + 0.5) / n;                          // 0 at the root, 1 at the tips
+      let off = Math.sin(t * 0.8 + ph + cl.ph) * 1.2 * u * u;
+      if (tell > 0) off += Math.sin(t * 26 - u * 2.2 + ph) * 15 * tell * Math.pow(u, 1.3);
+      c2.drawImage(im, 0, i * sh, iw, sh + 0.5, -W * rootU + off, -H + i * bh, W, bh + 0.8);
+    }
+    c2.restore();
+  }
+}
+
+// ---- WIRING -------------------------------------------------------------------------------
+(function lairInstall() {
+  if (typeof Boss === 'undefined' || Boss.prototype.__lair) return;
+  Boss.prototype.__lair = true;
+  const U = Boss.prototype.update;
+  const update = function (dt) { if (lairActive(this)) return lairStep(this, dt); return U.call(this, dt); };
+  update.toString = () => U.toString() + '\n' + lairStep.toString();
+  Boss.prototype.update = update;
+})();
+// a freshly spawned lion in the lair sleeps on the rock; the lair's art is asked for a room early
+(function lairRoomHook() {
+  if (typeof loadRoom !== 'function') return;
+  const L0 = loadRoom;
+  loadRoom = function (id, ...rest) {
+    const out = L0.call(this, id, ...rest);
+    try {
+      LAIR_FX.length = 0;
+      if (typeof mediaFetch === 'function' && !(typeof isHero === 'function' && isHero()) && (id === 'A3' || id === K1LAIR.room))
+        for (const k of LAIR_KEYS) mediaFetch(k, id === K1LAIR.room ? 1 : 0);
+      if (lairOn() && G.boss && G.boss.kind === 'glitch' && !G.boss.dead && G.boss.st === 'dorm' && !G.boss.lair) lairStart(G.boss);
+    } catch (e) { console.error(e); }
+    return out;
+  };
+})();
+// THE PAINTING IS NOT GRADED AGAIN (as the spider cave's, js/spider-cave.js): the far-plane pass takes
+// the warm lair's colour and sits it down into the meadow's teal murk (the ledger: never washed grey)
+(function lairGradeHook() {
+  if (typeof bgPlanePass !== 'function') return;     // (BG_DESAT is game.js's, not yet declared here: not asked)
+  const bp = bgPlanePass;
+  bgPlanePass = function () {
+    if (!(lairOn() && G._vistaOwn === G.roomId && lairReady('lairPlate'))) return bp.apply(this, arguments);
+  };
+})();
+// THE WARM LAIR (owner, 2026-12-04: "the warm lair beyond the cave"): the meadow's light is dead daylight,
+// teal, multiplied over the whole frame; in the lair the light is the painting's own sunset, warm
+const LAIR_LIGHT = Object.freeze({ wash: [255, 214, 172], k: 0.1, from: 0.18 });
+(function lairLightHook() {
+  if (typeof lightPass !== 'function') return;
+  const lp = lightPass;
+  lightPass = function () {
+    if (!(lairOn() && lairReady('lairPlate')) || typeof ZONE_LIGHT === 'undefined') return lp.apply(this, arguments);
+    const L0 = ZONE_LIGHT.A; ZONE_LIGHT.A = LAIR_LIGHT;
+    try { return lp.apply(this, arguments); } finally { ZONE_LIGHT.A = L0; }
+  };
+})();
+(function lairVistaHook() {
+  if (typeof drawZoneVista !== 'function') return;
+  const V0 = drawZoneVista;
+  drawZoneVista = function (P, zone, px, py) {
+    if (lairDrawPlate()) { if (typeof drawGateDoors === 'function') drawGateDoors(P, 0); return true; }
+    return V0.call(this, P, zone, px, py);
+  };
+})();
+// the near rock in front of her only while she walks in under it
+(function lairWalkHook() {
+  if (typeof drawGateWalk !== 'function') return;
+  const W0 = drawGateWalk;
+  drawGateWalk = function (...a) {
+    const out = W0.apply(this, a);
+    try {
+      const g = G.gateWalk;
+      if (g && lairOn() && g.def === (typeof GATE_STORY !== 'undefined' && GATE_STORY.A4) && lairReady('lairLip')) {
+        c.save(); c.translate(-camSX(), -camSY()); lairDrawLip(c); c.restore();
+      }
+    } catch (e) { console.error(e); }
+    return out;
+  };
+})();

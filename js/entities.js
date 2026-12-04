@@ -16059,7 +16059,8 @@ class Boss {
       c.fillRect(this.beam.x, this.beam.y, this.beam.w, this.beam.h);
     }
     // bosses get a heavy contact shadow too (grounded ones)
-    if (this.kind === 'glitch' || this.kind === 'atlas' || this.kind === 'prism')
+    // (not in the air off the lair's rock: what he casts lies on the ground — js/lair.js)
+    if ((this.kind === 'glitch' || this.kind === 'atlas' || this.kind === 'prism') && !(this.lair && this.lair.on && this.lair.air))
       contactShadow(c, cx, this.y + this.h, this.w * 0.6, 0.45);
     // ---- hero world: real hand-animated boss beasts ----
     if (typeof isHero === 'function' && isHero()) {

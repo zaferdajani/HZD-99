@@ -317,6 +317,14 @@ function nfCoverDrawFront(c) {
     dc.setTransform(1, 0, 0, 1, 0, 0); dc.globalAlpha = 1; dc.globalCompositeOperation = 'source-over'; dc.clearRect(0, 0, W, H);
     dc.setTransform(c.getTransform());
   }
+  // THE LAIR'S CONTINUOUS COVER (js/lair.js): the hedge band is drawn behind the bodies (nfCoverDrawBack),
+  // and in front of him only while he is going into the leaves, hidden in them or bursting out (never in the
+  // gather before it: that tell is seen whole) — so the
+  // way he goes between the clumps is never seen, and nothing he throws in the open is ever behind it
+  const lb = G.boss && !G.boss.dead && G.boss.kind === 'glitch' ? G.boss : null;
+  if (lb && typeof lairHedgeTiles === 'function' && (/^(coverin|lurk|lurkwarn)$/.test(lb.st) || (lb.st === 'lurkpounce' && (lb.ambT || 0) < 0.5)))
+    for (const T of lairHedgeTiles()) lairDrawHedge(c, T, NFC.t);
+  if (typeof lairDrawDebris === 'function') lairDrawDebris(c, dt);
   for (const cl of NFC.list) {
     const im = MEDIA_IMG[cl.key];
     if (!im || !im.naturalWidth) continue;
@@ -324,6 +332,8 @@ function nfCoverDrawFront(c) {
     if (cl === out) { nfCoverDrawOpen(q, im, cl, b); continue; }
     nfCoverPlate(q, im, cl, cl.rust);
     for (const L of cl.leaves) nfCoverLeaf(q, cl, L);
+    // the lair's fronds at the node, in front of it: only the launch point's bend (js/lair.js)
+    if (typeof lairDrawFronds === 'function' && typeof lairOn === 'function' && lairOn()) lairDrawFronds(q, cl, cl.rust, NFC.t);
   }
   if (fb) {
     const W = cut.width, H = cut.height, bc = NFC.cutB.getContext('2d');
@@ -384,6 +394,9 @@ function nfCoverDrawBack(c) {
     nfCoverPlate(c, im, cl, 0);
     c.restore();
   }
+  // the lair's hedge, one continuous band along the arena's floor in front of the meadow beyond and
+  // behind every body (js/lair.js)
+  if (typeof lairHedgeTiles === 'function') for (const T of lairHedgeTiles()) lairDrawHedge(c, T, NFC.t);
 }
 // ---- THE CAMERA: his fight, like every boss fight, is framed as the whole arena and held still
 // (js/engine.js updateCam, owner 2026-11-25) — the leaves, the palms and both of them in one picture.

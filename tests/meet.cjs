@@ -171,6 +171,11 @@ const PORT = process.env.TEST_PORT || 8220;
     const sfx0 = window.sfx; window.sfx = (k) => { out.sounds.push(k); return sfx0(k); };
     const creature0 = window.beastSound; window.beastSound = k => { out.sounds.push('nf_' + k); return creature0(k); };
     player.x = b.cx() - 200; player.y = b.y;
+    // (2026-12-04, the owner: "At A4, Nullfang wakes on the higher rock, lands, and starts the real fight" —
+    // he sleeps on the lair's rock and wakes once the chamber's dark hold is over and she has the room
+    // (js/lair.js), not the instant she is near: this waited 30 frames for a wake within reach)
+    // (...and on a cold load it waits for its own wake strips, at most K1LAIR.artWait more: js/lair.js)
+    for (let i = 0; i < 60 * 8 && b.st !== 'intro'; i++) { update(1 / 60); if (G.state === 'PANELS') panelsEnd(); }
     for (let i = 0; i < 30; i++) { update(1 / 60); if (G.state === 'PANELS') panelsEnd(); }
     window.beastSound = creature0; window.sfx = sfx0;
     out.intro = b.st === 'intro';

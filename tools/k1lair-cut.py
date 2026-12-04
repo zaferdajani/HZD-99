@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""KINGDOM 1 — THE LION'S LAIR (A4), CUT FROM THE OWNER'S GPT HANDOFF (2026-12-04).
+
+The owner's order (2026-12-04): "At A4, Nullfang wakes on the higher rock, lands, and starts the real fight without
+replaying the comic ... continuous foliage cover, with only the chosen exit leaves shaking before the ambush. Move the
+existing exit under the same rock." The art came as three handoffs (private record: zaferdajani/CLAWBYTE-Art
+handoff/kingdom1-nullfang-lair-20261204 k1/ and handoff/stage-art-20261204 stage/CLAWBYTE_Kingdom_1_Independent_Art_Layers):
+
+  NULLFANG (4x2 sheets on flat green, art facing LEFT, the shipped A2 silhouette)
+    nullfang.body.wake.png   -> assets/characters/beast/lair-wake.webp   asleep on the rock .. standing
+    nullfang.body.drop.png   -> assets/characters/beast/lair-drop.webp   load, push, flight, fore then hind contact, settle
+    05_Nullfang_Grounded_Impact_Debris_8_Poses.png -> assets/fx/nullfang/impact-debris.webp  (material tail at contact)
+  THE LAIR
+    01_Registered_Clear_Socket.png        -> assets/backgrounds/lair_a4.webp     the room plate: the warm lair, the raised
+                                                                                 rock, the gate socket under it (no arch)
+    02_Recess_Near_Rock_And_Root_Lip.png  -> assets/backgrounds/lair_lip.webp    the threshold's near rock (an occluder)
+    03_Oblique_Climbing_Vine_Curtain.png  -> assets/backgrounds/lair_curtain.webp over the entrance until purified
+    Hedge_Continuous_Base.png             -> assets/characters/cover/hedge.webp  the continuous near cover band
+    Vine_Fronds_Attack_Tell.png           -> assets/characters/cover/frond.webp  the frond at a launch point
+
+Body sheets: keyed, the eight frames cut along a minimum-energy seam near each grid line (tools/glaciere-cut.py's cut),
+ONE scale for both sheets locked to the filmed lion the fight already draws (its standing height in studio-idle.webp's
+256-px cells), each frame registered on one root: a planted frame's lowest paw on the root line, an airborne frame
+hung from its body's centre of mass where a standing body's centre stands over its paws; x is the body's centre of mass
+(the tail, a thin column, left out). Cells are CW x CH with the root PADB above the cell floor (beast.js draws them with
+that offset). Effects keep the sheet's own placement in each cell (the dust does not wander) on one ground line.
+Plates: cropped to their alpha, the red key fringe on soft edges taken back to the leaf's own green, downscaled.
+Scale, crop, key and placement only; nothing is drawn. Measures go to js/k1lair-art.js (LAIR_ART).
+
+    python3 -I tools/k1lair-cut.py <k1 folder> <kingdom-1-layers folder>
+"""
+import json, os, sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+K1, LAY = sys.argv[1], sys.argv[2]
+JS = os.path.join(ROOT, 'js/k1lair-art.js')
+PADB = 28            # the root line's height over the cell floor (an airborne frame's paws hang below a planted one's)
+CH = 256 + PADB      # the studio cells are 256 tall with the paws on the floor; ours carry PADB more under the root
+CW = 448
+# airborne frames (0-based) of each move
+MOVES = {'wake': {'src': 'CLAWBYTE_Nullfang_01_Entrance_and_Claude_Handover/sheets/nullfang.body.wake.png', 'air': []},
+         'drop': {'src': 'CLAWBYTE_Nullfang_01_Entrance_and_Claude_Handover/sheets/nullfang.body.drop.png', 'air': [2, 3, 4]}}
+
+
+def key(rgb):
+    a = rgb.astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    over = g - np.maximum(r, b)
+    alpha = np.clip(1 - (over - 18) / 70.0, 0, 1)
+    g2 = np.where(alpha < 1, np.minimum(g, np.maximum(r, b) + 8), g)
+    return np.dstack([r, g2, b, alpha * 255]).clip(0, 255).astype(np.uint8)
+
+
+def seams(A):
+    """the eight frames of a 4x2 sheet, each cut along the emptiest path near its grid line"""
+    H, W = A.shape[:2]
+    cw, chh = W / 4, H / 2
+    out = []
+    for row in range(2):
+        y0, y1 = int(chh * row), int(chh * (row + 1))
+        band = A[y0:y1, :, 3].astype(np.float64) / 255
+        cuts = []
+        for bnd in (1, 2, 3):
+            bx, half = int(cw * bnd), int(cw * 0.18)
+            e = band[:, bx - half:bx + half]
+            cost = e.copy(); back = np.zeros(e.shape, np.int8)
+            for y in range(1, e.shape[0]):
+                prev = cost[y - 1]; l = np.r_[np.inf, prev[:-1]]; r_ = np.r_[prev[1:], np.inf]
+                st = np.vstack([l, prev, r_]); kk = st.argmin(0)
+                cost[y] += st[kk, np.arange(e.shape[1])]; back[y] = kk - 1
+            xs = np.zeros(e.shape[0], int); xs[-1] = int(cost[-1].argmin())
+            for y in range(e.shape[0] - 1, 0, -1): xs[y - 1] = xs[y] + back[y, xs[y]]
+            cuts.append(xs + bx - half)
+        X = np.arange(W)[None, :]
+        for c in range(4):
+            lo = cuts[c - 1][:, None] if c > 0 else np.full((y1 - y0, 1), -1)
+            hi = cuts[c][:, None] if c < 3 else np.full((y1 - y0, 1), W)
+            reg = (X > lo) & (X <= hi)
+            C = A[y0:y1].copy(); C[..., 3] = np.where(reg, C[..., 3], 0)
+            m = C[..., 3] > 40
+            lab, n = ndimage.label(m)
+            if n:
+                sz = ndimage.sum(m, lab, range(1, n + 1))
+                keep = np.isin(lab, [k + 1 for k in range(n) if sz[k] >= max(300, 0.02 * sz.max())])
+                C[..., 3] = np.where(keep, C[..., 3], 0)
+            ys, xs = np.nonzero(C[..., 3] > 40)
+            out.append(C[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+    return out
+
+
+def measure(C):
+    a = C[..., 3].astype(np.float64) / 255
+    m = a > 0.16
+    ys, xs = np.nonzero(m)
+    # the body without the tail: columns at least a quarter as tall as the tallest
+    colh = m.sum(0)
+    body = colh >= 0.25 * colh.max()
+    mb = m & body[None, :]
+    yb, xb = np.nonzero(mb)
+    com = (float(xb.mean()), float(yb.mean()))
+    # the paws: the lowest opaque rows; fore = the leftmost of them (art faces LEFT), hind = the rightmost body paw
+    foot = float(ys.max())
+    low = mb & (np.arange(m.shape[0])[:, None] >= foot - 6)
+    _, lx = np.nonzero(low)
+    return {'com': com, 'foot': foot, 'h': C.shape[0], 'w': C.shape[1], 'standH': float(foot - ys.min()),
+            'pawL': float(lx.min()) if len(lx) else com[0], 'pawR': float(lx.max()) if len(lx) else com[0],
+            'nose': float(xs.min())}
+
+
+def studio_stand_h():
+    im = np.asarray(Image.open(os.path.join(ROOT, 'assets/characters/beast/studio-idle.webp')).convert('RGBA'))
+    cw = im.shape[1] // 24
+    hs = []
+    for i in range(24):
+        ys, _ = np.nonzero(im[:, i * cw:(i + 1) * cw, 3] > 40)
+        hs.append(ys.max() - ys.min())
+    return float(np.median(hs))
+
+
+def bodies():
+    os.makedirs(os.path.join(ROOT, 'assets/characters/beast'), exist_ok=True)
+    cut = {mv: [(C, measure(C)) for C in seams(key(np.asarray(Image.open(os.path.join(K1, M['src'])).convert('RGB'))))]
+           for mv, M in MOVES.items()}
+    # one scale: the standing lion (the drop's first frame, the wake's last) as tall as the filmed one
+    stand = np.median([cut['drop'][0][1]['standH'], cut['wake'][7][1]['standH']])
+    K = studio_stand_h() / stand
+    com_up = float(np.median([m['foot'] - m['com'][1] for _, m in [cut['drop'][0], cut['drop'][7], cut['wake'][7]]]))
+    AX, AY = CW // 2, CH - PADB
+    meta = {'cw': CW, 'ch': CH, 'padb': PADB, 'k': round(K, 4), 'moves': {}}
+    for mv, fr in cut.items():
+        strip = Image.new('RGBA', (CW * 8, CH), (0, 0, 0, 0))
+        cells = []
+        for i, (C, m) in enumerate(fr):
+            air = i in MOVES[mv]['air']
+            rx = m['com'][0]
+            ry = m['com'][1] + com_up if air else m['foot']
+            im = Image.fromarray(C).resize((max(1, round(m['w'] * K)), max(1, round(m['h'] * K))), Image.LANCZOS)
+            ox, oy = round(AX - rx * K), round(AY - ry * K)
+            if ox < 0 or ox + im.width > CW or oy < 0 or oy + im.height > CH:
+                raise SystemExit('%s %d does not fit its cell: %s %s' % (mv, i, (ox, oy), im.size))
+            strip.alpha_composite(im, (i * CW + ox, oy))
+            r2 = lambda v: round((v - rx) * K, 1)
+            cells.append({'air': 1 if air else 0, 'foot': round((m['foot'] - ry) * K, 1),
+                          'fore': r2(m['pawL']), 'hind': r2(m['pawR']), 'nose': r2(m['nose']),
+                          'top': round(-ry * K, 1)})
+        name = 'lair-%s.webp' % mv
+        strip.save(os.path.join(ROOT, 'assets/characters/beast', name), 'WEBP', quality=88, method=6)
+        meta['moves'][mv] = {'file': 'assets/characters/beast/' + name, 'cells': cells}
+        print(mv, strip.size, 'K=%.4f' % K)
+    return meta
+
+
+def unmix(rgb):
+    """a translucent subject over flat green: P = a F + (1 - a) B, solved for a from the green excess and for F, so
+    thin dust keeps its own colour instead of the screen's (the opaque-subject key above tints it green)"""
+    P = rgb.astype(np.float32)
+    B = np.median(P.reshape(-1, 3), 0)
+    exc = P[..., 1] - np.maximum(P[..., 0], P[..., 2])
+    exB = B[1] - max(B[0], B[2])
+    a = np.clip(1 - (exc - 6) / (exB - 6), 0, 1)
+    a = np.where(a < 0.04, 0, a)
+    F = (P - (1 - a[..., None]) * B) / np.maximum(a[..., None], 1e-3)
+    F = np.clip(F, 0, 255)
+    # what green is left in a solved pixel is the screen's, not the dust's
+    F[..., 1] = np.minimum(F[..., 1], np.maximum(F[..., 0], F[..., 2]) * 0.86 + 4)
+    return np.dstack([F, a * 255]).clip(0, 255).astype(np.uint8)
+
+
+def fx_debris():
+    """the eight contact poses on one ground line, each cell the sheet's own placement"""
+    A = unmix(np.asarray(Image.open(os.path.join(LAY, '05_Nullfang_Grounded_Impact_Debris_8_Poses.png')).convert('RGB')))
+    H, W = A.shape[:2]
+    cw, chh = W // 4, H // 2
+    cells = [A[(i // 4) * chh:(i // 4 + 1) * chh, (i % 4) * cw:(i % 4 + 1) * cw] for i in range(8)]
+    # the ground line: the lowest row any pose reaches (in cell rows), and the tallest reach above it
+    lows, highs, lefts, rights = [], [], [], []
+    for C in cells:
+        ys, xs = np.nonzero(C[..., 3] > 30)
+        if len(ys): lows.append(ys.max()); highs.append(ys.min()); lefts.append(xs.min()); rights.append(xs.max())
+    g = int(np.percentile(lows, 75)) + 3
+    top = max(0, min(highs) - 4)
+    x0, x1 = max(0, min(lefts) - 4), min(cw, max(rights) + 5)
+    S = 0.6
+    ow, oh = round((x1 - x0) * S), round((g - top) * S)
+    strip = Image.new('RGBA', (ow * 8, oh), (0, 0, 0, 0))
+    for i, C in enumerate(cells):
+        im = Image.fromarray(C[top:g, x0:x1]).resize((ow, oh), Image.LANCZOS)
+        strip.alpha_composite(im, (i * ow, 0))
+    os.makedirs(os.path.join(ROOT, 'assets/fx/nullfang'), exist_ok=True)
+    strip.save(os.path.join(ROOT, 'assets/fx/nullfang/impact-debris.webp'), 'WEBP', quality=86, method=6)
+    # where the contact is: the middle of the cell, on its foot; the sheet's width in source px for the world scale
+    print('debris', strip.size)
+    return {'file': 'assets/fx/nullfang/impact-debris.webp', 'cw': ow, 'ch': oh, 'srcW': x1 - x0, 'cx': round((cw / 2 - x0) * S, 1)}
+
+
+def defringe(a):
+    """a soft edge keyed off red: the leaf's own colour, not a red rim (the generator's matte)"""
+    a = a.astype(np.int16)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    soft = (al < 235) & (al > 0) & (r > g + 18)
+    a[..., 0] = np.where(soft, np.minimum(r, g), r)
+    return a.clip(0, 255).astype(np.uint8)
+
+
+def plate(src, out, scale, crop=True, rgb=False):
+    im = Image.open(src)
+    if rgb:
+        im = im.convert('RGB')
+        meta = {'w': im.width, 'h': im.height, 'src': [im.width, im.height], 'off': [0, 0]}
+    else:
+        a = defringe(np.asarray(im.convert('RGBA')))
+        ys, xs = np.nonzero(a[..., 3] > 8)
+        x0, y0, x1, y1 = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1) if crop else (0, 0, a.shape[1], a.shape[0])
+        im = Image.fromarray(a[y0:y1, x0:x1])
+        meta = {'src': [int(a.shape[1]), int(a.shape[0])], 'off': [int(x0), int(y0)], 'crop': [int(x1 - x0), int(y1 - y0)]}
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    os.makedirs(os.path.dirname(os.path.join(ROOT, out)), exist_ok=True)
+    im.save(os.path.join(ROOT, out), 'WEBP', quality=86, method=6)
+    meta.update({'file': out, 'w': im.width, 'h': im.height, 'scale': scale})
+    print(out, im.size)
+    return meta
+
+
+def main():
+    meta = bodies()
+    meta['debris'] = fx_debris()
+    L03 = os.path.join(K1, 'CLAWBYTE_Lions_Lair_03_Route_and_Continuous_Ambush/lion-lair-route-ambush')
+    meta['plate'] = plate(os.path.join(LAY, '01_Registered_Clear_Socket.png'), 'assets/backgrounds/lair_a4.webp', 1.0, rgb=True)
+    meta['lip'] = plate(os.path.join(LAY, '02_Recess_Near_Rock_And_Root_Lip.png'), 'assets/backgrounds/lair_lip.webp', 0.5)
+    meta['curtain'] = plate(os.path.join(LAY, '03_Oblique_Climbing_Vine_Curtain.png'), 'assets/backgrounds/lair_curtain.webp', 0.5)
+    meta['hedge'] = plate(os.path.join(L03, 'Hedge_Continuous_Base.png'), 'assets/characters/cover/hedge.webp', 0.5)
+    meta['frond'] = plate(os.path.join(L03, 'Vine_Fronds_Attack_Tell.png'), 'assets/characters/cover/frond.webp', 0.5)
+    with open(JS, 'w') as f:
+        f.write('// GENERATED by tools/k1lair-cut.py from the owner\'s GPT handoff (2026-12-04) - do not edit by hand.\n')
+        f.write('// LAIR_ART: NULLFANG\'s wake and drop strips (cw x ch cells, the root `padb` over the cell floor; per cell in\n')
+        f.write('// strip px from the root: `foot` the lowest paw, `fore`/`hind` the front and rear paw, `nose`, `top`; art faces\n')
+        f.write('// LEFT), the contact debris strip, and the lair\'s plates (source size, crop offset, shipped size).\n')
+        f.write('const LAIR_ART = ' + json.dumps(meta, separators=(',', ':'), default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + ';\n')
+    print('wrote', JS)
+
+
+if __name__ == '__main__':
+    main()

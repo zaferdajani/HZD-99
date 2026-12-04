@@ -51,9 +51,10 @@ const check = (name, ok, detail) => {
     };
     window.__clear = () => { if (G.dialog || G.state === 'DIALOG') { G.dialog = null; G.state = 'PLAY'; } G.toasts = []; G.card = null; G.zoneToast = null; };
     __fresh({});
-    for (const k of ['ringConduit', 'ringConduitVines']) mediaFetch(k, true);
+    // (in the lion's lair the vines are the lair's oblique curtain, js/lair.js k2VinesKey — owner, 2026-12-04)
+    for (const k of ['ringConduit', 'ringConduitVines', 'lairCurtain', 'lairPlate']) mediaFetch(k, true);
     const t0 = performance.now();
-    while (performance.now() - t0 < 15000 && !(MEDIA_IMG.ringConduit && MEDIA_IMG.ringConduit.naturalWidth && MEDIA_IMG.ringConduitVines && MEDIA_IMG.ringConduitVines.naturalWidth))
+    while (performance.now() - t0 < 15000 && !['ringConduit', 'ringConduitVines', 'lairCurtain', 'lairPlate'].every(k => MEDIA_IMG[k] && MEDIA_IMG[k].naturalWidth))
       await new Promise(r => setTimeout(r, 100));
   });
 
@@ -63,7 +64,10 @@ const check = (name, ok, detail) => {
     const d = gateDoors()[0];
     if (!d) return { none: true };
     const gx = gateWorldX(d);
-    player.x = gx - player.w / 2; player.y = 13 * TILE; player.vx = 0;
+    // (on her feet at it: the lair's door is taken only from the floor — js/lair.js, the owner's art
+    // handover of 2026-12-04: "the gate's world trigger reachable only at floor height")
+    player.x = gx - player.w / 2; player.vx = 0;
+    { const gc = groundColumnAt(gx); player.y = Math.min.apply(null, gc) - player.h; player.on = true; }
     updateCam(player.x, player.y, G.roomDef.w * TILE, G.roomDef.h * TILE, 1);
     G.enemies = []; G.parts = []; G.projs = [];
     // the vines are drawn: the same frame with the vine drawing switched off is a different frame

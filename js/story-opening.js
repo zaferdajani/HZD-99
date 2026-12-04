@@ -216,103 +216,42 @@ function breakCheck() {
   if (spot.meet && !G.save.flags.nfMeet) return;
   if (player.dead || G.cut || G.dialog || G.gateWalk || G.bossEntry || G.wake || G.meet || G.trans) return;
   const W = G.roomDef.w * TILE, pcx = player.x + player.w / 2;
-  // At the camp: the east end, where the lair's door is — but with room left to
-  // SEE it. He stops a quarter of a screen short of her, so the trigger has to
-  // fire while there is still that much floor between her and the wall; at six
-  // tiles out he stops behind the camera's clamp and the scene plays offscreen.
+  // at the camp's east end, toward the lair; on the road, at the hub's west end under the climb
   if (!spot.at(pcx, W)) return;
-  // He comes from the east, toward the lair — but INSIDE the room, and just
-  // off the edge of her screen rather than at a far wall he would take longer
-  // than the beat to cross. Spawned past the wall he simply leans on it:
-  // moveEnt resolves against the room's own boundary and the whole scene plays
-  // as a shape stuck in the right edge of the frame. The first meeting learned
-  // this too and spawns in-bounds.
-  const b = new Boss('glitch', Math.min(W - 3 * TILE, pcx + 14 * TILE), (G.roomDef.h - 6) * TILE);
-  b.meet = true;                 // drives Boss.update off entirely — this is staged, not a fight
-  b.st = 'stalk'; b.face = -1; b.vx = 0; b.vy = 0; b.t = 9;
-  G.boss = b;
-  G.break = { t: 0, ph: 'come' };
+  // HEARD, NOT SEEN (owner, 2026-12-04: "Keep A2 as the one pre-fight appearance"; the handover: "Preserve
+  // the exposition, CHIME gate, flags ... without showing the lion again before A4. Tell the clue with
+  // environment or agent dialogue"). The beat used to bring him along the road and stand him there; now
+  // the lair answers from beyond the camp — his roar, breaking off — and the bell writes the order back.
+  // No body, no camera, nothing staged in her road; the score plays on under it (the ledger).
+  G.break = { t: 0, ph: 'heard', roared: false, said: false };
   G.save.flags.nfBreak = 1;      // set as it BEGINS, like the first meeting: a reload mid-beat keeps the sentence
   persist();
-  if (typeof stopMusic === 'function') stopMusic();
 }
-// He WALKS THE SURFACE, he does not solve it. A3 is an outdoor heightfield of
-// mounds (NO RIGHT ANGLES), and a 84x56 collider pushed west by moveEnt stops
-// dead against the first rise between them: measured, he covered 118 px of the
-// 186 he needed and then stood there waiting out the timeout, half outside the
-// frame. A staged body is allowed to be placed rather than simulated, so this
-// snaps him to the ground column under his own centre — the same call the
-// player's own resolver uses — and the mounds read as walked over.
-function breakGround(b) {
-  if (typeof groundColumnAt !== 'function') return;
-  const col = groundColumnAt(b.cx());
-  if (!col || !col.length) return;
-  const top = Math.min.apply(null, col);
-  if (isFinite(top)) { b.y = top - b.h; b.vy = 0; }
-}
+// THE BEAT, HEARD: his roar from the lair (a recorded take, low — far off), the sentence, then the bell.
+// It holds nothing of hers; she may walk on through it.
 function breakStep(dt) {
-  const S = G.break, b = G.boss;
-  if (!S || !b || !b.meet) { G.break = null; return; }
-  // HE WALKS, HE DOES NOT SLIDE. `meet` switches Boss.update off, and with it
-  // the bookkeeping that turns ground covered into stride — so the stalk strip
-  // sat on one frame while he crossed the room at 210 px/s. The first meeting
-  // (meetStep) brackets its step with the same two calls; this one now does.
-  beastMotionBegin(b);
-  breakPhase(S, b, dt);
-  beastMotionEnd(b, dt);
-}
-function breakPhase(S, b, dt) {
+  const S = G.break;
+  if (!S) return;
   S.t += dt;
-  const pcx = player.x + player.w / 2;
-  const W = G.roomDef.w * TILE;
-  if (S.ph === 'come') {
-    b.st = 'stalk';
-    b.face = -1; b.vx = -210; b.x += b.vx * dt; breakGround(b);
-    // He stops well outside his own reach — he is not hunting her this time —
-    // and never against the east wall, where the camera's clamp would cut him
-    // in half if she walked all the way up to the lair's door first.
-    const stopAt = Math.min(pcx + 250, W - 5 * TILE);
-    if (b.cx() <= stopAt || S.t > 4) {
-      b.vx = 0; S.ph = 'still'; S.t = 0;
-      b.st = 'idle';                        // standing is standing, not a frozen step
-      b.purified = true;                    // the authored veins run clean
-      // ...standing, solid, in full colour (owner, 2026-11-20: "the second appearance after
-      // acquiring the sword is the issue, its oversized and colors are pale"). `purified`
-      // alone reads as a guardian RISING out of its defeat: drawn at 15% and folded in a
-      // crouch for its first 0.7 s, and pureT never advances here (meet stops the update),
-      // so he stood the whole beat as a pale ghost. He is not rising; he is standing.
-      b.pureT = 9;
-      if (typeof G.toast === 'function') G.toast(t((BREAK_SPOTS[G.roomId] || BREAK_SPOTS.A3).line));
+  if (S.ph === 'heard') {
+    if (!S.roared && S.t > 0.15) {
+      S.roared = true;
+      // far off: one of his recorded roars, quiet (no take of its own was asked for)
+      if (typeof playBuf === 'function') playBuf(['nf_lroar1', 'nf_lroar2', 'nf_lroar3'][Math.floor(Math.random() * 3)], 0.32, 0.92);
+      if (typeof padRumble === 'function') padRumble(0.25, 0.15, 260);
     }
-  } else if (S.ph === 'still') {
-    // he stands and lets go. Nothing attacks, nothing is taken from her.
-    b.face = pcx < b.cx() ? -1 : 1; b.vx = 0; breakGround(b);
-    // ...and he stands there at least until his sentence has been typed out
-    // (js/overlay.js scene captions; it stays on screen until it is read)
-    if (S.t > 2.6 && (typeof sceneCaptionShown !== 'function' || sceneCaptionShown())) {
+    if (!S.said && S.t > 0.7) {
+      S.said = true;
+      if (typeof G.toast === 'function') G.toast(t(G.roomId === 'A2' ? 'nf_break_heard_road' : 'nf_break_heard'));
+    }
+    if (S.said && S.t > 2.6 && (typeof sceneCaptionShown !== 'function' || sceneCaptionShown())) {
       S.ph = 'bell'; S.t = 0;
-      b.purified = false;                   // and the bell writes the order back
       if (typeof sfx === 'function') sfx('tellbig');
-      G.flash = Math.max(G.flash || 0, 0.35);
-      cam.shake = Math.max(cam.shake, 7);
-      if (typeof padRumble === 'function') padRumble(0.7, 0.5, 320);
-      if (typeof G.toast === 'function') G.toast(t('nf_break2'));
+      cam.shake = Math.max(cam.shake, 3);
+      if (typeof padRumble === 'function') padRumble(0.5, 0.4, 320);
+      if (typeof G.toast === 'function') G.toast(t('nf_break_bell'));
     }
   } else if (S.ph === 'bell') {
-    b.face = 1; b.vx = 0; breakGround(b);
-    if (S.t > 0.85) {
-      b.st = 'pounce'; b.face = 1; b.vx = 900; b.vy = -700; S.ph = 'leave'; S.t = 0;
-      if (typeof sfx === 'function') sfx('dash');
-      cam.shake = Math.max(cam.shake, 6);
-    }
-  } else if (S.ph === 'leave') {
-    // he goes back into the enclosure. No walls on the way out — he is
-    // leaving the room, not bouncing off it.
-    b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 900 * dt;
-    if (b.x > W + 60 || S.t > 1.8) {
-      G.boss = null; G.break = null;
-      if (typeof setMusic === 'function') setMusic(G.roomDef.zone);
-      persist();
-    }
-  }
+    if (S.t > 0.85) { G.break = null; persist(); }
+  } else G.break = null;
 }
