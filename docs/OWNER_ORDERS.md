@@ -521,3 +521,19 @@ starting from there. Fully loaded with whatever skills and items that can be fou
 previous section."* → `js/landing.js` (one switch, `LP_ON`): the title's "Landing points · TEST" opens every pod,
 by kingdom; choosing one starts a run in its own save slot at that pod, its loadout paid by the game's own grant
 points in story order. `tests/landing-points.cjs` holds it. To remove it: the steps in the file's header.
+
+## 2026-12-04 — GPT directly; stop looking for credits
+
+*"New rule, we are using GPT now directly, since it already is the model that was generating through Higgs field.
+So stop looking for credits."* → art is briefed as GPT blocks (docs/logbook/web/*.md → tools/chatgpt-web.cjs →
+docs/logbook/chatgpt/CLAWBYTE_CHATGPT.md); no Higgsfield generation from here.
+
+## 2026-12-04 — the Forge Hymn's circle, and the VFX rule
+
+GPT's review, pasted by the owner: *"Fix Furnace Choir's Forge Hymn first ... the this.hymn block draws two stroked
+arcs. Replace that art, not the attack logic ... Project-wide VFX rule: No bare arc()/stroke() circles, smooth expanding
+ovals, outline glows, or scaled single stills as final combat effects ... If the asset is missing or unreadable, mark
+that move blocked rather than calling it done ... Keep the fix out of production until that evidence is reviewed."*
+→ docs/VFX_BLOCKED.md, docs/logbook/web/forge_hymn.md, tests/vfx-primitives.cjs; ledger art row 13x.
+*"You already have a bright chest. Make it brighter when the firing is happening. Shinier, glowing. Just before it
+shoots the fire."* → js/furnace.js fcCore (his own hottest pixels, added as light, peaking at the release).
