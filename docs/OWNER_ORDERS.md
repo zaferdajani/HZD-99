@@ -512,3 +512,12 @@ entrance is its own platform, its own waiting loop, one line (5 tongues), and th
 *"add in the main menu something that we can remove later on ... saving points ... landing points that I can
 choose from. When I click it, I load the game starting from there. Fully loaded with whatever skills and items
 that can be found previously"* → a test-only title-menu list of every save place, behind one flag.
+## 2026-12-04 — landing points, for testing (removable)
+
+*"For testing mode, there should be a way, or you should add in the main menu something that we can remove later
+on, which is saving points. Basically allows me to start wherever there is a pod or a place that saves the game
+alongside the game ... So you keep it as landing points that I can choose from. When I click it, I load the game
+starting from there. Fully loaded with whatever skills and items that can be found previously during all the
+previous section."* → `js/landing.js` (one switch, `LP_ON`): the title's "Landing points · TEST" opens every pod,
+by kingdom; choosing one starts a run in its own save slot at that pod, its loadout paid by the game's own grant
+points in story order. `tests/landing-points.cjs` holds it. To remove it: the steps in the file's header.

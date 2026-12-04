@@ -434,6 +434,8 @@ const SUITE = [
   ['platform',  'RULE ONE: web, phone, app and desktop shell are the same game'],
   ['packs',     'a campaign pack is a folder of JSON: loads by query, saves apart, base game untouched'],
   ['warp',      "?room= drops the owner into any room: locked, loud when refused, and never his save"],
+  // the owner's test tool of 2026-12-04 (js/landing.js, LP_ON): start at any pod, loaded as the road leaves her
+  ['landing-points', 'every pod a landing point: the beat it belongs to re-derived through the gates, the loadout paid by the game\'s own grant points in story order, she stands on its ground, fights before won and none after, his save untouched, keys/pad/finger/✕', { timeout: 600000 }],
   ['denlight',  'every interior at full glow, the way a strong phone shows it: lit, not a disc'],
   ['bake3d',    'any authored GLB bakes to a turnaround the atlas can wear: grounded, rotating, silhouettes apart'],
   ['forge',     'the Forge: gated to the owner, every op changes the live world, main rooms edit like DLCs'],
