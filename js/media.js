@@ -516,7 +516,6 @@ const MEDIA_SRC = {
     // the Cradle (dark, its gauge green, its cables let go), the hanging bulb whole to broken, the hall's
     // planes and roof edging, its props, the door on the road she comes out of, the five effects
     wrSeat: 'assets/characters/hero/wake_seat.webp',
-    wrRise: 'assets/characters/hero/wake_rise.webp',
     wrUnplug: 'assets/characters/hero/wake_unplug.webp',
     wrSteps: 'assets/characters/hero/wake_steps.webp',
     wrHatchHer: 'assets/characters/hero/wake_hatch.webp',
@@ -533,7 +532,6 @@ const MEDIA_SRC = {
     wrMid: 'assets/backgrounds/wake/mid.webp',
     wrRoof: 'assets/backgrounds/wake/roof.webp',
     wrFxSurge: 'assets/fx/wake/surge.webp',
-    wrFxUnplug: 'assets/fx/wake/unplug.webp',
     wrFxBurst: 'assets/fx/wake/burst.webp',
     wrFxGauge: 'assets/fx/wake/gauge.webp',
     sewerSmithTalk: 'assets/characters/sewer/smith_talk.webp',
@@ -989,7 +987,7 @@ const MEDIA_SRC = {
     // the wake room (js/wakeroom.js): CC0 recordings cut by tools/wake-audio.py — the bulb, the arc, the
     // Cradle starting up, and her small trills and mew
     wk_bulb: 'assets/sfx/wake/wk_bulb.ogg', wk_arc: 'assets/sfx/wake/wk_arc.ogg', wk_power: 'assets/sfx/wake/wk_power.ogg',
-    wk_trill: 'assets/sfx/wake/wk_trill.ogg', wk_eyes: 'assets/sfx/wake/wk_eyes.ogg', wk_mew: 'assets/sfx/wake/wk_mew.ogg',
+    wk_trill: 'assets/sfx/wake/wk_trill.ogg', wk_eyes: 'assets/sfx/wake/wk_eyes.ogg', wk_mew: 'assets/sfx/wake/wk_mew.ogg', wk_unplug: 'assets/sfx/wake/wk_unplug.ogg', wk_cables: 'assets/sfx/wake/wk_cables.ogg',
     nf_lroar1: 'assets/sfx/nullfang/lion/roar1.ogg',
     nf_lroar2: 'assets/sfx/nullfang/lion/roar2.ogg',
     nf_lroar3: 'assets/sfx/nullfang/lion/roar3.ogg',

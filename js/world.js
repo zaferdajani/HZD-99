@@ -468,11 +468,11 @@ const ROOMS = {
   W1: { zone: 'A', w: 30, h: 17, exits: { R: 'W2' },
     ents: [],                                 // nothing. That is the point.
     build(g) {
-      frame(g); seamR(g); seamL(g);
+      frame(g); seamR(g);
       // THE SLEEP STORAGE (owner, 2026-12-03; js/wakeroom.js): one room, close up like Ratchet's den,
-      // the Cradle in the middle of it. She leaves by EITHER edge ("walking off the left or right edge of
-      // the screen takes her out of the room") and comes out of a door in the background of the road —
-      // the left seam is open for that, and wrExitCheck (game.js checkTransitions) takes both crossings.
+      // the Cradle in the middle of it. She leaves by the RIGHT edge, the way the arrow points (owner,
+      // 2026-12-04: "there should be one direction"), and comes out of a door in the background of the road;
+      // the left is the room's wall. wrExitCheck (game.js checkTransitions) takes the crossing.
       // (2026-12-03: the paragraph below was the room before the wake was played)
       // THE ONLY ROOM THAT STAYS SMALL, AND THE ONLY ONE WITH NO TERRAIN IN IT.
       // She is still in the cradle and the world has not opened yet, so this is

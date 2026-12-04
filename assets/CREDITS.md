@@ -477,6 +477,8 @@ hall's short echo (`tools/wake-audio.py`).
 | `sfx/wake/wk_trill.ogg` | her small wondering trill, looking round | **"Cat trills shortly (calm/quiet)" by CatPhony** — https://freesound.org/s/850104/ |
 | `sfx/wake/wk_eyes.ogg` | her trill as her eyes come on | **"Cat trill 4" by MBPL** — https://freesound.org/s/668825/ |
 | `sfx/wake/wk_mew.ogg` | her startled mew at the plug's spark | **"Kitten mewing / young baby cat meowing" by XxTamisxx** — https://freesound.org/s/735643/ |
+| `sfx/wake/wk_unplug.ogg` | the cable pulled out of the back of her head, in the Cradle (2026-12-04) | **"Pulling the JACK Cable Plug" by qubodup** — https://freesound.org/s/163304/ |
+| `sfx/wake/wk_cables.ogg` | the cables coming free of her and dropping against the Cradle (2026-12-04) | **"cable noise unplug plug back in.wav" by lyd4tuna** — https://freesound.org/s/453262/ |
 
 The pictures of the wake (her five moves `characters/hero/wake_{seat,rise,unplug,steps,hatch}.webp`, the Cradle in four
 states `characters/wake/cradle_*.webp`, the hall's planes `backgrounds/wake/`, its ground, wall and edging

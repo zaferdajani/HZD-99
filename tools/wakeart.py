@@ -112,7 +112,8 @@ def hero():
         'cradle_rise': STAND / h('cradle_rise', 7),
     }
     for n in K: print('  scale', n, round(K[n], 4))
-    names = {'wake': 'wake_seat', 'cradle_rise': 'wake_rise', 'unplug': 'wake_unplug', 'first_steps': 'wake_steps', 'hatch_out': 'wake_hatch'}
+    # (wake_rise retired 2026-12-04: she unplugs seated and gets down on the unplug sheet itself)
+    names = {'wake': 'wake_seat', 'unplug': 'wake_unplug', 'first_steps': 'wake_steps', 'hatch_out': 'wake_hatch'}
     out = {n: strip(S[n], K[n], names[n]) for n in names}
     return out
 
@@ -277,7 +278,7 @@ def room():
            ['chair2', None, None, None, None, None], 520)   # (only its second chair: another empty one in the rows behind hers)
     print('the effects')
     fxstrip(os.path.join(W, 'fx_surge_0.webp'), P('assets/fx/wake/surge.webp'), 256, 1.0)
-    fxstrip(os.path.join(W, 'fx_unplug_0.webp'), P('assets/fx/wake/unplug.webp'), 256, 1.0)
+    # (fx_unplug retired 2026-12-04: a wall-socket plug, the wrong object, too small to read)
 
 if __name__ == '__main__':
     a = sys.argv[1:]

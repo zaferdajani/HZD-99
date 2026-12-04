@@ -19,15 +19,17 @@
 //   black   nothing but the dark
 //   black   the bulb over the Cradle flickers on in the dark, burns, cracks (wake.prop.bulb)
 //   bulb    it breaks (wk_bulb; its own shattering cells and wake.fx.bulb_burst)
-//   surge   the surge runs down the wire into the Cradle's pod (wk_arc; wake.fx.surge)
+//   surge   the surge runs the wire from the bulb into the Cradle's pod, flashes there, and runs on into her
+//           (wk_arc twice; wake.fx.surge drawn as light, wake.fx.bulb_burst where it lands; 1.6 s, owner
+//           2026-12-04: "the light surge electricity was not clear enough")
 //   power   the Cradle starts up (wk_power): its gauge fills red, amber, green (wake gauge light, then cradle_full)
 //   eyes    her eyes come on (wake_seat 1-3; wk_eyes) and the black fades into the room's light with them
 //   look    she looks round (wake_seat 4-7; wk_trill)
-//   stand?  the key (her own: promptGlyph) and one word — she sits forward and gets down onto her feet
-//           (wake_rise 0-3 in the seat, wake_unplug 4-7 off it)
-//   unplug? the key again and one word — her hand to her shoulder (wake_rise 5-6), the plug pops with a
-//           spark at her back (wake.fx.unplug; wk_mew), the Cradle lets its cables hang (cradle_released)
-// After: MOVE; her first steps are the unsteady ones (wake_steps); off either edge (out) the room goes
+//   unplug? the key (her own: promptGlyph) and one word, asked IN THE CHAIR (owner, 2026-12-04: "unplug while I'm
+//           on the chair ... then just get down"): she sits up and reaches her paw up behind her head (wake_unplug
+//           0-3), the cable comes out — the Cradle's cables fall loose (cradle_released), a recorded jack pull and
+//           cable rattle (wk_unplug, wk_cables), her mew — and she gets down by herself (wake_unplug 4-7)
+// After: MOVE; her first steps are the unsteady ones (wake_steps); off the right edge (out) the room goes
 // dark, and on the road (W2) she comes out of the door in the background on all fours and stands up in
 // the light (emerge: wake_hatch, the hatch plate) — then the game's first lesson on the road goes on.
 //
@@ -49,10 +51,14 @@ const WR = {
   gauge: { cellLamp: [143, 11, 270], plateLamp: [138, 92, 236] },
   stand: 600,             // where she stands once she is down: in front of the leg rest
   // the beat clock (seconds into the scene)
-  at: { flicker: 0.55, lit: 0.85, crack: 1.15, bulb: 1.3, surge: 1.75, power: 2.4, full: 4.0, eyes: 4.4, light: 4.6, look: 5.7, ask: 7.5 },
+  at: { flicker: 0.55, lit: 0.85, crack: 1.15, bulb: 1.3, surge: 1.75, power: 3.35, full: 4.7, eyes: 5.0, light: 5.2, look: 6.0, ask: 7.4 },
+  // THE SURGE IS SEEN (owner, 2026-12-04: "the light surge electricity was not clear enough"): it runs the wire from the
+  // bulb to the pod, flashes there, then runs on into her, 1.6 s in all, drawn as light (its strip is painted on black)
+  surgeLeg: 0.6,           // of the surge's time, the share each leg takes (they overlap by 0.2)
   lit: 1.0,               // how long the black takes to lift, from at.light
   dimSeen: 0.32,          // how much of the Cradle (and her in it) the dark lets through as its gauge fills
-  rise: 1.5, pull: 1.15,  // the two answers' lengths
+  rise: 1.3, pull: 1.25,  // getting down; the pull (seated: the paw up behind her head, the plug out at `pop`)
+  pop: 0.8,
   zoomIn: 1.12,           // the push in on her eyes, over the exploration camera
   room: 1.3,              // THE ROOM ITSELF IS CLOSE (owner: "single room, zoomed in, just like Ratchet's own room"):
                           // the whole of W1 is framed this much nearer than the road; the change back happens in the dark
@@ -64,7 +70,7 @@ const WR = {
   door: { x: 70, h: 150, mouth: 0.5, sill: 0.86, dim: 0.82, room: 'W2', open: [0.2, 1.0] },
   emerge: 2.6, crawl: [1.0, 2.1],
 };
-const WR_KEYS = { seat: 'wrSeat', rise: 'wrRise', unplug: 'wrUnplug', steps: 'wrSteps', hatch: 'wrHatchHer' };
+const WR_KEYS = { seat: 'wrSeat', unplug: 'wrUnplug', steps: 'wrSteps', hatch: 'wrHatchHer' };
 function wrOn() { return !(typeof isHero === 'function' && isHero()) && !(typeof window !== 'undefined' && window.EDITOR); }
 function wrHere() { return wrOn() && typeof G !== 'undefined' && G.roomId === WR_ROOM; }
 function wrImg(k) {
@@ -101,8 +107,10 @@ function wrBulbCell(t) {
 function wrSay(key, vol, rate) { if (typeof playBuf === 'function') playBuf(key, vol, rate); }
 function wrCross(t0, t1, at) { return t0 < at && t1 >= at; }
 // the two questions the scene asks
-function wrAsk() { return !!(G.wake && G.wake.wr && (G.wake.ph === 'stand?' || G.wake.ph === 'unplug?')); }
-function wrAskWord() { return G.wake && G.wake.ph === 'unplug?' ? 'wr_unplug' : 'wr_stand'; }
+// UNPLUGGED WHERE SHE SITS (owner, 2026-12-04: "unplug while I'm on the chair ... then just get down and continue"):
+// ONE question, asked in the Cradle; she gets down by herself once the cable is out
+function wrAsk() { return !!(G.wake && G.wake.wr && G.wake.ph === 'unplug?'); }
+function wrAskWord() { return 'wr_unplug'; }
 // how dark the room is still (1 black, 0 its own light)
 function wrDark() {
   const W = G.wake;
@@ -118,11 +126,11 @@ function wrDark() {
 function wrStart() {
   G.wake = { wr: 1, ph: 'black', t: 0, pt: 0, zoom: 1 };
   wrPlace();
-  for (const k of ['wrSeat', 'wrRise', 'wrUnplug', 'wrSteps', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrBulb',
-    'wrFxBurst', 'wrFxGauge', 'wrFxSurge', 'wrFxUnplug', 'wrFar', 'wrMid'])
+  for (const k of ['wrSeat', 'wrUnplug', 'wrSteps', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrBulb',
+    'wrFxBurst', 'wrFxGauge', 'wrFxSurge', 'wrFar', 'wrMid'])
     if (typeof mediaFetch === 'function') mediaFetch(k, 1);
   if (typeof glyphImg === 'function' && typeof promptGlyph === 'function') glyphImg(promptGlyph('INT'));   // the question's picture, ahead of it
-  if (typeof mediaAudio === 'function') for (const a of ['wk_bulb', 'wk_arc', 'wk_power', 'wk_eyes', 'wk_trill', 'wk_mew', 'jm_short0']) mediaAudio(a);
+  if (typeof mediaAudio === 'function') for (const a of ['wk_bulb', 'wk_arc', 'wk_power', 'wk_eyes', 'wk_trill', 'wk_mew', 'wk_unplug', 'wk_cables']) mediaAudio(a);
   G.wrStand = 0; G.wrSteps = null; G.wrCr = 'dark';
 }
 // she is where the Cradle holds her: under the seat, on the floor, facing the way she will look
@@ -142,39 +150,40 @@ function wrUpdate(dt) {
   if (G.roomId !== WR_ROOM || !player) { wrEnd(false); return true; }
   const t0 = W.t; W.t += dt; W.pt += dt;
   const A = WR.at, x = (a) => wrCross(t0, W.t, a);
-  if (W.ph !== 'rise') wrPlace();
+  if (W.ph !== 'down') wrPlace();
   if (x(A.bulb)) { W.ph = 'bulb'; W.pt = 0; wrSay('wk_bulb', 0.9); cam.shake = Math.max(cam.shake, 1.5); }
-  if (x(A.surge)) { W.ph = 'surge'; W.pt = 0; wrSay('wk_arc', 0.75); if (typeof padRumble === 'function') padRumble(0.35, 0.5, 380); }
+  if (x(A.surge)) { W.ph = 'surge'; W.pt = 0; wrSay('wk_arc', 0.8); cam.shake = Math.max(cam.shake, 1.2); if (typeof padRumble === 'function') padRumble(0.35, 0.5, 380); }
+  // ...and the second leg, into the chair: its own crackle and a jolt as it reaches the pod
+  if (x(A.surge + (A.power - A.surge) * (1 - WR.surgeLeg) + 0.1)) { wrSay('wk_arc', 0.9, 0.92); cam.shake = Math.max(cam.shake, 2.2); if (typeof padRumble === 'function') padRumble(0.5, 0.6, 220); }
   if (x(A.power)) { W.ph = 'power'; W.pt = 0; wrSay('wk_power', 0.8); }
   if (x(A.full)) { G.wrCr = 'full'; if (typeof padRumble === 'function') padRumble(0.25, 0.4, 200); }
   if (x(A.eyes)) { W.ph = 'eyes'; W.pt = 0; }
   if (x(A.eyes + 0.3)) wrSay('wk_eyes', 0.55);
   if (x(A.look)) { W.ph = 'look'; W.pt = 0; }
   if (x(A.look + 0.6)) wrSay('wk_trill', 0.5);
-  if (x(A.ask) && W.ph === 'look') { W.ph = 'stand?'; W.pt = 0; }
+  if (x(A.ask) && W.ph === 'look') { W.ph = 'unplug?'; W.pt = 0; }
   const press = typeof inP === 'function' && inP('INT');
-  // STAND: the key, from the moment she is looking round
-  if ((W.ph === 'look' || W.ph === 'stand?') && press) { W.ph = 'rise'; W.pt = 0; }
-  else if (W.ph === 'rise') {
-    const k = Math.min(1, W.pt / WR.rise), s = wrCr(WR.cr.seat);
-    const off = Math.max(0, (W.pt - WR.rise * 0.4) / (WR.rise * 0.6));      // she is getting down from 40% on
-    player.x = s.x + (WR.stand - s.x) * Math.min(1, off) - player.w / 2; player.vx = 0;
-    if (off >= 0.6 && !W.landed) { W.landed = 1; wrSay('hzd_land', 0.3); }
-    if (k >= 1) { W.ph = 'unplug?'; W.pt = 0; player.x = WR.stand - player.w / 2; }
-  } else if (W.ph === 'unplug?' && press) { W.ph = 'pull'; W.pt = 0; }
+  // UNPLUG: the key, from the moment she is looking round; she pulls the cable out where she sits
+  if ((W.ph === 'look' || W.ph === 'unplug?') && press) { W.ph = 'pull'; W.pt = 0; }
   else if (W.ph === 'pull') {
-    player.x = WR.stand - player.w / 2; player.vx = 0;
-    if (W.pt >= 0.45 && !W.popped) {
-      W.popped = 1; G.wrCr = 'released'; G.save.flags.wrUnplug = 1;
-      wrSay('jm_short0', 0.8, 1.15); wrSay('wk_mew', 0.55);
+    if (W.pt >= WR.pop && !W.popped) {
+      W.popped = 1; G.wrCr = 'released'; G.save.flags.wrUnplug = 1;          // (the Cradle's cables hang loose: its own picture)
+      wrSay('wk_unplug', 0.95); wrSay('wk_cables', 0.7);
       cam.shake = Math.max(cam.shake, 3);
       if (typeof padRumble === 'function') padRumble(0.7, 0.5, 160);
     }
-    if (W.pt >= WR.pull) { wrEnd(true); return true; }
+    if (W.popped && W.pt >= WR.pop + 0.25 && !W.mewed) { W.mewed = 1; wrSay('wk_mew', 0.5); }
+    if (W.pt >= WR.pull) { W.ph = 'down'; W.pt = 0; }
+  } else if (W.ph === 'down') {
+    // she gets down by herself: off the seat, onto the floor in front of the leg rest
+    const k = Math.min(1, W.pt / WR.rise), s = wrCr(WR.cr.seat);
+    player.x = s.x + (WR.stand - s.x) * k - player.w / 2; player.vx = 0;
+    if (k >= 0.7 && !W.landed) { W.landed = 1; wrSay('hzd_land', 0.3); }
+    if (k >= 1) { wrEnd(true); return true; }
   }
-  if (W.ph === 'unplug?') { player.x = WR.stand - player.w / 2; player.vx = 0; }
+
   // the push in on her eyes, eased out again as she gets down
-  const zin = W.t < A.eyes ? 0 : W.ph === 'rise' ? Math.max(0, 1 - W.pt / WR.rise) : (W.ph === 'unplug?' || W.ph === 'pull') ? 0 : 1;
+  const zin = W.t < A.eyes ? 0 : W.ph === 'down' ? Math.max(0, 1 - W.pt / WR.rise) : 1;
   W.zoom += ((1 + (WR.zoomIn - 1) * zin) - W.zoom) * Math.min(1, dt * 2.5);
   // the phone's own button for it, rung, while it is asked
   if (typeof TOUCH !== 'undefined' && TOUCH) { TOUCH.hi = wrAsk() && TOUCH.enabled ? 'VINT' : null; TOUCH.hiDir = null; }
@@ -195,7 +204,9 @@ function wrEnd(stand) {
 // of the door in the background. True when it took the crossing.
 function wrExitCheck() {
   if (!wrHere() || G.wake || !player || player.dead || G.gateWalk) return false;
-  const W = G.roomDef.w * TILE, side = player.x <= 2 ? -1 : player.x + player.w >= W - 2 ? 1 : 0;
+  // ONE WAY OUT, the way the arrow points (owner, 2026-12-04: "there should be one direction ... the arrow is directing
+  // to the right while your video is going to the left"): the right edge; the left is the room's wall
+  const W = G.roomDef.w * TILE, side = player.x + player.w >= W - 2 ? 1 : 0;
   if (!side) return false;
   G.wake = { wr: 1, ph: 'out', t: 0, pt: 0, zoom: 1, side };
   return true;
@@ -233,10 +244,17 @@ function wrStepOut(W, dt) {
   updateCam = function () {
     const W = typeof G !== 'undefined' && G.wake && G.wake.wr ? G.wake : null;
     const k = (wrHere() ? WR.room : 1) * (W && W.zoom > 1.001 ? W.zoom : 1);
-    if (!(k > 1.001)) return uc.apply(this, arguments);
+    const args = Array.prototype.slice.call(arguments);
+    // THE BULB AND THE WIRE IN THE FRAME (owner, 2026-12-04: "the light surge electricity was not clear enough"):
+    // until her eyes open the frame looks up between her and the bulb the surge comes from, then settles on her
+    if (W && wrHere() && typeof wrBulbBox === 'function' && args.length > 1 && player) {
+      const A = WR.at, b = W.t < A.eyes ? 0.5 : Math.max(0, 0.5 * (1 - (W.t - A.eyes) / 1.2));
+      if (b > 0) { const L = wrBulbBox(); args[1] = args[1] * (1 - b) + (L.y + L.h * 0.5) * b; }
+    }
+    if (!(k > 1.001)) return uc.apply(this, args);
     const z0 = PRESENTATION.explorationZoom;
     PRESENTATION.explorationZoom = z0 * k;
-    try { return uc.apply(this, arguments); } finally { PRESENTATION.explorationZoom = z0; }
+    try { return uc.apply(this, args); } finally { PRESENTATION.explorationZoom = z0; }
   };
 })();
 
@@ -249,14 +267,11 @@ function wrSceneCell() {
   if (W.t < A.eyes) return { k: 'seat', i: 0, seat: 1 };
   if (W.ph === 'eyes') return { k: 'seat', i: Math.min(3, 1 + Math.floor((W.t - A.eyes) / 0.4)), seat: 1 };
   if (W.ph === 'look') return { k: 'seat', i: Math.min(7, 4 + Math.floor((W.t - A.look) / 0.45)), seat: 1 };
-  if (W.ph === 'stand?') return { k: 'seat', i: 4 + Math.floor(W.pt / 0.75) % 4, seat: 1 };
-  if (W.ph === 'rise') {
-    const k = W.pt / WR.rise;
-    if (k < 0.4) return { k: 'rise', i: Math.min(3, Math.floor(k / 0.4 * 4)), seat: 1 };
-    return { k: 'unplug', i: Math.min(7, 4 + Math.floor((k - 0.4) / 0.6 * 4)), seat: 0, off: Math.min(1, (k - 0.4) / 0.6) };
-  }
-  if (W.ph === 'unplug?') return { k: 'rise', i: 7, seat: 0, off: 1 };
-  if (W.ph === 'pull') return { k: 'rise', i: W.pt < 0.22 ? 5 : W.pt < 0.75 ? 6 : 7, seat: 0, off: 1 };
+  if (W.ph === 'unplug?') return { k: 'seat', i: 4 + Math.floor(W.pt / 0.75) % 4, seat: 1 };
+  // seated: up out of the recline, the paw up behind her head, the pull (hero.sheet.unplug cells 1-4)
+  if (W.ph === 'pull') return { k: 'unplug', i: W.pt < 0.2 ? 0 : W.pt < 0.45 ? 1 : W.pt < WR.pop ? 2 : 3, seat: 1 };
+  // getting down: its cells 5-8, carried from the seat to the floor
+  if (W.ph === 'down') { const k = Math.min(1, W.pt / WR.rise); return { k: 'unplug', i: 4 + Math.min(3, Math.floor(k * 4)), seat: 0, off: k }; }
   return null;
 }
 // where her cell's floor line is drawn, in the scene
@@ -296,7 +311,6 @@ function wrDrawHer(c2) {
     const at = wrSceneAt(sc);
     const ok = typeof drawStripCell === 'function' && drawStripCell(c2, WR_KEYS[sc.k], sc.i, 8, at.x, at.base, h, false);
     if (ok) G.heroDrawn = 'wake:' + sc.k + ':' + sc.i;
-    wrDrawPlug(c2, at, sc);
     return true;      // (never her standing body in the chair while a strip is in flight)
   }
   if (!player.on || player.dashT > 0 || player.swing || player.hurtPoseT > 0) { G.wrStand = 0; if (G.wrSteps) G.wrSteps.d = WR.steps; return false; }
@@ -313,7 +327,7 @@ function wrDrawHer(c2) {
   }
   // standing where she got down, in her own standing cell, until she moves
   if (G.wrStand && Math.abs(player.vx) <= 12) {
-    if (drawStripCell(c2, WR_KEYS.rise, 7, 8, cx, feet + HERO_FLOOR, h, (player.face || 1) < 0)) { G.heroDrawn = 'wake:stand'; return true; }
+    if (drawStripCell(c2, WR_KEYS.unplug, 7, 8, cx, feet + HERO_FLOOR, h, (player.face || 1) < 0)) { G.heroDrawn = 'wake:stand'; return true; }
   }
   G.wrStand = 0;
   return false;
@@ -353,11 +367,14 @@ function wrFx(c2, key, i, x, y, h, rot, flip) {
   return true;
 }
 // the surge strip laid along a line from (ax, ay) to (bx, by), cell i
-function wrSurge(c2, i, ax, ay, bx, by) {
+function wrSurge(c2, i, ax, ay, bx, by, a) {
   const im = wrImg('wrFxSurge'); if (!im) return;
   const len = Math.hypot(bx - ax, by - ay), cw = im.naturalWidth / 8, ch = im.naturalHeight;
+  // as LIGHT, twice over (its strip is painted on black): the room is dark, and a wire that is only drawn on it is not seen
   c2.save(); c2.translate((ax + bx) / 2, (ay + by) / 2); c2.rotate(Math.atan2(by - ay, bx - ax));
-  c2.drawImage(im, i * cw, 0, cw, ch, -len / 2, -len * ch / cw / 2, len, len * ch / cw);
+  c2.globalCompositeOperation = 'lighter'; c2.globalAlpha *= (a == null ? 1 : a);
+  const th = 1.5 * len * ch / cw;     // (half again as thick as the strip's own proportion: a wire seen across the room)
+  for (let n = 0; n < 2; n++) c2.drawImage(im, i * cw, 0, cw, ch, -len / 2, -th / 2, len, th);
   c2.restore();
 }
 // a generated effect painted on black, added to the frame as light ('lighter': its black adds nothing)
@@ -395,25 +412,17 @@ function wrDrawFxRoom(c2) {
       c2.restore();
     }
   }
-  if (W.t >= A.surge && W.t < A.power + 0.35) {
-    const k = (W.t - A.surge) / (A.power + 0.35 - A.surge), i = Math.min(7, Math.floor(k * 8));
+  if (W.t >= A.surge && W.t < A.power + 0.3) {
+    const T = A.power - A.surge, u = (W.t - A.surge) / T, leg = WR.surgeLeg;
     const pod = wrCr(WR.cr.pod), back = wrCr(WR.cr.back);
-    wrSurge(c2, i, L.bx, L.by + 20, pod.x, pod.y);
-    if (k > 0.4) wrSurge(c2, i, pod.x, pod.y, back.x, back.y);
+    const legs = [[0, L.bx, L.by + 20, pod.x, pod.y], [1 - leg, pod.x, pod.y, back.x, back.y]];
+    for (const [u0, ax, ay, bx, by] of legs) {
+      const k = (u - u0) / leg; if (k < 0 || k > 1.25) continue;
+      const i = Math.min(7, Math.floor(Math.min(1, k) * 8)), a = k > 1 ? Math.max(0, 1 - (k - 1) / 0.25) : 1;
+      wrSurge(c2, i, ax, ay, bx, by, a);
+      if (k >= 0.55 && k < 1.15) wrFxLight(c2, 'wrFxBurst', Math.min(7, Math.floor((k - 0.55) / 0.6 * 8)), bx, by, 70, 0.9);   // it lands
+    }
   }
-}
-// the plug at her back, and its spark when it pops (it follows her drawn body: in the seat, getting down)
-function wrDrawPlug(c2, at, sc) {
-  const W = G.wake; if (!W || !W.wr || W.t < WR.at.eyes) return;
-  let i = 0, a = 1;
-  if (W.ph === 'pull' && W.pt >= 0.45) {
-    i = Math.min(7, 1 + Math.floor((W.pt - 0.45) / ((WR.pull - 0.45) / 7)));
-    a = Math.max(0, 1 - Math.max(0, W.pt - WR.pull + 0.2) / 0.2);
-  }
-  const h = WR_DH(), bx = at.x - h * 0.16, by = at.base - h * (sc.seat ? 0.36 : 0.42);
-  c2.save(); c2.globalAlpha = a;
-  wrFx(c2, 'wrFxUnplug', i, bx, by, 22, sc.seat ? -0.25 : 0, false);
-  c2.restore();
 }
 
 // ---- the room ---------------------------------------------------------------------------------------

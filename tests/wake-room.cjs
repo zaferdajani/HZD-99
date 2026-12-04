@@ -57,7 +57,7 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   });
   await p.goto(process.env.GAME_URL || 'http://127.0.0.1:8220/index.html');
   await p.waitForFunction(() => typeof startGame === 'function' && typeof wrStart === 'function', null, { timeout: 30000, polling: 250 });
-  const ART = ['wrSeat', 'wrRise', 'wrUnplug', 'wrSteps', 'wrHatchHer', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrDoorOut', 'wrBulb', 'wrFxBurst', 'wrFxGauge', 'glyph_key_e', 'glyph_ps_1', 'glyph_xb_1', 'glyph_touch_tap'];
+  const ART = ['wrSeat', 'wrUnplug', 'wrSteps', 'wrHatchHer', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrDoorOut', 'wrBulb', 'wrFxBurst', 'wrFxGauge', 'glyph_key_e', 'glyph_ps_1', 'glyph_xb_1', 'glyph_touch_tap'];
   await p.evaluate((A) => { startGame(newSave(1)); for (const k of A) mediaFetch(k, 1); }, ART);
   await p.waitForFunction((A) => A.every(k => MEDIA_IMG[k] && MEDIA_IMG[k].naturalWidth), ART, { timeout: 30000, polling: 250 });
 
@@ -71,7 +71,7 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     step(8);
     const x0 = player.x, phs = [], crs = [];
     let moved = 0, jumped = false, panels = false, darkAtEyes = null, lightAfter = null;
-    for (let i = 0; i < 60 * 10 && G.wake && G.wake.ph !== 'stand?'; i++) {
+    for (let i = 0; i < 60 * 10 && G.wake && G.wake.ph !== 'unplug?'; i++) {
       step(1, () => { keys.ArrowRight = 1; if (i % 20 === 0) keysP.Space = 1; keys.Space = i % 20 < 4 ? 1 : 0; });
       if (!phs.includes(G.wake.ph)) phs.push(G.wake.ph);
       const cr = wrCradleState(); if (crs[crs.length - 1] !== cr) crs.push(cr);
@@ -89,49 +89,51 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     const s = wrCr(WR.cr.seat); out.seatOverFloor = Math.round(wrFloor(s.x) - s.y);
     return out;
   });
-  const asleep = await p.evaluate(() => { startGame(newSave(1)); for (let i = 0; i < 60 * 4.6; i++) { update(1 / 60); clearP(); } draw(performance.now()); return G.heroDrawn; });
+  const asleep = await p.evaluate(() => { startGame(newSave(1)); for (let i = 0; i < 60 * (WR.at.eyes + 0.2); i++) { update(1 / 60); clearP(); } draw(performance.now()); return G.heroDrawn; });
   check('A  a new game opens in the Sleep Storage, in the dark, in the scene', scene.room === 'W1' && scene.wr && scene.ph0 === 'black' && scene.dark0 === 1 && scene.state === 'PLAY', scene);
   check('A  ...her in the Cradle, her eyes coming on in her own cells', /^wake:seat:[0-3]$/.test(asleep), asleep);
   check('A  ...on its seat, above the floor', scene.seatOverFloor > 40, scene.seatOverFloor + ' px');
   check('A  the five wake panels are gone from the game, and no page opens while she wakes', scene.wakeSeq === false && !scene.panels, { seq: scene.wakeSeq, panels: scene.panels });
-  check('B  the beats in order: black, the bulb, the surge, the power, her eyes, the look round, STAND',
-    JSON.stringify(scene.phs) === JSON.stringify(['black', 'bulb', 'surge', 'power', 'eyes', 'look', 'stand?']), scene.phs);
+  check('B  the beats in order: black, the bulb, the surge, the power, her eyes, the look round, UNPLUG (asked in the chair)',
+    JSON.stringify(scene.phs) === JSON.stringify(['black', 'bulb', 'surge', 'power', 'eyes', 'look', 'unplug?']), scene.phs);
   check('B  ...heard as recordings: the bulb breaking, the arc, the machine starting, her small sounds',
     ['wk_bulb', 'wk_arc', 'wk_power', 'wk_eyes', 'wk_trill'].every(k => scene.said.includes(k)), scene.said);
   check('B  ...the Cradle dark, then its gauge green', JSON.stringify(scene.crs) === JSON.stringify(['dark', 'full']), scene.crs);
   check('B  ...black until her eyes open, the room\'s own light a second after', scene.darkAtEyes === 1 && scene.lightAfter === 0, { atEyes: scene.darkAtEyes, after: scene.lightAfter });
-  check('B  ...asked within eight seconds (no waiting the player out)', scene.at === 'stand?' && scene.t < 8, scene.t + ' s');
+  check('B  ...asked within eight seconds (no waiting the player out)', scene.at === 'unplug?' && scene.t < 8, scene.t + ' s');
   check('B  her controls held through it: right held and jump pressed move her not a pixel', scene.moved < 0.5 && !scene.jumped, { moved: scene.moved, jumped: scene.jumped });
-  check('C  STAND: one word beside the picture of her own key (keyboard: the E key\'s glyph)', scene.card && scene.card.glyph === 'key_e' && !/\s/.test(scene.card.word.trim()), scene.card);
+  check('C  UNPLUG: one word beside the picture of her own key (keyboard: the E key\'s glyph), and the only question asked', scene.card && scene.card.glyph === 'key_e' && scene.card.ask === 'unplug?' && !/\s/.test(scene.card.word.trim()), scene.card);
 
-  // ---- C, D: the keyboard, then the stand -------------------------------------------------------
-  await p.evaluate(() => { startGame(newSave(1)); for (let i = 0; i < 60 * 10 && G.wake && G.wake.ph !== 'stand?'; i++) { update(1 / 60); clearP(); } });
+  // ---- C, D: the keyboard: she unplugs IN THE CHAIR, then gets down by herself (owner, 2026-12-04: "When you say
+  // unplug, there are no wires to unplug from. So the correct sequence is to unplug while I'm on the chair, create
+  // artwork for hand to go up, or at least to make a sound of unplugging and removing cables, then just get down")
+  await p.evaluate(() => { startGame(newSave(1)); for (let i = 0; i < 60 * 10 && G.wake && G.wake.ph !== 'unplug?'; i++) { update(1 / 60); clearP(); } });
   const press = async () => { await p.keyboard.down('KeyE'); const r = await p.evaluate(() => { update(1 / 60); clearP(); return G.wake && G.wake.ph; }); await p.keyboard.up('KeyE'); return r; };
-  check('C  the KEYBOARD answers STAND (E)', (await press()) === 'rise');
-  const mid = await p.evaluate(() => {
-    const seen = [];
-    for (let i = 0; i < 60 * 3 && G.wake && G.wake.ph !== 'unplug?'; i++) { update(1 / 60); clearP(); draw(performance.now()); if (G.heroDrawn && !seen.includes(G.heroDrawn)) seen.push(G.heroDrawn); }
-    for (let i = 0; i < 6; i++) { update(1 / 60); clearP(); }
-    draw(performance.now());
-    return { ph: G.wake && G.wake.ph, seen, card: G.wrCard, on: player.on, feet: Math.round(player.y + player.h), floor: Math.round(wrFloor(player.x + player.w / 2)) };
-  });
-  check('D  STAND: she sits forward and gets down onto her feet (her own cells)', mid.ph === 'unplug?' && mid.seen.some(s => /^wake:rise:[0-3]$/.test(s)) && mid.seen.some(s => /^wake:unplug:[4-7]$/.test(s)), mid.seen);
-  check('D  ...on the ground', mid.on && Math.abs(mid.feet - mid.floor) <= 6, mid);
-  check('C  UNPLUG: asked again, the same way', mid.card && mid.card.glyph === 'key_e' && mid.card.ask === 'unplug?', mid.card);
   check('C  the KEYBOARD answers UNPLUG (E)', (await press()) === 'pull');
-  const stand = await p.evaluate(() => {
+  const pull = await p.evaluate(() => {
     const said = []; const pb = playBuf; playBuf = function (k) { said.push(k); return pb.apply(this, arguments); };
-    const seen = [];
-    for (let i = 0; i < 60 * 3 && G.wake; i++) { update(1 / 60); clearP(); draw(performance.now()); if (G.heroDrawn && !seen.includes(G.heroDrawn)) seen.push(G.heroDrawn); }
+    const seen = [], seat = wrCr(WR.cr.seat); let poppedSeated = null, hand = false, downSeen = [];
+    for (let i = 0; i < 60 * 4 && G.wake; i++) {
+      update(1 / 60); clearP(); draw(performance.now());
+      const d = G.heroDrawn; if (d && !seen.includes(d)) seen.push(d);
+      if (G.wake && G.wake.ph === 'pull' && /^wake:unplug:[23]$/.test(d)) hand = true;
+      if (poppedSeated == null && wrCradleState() === 'released') poppedSeated = { ph: G.wake && G.wake.ph, dx: Math.round(player.x + player.w / 2 - seat.x) };
+      if (G.wake && G.wake.ph === 'down' && d && !downSeen.includes(d)) downSeen.push(d);
+    }
     playBuf = pb;
     for (let i = 0; i < 20; i++) { update(1 / 60); clearP(); }
     draw(performance.now());
-    return { done: !G.wake, woke: !!G.save.flags.woke, unplugged: !!G.save.flags.wrUnplug, cradle: wrCradleState(), said, seen, drawn: G.heroDrawn, step: G.tut && TUT_STEPS[G.tut.i].id };
+    return { seen, hand, poppedSeated, downSeen, said, done: !G.wake, woke: !!G.save.flags.woke, unplugged: !!G.save.flags.wrUnplug, cradle: wrCradleState(),
+      drawn: G.heroDrawn, step: G.tut && TUT_STEPS[G.tut.i].id, on: player.on, feet: Math.round(player.y + player.h), floor: Math.round(wrFloor(player.x + player.w / 2)) };
   });
-  check('D  UNPLUG: her hand goes up, the plug pops with its spark and her mew, the Cradle lets its cables hang',
-    stand.seen.some(s => /^wake:rise:6$/.test(s)) && stand.said.includes('wk_mew') && stand.cradle === 'released', stand);
+  check('D  UNPLUG in the chair: her paw goes up behind her head (her own cells) and the cables come out while she is still seated',
+    pull.hand && pull.poppedSeated && pull.poppedSeated.ph === 'pull' && Math.abs(pull.poppedSeated.dx) < 4, pull);
+  check('D  ...HEARD: a recorded cable pulled out, the cables rattling free, her mew', ['wk_unplug', 'wk_cables', 'wk_mew'].every(k => pull.said.includes(k)), pull.said);
+  check('D  ...the Cradle lets its cables hang', pull.cradle === 'released', pull.cradle);
+  check('D  then she gets down by herself, no second question (her own cells), onto the ground',
+    pull.downSeen.some(s => /^wake:unplug:[4-7]$/.test(s)) && pull.on && Math.abs(pull.feet - pull.floor) <= 6, pull);
   check('D  ...the scene over and remembered, her standing in her own cell, and the next word is MOVE',
-    stand.done && stand.woke && stand.unplugged && stand.drawn === 'wake:stand' && stand.step === 'move', stand);
+    pull.done && pull.woke && pull.unplugged && pull.drawn === 'wake:stand' && pull.step === 'move', pull);
 
   // ---- E: out, on real keys, by each edge ----------------------------------------------------------
   const walkOut = async (key) => {
@@ -151,18 +153,39 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   check('E  her first steps are the unsteady ones', right.drawn.includes('wake:steps'), right.drawn);
   check('E  off the RIGHT edge: out of the door in the background of the road, on all fours and up', right.room === 'W2' && right.drawn.includes('wake:emerge') && right.end.door && right.end.on, right);
   check('E  ...and the road\'s own lessons go on (JUMP next)', right.end.step === 'jump', right.end);
+  // ONE WAY OUT, the way the arrow points (owner, 2026-12-04: "there should be one direction, either left or right,
+  // because the arrow is directing to the right while your video is going to the left")
   await p.evaluate(() => { const sv = newSave(1); sv.flags.woke = 1; startGame(sv); G.wake = null; player.x = 300; for (let i = 0; i < 30; i++) { update(1 / 60); clearP(); } });
-  const left = await walkOut('ArrowLeft');
-  check('E  off the LEFT edge the same', left.room === 'W2' && left.drawn.includes('wake:emerge'), left);
+  await p.keyboard.down('ArrowLeft');
+  const left = await p.evaluate(() => { const r = []; for (let i = 0; i < 60 * 6; i++) { update(1 / 60); clearP(); if (G.roomId !== 'W1' || (G.wake && G.wake.ph === 'out')) return { room: G.roomId, out: true }; } return { room: G.roomId, out: false, x: Math.round(player.x) }; });
+  await p.keyboard.up('ArrowLeft');
+  check('E  the LEFT edge is the room\'s wall: walking into it for six seconds she stays in the room', left.room === 'W1' && !left.out, left);
+  const exits = await p.evaluate(() => { loadRoom('W1'); return Object.keys(G.roomDef.exits || {}); });
+  check('E  ...the room has the one exit, the right, where the lesson\'s arrow points', JSON.stringify(exits) === '["R"]', exits);
+
+  // ---- B: the surge is SEEN (owner, 2026-12-04: "the light surge electricity was not clear enough") ---------------
+  const surge = await p.evaluate(() => {
+    startGame(newSave(1));
+    const A = WR.at, blue = () => { draw(performance.now()); const c = cv.getContext('2d'), d = c.getImageData(0, 0, cv.width, cv.height).data; let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i + 2] > 200 && d[i + 1] > 150 && d[i] < d[i + 2] - 20) n++; return n; };
+    const to = (t) => { while (G.wake && G.wake.t < t) { update(1 / 60); clearP(); } };
+    const T = A.power - A.surge;
+    to(A.surge + T * 0.3); const leg1 = blue();
+    to(A.surge + T * 0.8); const leg2 = blue();
+    to(A.power + 0.6); const after = blue();
+    return { T: +T.toFixed(2), leg1, leg2, after, px: cv.width * cv.height };
+  });
+  check('B  the surge is SEEN: it lasts at least 1.4 s, and on each leg (bulb to pod, pod to her) it lights the dark far beyond what is left after it',
+    surge.T >= 1.4 && surge.leg1 > 600 && surge.leg2 > 600 && surge.leg1 > 4 * (surge.after + 50) && surge.leg2 > 4 * (surge.after + 50), surge);
 
   // ---- C: the pad and the phone --------------------------------------------------------------------
   const toAsk = () => p.evaluate(() => {
     startGame(newSave(1));
-    for (let i = 0; i < 60 * 10 && G.wake && G.wake.ph !== 'stand?'; i++) { update(1 / 60); clearP(); }
+    for (let i = 0; i < 60 * 10 && G.wake && G.wake.ph !== 'unplug?'; i++) { update(1 / 60); clearP(); }
     return G.wake && G.wake.ph;
   });
   for (const [kind, id, want] of [['ps', 'Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 09cc)', 'ps_1'], ['xbox', 'Xbox 360 Controller (XInput STANDARD GAMEPAD)', 'xb_1']]) {
-    check('C  (a new game reaches STAND for the ' + kind + ' pad)', (await toAsk()) === 'stand?');
+    check('C  (a new game reaches UNPLUG for the ' + kind + ' pad)', (await toAsk()) === 'unplug?');
     const pad = await p.evaluate((id) => {
       const set = (btns) => { const buttons = []; for (let i = 0; i < 17; i++) buttons.push({ pressed: btns.includes(i), value: btns.includes(i) ? 1 : 0 });
         window.FAKE_PAD = { id, index: 0, connected: true, timestamp: performance.now(), mapping: 'standard', axes: [0, 0, 0, 0], buttons }; };
@@ -174,9 +197,9 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
       set([]); pollGamepad(); pollInput(); window.FAKE_PAD = null; pollGamepad();
       return { glyph, ph, btn };
     }, id);
-    check('C  a ' + kind + ' PAD: the picture of its own interact button (' + want + '), and the button answers', pad.glyph === want && pad.ph === 'rise', pad);
+    check('C  a ' + kind + ' PAD: the picture of its own interact button (' + want + '), and the button answers', pad.glyph === want && pad.ph === 'pull', pad);
   }
-  check('C  (a new game reaches STAND for the phone)', (await toAsk()) === 'stand?');
+  check('C  (a new game reaches UNPLUG for the phone)', (await toAsk()) === 'unplug?');
   const touch = await p.evaluate(() => {
     TOUCH.enabled = true; tcSetup(); tcResize();
     update(1 / 60); clearP();
@@ -192,10 +215,10 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     TOUCH.enabled = false;
     return { shown, hi, glyph, ph };
   });
-  check('C  on a PHONE the on-screen button is there and rung, the card shows the tap\'s picture, and a tap answers', touch.shown && touch.hi === 'VINT' && touch.glyph === 'touch_tap' && touch.ph === 'rise', touch);
+  check('C  on a PHONE the on-screen button is there and rung, the card shows the tap\'s picture, and a tap answers', touch.shown && touch.hi === 'VINT' && touch.glyph === 'touch_tap' && touch.ph === 'pull', touch);
 
   check('no page errors', !errs.length, errs.slice(0, 3));
   await b.close();
-  console.log(fails.length ? '\nFAIL — ' + fails.length + ' check(s)' : '\nOK — the dark, the bulb, the surge, the gauge, her eyes; she stands, she unplugs, she walks out onto the road');
+  console.log(fails.length ? '\nFAIL — ' + fails.length + ' check(s)' : '\nOK — the dark, the bulb, the surge she can see, the gauge, her eyes; she unplugs in the chair, gets down, and walks out the one way onto the road');
   process.exit(fails.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -34,5 +34,17 @@
   "start": 0.241,
   "length": 0.75,
   "filter": "aresample=48000,asetrate=48000*1.1,aresample=44100,aecho=0.8:0.5:60|120:0.25|0.12,afade=t=out:st=0.6:d=0.15"
+ },
+ "wk_unplug": {
+  "source": "jack_pull_qubodup_163304.mp3",
+  "start": 9.6,
+  "length": 0.7,
+  "filter": "afade=t=in:d=0.01,afade=t=out:st=0.5:d=0.2"
+ },
+ "wk_cables": {
+  "source": "cable_unplug_lyd4tuna_453262.mp3",
+  "start": 1.25,
+  "length": 0.8,
+  "filter": "afade=t=in:d=0.01,afade=t=out:st=0.55:d=0.25"
  }
 }

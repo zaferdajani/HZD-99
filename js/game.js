@@ -15533,7 +15533,7 @@ addEventListener('mousedown', (e) => {
 const TUT_STEPS = [
   { id: 'move', label: 'tut_move', hint: 'tut_move_h', at: 'W1',
     done: () => Math.abs(player.vx) > 40 },
-  // ...and now she has to USE it: the way out of the room she woke in (either edge: js/wakeroom.js).
+  // ...and now she has to USE it: the way out of the room she woke in (its right edge, where the arrow points: js/wakeroom.js).
   { id: 'out', label: 'tut_out', hint: 'tut_out_h', at: 'W1',
     done: () => (TUT_ROOMS[G.roomId] || 0) >= 1 },
   { id: 'jump', label: 'tut_jump', hint: 'tut_jump_h', at: 'W2', room: 'W2',

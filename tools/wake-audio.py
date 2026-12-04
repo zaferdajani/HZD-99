@@ -22,6 +22,9 @@ ROWS = [
     ('cat_trill_catphony_850104.mp3', 850104, 18444603, 'CatPhony', 'Cat trills shortly (calm/quiet)', '0:00.997', 'her: a small wondering trill as she looks round'),
     ('cat_trill_mbpl_668825.mp3', 668825, 14585550, 'MBPL', 'Cat trill 4', '0:00.860', 'her: a trill as her eyes come on'),
     ('kitten_mew_xxtamisxx_735643.mp3', 735643, 15456922, 'XxTamisxx', 'Kitten mewing / young baby cat meowing', '0:08.209', 'her: the startled mew at the spark of the plug'),
+    # (2026-12-04, the owner: "there are no wires to unplug from ... make a sound of unplugging and removing cables")
+    ('jack_pull_qubodup_163304.mp3', 163304, 71257, 'qubodup', 'Pulling the JACK Cable Plug', '0:24.268', 'her: the cable pulled out of the back of her head'),
+    ('cable_unplug_lyd4tuna_453262.mp3', 453262, 9126187, 'lyd4tuna', 'cable noise unplug plug back in.wav', '0:10.608', 'the cables coming free of her and dropping against the Cradle'),
 ]
 # take, source file, start s, length s, ffmpeg filter (gain, fades; her voice a touch higher and with the
 # hall's short echo, as docs/WAKE_ROOM.md asks: a small machine in a big empty room)
@@ -33,6 +36,8 @@ CUTS = [
     ('wk_trill', 'cat_trill_catphony_850104.mp3', None, 1.0, 'aresample=48000,asetrate=48000*1.12,aresample=44100,' + HALL + ',afade=t=out:st=0.85:d=0.15'),
     ('wk_eyes', 'cat_trill_mbpl_668825.mp3', None, 0.9, 'aresample=48000,asetrate=48000*1.08,aresample=44100,' + HALL + ',afade=t=out:st=0.75:d=0.15'),
     ('wk_mew', 'kitten_mew_xxtamisxx_735643.mp3', None, 0.75, 'aresample=48000,asetrate=48000*1.1,aresample=44100,' + HALL + ',afade=t=out:st=0.6:d=0.15'),
+    ('wk_unplug', 'jack_pull_qubodup_163304.mp3', 9.6, 0.7, 'afade=t=in:d=0.01,afade=t=out:st=0.5:d=0.2'),
+    ('wk_cables', 'cable_unplug_lyd4tuna_453262.mp3', 1.25, 0.8, 'afade=t=in:d=0.01,afade=t=out:st=0.55:d=0.25'),
 ]
 
 
