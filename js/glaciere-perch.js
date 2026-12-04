@@ -303,7 +303,7 @@ const GLC_TELL_ART = {
   dashwarn: ['atk3', 0, 3, 4, 5, 6, 7], novawarn: ['atk4', 0, 3, 4, 4, 5, 7],
   azhush: ['special1', 0, 4, 5, 5, 6, 7], prisonwarn: ['special2', 0, 2, 3, 4, 5, 7],
   orbs: ['orbs', 0, 4, 5, 5, 6, 7], dccast: ['datacorrupt', 0, 4, 5, 5, 6, 7],
-  thunderwarn: ['thunderbolt', 2, 4, 5, 5, 6, 7], stormwarn: ['special1', 0, 4, 5, 5, 6, 7],
+  thunderwarn: ['thunderbolt', 2, 4, 5, 5, 6, 7], stormwarn: ['snowstorm', 0, 3, 4, 4, 5, 6],
 };
 
 // ---- THE SNOWSTORM (owner: "Snowstorm that slows me") ---------------------------

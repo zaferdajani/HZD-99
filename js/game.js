@@ -1496,6 +1496,7 @@ function loadRoom(id) {
     if (G.boss && typeof BOSS_ART !== 'undefined' && BOSS_ART[G.boss.kind]
         && typeof mediaFetch === 'function') mediaFetch(BOSS_ART[G.boss.kind]);
     if (G.boss?.kind === 'zero') { glcThunderWarm(); glcWarm(); }
+    if (G.boss?.kind === 'atlas' && typeof fcWarm === 'function') fcWarm();
     // ...and the lion's filmed moves, so the first swipe is the take and not
     // the rig popping into the take a second later
     if (G.boss && G.boss.kind === 'glitch' && typeof BEAST_STRIPS !== 'undefined'

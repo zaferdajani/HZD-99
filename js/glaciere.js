@@ -91,6 +91,26 @@ function glcPing(a, b2, t, fps) {
   const k = Math.floor(t * fps) % (2 * n);
   return a + (k <= n ? k : 2 * n - k);
 }
+// THE TURN (ledger: "rotating as a simple paper leaf"): when she changes facing on planted hooves she turns through
+// the front, the eight cells of her MOTION_B yaw sheet, never a mirror flip. Its art faces LEFT in cells 0-2 and
+// RIGHT in 5-7, so a turn to the right plays 0->7 and a turn to the left 7->0, drawn unflipped (drawGlaciere).
+const GLC_TURN_S = 0.42;
+function glcTurnCell(b) {
+  const T = b._glcTurn;
+  if (!T) return null;
+  const k = ((b.anim || 0) - T.t0) / GLC_TURN_S;
+  if (k >= 1 || k < 0) { b._glcTurn = null; return null; }
+  return ['turn', Math.round((T.to > 0 ? k : 1 - k) * 7)];
+}
+function glcTurnSeen(b) {
+  const f = (b.face || 1) > 0 ? 1 : -1;
+  if (b._glcFaceSeen == null) { b._glcFaceSeen = f; return; }
+  if (f === b._glcFaceSeen) return;
+  b._glcFaceSeen = f;
+  const planted = !b.dead && (!b.loco || b.loco.ph === 'walk') && !(typeof GLC_TELL_ART !== 'undefined' && GLC_TELL_ART[b.st])
+    && b.st !== 'dash' && b.st !== 'dorm' && b.st !== 'intro';
+  b._glcTurn = planted ? { t0: b.anim || 0, to: f } : null;
+}
 // [move, cell] for the body as it is this frame
 function glcCellOf(b) {
   const A = typeof GLC_ART !== 'undefined' ? GLC_ART : null;
@@ -99,6 +119,7 @@ function glcCellOf(b) {
   if (b.purified) {
     const pt = b.pureT || 0;
     if (pt < 1.7 && !b.glcPetHome) return ['purify', Math.min(7, Math.floor(pt / 0.21))];
+    const tq = glcTurnCell(b); if (tq) return tq;
     if (b.petWalk) return [b.glcGaitKind === 'run' ? 'run' : 'walk', Math.floor((b.glcDist || 0) / ((b.glcGaitKind === 'run' ? 300 : 150) / 8)) % 8];
     return ['idle', Math.floor((b.anim || 0) * 4) % 8];
   }
@@ -115,6 +136,9 @@ function glcCellOf(b) {
     return ['hurt', Math.min(7, 4 + Math.floor(into / 0.22))];
   }
   const L = b.loco;
+  if ((!L || L.ph === 'walk') && !(typeof GLC_TELL_ART !== 'undefined' && GLC_TELL_ART[b.st]) && b.st !== 'dash') {
+    const tq = glcTurnCell(b); if (tq) return tq;
+  } else b._glcTurn = null;
   if (L) {
     if (L.ph === 'walk') {
       const run = b.glcGaitKind === 'run', stride = run ? 300 : 150;
@@ -153,6 +177,7 @@ function drawGlaciere(c, b) {
   GLC_DRAW_TIME = b.anim || 0;
   GLC_PURE = !!b.purified;
   if (typeof GLC_ART === 'undefined') return false;
+  glcTurnSeen(b);
   let q = glcCellOf(b), im = glcStripImg(q[0]);
   if (!im) { const idle = glcStripImg('idle'); if (idle) { q = ['idle', Math.floor((b.anim || 0) * 5) % 8]; im = idle; } }
   const A = GLC_ART, k = GLC_WORLD_H / A.bodyPx;
@@ -179,12 +204,14 @@ function drawGlaciere(c, b) {
       const ok = glcFig(c, 'asm', 0, 0);
       c.restore(); return ok;
     }
-    // THE TURN LAW, tier 3 (no front view was drawn): the body narrows through the crossing, never below 0.85
-    c.scale(sgn * (0.85 + 0.15 * ta) * k, k);
+    // THE TURN LAW: a planted turn plays her yaw sheet (glcTurnCell); anything else narrows through the crossing, never below 0.85
+    // (the turn's own cells already face where she is turning: drawn unflipped, at full width)
+    if (q[0] === 'turn') c.scale(k, k);
+    else c.scale(sgn * (0.85 + 0.15 * ta) * k, k);
     c.drawImage(im, q[1] * A.cw, 0, A.cw, A.ch, -A.ax, -A.ay, A.cw, A.ch);
     const cell = A.moves[q[0]] && A.moves[q[0]].cells[q[1]];
     // the infection's eye: the shown frame's own eye (GLC_ART, placed from the head), where her smoke leaves from
-    if (cell && cell.eye && typeof infEyeMark === 'function' && typeof INF_CUR !== 'undefined' && INF_CUR
+    if (cell && cell.eye && q[0] !== 'turn' && typeof infEyeMark === 'function' && typeof INF_CUR !== 'undefined' && INF_CUR
         && !((INF_CUR._blinkK || 0) > 0.5)) infEyeMark(c, cell.eye[0], cell.eye[1], null, null);
     // the thunderbolt's charge gathers at the horn tip of the frame being shown (per-frame anchor, both facings)
     if (b.st === 'thunderwarn' && cell && typeof GLC_THUNDER !== 'undefined') {

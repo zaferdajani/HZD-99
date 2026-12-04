@@ -726,9 +726,27 @@ const MEDIA_SRC = {
     glcStrip_collapse: 'assets/characters/glaciere/glc_collapse.webp',
     glcStrip_purify: 'assets/characters/glaciere/glc_purify.webp',
     glcStrip_brace: 'assets/characters/glaciere/glc_brace.webp',
+    glcStrip_snowstorm: 'assets/characters/glaciere/glc_snowstorm.webp',
+    glcStrip_turn: 'assets/characters/glaciere/glc_turn.webp',
     // the forge boss: FURNACE CHOIR, corrupted mecha dragon — poses, parts,
     // the glow core and the lava ring
     dragonParts: 'assets/characters/dragon_parts.webp',
+    fcStrip_idle: 'assets/characters/furnace/fc_idle.webp',
+    fcStrip_walk: 'assets/characters/furnace/fc_walk.webp',
+    fcStrip_wing: 'assets/characters/furnace/fc_wing.webp',
+    fcStrip_lob: 'assets/characters/furnace/fc_lob.webp',
+    fcStrip_slam: 'assets/characters/furnace/fc_slam.webp',
+    fcStrip_vent: 'assets/characters/furnace/fc_vent.webp',
+    fcStrip_bell: 'assets/characters/furnace/fc_bell.webp',
+    fcStrip_hymn: 'assets/characters/furnace/fc_hymn.webp',
+    fcStrip_melt: 'assets/characters/furnace/fc_melt.webp',
+    fcStrip_drop: 'assets/characters/furnace/fc_drop.webp',
+    fcStrip_land: 'assets/characters/furnace/fc_land.webp',
+    fcStrip_hurt: 'assets/characters/furnace/fc_hurt.webp',
+    fcStrip_stagger: 'assets/characters/furnace/fc_stagger.webp',
+    fcStrip_turn: 'assets/characters/furnace/fc_turn.webp',
+    fcStrip_collapse: 'assets/characters/furnace/fc_collapse.webp',
+    fcStrip_purify: 'assets/characters/furnace/fc_purify.webp',
     // the crystal boss: PRISM PROWLER, authored pose atlas. Unlike the other
     // guardians this sheet carries BOTH halves of the character — the virus-lit
     // red cat it became, and the clear blue cat underneath it

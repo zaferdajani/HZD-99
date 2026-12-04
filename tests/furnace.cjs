@@ -468,10 +468,13 @@ const check = (name, ok, detail) => {
     const b = F.stage(560, 300, { phase: 2 });
     if (typeof mediaFetch === 'function') mediaFetch(BOSS_ART.atlas, true);
     const t0 = Date.now();
-    while (!(typeof drgImg === 'function' && drgImg() && drgImg().naturalWidth) && Date.now() - t0 < 20000) await new Promise(r => setTimeout(r, 50));
+    // his body is the MOTION_B strips (js/furnace.js fcCellOf): every one of them on the wire before anything is judged
+    if (typeof fcWarm === 'function') fcWarm();
+    const allIn = () => typeof FC_ART !== 'undefined' && Object.keys(FC_ART.moves).every(mv => { const im = MEDIA_IMG['fcStrip_' + mv]; return im && im.naturalWidth; });
+    while (!allIn() && Date.now() - t0 < 30000) await new Promise(r => setTimeout(r, 50));
     const cv = document.createElement('canvas'); cv.width = 400; cv.height = 300;
     const c = cv.getContext('2d');
-    const out = {};
+    const out = {}, pack = {};
     for (const [st, set] of [['idle', {}], ['lobwarn', { t: 0.2 }], ['slamwarn', { t: 0.3 }], ['forgebell', { t: 1 }], ['hymn', { t: 0.5 }],
       ['ventwarn', { t: 0.2 }], ['vent', { t: 0.1 }], ['stagger', { t: 0.5 }], ['recover', { t: 0.4, recMv: 'vent' }], ['recover', { t: 0.4, recMv: 'drop' }],
       ['dropcrouch', { t: 0.3 }], ['rise', { t: 0.2, dropFloor: 480 }], ['droplock', { t: 0.2, dropFloor: 480, dropX: 560 }], ['dive', { t: 0.5, dropFloor: 480, dropX: 560 }],
@@ -480,12 +483,21 @@ const check = (name, ok, detail) => {
       let ok = false, err = null;
       try { c.save(); c.translate(200 - b.cx(), 260 - (b.y + b.h)); ok = drawFurnace(c, b) === true; c.restore(); } catch (e) { err = String(e); }
       out[st + (set.recMv ? ':' + set.recMv : '')] = err || ok;
+      pack[st + (set.recMv ? ':' + set.recMv : '')] = fcCellOf(b)[0];
     }
     F.pin();
-    return out;
+    return { out, pack };
   });
-  const bad = Object.entries(drawn).filter(([, v]) => v !== true);
-  check('every state of the fight draws from his own sheet', !bad.length, bad.map(([k, v]) => k + '=' + v).join(', ') || Object.keys(drawn).length + ' states');
+  const bad = Object.entries(drawn.out).filter(([, v]) => v !== true);
+  check('every state of the fight draws from his own sheet', !bad.length, bad.map(([k, v]) => k + '=' + v).join(', ') || Object.keys(drawn.out).length + ' states');
+  // NO MIX (owner, 2026-12-04: "I hope you know which one does which attack ... I don't want you to miss a mix.
+  // They should come in packs"): each move plays its OWN eight-frame pack from the MOTION_B sheets
+  const PACK = { lobwarn: 'lob', slamwarn: 'slam', forgebell: 'bell', hymn: 'hymn', ventwarn: 'vent', vent: 'vent',
+    stagger: 'stagger', 'recover:vent': 'vent', 'recover:drop': 'drop', dropcrouch: 'drop', rise: 'wing', droplock: 'drop',
+    dive: 'drop', meltwarn: 'melt', idle: 'idle' };
+  // (standing still or walking in are both his rest: the stand pack or the walk pack)
+  const mixed = Object.keys(PACK).filter(k => !(drawn.pack[k] === PACK[k] || (k === 'idle' && drawn.pack[k] === 'walk'))).map(k => k + ' drew ' + drawn.pack[k] + ', not ' + PACK[k]);
+  check('every move plays its own pack of frames, none borrowed', !mixed.length, mixed.join('; ') || Object.keys(PACK).length + ' states, each its own pack');
 
   await page.evaluate(() => F.unpin());
   check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));

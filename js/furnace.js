@@ -294,269 +294,176 @@ function drawFurnace(c, b) {
   if (typeof fcDrawFx === 'function') fcDrawFx(c, b, 'over');
   return ok;
 }
+// ---------------------------------------------------------------------------
+// HIS BODY IS ITS SHEETS (owner, 2026-12-04: "I am rebuilding Glacier and the dragon artwork. The ones we had was
+// basic for a boss"). Every pose is a frame of the MOTION_B sheets (tools/furnace-cut.py -> assets/characters/
+// furnace/fc_<move>.webp, measured in FC_ART), eight frames to a move, and which frame is read off his LIVE state
+// (fcCellOf): how far into a tell, which strike of the bell, how long since the release, how far he has walked.
+// The old parts atlas (DRG_P) is no longer his body; it stays only for the molten orb.
+// ---------------------------------------------------------------------------
+function fcStripImg(mv) {
+  if (typeof MEDIA_IMG === 'undefined') return null;
+  const key = 'fcStrip_' + mv, im = MEDIA_IMG[key];
+  if (im && (im.naturalWidth || im.width)) return im;
+  if (typeof mediaFetch === 'function') mediaFetch(key);
+  return null;
+}
+function fcWarm() { if (typeof mediaFetch === 'function' && typeof FC_ART !== 'undefined') for (const mv in FC_ART.moves) mediaFetch('fcStrip_' + mv); }
+// the sheet's own pixels, pushed hot (meltdown) or cooled (an opening): a tinted copy of the strip, never a glow
+function fcTint(mv, im, hot) {
+  const k = mv + ':' + (hot === 'stoke' ? 'stoke' : hot ? 'hot' : 'cool');
+  if (DRG_CACHE[k]) return DRG_CACHE[k];
+  const cv = document.createElement('canvas');
+  cv.width = im.naturalWidth || im.width; cv.height = im.naturalHeight || im.height;
+  const x = cv.getContext('2d');
+  x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-atop';
+  x.fillStyle = hot === 'stoke' ? 'rgba(255,194,74,0.9)' : hot ? 'rgba(255,245,224,0.85)' : 'rgba(24,7,4,0.45)'; x.fillRect(0, 0, cv.width, cv.height);
+  return (DRG_CACHE[k] = cv);
+}
+const fcSpan = (a, b2, k) => Math.min(b2, a + Math.floor(clamp(k, 0, 0.999) * (b2 - a + 1)));
+function fcPing(a, b2, t, fps) { const n = b2 - a; if (n <= 0) return a; const k = Math.floor(t * fps) % (2 * n); return a + (k <= n ? k : 2 * n - k); }
+const FC_TURN_S = 0.5;
+// the clocks the cells are read from: how long he has been in this state, and the move he just released
+function fcClock(b) {
+  const now = b.anim || 0;
+  if (b._fcSt !== b.st) {
+    const was = b._fcSt;
+    b._fcSt = b.st; b._fcT0 = now;
+    const rel = { lobwarn: 'lob', forgebell: 'bell', hymn: 'hymn', meltwarn: 'melt', slamwarn: 'slam', vent: 'vent', dive: 'drop' }[was];
+    if (rel) b._fcRel = { mv: rel, t0: now };
+  }
+  // THE TURN (ledger: "rotating as a simple paper leaf"): a change of facing on his feet plays his yaw sheet
+  const f = (b.face || 1) >= 0 ? 1 : -1;
+  if (b._fcFace == null) b._fcFace = f;
+  else if (f !== b._fcFace) {
+    b._fcFace = f;
+    const planted = !b.dead && Math.abs(b.vy || 0) < 120 && !FC_AIR[b.st] && (b.st === 'idle' || b.st === 'recover');
+    b._fcTurn = planted ? { t0: now, to: f } : null;
+  }
+  return now - (b._fcT0 || 0);
+}
+// how far into his wind-up he is, 0..1, read off the fight's own clock (b.t counts the tell down)
+const FC_TELLS = { lobwarn: 'lobTell', slamwarn: 'slamTell', hymn: 'hymnTell', meltwarn: 'meltTell', dropcrouch: 'dropTell', forgebell: 'bellTell' };
+function fcTellK(b) {
+  if (b.st === 'ventwarn') return clamp(1 - (b.t || 0) / (b.phase === 2 ? FC.ventTell2 : FC.ventTell), 0, 1);
+  const d = FC_TELLS[b.st] && FC[FC_TELLS[b.st]];
+  return d ? clamp(1 - (b.t || 0) / d, 0, 1) : 0;
+}
+// [move, cell] for the body as it is this frame
+function fcCellOf(b) {
+  const age = fcClock(b), now = b.anim || 0, fc = b.fc || {};
+  const R = b._fcRel, rAge = R ? now - R.t0 : 9;
+  if (b.dead && !b.purified) return ['collapse', Math.min(7, Math.floor((fc.deadT || 0) / 0.22))];
+  if (b.purified) {
+    const pt = b.pureT || 0;
+    if (pt < 1.8) return ['purify', Math.min(7, Math.floor(pt / 0.22))];
+    return Math.abs(b.vx || 0) > 20 ? ['walk', Math.floor((fc.gait || 0) / (Math.PI * 2) * 8) % 8] : ['idle', Math.floor(now * 5) % 8];
+  }
+  // ASLEEP IN THE NEST: no sleeping sheet was drawn; he lies as his collapse's settled frame (a gap, asked for)
+  if (b.st === 'dorm') return ['collapse', 4];
+  if (b.st === 'intro') {
+    const wake = clamp(1 - (b.t || 0) / 2, 0, 1);
+    if (b.nestLanded) {
+      if (b._fcLand == null) b._fcLand = now;
+      return ['land', Math.min(7, 2 + Math.floor((now - b._fcLand) / 0.09))];
+    }
+    if (wake < 0.45) return wake < 0.25 ? ['collapse', 4] : ['stagger', wake < 0.35 ? 6 : 7];
+    if ((b.t || 0) <= 0.6) return ['wing', Math.floor(now * 14) % 8];
+    return ['hymn', fcSpan(1, 4, (wake - 0.45) / 0.3)];               // the ignition: he rears and roars
+  }
+  if (b.stagT > 0 || b.st === 'daze' || b.st === 'stagger') {
+    if (age < 0.3) return ['stagger', age < 0.15 ? 1 : 2];             // the sharp recoil
+    if ((b.t || 0) < 0.25 && b.st === 'stagger') return ['stagger', 6];
+    return ['stagger', fcPing(3, 5, age, 4)];                          // low, cooled, open
+  }
+  switch (b.st) {
+    case 'lobwarn': return ['lob', fcSpan(0, 3, fcTellK(b))];
+    case 'slamwarn': return ['slam', fcSpan(1, 3, fcTellK(b))];
+    case 'ventwarn': return ['vent', fcSpan(1, 3, fcTellK(b))];
+    case 'vent': return ['vent', (b.t || 0) > FC.vent / 2 ? 4 : 5];
+    case 'hymn': return ['hymn', fcSpan(1, 3, fcTellK(b))];
+    case 'meltwarn': return ['melt', fcSpan(0, 3, fcTellK(b))];
+    case 'forgebell': {
+      // 0 wind-up; 1, 3, 5 the three chest strikes; 2, 4 re-arming; 6 descending
+      const n = b.fbStruck || 0;
+      if (!n) return ['bell', 0];
+      if ((fc.pulseT || 0) > 0.06) return ['bell', 2 * n - 1];
+      if (n < 3) return ['bell', 2 * n];
+      return ['bell', (b.t || 0) < 0.15 ? 6 : 5];
+    }
+    case 'dropcrouch': return ['drop', fcTellK(b) < 0.6 ? 0 : 1];
+    case 'rise': return ['wing', Math.floor(now * 14) % 8];            // the approved powered wingbeat, tracking her
+    case 'droplock': return ['drop', 3];                               // the visible lock, held
+    case 'dive': return ['drop', (b.t || 0) > 0.9 ? 4 : 5];
+    case 'recover': {
+      const left = b.t || 0, mv = b.recMv;
+      if (mv === 'slam') return ['slam', rAge < 0.08 ? 4 : rAge < 0.16 ? 5 : left < 0.18 ? 7 : 6];
+      if (mv === 'hymn') return ['hymn', rAge < 0.15 ? 4 : rAge < 0.3 ? 5 : left < 0.2 ? 7 : 6];
+      if (mv === 'melt') return ['melt', left < 0.25 ? 7 : 6];
+      if (mv === 'vent') return ['vent', left < 0.25 ? 7 : 6];
+      if (mv === 'drop') return rAge < 0.12 ? ['drop', 6] : left < 0.22 ? ['land', 7] : ['drop', 7];
+      return ['stagger', 7];
+    }
+  }
+  if (!FC_AIR[b.st] && Math.abs(b.vy || 0) >= 120) return ['wing', Math.floor(now * 14) % 8];
+  if (b._fcTurn) {
+    const k = (now - b._fcTurn.t0) / FC_TURN_S;
+    if (k >= 0 && k < 1) return ['turn', Math.round((b._fcTurn.to < 0 ? k : 1 - k) * 7)];
+    b._fcTurn = null;
+  }
+  // the moment after a release that hands back to the walk: the lob's recoil and walk-in, the bell's descent
+  if (R && R.mv === 'lob' && rAge < 0.45) return ['lob', rAge < 0.1 ? 4 : rAge < 0.25 ? 5 : 6 + (rAge > 0.35 ? 1 : 0)];
+  if (R && R.mv === 'bell' && rAge < 0.3) return ['bell', rAge < 0.15 ? 6 : 7];
+  if ((b.hurtT || 0) > 0) return ['hurt', clamp(3 + Math.floor((0.2 - b.hurtT) / 0.07), 3, 5)];
+  if (Math.abs(b.vx || 0) > 20) {
+    const cell = Math.floor((fc.gait || 0) / (Math.PI * 2) * 8) % 8;
+    return b.slag ? ['melt', 4 + (Math.floor((fc.gait || 0) / Math.PI) % 2)] : ['walk', cell];   // pouring: the heavy slow strides
+  }
+  return ['idle', Math.floor(now * 5) % 8];
+}
+
 function drawFurnaceBody(c, b) {
-  const im = drgImg(); if (!im || !im.naturalWidth) return false;
+  if (typeof FC_ART === 'undefined') return false;
+  // the roost is part of the room, not of him — drawn at its own anchor
+  if (b.nestX != null && !b.dead && typeof drgNest === 'function') drgNest(c, b.nestX, b.nestFootY, b.anim);
+  let q = fcCellOf(b), im = fcStripImg(q[0]);
+  if (!im) { const idle = fcStripImg('idle'); if (!idle) return false; q = ['idle', Math.floor((b.anim || 0) * 5) % 8]; im = idle; }
+  const A = FC_ART, fc = b.fc || {};
+  const S = (b.h * 1.9) / A.bodyPx;
+  const cx = b.x + b.w / 2, footY = b.y + b.h;
+  const sgn = (b.faceVis == null ? (b.face || 1) : b.faceVis) >= 0 ? 1 : -1;   // authored art faces RIGHT
+  const wk = b.slag ? 1 : (b.whiteHot || 0);
+  const slumped = b.st === 'daze' || b.st === 'stagger' || b.stagT > 0 || (b.st === 'recover' && (b.recMv === 'vent' || b.recMv === 'drop'));
   c.save();
   try {
-    // the roost is part of the room, not of him — drawn at its own anchor
-    if (b.nestX != null && !b.dead) drgNest(c, b.nestX, b.nestFootY, b.anim);
-    const fc = b.fc || furnacePoseState(b);
-    const S = (b.h * 1.9) / DRG_P.idle[3];         // grounded pose scale
-    const HR = (b.h * 2.6) / DRG_P.hero[3] / S;    // hero figure, relative
-    const PS = 0.34;                               // death pieces vs pose art
-    const cx = b.x + b.w / 2, footY = b.y + b.h;
-    const fv = b.faceVis == null ? (b.face || 1) : b.faceVis;
-    const sgn = fv >= 0 ? 1 : -1;                  // authored art faces RIGHT
-    const ta = Math.max(0.001, Math.abs(fv));
-    const wk = b.slag ? 1 : (b.whiteHot || 0);
     c.translate(cx, footY);
-    // THE TURN LAW, tier 3: no authored front exists, so the flex floor is
-    // 0.85, the pivot crouches into the feet, and the update side kicks dust
-    // on the crossing frame
-    c.translate(0, (1 - ta) * 6);
-    c.scale(sgn * (0.85 + 0.15 * ta) * S, (1 - (1 - ta) * 0.05) * S);
-    // Keep armour solid; foeDraw supplies the bounded confirmed-hit flash.
-
-    // ---- DEATH: he breaks into the sheet's own parts, staggered — wings
-    // tear free first, the head drops next, the legs buckle, the body falls
-    if (b.dead && !b.purified) {
-      // phase 1: the whole machine shudders as the seams let go
-      const preT = 0.35;
-      if (fc.deadT < preT) {
-        drgFig(c, 'idle', wk + (1 - fc.deadT / preT) * 0.4, 2.5 + fc.deadT * 6);
-        drgGlow(c, 0, -75, 60, 0.5, true);
-        c.restore(); return true;
-      }
-      const fade = clamp(1 - (fc.deadT - 2.0) / 0.9, 0, 1);
-      c.globalAlpha *= fade;
-      // far-to-near paint order: wings behind, body last so it lands on top
-      const order = ['wingL', 'tail', 'hlegL', 'flegL', 'neck', 'head', 'hlegR', 'flegR', 'body', 'wingR'];
-      for (const key of order) {
-        const p = (fc.shatter || []).find(q => q.k === key);
-        if (!p) continue;
-        const live = fc.deadT - preT >= p.delay;
-        c.save();
-        c.translate(p.x, p.y); c.rotate(p.rot);
-        if (!live) c.translate(drgDrawRange(-1.5, 1.5), drgDrawRange(-1, 1));   // straining
-        drgPiece(c, key, PS);
-        c.restore();
-      }
-      // the heat leaves him: embers rising off the wreck
-      c.restore(); return true;
+    if (b.dead && !b.purified) c.globalAlpha *= clamp(1 - ((fc.deadT || 0) - 2.0) / 0.9, 0, 1);
+    c.scale(q[0] === 'turn' ? S : sgn * S, S);      // the turn's own cells already face where he is turning
+    const sx = q[1] * A.cw, dx = -A.ax, dy = -A.ay;
+    c.drawImage(im, sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch);
+    // an opening reads COOLED (the light gone out of the furnace); the meltdown reads white-hot — his own pixels
+    if (slumped && !b.dead) { c.save(); c.globalAlpha *= 0.85; c.drawImage(fcTint(q[0], im, false), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
+    if (wk > 0) { c.save(); c.globalAlpha *= Math.min(1, wk) * 0.5; c.drawImage(fcTint(q[0], im, true), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
+    // THE STOKING (ART_BIBLE §3.5): through every wind-up his own plates heat toward the warning amber, the
+    // furnace drawn up before it is spent — his pixels pushed, nothing painted round him (ledger: no light round a body)
+    const tk = !b.dead ? fcTellK(b) : 0;
+    if (tk > 0) { c.save(); c.globalAlpha *= Math.pow(tk, 0.6) * 0.6; c.drawImage(fcTint(q[0], im, 'stoke'), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
+    const cell = A.moves[q[0]] && A.moves[q[0]].cells[q[1]];
+    if (cell && cell.eye && q[0] !== 'turn' && !b.dead && typeof infEyeMark === 'function' && typeof INF_CUR !== 'undefined' && INF_CUR
+        && !((INF_CUR._blinkK || 0) > 0.5)) infEyeMark(c, cell.eye[0], cell.eye[1], null, null);
+    // THE TELL AT THE MOUTH (ART_BIBLE §3.5, on the weapon): heat gathers in his jaws as the lob comes due, and
+    // flashes on every peal of the hymn — at the muzzle of the frame being shown
+    if (cell && cell.mouth && !b.dead && q[0] !== 'turn') {
+      const m = cell.mouth;
+      if (b.st === 'lobwarn') { const k = fcTellK(b); drgGlow(c, m[0], m[1], 8 + k * 14, 0.25 + k * 0.45, k > 0.7); }
+      // the hymn draws the fire up into his throat before the roar
+      if (b.st === 'hymn') { const k = fcTellK(b); drgGlow(c, m[0], m[1], 10 + k * 26, 0.3 + k * 0.55, k > 0.6); }
+      if ((fc.pulseT || 0) > 0 && (b.hymn || b.st === 'hymn')) drgGlow(c, m[0], m[1], 12 + fc.pulseT * 50, 0.3 + fc.pulseT * 1.6, true);
     }
-
-    // ---- ground presence: the authored lava ring, breathing under him ----
-    // banked while he sleeps; it catches as the wake reaches ignition
-    const wakeK2 = b.st === 'intro' ? clamp(1 - (b.t || 0) / 2, 0, 1) : (b.st === 'dorm' ? 0 : 1);
-    const ringGate = b.st === 'dorm' ? 0 : b.st === 'intro' ? (b.nestLanded ? 1 : 0) : 1;
-    const grounded = Math.abs(b.vy || 0) < 120;
-    // The ring is DECORATION PAINTED ON THE FLOOR, spreading 20 px below his
-    // feet, so it is exactly what G.artProbe exists to switch off (entities.js).
-    // It was never gated because the old plate's lower half was too dim to pass
-    // the harness's lit-pixel test; a brighter plate made the same ring measure
-    // as his feet standing 11 px through the ground, in every state, identically.
-    if (grounded && ringGate > 0.01 && !G.artProbe && !FC_AIR[b.st]) {
-      const rg = DRG_P.ring;
-      const hotStat = b.st === 'hymn' || b.st === 'forgebell' || b.st === 'meltwarn';
-      const ra = (0.2 + Math.sin(b.anim * 2.6) * 0.07 + (hotStat ? 0.22 : 0) + wk * 0.25) * ringGate;
-      const rw2 = 95, rh2 = 15;
-      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= ra;
-      c.drawImage(im, rg[0], rg[1], rg[2], rg[3], -rw2, -rh2 * 0.62, rw2 * 2, rh2 * 2);
-      c.restore();
-    }
-
-    const shk = b.hurtT > 0 ? 1.2 : 0;
-    const heroPose = b.st === 'hymn' || b.st === 'forgebell' || b.st === 'meltwarn' || fc.roarT > 0;
-
-    if (b.st === 'dorm') {
-      // ASLEEP IN THE NEST: the composed sleeping pose — body flat, tail
-      // wrapped, wings folded over the back, head down on a tucked forepaw
-      drgSleep(c, b.anim, 0);
-    } else if (b.st === 'intro') {
-      const t2 = b.t || 0;
-      if (wakeK2 < 0.45) {
-        // the stir: head and chest come off the ground first, the chest
-        // light climbing through the seams, the whole machine knocking
-        const u = wakeK2 / 0.45;
-        c.save();
-        if (u > 0.3) c.translate(drgDrawRange(-1, 1) * u * 2.5, drgDrawRange(-1, 1) * u);
-        drgSleep(c, b.anim, u);
-        c.restore();
-      } else if (t2 <= 0.6 && !b.nestLanded) {
-        // ON THE WING: down from the roost, nose tipped into the glide
-        drgFig(c, 'fly', wk, 0.6, clamp((b.vy || 0) / 2400, -0.22, 0.28));
-      } else if (b.nestLanded) {
-        // TOUCHDOWN: the landing squash settling out as the fight begins
-        const ls = clamp(t2 / 0.1, 0, 1);
-        c.translate(0, 4 * ls);
-        c.scale(1 + 0.07 * ls, 1 - 0.09 * ls);
-        drgFig(c, 'idle', wk, ls * 2, 0);
-        drgGlow(c, 12, -78, 16, 0.3, false);
-      } else {
-        // IGNITION: he rears into the authored flying figure as the horn
-        // of the foundry sounds — mouth and core flooding, ring catching
-        const u = (wakeK2 - 0.45) / 0.55;
-        const fl = Math.max(0, 1 - Math.abs(wakeK2 - 0.62) / 0.3);
-        c.save();
-        c.translate(0, -(4 + u * 9));
-        c.scale(HR, HR);
-        drgFig(c, 'hero', 0, (1 - u) * 2.5 + fl * 2, -0.04 - u * 0.05);
-        drgGlow(c, 266, -292, 20 + fl * 40, 0.3 + fl * 0.6, fl > 0.4);
-        drgGlow(c, 40, -230, 26 + fl * 22, 0.22 + fl * 0.4, false);
-        c.restore();
-      }
-    } else if (b.stagT > 0 || b.st === 'daze' || b.st === 'stagger'
-      || (b.st === 'recover' && (b.recMv === 'vent' || b.recMv === 'drop'))) {
-      // SILENCED: her song killed his — grounded, slumped, the light dimmed.
-      // The hit-group break slumps him the same way: the light goes out of
-      // the bell and the body sags, which is the read for "hit it now".
-      // So does every opening the new moves leave (js/furnace-fight.js): the
-      // vents cooling after the backdraft, the sprawl after the drop, and the
-      // choke after a parried breath — ONE picture for "now", fight-wide.
-      c.translate(0, 4);
-      drgFig(c, 'idle', wk, b.st === 'stagger' ? 3 : 1.6, b.st === 'recover' && b.recMv === 'drop' ? 0.09 : 0.06, 0.85);
-      c.save(); c.globalAlpha *= 0.4; c.fillStyle = '#1a0a06';
-      c.beginPath(); c.ellipse(30, -100, 26, 18, 0.2, 0, 7); c.fill(); c.restore();
-    } else if (b.st === 'ventwarn' || b.st === 'vent') {
-      // THE BELLOWS. The breath: rocked back on the haunches, the chest
-      // drawn up and in, the core in it swelling to white — then the lunge
-      // that throws the fire (the cone itself is fcDrawFx's, in world space)
-      const warm = b.st === 'ventwarn';
-      const dur = b.phase === 2 ? FC.ventTell2 : FC.ventTell;
-      const k = warm ? clamp(1 - (b.t || 0) / dur, 0, 1) : 1;
-      c.save();
-      if (warm) {
-        c.translate(-8 * k, 0);
-        c.scale(1 - 0.1 * k, 1 + 0.1 * k);
-        drgFig(c, 'idle', wk, 0.4 + k * 1.6 + shk, -0.14 * k);
-      } else {
-        c.translate(12, 2);
-        drgFig(c, 'idle', wk, 1.4 + shk, 0.14);
-      }
-      c.restore();
-      drgGlow(c, warm ? 18 : 34, -82, 12 + k * 30, 0.3 + k * 0.5, !warm || k > 0.6);
-    } else if (b.st === 'dropcrouch' || FC_AIR[b.st]) {
-      // THE DROP: the authored FLY figure. Gathered on the ground (the wings
-      // up, the body sunk onto the haunches) is the tell; on the wing over
-      // her it tracks; locked it holds and shakes; then it falls nose-first.
-      if (b.st === 'dropcrouch') {
-        const k = clamp(1 - (b.t || 0) / FC.dropTell, 0, 1);
-        c.scale(1 + 0.06 * k, 1 - 0.14 * k);
-        drgFig(c, 'fly', wk, k * 1.6 + shk, 0.05 + 0.06 * k);
-      } else if (b.st === 'dive') {
-        c.scale(0.94, 1.08);
-        drgFig(c, 'fly', wk, 0.8 + shk, 0.32);
-      } else {
-        const lock = b.st === 'droplock';
-        c.translate(0, lock ? 0 : Math.sin(b.anim * 18) * 2);
-        drgFig(c, 'fly', wk, (lock ? 1.2 : 0) + shk, lock ? 0.12 : -0.08);
-      }
-    } else if (heroPose) {
-      // THE FORGE ROAR / ORB SUMMONING / MELTDOWN: the sheet's large flying
-      // figure — he rears onto the air, wings spread, and the foundry answers
-      let k = 0;
-      if (b.st === 'hymn') k = clamp(1 - (b.t || 0) / 1.0, 0, 1);
-      else if (b.st === 'forgebell') k = clamp(1 - (b.t || 0) / 1.35, 0, 1);
-      else if (b.st === 'meltwarn') k = wk;
-      else k = 1;
-      const wind = (b.windT || 0) > 0 ? 1.4 : 0;
-      c.save();
-      c.translate(0, -(4 + k * 9) + Math.sin(b.anim * 3.2) * 2);
-      c.scale(HR, HR);
-      drgFig(c, 'hero', wk, wind + shk, -0.04 - k * 0.05);
-      // THE TELL'S OWN LIGHT. The reared figure is twice his standing height,
-      // so the shared wash behind him (Boss.draw) covers a fraction of it, and
-      // tests/artbible.cjs measured the hymn's wind-up at 17.9% amber against
-      // a 10.6% rest — under the +8 the bible asks for. While the bells (or the
-      // forge bell) wind up, the upper body takes the warning colour itself.
-      if ((b.st === 'hymn' || b.st === 'forgebell') && k > 0 && !b.dead) {
-        c.save(); c.globalCompositeOperation = 'lighter';
-        const tg = c.createRadialGradient(80, -300, 12, 80, -300, 290);
-        tg.addColorStop(0, 'rgba(255,194,74,' + (0.22 + 0.4 * k) + ')');
-        tg.addColorStop(0.55, 'rgba(255,194,74,' + (0.1 + 0.22 * k) + ')');
-        tg.addColorStop(1, 'rgba(255,194,74,0)');
-        c.fillStyle = tg; c.beginPath(); c.ellipse(80, -300, 290, 250, 0, 0, 7); c.fill();
-        c.restore();
-      }
-      // the mouth: heat gathers through the windup, flashes on every peal
-      const mp = fc.pulseT > 0 ? fc.pulseT / 0.25 : 0;
-      drgGlow(c, 266, -292, 22 + k * 22 + mp * 24, 0.35 + k * 0.3 + mp * 0.5, mp > 0.4);
-      // core flare under the chest plating
-      drgGlow(c, 40, -230, 30 + Math.sin(b.anim * 6) * 5 + k * 14, 0.25 + k * 0.25, false);
-      // wing-flap gusts on the peals (cosmetic wind, no new damage)
-      if (mp > 0.25) {
-        c.save(); c.globalCompositeOperation = 'lighter';
-        c.lineCap = 'round';
-        for (let i = 0; i < 2; i++) {
-          const gy2 = -250 - i * 70, sw2 = (1 - mp) * 110;
-          const gg = c.createLinearGradient(-200 - sw2, 0, -60 - sw2, 0);
-          gg.addColorStop(0, 'rgba(255,215,106,0)');
-          gg.addColorStop(0.6, 'rgba(255,215,106,' + (0.34 * mp) + ')');
-          gg.addColorStop(1, 'rgba(255,215,106,0)');
-          c.strokeStyle = gg; c.lineWidth = 7;
-          c.beginPath(); c.moveTo(-200 - sw2, gy2 + i * 16);
-          c.quadraticCurveTo(-130 - sw2, gy2 + 30, -60 - sw2 * 0.4, gy2 + 8);
-          c.stroke();
-        }
-        c.restore();
-      }
-      c.restore();
-    } else if (b.st === 'slamwarn' || fc.slamT > 0) {
-      // TAIL SLAM. The warn coils the authored tail overhead — that is the
-      // tell — then it cuts to planted-in-the-ground with NO smear between.
-      const warm = b.st === 'slamwarn';
-      const wt = warm ? clamp(1 - (b.t || 0) / 0.55, 0, 1) : 1;
-      c.translate(0, warm ? 3 : (fc.slamT > 0.3 ? 5 : 2));
-      drgFig(c, 'idle', wk, (warm ? 0.6 + wt * 1.8 : 0.8) + shk, warm ? -0.07 : 0.05);
-      // the authored tail piece, rooted at the rump
-      const ts = DRG_P.tail;
-      let ang;
-      if (warm) ang = -0.5 - wt * 1.45;                        // coils overhead
-      else if (fc.slamT > 0.2) ang = 0.52;                     // PLANTED
-      else ang = 0.52 - (1 - fc.slamT / 0.2) * 0.9;            // pulls out
-      c.save();
-      // the overlay hands back to the pose's own baked tail without a pop
-      if (!warm && fc.slamT < 0.08) c.globalAlpha *= fc.slamT / 0.08;
-      c.translate(-45, -58); c.rotate(ang);
-      if (warm && wt > 0.6) c.translate(drgDrawRange(-1.5, 1.5), drgDrawRange(-1.5, 1.5));
-      c.drawImage(im, ts[0], ts[1], ts[2], ts[3], -8, -ts[3] * PS * 0.5, ts[2] * PS, ts[3] * PS);
-      // flame tip glow
-      drgGlow(c, ts[2] * PS - 12, 0, 14 + wt * 8, 0.5, false);
-      c.restore();
-      occl(c, -45, -52, 14, 8, 0.4);
-      // stuck: the ground answers around the buried tip
-    } else if (!grounded) {
-      // airborne: the authored FLY pose, nose riding the arc
-      drgFig(c, 'fly', wk, shk, clamp((b.vy || 0) / 2400, -0.22, 0.22));
-    } else if (Math.abs(b.vx || 0) > 20) {
-      // the WALK pose with a weighty gait: the body sinks onto each planted
-      // side and every footfall kicks dust and a 1px shake
-      const ph = fc.gait || 0;
-      // Weight flexes about the planted feet; it does not lift the whole body.
-      const sink = Math.abs(Math.sin(ph)) * .015;
-      c.scale(1 + sink*.3, 1 - sink);
-      drgWalkRig(c, ph, wk, shk, Math.sin(ph) * 0.035);
-    } else {
-      // stand: breathing, the core light swelling and settling
-      c.scale(1, 1 + Math.sin(b.anim * 1.8) * .006);
-      drgFig(c, 'idle', wk, shk, Math.sin(b.anim * 1.8) * 0.012);
-    }
-
-    // grounded overlays -----------------------------------------------------
-    // ...and the openings keep the light OUT of the bell: the slumped picture
-    // is "hit it now", and a live core over it would read as a breath drawn
-    const slumped = b.st === 'daze' || b.st === 'stagger' || (b.st === 'recover' && (b.recMv === 'vent' || b.recMv === 'drop'));
-    const fcOwn = slumped || b.st === 'ventwarn' || b.st === 'vent' || b.st === 'dropcrouch' || FC_AIR[b.st];
-    if (!heroPose && !fcOwn && b.stagT <= 0 && b.st !== 'dorm' && b.st !== 'intro') {
-      const mk2 = DRG_MOUTH[!grounded ? 'fly' : (Math.abs(b.vx || 0) > 20 ? 'walk' : 'idle')];
-      // FIREBALL tell: heat climbs into the mouth as the lob comes due
-      if (b.st === 'idle' && (b.t || 0) < 0.6 && !b.hymn && !b.slag)
-        drgGlow(c, mk2[0], mk2[1], 10 + (1 - b.t / 0.6) * 12, 0.25 + (1 - b.t / 0.6) * 0.4, false);
-      // late hymn peals flash the mouth even after he has resumed walking
-      if (fc.pulseT > 0 && b.hymn)
-        drgGlow(c, mk2[0], mk2[1], 16 + fc.pulseT * 60, 0.3 + fc.pulseT * 1.6, true);
-      // chest core, always alive
-      drgGlow(c, 12, -78, 14 + Math.sin(b.anim * 5) * 2.5 + wk * 10, 0.16 + wk * 0.3, false);
+    // the slam's tell is ON THE WEAPON: the flame at his tail's tip flares as it coils overhead
+    if (cell && cell.tail && b.st === 'slamwarn' && !b.dead) {
+      const k = fcTellK(b);
+      drgGlow(c, cell.tail[0], cell.tail[1], 12 + k * 26, 0.3 + k * 0.55, k > 0.6);
     }
     c.restore();
     return true;
