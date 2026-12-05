@@ -522,3 +522,46 @@ with his reference frames.) What changed:
 
 Held by tests/k1-lair.cjs (F, G) and tests/nf-ambush.cjs.
 
+
+## 2026-12-05 — his decisions on the lair's round 2: "keep the branch in review, use an A4-only floor exception, and finish the art before merging"
+
+(His words as passed on, condensed.) "Keep the lair's 8 px roll; the boss arena can be flatter. Feet, landings and
+the tunnel entrance must match the painting more than they need 2 px more variation. Keep the terrain rule
+everywhere else." In kingdom-ground and solid-bodies the A4 minimum-roll assertion is replaced, for A4 by name, by
+ground contact (feet and paws on the painted top) and gate access (the threshold at floor height, never from the
+raised rock). "Yes to the wider backdrop and to one continuous broad-leaf hedge": the backdrop extended with no
+mirroring and no duplicated sun or cart wheel, measured before anything is painted; the hedge keeps all six hiding
+spots and reads as ONE mass. "Keep the perch collisions, but paint over the silver palm ledges so they read as
+natural rock or roots." The grey A3 approach is in the visual pass: its green line stalks replaced, its route not.
+Whatever art is still missing is written as GPT blocks. MERGE: wait — the proof is ONE uncut run at phone scale, A3
+to the tunnel, with this branch's regressions reported apart from what was already failing.
+
+With them came the START HERE pack (the same mountain: the gloom city, the gate in the rock under his perch, the
+painted walkable terrain, the cave passage) and the independent layers again. Done (js/lair.js, js/game.js,
+js/world.js, js/grass.js, tools/k1lair-cut.py):
+
+- THE ONE GATE is the pack's oblique gate (03), set in the plate's socket where 02 shows it (0.38 of its size, its
+  steps' foot on the floor line at the door), in place of the ring; the curtain closes its arch; the walk in goes up
+  its steps toward its own tunnel; its thick left rock is drawn over her as she goes in. A4.at and A14.ax are one
+  anchor (K1_GATE_AT). The purified lion's walk is as long as the arena he crosses, and he roars at his stop,
+  facing the door. Its cool stone takes the lair's warm light (a multiply, flagged: a warm repaint is a GPT block).
+- THE FLOOR: roll 0.32 kept; the gate's pad levelled at the arena's own floor; her feet, his paws on the collision
+  top along the whole arena, within 5 px of the painted top; the gate answers only on the floor.
+- THE PERCHES are rock: the pack's painted terrain (05) as their crown on a stem of the kingdom's rock, the same
+  collision.
+- THE HEDGE: tiles overlapping by almost half, each a little larger or smaller than its neighbours; the one strip
+  it should be is a GPT block.
+- HIS LINE: "I've been waiting for you." (5 tongues) after the drop, before the roar; no comic.
+- A3: the kingdom's far plane is the gloom city (01) in place of the pixel-style city; at A3's east end the cave
+  passage (06) opens onto the warm lair at the seam; the code-drawn grass stalks that showed while the grass picture
+  loaded are gone (nothing grows until it arrives; the room is rebuilt then).
+- MEASURED for the wider backdrop: 168 world px (224 plate px) uncovered at the west camera limit in every framing,
+  24 world px (31 plate px) at the top in the fight's framing, nothing at the east limit — the same at 844x390 and at
+  16:9 (the world view is 960x540 logical, letterboxed). His 600 px estimate was more than twice the need.
+- STILL MISSING, written as GPT blocks (docs/logbook/web/k1_lair.md, in docs/logbook/chatgpt/CLAWBYTE_CHATGPT.md):
+  the plate wider (until then its west edge is still mirrored: the second sun stays), the one hedge strip, the rock
+  perch outcrops (until then their stems are shaped in code and filled with the kingdom's rock), the gate's stone in
+  the lair's warm rock. Not done: A14 restaged as a damp passage (04 is a concept; A14's dash geometry is unchanged).
+
+Held by tests/k1-lair.cjs (A-H), tests/kingdom-ground.cjs and tests/solid-bodies.cjs (the A4 exception),
+tests/nf-ambush.cjs, tests/k2-door.cjs, tests/prompt-paste.cjs.

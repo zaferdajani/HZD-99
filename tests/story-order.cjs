@@ -143,6 +143,9 @@ const SHEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'story-sheet.json'
       for (const d of gateDoorsAll(id)) {
         G.gateWalk = null;
         player.x = gateWorldX(d) - player.w / 2; player.y = (def.h - 3) * TILE; player.vx = 0;
+        // (a door taken only from the floor — NULLFANG's, under his rock: js/game.js gateHere `floorOnly` — is walked
+        // to on the floor, standing, as she reaches it)
+        if (d.floorOnly && typeof groundColumnAt === 'function') { const gc = groundColumnAt(gateWorldX(d)); if (gc && gc.length) { player.y = Math.min.apply(null, gc) - player.h; player.on = true; } }
         // (a ring whose lock has opened is WOKEN in front of her before it will
         // carry her — two and a half seconds she does not choose, measured by
         // tests/ring-wake.cjs. The walker asks what can be REACHED, so it takes

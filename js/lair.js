@@ -40,10 +40,14 @@ const K1LAIR = Object.freeze({
   sock: [1440, 705], scale: 0.75,
   // where he sleeps: the rock's grass top over the socket, toward its lip (plate px, his paws' line)
   rest: [1100, 172],
-  // the socket's right jamb (plate px: its corners), drawn over her while she walks in under it
-  jamb0: [1552, 318], jamb1: [1671, 770],
-  // the mouth the curtain closes (plate px)
-  mouth: [1322, 1572],
+  // THE ONE GATE (START HERE pack, 2026-12-05: 03 the oblique Conduits gate cutout, set in the socket as 02 shows
+  // it): its scale on the plate (s, registered on 02's arch: 0.38 of its 1254 px), the foot of its steps (the
+  // threshold she stands on, 03 px) laid on the plate's threshold `sock`, the tunnel's vanishing point (03 px:
+  // the walk in goes toward it), and the near jamb's inner edge (03 px: the thick left rock and pillar drawn
+  // again over her while she walks in)
+  gate: Object.freeze({ s: 0.38, foot: [860, 1097], vp: [575, 607], near: 520 }),
+  // the arch's opening the curtain closes (plate px: 03's arch, 337..1121, at that scale and place)
+  mouth: [1241, 1539],
   wake: 1.4,                       // s, the eight poses from asleep to standing
   turnRate: 3.85,                  // faceVis per second: the fight's own turn (Boss.update)
   load: 0.3, air: 0.72, fore: 0.13, hind: 0.15, settle: 0.26,   // the drop's beats, s
@@ -52,8 +56,9 @@ const K1LAIR = Object.freeze({
   wait: 0.4,                       // s after she has the room before he wakes (her controls are hers throughout)
   artWait: 2.5,                    // s the wake waits for its strips before it goes on the filmed takes
   debrisT: 0.62, debrisW: 150,     // the contact debris: its eight poses' time and world width
+  line: 1.5,                       // s his line stands before the roar
 });
-const LAIR_KEYS = ['lairPlate', 'lairCurtain', 'lairHedge', 'lairFrond', 'nfLairWake', 'nfLairDrop', 'nfImpactDebris'];
+const LAIR_KEYS = ['lairPlate', 'lairCurtain', 'lairHedge', 'lairFrond', 'nfLairWake', 'nfLairDrop', 'nfImpactDebris', 'lairGate', 'lairLedge'];
 const LAIR_FX = [];          // the debris playing: { x, y, t, w, flip }
 
 function lairOn() {
@@ -139,15 +144,64 @@ function lairDrawGround(c2) {
   c2.restore();
   return true;
 }
-// ---- THE THRESHOLD'S NEAR ROCK -------------------------------------------------------------
-// The handoff's lip (02) does not register on this plate, so — as its note allows — the occluder is the
-// plate's own right jamb of the socket, drawn again over her while she walks in under it: the same pixels
-// as the backdrop, so nothing changes but that she goes behind the rock.
+// ---- THE ONE GATE, IN THE ROCK UNDER HIS PERCH ------------------------------------------------
+// (START HERE pack, 2026-12-05: "Raise the same right-edge rock shelf; put the single gate inside its foot
+// directly under the platform ... An elliptical oblique opening, thick near jamb, darker then farther
+// interior, hard threshold grounded in the arena") The gate is 03's cutout, set in the plate's socket where 02
+// shows it: the foot of its steps on the room's threshold line at the door's x, at one scale with the plate.
+// It is the door's picture in place of the ring (game.js drawGateDoor): no ring, no field, nothing drawn in
+// code. Its stone is cut cooler than the warm lair's rock; it takes the plate's warm light (a multiply of the
+// lair's own wash, cached once) — light placed on the art, never paint.
+let LAIR_GATE_LIT = null;
+function lairGateImg() {
+  const im = typeof MEDIA_RAW !== 'undefined' && MEDIA_RAW.lairGate;
+  if (!im || !im.naturalWidth) return null;
+  if (LAIR_GATE_LIT && LAIR_GATE_LIT.src === im) return LAIR_GATE_LIT.cv;
+  const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+  const x = cv.getContext('2d');
+  x.drawImage(im, 0, 0);
+  x.globalCompositeOperation = 'multiply'; x.globalAlpha = LAIR_GATE_TINT.k;
+  x.fillStyle = 'rgb(' + LAIR_GATE_TINT.rgb.join(',') + ')';
+  x.fillRect(0, 0, cv.width, cv.height);
+  // (multiply leaves the transparency as it was: the art's own alpha, put back)
+  x.globalCompositeOperation = 'destination-in'; x.globalAlpha = 1; x.drawImage(im, 0, 0);
+  LAIR_GATE_LIT = { src: im, cv };
+  return cv;
+}
+const LAIR_GATE_TINT = Object.freeze({ rgb: [255, 214, 178], k: 0.55 });
+// the gate's rect in the world (its full 1254 px cutout, at the shipped scale)
+function lairGateRect() {
+  const G0 = K1LAIR.gate, s = G0.s;
+  const [x0, y0] = lairW(K1LAIR.sock[0] - G0.foot[0] * s, K1LAIR.sock[1] - G0.foot[1] * s);
+  const w = 1254 * s * K1LAIR.scale;
+  return { x: x0, y: y0, w, h: w, k: w / 1254 };
+}
+function lairDrawGate(c2) {
+  if (!lairOn()) return false;
+  const im = lairGateImg(); if (!im) return false;
+  const R = lairGateRect();
+  c2.drawImage(im, R.x, R.y, R.w, R.h);
+  if (G.ringGates) { G.ringGates.n++; (G.ringGates.at || (G.ringGates.at = [])).push({ to: 'A14', key: 'lairGate', x: R.x, y: R.y, w: R.w, h: R.h, buried: false, goal: false }); }
+  return true;
+}
+// the arch's opening in the world (03 px 337..1121 across, 157 its crown, 1097 the foot of the steps): what the
+// curtain closes
+function lairGateArch() {
+  const R = lairGateRect();
+  return { x0: R.x + 337 * R.k, y0: R.y + 157 * R.k, w: (1121 - 337) * R.k, h: (1097 - 157) * R.k };
+}
+// the walk in goes toward the tunnel's vanishing point (GATE_STORY.A4.depth is read from here)
+function lairGateDepth() {
+  const G0 = K1LAIR.gate, k = G0.s * K1LAIR.scale;
+  return [Math.round((G0.vp[0] - G0.foot[0]) * k), Math.round((G0.vp[1] - G0.foot[1]) * k)];
+}
+// THE NEAR JAMB: the gate's own thick left rock and pillar, drawn again over her while she walks in — the
+// same pixels as the gate, so nothing changes but that she goes behind the rock
 function lairDrawJamb(c2) {
-  if (!lairOn() || !lairReady('lairPlate')) return;
-  const im = MEDIA_RAW.lairPlate, s = K1LAIR.scale, [x0, y0] = K1LAIR.jamb0, [x1, y1] = K1LAIR.jamb1;
-  const [wx, wy] = lairW(x0, y0);
-  c2.drawImage(im, x0, y0, x1 - x0, y1 - y0, wx, wy, (x1 - x0) * s, (y1 - y0) * s);
+  if (!lairOn()) return;
+  const im = lairGateImg(); if (!im) return;
+  const R = lairGateRect(), n = K1LAIR.gate.near;
+  c2.drawImage(im, 0, 0, n * im.width / 1254, im.height, R.x, R.y, n * R.k, R.h);
 }
 // the curtain's box over the mouth (js/k2door.js asks it), its foot on the threshold
 function lairCurtainBox(gy) {
@@ -282,8 +336,11 @@ function lairStep(b, dt) {
     if (L.t >= K1LAIR.settle) {
       // THE FIGHT, ON ITS OWN CONTRACT: the native wake's last beat — the roar on the ground that holds
       // her (playerAwe), then idle with the hand-off grace (Boss.update 'intro'). No comic, no retreat.
+      // ...and before the roar, his one line (START HERE reference "03 LINE, THEN ROAR": "I've been waiting
+      // for you."): one short caption, no comic, in her language; the roar waits K1LAIR.line for it
       L.on = false; L.ph = 'done';
-      b.st = 'intro'; b.t = 1.0; b.roared = false;
+      b.st = 'intro'; b.t = 1.0 + K1LAIR.line; b.roared = false;
+      if (typeof G.toast === 'function' && typeof t === 'function') G.toast(t('nf_lair_line'));
       // (still facing the way he came down: if she is behind him now the fight turns him on the filmed
       // turn, never a one-frame flip)
       b.face = Math.sign(pcx - b.cx()) || L.dir; b.faceVis = L.dir;
@@ -341,7 +398,10 @@ function lairDrawDebris(c2, dt) {
 }
 
 // ---- THE CONTINUOUS COVER AND THE FRONDS (drawn by js/nfcover.js) ---------------------------
-const LAIR_HEDGE = { h: 122, step: 0.72, sink: 12 };
+// (ONE MASS, owner 2026-12-05: "keep all six hiding spots, but make it read as ONE mass" — the tiles overlap
+// by almost half and each is a touch larger or smaller than its neighbours, so no crown repeats at one size
+// on one beat; the one continuous strip it should be is a GPT block, docs/logbook/web/k1_lair.md)
+const LAIR_HEDGE = { h: 122, step: 0.56, sink: 16, vary: 0.1 };   // (sink: its foot in the painted grass, no strip of the far mist under it)
 // the hedge's tiles along the arena floor, from the west wall to short of the threshold
 let LAIR_HEDGE_CACHE = null;
 function lairHedgeTiles() {
@@ -349,13 +409,15 @@ function lairHedgeTiles() {
   if (LAIR_HEDGE_CACHE && LAIR_HEDGE_CACHE.g === G.roomDef && LAIR_HEDGE_CACHE.surf === (typeof surfRoom !== 'undefined' ? surfRoom : 0)) return LAIR_HEDGE_CACHE.list;
   const H = LAIR_HEDGE.h, w = H * LAIR_ART.hedge.w / LAIR_ART.hedge.h, step = w * LAIR_HEDGE.step;
   // (it ends short of the ring: the door stands clear in its tunnel, the hedge never behind its surface)
-  const x1 = Math.min(lairW(K1LAIR.mouth[0], 0)[0] - 40, lairDoorX() - 110);
+  // (to 110 px short of the door: the gate's own rock stands in front of its end — js/lair.js lairDrawGate)
+  const x1 = lairDoorX() - 110;
   const out = [];
   for (let x = -w * 0.2; x + w * 0.85 < x1; x += step) {
     const cx = x + w / 2;
     let gy = -1e9;
     for (let q = -0.4; q <= 0.4001; q += 0.1) gy = Math.max(gy, lairGround(cx + q * w));
-    out.push({ x: cx, w, h: H, gy: gy + LAIR_HEDGE.sink, flip: (out.length % 2) === 1 });
+    const k = 1 + LAIR_HEDGE.vary * Math.sin(out.length * 2.39 + 0.5);
+    out.push({ x: cx, w: w * k, h: H * k, gy: gy + LAIR_HEDGE.sink, flip: (out.length % 2) === 1 });
   }
   // the last tile set back so the band runs right up to its end (a tile is wider than the step)
   const last = out[out.length - 1];
@@ -425,9 +487,6 @@ function lairDrawFronds(c2, cl, tell, t) {
         // (the palm ledges' own art with it: until it lands the room draws its decks as bare teal
         // planks, which the wake beat caught over the hedge)
         if (typeof PLAT_OBJ !== 'undefined' && PLAT_OBJ.A && PLAT_OBJ.A.key) mediaFetch(PLAT_OBJ.A.key, id === K1LAIR.room ? 1 : 0);
-        // ...and the ring that stands in its socket
-        const rk = typeof ringGateFor === 'function' && typeof GATE_STORY !== 'undefined' && GATE_STORY[K1LAIR.room] && ringGateFor(GATE_STORY[K1LAIR.room]);
-        if (rk) mediaFetch(rk, id === K1LAIR.room ? 1 : 0);
       }
       if (lairOn() && G.boss && G.boss.kind === 'glitch' && !G.boss.dead && G.boss.st === 'dorm' && !G.boss.lair) lairStart(G.boss);
     } catch (e) { console.error(e); }
@@ -458,7 +517,9 @@ const LAIR_LIGHT = Object.freeze({ wash: [255, 214, 172], k: 0.1, from: 0.18 });
 (function lairGroundHook() {
   if (typeof drawInteriorFloor === 'function') {
     const F0 = drawInteriorFloor;
-    drawInteriorFloor = function () { const r = F0.apply(this, arguments); try { lairDrawGround(c); } catch (e) { console.error(e); } return r; };
+    // ...and the hedge band ON it: its foot in the painted grass, over the tile layer's own top (drawn before the tiles,
+    // the rolled collision top showed as a strip under its foot wherever it stood above the painting's level line)
+    drawInteriorFloor = function () { const r = F0.apply(this, arguments); try { if (lairDrawGround(c)) for (const T of lairHedgeTiles()) lairDrawHedge(c, T, NFC.t); } catch (e) { console.error(e); } return r; };
   }
   // ...and no grass crest over it (the fringe band and the bending grass are the room's own drawing of a
   // ground the plate has already painted)
@@ -514,5 +575,117 @@ let LAIR_SCAN = null;
       }
     } catch (e) { console.error(e); }
     return out;
+  };
+})();
+// THE PERCHES ARE ROCK (owner, 2026-12-05: "keep the perch collisions, but paint over the silver palm ledges so they
+// read as natural rock or roots"). In the lair the two ledges he dives from are the kingdom's standing ledge
+// (js/kingdom-ground.js drawPlatRock: a crown on a stem of the kingdom's own rock to the ground under it), its crown
+// the START HERE pack's painted walkable terrain (05: the grass top she stands on, the rock fascia under it). The
+// collision is the room's, unchanged: only the picture of it changes.
+const LAIR_PERCH_SET = Object.freeze({ rock: 1 });
+(function lairPerchHook() {
+  if (typeof platObjSet === 'function') {
+    const P0 = platObjSet;
+    platObjSet = function () { if (lairOn()) return LAIR_PERCH_SET; return P0.apply(this, arguments); };
+  }
+  if (typeof kgArtImg === 'function') {
+    const K0 = kgArtImg;
+    kgArtImg = function (name, id) {
+      if (/^ledge_/.test(name) && lairOn() && (id == null || id === K1LAIR.room)) {
+        if (typeof mediaFetch === 'function') mediaFetch('lairLedge');
+        return lairReady('lairLedge') ? MEDIA_IMG.lairLedge : null;
+      }
+      return K0.apply(this, arguments);
+    };
+  }
+  // (the tile bake is redone when the crown lands)
+  if (typeof kgArtSig === 'function') {
+    const S0 = kgArtSig;
+    kgArtSig = function (id) {
+      const s = S0.apply(this, arguments);
+      return id === K1LAIR.room && !(typeof isHero === 'function' && isHero()) && typeof tileArtState === 'function' ? s + '|' + tileArtState('lairLedge') : s;
+    };
+  }
+})();
+// ---- THE APPROACH: A3, FROM THE DARK CITY INTO THE LAIR ------------------------------------------
+// (START HERE pack, 2026-12-05, 06 "dark-city to bright-lair approach: same laid-out path with updated distant
+// city palette; no new trigger"; owner, 2026-12-05: "include the grey A3 approach in the visual pass") The far
+// plane of the kingdom is the gloom city (01, ZONE_VISTA.A); at A3's east end, where she walks out of the city
+// into the lion's quarter, the passage painting stands world-locked: its cave on the room's last stretch, the
+// warm lair beyond it at the seam into A4, its own floor line on the room's floor. Its west edge thins into
+// the city behind it (a fade of its own pixels, cached once). Drawn with the far plane (the backdrop's
+// grade over both). Backdrop only: no collider, no trigger, the route is the room's.
+const A3_PASSAGE = Object.freeze({
+  room: 'A3', scale: 0.6,
+  reveal: [1130, 627],     // 06 px: where the cave opens onto the bright lair, on its painted floor line
+  at: 1600,                // world x of that point in A3 (the seam into A4 is at 1664)
+  fade: 300,               // 06 px over which its west edge thins into the city
+});
+let A3_PASSAGE_CV = null;
+function a3PassageOn() {
+  return !(typeof isHero === 'function' && isHero()) && typeof G !== 'undefined' && G.roomId === A3_PASSAGE.room;
+}
+function a3PassageImg() {
+  const im = typeof MEDIA_RAW !== 'undefined' && MEDIA_RAW.a3Passage;
+  if (!im || !im.naturalWidth) return null;
+  if (A3_PASSAGE_CV && A3_PASSAGE_CV.src === im) return A3_PASSAGE_CV.cv;
+  const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+  const x = cv.getContext('2d');
+  x.drawImage(im, 0, 0);
+  // (over the whole picture: destination-in clears whatever the fill does not cover)
+  const g = x.createLinearGradient(0, 0, cv.width, 0), f = A3_PASSAGE.fade / cv.width;
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(f, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+  x.globalCompositeOperation = 'destination-in'; x.fillStyle = g; x.fillRect(0, 0, cv.width, cv.height);
+  A3_PASSAGE_CV = { src: im, cv };
+  return cv;
+}
+function a3DrawPassage(px, py) {
+  if (!a3PassageOn()) return false;
+  const im = a3PassageImg(); if (!im) return false;
+  const s = A3_PASSAGE.scale, fl = (G.roomDef.h - 2) * TILE;
+  const x0 = A3_PASSAGE.at - A3_PASSAGE.reveal[0] * s, y0 = fl - A3_PASSAGE.reveal[1] * s;
+  const k = (typeof WORLD_VIEW !== 'undefined' && WORLD_VIEW.k) || 1;
+  c.save();
+  c.translate(480, 270); c.scale(k, k); c.translate(-480, -270);
+  c.translate(-Math.round(px), -Math.round(py));
+  c.drawImage(im, x0, y0, im.width * s, im.height * s);
+  c.restore();
+  return true;
+}
+(function a3PassageHook() {
+  if (typeof drawZoneVista !== 'function') return;
+  const V0 = drawZoneVista;
+  drawZoneVista = function (P, zone, px, py) {
+    const out = V0.call(this, P, zone, px, py);
+    try {
+      if (a3PassageOn()) {
+        if (typeof mediaFetch === 'function') mediaFetch('a3Passage');
+        a3DrawPassage(px == null ? camSX() : px, py == null ? camSY() : py);
+      }
+    } catch (e) { console.error(e); }
+    return out;
+  };
+})();
+// ...and the stem under each crown is the same painted stone as the crown's own fascia (05's rock, below its grass), not
+// the meadow's teal wall texture, which read as a box behind the hedge
+let LAIR_STEM_TEX = null;
+(function lairStemHook() {
+  if (typeof kgPattern !== 'function') return;
+  const K0 = kgPattern;
+  kgPattern = function (p2, kind) {
+    if (kind === 'wall' && lairOn() && lairReady('lairLedge')) {
+      const im = MEDIA_RAW.lairLedge;
+      if (!LAIR_STEM_TEX || LAIR_STEM_TEX.src !== im) {
+        const y0 = Math.round(im.naturalHeight * 0.42), h = im.naturalHeight - y0;
+        const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = h * 2;
+        const x = cv.getContext('2d');
+        // (the band, and under it the band upside down, so the stone tiles down a stem with no seam line)
+        x.drawImage(im, 0, y0, cv.width, h, 0, 0, cv.width, h);
+        x.save(); x.translate(0, h * 2); x.scale(1, -1); x.drawImage(im, 0, y0, cv.width, h, 0, 0, cv.width, h); x.restore();
+        LAIR_STEM_TEX = { src: im, cv };
+      }
+      try { return p2.createPattern(LAIR_STEM_TEX.cv, 'repeat'); } catch (e) { return null; }
+    }
+    return K0.apply(this, arguments);
   };
 })();

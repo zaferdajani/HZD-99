@@ -114,7 +114,8 @@ const PORT = process.env.TEST_PORT || 8220;
     { const cv = document.createElement('canvas'); cv.width = 1600; cv.height = 700; const q = cv.getContext('2d');
       const D = q.drawImage.bind(q); let n = 0, faded = 0, filt = 0;
       q.drawImage = function () { n++; if (q.globalAlpha < 0.999) faded++; if (q.filter && q.filter !== 'none') filt++; return D.apply(q, arguments); };
-      nfCoverDrawBack(q); nfCoverDrawFront(q); out.front = { draws: n, faded, filt, art: !!(MEDIA_RAW.lairHedge && MEDIA_RAW.lairHedge.naturalWidth && MEDIA_RAW.lairFrond && MEDIA_RAW.lairFrond.naturalWidth) }; }
+      // (since 2026-12-05 the lair's band is drawn with its painted ground, over the tile layer: js/lair.js lairGroundHook)
+      nfCoverDrawBack(q); for (const T of lairHedgeTiles()) lairDrawHedge(q, T, NFC.t); nfCoverDrawFront(q); out.front = { draws: n, faded, filt, art: !!(MEDIA_RAW.lairHedge && MEDIA_RAW.lairHedge.naturalWidth && MEDIA_RAW.lairFrond && MEDIA_RAW.lairFrond.naturalWidth) }; }
     // ---- 3. THE AMBUSH, forced, from each clump: her standing still at it, and her reading it
     const hurts = []; const PH = player.hurt.bind(player);
     player.hurt = function (d, x, src) { hurts.push(String(src || '')); return PH.apply(this, arguments); };

@@ -411,7 +411,8 @@ function nfCoverDrawBack(c) {
   }
   // the lair's hedge, one continuous band along the arena's floor in front of the meadow beyond and
   // behind every body (js/lair.js)
-  if (typeof lairHedgeTiles === 'function') for (const T of lairHedgeTiles()) lairDrawHedge(c, T, NFC.t);
+  // (the lair's band is drawn with the lair's painted ground, over the tile layer: js/lair.js lairGroundHook)
+  if (typeof lairHedgeTiles === 'function' && !(typeof lairOn === 'function' && lairOn())) for (const T of lairHedgeTiles()) lairDrawHedge(c, T, NFC.t);
 }
 // ---- THE CAMERA: his fight, like every boss fight, is framed as the whole arena and held still
 // (js/engine.js updateCam, owner 2026-11-25) — the leaves, the palms and both of them in one picture.

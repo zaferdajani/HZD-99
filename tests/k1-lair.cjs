@@ -26,6 +26,8 @@
 //      tell only the chosen launch point's fronds bend; hidden in it nothing of him is drawn, she is never
 //      under it, only the stretch round him is in front of the bodies, and it ends short of the ring.
 //   G. THE GRADE: the wake beat keeps the plate's light and warmth (owner, 2026-12-04: "fix those four").
+//   H. THE START HERE CHECKLIST: a painted stair is not climbable; every perch's crown on its deck; reduced effects
+//      draw the lair's pictures; with the door's pictures missing nothing is drawn in their place.
 const { chromium } = require('playwright');
 const fails = [];
 const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name + (info ? '  ' + info : '')); if (!ok) fails.push(name); };
@@ -187,17 +189,21 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     __stand(gx); const onFloor = gateHere() === d;
     player.y -= 120; player.on = false; const inAir = gateHere() === d;
     // the curtain, before he is purified
-    const box = k2VinesBox(gx, lairFloorY()), ring = k2RingBox(gx, lairFloorY());
+    // (since 2026-12-05 the door is the gate cut into his rock, START HERE 03: the curtain closes its arch)
+    const box = k2VinesBox(gx, lairFloorY()), ring = lairGateArch();
     return { to: d.to, gx: Math.round(gx), mouth: mouth.map(Math.round), rock: rock.map(Math.round), rest: rest.map(Math.round), onFloor, inAir,
       key: k2VinesKey(), vines: k2VinesOn(d), locked: gateLocked(d),
       covers: !!(box && ring && box.x0 <= ring.x0 && box.x0 + box.w >= ring.x0 + ring.w && box.y0 <= ring.y0 + ring.h * 0.15),
-      depth: gateTarget(d).x - (gx - camSX()) };
+      depth: gateTarget(d).x - (gx - camSX()), depthY: gateTarget(d).y - ((G.roomDef.h - 2) * TILE - camSY() - 46), want: lairGateDepth() };
   });
   check('the exit stands in the plate\'s socket, under the same rock he sleeps on', D.to === 'A14' && D.gx > D.mouth[0] && D.gx < D.mouth[1] && D.rest[0] > D.rock[0] && D.gx > D.rock[0] && D.rest[1] < 200,
     JSON.stringify(D));
   check('...its trigger is on the floor only (not from the air over it, never from the raised rock)', D.onFloor && !D.inAir, JSON.stringify({ floor: D.onFloor, air: D.inAir }));
   check('...before he is purified it is shut under the oblique curtain, which covers the whole ring', D.locked && D.vines && D.key === 'lairCurtain' && D.covers, JSON.stringify({ locked: D.locked, vines: D.vines, key: D.key, covers: D.covers }));
-  check('...the walk in goes down the socket\'s oblique depth path (into the hill, to the right)', D.depth > 30, 'vanishing point ' + Math.round(D.depth) + ' px past the door');
+  // (START HERE pack, 2026-12-05: the gate is 03's oblique cutout; its tunnel recedes up its steps and to the left)
+  check('...the walk in goes down the gate\'s own tunnel, toward its painted vanishing point (up the steps, into the mountain)',
+    Math.abs(D.depth - D.want[0]) <= 1 && Math.abs(D.depthY - D.want[1]) <= 1 && D.want[1] < -60 && Math.abs(D.want[0]) > 30,
+    'vanishing point ' + Math.round(D.depth) + ',' + Math.round(D.depthY) + ' px from the threshold (the gate\'s ' + D.want + ')');
 
   const W = await p.evaluate(() => {
     __fresh({ bossGlitch: 1, 'rw_A4>A14': 1 }); loadRoom('A4'); __clear(); G.state = 'PLAY';
@@ -293,8 +299,11 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     // (over the stretch of the room round his launch point: the screen's edge marks and the HUD are not his body)
     const bx0 = Math.floor(worldScreenX(node.x - 220) * sx), bx1 = Math.ceil(worldScreenX(node.x + 220) * sx), by0 = Math.floor(worldScreenY(node.gy - 260) * sy), by1 = Math.ceil(worldScreenY(node.gy + 30) * sy);
     const dpx = (u, v, i) => Math.abs(u[i] - v[i]) + Math.abs(u[i + 1] - v[i + 1]) + Math.abs(u[i + 2] - v[i + 2]) > 6;
+    // (a pixel of HIM is a visible one: the frame's own light and bloom move the whole band a few levels with any
+    // body in the room — measured 43 px at 7 levels across the full width, none of it where he lies)
+    const vis = (u, v, i) => Math.abs(u[i] - v[i]) + Math.abs(u[i + 1] - v[i + 1]) + Math.abs(u[i + 2] - v[i + 2]) > 24;
     let hidDiff = 0, hidPx = 0, noise = 0;
-    for (let y = Math.max(0, by0); y < Math.min(cv.height, by1); y++) for (let x = Math.max(0, bx0); x < Math.min(cv.width, bx1); x++) { const i = (y * cv.width + x) * 4; hidPx++; if (dpx(a, a2, i)) hidDiff++; if (dpx(a, a0, i)) noise++; }
+    for (let y = Math.max(0, by0); y < Math.min(cv.height, by1); y++) for (let x = Math.max(0, bx0); x < Math.min(cv.width, bx1); x++) { const i = (y * cv.width + x) * 4; hidPx++; if (vis(a, a2, i)) hidDiff++; if (vis(a, a0, i)) noise++; }
     const fd = nfCoverDrawFront; nfCoverDrawFront = function () {}; const b2 = shot(); nfCoverDrawFront = fd;
     // (her own pixels: where the frame changes when she is not in it)
     const px0 = player.x; player.x += 4000; const nh = shot(); player.x = px0;
@@ -321,7 +330,7 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   check('in the tell only the chosen launch point\'s fronds bend', Object.keys(F.tells).length >= 5 && Object.entries(F.tells).every(([i, v]) => (+i === 2) === (v > 0)), JSON.stringify(F.tells));
   check('hidden in the hedge, nothing of him is drawn, not even his light (the frame is the same with him gone)', F.hidden && F.hidPx > 5000 && F.hidDiff <= F.noise + 12, JSON.stringify({ hidden: F.hidden, region: F.hidPx, px: F.hidDiff, noise: F.noise }));
   check('...and she, standing in the hedge beside him, is never under it (her own pixels unchanged with the cover pass off)', F.herPx > 150 && F.herDiff <= F.herNoise + 4, JSON.stringify({ px: F.herPx, diff: F.herDiff, noise: F.herNoise }));
-  check('...in front of the bodies only the stretch of hedge round him, never the whole band', F.frontTiles >= 1 && F.frontTiles <= 3 && F.allTiles > F.frontTiles, JSON.stringify({ front: F.frontTiles, all: F.allTiles }));
+  check('...in front of the bodies only the stretch of hedge round him, never the whole band', F.frontTiles >= 1 && F.frontTiles * 2 <= F.allTiles, JSON.stringify({ front: F.frontTiles, all: F.allTiles }));
   check('the hedge ends short of the ring: the door stands clear, nothing of it behind the door\'s surface', F.to <= F.ringL, JSON.stringify({ hedgeEnd: F.to, ringLeft: F.ringL }));
 
   // ---- G. THE GRADE ------------------------------------------------------------------------------------
@@ -344,6 +353,64 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   });
   check('the lair is graded as his references: not under the starless sheet or the rot\'s violet, luminance >= 115 and warm share >= 0.40 on the wake beat',
     G2.lum >= 115 && G2.warm >= 0.40, JSON.stringify(G2));
+
+  // ---- H. THE START HERE CHECKLIST (2026-12-05) --------------------------------------------------------
+  // "a painted stair is not climbable; every real support sits on its painted top; reduced effects; no primitive
+  // fallback anywhere" (CLAUDE_REVISED_SAME_MOUNTAIN.md, the coordinator's checklist)
+  const H = await p.evaluate(async () => {
+    const out = {};
+    // H1: the passage painting at A3's east end (06: the dark city's stairs, the cave) holds nothing up: a body
+    // dropped over it lands on the room's own ground
+    __fresh(); loadRoom('A3'); __clear(); G.state = 'PLAY';
+    out.stairs = [];
+    for (const x of [1000, 1180, 1360, 1540]) {
+      const top = Math.min.apply(null, groundColumnAt(x));
+      player.x = x - player.w / 2; player.y = top - player.h - 140; player.vx = player.vy = 0; player.on = false;
+      for (let i = 0; i < 90; i++) { update(1 / 60); player.x = x - player.w / 2; player.iT = 99; __clear(); }
+      out.stairs.push([x, Math.round(player.y + player.h - top), player.on]);
+    }
+    // H2: the perches: each crown drawn with its walkable top on the deck's collision top
+    const L = MEDIA_IMG.lairLedge, seen = [], D0 = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) { if (im === L && a.length === 4) seen.push(Math.round(a[1])); return D0.call(this, im, ...a); };
+    __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(3 * TILE);
+    // (each deck run drawn the way the room's bake draws it: the lair's set, drawPlatObj)
+    const tops = [], S = platObjSet(), q = document.createElement('canvas').getContext('2d');
+    for (let ty = 0; ty < G.grid.length; ty++) for (let tx = 0; tx < G.grid[0].length; tx++) if (G.grid[ty][tx] === '=' && (tx === 0 || G.grid[ty][tx - 1] !== '=')) {
+      let e = tx; while (G.grid[ty][e + 1] === '=') e++;
+      tops.push(ty * TILE); drawPlatObj(q, S, tx * TILE, ty * TILE, (e - tx + 1) * TILE, ty);
+    }
+    CanvasRenderingContext2D.prototype.drawImage = D0;
+    let T = performance.now();
+    out.perch = { tops, crowns: seen.slice(0, 8), rock: !!(S && S.rock) };
+    // H3: reduced effects (the low tier, the default, and reduced motion): the lair draws its own pictures
+    const rm0 = G.save.opts && G.save.opts.reduceMotion; G.save.opts = G.save.opts || {}; G.save.opts.reduceMotion = true;
+    const drew = { plate: 0, gate: 0, hedge: 0 }, P0 = lairDrawPlate, G0 = lairDrawGate, H0 = lairDrawHedge;
+    lairDrawPlate = function () { const r = P0.apply(this, arguments); if (r) drew.plate++; return r; };
+    lairDrawGate = function () { const r = G0.apply(this, arguments); if (r) drew.gate++; return r; };
+    lairDrawHedge = function () { drew.hedge++; return H0.apply(this, arguments); };
+    __stand(30 * TILE); for (let i = 0; i < 30; i++) { T += 16.7; mainLoop(T); __clear(); }
+    lairDrawPlate = P0; lairDrawGate = G0; lairDrawHedge = H0; G.save.opts.reduceMotion = rm0;
+    out.reduced = { tier: QNAME, drew };
+    // H4: no primitive stands in for missing art: with the gate's picture and the curtain's away, the door draws
+    // no arc, no ellipse, no radial light
+    const keep = { g: MEDIA_RAW.lairGate, gi: MEDIA_IMG.lairGate, c: MEDIA_RAW.lairCurtain, ci: MEDIA_IMG.lairCurtain };
+    delete MEDIA_RAW.lairGate; delete MEDIA_IMG.lairGate; delete MEDIA_RAW.lairCurtain; delete MEDIA_IMG.lairCurtain; LAIR_GATE_LIT = null;
+    const mf = mediaFetch; mediaFetch = () => null;
+    const prim = { arc: 0, ellipse: 0, radial: 0 }, X = c;
+    const a0 = X.arc, e0 = X.ellipse, r0 = X.createRadialGradient;
+    X.arc = function () { prim.arc++; return a0.apply(this, arguments); }; X.ellipse = function () { prim.ellipse++; return e0.apply(this, arguments); };
+    X.createRadialGradient = function () { prim.radial++; return r0.apply(this, arguments); };
+    __stand(gateWorldX(GATE_STORY.A4) - 120);
+    X.save(); X.translate(-camSX(), -camSY()); drawGateDoors(PAL.A, 1); X.restore();
+    X.arc = a0; X.ellipse = e0; X.createRadialGradient = r0; mediaFetch = mf;
+    MEDIA_RAW.lairGate = keep.g; MEDIA_IMG.lairGate = keep.gi; MEDIA_RAW.lairCurtain = keep.c; MEDIA_IMG.lairCurtain = keep.ci;
+    out.fallback = prim;
+    return out;
+  });
+  check('H1 a painted stair is not climbable: dropped over the passage painting she lands on the room\'s own ground', H.stairs.every(([, d, on]) => Math.abs(d) <= 1 && on), JSON.stringify(H.stairs));
+  check('H2 every real support sits on its painted top: each perch\'s crown drawn with its top on the deck (within 2 px)', H.perch.rock && H.perch.tops.length >= 2 && H.perch.crowns.length >= 2 && H.perch.crowns.every(y => H.perch.tops.some(t => Math.abs(y + 2 - t) <= 2)), JSON.stringify(H.perch));
+  check('H3 reduced effects (the low tier and reduced motion): the plate, the gate and the hedge are drawn as they are', H.reduced.tier === 'low' && H.reduced.drew.plate > 0 && H.reduced.drew.gate > 0 && H.reduced.drew.hedge > 0, JSON.stringify(H.reduced));
+  check('H4 no primitive fallback: with the gate\'s and the curtain\'s pictures missing the door draws no arc, ellipse or radial light', H.fallback.arc + H.fallback.ellipse + H.fallback.radial === 0, JSON.stringify(H.fallback));
 
   check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await b.close();

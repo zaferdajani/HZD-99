@@ -2173,3 +2173,12 @@ TEXT_LAYERS.push({
         nf_break_heard_road: 'Далеко на востоке по дороге ревёт NULLFANG — и рёв обрывается. На миг им ничто не управляет.',
         nf_break_bell: 'Над лугом отвечает колокол, и рёв возвращается, жёсткий. Приказ вписан в него снова.' },
 });
+// HIS ONE LINE IN THE LAIR (START HERE pack, 2026-12-05, the reference's "03 LINE, THEN ROAR"): after the drop, before
+// the roar, on the ground (js/lair.js). One short line, no comic.
+TEXT_LAYERS.push({
+  en: { nf_lair_line: "I've been waiting for you." },
+  ar: { nf_lair_line: 'كنتُ في انتظاركِ.' },
+  tr: { nf_lair_line: 'Seni bekliyordum.' },
+  zh: { nf_lair_line: '我一直在等你。' },
+  ru: { nf_lair_line: 'Я ждал тебя.' },
+});

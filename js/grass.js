@@ -170,7 +170,8 @@ function grassBodies(out) {
   out.length = 0;
   if (typeof player !== 'undefined' && player && !player.dead) out.push(player);
   for (const e of (G.enemies || [])) if (e && !e.dead && !e.calm && e.w && e.h) out.push(e);
-  if (G.boss && !G.boss.dead && G.boss.w) out.push(G.boss);
+  // (not NULLFANG hidden in his hedge: the grass bending over him gave away where he lay — tests/k1-lair.cjs F)
+  if (G.boss && !G.boss.dead && G.boss.w && !(typeof nfHidden === 'function' && nfHidden(G.boss))) out.push(G.boss);
   return out;
 }
 const GRASS_BODIES = [];

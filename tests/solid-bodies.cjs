@@ -110,6 +110,25 @@ const { chromium } = require('playwright');
           if (ys.length >= 19 && (!best || span > best.span)) best = { x, y: gc[0], span };
         }
         out.site = best;
+        // THE LION'S LAIR IS LEVEL BY ORDER (owner, 2026-12-05: "use an A4-only floor exception ... keep the lair's 8 px
+        // roll; the boss arena can be flatter. Feet, landings and the tunnel entrance must match the painting more than
+        // they need 2 px more variation. Keep the terrain rule everywhere else."): in A4, by name, the minimum slope this
+        // site needed is replaced by what the floor does instead — (a) her feet and his paws on the collision top, that
+        // top the painted top within the lair's 8 px roll; (b) the gate answers her on the floor and never from the raised rock
+        if (G.roomId === 'A4' && typeof lairFloorY === 'function') {
+          const top = (x) => Math.min.apply(null, groundColumnAt(x)), door = gateWorldX(GATE_STORY.A4), ex = { feet: [], paint: [], paws: [] };
+          for (let x = 2 * TILE; x < door - TILE; x += 3 * TILE) {
+            player.x = x - player.w / 2; player.y = top(x) - player.h - 6; player.vx = player.vy = 0; player.on = false;
+            for (let i = 0; i < 20; i++) { hold(); update(1 / 60); player.x = x - player.w / 2; player.iT = 99; }
+            ex.feet.push(Math.round(player.y + player.h - top(x))); ex.paint.push(Math.round(top(x) - lairFloorY())); ex.paws.push(Math.round(nfCoverGround(x) - top(x)));
+          }
+          player.x = door - player.w / 2; player.y = top(door) - player.h; player.on = true;
+          const def = GATE_STORY.A4, saveF = G.save.flags.bossGlitch; G.save.flags.bossGlitch = 1;
+          ex.floor = gateHere() === def;
+          player.y = lairRest()[1] - player.h; ex.rock = gateHere() === def;
+          G.save.flags.bossGlitch = saveF;
+          out.a4 = ex;
+        }
         FXGL.list.length = 0;
         const e = fx('cracks', best.x, best.y + 3, { rx: 210, ry: 30, dur: 1.7, col: '#8a3df0', hot: '#f1dcff', power: 1.3 });
         const w = fx('ground', best.x, best.y, { rx: 300, ry: 46, dur: 0.65, col: '#b06aff', hot: '#f1dcff', power: 1.35 });
@@ -187,7 +206,12 @@ const { chromium } = require('playwright');
     check('an effect drawn over the body still lights it', P.fxOver >= 6, '+' + P.fxOver + ' luminance under a flash');
     check('the swipe strip is the full take', R.swipe.full === true);
     check('raising the paw never removes body (no window through the chest)', R.swipe.min >= 0.96, 'wind-up cells ' + R.swipe.ratios.join(' ') + ' of the standing ' + R.swipe.stand + ' px');
-    check('the meadow has a slope to test on', R.site && R.site.span >= 12, JSON.stringify(R.site));
+    // (A4 by name: the exception above, in place of the slope the site needed)
+    if (R.a4) {
+      check('A4 (exception) a  her feet and his paws on the collision top, the painted top within the lair\'s 8 px roll', R.a4.feet.every(d => Math.abs(d) <= 1) && R.a4.paws.every(d => Math.abs(d) <= 1) && R.a4.paint.every(d => Math.abs(d) <= 8), JSON.stringify({ feet: R.a4.feet, paws: R.a4.paws, paint: R.a4.paint }));
+      check('A4 (exception) b  the gate answers her on the floor, never from the raised rock', R.a4.floor && !R.a4.rock, JSON.stringify({ floor: R.a4.floor, rock: R.a4.rock }));
+      check('...and there is ground to test the effects on', R.site && R.site.span >= 6, JSON.stringify(R.site));
+    } else check('the meadow has a slope to test on', R.site && R.site.span >= 12, JSON.stringify(R.site));
     check('a ground effect is born with the ground under it', R.prof.n === 65 && R.prof.finite >= 60 && R.prof.wave === true, JSON.stringify(R.prof));
     check('...the surface a body stands on, not a flat line', R.prof.span >= 10 && R.prof.worst <= 1, 'span ' + R.prof.span + ' px, worst ' + R.prof.worst + ' px off the heightfield');
     check('...and only ground effects are', R.prof.other === true);

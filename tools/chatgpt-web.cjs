@@ -40,6 +40,8 @@ function blocks(file) {
 const need = b => AGAIN.has(b.id) || !takes[b.id];
 const from = (file, keep) => blocks(file).filter(b => need(b) && (!keep || keep(b)));
 const PARTS = [
+  // (owner, 2026-12-05: "Whatever art is still missing after you use the two new zips: write the GPT blocks" — the lair)
+  ['00_k1_lair', 'FIRST: Kingdom 1, the lion\'s lair - the plate wider (no mirror), one hedge, the rock perches, the gate\'s warm rock', from('k1_lair')],
   ['00_wake_room_3', 'FIRST: her unplugging in the Cradle, with the cable she pulls out', from('wake_room3')],
   ['00_wake_room_2', 'FIRST: the played opening - the bulb, its burst, the Cradle\'s gauge, the hatch from outside', from('wake_room2')],
   ['00_glaciere_ice', 'FIRST: Glaciere\'s fight - the ice perches she leaps between, and her tornado', from('glaciere_ice')],
