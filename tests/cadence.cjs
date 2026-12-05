@@ -25,7 +25,8 @@ const { cadence } = require('../tools/cadence.cjs');
   const open3 = R.rows.slice(0, 3).map(kinds);
   check('each of the first three rooms teaches something and shows something', open3.every(k => k.lesson && k.other), JSON.stringify(open3));
   const a0 = R.rows.find(r => r.id === 'A0').fresh;
-  check('the first room past the gates holds the glimpse and the prize', a0.includes('NULLFANG glimpsed') && a0.includes('the prize out of reach'));
+  // (no glimpse of NULLFANG any more: the owner, 2026-12-04, keeps A2's meeting as his one pre-fight appearance)
+  check('the first room past the gates holds the prize, and no glimpse of him', a0.includes('the prize out of reach') && !a0.includes('NULLFANG glimpsed'));
   const firstFoe = R.rows.findIndex(r => r.fresh.some(f => /^machine /.test(f))), firstPerson = R.rows.findIndex(r => r.fresh.some(f => /^person /.test(f)));
   check('she meets something to fight before she meets someone to listen to', firstFoe >= 0 && firstFoe < firstPerson, R.rows[firstFoe].id + ' before ' + R.rows[firstPerson].id);
   if (fails.length) { console.log('\nFAILED: ' + fails.join(', ')); process.exit(1); }

@@ -1,0 +1,11 @@
+# Kingdom 1 / A4 Scrap Meadows: replacement art for the review branch
+
+Three approved-for-review asset candidates. This pack does not edit the game, change collision, approve a merge, or deploy anything. Use the current review branch and read the project's AGENTS.md, CLAUDE.md, and docs/DEVELOPMENT_AUTHORITY.md first.
+
+| File | Size | Integration |
+| --- | --- | --- |
+| A4_Meadow_Wide_Clean_Socket.png | 1188 × 612 | Exact IMG_9234 source at x=164, y=35. Added 164 px left and 35 px above. Right and bottom edges were not extended. Anchor the original content at its existing world position; offset the enlarged texture left/up by the additions at the same texel scale. This is the clean socket, not the ring/steps or vine variant. Keep the existing separate gate states and collision. |
+| A4_Continuous_Broadleaf_Hedge.png | 2048 × 924 | Straight stem baseline at row 923. Above row 647 is transparent. Preserve the one continuous foliage mass and all six existing hiding slots. The small leaves at either end are tapers, not hide sites. Keep the lion, eyes/glow, and collider governed by existing hidden-state rules. |
+| A4_Natural_Rooted_Rock_Perch.png | 1080 × 880 | Transparent padding of 40 px around a 1000 × 800 silhouette. The level visual contact line is near row 52, not the top of the PNG. Align the grass contact to the existing perch collider and match the visual width to its standable span. Do not use the image bounding box as a collider or turn the visible roots into new solid terrain. |
+
+The 1024 × 577 original region was verified pixel-for-pixel after compositing. This is a 16% left extension and 6% top extension rounded to whole pixels, not a claim that it covers the widest live camera. Test both camera limits and phone landscape on the named review build; never fill any remaining gap by mirroring or horizontally stretching the background. If a gap remains, report the measured uncovered width. Check the single sun and wheel, continuous cover, foot contact, safe landings, and uninterrupted passage into the original tunnel after purification. Preserve the agreed shallow arena profile and its contact/gate tests. A3 and the missing steps/transition have not been reauthored by this pack; keep the START HERE and later gate-layer references for that work. Record an uncut A3-to-gate proof before proposing a merge.

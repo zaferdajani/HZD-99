@@ -28,6 +28,8 @@ const MEDIA_SRC = {
     // the turn (a planted pivot through the front, LEFT to RIGHT) and the
     // standing idle — filmed 2026-11-13 from the same standing frame
     beastStudioTurn: 'assets/characters/beast/studio-turn.webp',
+    beastStudioTurnFront: 'assets/characters/beast/studio-turn-front.webp',
+    beastStudioTurnBack: 'assets/characters/beast/studio-turn-back.webp',
     beastStudioIdle: 'assets/characters/beast/studio-idle.webp',
     beastFall: 'assets/characters/beast/fall.webp',
     demon: 'assets/characters/demon-idle.png',
@@ -193,6 +195,22 @@ const MEDIA_SRC = {
     coverLeaf3: 'assets/characters/cover/leaf3.webp',
     coverLeaf4: 'assets/characters/cover/leaf4.webp',
     coverLeaf5: 'assets/characters/cover/leaf5.webp',
+    // THE LION'S LAIR (owner, 2026-12-04; js/lair.js, cut by tools/k1lair-cut.py from the GPT handoff):
+    // the continuous near hedge, the frond at a launch point, his wake and drop from the raised rock,
+    // the debris at his paws' contact, the lair's room plate and the oblique curtain
+    lairHedge: 'assets/characters/cover/hedge.webp',
+    lairFrond: 'assets/characters/cover/frond.webp',
+    nfLairWake: 'assets/characters/beast/lair-wake.webp',
+    nfLairDrop: 'assets/characters/beast/lair-drop.webp',
+    nfImpactDebris: 'assets/fx/nullfang/impact-debris.webp',
+    lairPlate: 'assets/backgrounds/lair_a4.webp',
+    lairCurtain: 'assets/backgrounds/lair_curtain.webp',
+    // the same mountain (START HERE, 2026-12-05): the one gate in the rock, the perches' rock crown, the kingdom's
+    // far city, and the passage from the dark city to the lair (A3's east end) — js/lair.js
+    lairGate: 'assets/backgrounds/lair_gate.webp',
+    lairPerch: 'assets/backgrounds/lair_perch.webp',
+    vistaGloom: 'assets/backgrounds/k1_gloom_city.webp',
+    a3Passage: 'assets/backgrounds/a3_passage.webp',
     floraA2: 'assets/characters/flora/a2.webp',   // cable creeper
     floraB1: 'assets/characters/flora/b1.webp',   // conduit reed
     floraB2: 'assets/characters/flora/b2.webp',   // conduit fan

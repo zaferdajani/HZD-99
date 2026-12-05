@@ -1742,7 +1742,7 @@ function drawGravehorn(c, b) {
   // state (an art harness posing one by name) is drawn in full light
   const dark = (b.st === 'dorm' || b.st === 'ghwake') ? clamp(b.dark == null ? 1 : b.dark, 0, 1) : 0;
   const fade = (b.st === 'retreat' || b.dead) ? clamp(b.fade || 0, 0, 1) : 0;
-  if (!G.artProbe && fade < 1) contactShadow(c, cx, fy, tv ? 110 : 150, 0.45 * (1 - fade));
+  if (!G.artProbe && fade < 1) groundShadow(c, cx, fy, tv ? 110 : 150, 0.45 * (1 - fade));
   if (tv) {
     // THE TURN: one whole-figure plate, hooves on his floor line, the weight
     // going down through the forehand as he comes round

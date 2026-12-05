@@ -437,7 +437,13 @@ function nfAmbChoose(b, dist, adist) {
   if (typeof nfCoverList !== 'function') return false;
   const L = nfCoverList();
   if (!L.length || !(b.coverCD <= 0)) return false;
-  if (!(b.st === 'stalk' || b.st === 'run' || (b.st === 'idle' && !b.openIdle && b.t <= 0))) return false;
+  // (and from the opening rest after a swipe once the swipe is all he has been doing: with her held in
+  // his reach every move ended in that rest, the leaves only ever start from a prowl, and the swipe was
+  // the only thing he did — fifty in a row against the west wall, measured, the leaves never once. The
+  // idle's own update chooses the next move the frame its rest runs out, so the rest is read in its last
+  // frames, as the dive reads it. The ledger: no one move repeated)
+  const swipeLoop = b.st === 'idle' && b.openIdle && b.t <= 0.05 && (b.swipeRun || 0) >= 2;
+  if (!(b.st === 'stalk' || b.st === 'run' || (b.st === 'idle' && !b.openIdle && b.t <= 0) || swipeLoop)) return false;
   // the perch dive keeps its turn (nfChoose): with cover across the whole floor (2026-11-25) a clump
   // is always in reach, and the leaves would take every chance the dive's clock ever got
   if (b.ambushCD != null && b.ambushCD <= 0 && b.ambushCD > -1e8) return false;
@@ -545,6 +551,11 @@ function nfDuelUpdate(U, b, dt) {
   if (b.st !== 'swipewarn' && b.st !== 'swipe') b.lungeLeft = null;
   // the hide: whole in the openings, turned while he acts or stands neutral
   if (b.st === 'idle' && st0 !== 'idle') b.openIdle = /swipe|recover|nullend|daze/.test(st0);
+  // swipes back to back with nothing else between them (nfAmbChoose's way out of the loop)
+  if (b.st !== pre.st) {
+    if (b.st === 'swipewarn' && pre.st !== 'swipe') b.swipeRun = (b.swipeRun || 0) + 1;
+    else if (!/^(idle|stalk|run|swipe|swipewarn)$/.test(b.st)) b.swipeRun = 0;
+  }
   b.hideK = NF_HID[b.st] ? 0 : (NF_ACT[b.st] || (b.st === 'idle' && !b.openIdle)) ? N.hide : 1;
   const ph = b.fury ? 3 : (b.phase || 1);
   const setT = (t) => { b.t = t; if (b._motionState === b.st) b._motionDuration = Math.max(0.05, t); };

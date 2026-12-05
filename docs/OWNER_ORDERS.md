@@ -537,3 +537,136 @@ that move blocked rather than calling it done ... Keep the fix out of production
 → docs/VFX_BLOCKED.md, docs/logbook/web/forge_hymn.md, tests/vfx-primitives.cjs; ledger art row 13x.
 *"You already have a bright chest. Make it brighter when the firing is happening. Shinier, glowing. Just before it
 shoots the fire."* → js/furnace.js fcCore (his own hottest pixels, added as light, peaking at the release).
+## 2026-12-04 — Kingdom 1: the lion's lair (pasted from GPT)
+
+"Implement and test Kingdom 1 only, in the canonical integration workspace. Use the darker distant city and
+the warm lair beyond the cave. Keep A2 as the one pre-fight appearance with the original comic and forward
+retreat. At A4, Nullfang wakes on the higher rock, lands, and starts the real fight without replaying the comic.
+Use continuous foliage cover, with only the chosen exit leaves shaking before the ambush. Move the existing exit
+under the same rock. Test the oblique threshold, vine reveal after purification, old saves, and both return
+anchors. Preserve the dash route toward the water section. Match the painted ground to the real collision surface
+and check near, middle, and far landings. Record the full route, one ambush dodge and one hit, and the door
+opening at phone gameplay scale. Flag what fails or isn't tested. No merge or deployment."
+
+Done in js/lair.js (the lair's plate world-locked to the door under the rock, the wake on the rock, the drop,
+the continuous hedge and the launch point's fronds, the oblique curtain over the socket), js/glimpse.js (the
+A0 glimpse retired), js/story-opening.js (the post-forge break is heard, not seen). Held by tests/k1-lair.cjs,
+tests/glimpse.cjs, tests/nf-break.cjs. BLOCKED on the START HERE pack that has not arrived: the darker distant
+city layer, the cave passage into the lair, the right-side Conduits gate art, the "I've been waiting for you"
+line (no approved recording).
+
+## 2026-12-04 — the lair beside his references: "Go ahead, fix those four and remove the banana clumps"
+
+(He compared the lair's four beats — wake on the rock, landing, ambush cover, door after purification —
+with his reference frames.) What changed:
+
+- THE BANANA CLUMPS ARE GONE from A4. His hiding places are six points along the one low hedge band
+  (js/world.js A4 `cover`, `'h'` nodes; js/nfcover.js); only the chosen point's fronds bend in the tell; in
+  front of the bodies only the stretch of hedge round him is drawn, so it never covers her or a hazard;
+  hidden, nothing of him shows — not even his light, which had glowed through the leaves (js/game.js
+  drawLights). Tell timings, target lock and damage unchanged.
+- THE GREEN LINES: the room's own grass crest and the meadow's flora are not drawn over the painted ground;
+  the plate also covers the closing wall column at the east end (no straight lit wall).
+- THE GRADE: the lair is not under the STARLESS world sheet (40% black, an empty fight trail hashes to it) or
+  the rot's violet, nor the scan overlay's second vignette. Wake beat luminance 74 -> 134 (his 134), warm
+  share 0.39 -> 0.48 (his 0.42); landing 72 -> 128, cover 74 -> 125 (his 126), door 77 -> 100 (his 99).
+- THE GATE AFTER PURIFICATION stands clear in its painted socket: the hedge ends short of it, its surface lets
+  the dark tunnel show through (`field: 0.5`), no stand-in monument while its plate loads.
+- His ambush no longer locks out behind an endless swipe at the wall (js/nullfang-duel.js nfAmbChoose).
+- Not fixed, flagged: past the plate's west edge the room shows the plate mirrored (a second sun, a second
+  cart wheel) on the left of the screen in the west half — it needs the plate painted wider (art, not code).
+  The lair's level painted ground and the kingdom's rolling-ground rule disagree: at roll 0.32 the floor stays
+  within 4 px of the painting, and tests/kingdom-ground.cjs (A4 swell 8.2 of 10, a 110 px flat) and
+  tests/solid-bodies.cjs (no 12 px slope in A4) fail; both pass on the base build. His call.
+
+Held by tests/k1-lair.cjs (F, G) and tests/nf-ambush.cjs.
+
+
+## 2026-12-05 — his decisions on the lair's round 2: "keep the branch in review, use an A4-only floor exception, and finish the art before merging"
+
+(His words as passed on, condensed.) "Keep the lair's 8 px roll; the boss arena can be flatter. Feet, landings and
+the tunnel entrance must match the painting more than they need 2 px more variation. Keep the terrain rule
+everywhere else." In kingdom-ground and solid-bodies the A4 minimum-roll assertion is replaced, for A4 by name, by
+ground contact (feet and paws on the painted top) and gate access (the threshold at floor height, never from the
+raised rock). "Yes to the wider backdrop and to one continuous broad-leaf hedge": the backdrop extended with no
+mirroring and no duplicated sun or cart wheel, measured before anything is painted; the hedge keeps all six hiding
+spots and reads as ONE mass. "Keep the perch collisions, but paint over the silver palm ledges so they read as
+natural rock or roots." The grey A3 approach is in the visual pass: its green line stalks replaced, its route not.
+Whatever art is still missing is written as GPT blocks. MERGE: wait — the proof is ONE uncut run at phone scale, A3
+to the tunnel, with this branch's regressions reported apart from what was already failing.
+
+With them came the START HERE pack (the same mountain: the gloom city, the gate in the rock under his perch, the
+painted walkable terrain, the cave passage) and the independent layers again. Done (js/lair.js, js/game.js,
+js/world.js, js/grass.js, tools/k1lair-cut.py):
+
+- THE ONE GATE is the pack's oblique gate (03), set in the plate's socket where 02 shows it (0.38 of its size, its
+  steps' foot on the floor line at the door), in place of the ring; the curtain closes its arch; the walk in goes up
+  its steps toward its own tunnel; its thick left rock is drawn over her as she goes in. A4.at and A14.ax are one
+  anchor (K1_GATE_AT). The purified lion's walk is as long as the arena he crosses, and he roars at his stop,
+  facing the door. Its cool stone takes the lair's warm light (a multiply, flagged: a warm repaint is a GPT block).
+- THE FLOOR: roll 0.32 kept; the gate's pad levelled at the arena's own floor; her feet, his paws on the collision
+  top along the whole arena, within 5 px of the painted top; the gate answers only on the floor.
+- THE PERCHES are rock: the pack's painted terrain (05) as their crown on a stem of the kingdom's rock, the same
+  collision.
+- THE HEDGE: tiles overlapping by almost half, each a little larger or smaller than its neighbours; the one strip
+  it should be is a GPT block.
+- HIS LINE: "I've been waiting for you." (5 tongues) after the drop, before the roar; no comic.
+- A3: the kingdom's far plane is the gloom city (01) in place of the pixel-style city; at A3's east end the cave
+  passage (06) opens onto the warm lair at the seam; the code-drawn grass stalks that showed while the grass picture
+  loaded are gone (nothing grows until it arrives; the room is rebuilt then).
+- MEASURED for the wider backdrop: 168 world px (224 plate px) uncovered at the west camera limit in every framing,
+  24 world px (31 plate px) at the top in the fight's framing, nothing at the east limit — the same at 844x390 and at
+  16:9 (the world view is 960x540 logical, letterboxed). His 600 px estimate was more than twice the need.
+- STILL MISSING, written as GPT blocks (docs/logbook/web/k1_lair.md, in docs/logbook/chatgpt/CLAWBYTE_CHATGPT.md):
+  the plate wider (until then its west edge is still mirrored: the second sun stays), the one hedge strip, the rock
+  perch outcrops (until then their stems are shaped in code and filled with the kingdom's rock). Not done: A14
+  restaged as a damp passage (04 is a concept; A14's dash geometry is unchanged).
+
+Held by tests/k1-lair.cjs (A-H), tests/kingdom-ground.cjs and tests/solid-bodies.cjs (the A4 exception),
+tests/nf-ambush.cjs, tests/k2-door.cjs, tests/prompt-paste.cjs.
+
+Then the review of round 3 (2026-12-05, before he sees it again), four things visible in the side-by-sides:
+
+- A3's EAST END still read as "a bright green wavy line over dark rock" — his "green lines". The grass card there is
+  graded once into the colour of the grass on the dark side of the cave passage (06): measured there 58,90,61, the
+  card 104,174,67, each channel scaled by the ratio (js/grass.js GRASS_GRADE). The band on screen went from luminance
+  110 (top tenth 150) to 81 (top tenth 100); 06's dark-side grass is 88. Its route and its shape are unchanged.
+- THE GATE stood on the meadow as a separate boulder ring, cooler than the plate. 03's own boulder is matted off
+  (tools/k1lair-cut.py gate_matte: an outline along the ring's outer cables and the steps' plinth, pulled in 16 px and
+  softened 5): only the metal ring, its boxes, its steps and the tunnel are drawn, so the socket's rock in the plate
+  (01) frames it and comes over its outer edge, as in 02; the ring moved 22 plate px right into the socket's mouth.
+  The GPT block for a warm repaint of the boulder is dropped: nothing of the boulder is drawn now. The near jamb drawn
+  over her as she walks in is only the pillar's inner face now (it cut the purified lion's head off beside the steps),
+  and it darkens with the room at the end of the walk (it stood lit over the black). After a real wake he stands at
+  his stop whole in the frame (his body 1040..1124 world px in a view of 776..1408).
+- HIS LINE was ghosted. A spoken line is now its own caption kind ('voice', js/overlay.js CAP_VOICE): 31 px on the
+  960 frame (18 px on the phone's 566 px canvas, was 13) on a band 90% dark through its middle; measured at full,
+  17:1 text to band. It stays 3.8 s once typed and fades in 0.8 s; the same few words in all five tongues.
+- THE STACK after the purification (five reward lines and the infection box at once) is not this branch's: none of
+  those lines or that box was added or changed here. Left as it was, listed as found.
+
+Then his GPT art for the three blocks arrived (2026-12-05: A4_Meadow_Wide_Clean_Socket, A4_Continuous_Broadleaf_Hedge,
+A4_Natural_Rooted_Rock_Perch; archived whole in assets/source/k1lair/ with the pack's README, QA and checksums). In the
+game (tools/k1lair-cut.py, js/lair.js):
+
+- THE MEADOW, WIDER. The pack's 1024 x 577 picture is the game's 1671 x 941 plate (registered: mean difference 2.5 of
+  255 at no shift), so the plate is not downgraded: its new west and top strips are taken from the wide picture at
+  the plate's own scale (1.632) and joined over 24 px: 268 px west, 57 on top (1939 x 998). Measured in the real build
+  at 844x390 and 16:9 (the same: the view is letterboxed), at both ends of the room, in the fight's frame and after
+  it: nothing uncovered anywhere (in the fight's frame the painting reaches 33 world px past the view's west edge and
+  23 over its top; after it, 13 past the east edge). The mirrored west edge is gone: the painting is drawn once, at its
+  own place, never mirrored and never stretched. One sun and one cart wheel on screen at the west limit.
+- THE HEDGE, ONE STRIP. Its foliage is 2048 x 277 (7.4 : 1); the band is 1200 world px from the west wall to short of
+  the gate. (b) at the old 122 px it is 902 px long and would have to repeat: not done. (a) laid once at one scale it
+  is 162 px tall (the reference's own hedge, measured on its cover plate, is about 157). It is drawn once, its foot
+  following the floor column by column; all six hiding places keep their rules (he is not drawn, his light and the
+  grass bending are off) and over each the leaves stand at least 101 px above the ground against his 56. Its end
+  leaves are tapers; the sixth hiding place ends where the east taper begins.
+- THE PERCH. Its grass line (row 53 of the picture) is laid on each perch's walkable top and the line's width
+  (941 px) on the deck's 160; the rock and roots go down 134 px into the painted floor. It replaces the stem shaped in
+  code entirely; the collisions are the room's. It is drawn with the floor in front of the hedge: at 162 px the hedge
+  hid the 128 px pillar whole.
+- FLAGGED: the hedge's five big fan crowns stand at an even beat and read as a repeat although nothing repeats; the
+  perch's top is wider than its waist (about 20 px over air each side of its 160); the wide picture's top strip has
+  light-blue rectangles along its upper edge, and the fight's frame reaches the bottom of them (small blue notches at
+  the very top of the screen); the taller hedge darkens the wake beat by about 3 levels (k1-lair G: 114 to 118 against its floor of 115).

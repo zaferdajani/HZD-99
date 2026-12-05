@@ -274,7 +274,9 @@ const check = (name, ok, detail) => {
   check('...and climbable once she is', r.bell.openA9);
   check('the corridor meeting\'s staged lion takes no blow and cannot be freed early',
     r.meet.staged && r.meet.dealt === 0 && !r.meet.dead && r.meet.hp && !r.meet.glitch, JSON.stringify(r.meet));
-  check('...nor can the break\'s', r.brk.staged && r.brk.dealt === 0 && !r.brk.dead && r.brk.hp && !r.brk.glitch, JSON.stringify(r.brk));
+  // (since 2026-12-04 the post-forge break is HEARD, not seen — owner: "Keep A2 as the one pre-fight appearance";
+  // js/story-opening.js, tests/nf-break.cjs — so there is no staged lion on the road to strike at all)
+  check('...nor is there a lion to strike in the break (it is heard from the lair, not staged on the road)', !r.brk.staged, JSON.stringify(r.brk));
   check('with the blade, the Sage and the bell, she walks east into the lair and NULLFANG wakes',
     r.opened.inA4 && r.opened.fight && r.opened.boss === 'glitch', JSON.stringify(r.opened));
   check('through the lion\'s door after the lion, the frontier road closes the chapter and queues no comic mid-room; the teaser is B1\'s doorway',

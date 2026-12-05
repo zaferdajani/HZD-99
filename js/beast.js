@@ -1306,6 +1306,14 @@ const BEAST_STRIP = {
 // standing frame and ending on its mirror; a turn to the left plays the same
 // cells mirrored. faceVis is the clock, and Boss.update owns it.
 const BEAST_TURN = { key: 'beastStudioTurn', cells: 24, k: 1, ax: 0.7 };
+// ...AND NOW HE TURNS THROUGH HIS FACE OR THROUGH HIS BACK (owner, 2026-12-05: "We need to see its face, we need to
+// see real live lion rotating, whether it's from the back or the front"). Two painted turns of 16 poses each, cut in
+// the filmed turn's own frame (tools/nf-turn-cut.py, the owner's GPT sheets): turning to face HER he comes round
+// toward the camera — his face, both eyes, the fangs, full on half way — and turning away from her he goes round
+// through his haunches. Chosen once as the turn begins and held to its end; each pose is blended into the next
+// (beastStrip), so sixteen drawings play as one motion. The filmed take stays as the fallback until they land.
+const BEAST_TURN_FRONT = { key: 'beastStudioTurnFront', cells: 16, k: 1, ax: 0.7, blend: true };
+const BEAST_TURN_BACK = { key: 'beastStudioTurnBack', cells: 16, k: 1, ax: 0.7, blend: true };
 // THE LANDED LION IS LONGER THAN THE STANDING ONE: forepaws 47 strip px ahead
 // of where they stand at rest, hind paws 14 behind (the take's `feet`, cell 29
 // against cell 0). There are no frames between that stretch and the stand, so
@@ -1316,18 +1324,33 @@ const BEAST_LEAP_ROOT = 17;
 function beastTurnState(b) {
   if (b.dead || b.stagT > 0) return null;
   const to = b.face || 1, fv = b.faceVis == null ? to : b.faceVis;
-  if (Math.abs(to - fv) < 0.02) return null;
-  // rakewarn: NULLFANG's turning rake (js/nullfang-duel.js) — the filmed turn is its tell
-  if (!/^(idle|stalk|run|perch|recover|crouch|springwarn|nullhop|rakewarn)$/.test(b.st) && !b.purified) return null;
+  if (Math.abs(to - fv) < 0.02) { b._turnPick = null; return null; }
+  // EVERY TURN ON THE GROUND IS THE FILMED TURN (owner, 2026-12-05: "Nilfang turning around needs so much more
+  // frames to show it in realistic switching instead of looking 2D when it flips from left to right"). It used to
+  // play only out of a list of calm states; a wind-up that turned him (the cover, the swipe, the rear, the spit,
+  // the bite, the roar) squeezed the side view to a sliver and opened it again mirrored — the paper flip. Now only
+  // a body in the air, hidden in the cover, waking or striking keeps its own picture (rakewarn: the filmed turn is
+  // its tell, js/nullfang-duel.js). tests/nf-turn.cjs counts the frames he is drawn squeezed: none.
+  if (/^(pounce|spring|dive|lurk|lurkwarn|lurkpounce|lurkland|nullcharge|intro|dorm|daze|bite|swat|swipe|rake)$/.test(b.st) && !b.purified
+    && !(b.lair && b.lair.on && b.lair.ph === 'turn')) return null;     // (on the lair's rock: js/lair.js)
   const im = (typeof MEDIA_RAW !== 'undefined') && MEDIA_RAW[BEAST_TURN.key];
   if (!im || !im.naturalWidth) { if (typeof mediaFetch === 'function') mediaFetch(BEAST_TURN.key, true); return null; }
   if (typeof G !== 'undefined' && (G.bossRig || G.beastRig)) return null;
   // 0 the instant it starts to turn, 1 as it settles facing `to`
   const p = clamp((1 + fv * to) / 2, 0, 0.999);
-  return { cell: Math.floor(p * BEAST_TURN.cells), mirror: to < 0 };
+  // which way round: picked as the turn begins (toward her: through his face; away: through his back), held to its end
+  if (!b._turnPick || b._turnPick.to !== to) {
+    const px = typeof player !== 'undefined' && player ? player.x + player.w / 2 : b.cx() + to;
+    b._turnPick = { to, S: (Math.sign(px - b.cx()) || to) === to ? BEAST_TURN_FRONT : BEAST_TURN_BACK };
+  }
+  let S = b._turnPick.S;
+  const pim = MEDIA_RAW[S.key];
+  if (!pim || !pim.naturalWidth) { if (typeof mediaFetch === 'function') mediaFetch(S.key, true); S = BEAST_TURN; }
+  const f = p * S.cells;
+  return { cell: Math.floor(f), frac: S.blend ? f - Math.floor(f) : 0, cells: S.cells, S, mirror: to < 0 };
 }
 // every key above, once — prefetched the moment the fight is entered
-const BEAST_STRIPS = [...new Set([...Object.values(BEAST_STRIP).map(s => s.key), 'beastRearSwipe', 'beastHurt', 'beastStudioTurn'])];
+const BEAST_STRIPS = [...new Set([...Object.values(BEAST_STRIP).map(s => s.key), 'beastRearSwipe', 'beastHurt', 'beastStudioTurn', 'beastStudioTurnFront', 'beastStudioTurnBack'])];
 // Draws the strip cell for the boss's current state in RIG SPACE (origin at
 // the feet, the body transform already applied by drawBeast), or returns
 // false so the caller draws the rig instead. G.beastRig forces the rig, which
@@ -1353,7 +1376,7 @@ function beastStrip(c, b) {
   if (!b.dead && b.stagT <= 0 && (b._recoilT || 0) > 0 && /^(idle|stalk|run|recover)$/.test(st))
     S = { key: 'beastHurt', cells: 12, k: 1, ax: -9, recoil: true };
   const turn = beastTurnState(b);
-  if (turn) S = BEAST_TURN;
+  if (turn) S = turn.S;
   // HE IS NEVER THE HOLD WHILE HIS OWN TAKE IS HERE. With the parts sheet not in
   // memory yet (it is the one sheet with no quarter-scale copy: tools/lowres.cjs
   // keeps parts atlases whole) there is no rig to fall back on, and a state
@@ -1415,6 +1438,12 @@ function beastStrip(c, b) {
   const ox = (root - (S.ax || 0)) * px;
   const look = beastLook(b);
   const drew = drawStripCell(c, S.key, cell, S.cells, ox, 0, height, false, look);
+  // the next painted pose over it as he comes round to it: the turn is a motion, not sixteen stills
+  if (drew && turn && turn.frac > 0.04 && cell + 1 < S.cells) {
+    const a0 = c.globalAlpha; c.globalAlpha = a0 * turn.frac;
+    drawStripCell(c, S.key, cell + 1, S.cells, ox, 0, height, false, look);
+    c.globalAlpha = a0;
+  }
   b._stripPose = drew ? {key:S.key, cell, cells:S.cells, height, ox} : null;
   if (drew && !b.dead) beastBlink(c, b, S.key, cell, ox, height);
   return drew;
@@ -1562,7 +1591,12 @@ function drawBeast(c, b) {
     // way the turn is going, and the old front composite stays out of it.
     const turn = beastTurnState(b);
     const sgn = turn ? (turn.mirror ? -1 : 1) : (fv < 0 ? 1 : -1);   // authored facing LEFT
-    const ta = turn ? 1 : Math.abs(fv);
+    // ...AND OUTSIDE THE TAKE HE IS NEVER SQUEEZED EITHER (owner, 2026-12-05: "instead of looking 2D when it flips from
+    // left to right"). The side view used to be drawn at |faceVis| of its width: a turn caught by a stagger hung at
+    // two thirds of him for its whole length, and any turn the take did not cover was a sheet of paper folding
+    // over. Every change of facing on the ground is the filmed take now (beastTurnState); off it he is whole.
+    const ta = 1;
+    b._drawTa = turn ? 1 : ta;                       // (the width he is drawn at: tests/nf-turn.cjs)
     // through-the-front turn: inside the window the constructed FRONT view
     // (the artist's pixels, mirror-composited) looks at the camera
     const turnFront = !turn && ta < 0.3 && !b.dead && b.stagT <= 0
@@ -1590,7 +1624,8 @@ function drawBeast(c, b) {
     // he is standing on it — the curve is not consulted in the air.
     {
       const k = S * BEAST_STRIP_PX, fx = cx - sgn * 93 * k, hx = cx + sgn * 54 * k;
-      const seat = (typeof groundSeat === 'function' && b.st !== 'pounce' && b.st !== 'dive' && b.st !== 'spring')
+      const seat = (typeof groundSeat === 'function' && b.st !== 'pounce' && b.st !== 'dive' && b.st !== 'spring'
+        && !(typeof lairPlaced === 'function' && lairPlaced(b)))     // (on the lair's rock and in its drop he is placed: js/lair.js)
         ? groundSeat(cx, footY, fx, hx, 0.5, 80 * k) : null;
       const tT = seat ? seat.tilt : 0, dT = seat ? seat.dy : 0;
       // eased on HIS clock (b.anim, advanced by update), not once per drawn frame: drawn twice
@@ -1611,8 +1646,21 @@ function drawBeast(c, b) {
     c.scale(sgn * (0.85 + 0.15 * ta) * S, (1 - (1 - ta) * 0.06) * S);
     // Keep authored armour opaque; foeDraw supplies the contact flash.
     // ground shadow lives with every representation
-    c.save(); c.globalAlpha *= 0.34; c.fillStyle = '#04070b';
-    c.beginPath(); c.ellipse(0, 4, 205, 17, 0, 0, 7); c.fill(); c.restore();
+    // (not under him in the air off the lair's rock: what he casts lies on the ground, js/lair.js)
+    // ...and only while his paws are ON the ground (owner, 2026-12-05: "There shouldn't be a shadow in the sky"):
+    // this flat shade is drawn in his own frame and rose with every leap; in the air his shadow is the one laid
+    // on the ground under him (entities.js groundShadow), smaller the higher he is
+    const gyB = typeof groundShadowY === 'function' ? groundShadowY(cx, footY) : footY;
+    if (!(b.lair && b.lair.on && b.lair.air) && gyB !== null && Math.abs(gyB - footY) <= 8) {
+      c.save(); c.globalAlpha *= 0.34; c.fillStyle = '#04070b';
+      c.beginPath(); c.ellipse(0, 4, 205, 17, 0, 0, 7); c.fill(); c.restore();
+    }
+    // THE LAIR (js/lair.js): asleep on the raised rock, waking, the filmed turn if she is behind him,
+    // the drop and the two contacts — drawn from the lair's own takes, never the sleeping rig
+    if (typeof lairActive === 'function' && lairActive(b) && !b.dead) {
+      const drew = b.lair.ph === 'turn' ? beastStrip(c, b) : lairBeastDraw(c, b);
+      if (drew) { c.restore(); return true; }
+    }
     if (b.stagT > 0 && !b.dead) {
       // staggered by the Song: cowering low, trembling
       BEAST_LIVE.glow = 0.35;

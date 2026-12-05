@@ -25,7 +25,8 @@ const { chromium } = require('playwright');
       for (const k of BEAST_STRIPS.filter(k=>/^(beastStudio|beastGallop|beastRearSwipe|beastHurt)/.test(k))) {
         // the turn (24 cells since the 2026-11-14 re-film from a real lion's turn;
         // 18 before) and the standing idle (24) joined the set 2026-11-13
-        const im=MEDIA_RAW[k], n=k==='beastHurt'?12:/Swipe$/.test(k)&&k!=='beastRearSwipe'||k==='beastStudioStalk'||k==='beastGallop'||k==='beastStudioIdle'||k==='beastStudioTurn'?24:30;
+        // (the owner's painted turns through his face and his back, 16 poses each: 2026-12-05, js/beast.js BEAST_TURN_FRONT/BACK)
+        const im=MEDIA_RAW[k], n=/^beastStudioTurn(Front|Back)$/.test(k)?16:k==='beastHurt'?12:/Swipe$/.test(k)&&k!=='beastRearSwipe'||k==='beastStudioStalk'||k==='beastGallop'||k==='beastStudioIdle'||k==='beastStudioTurn'?24:30;
         const mask=document.createElement('canvas');mask.width=im.width;mask.height=im.height;
         const q=mask.getContext('2d',{willReadFrequently:true});q.drawImage(im,0,0);
         const cw=im.width/n, counts=[];
@@ -38,7 +39,7 @@ const { chromium } = require('playwright');
         // body lost to the keyer. The TURN passes through a front view, which is
         // honestly about four tenths of the side view's area (measured .41 on the
         // master); its floor is the one tools/lion-studio.py derives it under.
-        assets.push({key:k,ratio:Math.min(...counts)/Math.max(...counts),frames:n,floor:k==='beastStudioTurn'?.3:.5});
+        assets.push({key:k,ratio:Math.min(...counts)/Math.max(...counts),frames:n,floor:/^beastStudioTurn/.test(k)?.3:.5});
       }
       const audio=[]; const decoder=new OfflineAudioContext(1,32000,32000);
       for(const cue of ['step','breath','coil','leap','swipe','land','hurt','roar','arrive','awake']) {

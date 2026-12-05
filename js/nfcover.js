@@ -62,6 +62,16 @@ function nfCoverBuild() {
   NFC.room = G.roomId; NFC.list = []; NFC.back = []; NFC.torn.length = 0;
   if (!nfCoverOn()) return;
   const mk = (row, back) => {
+    // A HIDING PLACE IN THE HEDGE (the lion's lair, owner 2026-12-04: "remove the banana clumps"): no
+    // plate and no leaves of its own — the lair's continuous hedge band is what hides him (js/lair.js),
+    // and its fronds are the launch point's tell. Its box is the band's, on the ground under it.
+    if (row[2] === 'h' && typeof LAIR_HEDGE !== 'undefined') {
+      const x = row[0] * TILE, w = 150 * (row[1] || 1);
+      let gy = -1e9;
+      for (let q = -0.3; q <= 0.3001; q += 0.05) gy = Math.max(gy, nfCoverGround(x + q * w));
+      return { x, gy, s: row[1] || 1, w, h: LAIR_HEDGE.h, key: null, hedge: true, flip: !!row[3], par: 1, ph: row[0] * 1.37,
+               sw: 0, sv: 0, rust: 0, rustT: 0, rust0: 0, way: 0, leaves: [] };
+    }
     const [tx, s, pk, flip, par] = row, P = NF_COVER.plate[pk] || NF_COVER.plate.a, x = tx * TILE, w = (P[2] || NF_COVER.W) * s, h = w * P[1];
     // its foot is the ground under it — the lowest of its middle, so no part of the heap floats
     let gy = -1e9;
@@ -75,8 +85,9 @@ function nfCoverBuild() {
   // the clumps that made way for NULLFANG's door stay out of its way (js/k2door.js)
   if (typeof k2DoorOpen === 'function' && G.roomId === 'A4' && k2DoorOpen() && typeof k2DoorDef === 'function')
     nfCoverMakeWay(gateWorldX(k2DoorDef()), 300, 1, false);
-  if (typeof mediaFetch === 'function') {
-    for (const k of ['coverClumpA', 'coverClumpB', 'coverClumpC', 'coverClumpD', 'coverClumpE']) mediaFetch(k, true);
+  // (only the plates this room stands: the lair's hedge nodes have none)
+  if (typeof mediaFetch === 'function' && NFC.list.concat(NFC.back).some(cl => cl.key)) {
+    for (const k of new Set(NFC.list.concat(NFC.back).map(cl => cl.key).filter(Boolean))) mediaFetch(k, true);
     for (const L of NF_COVER.leaf) mediaFetch(L.key, true);
   }
 }
@@ -118,7 +129,7 @@ function nfCoverBurst(cl, dir) {
     L.tv += side * 6.5 + dir * 3; L.bv += side * 7 + dir * 4;
   }
   cl.sv += dir * 420;
-  nfCoverTear(cl, dir);
+  if (!cl.hedge) nfCoverTear(cl, dir);       // (a hedge node has no metal leaves to tear)
   nfCoverRustleSound(1);
 }
 // ---- HIS BURST, IN METAL -------------------------------------------------------------------
@@ -317,13 +328,27 @@ function nfCoverDrawFront(c) {
     dc.setTransform(1, 0, 0, 1, 0, 0); dc.globalAlpha = 1; dc.globalCompositeOperation = 'source-over'; dc.clearRect(0, 0, W, H);
     dc.setTransform(c.getTransform());
   }
+  // THE LAIR'S CONTINUOUS COVER (js/lair.js): the hedge band is drawn behind the bodies (nfCoverDrawBack),
+  // and in front of him only while he is going into the leaves, hidden in them or bursting out (never in the
+  // gather before it: that tell is seen whole) — so the
+  // way he goes between the clumps is never seen, and nothing he throws in the open is ever behind it
+  const lb = G.boss && !G.boss.dead && G.boss.kind === 'glitch' ? G.boss : null;
+  // — and only the stretch of it round him: the rest of the band stays behind her, his throws and
+  // every hazard on the floor (owner, 2026-12-04: the hedge never hides the hero or an active hazard)
+  if (lb && typeof lairHedgeTiles === 'function' && (/^(coverin|lurk|lurkwarn)$/.test(lb.st) || (lb.st === 'lurkpounce' && (lb.ambT || 0) < 0.5)))
+    for (const T of lairHedgeTiles()) if (T.x + T.w / 2 > lb.x - 24 && T.x - T.w / 2 < lb.x + lb.w + 24) lairDrawHedge(c, T, NFC.t);
+  if (typeof lairDrawDebris === 'function') lairDrawDebris(c, dt);
   for (const cl of NFC.list) {
+    // a hiding place in the lair's hedge: its fronds only (the band itself is lairDrawHedge's)
+    if (cl.hedge) { if (typeof lairDrawFronds === 'function') lairDrawFronds(c, cl, cl.rust, NFC.t); continue; }
     const im = MEDIA_IMG[cl.key];
     if (!im || !im.naturalWidth) continue;
     const q = fb && nfCoverOver(cl, fb) ? dc : c;      // only a clump standing over him goes through the cut
     if (cl === out) { nfCoverDrawOpen(q, im, cl, b); continue; }
     nfCoverPlate(q, im, cl, cl.rust);
     for (const L of cl.leaves) nfCoverLeaf(q, cl, L);
+    // the lair's fronds at the node, in front of it: only the launch point's bend (js/lair.js)
+    if (typeof lairDrawFronds === 'function' && typeof lairOn === 'function' && lairOn()) lairDrawFronds(q, cl, cl.rust, NFC.t);
   }
   if (fb) {
     const W = cut.width, H = cut.height, bc = NFC.cutB.getContext('2d');
@@ -365,7 +390,7 @@ function nfFightFront(b) {
   if (b.st === 'lurkpounce' && (b.ambT || 0) < 0.5) return false;
   if (typeof nfHidden === 'function' && nfHidden(b)) return false;
   // only where a clump stands over him: in the open his one world-pass draw is all there is
-  return NFC.list.some(cl => nfCoverOver(cl, b));
+  return NFC.list.some(cl => !cl.hedge && nfCoverOver(cl, b));
 }
 function nfCoverOver(cl, b) {
   return b.x + b.w > cl.x - cl.w / 2 && b.x < cl.x + cl.w / 2 && b.y + b.h > cl.gy - cl.h && b.y < cl.gy;
@@ -384,6 +409,10 @@ function nfCoverDrawBack(c) {
     nfCoverPlate(c, im, cl, 0);
     c.restore();
   }
+  // the lair's hedge, one continuous band along the arena's floor in front of the meadow beyond and
+  // behind every body (js/lair.js)
+  // (the lair's band is drawn with the lair's painted ground, over the tile layer: js/lair.js lairGroundHook)
+  if (typeof lairHedgeTiles === 'function' && !(typeof lairOn === 'function' && lairOn())) for (const T of lairHedgeTiles()) lairDrawHedge(c, T, NFC.t);
 }
 // ---- THE CAMERA: his fight, like every boss fight, is framed as the whole arena and held still
 // (js/engine.js updateCam, owner 2026-11-25) — the leaves, the palms and both of them in one picture.

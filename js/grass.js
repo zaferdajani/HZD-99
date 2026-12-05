@@ -45,8 +45,20 @@ function grassImg(key) {
 // same one drawImage a column always cost.
 const GRASS_FADE = { from: 0.55, dark: 0.6, darkFrom: 0.5, mat: [0.55, 0.8], soil: [14, 22, 16] };
 const GRASS_CARD = {};
+// THE GRASS TAKES ITS PLACE'S LIGHT (review, 2026-12-05, A3's east end: "the ground still reads as a bright
+// green wavy line over dark rock" — the owner's "green lines"). The card is the meadow's sunlit yellow-green;
+// on the dark stone of the gloom kingdom's approach it stood out as a lit outline. Where a room is in that
+// gloom, its card is multiplied ONCE into the colour of the grass in the START HERE cave passage (06, its dark
+// side): measured there at rgb 58,90,61 against the card's own 104,174,67, so each channel is scaled by their
+// ratio — grass on stone in the teal dark, its shapes and its painted finish untouched. A grade, nothing drawn.
+const GRASS_GRADE = { A3: [142, 132, 234] };
+function grassGrade() {
+  if (typeof isHero === 'function' && isHero()) return null;
+  return (typeof G !== 'undefined' && G.roomId && GRASS_GRADE[G.roomId]) || null;
+}
 function grassCard(key, im) {
-  const had = GRASS_CARD[key];
+  const gr = grassGrade(), ck = gr ? key + '|' + gr.join(',') : key;
+  const had = GRASS_CARD[ck];
   if (had && had._src === im) return had;
   const iw = im.naturalWidth, ih = Math.round(im.naturalHeight * GRASS_CROP), H = Math.round(ih * (1 + GRASS_ROOT));
   let cv;
@@ -70,9 +82,17 @@ function grassCard(key, im) {
     const ga = x.createLinearGradient(0, ih * F.from, 0, H);
     for (let k = 0; k <= 8; k++) { const t = k / 8, s = t * t * (3 - 2 * t); ga.addColorStop(t, 'rgba(0,0,0,' + (1 - s).toFixed(3) + ')'); }
     x.fillStyle = ga; x.fillRect(0, 0, iw, H);
+    if (gr) {
+      // (per pixel, once: a 'multiply' fill would tint the thin roots toward the fill's own colour where they
+      // are nearly transparent — a violet band along the ground)
+      x.globalCompositeOperation = 'source-over';
+      const D = x.getImageData(0, 0, iw, H), d = D.data, kr = gr[0] / 255, kg = gr[1] / 255, kb = gr[2] / 255;
+      for (let i = 0; i < d.length; i += 4) { d[i] = d[i] * kr; d[i + 1] = d[i + 1] * kg; d[i + 2] = d[i + 2] * kb; }
+      x.putImageData(D, 0, 0);
+    }
   } catch (e) { return im; }
   cv._src = im; cv.naturalWidth = iw; cv.naturalHeight = im.naturalHeight; cv._crop = H;
-  GRASS_CARD[key] = cv;
+  GRASS_CARD[ck] = cv;
   return cv;
 }
 function grassColW() { return (typeof QUAL !== 'undefined' && !QUAL.glow) ? 14 : 9; }
@@ -170,7 +190,8 @@ function grassBodies(out) {
   out.length = 0;
   if (typeof player !== 'undefined' && player && !player.dead) out.push(player);
   for (const e of (G.enemies || [])) if (e && !e.dead && !e.calm && e.w && e.h) out.push(e);
-  if (G.boss && !G.boss.dead && G.boss.w) out.push(G.boss);
+  // (not NULLFANG hidden in his hedge: the grass bending over him gave away where he lay — tests/k1-lair.cjs F)
+  if (G.boss && !G.boss.dead && G.boss.w && !(typeof nfHidden === 'function' && nfHidden(G.boss))) out.push(G.boss);
   return out;
 }
 const GRASS_BODIES = [];

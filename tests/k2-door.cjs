@@ -51,9 +51,10 @@ const check = (name, ok, detail) => {
     };
     window.__clear = () => { if (G.dialog || G.state === 'DIALOG') { G.dialog = null; G.state = 'PLAY'; } G.toasts = []; G.card = null; G.zoneToast = null; };
     __fresh({});
-    for (const k of ['ringConduit', 'ringConduitVines']) mediaFetch(k, true);
+    // (in the lion's lair the vines are the lair's oblique curtain, js/lair.js k2VinesKey — owner, 2026-12-04)
+    for (const k of ['ringConduit', 'ringConduitVines', 'lairCurtain', 'lairPlate']) mediaFetch(k, true);
     const t0 = performance.now();
-    while (performance.now() - t0 < 15000 && !(MEDIA_IMG.ringConduit && MEDIA_IMG.ringConduit.naturalWidth && MEDIA_IMG.ringConduitVines && MEDIA_IMG.ringConduitVines.naturalWidth))
+    while (performance.now() - t0 < 15000 && !['ringConduit', 'ringConduitVines', 'lairCurtain', 'lairPlate'].every(k => MEDIA_IMG[k] && MEDIA_IMG[k].naturalWidth))
       await new Promise(r => setTimeout(r, 100));
   });
 
@@ -63,7 +64,10 @@ const check = (name, ok, detail) => {
     const d = gateDoors()[0];
     if (!d) return { none: true };
     const gx = gateWorldX(d);
-    player.x = gx - player.w / 2; player.y = 13 * TILE; player.vx = 0;
+    // (on her feet at it: the lair's door is taken only from the floor — js/lair.js, the owner's art
+    // handover of 2026-12-04: "the gate's world trigger reachable only at floor height")
+    player.x = gx - player.w / 2; player.vx = 0;
+    { const gc = groundColumnAt(gx); player.y = Math.min.apply(null, gc) - player.h; player.on = true; }
     updateCam(player.x, player.y, G.roomDef.w * TILE, G.roomDef.h * TILE, 1);
     G.enemies = []; G.parts = []; G.projs = [];
     // the vines are drawn: the same frame with the vine drawing switched off is a different frame
@@ -196,7 +200,7 @@ const check = (name, ok, detail) => {
     let T = performance.now();
     player.x = 31 * TILE; player.y = 13 * TILE;
     for (let i = 0; i < 90; i++) { __clear(); player.iT = 99; T += 1000 / 60; mainLoop(T); }
-    // in among the clumps (the tall one at 6.6 tiles and its neighbours), mid-roar
+    // in among the cover (the hedge's launch points round 6 tiles), mid-roar
     b.x = 6 * TILE; b.wakeTo = null; b.petAct = 'roar'; b.petT = b.petT0 = 1.5;
     for (let i = 0; i < 30; i++) { __clear(); player.iT = 99; b.x = 6 * TILE; T += 1000 / 60; mainLoop(T); }
     updateCam(b.x, b.y, G.roomDef.w * TILE, G.roomDef.h * TILE, 1);
@@ -205,6 +209,8 @@ const check = (name, ok, detail) => {
     const sp = (name, tag) => { const f = window[name]; window[name] = function () { tag(arguments); return f.apply(this, arguments); }; return () => { window[name] = f; }; };
     const un = [
       sp('nfCoverPlate', () => order.push('clump')),
+      // (since 2026-12-04 his cover in the lair is the hedge's fronds, no banana clumps: js/lair.js)
+      sp('lairDrawFronds', () => order.push('clump')),
       sp('foeDraw', a => { if (a[1] === b) { order.push('lion'); mLion = a[0].getTransform(); } }),
       sp('drawBossHold', () => { held++; }),
       sp('drawStripCell', a => { if (/^beast/.test(a[1])) { const m = a[0].getTransform(); cell = { key: a[1], i: a[2], n: a[3], h: a[6], sx: Math.hypot(m.a, m.b), sy: Math.hypot(m.c, m.d) }; } }),
@@ -265,7 +271,7 @@ const check = (name, ok, detail) => {
         pet.expect > 0 && pet.area > pet.expect * 0.6 && pet.area < pet.expect * 1.5 && pet.lum > 70 && pet.seen > pet.area * 0.6
           && (pet.bb[2] - pet.bb[0]) > 1.4 * (pet.bb[3] - pet.bb[1]),
         'body ' + pet.area + ' px vs cell ' + pet.expect + ' px (' + (pet.bb[2] - pet.bb[0]) + 'x' + (pet.bb[3] - pet.bb[1]) + '), luminance ' + pet.lum + ', changed in the frame ' + pet.seen + ' px');
-  check('...and he stands IN FRONT of the clumps (drawn after the last of them)', pet.front, 'lion at ' + pet.lion + ', last clump at ' + pet.lastClump);
+  check('...and he stands IN FRONT of the cover (drawn after the last of it)', pet.front, 'lion at ' + pet.lion + ', last clump at ' + pet.lastClump);
 
   // ---- 4. THE DASH ROOM --------------------------------------------------
   const road = await page.evaluate(() => {

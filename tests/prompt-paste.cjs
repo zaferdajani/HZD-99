@@ -7,7 +7,7 @@
 //   C  every prompt is short enough to paste whole (at most 2600 characters)
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), RAW = 'https://raw.githubusercontent.com/zaferdajani/HZD-99/main/';
-const PASTE = ['docs/logbook/web/finalboss.md', 'docs/logbook/web/finalboss_redo.md', 'docs/logbook/web/terrain_redo.md', 'docs/logbook/web/terrain_kit.md', 'docs/logbook/web/wake_room.md', 'docs/logbook/web/gaps.md', 'docs/logbook/web/units.md', 'docs/logbook/web/glaciere_ice.md', 'docs/logbook/web/griffin_more.md'];
+const PASTE = ['docs/logbook/web/finalboss.md', 'docs/logbook/web/finalboss_redo.md', 'docs/logbook/web/terrain_redo.md', 'docs/logbook/web/terrain_kit.md', 'docs/logbook/web/wake_room.md', 'docs/logbook/web/gaps.md', 'docs/logbook/web/units.md', 'docs/logbook/web/glaciere_ice.md', 'docs/logbook/web/griffin_more.md', 'docs/logbook/web/k1_lair.md'];
 let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') + n + (d != null ? '  ' + JSON.stringify(d) : '')); if (!ok) bad++; };
 console.log('── prompt-paste — every prompt handed over is exact, whole and pasteable');
 for (const f of PASTE) {

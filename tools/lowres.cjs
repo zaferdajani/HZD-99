@@ -108,6 +108,14 @@ function manifest() {
     // the surge and the gauge play, and asks for all of its art the moment it starts — its full sheets are
     // here before the light comes up, and a quarter-size copy would put the tier over its 2 MB, 2026-12-03)
     if (/^wr[A-Z]/.test(key)) { skipped++; continue; }
+    // (the lion's lair, js/lair.js: its hedge and fronds are asked for a room early, from the camp (A3), and a
+    // late band is simply not there yet — never a stand-in; his drop falls back to the filmed pounce's flight,
+    // which has its small copy. Their 33 KB put the tier over its 2 MB, 2026-12-04; the perch, 19 KB, 2026-12-05: it is in
+    // the bake, which is redone when it lands, and nothing stands in for it)
+    if (/^(lairHedge|lairFrond|nfLairDrop|a3Passage|lairPerch)$/.test(key)) { skipped++; continue; }
+    // (NULLFANG's painted turns, js/beast.js BEAST_TURN_FRONT/BACK, 2026-12-05: asked for the moment his fight is entered,
+    // and until they land he turns on the filmed take, which has its small copy — their 36 KB put the tier over its 2 MB)
+    if (/^beastStudioTurn(Front|Back)$/.test(key)) { skipped++; continue; }
     if (size < MIN_BYTES) { small++; continue; }
     const b64 = fs.readFileSync(abs).toString('base64');
     // MIME BY EXTENSION, AND WEBP IS ONE OF THEM NOW. The shipped art tier

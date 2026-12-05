@@ -120,10 +120,15 @@ function drawPrismSheet(c, b) {
 
   c.save();
   // contact shadow, so a painted sprite still sits on the floor
-  c.save();
-  c.globalAlpha = 0.32; c.fillStyle = '#000';
-  c.beginPath(); c.ellipse(cx, footY - 1, dw * 0.30, dh * 0.055, 0, 0, 7); c.fill();
-  c.restore();
+  // (on the ground under it, never at its feet in the air — entities.js groundShadowY)
+  const gyP = typeof groundShadowY === 'function' ? groundShadowY(cx, footY) : footY;
+  if (gyP !== null) {
+    const k = 1 - clamp((gyP - footY) / 220, 0, 1) * 0.5;
+    c.save();
+    c.globalAlpha = 0.32 * k; c.fillStyle = '#000';
+    c.beginPath(); c.ellipse(cx, gyP - 1, dw * 0.30 * k, dh * 0.055 * k, 0, 0, 7); c.fill();
+    c.restore();
+  }
 
   c.translate(cx, footY);
   c.scale(1, 1 + breath);

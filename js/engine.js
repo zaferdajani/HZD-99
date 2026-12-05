@@ -894,7 +894,9 @@ function updateCam(px, py, rw, rh, dt) {
   const tx=boundX(cam.peek!=null?cam.peek-480:px-480+(bossFit?0:cam.lead));
   // (a guardian's frame holds its height: the arena's foot on the screen's foot when it is taller
   // than the view, centred when it is not — and nothing she does moves it up or down)
-  const ty=bossFit?boundY(rh-540+oy):boundY(aimY-(robo?270+112/z:300)+fall+cam.look);
+  // (a room whose painting cannot show its own top may hold the fight's frame lower, by a fixed amount: the lair's
+  // added sky strip, js/lair.js fightFrameDrop — still held, still never moved by her)
+  const ty=bossFit?boundY(rh-540+oy)+(typeof fightFrameDrop==='function'?fightFrameDrop():0):boundY(aimY-(robo?270+112/z:300)+fall+cam.look);
   cam.x=snap?tx:lerp(cam.x,tx,1-Math.exp(-step*11));
   cam.y=snap?ty:lerp(cam.y,ty,1-Math.exp(-step*9));
   // Keep the character within a safe vertical band even during a fast drop.

@@ -2174,3 +2174,31 @@ TEXT_LAYERS.push({
         lp_before: 'Перед %s', lp_grotto: '%s · грот', lp_with: 'Рядом: %s', lp_pod: 'Капсула %s',
         lp_hint_k: '↑ ↓ выбор   ·   Enter высадка   ·   Esc назад', lp_hint_t: 'Коснитесь, чтобы выбрать, ещё раз — высадиться' },
 });
+// THE BREAK, HEARD (owner, 2026-12-04: "Keep A2 as the one pre-fight appearance"; js/story-opening.js):
+// after the forge NULLFANG is no longer seen on the road — the lair answers from beyond the camp, and the bell
+TEXT_LAYERS.push({
+  en: { nf_break_heard: 'From the lair past the camp, NULLFANG roars — and the roar breaks off. For a breath nothing is driving him.',
+        nf_break_heard_road: 'Far down the road east, NULLFANG roars — and the roar breaks off. For a breath nothing is driving him.',
+        nf_break_bell: 'A bell answers from above the meadow, and the roar comes back hard. The order is written back into him.' },
+  ar: { nf_break_heard: 'من العرين خلف المخيّم يزأر ناب العدم — ثم ينقطع الزئير. للحظةٍ لا شيء يقوده.',
+        nf_break_heard_road: 'بعيدًا على الطريق شرقًا يزأر ناب العدم — ثم ينقطع الزئير. للحظةٍ لا شيء يقوده.',
+        nf_break_bell: 'يردّ جرسٌ من فوق المرج، ويعود الزئير قاسيًا. يُعاد كتابة الأمر فيه.' },
+  tr: { nf_break_heard: 'Kampın ötesindeki inden NULLFANG kükrer — ve kükreme kesilir. Bir an onu hiçbir şey sürmüyor.',
+        nf_break_heard_road: 'Yolun çok doğusunda NULLFANG kükrer — ve kükreme kesilir. Bir an onu hiçbir şey sürmüyor.',
+        nf_break_bell: 'Çayırın üstünden bir çan karşılık verir ve kükreme sertçe geri gelir. Emir ona yeniden yazılır.' },
+  zh: { nf_break_heard: '营地那头的巢穴里，NULLFANG 一声咆哮——咆哮戛然而止。有那么一瞬，没有任何东西在驱使他。',
+        nf_break_heard_road: '大路东边远处，NULLFANG 一声咆哮——咆哮戛然而止。有那么一瞬，没有任何东西在驱使他。',
+        nf_break_bell: '草地上方传来钟声回应，咆哮又猛地响起。命令被重新写回他体内。' },
+  ru: { nf_break_heard: 'Из логова за лагерем ревёт NULLFANG — и рёв обрывается. На миг им ничто не управляет.',
+        nf_break_heard_road: 'Далеко на востоке по дороге ревёт NULLFANG — и рёв обрывается. На миг им ничто не управляет.',
+        nf_break_bell: 'Над лугом отвечает колокол, и рёв возвращается, жёсткий. Приказ вписан в него снова.' },
+});
+// HIS ONE LINE IN THE LAIR (START HERE pack, 2026-12-05, the reference's "03 LINE, THEN ROAR"): after the drop, before
+// the roar, on the ground (js/lair.js). One short line, no comic.
+TEXT_LAYERS.push({
+  en: { nf_lair_line: "I've been waiting for you." },
+  ar: { nf_lair_line: 'كنتُ في انتظاركِ.' },
+  tr: { nf_lair_line: 'Seni bekliyordum.' },
+  zh: { nf_lair_line: '我一直在等你。' },
+  ru: { nf_lair_line: 'Я ждал тебя.' },
+});

@@ -43,6 +43,11 @@ const K2D = { cut: null, room: null, pieces: null, last: 0, torn: null };
 let K2_SEED = 0x6c8e9cf5;
 function k2Rnd(a, b) { K2_SEED = (K2_SEED * 1664525 + 1013904223) >>> 0; return a + (K2_SEED / 4294967296) * (b - a); }
 
+// THE LAIR'S CURTAIN (owner, 2026-12-04, js/lair.js): in the lion's lair the vines are the oblique
+// climbing curtain over the socket's metal and dark entrance — its own art and its own box — and are torn
+// off by this file's tear on this file's clock, unchanged
+function k2VinesKey() { return typeof lairCurtainBox === 'function' && typeof lairOn === 'function' && lairOn() ? 'lairCurtain' : K2V.key; }
+function k2VinesBox(cx, gy) { const L = typeof lairCurtainBox === 'function' ? lairCurtainBox(gy) : null; return L || k2RingBox(cx, gy); }
 function k2DoorDef() { return typeof GATE_STORY !== 'undefined' ? GATE_STORY.A4 : null; }
 // open for good: woken once, remembered
 function k2DoorOpen() {
@@ -60,7 +65,7 @@ function k2VinesOn(def) {
 function k2RingBox(cx, gy) {
   const R = RING_GATE[K2V.ring], im = MEDIA_IMG[K2V.ring];
   if (!R || !im || !im.naturalWidth) return null;
-  const RH = RING_H, RW = RH * (im.naturalWidth / im.naturalHeight);
+  const d = k2DoorDef(), RH = d && d.ringH && G.roomId === 'A4' && !isHero() ? d.ringH : RING_H, RW = RH * (im.naturalWidth / im.naturalHeight);
   return { x0: cx - RW * R.cx, y0: gy - RH * R.floor + 4, w: RW, h: RH };
 }
 // THE CUT: ragged cells over the vines (a nearest-seed map with a torn border), each its own
@@ -114,7 +119,7 @@ function k2CutVines(im) {
 }
 // THE ROAR TEARS THEM OFF (ringWakeStep, at the roar)
 function k2VinesTear(def, fromX) {
-  const im = MEDIA_IMG[K2V.key], cx = gateWorldX(def), gy = (G.roomDef.h - 2) * TILE;
+  const im = MEDIA_IMG[k2VinesKey()], cx = gateWorldX(def), gy = (G.roomDef.h - 2) * TILE;
   K2D.torn = G.roomId + ':' + ringWakeKey(def);
   if (typeof nfCoverMakeWay === 'function') nfCoverMakeWay(cx, 300, 1, true);
   if (!im || !im.naturalWidth) { K2D.pieces = []; K2D.room = G.roomId; return; }
@@ -124,7 +129,7 @@ function k2VinesTear(def, fromX) {
     for (const ox of [-34, 0, 34]) { const col = groundColumnAt(cx + ox); if (col && col.length) low = Math.max(low, Math.min.apply(null, col)); }
     if (low > -Infinity) floor = low;
   }
-  const box = k2RingBox(cx, floor); if (!box) { K2D.pieces = []; K2D.room = G.roomId; return; }
+  const box = k2VinesBox(cx, floor); if (!box) { K2D.pieces = []; K2D.room = G.roomId; return; }
   const cut = k2CutVines(im), dir = Math.sign(cx - fromX) || 1;
   K2D.room = G.roomId; K2D.last = G.simClock || 0;
   K2D.pieces = cut.pieces.map(p => {
@@ -164,7 +169,7 @@ function k2PiecesStep(dt) {
 // drawn by drawGateDoor right after the ring (world coordinates, the near plane)
 function k2VinesDraw(def, cx, gy) {
   if (G.artProbe) return;
-  if (typeof mediaFetch === 'function') mediaFetch(K2V.key);
+  if (typeof mediaFetch === 'function') mediaFetch(k2VinesKey());
   const now = G.simClock || 0, dt = Math.min(0.05, Math.max(0, now - (K2D.last || now))); K2D.last = now;
   // the pieces in flight, wherever they are (they leave the door's box)
   if (K2D.pieces && K2D.room === G.roomId) {
@@ -185,8 +190,8 @@ function k2VinesDraw(def, cx, gy) {
     return;
   }
   if (!k2VinesOn(def)) return;
-  const im = MEDIA_IMG[K2V.key]; if (!im || !im.naturalWidth) return;
-  const box = k2RingBox(cx, gy); if (!box) return;
+  const im = MEDIA_IMG[k2VinesKey()]; if (!im || !im.naturalWidth) return;
+  const box = k2VinesBox(cx, gy); if (!box) return;
   // grown over the ring: still, but for the meadow's air in the hanging strands — and a shiver
   // through all of it while he crosses the arena to it
   const w = G.ringWake && G.ringWake.def === def ? G.ringWake : null;

@@ -564,7 +564,7 @@ function smokerScale() { return (typeof EDRAW_ROBO !== 'undefined' && EDRAW_ROBO
 function smokerDraw(c, e) {
   const p = smokerPose(e), k = smokerScale(), sil = typeof FOE_READ !== 'undefined' && FOE_READ.sil;
   G.smokerPose = p;                                     // the last pose drawn, for the harness
-  if (!G.artProbe && !p.hidden) contactShadow(c, p.cx, p.feet, e.w * 0.62 * k, 0.34);
+  if (!G.artProbe && !p.hidden) groundShadow(c, p.cx, p.feet, e.w * 0.62 * k, 0.34);
   const br = p.pure ? '#9fb2c4' : '#b08a3c', bd = p.pure ? '#5a6a7a' : '#5e4316';
   // his hand, where the scaled body puts it; the chain runs from there to the censer
   const handW = [p.cx + (p.hand[0] - p.cx) * k, p.feet + (p.hand[1] - p.feet) * k];

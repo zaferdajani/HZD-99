@@ -4963,7 +4963,9 @@ function mchHull(x, base, s, body, dark, eye) {
 const ZONE_CELL = { A: [0, 0], B: [1, 0], C: [0, 1], D: [1, 1], E: [0, 2], X: [1, 2] };
 // zones with a dedicated full-frame vista use it; the gloomy atlas cells stay
 // wired underneath for the later stages
-const ZONE_VISTA = { A: 'vistaCity', B: 'vistaCrystal' };
+// (the meadow's far plane is the gloom city since 2026-12-05 — START HERE pack 01, "the new softer blue-charcoal
+// painted dome skyline only in the far parallax plane"; it replaces the pixel-style city plate, vistaCity)
+const ZONE_VISTA = { A: 'vistaGloom', B: 'vistaCrystal' };
 // ...and a few rooms own the whole horizon rather than borrowing the kingdom's.
 //
 // THE GATES WERE A RECTANGLE. They were drawn as a PROP — a full-frame 16:9
@@ -5900,6 +5902,11 @@ function paintFringe(x, W, H) {
       const cy = curveY(wx);
       return (cy != null && Math.abs(cy - Y) < TILE * 1.5) ? cy + 2 : Y + (typeof fbm1 === 'function' ? Math.round(fbm1(wx, 641) * 10) : 0);
     })) continue;
+    // ...and while that picture is still on its way, nothing grows: the room is built again when it lands
+    // (grass.js grassWants). The blades below were what showed on a slow line — thin green stalks with a bead
+    // on top, drawn in code over the grey approach to the lair (owner, 2026-12-05: "Replace its green line
+    // stalks"; the VFX rule: no primitive stands in for missing art)
+    if ((kind === 'grass' || kind === 'frond' || kind === 'reed') && typeof GRASS_ART !== 'undefined' && GRASS_ART[kind]) continue;
     // the kingdom's own painted fringe strip, once it has been fired (js/kingdom-ground.js)
     if (kind !== 'scrap' && typeof kgFringeStrip === 'function' && kgFringeStrip(x, X, Y, (wx) => {
       const cy = curveY(wx); return (cy != null && Math.abs(cy - Y) < TILE * 1.5) ? cy + 2 : Y;
@@ -8639,13 +8646,24 @@ function* tileBakeSteps(P) {
     // room. Both symptoms, one line.
     const ik = (typeof indoorKey === 'function') && indoorKey();
     const L = ik ? (INDOOR_PAL[ik] || INDOOR_PAL.floorDen) : ZONE_LIGHT[G.roomDef.zone];
+    // ...and over the lion's lair ONLY the face (owner, 2026-12-05, of the lair beside his painting: grey haze;
+    // the ledger: "never washed grey"). 'screen' over a transparent pixel paints the wash itself, so the fill lays
+    // a 14% veil of the zone's light over every empty pixel of the layer — the whole sky, over the painting. In
+    // the lair the layer's own coverage is given back after the wash (destination-in): the ground is lifted, his
+    // painting stays clear (tests/k1-lair.cjs G). Every other room keeps the veil it was graded with (the
+    // spider cave's mouth reads its colour through it: tests/grade.cjs F4).
+    const clearAir = typeof lairOn === 'function' && lairOn();
     if (L) {
+      const keep = clearAir ? document.createElement('canvas') : null;
+      if (keep) { keep.width = tileCv.width; keep.height = tileCv.height; keep.getContext('2d').drawImage(tileCv, 0, 0); }
       tctx.save();
       tctx.globalCompositeOperation = 'screen';
       tctx.globalAlpha = ik ? (L.k || 0.10) : 0.14;
       tctx.fillStyle = 'rgb(' + L.wash[0] + ',' + L.wash[1] + ',' + L.wash[2] + ')';
       tctx.fillRect(0, 0, tileCv.width, tileCv.height);
+      if (keep) { tctx.globalCompositeOperation = 'destination-in'; tctx.globalAlpha = 1; tctx.drawImage(keep, 0, 0); }
       tctx.restore();
+      if (keep) keep.width = keep.height = 0;
     }
   }
   yield;
@@ -9178,7 +9196,8 @@ function buildSurfaceCurve() {
     // PLATFORMS KEEP A FLATTER CREST. A rounded mound tells the player "walk
     // up" where a ledge says "jump onto"; rolling a platform as hard as the
     // ground would quietly change what the level is asking of her.
-    const amp = AMP * (soft[i] ? 0.35 : 1);
+    // (a room may ask for a calmer roll: the lion's lair, whose painted ground is level — js/lair.js)
+    const amp = AMP * (soft[i] ? 0.35 : 1) * (G.roomDef && G.roomDef.roll != null && !isHero() ? G.roomDef.roll : 1);
     // THE ROLL IS BIASED UPWARD, and the measurement is why. Symmetric noise
     // puts half its travel below the grid, where the cut cap immediately throws
     // it away — the surface came out deviating 8px on average, barely more than
@@ -9297,11 +9316,19 @@ function buildSurfaceCurve() {
       // heavy walker's planted hoof — the rhino's, crossing the quarry's ring —
       // hung six pixels off it. tests/gravehorn.cjs.)
       const cx = (c0 + 0.5) * TILE, core = 68, ease = 48;        // flat to 68 px, back to the room's own curve by 116: inside the ring's foot, clear of the pad's last tile
+      // (the lion's gate stands at the level of the lair's own rolled floor, not on the tile line under it: his arena is
+      // one painted level meadow and its threshold is that meadow — js/lair.js, the A4 floor exception, owner 2026-12-05)
+      let lvl = null;
+      if (G.roomDef && G.roomDef.lair && !(typeof isHero === 'function' && isHero())) {
+        let sm = 0, n2 = 0;
+        for (let i = 0; i < N; i++) { const d = Math.abs(i * SURF_STEP - cx); if (d < core + ease + 96 && !isNaN(out[i]) && !isNaN(raw[i])) { sm += out[i]; n2++; } }
+        if (n2) lvl = sm / n2;
+      }
       for (let i = 0; i < N; i++) {
         const d = Math.abs(i * SURF_STEP - cx);
         if (d >= core + ease || isNaN(out[i]) || isNaN(raw[i])) continue;
-        const u = d <= core ? 0 : (d - core) / ease, k = u * u * (3 - 2 * u);
-        out[i] = raw[i] + (out[i] - raw[i]) * k;
+        const u = d <= core ? 0 : (d - core) / ease, k = u * u * (3 - 2 * u), base = lvl != null ? lvl : raw[i];
+        out[i] = base + (out[i] - base) * k;
       }
     }
   }
@@ -10888,7 +10915,9 @@ function gateWorldX(G2) { return G.roomDef.w * TILE * G2.at; }
 // gap, lifted off the floor so she recedes INTO the doorway instead of
 // sliding along the ground (the owner's exact complaint)
 function gateTarget(G2) {
-  return { x: gateWorldX(G2) - camSX(), y: (G.roomDef.h - 2) * TILE - camSY() - 46 };
+  // (a door whose passage goes into the hill at a slant says so: `depth`, js/lair.js)
+  const dp = G2 && G2.depth && !isHero() ? G2.depth : null;
+  return { x: gateWorldX(G2) - camSX() + (dp ? dp[0] : 0), y: (G.roomDef.h - 2) * TILE - camSY() - 46 + (dp ? dp[1] : 0) };
 }
 // THREE WAYS TO LEAVE THE WORLD (owner): through a GATE she recedes — the
 // doorway has depth and she gets smaller down its length, fading only at the
@@ -12602,6 +12631,9 @@ function drawKerfStone(cx2, gy, P, k) {
 // refuses the walk and says why (`lockLine`) — until the flag it names is set.
 // (one object each, so a door keeps its identity from frame to frame — the
 // waking beat below is keyed on it)
+// THE LION'S GATE, ONE PLACE (START HERE pack, 2026-12-05: "Bind A4.at and A14.ax to a shared anchor"): under
+// the right-side rock shelf of his lair, the foot of the gate's steps on the floor (js/lair.js K1LAIR.sock)
+const K1_GATE_AT = 39 / 44;
 const GATE_STORY = {
   // the agent's ring stays dark while the bell rings: the bell first, then the agent, then the lion
   // (owner, 2026-11-25: "It should be right before Nilfang")
@@ -12617,8 +12649,15 @@ const GATE_STORY = {
   // its band, the second kingdom's own make — standing in NULLFANG's arena where the meadow ring to
   // the keeper's grotto stood, grown over with metal vines until he is purified and roars them off
   // it. It leads to the frontier road (A14), whose east edge is Kingdom 2. Robot story only.
-  A4: { at: 0.23, to: 'A14', ax: 0.07, style: 'k2', lock: 'bossGlitch', lockLine: 'k2_door_vines' },
-  A14: { at: 0.07, to: 'A4', ax: 0.23, style: 'k2' },
+  // THE EXIT UNDER THE SAME ROCK (owner, 2026-12-04: "Move the existing exit under the same rock"): the
+  // ring stands in the lair's gate socket under the raised rock NULLFANG sleeps on (js/lair.js registers
+  // the room's plate to it), reached only on the floor (`floorOnly`), and the walk in goes down the
+  // socket's oblique depth path (`depth`: the vanishing point's offset from the door, world px)
+  // (one anchor for the one gate: where it stands in A4 and where she arrives back at it from A14 —
+  // K1_GATE_AT; its walk in goes toward the gate's own tunnel, js/lair.js lairGateDepth)
+  A4: { at: K1_GATE_AT, to: 'A14', ax: 0.07, style: 'k2', lock: 'bossGlitch', lockLine: 'k2_door_vines', floorOnly: 1,
+    get depth() { return typeof lairGateDepth === 'function' ? lairGateDepth() : [-81, -140]; }, ringH: 196 },
+  A14: { at: 0.07, to: 'A4', ax: K1_GATE_AT, style: 'k2' },
 };
 // ---------------------------------------------------------------------------
 // A RING IS WOKEN, NOT POPPED IN (owner, 2026-11-16: "if you're going to show
@@ -12678,6 +12717,14 @@ function ringWakeStep(dt) {
       // the one she freed, if it is still standing in the room
       const b = G.boss && !G.boss.meet && (G.boss.purified || G.boss.tame || G.boss.st === 'purified') ? G.boss : null;
       G.ringWake = { def: d, t: 0, x: gx, by: b, st0: b ? b.st : null, roared: false, lit: false, vines: d.style === 'k2' };
+      // HIS WALK IS AS LONG AS THE ARENA HE CROSSES (START HERE pack, 2026-12-05: "Moving the A4 ring changes how
+      // far the purified lion must walk before roaring ... Do not reuse the fixed old walk time if the distance no
+      // longer fits"): at his stride, the walk to his stop beside the door and the turn to it, never shorter than
+      // the vine door's own walk; the tear, the light and her controls follow it by their own gaps
+      if (d.style === 'k2' && b && typeof K2_WAKE !== 'undefined') {
+        const want = gx + (b.cx() < gx ? -1 : 1) * (b.w * 0.5 + 96);
+        G.ringWake.walkT = Math.max(K2_WAKE.walk, Math.abs(want - b.cx()) / K2_WAKE.walkV + 0.6);
+      }
       player.vx = 0;
       return;
     }
@@ -12686,11 +12733,14 @@ function ringWakeStep(dt) {
   // THE VINE DOOR TAKES LONGER: he walks the arena to it, and the metal is torn off before the
   // field can wake (js/k2door.js K2_WAKE)
   const RW = w.vines && typeof K2_WAKE !== 'undefined' ? K2_WAKE : RING_WAKE;
+  const walkT = w.walkT || RW.walk, dT = walkT - RW.walk, litT = RW.lit + dT, endT = RW.T + dT;
   w.t += dt;
   // (the frame holds on the door, with her and him at its side)
-  if (w.vines) cam.peek = w.x + (player.x + player.w / 2 - w.x) * 0.3;
+  // (in the lion's lair the door is at the room's far end, under the rock: the frame holds the door and
+  // the arena before it, where he comes to roar — she is held, off to the side — js/lair.js)
+  if (w.vines) cam.peek = typeof lairOn === 'function' && lairOn() ? w.x - 150 : w.x + (player.x + player.w / 2 - w.x) * 0.3;
   // her controls are held while it happens, and she looks at it
-  if (w.t < RW.T - 0.25) { player.stunT = Math.max(player.stunT || 0, 0.12); player.face = Math.sign(w.x - (player.x + player.w / 2)) || player.face; }
+  if (w.t < endT - 0.25) { player.stunT = Math.max(player.stunT || 0, 0.12); player.face = Math.sign(w.x - (player.x + player.w / 2)) || player.face; }
   player.iT = Math.max(player.iT || 0, 0.2);          // ...and nothing can hurt her while they are
   const b = w.by;
   // (a guardian already freed is her pet: its own step walks it, on its own stride — js/entities.js
@@ -12700,13 +12750,17 @@ function ringWakeStep(dt) {
     // it goes to its ring and stands off the lip, facing it
     const want = w.x + (b.cx() < w.x ? -1 : 1) * (b.w * 0.5 + 96);
     const d = want - b.cx();
-    if (pet) { b.wakeTo = w.t < RW.walk ? want : null; b.wakeV = RW.walkV; b.wakeFace = Math.sign(w.x - b.cx()) || b.face; }
-    else if (w.t < RW.walk && Math.abs(d) > 6) { b.x += Math.sign(d) * Math.min(Math.abs(d), RW.walkV * dt); b.face = Math.sign(d) || b.face; }
+    if (pet) { b.wakeTo = w.t < walkT ? want : null; b.wakeV = RW.walkV; b.wakeFace = Math.sign(w.x - b.cx()) || b.face; }
+    else if (w.t < walkT && Math.abs(d) > 6) { b.x += Math.sign(d) * Math.min(Math.abs(d), RW.walkV * dt); b.face = Math.sign(d) || b.face; }
     else b.face = Math.sign(w.x - b.cx()) || b.face;
     if (b.faceVis != null && !pet) b.faceVis = b.face;
   }
-  if (!w.roared && w.t >= RW.walk) {
-    w.roared = true;
+  // (he roars at his stop, facing the door: not before he is there and turned to it — and if anything holds
+  // him, a second past his walk the door is answered all the same)
+  const atStop = !b || (Math.abs(w.x + (b.cx() < w.x ? -1 : 1) * (b.w * 0.5 + 96) - b.cx()) < 14
+    && Math.sign(w.x - b.cx()) === Math.sign(b.faceVis != null ? b.faceVis : b.face));
+  if (!w.roared && w.t >= walkT && (atStop || w.t >= walkT + 1)) {
+    w.roared = true; w.roarAt = w.t; w.atStop = atStop;
     // ...and the vines come off the door under it, and the trees either side bend out of its way
     if (w.vines && typeof k2VinesTear === 'function') k2VinesTear(w.def, b && !b.dead ? b.cx() : player.x + player.w / 2);
     const there = b && (!b.dead || pet);
@@ -12719,16 +12773,20 @@ function ringWakeStep(dt) {
     // (no ring of light round the one roaring at the vine door: the ledger, tests/no-body-light.cjs)
     if (!w.vines && typeof roarWave === 'function') roarWave(sx, sy, '#ffffff');
   }
-  if (!w.lit && w.t >= RW.lit) {
+  if (!w.lit && w.t >= litT) {
     w.lit = true;
     const fy = (G.roomDef.h - 2) * TILE - RING_H * 0.5;
+    // (the lion's gate in his rock has no field to wake: its tunnel is painted, and nothing is drawn over it)
+    if (w.vines && typeof lairOn === 'function' && lairOn()) { sfx('lumen'); }
+    else {
     if (!w.vines) G.flash = Math.max(G.flash, 0.22);   // (no white-out at the vine door: the ledger)
     cam.shake = Math.max(cam.shake, 5); sfx('lumen'); sfx('chargedHit');
     if (typeof shockRipple === 'function') shockRipple(w.x, fy, { R: 300, dur: 0.8, amp: 14, width: 44, col: '#bfe9ff', fronts: 2, nudge: 2 });
     burst(w.x, fy, 26, '#ffffff', 300, 0.7, 0, 3, true);
     if (typeof padRumble === 'function') padRumble(0.7, 0.5, 500);
+    }
   }
-  if (w.t >= RW.T) {
+  if (w.t >= endT) {
     if (G.save && G.save.flags) { G.save.flags[ringWakeKey(w.def)] = 1; if (typeof persist === 'function') persist(); }
     if (b) { b.wakeTo = null; b.wakeFace = null; }
     G.ringWake = null; cam.peek = null;
@@ -12992,7 +13050,8 @@ function drawRingGate(cx2, gy, key, def, k, buried) {
   if (typeof mediaFetch === 'function') mediaFetch(key);
   const im = typeof MEDIA_IMG !== 'undefined' && MEDIA_IMG[key];
   if (!R || !im || !im.naturalWidth) return false;
-  const RH = RING_H, RW = RH * (im.naturalWidth / im.naturalHeight);
+  // (a door set in a painted socket says how tall it stands there: `ringH`, the lair's — js/lair.js)
+  const RH = def && def.ringH && !isHero() ? def.ringH : RING_H, RW = RH * (im.naturalWidth / im.naturalHeight);
   const x0 = cx2 - RW * R.cx, y0 = gy - RH * R.floor + 4;
   const hx = cx2, hrx = RW * R.rx, hmid = y0 + RH * R.mid;
   const fcy = y0 + RH * (R.top + R.bot) / 2;
@@ -13117,6 +13176,15 @@ function drawGateDoor(P, def, nearPlane) {
   const dest = typeof ROOMS !== 'undefined' && ROOMS[def.to];
   // THE RING, wherever one stands (ringGateFor). Until its plate has arrived
   // the door draws what it drew before — a mouth, a den — never nothing.
+  // THE LION'S DOOR IS THE GATE IN HIS ROCK (START HERE pack, 2026-12-05): the oblique gate cut out of the
+  // mountain, set in the lair's painted socket (js/lair.js lairDrawGate), its curtain over it until his roar —
+  // no ring in front of it, no field drawn in code, and until its picture lands the painted socket is the door
+  if (nearPlane && def.style === 'k2' && typeof lairOn === 'function' && lairOn()) {
+    // (the curtain is its own art and its own tear: it hangs, and is torn, whether or not the gate has landed)
+    lairDrawGate(c);
+    if (typeof k2VinesDraw === 'function') k2VinesDraw(def, ds, gy);
+    return;
+  }
   const ringKey = nearPlane && ringGateFor(def);
   if (ringKey) {
     // IT STANDS ON THE GROUND SHE STANDS ON — the same correction the rubble
@@ -13601,6 +13669,9 @@ function gateHere() {
   for (const d of gateDoors()) {
     // (a floor hatch is reached only from the floor it is in — js/sewer.js)
     if (d.style === 'hatch' && typeof swHatchReach === 'function' && !swHatchReach(d)) continue;
+    // (a door reached only on the floor — the lair's, under the raised rock: js/lair.js — is not
+    // taken from the air or from anything standing over it)
+    if (d.floorOnly && !(player.on && Math.abs(player.y + player.h - (G.roomDef.h - 2) * TILE) <= 20)) continue;
     const dx = Math.abs(px - gateWorldX(d));
     if (dx < bd) { bd = dx; best = d; }
   }
@@ -13882,8 +13953,12 @@ function updateGateWalk(dt) {
     // mis-typed table entry can never strand her in a wall.
     if (player) {
       const rw = G.roomDef.w * TILE;
-      const ax = (g.def && g.def.ax != null)
-        ? Math.round(rw * g.def.ax - player.w / 2) : 40;
+      // (the lair's ring is the robot world's one door in A4: any ring that comes out there — the
+      // frontier road's, and on an old save the keeper's grotto's — comes out of it, js/lair.js)
+      const axK = (g.def && g.def.ax != null && g.to === 'A4' && !isHero() && typeof GATE_STORY !== 'undefined' && GATE_STORY.A4)
+        ? GATE_STORY.A4.at : g.def && g.def.ax;
+      const ax = (axK != null)
+        ? Math.round(rw * axK - player.w / 2) : 40;
       player.x = clamp(ax, TILE + 4, rw - TILE - 4 - player.w);
       player.vx = 0; player.vy = 0;
       player.face = player.faceVis = 1;
@@ -16804,7 +16879,9 @@ function drawLights(P) {
       lightAt(e.x + e.w / 2, e.y + e.h / 2, 46 + Math.max(e.w, e.h) * 0.4, '#b06aff', 0.13 * pu);
       G._auraCount++;
     }
-    if (G.boss && !G.boss.dead && G.boss.st !== 'dorm' && G.boss.st !== 'intro') {
+    // (and NULLFANG hidden in his leaves gives nothing away: his light went on glowing through the
+    // hedge where he lay — tests/k1-lair.cjs F)
+    if (G.boss && !G.boss.dead && G.boss.st !== 'dorm' && G.boss.st !== 'intro' && !(typeof nfHidden === 'function' && nfHidden(G.boss))) {
       // a dormant guardian keeps its secret — the halo lights when IT wakes
       const pet = typeof isPet === 'function' && isPet(G.boss);
       lightAt(G.boss.x + G.boss.w / 2, G.boss.y + G.boss.h / 2,
@@ -16843,7 +16920,7 @@ function drawLights(P) {
       else lightAt(s.x + s.w / 2, s.y + 10, 55, '#ffd76a', 0.28);
     }
   }
-  if (G.boss && !G.boss.dead) lightAt(G.boss.cx(), G.boss.cy(), 180, P.glow, 0.16);
+  if (G.boss && !G.boss.dead && !(typeof nfHidden === 'function' && nfHidden(G.boss))) lightAt(G.boss.cx(), G.boss.cy(), 180, P.glow, 0.16);
   for (const p of G.pickups) if (p instanceof Scrap) lightAt(p.x + 5, p.y + 5, 26, '#ffd76a', 0.3);
   // commit this frame's light direction for her shadow (read next frame)
   G._shadX = clamp((G._shadAcc || 0) * 5, -1, 1);
@@ -17073,7 +17150,12 @@ function drawWorldFrame() {
   // THE BRAID writes itself onto the air of the room. A kingdom still deep in
   // the rot runs violet; one she has bought back runs clean. STARLESS worlds
   // lose the ceiling lights entirely.
-  if (typeof universe === 'function') {
+  // NOT OVER THE LAIR (A4). Its plate is the owner's approved picture in its own warm light, and
+  // these two washes are what turned it grey: measured on the wake beat, the frame fell from
+  // luminance 152 to 82 here, because an empty fight trail hashes to a STARLESS world (a 40%
+  // black sheet) and the rot adds 8% violet on top. STARLESS is the ceiling lights failing; the
+  // lair is open sky. (js/lair.js; "never washed grey")
+  if (typeof universe === 'function' && !(typeof lairOn === 'function' && lairOn())) {
     const U = universe(), zi = U.inf[G.roomDef.zone] != null ? U.inf[G.roomDef.zone] : 1;
     if (zi > 0.4) {
       c.fillStyle = 'rgba(120,20,90,' + ((zi - 0.4) * 0.13).toFixed(3) + ')';

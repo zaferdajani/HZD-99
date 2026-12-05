@@ -502,20 +502,23 @@ function drawAtlas(c, subject, faceVis, cx, footY, hitH, opts) {
   // shadow cannot react to anything. This one does: it leans and stretches with
   // horizontal speed, and it shrinks and softens as the subject leaves the ground,
   // which is what actually sells weight and contact.
-  if (o.grounded !== false) {
-    const vx = o.vx || 0, air = clamp(o.air || 0, 0, 1);
+  // (laid on the ground under the body, never at its feet in the air: owner, 2026-12-05, "There shouldn't be a
+  // shadow in the sky" — entities.js groundShadowY; nothing under it in reach, no shadow)
+  const gyA = o.grounded !== false && typeof groundShadowY === 'function' ? groundShadowY(cx, footY) : footY;
+  if (o.grounded !== false && gyA !== null) {
+    const vx = o.vx || 0, air = Math.max(clamp(o.air || 0, 0, 1), clamp((gyA - footY) / 220, 0, 1));
     const lean = clamp(vx / 420, -1, 1);
     const spread = 1 + Math.abs(lean) * 0.35;                 // stretches when running
     const lift = 1 - air * 0.55;                              // shrinks in the air
     const sw = dw * 0.30 * spread * lift;
     const sh = Math.max(2, dh * 0.055 * lift);
     const ox = lean * dw * 0.10;                              // trails behind the motion
-    const g = c.createRadialGradient(cx + ox, footY, 0, cx + ox, footY, Math.max(1, sw));
+    const g = c.createRadialGradient(cx + ox, gyA, 0, cx + ox, gyA, Math.max(1, sw));
     g.addColorStop(0, 'rgba(4,8,12,' + (0.58 * lift).toFixed(3) + ')');
     g.addColorStop(0.6, 'rgba(4,8,12,' + (0.22 * lift).toFixed(3) + ')');
     g.addColorStop(1, 'rgba(4,8,12,0)');
     c.fillStyle = g;
-    c.beginPath(); c.ellipse(cx + ox, footY, sw, sh, 0, 0, 7); c.fill();
+    c.beginPath(); c.ellipse(cx + ox, gyA, sw, sh, 0, 0, 7); c.fill();
   }
   if (o.alpha != null) c.globalAlpha = o.alpha;
   // rows whose neighbours crowd them harder get their own crop

@@ -981,16 +981,18 @@ const ROOMS = {
       mound(g, 31, 44, 3, 83);
       hull(g, 46, 50, 1, 85);
     } },
-  // THE COVER (owner, 2026-11-25, js/nfcover.js): metal banana clumps standing on the fight's
-  // floor, which NULLFANG goes into and bursts out of (js/nullfang-duel.js NF_AMB). Six of them,
-  // of five shapes, across the whole floor (owner, 2026-11-25: "you only added two trees. So
-  // nilfang will either go to one or the other ... adding more different shapes of trees ... that
-  // covers the whole space"): no stretch of the fight's ground is more than a few strides from one.
-  // None under a ledge, none on the hulk's slope. [tile x of the foot, scale, plate, mirrored];
-  // coverBack: the meadow beyond, on parallax behind the level [.., parallax].
-  A4: { zone: 'A', sky: 1, w: 44, h: 17, exits: { L: 'A3' },
-    cover: [[3.3, 0.72, 'b', 1], [6.6, 0.95, 'c', 0], [15.2, 0.55, 'd', 1], [20.6, 0.7, 'e', 0], [23.5, 0.88, 'a', 0], [27.9, 0.78, 'e', 1], [35.7, 0.8, 'a', 1]],
-    coverBack: [[9.5, 0.62, 'a', 0, 0.9], [13.8, 0.9, 'c', 1, 0.9], [17.5, 0.7, 'b', 1, 0.9], [25.8, 0.7, 'd', 1, 0.9], [30.5, 0.6, 'e', 0, 0.9], [42.5, 0.7, 'a', 1, 0.9]],
+  // THE COVER (owner, 2026-11-25, js/nfcover.js): places along the fight's floor that NULLFANG goes into
+  // and bursts out of (js/nullfang-duel.js NF_AMB), across the whole floor — no stretch of it more than a
+  // few strides from one. Since 2026-12-04 they are hiding places in the lair's low hedge, not the metal
+  // banana clumps (owner: "remove the banana clumps"). [tile x of the node, scale, 'h', mirrored]
+  // THE LION'S LAIR (owner, 2026-12-04; js/lair.js): in the robot story this is the lair's own painting,
+  // world-locked to its door — the ring under the raised rock at the east end (GATE_STORY.A4) — and the
+  // arena's floor runs flat to it; NOSTOS keeps its hulk at the dead end and its ring at 0.23.
+  A4: { zone: 'A', sky: 1, w: 44, h: 17, exits: { L: 'A3' }, lair: 1, roll: 0.32,
+    // THE HIDING PLACES ARE IN THE HEDGE (owner, 2026-12-04: "remove the banana clumps"; his references
+    // show only the low hedge): six launch points along the lair's continuous band (js/lair.js), none
+    // in front of the door (NOSTOS has no cover: js/nfcover.js nfCoverOn)
+    cover: [[3.6, 1, 'h', 0], [9.4, 1, 'h', 1], [15.2, 1, 'h', 0], [21, 1, 'h', 1], [26.8, 1, 'h', 0], [32.4, 1, 'h', 1]],
     ents: [['boss', 24, 15, 'glitch']],
     build(g) {
       frame(g); seamL(g);
@@ -1001,7 +1003,8 @@ const ROOMS = {
       // out into a bare frame column — there is no exit that way, and a dead
       // end should look like something stopped there.
       hline(g, 14, 18, 11, '='); hline(g, 30, 34, 11, '=');   // (the west one clear of the door's ring, 2026-11-25)
-      hull(g, 36, 42, 2, 91);
+      // (the robot story's door stands at the east end now, on the level: the hulk is NOSTOS's alone)
+      if (storyHero()) hull(g, 36, 42, 2, 91);
     } },
   A5: { zone: 'A', w: 48, h: 17, exits: { T: 'A2', B: 'A7' },
     ents: [['chest', 20, 15, 'magnet'], ['term', 25, 15, 1], ['riddle', 15, 15, 0], ['scrap', 5, 15, 30], ['scrap', 7, 15, 25], ['scrap', 17, 15, 20]],
@@ -2586,8 +2589,11 @@ const DOOR_PAD = 4;
 function doorPadCols(id) {
   const def = ROOMS[id];
   if (!def || typeof GATE_ROOM === 'undefined') return [];
-  const row = GATE_ROOM[id], list = !row ? [] : (Array.isArray(row) ? row : [row]);
-  const ats = list.filter(d => (!d.style || d.style === 'den') && id !== 'W2').map(d => d.at);
+  // (the robot story's door in the lion's lair is its own — GATE_STORY, the ring on the painted threshold
+  // under the rock — and it stands on its pad there, not where NOSTOS's ring stands: js/lair.js)
+  const lairDoor = def.lair && !storyHero() && typeof GATE_STORY !== 'undefined' && GATE_STORY[id];
+  const row = lairDoor || GATE_ROOM[id], list = !row ? [] : (Array.isArray(row) ? row : [row]);
+  const ats = list.filter(d => (!d.style || d.style === 'den' || d === lairDoor) && id !== 'W2').map(d => d.at);
   if (id === 'CV3') ats.push(36 / 56);       // the maintenance landing (gateDoorsAll)
   if (id === 'GA1T') ats.push(0.5);
   if (id === 'B6') ats.push(26 / 32);       // the relay gallery's ring to UNDERTOW (gateDoorsAll)
