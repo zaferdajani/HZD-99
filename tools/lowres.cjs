@@ -113,6 +113,9 @@ function manifest() {
     // which has its small copy. Their 33 KB put the tier over its 2 MB, 2026-12-04; the perch, 19 KB, 2026-12-05: it is in
     // the bake, which is redone when it lands, and nothing stands in for it)
     if (/^(lairHedge|lairFrond|nfLairDrop|a3Passage|lairPerch)$/.test(key)) { skipped++; continue; }
+    // (NULLFANG's painted turns, js/beast.js BEAST_TURN_FRONT/BACK, 2026-12-05: asked for the moment his fight is entered,
+    // and until they land he turns on the filmed take, which has its small copy — their 36 KB put the tier over its 2 MB)
+    if (/^beastStudioTurn(Front|Back)$/.test(key)) { skipped++; continue; }
     if (size < MIN_BYTES) { small++; continue; }
     const b64 = fs.readFileSync(abs).toString('base64');
     // MIME BY EXTENSION, AND WEBP IS ONE OF THEM NOW. The shipped art tier
