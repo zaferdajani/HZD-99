@@ -22,8 +22,8 @@
 //     HIND paws, settle), and the fight starts on its own contract: the native intro roar on the
 //     ground and the hand-off grace (entities.js Boss.update 'intro', BOSS_HAND_GRACE). No comic.
 //     The debris at each paw's contact is the handoff's eight poses, on the ground, harmless.
-//   THE THRESHOLD. The near rock lip (lairLip) stands at the socket's right jamb, behind the bodies —
-//     and in front of her only while she walks into the mountain (the gate walk).
+//   THE THRESHOLD. The socket's right jamb, the plate's own pixels, drawn over her while she walks into
+//     the mountain (the gate walk) — the handoff's lip (02) does not register on this plate.
 //   THE CURTAIN is js/k2door.js's (its art and box asked of lairCurtainBox): the oblique vine curtain
 //     over the entrance, torn off by his roar after the purification (k2VinesTear, unchanged).
 //   THE COVER is js/nfcover.js's, with a continuous hedge band (lairHedge) laid along the floor in
@@ -40,9 +40,8 @@ const K1LAIR = Object.freeze({
   sock: [1440, 705], scale: 0.75,
   // where he sleeps: the rock's grass top over the socket, toward its lip (plate px, his paws' line)
   rest: [1100, 172],
-  // the socket's right jamb (plate px), where the threshold's near rock stands; the lip's own inner
-  // face is `lipFace` of its width from its left, and it is as tall as the mouth
-  jamb: [1566, 705], mouthTop: 322, lipFace: 0.72,
+  // the socket's right jamb (plate px: its corners), drawn over her while she walks in under it
+  jamb0: [1552, 318], jamb1: [1671, 770],
   // the mouth the curtain closes (plate px)
   mouth: [1322, 1572],
   wake: 1.4,                       // s, the eight poses from asleep to standing
@@ -54,7 +53,7 @@ const K1LAIR = Object.freeze({
   artWait: 2.5,                    // s the wake waits for its strips before it goes on the filmed takes
   debrisT: 0.62, debrisW: 150,     // the contact debris: its eight poses' time and world width
 });
-const LAIR_KEYS = ['lairPlate', 'lairLip', 'lairCurtain', 'lairHedge', 'lairFrond', 'nfLairWake', 'nfLairDrop', 'nfImpactDebris'];
+const LAIR_KEYS = ['lairPlate', 'lairCurtain', 'lairHedge', 'lairFrond', 'nfLairWake', 'nfLairDrop', 'nfImpactDebris'];
 const LAIR_FX = [];          // the debris playing: { x, y, t, w, flip }
 
 function lairOn() {
@@ -114,17 +113,41 @@ function lairDrawPlate() {
   return true;
 }
 
-// ---- THE THRESHOLD'S NEAR ROCK -------------------------------------------------------------
-function lairLipRect() {
-  const L = LAIR_ART.lip, s = K1LAIR.scale;
-  const [fx, fy] = lairW(K1LAIR.jamb[0], K1LAIR.jamb[1]);
-  const h = (K1LAIR.jamb[1] - K1LAIR.mouthTop) * s * 1.12, w = h * L.w / L.h;
-  return { x: fx - w * K1LAIR.lipFace, y: fy - h + 6, w, h };
+// ---- THE PAINTED GROUND IS THE FLOOR ---------------------------------------------------------
+// (owner's ledger: "instead of these green lines"): the plate paints the lair's ground — the near grass,
+// the stone lip of the meadow — so the room's own ground body and its grass crest are not drawn over it.
+// The plate is laid again below its threshold line, in the world, after the tile layer: the same pixels as
+// the backdrop above that line, so there is no seam; the bodies stand on it (their feet on the collision
+// surface, which runs within a few px of the painted line: roll 0.32 — still a swell of 10+ px, the ledger: never straight ground — tests/k1-lair.cjs B).
+function lairPlateMirrored(c2, im, R) {
+  const mir = (dx, dy, fx, fy) => { c2.save(); c2.translate(dx, dy); c2.scale(fx, fy); c2.drawImage(im, 0, 0, R.w, R.h); c2.restore(); };
+  c2.drawImage(im, R.x, R.y, R.w, R.h);
+  mir(R.x, R.y, -1, 1); mir(R.x + 2 * R.w, R.y, -1, 1);
 }
-function lairDrawLip(c2) {
-  if (!lairOn() || !lairReady('lairLip')) return;
-  const R = lairLipRect();
-  c2.drawImage(MEDIA_RAW.lairLip, R.x, R.y, R.w, R.h);
+function lairDrawGround(c2) {
+  if (!lairOn() || !lairReady('lairPlate')) return false;
+  const R = lairPlateRect(), top = lairFloorY() - 2;
+  c2.save();
+  c2.beginPath(); c2.rect(R.x - R.w, top, R.w * 3, R.h * 2);
+  // ...and over the room's closing frame column at the east end: the plate's own rock runs on past the
+  // socket there, where the tile layer drew a straight wall with a lit edge down the whole height
+  // (the ledger: "No 90-degree elevation or walls")
+  const wx = ((G.roomDef && G.roomDef.w) || 44) * TILE - TILE - 6;
+  c2.rect(wx, R.y - R.h, R.x + R.w * 2 - wx, R.h * 3);
+  c2.clip();
+  lairPlateMirrored(c2, MEDIA_RAW.lairPlate, R);
+  c2.restore();
+  return true;
+}
+// ---- THE THRESHOLD'S NEAR ROCK -------------------------------------------------------------
+// The handoff's lip (02) does not register on this plate, so — as its note allows — the occluder is the
+// plate's own right jamb of the socket, drawn again over her while she walks in under it: the same pixels
+// as the backdrop, so nothing changes but that she goes behind the rock.
+function lairDrawJamb(c2) {
+  if (!lairOn() || !lairReady('lairPlate')) return;
+  const im = MEDIA_RAW.lairPlate, s = K1LAIR.scale, [x0, y0] = K1LAIR.jamb0, [x1, y1] = K1LAIR.jamb1;
+  const [wx, wy] = lairW(x0, y0);
+  c2.drawImage(im, x0, y0, x1 - x0, y1 - y0, wx, wy, (x1 - x0) * s, (y1 - y0) * s);
 }
 // the curtain's box over the mouth (js/k2door.js asks it), its foot on the threshold
 function lairCurtainBox(gy) {
@@ -318,18 +341,26 @@ function lairDrawDebris(c2, dt) {
 }
 
 // ---- THE CONTINUOUS COVER AND THE FRONDS (drawn by js/nfcover.js) ---------------------------
-const LAIR_HEDGE = { h: 104, step: 0.72, sink: 12 };
+const LAIR_HEDGE = { h: 122, step: 0.72, sink: 12 };
 // the hedge's tiles along the arena floor, from the west wall to short of the threshold
 let LAIR_HEDGE_CACHE = null;
 function lairHedgeTiles() {
   if (!lairOn() || !LAIR_ART.hedge) return [];
   if (LAIR_HEDGE_CACHE && LAIR_HEDGE_CACHE.g === G.roomDef && LAIR_HEDGE_CACHE.surf === (typeof surfRoom !== 'undefined' ? surfRoom : 0)) return LAIR_HEDGE_CACHE.list;
   const H = LAIR_HEDGE.h, w = H * LAIR_ART.hedge.w / LAIR_ART.hedge.h, step = w * LAIR_HEDGE.step;
-  const x1 = lairW(K1LAIR.mouth[0], 0)[0] - 40;
+  // (it ends short of the ring: the door stands clear in its tunnel, the hedge never behind its surface)
+  const x1 = Math.min(lairW(K1LAIR.mouth[0], 0)[0] - 40, lairDoorX() - 110);
   const out = [];
-  for (let x = -w * 0.2; x - w / 2 < x1 - w * 0.5; x += step) {
+  for (let x = -w * 0.2; x + w * 0.85 < x1; x += step) {
     const cx = x + w / 2;
     let gy = -1e9;
+    for (let q = -0.4; q <= 0.4001; q += 0.1) gy = Math.max(gy, lairGround(cx + q * w));
+    out.push({ x: cx, w, h: H, gy: gy + LAIR_HEDGE.sink, flip: (out.length % 2) === 1 });
+  }
+  // the last tile set back so the band runs right up to its end (a tile is wider than the step)
+  const last = out[out.length - 1];
+  if (last && last.x + w / 2 < x1 - 12) {
+    const cx = x1 - w / 2; let gy = -1e9;
     for (let q = -0.4; q <= 0.4001; q += 0.1) gy = Math.max(gy, lairGround(cx + q * w));
     out.push({ x: cx, w, h: H, gy: gy + LAIR_HEDGE.sink, flip: (out.length % 2) === 1 });
   }
@@ -389,8 +420,15 @@ function lairDrawFronds(c2, cl, tell, t) {
     const out = L0.call(this, id, ...rest);
     try {
       LAIR_FX.length = 0;
-      if (typeof mediaFetch === 'function' && !(typeof isHero === 'function' && isHero()) && (id === 'A3' || id === K1LAIR.room))
+      if (typeof mediaFetch === 'function' && !(typeof isHero === 'function' && isHero()) && (id === 'A3' || id === K1LAIR.room)) {
         for (const k of LAIR_KEYS) mediaFetch(k, id === K1LAIR.room ? 1 : 0);
+        // (the palm ledges' own art with it: until it lands the room draws its decks as bare teal
+        // planks, which the wake beat caught over the hedge)
+        if (typeof PLAT_OBJ !== 'undefined' && PLAT_OBJ.A && PLAT_OBJ.A.key) mediaFetch(PLAT_OBJ.A.key, id === K1LAIR.room ? 1 : 0);
+        // ...and the ring that stands in its socket
+        const rk = typeof ringGateFor === 'function' && typeof GATE_STORY !== 'undefined' && GATE_STORY[K1LAIR.room] && ringGateFor(GATE_STORY[K1LAIR.room]);
+        if (rk) mediaFetch(rk, id === K1LAIR.room ? 1 : 0);
+      }
       if (lairOn() && G.boss && G.boss.kind === 'glitch' && !G.boss.dead && G.boss.st === 'dorm' && !G.boss.lair) lairStart(G.boss);
     } catch (e) { console.error(e); }
     return out;
@@ -417,6 +455,44 @@ const LAIR_LIGHT = Object.freeze({ wash: [255, 214, 172], k: 0.1, from: 0.18 });
     try { return lp.apply(this, arguments); } finally { ZONE_LIGHT.A = L0; }
   };
 })();
+(function lairGroundHook() {
+  if (typeof drawInteriorFloor === 'function') {
+    const F0 = drawInteriorFloor;
+    drawInteriorFloor = function () { const r = F0.apply(this, arguments); try { lairDrawGround(c); } catch (e) { console.error(e); } return r; };
+  }
+  // ...and no grass crest over it (the fringe band and the bending grass are the room's own drawing of a
+  // ground the plate has already painted)
+  if (typeof drawFringe === 'function') {
+    const D0 = drawFringe;
+    drawFringe = function () { if (lairOn() && lairReady('lairPlate')) return; return D0.apply(this, arguments); };
+  }
+  // ...nor the meadow's scattered flora: his lair is the plate's own grass and the one low hedge
+  // band (owner, 2026-12-04: "remove the banana clumps"; the references show nothing else growing
+  // on the floor), and the flora's yellow fern tufts stood in front of the hedge as a second row
+  if (typeof drawFlora === 'function') {
+    const F1 = drawFlora;
+    drawFlora = function () { if (lairOn() && lairReady('lairPlate')) return; return F1.apply(this, arguments); };
+  }
+})();
+// THE GRADE OVER THE LAIR (owner, 2026-12-04: "fix those four" — the frames were darker and cooler
+// than his references). The screen's scan overlay carries a second vignette, 42% black at the
+// corners, on top of the cinematic vignette before it: two dark frames round one picture. Over the
+// lair the scanlines stay and the second vignette goes; measured in tests/k1-lair.cjs (G).
+let LAIR_SCAN = null;
+(function lairScanHook() {
+  if (typeof scanOverlay !== 'function') return;
+  const S0 = scanOverlay;
+  scanOverlay = function () {
+    if (!(lairOn() && lairReady('lairPlate'))) return S0.apply(this, arguments);
+    if (!LAIR_SCAN) {
+      LAIR_SCAN = document.createElement('canvas'); LAIR_SCAN.width = 960; LAIR_SCAN.height = 540;
+      const s2 = LAIR_SCAN.getContext('2d');
+      s2.fillStyle = 'rgba(0,0,0,0.05)';
+      for (let y = 0; y < 540; y += 4) s2.fillRect(0, y, 960, 1);
+    }
+    c.drawImage(LAIR_SCAN, 0, 0);
+  };
+})();
 (function lairVistaHook() {
   if (typeof drawZoneVista !== 'function') return;
   const V0 = drawZoneVista;
@@ -433,8 +509,8 @@ const LAIR_LIGHT = Object.freeze({ wash: [255, 214, 172], k: 0.1, from: 0.18 });
     const out = W0.apply(this, a);
     try {
       const g = G.gateWalk;
-      if (g && lairOn() && g.def === (typeof GATE_STORY !== 'undefined' && GATE_STORY.A4) && lairReady('lairLip')) {
-        c.save(); c.translate(-camSX(), -camSY()); lairDrawLip(c); c.restore();
+      if (g && lairOn() && g.def === (typeof GATE_STORY !== 'undefined' && GATE_STORY.A4) && lairReady('lairPlate')) {
+        c.save(); c.translate(-camSX(), -camSY()); lairDrawJamb(c); c.restore();
       }
     } catch (e) { console.error(e); }
     return out;

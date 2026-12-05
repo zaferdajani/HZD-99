@@ -23,7 +23,9 @@
 //      open door with no curtain and no wake; arrivals from the frontier road (A14) and from the keeper's
 //      grotto (GA1, an old robot save) both stand at the door on the floor; A3 -> A4 lands on the floor.
 //   F. THE COVER: one continuous hedge along the floor (tiles overlap, feet on the ground), and in the
-//      tell only the chosen launch point's fronds bend.
+//      tell only the chosen launch point's fronds bend; hidden in it nothing of him is drawn, she is never
+//      under it, only the stretch round him is in front of the bodies, and it ends short of the ring.
+//   G. THE GRADE: the wake beat keeps the plate's light and warmth (owner, 2026-12-04: "fix those four").
 const { chromium } = require('playwright');
 const fails = [];
 const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name + (info ? '  ' + info : '')); if (!ok) fails.push(name); };
@@ -200,10 +202,10 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   const W = await p.evaluate(() => {
     __fresh({ bossGlitch: 1, 'rw_A4>A14': 1 }); loadRoom('A4'); __clear(); G.state = 'PLAY';
     const d = gateDoors()[0], gx = gateWorldX(d); __stand(gx);
-    let lip = 0, T = performance.now(); const dl = lairDrawLip; lairDrawLip = function (c2) { if (G.gateWalk) lip++; return dl.apply(this, arguments); };
+    let lip = 0, T = performance.now(); const dl = lairDrawJamb; lairDrawJamb = function (c2) { if (G.gateWalk) lip++; return dl.apply(this, arguments); };
     const went = gateEnter(); const ys = [], xs = [];
     for (let i = 0; i < 60 * 5 && G.roomId === 'A4'; i++) { __clear(); T += 1000 / 60; mainLoop(T); }
-    lairDrawLip = dl;
+    lairDrawJamb = dl;
     return { went, lip, room: G.roomId, feet: Math.round(player.y + player.h), ground: Math.round(Math.min.apply(null, groundColumnAt(player.x + player.w / 2))), x: Math.round(player.x + player.w / 2), want: Math.round(G.roomDef.w * TILE * 0.07) };
   });
   check('...open, she walks in under the threshold rock (drawn in front of her) and comes out on the frontier road on its floor',
@@ -272,11 +274,76 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     const tells = {}; const lf = lairDrawFronds; lairDrawFronds = function (c2, q, tell, t) { tells[cl.indexOf(q)] = tell; return lf.apply(this, arguments); };
     c.save(); nfCoverDrawFront(c); c.restore();
     lairDrawFronds = lf;
-    return { n: tiles.length, gap: Math.round(gap), from: Math.round(tiles[0].x - tiles[0].w / 2), to: Math.round(tiles[tiles.length - 1].x + tiles[tiles.length - 1].w / 2), mouth: Math.round(lairW(K1LAIR.mouth[0], 0)[0]), feet, tells };
+    // HIDDEN IN IT, NOTHING OF HIM SHOWS, AND SHE IS NEVER UNDER IT: the whole frame drawn with him
+    // lurking at launch point 2 and her standing in the hedge beside it, then again with him moved
+    // far below the room — not one pixel differs (no body, no shadow, no glow); and the frame drawn
+    // with the cover's front pass off — her box does not change by one pixel (the hedge is never over her)
+    // (one instant for every shot: the air in the leaves and her breathing are on the clock)
+    const shot = () => { draw(__T0); const x = cv.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); const d = x.getImageData(0, 0, cv.width, cv.height).data; x.restore(); return d; };
+    const sx = cv.width / 960, sy = cv.height / 540;
+    const node = cl[2];
+    bo.st = 'lurk'; bo.t = 0.3; bo.coverAt = 2; bo.coverFade = 0; bo.x = node.x - bo.w / 2; bo.y = node.gy - bo.h;
+    __stand(node.x + 90); G.toasts = []; G.boltT = 0;
+    { const u = bo.update; bo.update = function () {}; let T = performance.now(); for (let i = 0; i < 40; i++) { T += 1000 / 60; mainLoop(T); __clear(); player.vx = 0; } bo.update = u; }
+    const r0 = Math.random; Math.random = () => 0.5;
+    const pn = performance.now; window.__T0 = pn.call(performance); performance.now = () => __T0;
+    player.iT = 0;                          // (her hurt flicker would let anything behind her show through)
+    // (two shots of the same instant differ by a few dozen pixels of leaf sway: that is the noise floor)
+    const a = shot(), a0 = shot(); const y0 = bo.y; bo.y += 4000; const a2 = shot(); bo.y = y0;
+    // (over the stretch of the room round his launch point: the screen's edge marks and the HUD are not his body)
+    const bx0 = Math.floor(worldScreenX(node.x - 220) * sx), bx1 = Math.ceil(worldScreenX(node.x + 220) * sx), by0 = Math.floor(worldScreenY(node.gy - 260) * sy), by1 = Math.ceil(worldScreenY(node.gy + 30) * sy);
+    const dpx = (u, v, i) => Math.abs(u[i] - v[i]) + Math.abs(u[i + 1] - v[i + 1]) + Math.abs(u[i + 2] - v[i + 2]) > 6;
+    let hidDiff = 0, hidPx = 0, noise = 0;
+    for (let y = Math.max(0, by0); y < Math.min(cv.height, by1); y++) for (let x = Math.max(0, bx0); x < Math.min(cv.width, bx1); x++) { const i = (y * cv.width + x) * 4; hidPx++; if (dpx(a, a2, i)) hidDiff++; if (dpx(a, a0, i)) noise++; }
+    const fd = nfCoverDrawFront; nfCoverDrawFront = function () {}; const b2 = shot(); nfCoverDrawFront = fd;
+    // (her own pixels: where the frame changes when she is not in it)
+    const px0 = player.x; player.x += 4000; const nh = shot(); player.x = px0;
+    const hx0 = Math.floor(worldScreenX(player.x) * sx), hx1 = Math.ceil(worldScreenX(player.x + player.w) * sx), hy0 = Math.floor(worldScreenY(player.y) * sy), hy1 = Math.ceil(worldScreenY(player.y + player.h) * sy);
+    // (inside her outline, above her feet — the shadow she casts between them is a shade on the ground behind
+    // her, by design: a pixel of hers two pixels in from her edge — her anti-aliased edge
+    // is a blend with whatever stands behind her, by design)
+    const mine = (x, y) => x >= 0 && y >= 0 && x < cv.width && y < cv.height && dpx(a, nh, (y * cv.width + x) * 4);
+    let herDiff = 0, herPx = 0, herNoise = 0;
+    for (let y = Math.max(0, hy0); y < Math.min(cv.height, hy1 - 4 * sy); y++) for (let x = Math.max(0, hx0); x < Math.min(cv.width, hx1); x++) {
+      let inner = true; for (let dy = -2; dy <= 2 && inner; dy++) for (let dx = -2; dx <= 2; dx++) if (!mine(x + dx, y + dy)) { inner = false; break; }
+      if (!inner) continue;
+      const i = (y * cv.width + x) * 4; herPx++; if (dpx(a, b2, i)) herDiff++; if (dpx(a, a0, i)) herNoise++; }
+    // ...and while he hides, the band in FRONT of the bodies is only the stretch round him
+    let frontTiles = 0; const dh = lairDrawHedge; lairDrawHedge = function () { frontTiles++; return dh.apply(this, arguments); };
+    c.save(); nfCoverDrawFront(c); c.restore(); lairDrawHedge = dh;
+    Math.random = r0; performance.now = pn;
+    const ringL = lairDoorX() - 100;
+    return { n: tiles.length, gap: Math.round(gap), from: Math.round(tiles[0].x - tiles[0].w / 2), to: Math.round(tiles[tiles.length - 1].x + tiles[tiles.length - 1].w / 2), mouth: Math.round(lairW(K1LAIR.mouth[0], 0)[0]), feet, tells,
+      hidDiff, hidPx, noise, herDiff, herPx, herNoise, frontTiles, allTiles: tiles.length, ringL: Math.round(ringL), hidden: nfHidden(bo) };
   });
   check('one continuous hedge along the floor: tiles overlap from the west wall to the threshold', F.n >= 4 && F.gap < 0 && F.from <= 0 && F.to >= F.mouth - 120, JSON.stringify({ n: F.n, gap: F.gap, from: F.from, to: F.to, mouth: F.mouth }));
   check('...every tile stands in the ground (its foot sunk the same small depth below the highest ground under it)', F.feet.every(v => v === F.feet[0] && v > 0 && v <= 16), F.feet.join(','));
   check('in the tell only the chosen launch point\'s fronds bend', Object.keys(F.tells).length >= 5 && Object.entries(F.tells).every(([i, v]) => (+i === 2) === (v > 0)), JSON.stringify(F.tells));
+  check('hidden in the hedge, nothing of him is drawn, not even his light (the frame is the same with him gone)', F.hidden && F.hidPx > 5000 && F.hidDiff <= F.noise + 12, JSON.stringify({ hidden: F.hidden, region: F.hidPx, px: F.hidDiff, noise: F.noise }));
+  check('...and she, standing in the hedge beside him, is never under it (her own pixels unchanged with the cover pass off)', F.herPx > 150 && F.herDiff <= F.herNoise + 4, JSON.stringify({ px: F.herPx, diff: F.herDiff, noise: F.herNoise }));
+  check('...in front of the bodies only the stretch of hedge round him, never the whole band', F.frontTiles >= 1 && F.frontTiles <= 3 && F.allTiles > F.frontTiles, JSON.stringify({ front: F.frontTiles, all: F.allTiles }));
+  check('the hedge ends short of the ring: the door stands clear, nothing of it behind the door\'s surface', F.to <= F.ringL, JSON.stringify({ hedgeEnd: F.to, ringLeft: F.ringL }));
+
+  // ---- G. THE GRADE ------------------------------------------------------------------------------------
+  // (owner, 2026-12-04, of the lair beside his references: darker and cooler — "fix those four"). The wake
+  // beat, in a STARLESS world (an empty fight trail hashes to one), measured on the canvas: the frame keeps
+  // most of the plate's own light and its warmth. His reference frames measure luminance 134, warm share
+  // 0.42 (scratchpad measure); before this the game's wake frame measured 74 and 0.39.
+  const G2 = await p.evaluate(() => {
+    __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(4 * TILE);
+    let T = performance.now();
+    for (let i = 0; i < 150; i++) { T += 1000 / 60; mainLoop(T); __clear(); player.iT = 99; }
+    const U = universe();
+    G.toasts = []; draw(T);
+    const x = cv.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0);
+    const d = x.getImageData(0, Math.round(cv.height * 0.12), cv.width, Math.round(cv.height * 0.76)).data; x.restore();
+    let s = 0, n = 0, warm = 0;
+    for (let i = 0; i < d.length; i += 16) { const r = d[i], g = d[i + 1], b = d[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      s += 0.2126 * r + 0.7152 * g + 0.0722 * b; n++; if (r > b + 12 && mx > 0 && (mx - mn) / mx > 0.15) warm++; }
+    return { starless: U.darkK, lum: +(s / n).toFixed(1), warm: +(warm / n).toFixed(3) };
+  });
+  check('the lair is graded as his references: not under the starless sheet or the rot\'s violet, luminance >= 115 and warm share >= 0.40 on the wake beat',
+    G2.lum >= 115 && G2.warm >= 0.40, JSON.stringify(G2));
 
   check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await b.close();

@@ -195,14 +195,13 @@ const MEDIA_SRC = {
     coverLeaf5: 'assets/characters/cover/leaf5.webp',
     // THE LION'S LAIR (owner, 2026-12-04; js/lair.js, cut by tools/k1lair-cut.py from the GPT handoff):
     // the continuous near hedge, the frond at a launch point, his wake and drop from the raised rock,
-    // the debris at his paws' contact, the lair's room plate, its threshold rock and the oblique curtain
+    // the debris at his paws' contact, the lair's room plate and the oblique curtain
     lairHedge: 'assets/characters/cover/hedge.webp',
     lairFrond: 'assets/characters/cover/frond.webp',
     nfLairWake: 'assets/characters/beast/lair-wake.webp',
     nfLairDrop: 'assets/characters/beast/lair-drop.webp',
     nfImpactDebris: 'assets/fx/nullfang/impact-debris.webp',
     lairPlate: 'assets/backgrounds/lair_a4.webp',
-    lairLip: 'assets/backgrounds/lair_lip.webp',
     lairCurtain: 'assets/backgrounds/lair_curtain.webp',
     floraA2: 'assets/characters/flora/a2.webp',   // cable creeper
     floraB1: 'assets/characters/flora/b1.webp',   // conduit reed

@@ -12617,7 +12617,7 @@ const GATE_STORY = {
   // ring stands in the lair's gate socket under the raised rock NULLFANG sleeps on (js/lair.js registers
   // the room's plate to it), reached only on the floor (`floorOnly`), and the walk in goes down the
   // socket's oblique depth path (`depth`: the vanishing point's offset from the door, world px)
-  A4: { at: 39 / 44, to: 'A14', ax: 0.07, style: 'k2', lock: 'bossGlitch', lockLine: 'k2_door_vines', floorOnly: 1, depth: [44, -70], ringH: 196 },
+  A4: { at: 39 / 44, to: 'A14', ax: 0.07, style: 'k2', lock: 'bossGlitch', lockLine: 'k2_door_vines', floorOnly: 1, depth: [44, -70], ringH: 196, field: 0.5 },
   A14: { at: 0.07, to: 'A4', ax: 39 / 44, style: 'k2' },
 };
 // ---------------------------------------------------------------------------
@@ -13017,18 +13017,21 @@ function drawRingGate(cx2, gy, key, def, k, buried) {
   } else {
     // a surface, not a lamp: deep in the middle (it is a way THROUGH), bright
     // at the lip where it meets the metal
+    // (a door set in a painted tunnel lets the tunnel show through its surface: `field`, the lair's —
+    // owner, 2026-12-04, his gate board: the ring stands clear and the tunnel runs on behind it)
+    const fK = def && def.field != null && !isHero() ? def.field : 1;
     const g = c.createRadialGradient(0, frx * 0.08, frx * 0.04, 0, 0, frx);
-    g.addColorStop(0, ringRGBA(col, 0.09 * lvl, 0.97));
-    g.addColorStop(0.5, ringRGBA(col, 0.26 * lvl, 0.97));
-    g.addColorStop(0.86, ringRGBA(col, 0.58 * lvl, 0.98));
-    g.addColorStop(1, ringRGBA(col, 0.92 * lvl, 1));
+    g.addColorStop(0, ringRGBA(col, 0.09 * lvl, 0.97 * fK));
+    g.addColorStop(0.5, ringRGBA(col, 0.26 * lvl, 0.97 * fK));
+    g.addColorStop(0.86, ringRGBA(col, 0.58 * lvl, 0.98 * fK));
+    g.addColorStop(1, ringRGBA(col, 0.92 * lvl, fK));
     c.fillStyle = g; c.fillRect(-frx, -frx, frx * 2, frx * 2);
     c.globalCompositeOperation = 'lighter';
     // the surface MOVES: two sheets of soft light turning against each other
     // (one cached sheet, drawn twice), which is what reads as water standing
     // on edge rather than as a lit disc
     const sh = ringSheet();
-    c.globalAlpha = 0.34 * lvl;
+    c.globalAlpha = 0.34 * lvl * fK;
     c.save(); c.rotate(t * 0.13); c.drawImage(sh, -frx * 1.3, -frx * 1.3, frx * 2.6, frx * 2.6); c.restore();
     c.save(); c.rotate(-t * 0.09 + 2); c.scale(-1, 1); c.drawImage(sh, -frx * 1.5, -frx * 1.5, frx * 3, frx * 3); c.restore();
     c.globalAlpha = 1;
@@ -13136,14 +13139,15 @@ function drawGateDoor(P, def, nearPlane) {
     if (drawRingGate(ds, ry, ringKey, def, k, !!(typeof rubbleFor === 'function' && rubbleFor(def)) || gateLocked(def) || ringAsleep(def))) {
       // (the door to Kingdom 2 wears its vines until NULLFANG roars them off: js/k2door.js)
       if (def.style === 'k2' && typeof k2VinesDraw === 'function') k2VinesDraw(def, ds, ry);
-      // (the lair's threshold rock stands at the socket's jamb, in front of the ring: js/lair.js)
-      if (def.style === 'k2' && typeof lairDrawLip === 'function') lairDrawLip(c);
       return;
     }
     // (the measurement hook, as for the guardian gates below: under G.artProbe
     // a ring whose plate is missing draws NOTHING, so tests/kingdom.cjs measures
     // the ring itself and not the ring against the mouth standing in for it)
     if (G.artProbe) return;
+    // (nor in the lion's lair: its painting already holds the socket the ring stands in, so until the
+    // ring's plate lands the painted socket is the door — no stand-in monument over the art; js/lair.js)
+    if (typeof lairOn === 'function' && lairOn() && def.style === 'k2') return;
   }
   // (a guardian's network that is not rock — the sewer, js/sewer.js — says so with `grotto`)
   // (a door with a look of its own — the sewer's hatch — keeps it)
@@ -16794,7 +16798,9 @@ function drawLights(P) {
       lightAt(e.x + e.w / 2, e.y + e.h / 2, 46 + Math.max(e.w, e.h) * 0.4, '#b06aff', 0.13 * pu);
       G._auraCount++;
     }
-    if (G.boss && !G.boss.dead && G.boss.st !== 'dorm' && G.boss.st !== 'intro') {
+    // (and NULLFANG hidden in his leaves gives nothing away: his light went on glowing through the
+    // hedge where he lay — tests/k1-lair.cjs F)
+    if (G.boss && !G.boss.dead && G.boss.st !== 'dorm' && G.boss.st !== 'intro' && !(typeof nfHidden === 'function' && nfHidden(G.boss))) {
       // a dormant guardian keeps its secret — the halo lights when IT wakes
       const pet = typeof isPet === 'function' && isPet(G.boss);
       lightAt(G.boss.x + G.boss.w / 2, G.boss.y + G.boss.h / 2,
@@ -16833,7 +16839,7 @@ function drawLights(P) {
       else lightAt(s.x + s.w / 2, s.y + 10, 55, '#ffd76a', 0.28);
     }
   }
-  if (G.boss && !G.boss.dead) lightAt(G.boss.cx(), G.boss.cy(), 180, P.glow, 0.16);
+  if (G.boss && !G.boss.dead && !(typeof nfHidden === 'function' && nfHidden(G.boss))) lightAt(G.boss.cx(), G.boss.cy(), 180, P.glow, 0.16);
   for (const p of G.pickups) if (p instanceof Scrap) lightAt(p.x + 5, p.y + 5, 26, '#ffd76a', 0.3);
   // commit this frame's light direction for her shadow (read next frame)
   G._shadX = clamp((G._shadAcc || 0) * 5, -1, 1);
@@ -17063,7 +17069,12 @@ function drawWorldFrame() {
   // THE BRAID writes itself onto the air of the room. A kingdom still deep in
   // the rot runs violet; one she has bought back runs clean. STARLESS worlds
   // lose the ceiling lights entirely.
-  if (typeof universe === 'function') {
+  // NOT OVER THE LAIR (A4). Its plate is the owner's approved picture in its own warm light, and
+  // these two washes are what turned it grey: measured on the wake beat, the frame fell from
+  // luminance 152 to 82 here, because an empty fight trail hashes to a STARLESS world (a 40%
+  // black sheet) and the rot adds 8% violet on top. STARLESS is the ceiling lights failing; the
+  // lair is open sky. (js/lair.js; "never washed grey")
+  if (typeof universe === 'function' && !(typeof lairOn === 'function' && lairOn())) {
     const U = universe(), zi = U.inf[G.roomDef.zone] != null ? U.inf[G.roomDef.zone] : 1;
     if (zi > 0.4) {
       c.fillStyle = 'rgba(120,20,90,' + ((zi - 0.4) * 0.13).toFixed(3) + ')';

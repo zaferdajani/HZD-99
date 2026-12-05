@@ -7,8 +7,9 @@
 //   - the fight is ONE STILL PICTURE of the whole arena (owner, 2026-11-25: "Camera should not move
 //     with me in the boss fight"): zoomed to fit the room, eased there, never following her —
 //     not across the floor, not up on a palm, not in a jump;
-//   - the arena has metal leaf cover standing ON the ground, drawn at full strength, and more
-//     of it behind the level;
+//   - the arena has cover standing ON the ground across its whole floor, drawn at full strength:
+//     since 2026-12-04 it is the lair's one low hedge band with six hiding places in it, and nothing
+//     else (owner: "remove the banana clumps"; js/lair.js);
 //   - he goes into a clump and is then not drawn, not a target, has no body to walk into, and
 //     takes no damage — and only for a bounded time;
 //   - the clump that shakes is the one nearest her, it shakes >= 0.40 s before he strikes, and
@@ -17,10 +18,9 @@
 //     from the clump) is not hit, from every clump;
 //   - the burst hurts with the body that is drawn (re-measured off the art);
 //   - THE BURST IS DRAWN AS ONE (owner, 2026-11-25: "use whatever art we have to create whatever
-//     missing from Nilfang. Burst art"): the clump opens round his forequarters as he breaks out,
-//     the leaf tips he goes through are torn off and thrown the way he went (on the scenery's own
-//     dice), they come down and are gone in seconds; and going in, he goes DOWN into the leaves —
-//     never a fade;
+//     missing from Nilfang. Burst art"): in the hedge (2026-12-04) the band round him stands in front
+//     of him as he breaks out of it, at full strength and whole (no torn shapes thrown by code), and
+//     only the launch point's fronds move; and going in, he goes DOWN into the leaves — never a fade;
 //   - an opening follows it; the move comes in a real fight, and so does the perch dive;
 //   - no page errors.
 const { chromium } = require('playwright');
@@ -38,7 +38,8 @@ const PORT = process.env.TEST_PORT || 8220;
     const out = {};
     const sv = newSave(1); sv.time = 99; Object.assign(sv.flags, { tut: 1, nfMeet: 1, woke: 1 }); startGame(sv);
     for (const k of Object.keys(MEDIA_SRC.images).filter(k => /^beastStudio|^cover/.test(k))) mediaFetch(k, true);
-    for (let i = 0; i < 300 && !['beastStudioLeap', 'coverClumpA', 'coverClumpB', 'coverLeaf0', 'coverLeaf3'].every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth); i++) await new Promise(r => setTimeout(r, 50));
+    for (const k of ['lairHedge', 'lairFrond', 'lairPlate']) mediaFetch(k, true);
+    for (let i = 0; i < 300 && !['beastStudioLeap', 'lairHedge', 'lairFrond'].every(k => MEDIA_RAW[k] && MEDIA_RAW[k].naturalWidth); i++) await new Promise(r => setTimeout(r, 50));
     let T = performance.now();
     const loop = (n, each) => { for (let i = 0; i < n; i++) { T += 1000 / 60; mainLoop(T); each && each(i); } };
     // ---- 1. THE CAMERA: the real loop, from exploration into his fight and out of it
@@ -103,14 +104,17 @@ const PORT = process.env.TEST_PORT || 8220;
     out.cover = L.map(cl => {
       let lo = 1e9, hi = -1e9;
       for (let x = cl.x - cl.w * 0.3; x <= cl.x + cl.w * 0.3; x += 8) { const g = nfCoverGround(x); lo = Math.min(lo, g); hi = Math.max(hi, g); }
-      return { key: cl.key, x: Math.round(cl.x), gy: Math.round(cl.gy), lo: Math.round(lo), hi: Math.round(hi), w: Math.round(cl.w), h: Math.round(cl.h), leaves: cl.leaves.length };
+      // (a hiding place is in the band: a hedge tile stands over it)
+      const inBand = lairHedgeTiles().some(T => T.x - T.w / 2 <= cl.x - 40 && T.x + T.w / 2 >= cl.x + 40);
+      return { key: cl.key, hedge: !!cl.hedge, inBand, x: Math.round(cl.x), gy: Math.round(cl.gy), lo: Math.round(lo), hi: Math.round(hi), w: Math.round(cl.w), h: Math.round(cl.h) };
     });
     out.back = NFC.back.length;
-    // drawn at full strength: every draw of the front pass at alpha 1, no filter, art present
+    // drawn at full strength: every draw of the band (behind the bodies) and of the fronds (in front) at
+    // alpha 1, no filter, the art present
     { const cv = document.createElement('canvas'); cv.width = 1600; cv.height = 700; const q = cv.getContext('2d');
       const D = q.drawImage.bind(q); let n = 0, faded = 0, filt = 0;
       q.drawImage = function () { n++; if (q.globalAlpha < 0.999) faded++; if (q.filter && q.filter !== 'none') filt++; return D.apply(q, arguments); };
-      nfCoverDrawFront(q); out.front = { draws: n, faded, filt }; }
+      nfCoverDrawBack(q); nfCoverDrawFront(q); out.front = { draws: n, faded, filt, art: !!(MEDIA_RAW.lairHedge && MEDIA_RAW.lairHedge.naturalWidth && MEDIA_RAW.lairFrond && MEDIA_RAW.lairFrond.naturalWidth) }; }
     // ---- 3. THE AMBUSH, forced, from each clump: her standing still at it, and her reading it
     const hurts = []; const PH = player.hurt.bind(player);
     player.hurt = function (d, x, src) { hurts.push(String(src || '')); return PH.apply(this, arguments); };
@@ -176,13 +180,15 @@ const PORT = process.env.TEST_PORT || 8220;
     // ---- 4. THE BURST'S BOX IS ITS DRAWN BODY
     nfMeasureLeapBox(); await new Promise(r => setTimeout(r, 1500));   // a loaded sheet is not a decoded one (js/media.js)
     out.leapNow = nfMeasureLeapBox(); out.leapTable = NF_LEAP_BOX;
-    // ---- 4b. THE BURST, DRAWN: the clump opens round him, torn leaves fly his way; going in is not a fade
+    // ---- 4b. THE BURST, DRAWN: the hedge round him stands in front of him as he breaks out, whole; only
+    // the launch point's fronds move; going in is not a fade
     { const cl = L[1]; G.enemies = []; NFC.torn.length = 0;
       const side = cl.x < G.roomDef.w * TILE / 2 ? 1 : -1, hx = cl.x + side * 120;
       player.x = hx - player.w / 2; player.y = nfCoverGround(hx) - player.h - 1;
       bo.x = cl.x - bo.w / 2; bo.y = cl.gy - bo.h; bo.coverAt = 1; bo.coverFade = 0; nfEnter(bo, 'lurkwarn', 0.02);
       const R0 = Math.random; let rnd = 0; Math.random = function () { rnd++; return R0(); };
-      const OD = window.nfCoverDrawOpen; let opened = 0; window.nfCoverDrawOpen = function () { opened++; return OD.apply(this, arguments); };
+      const OD = window.lairDrawHedge; let opened = 0, faded = 0; window.lairDrawHedge = function (c2) { if (bo.st === 'lurkpounce') { opened++; if (c2.globalAlpha < 0.999) faded++; } return OD.apply(this, arguments); };
+      const OF = window.lairDrawFronds; let fr = {}; window.lairDrawFronds = function (c2, q2, tell) { if (bo.st === 'lurkwarn' && tell > 0) fr[L.indexOf(q2)] = 1; return OF.apply(this, arguments); };
       const cv = document.createElement('canvas'); cv.width = 960; cv.height = 540; const q = cv.getContext('2d');
       let torn = 0, dirOk = 0, f0 = 0;
       for (let f = 0; f < 60 * 4; f++) {
@@ -192,10 +198,10 @@ const PORT = process.env.TEST_PORT || 8220;
         const n0 = NFC.torn.length; nfCoverDrawFront(q);
         if (f0 && f === f0 + 1) { torn = NFC.torn.length; const face = bo.face || 1; dirOk = NFC.torn.filter(t => Math.sign(t.vx) === face).length; }
       }
-      window.nfCoverDrawOpen = OD;
-      const rndInTear = (() => { let k = 0; Math.random = function () { k++; return R0(); }; nfCoverTear(cl, 1); Math.random = R0; return k; })();
-      Math.random = R0; NFC.torn.length = 0;
-      out.burstArt = { opened, torn, dirOk, left: NFC.torn.length, rndInTear };
+      window.lairDrawHedge = OD; window.lairDrawFronds = OF;
+      Math.random = R0;
+      out.burstArt = { opened, faded, torn, moved: Object.keys(fr).map(Number), at: 1 };
+      NFC.torn.length = 0;
       // going in: the body at the start of its drop is drawn at full strength, and lower than it stands
       const draws = (fade) => { bo.st = 'lurk'; bo.coverAt = 1; bo.x = cl.x - bo.w / 2; bo.y = cl.gy - bo.h; bo.coverFade = fade;
         const D = q.drawImage.bind(q); let big = null;
@@ -217,10 +223,10 @@ const PORT = process.env.TEST_PORT || 8220;
   check('...and it eases there, it never cuts (under 0.05 a frame: the camera\'s own ease)', R.zFight.dzMax < 0.05, R.zFight);
   check('the frame never moves up or down whatever she does — across the floor, on the palm, in a jump from it — it only slides sideways, and he is always in it', R.frame.dy <= 2 && R.frame.dx <= 0.15 * 960 / R.zFight.now + 2 && R.frame.seen, R.frame);
   check('...on the canvas: she and he are drawn where the camera puts them, on the floor, on the palm and in the jump (centroid within 48 / 96 px)', R.drawn.ok, R.drawn.probes);
-  check('the arena has cover across its whole floor: six or more clumps of three or more shapes, each with its leaves, no stretch of floor wider than 320 px without one', R.cover.length >= 6 && new Set(R.cover.map(c => c.key)).size >= 3 && R.cover.every(c => c.leaves >= 2) && R.cover.every((c, i) => i === 0 || c.x - R.cover[i - 1].x <= 320), R.cover.map(c => [c.x, c.key, c.leaves]));
+  check('the arena has cover across its whole floor: six or more hiding places in the one hedge band, no stretch of floor wider than 320 px without one', R.cover.length >= 6 && R.cover.every(c => c.hedge && c.inBand) && R.cover.every((c, i) => i === 0 || c.x - R.cover[i - 1].x <= 320), R.cover.map(c => [c.x, c.hedge, c.inBand]));
   check('...each stands ON the ground: its foot on the ground under it, never floating, never sunk', R.cover.every(c => c.gy >= c.hi - 1 && c.gy - c.lo <= 26), R.cover.map(c => [c.x, c.gy, c.lo, c.hi]));
-  check('...drawn at full strength (no fade, no filter), the art present', R.front.draws > 40 && R.front.faded === 0 && R.front.filt === 0, R.front);
-  check('...and more of them in the meadow behind the level', R.back >= 2, R.back);
+  check('...drawn at full strength (no fade, no filter), the art present', R.front.art && R.front.draws >= 24 && R.front.faded === 0 && R.front.filt === 0, R.front);
+  check('...and nothing else stands in for it: no banana clumps on the floor or in the meadow behind (owner, 2026-12-04)', R.cover.every(c => c.hedge && !c.key) && R.back === 0, { back: R.back, keys: R.cover.map(c => c.key) });
   for (const [name, list] of [['standing still', R.still], ['reading it', R.read]]) for (const r of list) {
     const tag = '[' + name + ', clump ' + r.k + '] ';
     check(tag + 'he goes in, hides, shakes the leaves, bursts out, lands', ['coverwarn', 'coverin', 'lurk', 'lurkwarn', 'lurkpounce', 'lurkland'].every(s => r.seq.includes(s)), r.seq);
@@ -237,9 +243,9 @@ const PORT = process.env.TEST_PORT || 8220;
   const leapOk = R.leapNow && R.leapNow.length === R.leapTable.length && R.leapNow.every((q, i) => q && q.every((v, j) => Math.abs(v - R.leapTable[i][j]) <= 6));
   check('the burst hurts with the body that is drawn (NF_LEAP_BOX re-measured off the art)', leapOk, leapOk ? null : { now: R.leapNow, table: R.leapTable });
   const BA = R.burstArt;
-  check('the burst is drawn as one: the clump opens round him as he breaks out', BA.opened >= 5, BA);
-  check('...the leaf tips he goes through are torn off and thrown the way he went', BA.torn >= 6 && BA.dirOk >= BA.torn * 0.8, BA);
-  check('...they come down and are gone within seconds, and they draw on their own dice', BA.left === 0 && BA.rndInTear === 0, BA);
+  check('the burst is drawn as one: the hedge round him stands in front of him as he breaks out of it, at full strength', BA.opened >= 5 && BA.faded === 0, BA);
+  check('...whole: nothing torn off it and thrown by code', BA.torn === 0, BA);
+  check('...and in the tell only the launch point\'s fronds move', BA.moved.length === 1 && BA.moved[0] === BA.at, BA);
   check('going in, he goes DOWN into the leaves at full strength, never a fade', R.goIn.start === 1 && R.goIn.late === 1 && R.goIn.drop >= 20, R.goIn);
   check('in a real fight the ambush comes, and the perch dive still does', R.natural.lurkwarn && R.natural.lurkpounce && R.natural.springwarn, R.natural);
   check('no page errors', errs.length === 0, errs.slice(0, 3));

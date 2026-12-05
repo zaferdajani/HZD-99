@@ -200,7 +200,7 @@ const check = (name, ok, detail) => {
     let T = performance.now();
     player.x = 31 * TILE; player.y = 13 * TILE;
     for (let i = 0; i < 90; i++) { __clear(); player.iT = 99; T += 1000 / 60; mainLoop(T); }
-    // in among the clumps (the tall one at 6.6 tiles and its neighbours), mid-roar
+    // in among the cover (the hedge's launch points round 6 tiles), mid-roar
     b.x = 6 * TILE; b.wakeTo = null; b.petAct = 'roar'; b.petT = b.petT0 = 1.5;
     for (let i = 0; i < 30; i++) { __clear(); player.iT = 99; b.x = 6 * TILE; T += 1000 / 60; mainLoop(T); }
     updateCam(b.x, b.y, G.roomDef.w * TILE, G.roomDef.h * TILE, 1);
@@ -209,6 +209,8 @@ const check = (name, ok, detail) => {
     const sp = (name, tag) => { const f = window[name]; window[name] = function () { tag(arguments); return f.apply(this, arguments); }; return () => { window[name] = f; }; };
     const un = [
       sp('nfCoverPlate', () => order.push('clump')),
+      // (since 2026-12-04 his cover in the lair is the hedge's fronds, no banana clumps: js/lair.js)
+      sp('lairDrawFronds', () => order.push('clump')),
       sp('foeDraw', a => { if (a[1] === b) { order.push('lion'); mLion = a[0].getTransform(); } }),
       sp('drawBossHold', () => { held++; }),
       sp('drawStripCell', a => { if (/^beast/.test(a[1])) { const m = a[0].getTransform(); cell = { key: a[1], i: a[2], n: a[3], h: a[6], sx: Math.hypot(m.a, m.b), sy: Math.hypot(m.c, m.d) }; } }),
@@ -269,7 +271,7 @@ const check = (name, ok, detail) => {
         pet.expect > 0 && pet.area > pet.expect * 0.6 && pet.area < pet.expect * 1.5 && pet.lum > 70 && pet.seen > pet.area * 0.6
           && (pet.bb[2] - pet.bb[0]) > 1.4 * (pet.bb[3] - pet.bb[1]),
         'body ' + pet.area + ' px vs cell ' + pet.expect + ' px (' + (pet.bb[2] - pet.bb[0]) + 'x' + (pet.bb[3] - pet.bb[1]) + '), luminance ' + pet.lum + ', changed in the frame ' + pet.seen + ' px');
-  check('...and he stands IN FRONT of the clumps (drawn after the last of them)', pet.front, 'lion at ' + pet.lion + ', last clump at ' + pet.lastClump);
+  check('...and he stands IN FRONT of the cover (drawn after the last of it)', pet.front, 'lion at ' + pet.lion + ', last clump at ' + pet.lastClump);
 
   // ---- 4. THE DASH ROOM --------------------------------------------------
   const road = await page.evaluate(() => {

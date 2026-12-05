@@ -13,7 +13,6 @@ handoff/kingdom1-nullfang-lair-20261204 k1/ and handoff/stage-art-20261204 stage
   THE LAIR
     01_Registered_Clear_Socket.png        -> assets/backgrounds/lair_a4.webp     the room plate: the warm lair, the raised
                                                                                  rock, the gate socket under it (no arch)
-    02_Recess_Near_Rock_And_Root_Lip.png  -> assets/backgrounds/lair_lip.webp    the threshold's near rock (an occluder)
     03_Oblique_Climbing_Vine_Curtain.png  -> assets/backgrounds/lair_curtain.webp over the entrance until purified
     Hedge_Continuous_Base.png             -> assets/characters/cover/hedge.webp  the continuous near cover band
     Vine_Fronds_Attack_Tell.png           -> assets/characters/cover/frond.webp  the frond at a launch point
@@ -229,7 +228,6 @@ def main():
     meta['debris'] = fx_debris()
     L03 = os.path.join(K1, 'CLAWBYTE_Lions_Lair_03_Route_and_Continuous_Ambush/lion-lair-route-ambush')
     meta['plate'] = plate(os.path.join(LAY, '01_Registered_Clear_Socket.png'), 'assets/backgrounds/lair_a4.webp', 1.0, rgb=True)
-    meta['lip'] = plate(os.path.join(LAY, '02_Recess_Near_Rock_And_Root_Lip.png'), 'assets/backgrounds/lair_lip.webp', 0.5)
     meta['curtain'] = plate(os.path.join(LAY, '03_Oblique_Climbing_Vine_Curtain.png'), 'assets/backgrounds/lair_curtain.webp', 0.5)
     meta['hedge'] = plate(os.path.join(L03, 'Hedge_Continuous_Base.png'), 'assets/characters/cover/hedge.webp', 0.5)
     meta['frond'] = plate(os.path.join(L03, 'Vine_Fronds_Attack_Tell.png'), 'assets/characters/cover/frond.webp', 0.5)

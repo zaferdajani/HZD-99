@@ -496,3 +496,29 @@ tests/glimpse.cjs, tests/nf-break.cjs. BLOCKED on the START HERE pack that has n
 city layer, the cave passage into the lair, the right-side Conduits gate art, the "I've been waiting for you"
 line (no approved recording).
 
+## 2026-12-04 — the lair beside his references: "Go ahead, fix those four and remove the banana clumps"
+
+(He compared the lair's four beats — wake on the rock, landing, ambush cover, door after purification —
+with his reference frames.) What changed:
+
+- THE BANANA CLUMPS ARE GONE from A4. His hiding places are six points along the one low hedge band
+  (js/world.js A4 `cover`, `'h'` nodes; js/nfcover.js); only the chosen point's fronds bend in the tell; in
+  front of the bodies only the stretch of hedge round him is drawn, so it never covers her or a hazard;
+  hidden, nothing of him shows — not even his light, which had glowed through the leaves (js/game.js
+  drawLights). Tell timings, target lock and damage unchanged.
+- THE GREEN LINES: the room's own grass crest and the meadow's flora are not drawn over the painted ground;
+  the plate also covers the closing wall column at the east end (no straight lit wall).
+- THE GRADE: the lair is not under the STARLESS world sheet (40% black, an empty fight trail hashes to it) or
+  the rot's violet, nor the scan overlay's second vignette. Wake beat luminance 74 -> 134 (his 134), warm
+  share 0.39 -> 0.48 (his 0.42); landing 72 -> 128, cover 74 -> 125 (his 126), door 77 -> 100 (his 99).
+- THE GATE AFTER PURIFICATION stands clear in its painted socket: the hedge ends short of it, its surface lets
+  the dark tunnel show through (`field: 0.5`), no stand-in monument while its plate loads.
+- His ambush no longer locks out behind an endless swipe at the wall (js/nullfang-duel.js nfAmbChoose).
+- Not fixed, flagged: past the plate's west edge the room shows the plate mirrored (a second sun, a second
+  cart wheel) on the left of the screen in the west half — it needs the plate painted wider (art, not code).
+  The lair's level painted ground and the kingdom's rolling-ground rule disagree: at roll 0.32 the floor stays
+  within 4 px of the painting, and tests/kingdom-ground.cjs (A4 swell 8.2 of 10, a 110 px flat) and
+  tests/solid-bodies.cjs (no 12 px slope in A4) fail; both pass on the base build. His call.
+
+Held by tests/k1-lair.cjs (F, G) and tests/nf-ambush.cjs.
+
