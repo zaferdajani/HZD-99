@@ -1,14 +1,13 @@
 // THE SCRIPT IS NOT ALLOWED TO DRIFT FROM THE ROUTE.
 //
 // docs/STORY_SCRIPT.md is what the STORY session draws chapter one from, page by
-// page, and for months it described a kingdom the build has never played: CHIME
-// first, and the Meadow Sage locked away behind NULLFANG's lair. Seven drawn pages
-// were fired in that order before anybody compared the two documents.
+// page. The runtime now sends the player from the forge to CHIME, then through
+// the quarry maintenance ring to TALLYMAN, and only then to NULLFANG.
 //
 // The route is already measured in the game (tests/story-opening.cjs and
 // tests/first-sage-route.cjs). What was never measured is the PROSE, so this
 // harness reads the script the way a reader does — in order — and fails if the
-// sage stops coming before the bell, or the bell before the guardian.
+// bell stops coming before TALLYMAN, or TALLYMAN before the guardian.
 //
 // It deliberately checks the documents rather than the code: the code is covered,
 // and the failure this exists to catch is somebody rewriting §2.12 back.
@@ -23,19 +22,21 @@ const at = (re) => {
 };
 
 const forge = at(/^### 2\.\d+ The forging/);
-const sage = at(/maintenance door and the first sage/);
+const sage = at(/maintenance door and TALLYMAN/);
 const chime = at(/The Chime/);
 const nullfang = at(/^### 2\.\d+ NULLFANG/);
 
-assert(forge < sage, 'the blade is forged before the Sage — the maintenance door needs it');
-assert(sage < chime, 'the Sage sends her to CHIME; the script must not reach the bell first');
-assert(chime < nullfang, 'CHIME is silenced before NULLFANG, as openingGateHint says at the lair door');
+assert(forge < chime, 'the blade is forged before CHIME — the construct is the first post-forge objective');
+assert(chime < sage, 'CHIME is silenced before the quarry maintenance ring opens to TALLYMAN');
+assert(sage < nullfang, 'TALLYMAN is purified before NULLFANG, as the enclosure ward requires');
 
-// The sage's section has to carry the revelation, because that line is the only
-// thing in the story that explains why the bell is an errand and not a detour.
+// TALLYMAN confirms the command network after CHIME is already silent. It must
+// never send the player backwards to a construct the route already cleared.
 const sageBody = script.split('\n### ')[sage + 1] || '';
-assert.match(sageBody, /CHIME writes the command back/,
-  'the sage section must quote the revelation the game fires (firstSageRevelation)');
+assert.match(sageBody, /bell wrote the command back/,
+  'TALLYMAN must confirm what CHIME was doing');
+assert.doesNotMatch(sageBody, /Take the climb above the meadow|Silence that bell/,
+  'TALLYMAN must not send the player back to an already-silenced CHIME');
 assert.match(sageBody, /maintenance door|quarry/i,
   'the sage is reached through the quarry maintenance door, not a grotto behind the lair');
 
@@ -50,8 +51,8 @@ for (const doc of ['docs/COMIC_PARITY_AUDIT.md', 'docs/MANHUA.md']) {
     `${doc} must carry the route ruling the pages are drawn against`);
 }
 
-// The shipped reward never depended on the script, and must keep its own order:
-// the Sage's episode unlocks on the sage alone; the guardian's needs all three.
+// The shipped rewards keep their own conditions; chronology is supplied by the
+// route above, not by relabelling old draft pages.
 const chapters = JSON.parse(fs.readFileSync('assets/manhua/chapters.json', 'utf8')).chapters;
 const byId = Object.fromEntries(chapters.map(c => [c.id, c]));
 assert.deepEqual(byId['chapter-one-sage'].unlock, ['first-sage'],
@@ -60,4 +61,4 @@ assert.deepEqual(byId['chapter-one-guardian'].unlock.slice().sort(),
   ['chime-silenced', 'first-sage', 'nullfang-freed'].sort(),
   'the guardian episode needs the whole route behind it');
 
-console.log('PASS script-route: forge < sage < CHIME < NULLFANG in the script, the revelation is in the sage\'s section, the ruling is recorded, and the reward unlocks match');
+console.log('PASS script-route: forge < CHIME < TALLYMAN < NULLFANG in the script, TALLYMAN does not send the player backwards, and reward unlocks match');

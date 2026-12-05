@@ -300,11 +300,14 @@ const G = {
     stopMusic(); sfx('dieSting');
     this.state = 'DEAD'; this.deadT = 1.8;
   },
-  grantRelic(id) {
+  grantRelic(id, stored) {
     if (!this.save.relics) this.save.relics = [];
-    if (this.save.relics.indexOf(id) >= 0) return;
-    this.save.relics.push(id);
-    persist(); sfx('win');
+    const had = this.save.relics.indexOf(id) >= 0;
+    if (had && !stored) return;
+    if (stored && !had) return;
+    if (!had) this.save.relics.push(id);
+    if (!stored) persist();
+    sfx('win');
     loadoutTagCard(showItem(t('rl_' + id), t('rl_' + id + 'd')), 'relic', id);
   },
   maybeDropRelic(x, y) {
@@ -3095,13 +3098,14 @@ const NPC_GIFT = {
 // is its code hook — when the film asset lands it plays from here, and until
 // then the moment is the flash, the sting and the card. The grant itself
 // never waits on the art.
-function forgeCrystal() {
-  if (!grantWeapon('single')) return;
+function forgeCrystal(stored) {
+  if (!stored && !grantWeapon('single')) return;
+  if (stored && !(G.save && G.save.flags && G.save.flags.crystal)) return;
   // ...and the trader packs his tools for the camp by the lion's door: the
   // next time a room is loaded he stands there, not here (npcPlaced). He says
   // so as he hands the job over (sl_ratchet_moving), never silently.
   if (typeof revisedStory === 'function' && revisedStory()) G.save.flags.ratchetCamp = 1;
-  persist();
+  if (!stored) persist();
   sfx('chargeReady');
   G.flash = Math.max(G.flash, 0.6);
   if (typeof cam !== 'undefined') cam.shake = Math.max(cam.shake, 6);
@@ -3234,7 +3238,7 @@ function doInteract(s) {
     }
     const q = typeof questFor === 'function' ? questFor(s.extra) : null;
     let lines = t('d_' + s.extra).slice();
-    if (s.extra === 'ratchet' && !isHero() && G.save.flags.crystal && !G.save.flags.alphaLead && !G.save.flags.alpha) {
+    if (s.extra === 'ratchet' && !isHero() && G.save.flags.crystal && G.save.flags.bossGlitch && !G.save.flags.alphaLead && !G.save.flags.alpha) {
       G.save.flags.alphaLead = 1; qSet('alpha_pack', 'active'); lines = lines.concat(t('q_ask_alpha_pack')); persist();
     }
     // WHAT THIS PERSON IS FOR. The trader trades; the Oracle opens the Trials.
@@ -14811,36 +14815,9 @@ function drawStatics(P) {
       // way everything else in this game turns: by selecting an authored angle
       // off a turntable lit from a fixed point in the world. Drawn out here in
       // world space, before the mirroring transform that it exists to replace.
-      // THE EYE MUST FIND HIM FIRST (owner: "NPC is faded — not visible at
-      // all"). A live machine-person is rusty bronze standing against
-      // furniture the same colour in the darkest rooms in the game, so before
-      // the body draws, a warm work-light halo goes on BEHIND it: the centre
-      // is covered by the sprite, and what survives is a lit rim that cuts
-      // the silhouette free of the backdrop.
-      if (live) {
-        const AK = typeof atlasOf === 'function' && atlasOf(s.extra);
-        const kk = (AK && AK.sub[s.extra] && AK.sub[s.extra].k) || 1.4;
-        const bh = s.h * kk;
-        const hx = s.x + s.w / 2, hcy = s.y + s.h - bh * 0.5;
-        // VALUE SEPARATION FIRST, THEN THE RIM. A warm halo alone cannot free
-        // a silhouette that matches its backdrop in VALUE, and the Tinker is
-        // bronze standing against a bronze wall at the same brightness. A soft
-        // dark disc knocks the wall behind him down a step; the warm halo then
-        // lights his edge against that dark instead of against his own colour.
-        // Squint at the den now and he survives it.
-        const dg = c.createRadialGradient(hx, hcy, 4, hx, hcy, bh * 0.95);
-        dg.addColorStop(0, 'rgba(4,6,10,0.40)');
-        dg.addColorStop(0.7, 'rgba(4,6,10,0.22)');
-        dg.addColorStop(1, 'rgba(4,6,10,0)');
-        c.fillStyle = dg;
-        c.beginPath(); c.arc(hx, hcy, bh * 0.95, 0, 7); c.fill();
-        const hg = c.createRadialGradient(hx, hcy, 4, hx, hcy, bh * 0.8);
-        hg.addColorStop(0, 'rgba(255,216,150,0.34)');
-        hg.addColorStop(0.6, 'rgba(255,200,120,0.14)');
-        hg.addColorStop(1, 'rgba(255,200,120,0)');
-        c.fillStyle = hg;
-        c.beginPath(); c.arc(hx, hcy, bh * 0.8, 0, 7); c.fill();
-      }
+      // NO BODY-CENTRED LIGHT. Live NPCs use their authored value, the room's
+      // lighting and the grounded contact shadow below; no disc, halo or rim
+      // is painted behind a body (OWNER_ORDERS: NO LIGHT ROUND A BODY).
       // GROUNDED, NOT STICKERED. The cat, every walking enemy and every boss
       // already cast a contact shadow; the standing NPCs were the one class
       // that did not, which is why they read as cut-outs pasted in front of a

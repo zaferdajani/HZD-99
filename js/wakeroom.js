@@ -8,8 +8,8 @@
 // Ratchet's den, looking like the comic's wake panel ("You have the comic reference, I like it, use it,
 // match it, copy it"); the screen starts black; a light bulb breaks; the break sends a surge down the wires
 // into the chair, the machine starts up and its gauge goes green; her eyes open, and the screen fades from
-// black into light with them; she looks round; a key — she stands up; the key again — she unplugs herself,
-// the plug popping with a spark; she goes out by either edge, and on the next screen comes out of a door
+// black into light with them; she looks round; one key press unplugs her while she is still seated, then she gets
+// down by herself; the plug pops with a spark; she goes out by the right edge, and on the next screen comes out of a door
 // in the background onto the road. "Instead of the code drawn, I do not want code drawn. I prefer image
 // generated": every visible thing here is a generated picture (assets/source/logbook/, cut by
 // tools/wakeart.py) or a CC0 glyph (js/glyphs.js); code places, times, scales, fades and blends them.

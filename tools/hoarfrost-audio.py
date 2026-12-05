@@ -52,14 +52,17 @@ def snd(path, at, dur, rate=1.0, high=60, low=9000):
     return v / (np.max(np.abs(v)) + 1e-7)
 
 
-def mix(name, layers, seconds, peak=0.85):
+def mix(name, layers, seconds, peak=0.85, tail_seconds=0.05):
     out = np.zeros(round(seconds * SR))
     for t, amp, v in layers:
         i = round(t * SR); n = min(out.size - i, v.size)
         if n > 0:
             out[i:i + n] += v[:n] * amp
-    out *= np.clip(np.arange(len(out))[::-1] / (SR * 0.05), 0, 1)
     out = np.tanh(out * 1.6); out *= peak / (np.max(np.abs(out)) + 1e-7)
+    # Apply the release after limiting. Limiting after a fade can lift a busy
+    # final transient back above the one-shot tail gate and make the landing
+    # sound cut instead of settling into the snow.
+    out *= np.clip(np.arange(len(out))[::-1] / (SR * tail_seconds), 0, 1)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-',
                     '-c:a', 'libvorbis', '-q:a', '5', os.path.join(SFX, name + '.ogg')], input=out.astype('<f4').tobytes(), check=True)
     print(name + '.ogg', round(seconds, 2), 's')
@@ -98,7 +101,7 @@ def main():
     mix('hf_rake', [(0, 1, snd(sword, 0.0, 0.45, 0.8, 120, 8000)), (0.1, 0.8, snd(scratch, 0.0, 0.4, 0.9, 200, 8000))], 0.6, 0.85)
     mix('hf_beak', [(0, 1, snd(sword, 0.0, 0.3, 1.1, 200, 9000)), (0.08, 0.6, snd(scratch, 0.15, 0.2, 1.2, 300, 9000))], 0.4, 0.8)
     mix('hf_kneel', [(0, 1, snd(fall, 0.0, 0.9, 0.85, 40, 5000)), (0.02, 0.6, snd(snow, 13.64, 0.6, 0.8, 120))], 1.0, 0.85)
-    mix('hf_land', [(0, 1, snd(land, 0.36, 0.45, 0.72, 40, 5000)), (0.0, 0.6, snd(snow, 6.32, 0.4, 0.85, 90))], 0.5, 0.7)
+    mix('hf_land', [(0, 1, snd(land, 0.36, 0.45, 0.72, 40, 5000)), (0.0, 0.6, snd(snow, 6.32, 0.4, 0.85, 90))], 0.5, 0.7, 0.20)
 
 
 if __name__ == '__main__':

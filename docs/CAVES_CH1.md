@@ -14,16 +14,17 @@ finds), strings: `js/text-progress.js`.
 
 ## The required road
 
-Find raw marble → return to Ratchet → forge the Purifier → cleanse the first
-Sage → learn about CHIME → silence CHIME → face and cleanse NULLFANG. Alpha is
-optional and outside it.
+Find raw marble → return to Ratchet → forge the Purifier → silence CHIME →
+purify TALLYMAN → face and purify NULLFANG. Alpha is optional, offered only
+after NULLFANG, and outside the required road.
 
 | Hold | Where | How it is held (physically) | Opens on |
 |---|---|---|---|
 | The lion's enclosure (A4) | A3's east seam | a song ward pushes her back 2.2 tiles short of the seam (any speed: walk, dash, air dash), `checkTransitions` clamp behind it; one sheet of the ward dissolves per milestone met | `crystal` + `sageTame_GA1D` + `bossChime` (or `bossGlitch`) |
 | The lion's enclosure (A4) | GA1's back door | the door is not built (`need: 'bossGlitch'`): no structure, no chevron, no walk | `bossGlitch` |
 | The lion's enclosure (A4) | a saved bench | `progressBenchGuard` moves a bench parked in A4/A9/A11 to the camp bench (A3) on Continue and respawn | the same milestones |
-| The bell (A9) | A8's way up | gated exit `{flag: 'sageTame_GA1D'}`: no floor above (vlinkTile), no seamless handover, a ward drawn over the hole that pushes her down and says why | `sageTame_GA1D` |
+| The bell (A9) | A8's way up | the climb is the first post-forge objective; its construct is vulnerable only once the Purifier exists | `crystal` |
+| TALLYMAN's chamber (GA1D) | CV3 maintenance ring | the ring remains closed until CHIME is silent, so the agent cannot be reached before the clue it is meant to answer | `bossChime` |
 | The staged lion | A2 meeting, A2/A3 break | `storyProtected` and `Boss.die` refuse any blow on a `meet` body — nothing frees him out of order | — |
 
 No vertical link anywhere leads into A4; its only exit is L.
@@ -41,8 +42,7 @@ No vertical link anywhere leads into A4; its only exit is L.
   the CV3 marks re-aimed at the maintenance passage. Hidden while she carries
   the marble home, and after the Sage is free.
 - **The ward itself** is the objective made visible: three violet sheets at the
-  enclosure before the forge, two before the Sage, one before the bell, none
-  after.
+  enclosure before the forge, two before CHIME, one before TALLYMAN, none after.
 - `progressGoal()` returns the current chapter-one goal as an i18n key
   (`pg_goal_*`) for the objective-line HUD (OPENING workstream).
 
@@ -56,13 +56,13 @@ No vertical link anywhere leads into A4; its only exit is L.
 | **CV1B** the Seam | CV1's buried side mouth | the quarrymen's survey terminal (a save pod until 2026-11-15 — save points stand only near critical places now), a mouth onward to CV2 | **restored facility**: reading the quarrymen's survey charts CV1–CV3 on the map; **shortcut** past CV1's corridor | `pgSurvey`, `charted.*` | a rest point on the quarry road |
 | **CV2** the long dark | CV1 R, or CV1B's mouth | the Deaf System's founding log (terminal 5) — the sound she has followed since the meadow | **story evidence**; the lure settles | `beacon` | — |
 | **CV3** the quarry | CV2 R | the marble, shining at the end of the dark; claws glance, the Volt Burst frees it | **the sword material** (`cshard`) | `pl_cshard` | **after the forge:** the pillar is a dark cut stump with a glowing cut line; the maintenance passage beside it is built and breathes cold blue light; the marks point at it; a line says so, once (`pgCv3Back`) |
-| **GA1T** maintenance tunnel | CV3's passage (needs the forged blade) | the meadow refuge's own log (terminal 6): how the counting sage was carried under | **story evidence**; the junction (grotto west, chamber east) | — | wakes freed after the Sage |
+| **GA1T** maintenance tunnel | CV3's passage (needs the forged blade and CHIME silenced) | the meadow refuge's own log (terminal 6): how TALLYMAN was carried under | **story evidence**; the junction (grotto west, chamber east) | `bossChime` opens the ring | wakes freed after TALLYMAN |
 | **GA1** grotto | GA1T west | a rest pod and scrap | **rest before the Sage**; after NULLFANG, the **shortcut** door into his enclosure | `bossGlitch` builds the door | — |
-| **GA1D** deep chamber | GA1T east | the Meadow Sage, kneeling in the song-lock | **rescue** (cleansing, never a kill) + **revelation** (CHIME; lines adapt if the bell or lion is already done) + **visible change** (the chamber's people freed on the spot with the cure's circle; GA1–GA1T wake freed on every load) + a cell and the Sage's card; the bell's ward falls | `sageTame_GA1D`, `chimeRevealed`, `sageGift_GA1D` | calm, freed network |
-| **A11** behind CHIME's wall | A9's hollow west wall (now after the Sage) | a hidden pocket | **coin relic** | `sr_coin` | — |
+| **GA1D** deep chamber | GA1T east | TALLYMAN, an Eye agent, kneeling in the song-lock | **rescue** (purification, never a kill) + **confirmation** of CHIME's command network + **visible change** (the chamber's people freed on the spot with the cure's circle; GA1–GA1T wake freed on every load) + a cell and TALLYMAN's card | `sageTame_GA1D`, `sageGift_GA1D` | calm, freed network |
+| **A11** behind CHIME's wall | A9's hollow west wall | a hidden pocket | **coin relic** | `sr_coin` | — |
 | **A12** cellar under the camp | A3's brittle floor | a spike pit only the dash crosses (NULLFANG's gift) | **star relic** | `sr_star` | the reason to come back with the dash |
 | **A13** under the vent climb | A6's west hollow wall | the Deaf watch log (terminal 21): they watched Servo on the gantries; his receiver was already unplugged, his cell ran dry | **story evidence** (points at Servo's cell) + coin | `sr_coin` | — |
-| **A10 / GA2 / GA2T / GA2D** the Alpha's den (optional) | A2's depth door at 0.84 (needs the blade); Ratchet's offer at the forge | the Alpha; behind it the wardens' cache: a rest pod, the wardens' route ledger (terminal 22), the Pack Sage | **the pack becomes friendly** (every wolf, everywhere) + cell + 60 scrap; the Pack Sage's mending kit + 80 scrap | `alpha`, `bossAlpha`, `sageTame_GA2D` | never required; the road A2 → A3 → A4 does not pass it |
+| **A10 / GA2 / GA2T / GA2D** the Alpha's den (optional) | A2's depth door at 0.84 (needs the blade); Ratchet's offer after NULLFANG | the Alpha; behind it the wardens' cache: a rest pod, the wardens' route ledger (terminal 22), the Pack Sage | **the pack becomes friendly** (every wolf, everywhere) + cell + 60 scrap; the Pack Sage's mending kit + 80 scrap | `bossGlitch`, `alpha`, `bossAlpha`, `sageTame_GA2D` | never required; the road A2 → A3 → A4 does not pass it |
 
 ### Errands remember early finds
 

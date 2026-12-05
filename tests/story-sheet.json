@@ -423,7 +423,8 @@
    "id": "alpha",
    "room": "A10",
    "requires": [
-    "crystal"
+    "crystal",
+    "bossGlitch"
    ],
    "sets": [
     "alpha",

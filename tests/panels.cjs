@@ -142,8 +142,8 @@ async function tapKey(page, code) {
     await page.evaluate(() => { if (G.panels) G.panels.ph = 'out'; });
     await waitFor(page, () => G.state === 'PLAY', 4000);
     const inGame = await page.evaluate(() => PANEL_SEQ.filter(q => !q.manual).map(q => q.id));
-    check('...in all, chapter one plays five: the corridor, the agent, the bell, the teaser (and the letter, when she reads it)',
-      inGame.join() === 'meet,sage,chime,ch2', inGame.join());
+    check('...in all, chapter one plays five: the corridor, the bell, the agent, the teaser (and the letter, when she reads it)',
+      inGame.join() === 'meet,chime,sage,ch2', inGame.join());
     // an old save (no `k`): its ten original sequences keep their verdicts; the
     // new ones are judged by what it has already done
     const mig = await page.evaluate(() => {

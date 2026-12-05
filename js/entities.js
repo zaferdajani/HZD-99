@@ -8598,7 +8598,7 @@ class Enemy {
     this.spd = k.spd * DF().espd * (0.88 + zk * 0.12) * (0.94 + pw * 0.06) * ts;
     this.vx = 0; this.vy = 0; this.dir = chance(0.5) ? 1 : -1;
     this.t = rnd(0.5, 2); this.sx = x; this.sy = y; this.hurtT = 0; this.dead = false; this.anim = rnd(0, 9);
-    this.kbT = 0; this.tr = [];
+    this.kbT = 0;
     // GROUNDED, LIKE THE HERO (see moveEnt). Born with the answer the floor
     // gives at its spawn rather than a guess, so a turret bolted to a ledge —
     // which never moves and so never asks again — still knows it is standing,
@@ -8721,14 +8721,9 @@ class Enemy {
       return;
     }
     if (this.stagT > 0) { this.stagT -= dt; this.vx = 0; return; }
-    // light trail — infected machines smear glowing red light as they move
-    const mx = this.x + this.w / 2, my = this.y + this.h / 2;
-    if (!this.tr.length || Math.hypot(mx - this.tr[0].x, my - this.tr[0].y) > 3) {
-      this.tr.unshift({ x: mx, y: my });
-      if (this.tr.length > 9) this.tr.pop();
-      if ((Math.abs(this.vx) > 30 || Math.abs(this.vy) > 30) && chance(0.3))
-        addPart(mx + rnd(-4, 4), my + rnd(-4, 4), -this.vx * 0.12, -this.vy * 0.12 - 14, 0.4, '#ff4f6d', 2.2, 0, true);
-    } else if (this.tr.length > 1 && chance(0.25)) this.tr.pop();
+    // Infection light belongs to the finite, eye-anchored system in
+    // infection-eyes.js. Do not recreate the retired body-centre ribbon here:
+    // it ignored pose anchors, stayed red on bosses, and could outlive a cure.
     // knocked back: physics only — can be launched into spikes or off ledges
     if (this.kbT > 0) {
       this.kbT -= dt;
@@ -10017,14 +10012,14 @@ class Enemy {
     // The room takes it instead: it is gone for this visit, unrecorded, and
     // wakes as itself the next time she comes through.
     if (this.storyKey && this.actorRole === 'infected-person' && this._envDeath) {
-      this.dead = true; this.vx = this.vy = 0; this.tr.length = 0;
+      this.dead = true; this.vx = this.vy = 0;
       burst(this.x + this.w / 2, this.y + this.h / 2, 8, '#8a8a96', 160, 0.4, 300, 2.5, true);
       return;
     }
     if (this.storyKey && this.actorRole === 'infected-person') {
       this.disabled = true; this.hp = 1; this.vx = this.vy = 0;
       this._fallAt = this.anim || 0;            // the moment it went down: a filmed fold plays from here (wolves.js)
-      this.cleanseT = 0; this.tr.length = 0;
+      this.cleanseT = 0;
       (G.save.rescues || (G.save.rescues = {}))[this.storyKey] = 'disabled';
       persist();
       return;
@@ -10148,17 +10143,9 @@ class Enemy {
       if (this.cleanseT > 0) { c.fillStyle = '#b9f3ff'; c.fillRect(cx - 12, this.y - 24, 24 * (1 - this.cleanseT / 0.65), 3); }
       c.restore();
     }
-    // light trail — glowing red smear behind the moving machine
-    if (this.tr.length > 2) {
-      c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
-      for (let i = 1; i < this.tr.length; i++) {
-        const a = (1 - i / this.tr.length) * 0.28;
-        c.strokeStyle = 'rgba(255,79,109,' + a.toFixed(3) + ')';
-        c.lineWidth = Math.max(1, 6 * (1 - i / this.tr.length));
-        c.beginPath(); c.moveTo(this.tr[i - 1].x, this.tr[i - 1].y); c.lineTo(this.tr[i].x, this.tr[i].y); c.stroke();
-      }
-      c.restore();
-    }
+    // Infection trails are drawn once, from authored eye anchors, by
+    // infection-eyes.js. A second body-centred trail would violate that
+    // authority and make cured/boss colour states lie.
     // KINGDOM B'S WARNINGS, in world space and above every early return below —
     // an authored plate and the eagle-mini flier both return before the
     // procedural body is reached, and a telegraph that vanishes the day the

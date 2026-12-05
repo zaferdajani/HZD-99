@@ -15,7 +15,7 @@ const comicManifest = require('./tools/validate-comics.cjs')();
 const files = require('./source-files.json').map(f => fs.readFileSync('js/' + f + '.js', 'utf8'));
 let roomAssets='null'; try{roomAssets=fs.readFileSync('assets/roomassets.json','utf8').trim();}catch(e){}
 // where every hostile body's eyes are, per cell of its art (tools/eyemap.cjs) — the infection's eye smoke anchors to it
-let eyeMap='{}'; try{eyeMap=fs.readFileSync('assets/eyes.json','utf8').trim();}catch(e){}
+let eyeMap='{}'; try{const base=JSON.parse(fs.readFileSync('assets/eyes.json','utf8'));let extra={};try{extra=JSON.parse(fs.readFileSync('assets/eyes-extra.json','utf8'));}catch(_){}eyeMap=JSON.stringify({...base,...extra});}catch(e){}
 // how far each hostile body is DRAWN beyond its hurt box (tools/bodybox.cjs) — js/solid.js builds the box she cannot walk into from it
 let bodyBox='{}'; try{bodyBox=fs.readFileSync('assets/bodybox.json','utf8').trim();}catch(e){}
 let lowres='null'; try{lowres=fs.readFileSync('assets/lowres/index.json','utf8').trim();}catch(e){}

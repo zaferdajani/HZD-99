@@ -1,0 +1,7 @@
+
+── vfx-primitives  — the VFX rule: no new circle, oval or painted glow added as a combat effect (docs/VFX_BLOCKED.md)
+1073 drawing primitives in js/ (baseline 1077) — each one a BLOCKED effect until its art lands (docs/VFX_BLOCKED.md)
+OK — no new circle, oval or painted glow was added as a combat effect
+   (vfx-primitives: 0.1 s)
+
+all 1 harnesses ran

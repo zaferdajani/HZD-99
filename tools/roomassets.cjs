@@ -181,6 +181,16 @@ const fs = require('fs'), path = require('path');
     if (!r || r.err) { console.log('  ! ' + id + ' ' + (r && r.err)); continue; }
     rooms[id] = { zone: r.zone, keys: r.keys };
   }
+  // Bosses choose strips after their rooms have already gone quiet, so a
+  // measurement window can miss late states even though the fight will need
+  // them. Close each authored boss family deterministically: entering its
+  // arena preloads the whole body vocabulary and cannot reveal a late strip
+  // on the first frame of an attack.
+  const forcedBossFamilies = { C3: /^fcStrip_/, D3: /^glcStrip_/, D7: /^hf_/ };
+  for (const [id, re] of Object.entries(forcedBossFamilies)) {
+    if (!rooms[id]) continue;
+    rooms[id].keys = [...new Set(rooms[id].keys.concat(Object.keys(res.src).filter(k => re.test(k))))].sort();
+  }
   // The boot list is emitted SORTED. Nothing reads its order — preload.js builds
   // its queue from the per-room lists and a fixed body set, never from `boot` —
   // so arrival order was carrying no meaning and all of the churn: a committed
