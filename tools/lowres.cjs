@@ -43,7 +43,8 @@ const qualityArg = process.argv.find(arg => arg.startsWith('--quality='));
 // ferryman) and the front-loaded tier stays under its 2 MB budget by spending a
 // little less on every stand-in, not by leaving the new rooms out of it
 // 0.4 since 2026-11-30: the Alpha's ride strips took the tier to 2.10 MB; the same answer again
-const QUALITY = qualityArg ? Number(qualityArg.slice(10)) : 0.4;
+// 0.38 since 2026-12-05: FURNACE CHOIR's idle stand-in beside the lion's lair took it 12 KB over; the same answer again
+const QUALITY = qualityArg ? Number(qualityArg.slice(10)) : 0.38;
 if (!(QUALITY > 0 && QUALITY <= 1)) throw new Error('--quality must be in (0, 1]');
 // below this there is nothing to save and a second request costs more than the
 // bytes it avoids
@@ -96,6 +97,10 @@ function manifest() {
     // entered and from the room before it; until her own strip is here she draws her idle strip, then her plate's
     // standing figure (never another body, never in the air). Nineteen small copies would spend the tier's 2 MB
     if (/^glcStrip_/.test(key)) { skipped++; continue; }
+    // FURNACE CHOIR'S STRIPS (js/furnace.js fcStripImg, the MOTION_B sheets): fetched as his fight is entered (fcWarm);
+    // until a move's own strip is here he draws his idle strip, which keeps its small copy. Sixteen copies put the tier
+    // at 2.17 MB, 2026-12-05
+    if (/^fcStrip_(?!idle$)/.test(key)) { skipped++; continue; }
     // (the bosses' effect strips, js/bossvfx.js: light added over the scene, fetched when a fight
     // begins. A quarter-size stand-in of a flash buys nothing, and two of them were what pushed the
     // tier over its 2 MB on 2026-11-25)

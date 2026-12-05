@@ -316,6 +316,9 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     const pn = performance.now; window.__T0 = pn.call(performance); performance.now = () => __T0;
     player.iT = 0;                          // (her hurt flicker would let anything behind her show through)
     // (two shots of the same instant differ by a few dozen pixels of leaf sway: that is the noise floor)
+    // (her shadow, as it is drawn: the band it covers above her feet is a shade on the ground, behind the hedge by design)
+    let shTop = Infinity; { const C0 = contactShadow; window.contactShadow = function (c2, cx, y, w) { if (Math.abs(cx - (player.x + player.w / 2)) < player.w * 1.5) shTop = Math.min(shTop, y - w * 0.32); return C0.apply(this, arguments); };
+      shot(); window.contactShadow = C0; }
     const a = shot(), a0 = shot(); const y0 = bo.y; bo.y += 4000; const a2 = shot(); bo.y = y0;
     // (over the stretch of the room round his launch point: the screen's edge marks and the HUD are not his body)
     const bx0 = Math.floor(worldScreenX(node.x - 220) * sx), bx1 = Math.ceil(worldScreenX(node.x + 220) * sx), by0 = Math.floor(worldScreenY(node.gy - 260) * sy), by1 = Math.ceil(worldScreenY(node.gy + 30) * sy);
@@ -334,7 +337,8 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     // is a blend with whatever stands behind her, by design)
     const mine = (x, y) => x >= 0 && y >= 0 && x < cv.width && y < cv.height && dpx(a, nh, (y * cv.width + x) * 4);
     let herDiff = 0, herPx = 0, herNoise = 0;
-    for (let y = Math.max(0, hy0); y < Math.min(cv.height, hy1 - 4 * sy); y++) for (let x = Math.max(0, hx0); x < Math.min(cv.width, hx1); x++) {
+    const hyS = Number.isFinite(shTop) ? Math.floor(worldScreenY(shTop) * sy) - 1 : Infinity;
+    for (let y = Math.max(0, hy0); y < Math.min(cv.height, hy1 - 4 * sy, hyS); y++) for (let x = Math.max(0, hx0); x < Math.min(cv.width, hx1); x++) {
       let inner = true; for (let dy = -2; dy <= 2 && inner; dy++) for (let dx = -2; dx <= 2; dx++) if (!mine(x + dx, y + dy)) { inner = false; break; }
       if (!inner) continue;
       const i = (y * cv.width + x) * 4; herPx++; if (dpx(a, b2, i)) herDiff++; if (dpx(a, a0, i)) herNoise++; }
