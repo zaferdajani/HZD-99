@@ -27,7 +27,8 @@ Plates: cropped to their alpha, the red key fringe on soft edges taken back to t
 Scale, crop, key and placement only; nothing is drawn. Measures go to js/k1lair-art.js (LAIR_ART).
 
   THE SAME MOUNTAIN (START HERE pack, 2026-12-05: CLAUDE_REVISED_SAME_MOUNTAIN.md, ASSET_MAP.tsv)
-    03_Oblique_Conduits_Gate_Cutout.png   -> assets/backgrounds/lair_gate.webp   the one gate, set in the socket
+    03_Oblique_Conduits_Gate_Cutout.png   -> assets/backgrounds/lair_gate.webp   the one gate (its ring without its boulder:
+                                                                                 gate_matte), set in the socket
     05_Painted_Walkable_Terrain_Source.png-> assets/backgrounds/lair_ledge.webp  the perches' rock crown (walkable top)
     01_Gloom_City_Parallax.png            -> assets/backgrounds/k1_gloom_city.webp the far city, the kingdom's far plane
     06_Cave_Passage_Matched_City.png      -> assets/backgrounds/a3_passage.webp  the dark city to the lair, A3's east end
@@ -213,13 +214,39 @@ def defringe(a):
     return a.clip(0, 255).astype(np.uint8)
 
 
-def plate(src, out, scale, crop=True, rgb=False):
+# THE GATE IS CUT INTO HIS ROCK, NOT STOOD ON THE MEADOW (review, 2026-12-05: "the gate stands on the meadow as a
+# separate boulder ring, cooler than the plate. In 02 it is recessed into the cliff under the shelf"). 03 is the gate
+# with a boulder of its own round it; the room plate (01, the registered clear socket) already has the cliff and the
+# socket. So the boulder is taken off: the cutout keeps only the metal ring, its boxes, its steps and the tunnel, inside
+# this outline (03 px, traced along the ring's outer cables and the steps' plinth), pulled in by GATE_MATTE_IN px and
+# softened by GATE_MATTE_SOFT px, so the socket's own rock (the plate, drawn under it) comes over the ring's outer edge
+# at its sides and top. A matte on the owner's art: nothing is drawn.
+GATE_RING = [(307, 1172), (301, 1093), (341, 1009), (334, 903), (326, 752), (326, 589), (339, 483), (366, 376), (371, 291),
+             (439, 266), (508, 246), (579, 198), (677, 173), (790, 183), (868, 221), (925, 278), (981, 341), (1013, 424),
+             (1086, 439), (1093, 514), (1109, 589), (1124, 702), (1124, 828), (1106, 928), (1131, 1003), (1181, 1066),
+             (1176, 1131), (1104, 1185), (752, 1206), (502, 1206)]
+GATE_MATTE_IN, GATE_MATTE_SOFT = 16, 5
+
+
+def gate_matte(a):
+    from PIL import ImageDraw, ImageFilter
+    m = Image.new('L', (a.shape[1], a.shape[0]), 0)
+    ImageDraw.Draw(m).polygon(GATE_RING, fill=255)
+    m = m.filter(ImageFilter.MinFilter(2 * GATE_MATTE_IN + 1)).filter(ImageFilter.GaussianBlur(GATE_MATTE_SOFT))
+    a = a.copy()
+    a[..., 3] = (a[..., 3].astype(np.float32) * np.asarray(m, np.float32) / 255).round().astype(np.uint8)
+    return a
+
+
+def plate(src, out, scale, crop=True, rgb=False, matte=None):
     im = Image.open(src)
     if rgb:
         im = im.convert('RGB')
         meta = {'w': im.width, 'h': im.height, 'src': [im.width, im.height], 'off': [0, 0]}
     else:
         a = defringe(np.asarray(im.convert('RGBA')))
+        if matte:
+            a = matte(a)
         ys, xs = np.nonzero(a[..., 3] > 8)
         x0, y0, x1, y1 = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1) if crop else (0, 0, a.shape[1], a.shape[0])
         im = Image.fromarray(a[y0:y1, x0:x1])
@@ -250,7 +277,7 @@ def main():
     meta['hedge'] = plate(os.path.join(L03, 'Hedge_Continuous_Base.png'), 'assets/characters/cover/hedge.webp', 0.5)
     meta['frond'] = plate(os.path.join(L03, 'Vine_Fronds_Attack_Tell.png'), 'assets/characters/cover/frond.webp', 0.5)
     if FIN:
-        meta['gate'] = plate(os.path.join(FIN, '03_Oblique_Conduits_Gate_Cutout.png'), 'assets/backgrounds/lair_gate.webp', 0.5, crop=False)
+        meta['gate'] = plate(os.path.join(FIN, '03_Oblique_Conduits_Gate_Cutout.png'), 'assets/backgrounds/lair_gate.webp', 0.5, crop=False, matte=gate_matte)
         meta['ledge'] = plate(os.path.join(FIN, '05_Painted_Walkable_Terrain_Source.png'), 'assets/backgrounds/lair_ledge.webp', 0.5)
         meta['gloom'] = plate(os.path.join(FIN, '01_Gloom_City_Parallax.png'), 'assets/backgrounds/k1_gloom_city.webp', 1.0, rgb=True)
         meta['passage'] = plate(os.path.join(FIN, '06_Cave_Passage_Matched_City.png'), 'assets/backgrounds/a3_passage.webp', 1.0, rgb=True)

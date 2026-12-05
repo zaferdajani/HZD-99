@@ -28,6 +28,9 @@
 //   G. THE GRADE: the wake beat keeps the plate's light and warmth (owner, 2026-12-04: "fix those four").
 //   H. THE START HERE CHECKLIST: a painted stair is not climbable; every perch's crown on its deck; reduced effects
 //      draw the lair's pictures; with the door's pictures missing nothing is drawn in their place.
+//   I. THE ROUND-3 REVIEW: A3's grass graded into the gloom (not a lit green line); the gate's boulder matted off so
+//      it is cut into his rock; the jamb only the pillar's face, dimming with the room; the purified lion whole in
+//      the frame at his stop; his line a large spoken caption, one page in five tongues.
 const { chromium } = require('playwright');
 const fails = [];
 const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name + (info ? '  ' + info : '')); if (!ok) fails.push(name); };
@@ -411,6 +414,79 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   check('H2 every real support sits on its painted top: each perch\'s crown drawn with its top on the deck (within 2 px)', H.perch.rock && H.perch.tops.length >= 2 && H.perch.crowns.length >= 2 && H.perch.crowns.every(y => H.perch.tops.some(t => Math.abs(y + 2 - t) <= 2)), JSON.stringify(H.perch));
   check('H3 reduced effects (the low tier and reduced motion): the plate, the gate and the hedge are drawn as they are', H.reduced.tier === 'low' && H.reduced.drew.plate > 0 && H.reduced.drew.gate > 0 && H.reduced.drew.hedge > 0, JSON.stringify(H.reduced));
   check('H4 no primitive fallback: with the gate\'s and the curtain\'s pictures missing the door draws no arc, ellipse or radial light', H.fallback.arc + H.fallback.ellipse + H.fallback.radial === 0, JSON.stringify(H.fallback));
+
+  // ---- I. THE ROUND-3 REVIEW (2026-12-05), four things the side-by-sides showed -------------------------------
+  // "A3 east end: the ground still reads as a bright green wavy line over dark rock" · "the gate stands on the meadow
+  // as a separate boulder ring ... In 02 it is recessed into the cliff under the shelf" · "the purified lion is cut
+  // off at the left edge. Frame him whole." · "His line ... is ghosted and barely readable"
+  const I = await p.evaluate(async () => {
+    const out = {};
+    const L = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    // I1: A3's grass card is the colour of 06's dark-side grass (measured 58,90,61: luminance 81), not the meadow's
+    // sunlit card (luminance 152); its thin roots are not tinted toward any fill (no violet); A2 keeps the meadow's
+    const card = (room) => {
+      __fresh(); loadRoom(room); __clear(); G.state = 'PLAY';
+      const im = MEDIA_IMG.grassMeadow; if (!im || !im.naturalWidth) return null;
+      const cv2 = grassCard('grassMeadow', im), x = cv2.getContext ? cv2.getContext('2d') : null; if (!x) return null;
+      const d = x.getImageData(0, 0, cv2.width, cv2.height).data;
+      let s = 0, n = 0, violet = 0, thin = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        const a = d[i + 3]; if (a > 200) { s += L(d[i], d[i + 1], d[i + 2]); n++; }
+        else if (a > 8 && a < 128) { thin++; if (d[i + 2] > d[i + 1] + 20 && d[i] > d[i + 1]) violet++; }
+      }
+      return { lum: +(s / Math.max(1, n)).toFixed(1), violet: +(violet / Math.max(1, thin)).toFixed(3) };
+    };
+    mediaFetch('grassMeadow', true);
+    for (let i = 0; i < 100 && !(MEDIA_IMG.grassMeadow && MEDIA_IMG.grassMeadow.naturalWidth); i++) await new Promise(r => setTimeout(r, 50));
+    out.grass = { A3: card('A3'), A2: card('A2') };
+    // I2: the gate's own boulder is matted off — transparent where 03 has its boulder, the ring kept (03 px samples)
+    const g = MEDIA_RAW.lairGate, k = g.naturalWidth / 1254, q = document.createElement('canvas');
+    q.width = g.naturalWidth; q.height = g.naturalHeight; const qx = q.getContext('2d'); qx.drawImage(g, 0, 0);
+    const al = (x, y) => qx.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data[3];
+    out.matte = { boulder: [[120, 600], [600, 60], [1200, 700], [200, 300]].map(([x, y]) => al(x, y)),
+      ring: [[372, 640], [680, 215], [1060, 640], [700, 1120]].map(([x, y]) => al(x, y)) };
+    // I3: the near jamb is the pillar's inner face only (it cut off the lion standing beside the steps)
+    const seen = []; const D0 = CanvasRenderingContext2D.prototype.drawImage, LIT = lairGateImg();
+    CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) { if (im === LIT && a.length === 8) seen.push([Math.round(a[0] / LIT.width * 1254), this.filter]); return D0.call(this, im, ...a); };
+    // I4: and it darkens with the room at the end of the walk in (it stood lit over the black)
+    __fresh({ bossGlitch: 1, sageTame_A4: 1, 'rw_A4>A14': 1 }); loadRoom('A4'); __clear(); G.state = 'PLAY';
+    const gx = gateWorldX(GATE_STORY.A4); __stand(gx);
+    keysP.ArrowUp = 1; let T = performance.now(); let started = false;
+    const dims = [];
+    for (let i = 0; i < 400 && G.roomId === 'A4'; i++) {
+      T += 1000 / 60; seen.length = 0; mainLoop(T); keysP.ArrowUp = 0; player.iT = 99; __clear();
+      if (G.gateWalk) { started = true; const kk = G.gateWalk.align >= 1 ? G.gateWalk.t / gateWalkDur(G.gateWalk) : 0;
+        if (seen.length) dims.push([+kk.toFixed(2), seen[0][1], seen[0][0]]); }
+    }
+    CanvasRenderingContext2D.prototype.drawImage = D0;
+    out.walk = { started, room: G.roomId, from: Math.min.apply(null, dims.map(d => d[2]).concat([9999])), late: dims.filter(d => d[0] > 0.9).map(d => d[1]).slice(-2), tail: dims.slice(-4).map(d => d[0] + ":" + d[1]) };
+    // I5: the purified lion, walking to his stop at the door, is whole in the frame when he roars
+    __fresh({ bossGlitch: 1, sageTame_A4: 1 }); loadRoom('A4'); __clear(); G.state = 'PLAY';
+    __stand(gateWorldX(GATE_STORY.A4) - 420);
+    for (let i = 0; i < 1200 && !(G.ringWake && G.ringWake.roared); i++) { T += 1000 / 60; mainLoop(T); __clear(); player.iT = 99; }
+    const bo = G.boss, z = cam.zoom || 1, sx = camSX();
+    out.frame = bo && G.ringWake ? { atStop: !!G.ringWake.atStop, b: [Math.round(bo.x), Math.round(bo.x + bo.w)], view: [Math.round(sx + 480 * (1 - 1 / z)), Math.round(sx + 960 - 480 * (1 - 1 / z))] } : null;
+    // I6: his line is a spoken caption — large, on a solid band — and one page in every tongue
+    const L0 = LANG; out.line = {};
+    for (const lg of ['en', 'ar', 'tr', 'zh', 'ru']) {
+      LANG = lg; G.sceneCaps = null; storyToast(t('nf_lair_line'));
+      const cr = (G.sceneCaps || [])[0];
+      out.line[lg] = cr ? { px: cr.st && cr.st.px, band: cr.st && cr.st.band, pages: cr.pages.length, lines: cr.pages[0].length } : null;
+    }
+    LANG = L0; G.sceneCaps = null;
+    return out;
+  });
+  check('I1 A3\'s grass is graded into the gloom (luminance 65..100, 06\'s dark side 81; the meadow card 152) with no violet roots; A2 keeps the meadow\'s',
+    I.grass.A3 && I.grass.A3.lum >= 65 && I.grass.A3.lum <= 100 && I.grass.A3.violet < 0.02 && I.grass.A2 && I.grass.A2.lum > 120, JSON.stringify(I.grass));
+  check('I2 the gate is cut into his rock: 03\'s boulder is matted off (transparent) and its ring, boxes and steps kept',
+    I.matte.boulder.every(a => a === 0) && I.matte.ring.every(a => a > 200), JSON.stringify(I.matte));
+  check('I3 the near jamb is only the pillar\'s inner face (from 03 px 414), so nothing standing beside the steps is cut',
+    I.walk.started && I.walk.from >= 414 && I.walk.from < 9999, JSON.stringify(I.walk));
+  check('I4 ...and it darkens with the room at the end of the walk in', I.walk.late.length > 0 && I.walk.late.every(f => /brightness\(0\.[0-4]/.test(f)), JSON.stringify(I.walk.tail));
+  check('I5 the purified lion is whole in the frame when he roars at his stop by the door (his drawn body, 160 px either side of his middle)',
+    I.frame && I.frame.atStop && (I.frame.b[0] + I.frame.b[1]) / 2 - 160 >= I.frame.view[0] && (I.frame.b[0] + I.frame.b[1]) / 2 + 160 <= I.frame.view[1], JSON.stringify(I.frame));
+  check('I6 his line is a spoken caption (31 px, a 0.9 band), one page in all five tongues',
+    ['en', 'ar', 'tr', 'zh', 'ru'].every(l => I.line[l] && I.line[l].px >= 31 && I.line[l].band >= 0.85 && I.line[l].pages === 1), JSON.stringify(I.line));
 
   check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await b.close();

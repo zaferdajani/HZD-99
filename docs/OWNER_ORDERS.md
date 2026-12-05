@@ -560,8 +560,28 @@ js/world.js, js/grass.js, tools/k1lair-cut.py):
   16:9 (the world view is 960x540 logical, letterboxed). His 600 px estimate was more than twice the need.
 - STILL MISSING, written as GPT blocks (docs/logbook/web/k1_lair.md, in docs/logbook/chatgpt/CLAWBYTE_CHATGPT.md):
   the plate wider (until then its west edge is still mirrored: the second sun stays), the one hedge strip, the rock
-  perch outcrops (until then their stems are shaped in code and filled with the kingdom's rock), the gate's stone in
-  the lair's warm rock. Not done: A14 restaged as a damp passage (04 is a concept; A14's dash geometry is unchanged).
+  perch outcrops (until then their stems are shaped in code and filled with the kingdom's rock). Not done: A14
+  restaged as a damp passage (04 is a concept; A14's dash geometry is unchanged).
 
 Held by tests/k1-lair.cjs (A-H), tests/kingdom-ground.cjs and tests/solid-bodies.cjs (the A4 exception),
 tests/nf-ambush.cjs, tests/k2-door.cjs, tests/prompt-paste.cjs.
+
+Then the review of round 3 (2026-12-05, before he sees it again), four things visible in the side-by-sides:
+
+- A3's EAST END still read as "a bright green wavy line over dark rock" — his "green lines". The grass card there is
+  graded once into the colour of the grass on the dark side of the cave passage (06): measured there 58,90,61, the
+  card 104,174,67, each channel scaled by the ratio (js/grass.js GRASS_GRADE). The band on screen went from luminance
+  110 (top tenth 150) to 81 (top tenth 100); 06's dark-side grass is 88. Its route and its shape are unchanged.
+- THE GATE stood on the meadow as a separate boulder ring, cooler than the plate. 03's own boulder is matted off
+  (tools/k1lair-cut.py gate_matte: an outline along the ring's outer cables and the steps' plinth, pulled in 16 px and
+  softened 5): only the metal ring, its boxes, its steps and the tunnel are drawn, so the socket's rock in the plate
+  (01) frames it and comes over its outer edge, as in 02; the ring moved 22 plate px right into the socket's mouth.
+  The GPT block for a warm repaint of the boulder is dropped: nothing of the boulder is drawn now. The near jamb drawn
+  over her as she walks in is only the pillar's inner face now (it cut the purified lion's head off beside the steps),
+  and it darkens with the room at the end of the walk (it stood lit over the black). After a real wake he stands at
+  his stop whole in the frame (his body 1040..1124 world px in a view of 776..1408).
+- HIS LINE was ghosted. A spoken line is now its own caption kind ('voice', js/overlay.js CAP_VOICE): 31 px on the
+  960 frame (18 px on the phone's 566 px canvas, was 13) on a band 90% dark through its middle; measured at full,
+  17:1 text to band. It stays 3.8 s once typed and fades in 0.8 s; the same few words in all five tongues.
+- THE STACK after the purification (five reward lines and the infection box at once) is not this branch's: none of
+  those lines or that box was added or changed here. Left as it was, listed as found.

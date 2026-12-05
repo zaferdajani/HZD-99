@@ -43,11 +43,15 @@ const K1LAIR = Object.freeze({
   // THE ONE GATE (START HERE pack, 2026-12-05: 03 the oblique Conduits gate cutout, set in the socket as 02 shows
   // it): its scale on the plate (s, registered on 02's arch: 0.38 of its 1254 px), the foot of its steps (the
   // threshold she stands on, 03 px) laid on the plate's threshold `sock`, the tunnel's vanishing point (03 px:
-  // the walk in goes toward it), and the near jamb's inner edge (03 px: the thick left rock and pillar drawn
+  // the walk in goes toward it), and the near jamb's inner edge (03 px: the ring's left side and pillar drawn
   // again over her while she walks in)
-  gate: Object.freeze({ s: 0.38, foot: [860, 1097], vp: [575, 607], near: 520 }),
+  // (foot x 802, the middle of its steps: so the ring stands in the socket's mouth as 02 has it — 22 plate px right
+  // of where 860 put it, its left cables over the socket's rock face instead of the cliff's open edge)
+  // (the jamb is the pillar's inner face only, 414..520: the whole left side, drawn over everything in front of
+  // it, cut the purified lion's head off where he stood beside the steps waiting for her)
+  gate: Object.freeze({ s: 0.38, foot: [802, 1097], vp: [575, 607], near: 520, nearFrom: 414 }),
   // the arch's opening the curtain closes (plate px: 03's arch, 337..1121, at that scale and place)
-  mouth: [1241, 1539],
+  mouth: [1263, 1561],
   wake: 1.4,                       // s, the eight poses from asleep to standing
   turnRate: 3.85,                  // faceVis per second: the fight's own turn (Boss.update)
   load: 0.3, air: 0.72, fore: 0.13, hind: 0.15, settle: 0.26,   // the drop's beats, s
@@ -150,8 +154,10 @@ function lairDrawGround(c2) {
 // interior, hard threshold grounded in the arena") The gate is 03's cutout, set in the plate's socket where 02
 // shows it: the foot of its steps on the room's threshold line at the door's x, at one scale with the plate.
 // It is the door's picture in place of the ring (game.js drawGateDoor): no ring, no field, nothing drawn in
-// code. Its stone is cut cooler than the warm lair's rock; it takes the plate's warm light (a multiply of the
-// lair's own wash, cached once) — light placed on the art, never paint.
+// code. Its own boulder is matted off (tools/k1lair-cut.py gate_matte): only the metal ring, its steps and its
+// tunnel are drawn, so the socket's rock in the plate under it frames it and comes over its outer edge — the
+// gate cut into his rock, not a boulder ring stood on the meadow (review, 2026-12-05). Its metal takes the
+// plate's warm light (a multiply of the lair's own wash, cached once) — light placed on the art, never paint.
 let LAIR_GATE_LIT = null;
 function lairGateImg() {
   const im = typeof MEDIA_RAW !== 'undefined' && MEDIA_RAW.lairGate;
@@ -195,13 +201,13 @@ function lairGateDepth() {
   const G0 = K1LAIR.gate, k = G0.s * K1LAIR.scale;
   return [Math.round((G0.vp[0] - G0.foot[0]) * k), Math.round((G0.vp[1] - G0.foot[1]) * k)];
 }
-// THE NEAR JAMB: the gate's own thick left rock and pillar, drawn again over her while she walks in — the
+// THE NEAR JAMB: the ring's own left side and pillar, drawn again over her while she walks in — the
 // same pixels as the gate, so nothing changes but that she goes behind the rock
 function lairDrawJamb(c2) {
   if (!lairOn()) return;
   const im = lairGateImg(); if (!im) return;
-  const R = lairGateRect(), n = K1LAIR.gate.near;
-  c2.drawImage(im, 0, 0, n * im.width / 1254, im.height, R.x, R.y, n * R.k, R.h);
+  const R = lairGateRect(), n = K1LAIR.gate.near, n0 = K1LAIR.gate.nearFrom || 0, q = im.width / 1254;
+  c2.drawImage(im, n0 * q, 0, (n - n0) * q, im.height, R.x + n0 * R.k, R.y, (n - n0) * R.k, R.h);
 }
 // the curtain's box over the mouth (js/k2door.js asks it), its foot on the threshold
 function lairCurtainBox(gy) {
@@ -562,7 +568,9 @@ let LAIR_SCAN = null;
     return V0.call(this, P, zone, px, py);
   };
 })();
-// the near rock in front of her only while she walks in under it
+// the near rock in front of her only while she walks in under it — in the same light as the room behind it: the
+// walk dims the world as she leaves it (game.js drawGateWalk's last fill), and the jamb, drawn after that fill,
+// dims with it (it stood lit over the black at the end of the walk)
 (function lairWalkHook() {
   if (typeof drawGateWalk !== 'function') return;
   const W0 = drawGateWalk;
@@ -571,7 +579,12 @@ let LAIR_SCAN = null;
     try {
       const g = G.gateWalk;
       if (g && lairOn() && g.def === (typeof GATE_STORY !== 'undefined' && GATE_STORY.A4) && lairReady('lairPlate')) {
-        c.save(); c.translate(-camSX(), -camSY()); lairDrawJamb(c); c.restore();
+        const k = g.align >= 1 && typeof gateWalkDur === 'function' ? Math.max(0, Math.min(1, (g.t || 0) / gateWalkDur(g))) : 0;
+        const wd = Math.max(0, Math.min(1, (k - 0.62) / 0.38)), dim = wd * wd * (3 - 2 * wd) * 0.97;
+        c.save(); c.translate(-camSX(), -camSY());
+        if (dim > 0) { if (typeof c.filter === 'string') c.filter = 'brightness(' + (1 - dim).toFixed(3) + ')'; else c.globalAlpha = 1 - dim; }
+        lairDrawJamb(c);
+        c.restore();
       }
     } catch (e) { console.error(e); }
     return out;

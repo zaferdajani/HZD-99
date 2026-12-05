@@ -194,7 +194,7 @@ function dialogView(d) {
 // (sceneCaptionRead, polled by the scene's own step).
 const STORY_NOTE_KEYS = {
   nf_break1: 'scene', nf_break2: 'scene', nf_break1_road: 'scene', npc_woke: 'always',
-  nf_break_heard: 'scene', nf_break_heard_road: 'scene', nf_break_bell: 'scene', nf_lair_line: 'scene',
+  nf_break_heard: 'scene', nf_break_heard_road: 'scene', nf_break_bell: 'scene', nf_lair_line: 'voice',
   gh_marble: 'once', gh_sage: 'once', gh_chime: 'once', sage_need_forge: 'once',
   story_need_blade: 'once', gate_conduits: 'once', q_taken: 'once',
 };
@@ -216,7 +216,7 @@ function storyToast(text) {
   const k = storyNoteKey(text);
   if (!k || typeof G === 'undefined' || !G.save) return false;
   if (STORY_NOTE_KEYS[k] === 'once' && G.save.ackd && G.save.ackd[k]) return false;
-  if (STORY_NOTE_KEYS[k] === 'scene') { sceneCaption(text); return true; }
+  if (STORY_NOTE_KEYS[k] === 'scene' || STORY_NOTE_KEYS[k] === 'voice') { sceneCaption(text, STORY_NOTE_KEYS[k] === 'voice'); return true; }
   storyNote(text, k);
   return true;
 }
@@ -227,8 +227,11 @@ function storyToast(text) {
 // out (sceneCaptionShown) — the reading happens while the caption stays up,
 // and a second line arriving meanwhile is stacked under the first rather than
 // replacing it unread.
-function sceneCaption(text) {
-  const cr = capReader(text); cr.fade = 0;
+// A 'voice' line is a character SPEAKING at a staged moment (NULLFANG's "I've been waiting for you.", before his
+// roar): the same caption, larger and on a solid band, so it is read whole at phone size (review, 2026-12-05:
+// "ghosted and barely readable") — CAP_VOICE
+function sceneCaption(text, voice) {
+  const cr = capReader(text, voice ? CAP_VOICE : null); cr.fade = 0;
   (G.sceneCaps || (G.sceneCaps = [])).push(cr);
   while (G.sceneCaps.length > 3) G.sceneCaps.shift();          // never a wall of text
 }
@@ -252,8 +255,9 @@ function drawSceneCaption() {
   for (const cr of L) {
     const n = (cr.pages[cr.pg] || []).length || 1;
     y += (n - 1) * CAP_LH / 2;
+    const lh = cr.st ? cr.st.lh : CAP_LH;
     drawCaption(cr, Math.min(1, cr.R.t / 0.4) * Math.max(0, 1 - Math.max(0, cr.fade - 0.4) / 0.8), y);
-    y += (n - 1) * CAP_LH / 2 + CAP_LH + 18;
+    y += (n - 1) * lh / 2 + lh + 18;
   }
 }
 function storyNote(text, key) {
@@ -304,9 +308,12 @@ function reduceMotionToggle() {
 // reader object carries all of that so the film and the stills share it.
 const CAP_FONT = '600 22px "Segoe UI", Tahoma, sans-serif';
 const CAP_W = 820, CAP_LINES = 3, CAP_LH = 29;
-function capReader(text) {
-  const pages = paginate(c, String(text || ''), CAP_W, CAP_LINES, CAP_FONT);
-  return { text: String(text || ''), pages, pg: 0, R: revealStart(pages[0], {}), last: -1e9, clock: 0 };
+// a spoken line (sceneCaption's 'voice'): 31 px on the 960 frame is 22 px on a phone held sideways (844 x 390,
+// the frame drawn at 0.72), on a band whose middle is solid enough for white text over a bright sky
+const CAP_VOICE = Object.freeze({ font: '700 31px "Segoe UI", Tahoma, sans-serif', px: 31, lh: 38, w: 760, band: 0.9, col: '#fff6e8' });
+function capReader(text, st) {
+  const pages = paginate(c, String(text || ''), st ? st.w : CAP_W, CAP_LINES, st ? st.font : CAP_FONT);
+  return { text: String(text || ''), pages, pg: 0, R: revealStart(pages[0], {}), last: -1e9, clock: 0, st: st || null };
 }
 function capTick(cr, dt) { if (!cr) return; cr.clock += dt; revealTick(cr.R, dt); }
 // Spend a press on the caption: reveal the page, or turn to the next one.
@@ -339,20 +346,23 @@ function capAutoTurn(cr) {
 function drawCaption(cr, alpha, yBase) {
   if (!cr || alpha <= 0.01) return;
   const lines = cr.pages[cr.pg] || [];
+  const st = cr.st, LH = st ? st.lh : CAP_LH;
   c.save();
   c.globalAlpha = alpha;
-  c.font = CAP_FONT;
+  c.font = st ? st.font : CAP_FONT;
   let w = 0; for (const l of lines) w = Math.max(w, c.measureText(l).width);
-  const n = Math.max(1, lines.length), h = 44 + n * CAP_LH;
-  const yMid = (yBase || 470) - (n - 1) * CAP_LH / 2, top = yMid - h / 2;
+  const n = Math.max(1, lines.length), h = 44 + n * LH;
+  const yMid = (yBase || 470) - (n - 1) * LH / 2, top = yMid - h / 2;
   const w2 = Math.min(900, w + 40);
   const g2 = c.createLinearGradient(0, top, 0, top + h);
-  g2.addColorStop(0, 'rgba(4,8,12,0)'); g2.addColorStop(0.5, 'rgba(4,8,12,0.74)');
+  g2.addColorStop(0, 'rgba(4,8,12,0)');
+  if (st) { g2.addColorStop(0.25, 'rgba(4,8,12,' + st.band + ')'); g2.addColorStop(0.75, 'rgba(4,8,12,' + st.band + ')'); }
+  else g2.addColorStop(0.5, 'rgba(4,8,12,0.74)');
   g2.addColorStop(1, 'rgba(4,8,12,0)');
   c.fillStyle = g2; c.fillRect(480 - w2 / 2 - 30, top, w2 + 60, h);
-  const y0 = yMid - (n - 1) * CAP_LH / 2;
-  drawRevealLines(c, cr.R, 480, y0, CAP_LH, 'center',
-    (str, x, y, al) => ftxt(str, x, y, 22, '#eaf4ff', al, 'rgba(0,0,0,0.85)', '600'));
+  const y0 = yMid - (n - 1) * LH / 2;
+  drawRevealLines(c, cr.R, 480, y0, LH, 'center',
+    (str, x, y, al) => ftxt(str, x, y, st ? st.px : 22, st ? st.col : '#eaf4ff', al, 'rgba(0,0,0,0.85)', st ? '700' : '600'));
   c.restore();
   c.globalAlpha = 1;
 }

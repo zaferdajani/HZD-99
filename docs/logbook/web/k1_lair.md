@@ -1,4 +1,4 @@
-# CLAWBYTE - Kingdom 1, the lion's lair: what is still missing after the START HERE pack (4 blocks)
+# CLAWBYTE - Kingdom 1, the lion's lair: what is still missing after the START HERE pack (3 blocks)
 
 ChatGPT image generator (or Higgsfield GPT Image 2.6, quality High, 2K), **2 images** each. For each block: attach the references in order (open each link, save the picture, upload it), paste the WHOLE prompt as one paragraph, and check the box shows its last words before you send. Every reference is pinned to the new plates (START HERE pack and the independent layers, archived in `assets/source/k1lair/`). The sizes come from measurements of the game at phone scale (844x390) and at its widest view (16:9: the world view is 960x540 logical, letterboxed), at both camera limits in the room (numbers in docs/OWNER_ORDERS.md, 2026-12-05).
 
@@ -42,18 +42,4 @@ IMAGE 1 is this game's low broad-leaf hedge: copy its plants, its leaf shapes, i
 
 ```text
 IMAGE 1 is this game's painted walkable ground: copy its grass top, its mossy brown-grey stone, its rust and its painted finish exactly. IMAGE 2 is the place it stands in (ONLY for its warm light and colour). Paint ONE natural rock outcrop to stand in a 2D side-scrolling game, seen exactly side-on, on a fully TRANSPARENT background: a solid pillar of mossy stone with a few thick old roots wrapped round it, growing up from the ground to a FLAT, LEVEL grass top that a character stands on. The outcrop is 5 units wide and 4 units tall from its foot to its flat top: the top is a straight level line of short grass across its whole width, slightly overhanging, and the pillar under it is a little narrower, with a rough broad foot at the bottom that sits on the ground. No plants taller than ankle height on the top, nothing hanging in front of the top line, no metal, no pipes, no palm. One outcrop only, centred, filling most of the picture. Lit from the upper left by warm late sun. No ground strip, no sky, no characters, no text. Hand-painted 2D game art in the finish of IMAGE 1, rich colour and real contrast, NOT washed grey.
-```
-
-## world.k1.lair_gate_rock
-
-- Lands in `assets/backgrounds/lair_gate.webp`; `js/lair.js lairGateImg` then draws it as it is, without the warm multiply laid over the cutout
-- Unblocks: the gate's stone surround in the lair's own warm rock, as 02 shows it (the START HERE cutout, 03, is cut in a cooler grey-blue stone than the plate's rock; the game lays the lair's warm light over it). Measured: in the plate the arch is 300 plate px wide, its steps' foot on the floor line; the cutout is drawn at 0.38 of its 1254 px
-- Aspect ratio **1:1** - **2 images**
-- References, in this order:
-  1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/k1lair/oblique_gate.webp
-  2. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/k1lair/gate_revealed.webp
-- The prompt ends with: *real contrast, NOT washed grey.*
-
-```text
-IMAGE 1 is this game's oblique machine gate cut out of rock: keep its shape, its cable-wrapped metal arch, its boxes, its steps, its dark tunnel and its outline EXACTLY, same size and same place in the picture, on the same fully TRANSPARENT background. IMAGE 2 shows the same gate set into the warm rock under a grassy shelf at sunset. Repaint ONLY the rough rock surround of IMAGE 1 so it is the rock of IMAGE 2: warm brown and ochre stone with rust stains, a little green moss in the cracks, a few thin hanging vines on the upper rim, lit warm from the upper left - instead of cold blue-grey stone. The metal arch keeps its cool steel colour, the tunnel stays dark with a faint teal glint far inside, the steps stay stone. Nothing new is added around it, no ground, no sky, no light round its edge. Hand-painted 2D game art in the finish of IMAGE 2, rich colour and real contrast, NOT washed grey.
 ```
