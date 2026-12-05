@@ -62,7 +62,7 @@ const K1LAIR = Object.freeze({
   debrisT: 0.62, debrisW: 150,     // the contact debris: its eight poses' time and world width
   line: 1.5,                       // s his line stands before the roar
 });
-const LAIR_KEYS = ['lairPlate', 'lairCurtain', 'lairHedge', 'lairFrond', 'nfLairWake', 'nfLairDrop', 'nfImpactDebris', 'lairGate', 'lairLedge'];
+const LAIR_KEYS = ['lairPlate', 'lairCurtain', 'lairHedge', 'lairFrond', 'nfLairWake', 'nfLairDrop', 'nfImpactDebris', 'lairGate', 'lairPerch'];
 const LAIR_FX = [];          // the debris playing: { x, y, t, w, flip }
 
 function lairOn() {
@@ -90,8 +90,10 @@ function lairW(px, py) {
   const s = K1LAIR.scale;
   return [lairDoorX() + (px - K1LAIR.sock[0]) * s, lairFloorY() + (py - K1LAIR.sock[1]) * s];
 }
+// (the plate is the 01 painting WIDER — the owner's GPT art, 2026-12-05: its new west and top strips, tools/k1lair-cut.py
+// wide_plate — and every plate px above is the 01 painting's own: the picture starts `off` px west of and above it)
 function lairPlateRect() {
-  const [x0, y0] = lairW(0, 0), s = K1LAIR.scale;
+  const o = LAIR_ART.plate.off || [0, 0], [x0, y0] = lairW(-o[0], -o[1]), s = K1LAIR.scale;
   return { x: x0, y: y0, w: LAIR_ART.plate.w * s, h: LAIR_ART.plate.h * s };
 }
 // the rock he sleeps on: his paws' line, in the world
@@ -108,14 +110,9 @@ function lairDrawPlate() {
   c.save();
   c.translate(480, 270); c.scale(k, k); c.translate(-480, -270);
   c.translate(-camSX(), -camSY());
-  // past the painting's edges the room is more of the painting: its edge mirrored (a strip of sky over
-  // it, the meadow beyond its left side), never stretched and never a second door
-  const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
-  const sx = camSX() - 480 * (1 / k - 1) - 40, ex = sx + 960 / k + 80, sy = camSY() - 270 * (1 / k - 1) - 40;
-  const mir = (dx, dy, fx, fy) => { c.save(); c.translate(dx, dy); c.scale(fx, fy); c.drawImage(im, 0, 0, R.w, R.h); c.restore(); };
-  if (R.x > sx) mir(R.x, R.y, -1, 1);                       // the left side, mirrored about the edge
-  if (R.x + R.w < ex) mir(R.x + 2 * R.w, R.y, -1, 1);      // the right
-  if (R.y > sy) { mir(R.x, R.y, 1, -1); if (R.x > sx) mir(R.x, R.y, -1, -1); }   // the sky over it
+  // THE PAINTING COVERS THE ROOM, ONCE (owner, 2026-12-05: "the wider backdrop: no mirroring, no second sun or
+  // cart wheel"): the wide plate reaches past the room's west edge and over the top of the fight's frame at every
+  // camera limit (tests/k1-lair.cjs J) — nothing is mirrored and nothing is stretched
   c.drawImage(im, R.x, R.y, R.w, R.h);
   c.restore();
   G._vista = null; G._vistaRoom = G.roomId; G._vistaPainted = G.roomId; G._vistaOwn = G.roomId;
@@ -128,23 +125,19 @@ function lairDrawPlate() {
 // The plate is laid again below its threshold line, in the world, after the tile layer: the same pixels as
 // the backdrop above that line, so there is no seam; the bodies stand on it (their feet on the collision
 // surface, which runs within a few px of the painted line: roll 0.32 — still a swell of 10+ px, the ledger: never straight ground — tests/k1-lair.cjs B).
-function lairPlateMirrored(c2, im, R) {
-  const mir = (dx, dy, fx, fy) => { c2.save(); c2.translate(dx, dy); c2.scale(fx, fy); c2.drawImage(im, 0, 0, R.w, R.h); c2.restore(); };
-  c2.drawImage(im, R.x, R.y, R.w, R.h);
-  mir(R.x, R.y, -1, 1); mir(R.x + 2 * R.w, R.y, -1, 1);
-}
+
 function lairDrawGround(c2) {
   if (!lairOn() || !lairReady('lairPlate')) return false;
   const R = lairPlateRect(), top = lairFloorY() - 2;
   c2.save();
-  c2.beginPath(); c2.rect(R.x - R.w, top, R.w * 3, R.h * 2);
+  c2.beginPath(); c2.rect(R.x, top, R.w, R.h * 2);
   // ...and over the room's closing frame column at the east end: the plate's own rock runs on past the
   // socket there, where the tile layer drew a straight wall with a lit edge down the whole height
   // (the ledger: "No 90-degree elevation or walls")
   const wx = ((G.roomDef && G.roomDef.w) || 44) * TILE - TILE - 6;
-  c2.rect(wx, R.y - R.h, R.x + R.w * 2 - wx, R.h * 3);
+  c2.rect(wx, R.y, R.x + R.w - wx, R.h);
   c2.clip();
-  lairPlateMirrored(c2, MEDIA_RAW.lairPlate, R);
+  c2.drawImage(MEDIA_RAW.lairPlate, R.x, R.y, R.w, R.h);
   c2.restore();
   return true;
 }
@@ -404,50 +397,62 @@ function lairDrawDebris(c2, dt) {
 }
 
 // ---- THE CONTINUOUS COVER AND THE FRONDS (drawn by js/nfcover.js) ---------------------------
-// (ONE MASS, owner 2026-12-05: "keep all six hiding spots, but make it read as ONE mass" — the tiles overlap
-// by almost half and each is a touch larger or smaller than its neighbours, so no crown repeats at one size
-// on one beat; the one continuous strip it should be is a GPT block, docs/logbook/web/k1_lair.md)
-const LAIR_HEDGE = { h: 122, step: 0.56, sink: 16, vary: 0.1 };   // (sink: its foot in the painted grass, no strip of the far mist under it)
-// the hedge's tiles along the arena floor, from the west wall to short of the threshold
-let LAIR_HEDGE_CACHE = null;
+// ONE MASS (owner, 2026-12-05: "one continuous broad-leaf hedge ... keep all six hiding spots"): the owner's GPT
+// strip (A4_Continuous_Broadleaf_Hedge.png, its foliage 2048 x 277 on one straight stem line), laid ONCE along the
+// arena floor from the west wall to short of the threshold — never tiled, never mirrored, never stretched: one
+// scale for both axes, the band's length over the strip's width (1200 / 2048: 162 px tall). At 122 px tall (the
+// old band) the strip is only 902 px long and would have to repeat to reach the door, so it is not. Its foot
+// follows the floor column by column (sunk `sink` px into the painted grass), baked once into a canvas; the frame
+// draws that canvas in bands, the crown carried by one slow air. Its small end leaves are tapers, not hiding places.
+const LAIR_HEDGE = { len: 1200, sink: 16, col: 4, bands: 8 };
+Object.defineProperty(LAIR_HEDGE, 'h', { get() { return LAIR_ART.hedge ? Math.round(this.len * LAIR_ART.hedge.h / LAIR_ART.hedge.w) : 122; } });
+let LAIR_HEDGE_BAND = null;
+// the band's world span: it ends 110 px short of the door (the gate's own rock stands in front of its end)
+function lairHedgeSpan() { const x1 = lairDoorX() - 110; return [x1 - LAIR_HEDGE.len, x1]; }
+// the drawn foot of the band at a world x (the floor under it, sunk)
+function lairHedgeFoot(x) { return lairGround(x) + LAIR_HEDGE.sink; }
+function lairHedgeBand() {
+  const im = typeof MEDIA_RAW !== 'undefined' && MEDIA_RAW.lairHedge;
+  if (!lairOn() || !LAIR_ART.hedge || !im || !im.naturalWidth) return null;
+  const surf = typeof surfRoom !== 'undefined' ? surfRoom : 0, B0 = LAIR_HEDGE_BAND;
+  if (B0 && B0.g === G.roomDef && B0.surf === surf && B0.src === im) return B0;
+  const [x0, x1] = lairHedgeSpan(), L = x1 - x0, H = LAIR_HEDGE.h, step = LAIR_HEDGE.col;
+  let top = 1e9, bot = -1e9;
+  for (let x = x0; x <= x1; x += step) { const f = lairHedgeFoot(x); top = Math.min(top, f - H); bot = Math.max(bot, f); }
+  top = Math.floor(top) - 2; bot = Math.ceil(bot) + 2;
+  // (the cache holds the strip at its own resolution: 2048 px over the band's 1200)
+  const ck = Math.max(1, im.naturalWidth / L);
+  const cv = document.createElement('canvas'); cv.width = Math.ceil(L * ck); cv.height = Math.ceil((bot - top) * ck);
+  const x = cv.getContext('2d'), iw = im.naturalWidth, ih = im.naturalHeight;
+  for (let wx = x0; wx < x1; wx += step) {
+    const w = Math.min(step, x1 - wx), sx = (wx - x0) / L * iw, sw = w / L * iw, f = lairHedgeFoot(wx + w / 2);
+    x.drawImage(im, sx, 0, Math.min(sw + 0.5, iw - sx), ih, (wx - x0) * ck, (f - H - top) * ck, (w + 0.25) * ck, H * ck);
+  }
+  return (LAIR_HEDGE_BAND = { g: G.roomDef, surf, src: im, cv, x0, x1, top, bot, ck });
+}
+// the band as spans of the one strip, for the passes that draw only a stretch of it (js/nfcover.js: in front of
+// him only round where he hides); they abut, and together they are the whole band
 function lairHedgeTiles() {
   if (!lairOn() || !LAIR_ART.hedge) return [];
-  if (LAIR_HEDGE_CACHE && LAIR_HEDGE_CACHE.g === G.roomDef && LAIR_HEDGE_CACHE.surf === (typeof surfRoom !== 'undefined' ? surfRoom : 0)) return LAIR_HEDGE_CACHE.list;
-  const H = LAIR_HEDGE.h, w = H * LAIR_ART.hedge.w / LAIR_ART.hedge.h, step = w * LAIR_HEDGE.step;
-  // (it ends short of the ring: the door stands clear in its tunnel, the hedge never behind its surface)
-  // (to 110 px short of the door: the gate's own rock stands in front of its end — js/lair.js lairDrawGate)
-  const x1 = lairDoorX() - 110;
-  const out = [];
-  for (let x = -w * 0.2; x + w * 0.85 < x1; x += step) {
-    const cx = x + w / 2;
-    let gy = -1e9;
-    for (let q = -0.4; q <= 0.4001; q += 0.1) gy = Math.max(gy, lairGround(cx + q * w));
-    const k = 1 + LAIR_HEDGE.vary * Math.sin(out.length * 2.39 + 0.5);
-    out.push({ x: cx, w: w * k, h: H * k, gy: gy + LAIR_HEDGE.sink, flip: (out.length % 2) === 1 });
+  const [x0, x1] = lairHedgeSpan(), n = 12, w = (x1 - x0) / n, out = [];
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + (i + 0.5) * w;
+    let gy = -1e9; for (let q = -0.4; q <= 0.4001; q += 0.1) gy = Math.max(gy, lairGround(cx + q * w));
+    out.push({ x: cx, w, h: LAIR_HEDGE.h, gy: gy + LAIR_HEDGE.sink });
   }
-  // the last tile set back so the band runs right up to its end (a tile is wider than the step)
-  const last = out[out.length - 1];
-  if (last && last.x + w / 2 < x1 - 12) {
-    const cx = x1 - w / 2; let gy = -1e9;
-    for (let q = -0.4; q <= 0.4001; q += 0.1) gy = Math.max(gy, lairGround(cx + q * w));
-    out.push({ x: cx, w, h: H, gy: gy + LAIR_HEDGE.sink, flip: (out.length % 2) === 1 });
-  }
-  LAIR_HEDGE_CACHE = { g: G.roomDef, surf: typeof surfRoom !== 'undefined' ? surfRoom : 0, list: out };
   return out;
 }
-// one tile of the band: in bands from its foot, the crown carried by a slow air that is the same for
-// every tile (no ripple travelling between nodes)
+// one stretch of the band (a span from lairHedgeTiles): the baked strip in bands from its foot, the crown carried by
+// a slow air that is the same along the whole band (no ripple travelling between spans, no crack between them)
 function lairDrawHedge(c2, T, t) {
-  const im = MEDIA_RAW.lairHedge; if (!im || !im.naturalWidth) return;
-  const n = 8, iw = im.naturalWidth, ih = im.naturalHeight, bh = T.h / n, sh = ih / n;
+  const B = lairHedgeBand(); if (!B) return;
+  const xa = Math.max(B.x0, T.x - T.w / 2), xb = Math.min(B.x1, T.x + T.w / 2); if (xb <= xa) return;
+  const n = LAIR_HEDGE.bands, Hc = B.cv.height, bh = (B.bot - B.top) / n, sh = Hc / n;
   const air = Math.sin(t * 0.6) * 1.6;
-  c2.save();
-  if (T.flip) { c2.translate(T.x * 2, 0); c2.scale(-1, 1); }
   for (let i = 0; i < n; i++) {
     const u = 1 - (i + 0.5) / n;
-    c2.drawImage(im, 0, i * sh, iw, sh + 0.5, T.x - T.w / 2 + air * u * u * (T.flip ? -1 : 1), T.gy - T.h + i * bh, T.w, bh + 0.8);
+    c2.drawImage(B.cv, (xa - B.x0) * B.ck, i * sh, (xb - xa) * B.ck, sh, xa + air * u * u, B.top + i * bh, xb - xa, bh + 0.6);
   }
-  c2.restore();
 }
 // THE FRONDS: three to a cover node, rooted in the ground in front of its clump, of different widths
 // and leans; still but for the air — and at the launch point he chose, bent hard along their length
@@ -525,7 +530,7 @@ const LAIR_LIGHT = Object.freeze({ wash: [255, 214, 172], k: 0.1, from: 0.18 });
     const F0 = drawInteriorFloor;
     // ...and the hedge band ON it: its foot in the painted grass, over the tile layer's own top (drawn before the tiles,
     // the rolled collision top showed as a strip under its foot wherever it stood above the painting's level line)
-    drawInteriorFloor = function () { const r = F0.apply(this, arguments); try { if (lairDrawGround(c)) for (const T of lairHedgeTiles()) lairDrawHedge(c, T, NFC.t); } catch (e) { console.error(e); } return r; };
+    drawInteriorFloor = function () { const r = F0.apply(this, arguments); try { if (lairDrawGround(c)) { for (const T of lairHedgeTiles()) lairDrawHedge(c, T, NFC.t); lairDrawPerches(c); } } catch (e) { console.error(e); } return r; };
   }
   // ...and no grass crest over it (the fringe band and the bending grass are the room's own drawing of a
   // ground the plate has already painted)
@@ -591,33 +596,63 @@ let LAIR_SCAN = null;
   };
 })();
 // THE PERCHES ARE ROCK (owner, 2026-12-05: "keep the perch collisions, but paint over the silver palm ledges so they
-// read as natural rock or roots"). In the lair the two ledges he dives from are the kingdom's standing ledge
-// (js/kingdom-ground.js drawPlatRock: a crown on a stem of the kingdom's own rock to the ground under it), its crown
-// the START HERE pack's painted walkable terrain (05: the grass top she stands on, the rock fascia under it). The
-// collision is the room's, unchanged: only the picture of it changes.
-const LAIR_PERCH_SET = Object.freeze({ rock: 1 });
+// read as natural rock or roots"). Each ledge he dives from is the owner's GPT perch (A4_Natural_Rooted_Rock_Perch.png:
+// one pillar of mossy stone with roots round it, its level grass line measured by tools/k1lair-cut.py): the grass
+// line laid on the deck's walkable top (the line her feet stand on), its width on the deck's standable span, the
+// rest of the rock and its roots below it down into the painted floor. It replaces the code-shaped stem entirely:
+// nothing of the perch is drawn in code, and while its picture loads nothing stands in for it. The collision is the
+// room's, unchanged; the roots and the overhang are picture, not ground.
+// IN FRONT OF THE HEDGE: the perch stands in the arena he fights in, the hedge behind her lane — and at the one strip's
+// height (162 px) the band drawn after the floor hid the whole 128-px pillar, leaving him standing on air. So the
+// room's bake draws nothing for a perch (its slab is still cleared there, platObjFinish), and the perches are drawn
+// with the painted floor, after the hedge (lairDrawPerches, the floor hook below).
+const LAIR_PERCH_SET = Object.freeze({ rock: 1, lairPerch: 1 });
+let LAIR_PERCH_RUNS = null;
+// the perches of the room: each deck run, its stand line (the curve's over it, as platObjFinish lays a deck) and width
+function lairPerchRuns() {
+  const surf = typeof surfRoom !== 'undefined' ? surfRoom : 0;
+  if (LAIR_PERCH_RUNS && LAIR_PERCH_RUNS.g === G.roomDef && LAIR_PERCH_RUNS.surf === surf) return LAIR_PERCH_RUNS.list;
+  const g = G.grid, out = [];
+  if (g && g[0]) for (let ty = 0; ty < g.length; ty++) {
+    let tx = 0;
+    while (tx < g[0].length) {
+      if (g[ty][tx] !== '=') { tx++; continue; }
+      let e = tx; while (e + 1 < g[0].length && g[ty][e + 1] === '=') e++;
+      const X = tx * TILE, RW = (e - tx + 1) * TILE, Y = ty * TILE;
+      let ys = [];
+      if (typeof groundColumnAt === 'function') for (let px = X + 6; px < X + RW; px += 12) { const gc = groundColumnAt(px); if (gc) ys.push(Math.min(gc[0], gc[1])); }
+      ys = ys.filter(v => v > Y - 20 && v <= Y + 2).sort((a, b) => a - b);
+      out.push({ X, Y: ys.length ? ys[ys.length >> 1] : Y, RW, ty });
+      tx = e + 1;
+    }
+  }
+  LAIR_PERCH_RUNS = { g: G.roomDef, surf, list: out };
+  return out;
+}
+function lairDrawPerches(c2) {
+  if (!lairOn()) return 0;
+  if (typeof mediaFetch === 'function') mediaFetch('lairPerch');
+  if (!lairReady('lairPerch')) return 0;
+  const im = MEDIA_IMG.lairPerch || MEDIA_RAW.lairPerch;
+  let n = 0;
+  for (const r of lairPerchRuns()) { const q = lairPerchRect(r.X, r.Y, r.RW); if (q) { c2.drawImage(im, q.x, q.y, q.w, q.h); n++; } }
+  return n;
+}
+// where the picture of a perch goes for a deck run (X, its stand line Y, its width RW): { x, y, w, h, k }
+function lairPerchRect(X, Y, RW) {
+  const P = LAIR_ART.perch; if (!P) return null;
+  const k = RW / (P.lineX[1] - P.lineX[0]);
+  return { x: X - P.lineX[0] * k, y: Y - P.line * k, w: P.w * k, h: P.h * k, k };
+}
 (function lairPerchHook() {
   if (typeof platObjSet === 'function') {
     const P0 = platObjSet;
     platObjSet = function () { if (lairOn()) return LAIR_PERCH_SET; return P0.apply(this, arguments); };
   }
-  if (typeof kgArtImg === 'function') {
-    const K0 = kgArtImg;
-    kgArtImg = function (name, id) {
-      if (/^ledge_/.test(name) && lairOn() && (id == null || id === K1LAIR.room)) {
-        if (typeof mediaFetch === 'function') mediaFetch('lairLedge');
-        return lairReady('lairLedge') ? MEDIA_IMG.lairLedge : null;
-      }
-      return K0.apply(this, arguments);
-    };
-  }
-  // (the tile bake is redone when the crown lands)
-  if (typeof kgArtSig === 'function') {
-    const S0 = kgArtSig;
-    kgArtSig = function (id) {
-      const s = S0.apply(this, arguments);
-      return id === K1LAIR.room && !(typeof isHero === 'function' && isHero()) && typeof tileArtState === 'function' ? s + '|' + tileArtState('lairLedge') : s;
-    };
+  if (typeof drawPlatObj === 'function') {
+    const D0 = drawPlatObj;
+    // (the bake draws nothing for a perch: it is drawn with the floor, in front of the hedge)
+    drawPlatObj = function (p2, S) { if (S !== LAIR_PERCH_SET) return D0.apply(this, arguments); };
   }
 })();
 // ---- THE APPROACH: A3, FROM THE DARK CITY INTO THE LAIR ------------------------------------------
@@ -677,28 +712,5 @@ function a3DrawPassage(px, py) {
       }
     } catch (e) { console.error(e); }
     return out;
-  };
-})();
-// ...and the stem under each crown is the same painted stone as the crown's own fascia (05's rock, below its grass), not
-// the meadow's teal wall texture, which read as a box behind the hedge
-let LAIR_STEM_TEX = null;
-(function lairStemHook() {
-  if (typeof kgPattern !== 'function') return;
-  const K0 = kgPattern;
-  kgPattern = function (p2, kind) {
-    if (kind === 'wall' && lairOn() && lairReady('lairLedge')) {
-      const im = MEDIA_RAW.lairLedge;
-      if (!LAIR_STEM_TEX || LAIR_STEM_TEX.src !== im) {
-        const y0 = Math.round(im.naturalHeight * 0.42), h = im.naturalHeight - y0;
-        const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = h * 2;
-        const x = cv.getContext('2d');
-        // (the band, and under it the band upside down, so the stone tiles down a stem with no seam line)
-        x.drawImage(im, 0, y0, cv.width, h, 0, 0, cv.width, h);
-        x.save(); x.translate(0, h * 2); x.scale(1, -1); x.drawImage(im, 0, y0, cv.width, h, 0, 0, cv.width, h); x.restore();
-        LAIR_STEM_TEX = { src: im, cv };
-      }
-      try { return p2.createPattern(LAIR_STEM_TEX.cv, 'repeat'); } catch (e) { return null; }
-    }
-    return K0.apply(this, arguments);
   };
 })();

@@ -1,0 +1,59 @@
+{
+  "meadow": {
+    "reference": "IMG_9234.png",
+    "source_size": [
+      1024,
+      577
+    ],
+    "new_canvas": [
+      1188,
+      612
+    ],
+    "offset_xy": [
+      164,
+      35
+    ],
+    "original_pixels_checked": 590848,
+    "pixel_mismatches": 0,
+    "original_raw_rgba_sha256": "130d1d6313c1243ff4b1a8cdcb35261cb354b8b3a0d4d5d3a0152d1910872d19",
+    "retained_crop_raw_rgba_sha256": "130d1d6313c1243ff4b1a8cdcb35261cb354b8b3a0d4d5d3a0152d1910872d19"
+  },
+  "hedge": {
+    "reference": "IMG_9236.png",
+    "canvas": [
+      2048,
+      924
+    ],
+    "solid_zone_columns_checked": 1912,
+    "alpha_leaks_in_upper_area": 0,
+    "clear_rows": [
+      0,
+      646
+    ],
+    "occupied_rows": [
+      647,
+      923
+    ],
+    "covered_columns_with_gap": 0
+  },
+  "perch": {
+    "reference": "IMG_9238.png",
+    "canvas": [
+      1080,
+      880
+    ],
+    "normalized_footprint_px": [
+      1000,
+      800
+    ],
+    "placement_offset_px": [
+      40,
+      40
+    ],
+    "short_grass_opaque_edge_y10_y50_y90": [
+      50,
+      52,
+      53
+    ]
+  }
+}

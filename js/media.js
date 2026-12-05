@@ -206,7 +206,7 @@ const MEDIA_SRC = {
     // the same mountain (START HERE, 2026-12-05): the one gate in the rock, the perches' rock crown, the kingdom's
     // far city, and the passage from the dark city to the lair (A3's east end) — js/lair.js
     lairGate: 'assets/backgrounds/lair_gate.webp',
-    lairLedge: 'assets/backgrounds/lair_ledge.webp',
+    lairPerch: 'assets/backgrounds/lair_perch.webp',
     vistaGloom: 'assets/backgrounds/k1_gloom_city.webp',
     a3Passage: 'assets/backgrounds/a3_passage.webp',
     floraA2: 'assets/characters/flora/a2.webp',   // cable creeper

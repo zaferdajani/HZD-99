@@ -29,13 +29,18 @@ Scale, crop, key and placement only; nothing is drawn. Measures go to js/k1lair-
   THE SAME MOUNTAIN (START HERE pack, 2026-12-05: CLAUDE_REVISED_SAME_MOUNTAIN.md, ASSET_MAP.tsv)
     03_Oblique_Conduits_Gate_Cutout.png   -> assets/backgrounds/lair_gate.webp   the one gate (its ring without its boulder:
                                                                                  gate_matte), set in the socket
-    05_Painted_Walkable_Terrain_Source.png-> assets/backgrounds/lair_ledge.webp  the perches' rock crown (walkable top)
     01_Gloom_City_Parallax.png            -> assets/backgrounds/k1_gloom_city.webp the far city, the kingdom's far plane
     06_Cave_Passage_Matched_City.png      -> assets/backgrounds/a3_passage.webp  the dark city to the lair, A3's east end
   ...and archived for the GPT blocks' references (assets/source/k1lair/, 1024 px): 02 revealed, 07 concealed, the
   collage, 05 terrain source, 01, 06, 03.
 
-    python3 -I tools/k1lair-cut.py <k1 folder> <kingdom-1-layers folder> [<kingdom-1-final folder>]
+  THE THREE BLOCKS, PAINTED (the owner's GPT art, 2026-12-05; the PNGs, their README and QA in assets/source/k1lair/)
+    A4_Meadow_Wide_Clean_Socket.png       -> assets/backgrounds/lair_a4.webp     the 01 plate, its west and top strips
+                                                                                 added (wide_plate): no mirror anywhere
+    A4_Continuous_Broadleaf_Hedge.png     -> assets/characters/cover/hedge.webp  the one hedge strip, full size
+    A4_Natural_Rooted_Rock_Perch.png      -> assets/backgrounds/lair_perch.webp  the perch, its contact line measured
+
+    python3 -I tools/k1lair-cut.py <k1 folder> <kingdom-1-layers folder> [<kingdom-1-final folder> [<A4 art folder>]]
 """
 import json, os, sys
 import numpy as np
@@ -45,6 +50,7 @@ from scipy import ndimage
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 K1, LAY = sys.argv[1], sys.argv[2]
 FIN = sys.argv[3] if len(sys.argv) > 3 else None
+A4 = sys.argv[4] if len(sys.argv) > 4 else None
 JS = os.path.join(ROOT, 'js/k1lair-art.js')
 PADB = 28            # the root line's height over the cell floor (an airborne frame's paws hang below a planted one's)
 CH = 256 + PADB      # the studio cells are 256 tall with the paws on the floor; ours carry PADB more under the root
@@ -238,13 +244,13 @@ def gate_matte(a):
     return a
 
 
-def plate(src, out, scale, crop=True, rgb=False, matte=None):
+def plate(src, out, scale, crop=True, rgb=False, matte=None, keyed=True):
     im = Image.open(src)
     if rgb:
         im = im.convert('RGB')
         meta = {'w': im.width, 'h': im.height, 'src': [im.width, im.height], 'off': [0, 0]}
     else:
-        a = defringe(np.asarray(im.convert('RGBA')))
+        a = np.asarray(im.convert("RGBA")); a = defringe(a) if keyed else a.copy()
         if matte:
             a = matte(a)
         ys, xs = np.nonzero(a[..., 3] > 8)
@@ -268,17 +274,65 @@ def archive(src, out, px=1024):
     print(out, im.size)
 
 
+def wide_plate(full, wide, out):
+    """THE ROOM PLATE, WIDER (the owner's GPT art, 2026-12-05: A4_Meadow_Wide_Clean_Socket.png, 1188 x 612 - the
+    1024 x 577 clear socket exactly at (164, 35), new picture painted only to its left and above it). The game's
+    plate is the 1671 x 941 original (01); it is not downgraded: the wide picture is registered on it (measured: the
+    same picture, mean difference 2.5 of 255 at no shift), scaled by the plate's own factor (1671/1024) and only its
+    new strips are taken from it; every pixel of the original stays the original's, but for a soft join of FEATHER px
+    inside its west and top edges where the two meet (the same picture there, one of them resampled)."""
+    F = Image.open(full).convert('RGB')
+    W = Image.open(wide).convert('RGB')
+    kx, ky = F.width / 1024, F.height / 577
+    ox, oy = round(164 * kx), round(35 * ky)
+    big = W.resize((F.width + ox, F.height + oy), Image.LANCZOS)
+    a = np.asarray(big).astype(np.float32).copy()
+    f = np.asarray(F).astype(np.float32)
+    FEATHER = 24
+    # the weight of the original: 1 inside, falling to 0 over FEATHER px at its west and top edges
+    wx = np.clip(np.arange(F.width) / FEATHER, 0, 1)[None, :]
+    wy = np.clip(np.arange(F.height) / FEATHER, 0, 1)[:, None]
+    w = (np.minimum(wx, wy))[..., None]
+    reg = a[oy:, ox:]
+    a[oy:, ox:] = f * w + reg * (1 - w)
+    im = Image.fromarray(a.round().clip(0, 255).astype(np.uint8))
+    im.save(os.path.join(ROOT, out), 'WEBP', quality=86, method=6)
+    print(out, im.size, 'original at', (ox, oy))
+    return {'w': im.width, 'h': im.height, 'src': [F.width, F.height], 'off': [ox, oy], 'file': out, 'scale': 1.0}
+
+
+def perch(src, out):
+    """THE PERCH (the owner's GPT art, 2026-12-05: A4_Natural_Rooted_Rock_Perch.png): cropped to its silhouette; its
+    level grass contact line (canvas row ~52) and the width of that line are measured for js/lair.js, which lays the
+    line on each perch's walkable top and the line's width on the deck's standable span"""
+    m = plate(src, out, 1.0, keyed=False)
+    a = np.asarray(Image.open(src).convert('RGBA'))[..., 3]
+    ox, oy = m['off']
+    # the contact line: the first row whose opaque run is at least 90% of the widest row (the grass top, not its tips)
+    widths = [(int((a[y] > 128).sum())) for y in range(a.shape[0])]
+    wmax = max(widths)
+    top = next(y for y in range(a.shape[0]) if widths[y] >= 0.9 * wmax)
+    xs = np.nonzero(a[top] > 128)[0]
+    m.update({'line': int(top - oy), 'lineX': [int(xs.min() - ox), int(xs.max() - ox)]})
+    print('perch contact line', m['line'], 'span', m['lineX'])
+    return m
+
+
 def main():
     meta = bodies()
     meta['debris'] = fx_debris()
     L03 = os.path.join(K1, 'CLAWBYTE_Lions_Lair_03_Route_and_Continuous_Ambush/lion-lair-route-ambush')
-    meta['plate'] = plate(os.path.join(LAY, '01_Registered_Clear_Socket.png'), 'assets/backgrounds/lair_a4.webp', 1.0, rgb=True)
+    if A4:
+        meta['plate'] = wide_plate(os.path.join(LAY, '01_Registered_Clear_Socket.png'), os.path.join(A4, 'A4_Meadow_Wide_Clean_Socket.png'), 'assets/backgrounds/lair_a4.webp')
+        meta['hedge'] = plate(os.path.join(A4, 'A4_Continuous_Broadleaf_Hedge.png'), 'assets/characters/cover/hedge.webp', 1.0, keyed=False)
+        meta['perch'] = perch(os.path.join(A4, 'A4_Natural_Rooted_Rock_Perch.png'), 'assets/backgrounds/lair_perch.webp')
+    else:
+        meta['plate'] = plate(os.path.join(LAY, '01_Registered_Clear_Socket.png'), 'assets/backgrounds/lair_a4.webp', 1.0, rgb=True)
+        meta['hedge'] = plate(os.path.join(L03, 'Hedge_Continuous_Base.png'), 'assets/characters/cover/hedge.webp', 0.5)
     meta['curtain'] = plate(os.path.join(LAY, '03_Oblique_Climbing_Vine_Curtain.png'), 'assets/backgrounds/lair_curtain.webp', 0.5)
-    meta['hedge'] = plate(os.path.join(L03, 'Hedge_Continuous_Base.png'), 'assets/characters/cover/hedge.webp', 0.5)
     meta['frond'] = plate(os.path.join(L03, 'Vine_Fronds_Attack_Tell.png'), 'assets/characters/cover/frond.webp', 0.5)
     if FIN:
         meta['gate'] = plate(os.path.join(FIN, '03_Oblique_Conduits_Gate_Cutout.png'), 'assets/backgrounds/lair_gate.webp', 0.5, crop=False, matte=gate_matte)
-        meta['ledge'] = plate(os.path.join(FIN, '05_Painted_Walkable_Terrain_Source.png'), 'assets/backgrounds/lair_ledge.webp', 0.5)
         meta['gloom'] = plate(os.path.join(FIN, '01_Gloom_City_Parallax.png'), 'assets/backgrounds/k1_gloom_city.webp', 1.0, rgb=True)
         meta['passage'] = plate(os.path.join(FIN, '06_Cave_Passage_Matched_City.png'), 'assets/backgrounds/a3_passage.webp', 1.0, rgb=True)
         for f, o in (('02_Pride_Rock_Gate_Revealed.png', 'gate_revealed'), ('07_Gate_Concealed_Same_Arena_Study.png', 'gate_concealed'),

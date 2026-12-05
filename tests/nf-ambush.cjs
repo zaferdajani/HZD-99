@@ -105,7 +105,7 @@ const PORT = process.env.TEST_PORT || 8220;
       let lo = 1e9, hi = -1e9;
       for (let x = cl.x - cl.w * 0.3; x <= cl.x + cl.w * 0.3; x += 8) { const g = nfCoverGround(x); lo = Math.min(lo, g); hi = Math.max(hi, g); }
       // (a hiding place is in the band: a hedge tile stands over it)
-      const inBand = lairHedgeTiles().some(T => T.x - T.w / 2 <= cl.x - 40 && T.x + T.w / 2 >= cl.x + 40);
+      const HB = lairHedgeTiles(), inBand = HB.length > 0 && HB[0].x - HB[0].w / 2 <= cl.x - 40 && HB[HB.length - 1].x + HB[HB.length - 1].w / 2 >= cl.x + 40;   // (the band is one strip: its spans abut)
       return { key: cl.key, hedge: !!cl.hedge, inBand, x: Math.round(cl.x), gy: Math.round(cl.gy), lo: Math.round(lo), hi: Math.round(hi), w: Math.round(cl.w), h: Math.round(cl.h) };
     });
     out.back = NFC.back.length;

@@ -31,6 +31,8 @@
 //   I. THE ROUND-3 REVIEW: A3's grass graded into the gloom (not a lit green line); the gate's boulder matted off so
 //      it is cut into his rock; the jamb only the pillar's face, dimming with the room; the purified lion whole in
 //      the frame at his stop; his line a large spoken caption, one page in five tongues.
+//   J. THE WIDE PLATE (the owner's GPT art): it covers the view at both camera limits, at 844x390 and 16:9, in the
+//      fight's frame and after it; drawn once, never mirrored; one sun and one cart wheel at the west limit.
 const { chromium } = require('playwright');
 const fails = [];
 const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name + (info ? '  ' + info : '')); if (!ok) fails.push(name); };
@@ -276,10 +278,26 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   const F = await p.evaluate(() => {
     __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(3 * TILE);
     const tiles = lairHedgeTiles();
+    // ONE STRIP, LAID ONCE (the owner's GPT hedge, 2026-12-05): the band's length over its height is the strip's own
+    // (no stretch), and the baked band is the strip's width in source px (no repeat); its drawn foot — the lowest leaf
+    // or stem in each column of the bake — is on the floor under it, sunk the band's small depth
+    const B = lairHedgeBand(), im = MEDIA_RAW.lairHedge;
+    const once = { aspect: +(((B.x1 - B.x0) / LAIR_HEDGE.h) / (LAIR_ART.hedge.w / LAIR_ART.hedge.h)).toFixed(3), bakeW: B.cv.width, srcW: im.naturalWidth, len: Math.round(B.x1 - B.x0), h: LAIR_HEDGE.h };
+    const bx = B.cv.getContext('2d').getImageData(0, 0, B.cv.width, B.cv.height).data, footOff = [];
+    for (let wx = B.x0 + 30; wx < B.x1 - 30; wx += 97) {
+      const cx = Math.round((wx - B.x0) * B.ck); let low = -1;
+      for (let y = B.cv.height - 1; y >= 0; y--) if (bx[(y * B.cv.width + cx) * 4 + 3] > 128) { low = y; break; }
+      footOff.push(Math.round(B.top + low / B.ck - lairGround(wx)));
+    }
     let gap = -1e9; for (let i = 1; i < tiles.length; i++) gap = Math.max(gap, (tiles[i].x - tiles[i].w / 2) - (tiles[i - 1].x + tiles[i - 1].w / 2));
     const feet = tiles.map(T => { let g = -1e9; for (let q = -0.4; q <= 0.4001; q += 0.1) g = Math.max(g, lairGround(T.x + q * T.w)); return Math.round(T.gy - g); });
     // the tell at one launch point: only its fronds bend
-    const cl = nfCoverList(), bo = G.boss; bo.lair.on = false; bo.st = 'lurkwarn'; bo.t = 0.4; bo.coverAt = 2; nfCoverRustle(cl[2], 0.6);
+    const cl = nfCoverList(), bo = G.boss;
+    // ...and over each of the six hiding places the strip's leaves stand taller than he does (the band's tapers at its
+    // two ends are not hiding places): the least height of leaf over his body's width at each, above the ground
+    const spots = cl.map(q => { let mn = 1e9; for (let wx = q.x - bo.w / 2; wx <= q.x + bo.w / 2; wx += 6) { const cx = Math.round((wx - B.x0) * B.ck); let top = -1;
+      for (let y = 0; y < B.cv.height; y++) if (bx[(y * B.cv.width + cx) * 4 + 3] > 128) { top = y; break; } mn = Math.min(mn, top < 0 ? 0 : lairGround(wx) - (B.top + top / B.ck)); } return Math.round(mn); });
+    bo.lair.on = false; bo.st = 'lurkwarn'; bo.t = 0.4; bo.coverAt = 2; nfCoverRustle(cl[2], 0.6);
     const tells = {}; const lf = lairDrawFronds; lairDrawFronds = function (c2, q, tell, t) { tells[cl.indexOf(q)] = tell; return lf.apply(this, arguments); };
     c.save(); nfCoverDrawFront(c); c.restore();
     lairDrawFronds = lf;
@@ -325,11 +343,14 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     c.save(); nfCoverDrawFront(c); c.restore(); lairDrawHedge = dh;
     Math.random = r0; performance.now = pn;
     const ringL = lairDoorX() - 100;
-    return { n: tiles.length, gap: Math.round(gap), from: Math.round(tiles[0].x - tiles[0].w / 2), to: Math.round(tiles[tiles.length - 1].x + tiles[tiles.length - 1].w / 2), mouth: Math.round(lairW(K1LAIR.mouth[0], 0)[0]), feet, tells,
+    return { once, footOff, spots, bodyH: Math.round(bo.h), n: tiles.length, gap: Math.round(gap), from: Math.round(tiles[0].x - tiles[0].w / 2), to: Math.round(tiles[tiles.length - 1].x + tiles[tiles.length - 1].w / 2), mouth: Math.round(lairW(K1LAIR.mouth[0], 0)[0]), feet, tells,
       hidDiff, hidPx, noise, herDiff, herPx, herNoise, frontTiles, allTiles: tiles.length, ringL: Math.round(ringL), hidden: nfHidden(bo) };
   });
-  check('one continuous hedge along the floor: tiles overlap from the west wall to the threshold', F.n >= 4 && F.gap < 0 && F.from <= 0 && F.to >= F.mouth - 120, JSON.stringify({ n: F.n, gap: F.gap, from: F.from, to: F.to, mouth: F.mouth }));
+  check('one continuous hedge along the floor: the one strip, its spans abutting, from the west wall to the threshold', F.n >= 4 && F.gap <= 0 && F.from <= 0 && F.to >= F.mouth - 120, JSON.stringify({ n: F.n, gap: F.gap, from: F.from, to: F.to, mouth: F.mouth }));
+  check('...laid ONCE at one scale: no repeat (the bake is the strip\'s own width) and no stretch (its length over its height is the strip\'s, within 1%)', Math.abs(F.once.aspect - 1) <= 0.01 && F.once.bakeW === F.once.srcW, JSON.stringify(F.once));
+  check('...and its drawn foot is on the floor along its whole length (the lowest leaf of each sampled column 12..20 px into the ground: the band\'s sink)', F.footOff.length >= 10 && F.footOff.every(v => v >= 12 && v <= 20), F.footOff.join(','));
   check('...every tile stands in the ground (its foot sunk the same small depth below the highest ground under it)', F.feet.every(v => v === F.feet[0] && v > 0 && v <= 16), F.feet.join(','));
+  check('...over each of the six hiding places its leaves stand taller than his body (none of them in the tapers at its ends)', F.spots.length === 6 && F.spots.every(h => h > F.bodyH), JSON.stringify({ leaves: F.spots, body: F.bodyH }));
   check('in the tell only the chosen launch point\'s fronds bend', Object.keys(F.tells).length >= 5 && Object.entries(F.tells).every(([i, v]) => (+i === 2) === (v > 0)), JSON.stringify(F.tells));
   check('hidden in the hedge, nothing of him is drawn, not even his light (the frame is the same with him gone)', F.hidden && F.hidPx > 5000 && F.hidDiff <= F.noise + 12, JSON.stringify({ hidden: F.hidden, region: F.hidPx, px: F.hidDiff, noise: F.noise }));
   check('...and she, standing in the hedge beside him, is never under it (her own pixels unchanged with the cover pass off)', F.herPx > 150 && F.herDiff <= F.herNoise + 4, JSON.stringify({ px: F.herPx, diff: F.herDiff, noise: F.herNoise }));
@@ -372,19 +393,25 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
       for (let i = 0; i < 90; i++) { update(1 / 60); player.x = x - player.w / 2; player.iT = 99; __clear(); }
       out.stairs.push([x, Math.round(player.y + player.h - top), player.on]);
     }
-    // H2: the perches: each crown drawn with its walkable top on the deck's collision top
-    const L = MEDIA_IMG.lairLedge, seen = [], D0 = CanvasRenderingContext2D.prototype.drawImage;
-    CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) { if (im === L && a.length === 4) seen.push(Math.round(a[1])); return D0.call(this, im, ...a); };
+    // H2: the perches: each one the owner's perch picture (round 5), its grass line on the deck's walkable top and the
+    // line's width the deck's standable span; no stem is shaped in code
+    const L = MEDIA_IMG.lairPerch || MEDIA_RAW.lairPerch, PA = LAIR_ART.perch, seen = [], wid = [], D0 = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) { if (im === L && a.length === 4) { const k = a[2] / PA.w; seen.push(Math.round(a[1] + PA.line * k)); wid.push(Math.round((PA.lineX[1] - PA.lineX[0]) * k)); } return D0.call(this, im, ...a); };
+    let stems = 0; const KS = kgStem; kgStem = function () { stems++; return KS.apply(this, arguments); };
     __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(3 * TILE);
-    // (each deck run drawn the way the room's bake draws it: the lair's set, drawPlatObj)
+    // (each deck run: the room's bake draws nothing for it — drawPlatObj, the lair's set — and the perch pictures are
+    // drawn with the floor, in front of the hedge, lairDrawPerches)
     const tops = [], S = platObjSet(), q = document.createElement('canvas').getContext('2d');
+    let baked = 0; const BK = CanvasRenderingContext2D.prototype.drawImage, bq = document.createElement('canvas').getContext('2d');
     for (let ty = 0; ty < G.grid.length; ty++) for (let tx = 0; tx < G.grid[0].length; tx++) if (G.grid[ty][tx] === '=' && (tx === 0 || G.grid[ty][tx - 1] !== '=')) {
       let e = tx; while (G.grid[ty][e + 1] === '=') e++;
-      tops.push(ty * TILE); drawPlatObj(q, S, tx * TILE, ty * TILE, (e - tx + 1) * TILE, ty);
+      tops.push(ty * TILE);
+      const n0 = seen.length; drawPlatObj(bq, S, tx * TILE, ty * TILE, (e - tx + 1) * TILE, ty); baked += seen.length - n0;
     }
-    CanvasRenderingContext2D.prototype.drawImage = D0;
+    lairDrawPerches(q);
+    CanvasRenderingContext2D.prototype.drawImage = D0; kgStem = KS;
     let T = performance.now();
-    out.perch = { tops, crowns: seen.slice(0, 8), rock: !!(S && S.rock) };
+    out.perch = { tops, crowns: seen.slice(0, 8), widths: wid.slice(0, 8), stems, baked, rock: !!(S && S.rock) };
     // H3: reduced effects (the low tier, the default, and reduced motion): the lair draws its own pictures
     const rm0 = G.save.opts && G.save.opts.reduceMotion; G.save.opts = G.save.opts || {}; G.save.opts.reduceMotion = true;
     const drew = { plate: 0, gate: 0, hedge: 0 }, P0 = lairDrawPlate, G0 = lairDrawGate, H0 = lairDrawHedge;
@@ -411,7 +438,7 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     return out;
   });
   check('H1 a painted stair is not climbable: dropped over the passage painting she lands on the room\'s own ground', H.stairs.every(([, d, on]) => Math.abs(d) <= 1 && on), JSON.stringify(H.stairs));
-  check('H2 every real support sits on its painted top: each perch\'s crown drawn with its top on the deck (within 2 px)', H.perch.rock && H.perch.tops.length >= 2 && H.perch.crowns.length >= 2 && H.perch.crowns.every(y => H.perch.tops.some(t => Math.abs(y + 2 - t) <= 2)), JSON.stringify(H.perch));
+  check('H2 every real support sits on its painted top: each perch picture\'s grass line on its deck (within 2 px), as wide as the deck (160 px, within 1), no stem shaped in code', H.perch.rock && H.perch.tops.length >= 2 && H.perch.crowns.length >= 2 && H.perch.crowns.every(y => H.perch.tops.some(t => Math.abs(y - t) <= 2)) && H.perch.widths.every(w => Math.abs(w - 160) <= 1) && H.perch.stems === 0 && H.perch.baked === 0, JSON.stringify(H.perch));
   check('H3 reduced effects (the low tier and reduced motion): the plate, the gate and the hedge are drawn as they are', H.reduced.tier === 'low' && H.reduced.drew.plate > 0 && H.reduced.drew.gate > 0 && H.reduced.drew.hedge > 0, JSON.stringify(H.reduced));
   check('H4 no primitive fallback: with the gate\'s and the curtain\'s pictures missing the door draws no arc, ellipse or radial light', H.fallback.arc + H.fallback.ellipse + H.fallback.radial === 0, JSON.stringify(H.fallback));
 
@@ -487,6 +514,71 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     I.frame && I.frame.atStop && (I.frame.b[0] + I.frame.b[1]) / 2 - 160 >= I.frame.view[0] && (I.frame.b[0] + I.frame.b[1]) / 2 + 160 <= I.frame.view[1], JSON.stringify(I.frame));
   check('I6 his line is a spoken caption (31 px, a 0.9 band), one page in all five tongues',
     ['en', 'ar', 'tr', 'zh', 'ru'].every(l => I.line[l] && I.line[l].px >= 31 && I.line[l].band >= 0.85 && I.line[l].pages === 1), JSON.stringify(I.line));
+
+  // ---- J. THE WIDE PLATE (the owner's GPT art, 2026-12-05: "the wider backdrop: no mirroring, no second sun or cart
+  // wheel") ---------------------------------------------------------------------------------------------------------
+  // At both ends of the room, in the fight's frame and after it, on the phone (844x390) and at the widest view (16:9):
+  // the painting covers the view (nothing uncovered west, east or above), it is drawn once per pass at its own place,
+  // never mirrored; at the west limit one sun is on screen (counted on the frame) and the one cart wheel (its painted
+  // place inside the view, the painting drawn once).
+  const J = {};
+  for (const [vw, vh, tag] of [[844, 390, 'phone'], [960, 540, '16:9']]) {
+    await p.setViewportSize({ width: vw, height: vh });
+    await p.evaluate(() => { window.dispatchEvent(new Event('resize')); });
+    J[tag] = await p.evaluate(() => {
+      const out = [];
+      for (const [state, more] of [['fight', {}], ['calm', { bossGlitch: 1, sageTame_A4: 1, 'rw_A4>A14': 1 }]]) {
+        __fresh(more); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(4 * TILE);
+        let T = performance.now();
+        if (state === 'fight') for (let i = 0; i < 1500 && !(G.boss && G.boss.st === 'idle' && !(G.boss.lair && G.boss.lair.on)); i++) { T += 1000 / 60; mainLoop(T); __clear(); player.iT = 99; }
+        if (G.boss) G.boss.update = function () {};
+        for (const [end, x] of [['west', 10], ['east', gateWorldX(GATE_STORY.A4) + 90]]) {
+          for (let i = 0; i < 150; i++) { __stand(x); T += 1000 / 60; mainLoop(T); __clear(); player.iT = 99; }
+          const R = lairPlateRect(), k = (WORLD_VIEW.k || 1) * worldZoom(), sx = camSX(), sy = camSY();   // (the view: the world zoom and the world view's scale about the frame's centre)
+          const L = sx + 480 - 480 / k, Rr = sx + 480 + 480 / k, Tp = sy + 270 - 270 / k;
+          // every draw of the painting in one frame: its rect and its transform
+          const draws = []; const D0 = CanvasRenderingContext2D.prototype.drawImage;
+          CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) {
+            if (a.length === 4 && Math.abs(a[2] - R.w) < 1 && Math.abs(a[3] - R.h) < 1) { const m = this.getTransform(); draws.push([Math.round(a[0] - R.x), Math.round(a[1] - R.y), m.a > 0 && m.d > 0]); }
+            return D0.call(this, im, ...a);
+          };
+          T += 1000 / 60; mainLoop(T); __clear();
+          CanvasRenderingContext2D.prototype.drawImage = D0;
+          const row = { state, end, west: +Math.max(0, R.x - L).toFixed(1), east: +Math.max(0, Rr - (R.x + R.w)).toFixed(1), top: +Math.max(0, R.y - Tp).toFixed(1),
+            draws: draws.length, mirrored: draws.filter(d => !d[2] || d[0] !== 0 || d[1] !== 0).length };
+          if (end === 'west') {
+            // the sun: warm pale blobs in the sky (the painting's own sun, its colour as the game grades it)
+            G.toasts = []; draw(T);
+            const x2 = cv.getContext('2d'); x2.save(); x2.setTransform(1, 0, 0, 1, 0, 0);
+            const W2 = cv.width, H2 = Math.round(cv.height * 0.62), d = x2.getImageData(0, 0, W2, H2).data; x2.restore();
+            const S = 2, gw = Math.ceil(W2 / S), gh = Math.ceil(H2 / S), m = new Uint8Array(gw * gh);
+            for (let y = 0; y < gh; y++) for (let xx = 0; xx < gw; xx++) { const i = ((y * S) * W2 + xx * S) * 4, r = d[i], g = d[i + 1], b = d[i + 2]; m[y * gw + xx] = r > 185 && g > 0.92 * r && b > 115 && b < g - 25 ? 1 : 0; }
+            const seen = new Uint8Array(gw * gh), blobs = [];
+            for (let i0 = 0; i0 < m.length; i0++) if (m[i0] && !seen[i0]) {
+              let n = 0; const st = [i0]; seen[i0] = 1;
+              while (st.length) { const i = st.pop(); n++; const y = (i / gw) | 0, xx = i % gw; for (const j of [i - 1, i + 1, i - gw, i + gw]) if (j >= 0 && j < m.length && m[j] && !seen[j] && Math.abs((j % gw) - xx) <= 1) { seen[j] = 1; st.push(j); } }
+              if (n * S * S >= 600 * (W2 / 1132) * (W2 / 1132)) blobs.push(n * S * S);
+            }
+            row.suns = blobs.length;
+            // the cart wheel: its painted place (01 px 91, 834) is in the view
+            const [wx, wy] = lairW(91, 834);
+            row.wheelIn = wx > L && wx < Rr && wy > Tp;
+          }
+          out.push(row);
+        }
+      }
+      return out;
+    });
+  }
+  await p.setViewportSize({ width: 844, height: 390 });
+  await p.evaluate(() => { window.dispatchEvent(new Event('resize')); });
+  const Jall = J.phone.concat(J['16:9']);
+  check('J1 the wide painting covers the view at both camera limits, in the fight\'s frame and after it, at 844x390 and 16:9: nothing uncovered west, east or above',
+    Jall.length === 8 && Jall.every(r => r.west === 0 && r.east === 0 && r.top === 0), JSON.stringify(J));
+  check('J2 ...drawn at its own place, never mirrored and never a second copy (each pass draws it once, with a positive transform)',
+    Jall.every(r => r.draws >= 1 && r.draws <= 2 && r.mirrored === 0), JSON.stringify(Jall.map(r => r.draws + '/' + r.mirrored)));
+  check('J3 at the west limit there is ONE sun on screen and the ONE cart wheel in view', Jall.filter(r => r.end === 'west').every(r => r.suns === 1 && r.wheelIn),
+    JSON.stringify(Jall.filter(r => r.end === 'west').map(r => ({ state: r.state, suns: r.suns, wheel: r.wheelIn }))));
 
   check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await b.close();

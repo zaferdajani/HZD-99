@@ -1,4 +1,6 @@
-# CLAWBYTE - Kingdom 1, the lion's lair: what is still missing after the START HERE pack (3 blocks)
+# CLAWBYTE - Kingdom 1, the lion's lair: what was missing after the START HERE pack (3 blocks) - DELIVERED
+
+**Delivered 2026-12-05:** the owner's GPT art for all three blocks is in the game (assets/source/k1lair/A4_*.png, cut by tools/k1lair-cut.py into the wide plate, the one hedge strip and the perch). These blocks are the record of what was asked; they are no longer handed over (tools/chatgpt-web.cjs).
 
 ChatGPT image generator (or Higgsfield GPT Image 2.6, quality High, 2K), **2 images** each. For each block: attach the references in order (open each link, save the picture, upload it), paste the WHOLE prompt as one paragraph, and check the box shows its last words before you send. Every reference is pinned to the new plates (START HERE pack and the independent layers, archived in `assets/source/k1lair/`). The sizes come from measurements of the game at phone scale (844x390) and at its widest view (16:9: the world view is 960x540 logical, letterboxed), at both camera limits in the room (numbers in docs/OWNER_ORDERS.md, 2026-12-05).
 

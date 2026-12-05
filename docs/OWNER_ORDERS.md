@@ -585,3 +585,29 @@ Then the review of round 3 (2026-12-05, before he sees it again), four things vi
   17:1 text to band. It stays 3.8 s once typed and fades in 0.8 s; the same few words in all five tongues.
 - THE STACK after the purification (five reward lines and the infection box at once) is not this branch's: none of
   those lines or that box was added or changed here. Left as it was, listed as found.
+
+Then his GPT art for the three blocks arrived (2026-12-05: A4_Meadow_Wide_Clean_Socket, A4_Continuous_Broadleaf_Hedge,
+A4_Natural_Rooted_Rock_Perch; archived whole in assets/source/k1lair/ with the pack's README, QA and checksums). In the
+game (tools/k1lair-cut.py, js/lair.js):
+
+- THE MEADOW, WIDER. The pack's 1024 x 577 picture is the game's 1671 x 941 plate (registered: mean difference 2.5 of
+  255 at no shift), so the plate is not downgraded: its new west and top strips are taken from the wide picture at
+  the plate's own scale (1.632) and joined over 24 px: 268 px west, 57 on top (1939 x 998). Measured in the real build
+  at 844x390 and 16:9 (the same: the view is letterboxed), at both ends of the room, in the fight's frame and after
+  it: nothing uncovered anywhere (in the fight's frame the painting reaches 33 world px past the view's west edge and
+  23 over its top; after it, 13 past the east edge). The mirrored west edge is gone: the painting is drawn once, at its
+  own place, never mirrored and never stretched. One sun and one cart wheel on screen at the west limit.
+- THE HEDGE, ONE STRIP. Its foliage is 2048 x 277 (7.4 : 1); the band is 1200 world px from the west wall to short of
+  the gate. (b) at the old 122 px it is 902 px long and would have to repeat: not done. (a) laid once at one scale it
+  is 162 px tall (the reference's own hedge, measured on its cover plate, is about 157). It is drawn once, its foot
+  following the floor column by column; all six hiding places keep their rules (he is not drawn, his light and the
+  grass bending are off) and over each the leaves stand at least 101 px above the ground against his 56. Its end
+  leaves are tapers; the sixth hiding place ends where the east taper begins.
+- THE PERCH. Its grass line (row 53 of the picture) is laid on each perch's walkable top and the line's width
+  (941 px) on the deck's 160; the rock and roots go down 134 px into the painted floor. It replaces the stem shaped in
+  code entirely; the collisions are the room's. It is drawn with the floor in front of the hedge: at 162 px the hedge
+  hid the 128 px pillar whole.
+- FLAGGED: the hedge's five big fan crowns stand at an even beat and read as a repeat although nothing repeats; the
+  perch's top is wider than its waist (about 20 px over air each side of its 160); the wide picture's top strip has
+  light-blue rectangles along its upper edge, and the fight's frame reaches the bottom of them (small blue notches at
+  the very top of the screen); the taller hedge darkens the wake beat by about 3 levels (k1-lair G: 114 to 118 against its floor of 115).
