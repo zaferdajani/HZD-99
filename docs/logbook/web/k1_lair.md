@@ -1,6 +1,6 @@
 # CLAWBYTE - Kingdom 1, the lion's lair: what is still missing after the START HERE pack (4 blocks)
 
-ChatGPT image generator (or Higgsfield GPT Image 2.6, quality High, 2K), **2 images** each. For each block: attach the references in order (open each link, save the picture, upload it), paste the WHOLE prompt as one paragraph, and check the box shows its last words before you send. Every reference is pinned to the new plates (START HERE pack and the independent layers, archived in `assets/source/k1lair/`). The sizes come from measurements of the game at phone scale (844x390) and at its widest view (16:9: the world view is 960x540 logical, letterboxed), at both camera limits in the room: `scratchpad r3/measure_cover.cjs`, numbers in docs/OWNER_ORDERS.md.
+ChatGPT image generator (or Higgsfield GPT Image 2.6, quality High, 2K), **2 images** each. For each block: attach the references in order (open each link, save the picture, upload it), paste the WHOLE prompt as one paragraph, and check the box shows its last words before you send. Every reference is pinned to the new plates (START HERE pack and the independent layers, archived in `assets/source/k1lair/`). The sizes come from measurements of the game at phone scale (844x390) and at its widest view (16:9: the world view is 960x540 logical, letterboxed), at both camera limits in the room (numbers in docs/OWNER_ORDERS.md, 2026-12-05).
 
 ## world.k1.lair_west
 
