@@ -980,6 +980,28 @@ function faceCommit(e, s) {
 function smoothK(k, dt) { return 1 - Math.exp(-k * dt); }
 // Resolve the same support used by collision, including raised ground and platforms.
 // null means open space: never print a shadow on an imaginary floor over a pit.
+// WHAT A BODY CASTS LIES ON THE GROUND (owner, 2026-12-05, of NULLFANG's leap: "jumping Nilfang is showing
+// shadows, which is fake. There shouldn't be a shadow in the sky"). A shadow drawn at the body's own feet rose
+// with every jump. This lays it on the ground under the body's middle (the curve, a tile, a deck) and lets it
+// shrink and pale as the body rises; nothing under it in reach, no shadow. tests/ground-shadow.cjs
+const GROUND_SHADOW = { seat: 10, reach: 260, shrink: 0.45, pale: 0.75 };
+function groundShadowY(cx, feet) {
+  let best = Infinity;
+  const take = y => { if (Number.isFinite(y) && y >= feet - GROUND_SHADOW.seat && y - feet <= GROUND_SHADOW.reach) best = Math.min(best, y); };
+  if (typeof groundColumnAt === 'function') { const gc = groundColumnAt(cx); if (gc) take(Math.min(gc[0], gc[1])); }
+  const tx = Math.floor(cx / TILE);
+  for (let ty = Math.floor((feet - GROUND_SHADOW.seat) / TILE); ty * TILE <= feet + GROUND_SHADOW.reach; ty++)
+    if (solidAt(tx, ty) || tileAt(tx, ty) === '=') { take(ty * TILE); if (best < Infinity) break; }
+  for (const p of G.plats || []) if (cx >= p.x && cx <= p.x + p.w) take(p.y);
+  return best < Infinity ? best : null;
+}
+function groundShadow(c, cx, feet, w, alpha) {
+  const gy = groundShadowY(cx, feet);
+  if (gy === null) return null;
+  const air = clamp((gy - feet) / 220, 0, 1);
+  contactShadow(c, cx, gy, w * (1 - air * GROUND_SHADOW.shrink), (alpha || 0.4) * (1 - air * GROUND_SHADOW.pale));
+  return gy;
+}
 function shadowGroundY(body, maxDrop = 240) {
   const cx = body.x + body.w / 2, feet = body.y + body.h;
   let support = Infinity;
@@ -10161,7 +10183,7 @@ class Enemy {
     // standing in it is the wrong body by another name
     if ((this.kind === 'crawler' || this.kind === 'hopper') && !groundBeastReady(this)) return;
     // grounded creatures cast a contact shadow (lighting pass)
-    if (this.kind !== 'flier' && this.kind !== 'bat') contactShadow(c, cx, this.y + this.h, this.w * 0.55, 0.38);
+    if (this.kind !== 'flier' && this.kind !== 'bat') groundShadow(c, cx, this.y + this.h, this.w * 0.55, 0.38);
     // the cave bat is its own machine, hanging or flying; authored plates are
     // queued (ART_QUEUE) — this is the engine-drawn first pass, same standing
     // as the other minion fallbacks
@@ -16061,7 +16083,7 @@ class Boss {
     // bosses get a heavy contact shadow too (grounded ones)
     // (not in the air off the lair's rock: what he casts lies on the ground — js/lair.js)
     if ((this.kind === 'glitch' || this.kind === 'atlas' || this.kind === 'prism') && !(this.lair && this.lair.on && this.lair.air))
-      contactShadow(c, cx, this.y + this.h, this.w * 0.6, 0.45);
+      groundShadow(c, cx, this.y + this.h, this.w * 0.6, 0.45);
     // ---- hero world: real hand-animated boss beasts ----
     if (typeof isHero === 'function' && isHero()) {
       const BSPR = {

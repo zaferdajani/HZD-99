@@ -1317,8 +1317,13 @@ function beastTurnState(b) {
   if (b.dead || b.stagT > 0) return null;
   const to = b.face || 1, fv = b.faceVis == null ? to : b.faceVis;
   if (Math.abs(to - fv) < 0.02) return null;
-  // rakewarn: NULLFANG's turning rake (js/nullfang-duel.js) — the filmed turn is its tell
-  if (!/^(idle|stalk|run|perch|recover|crouch|springwarn|nullhop|rakewarn)$/.test(b.st) && !b.purified
+  // EVERY TURN ON THE GROUND IS THE FILMED TURN (owner, 2026-12-05: "Nilfang turning around needs so much more
+  // frames to show it in realistic switching instead of looking 2D when it flips from left to right"). It used to
+  // play only out of a list of calm states; a wind-up that turned him (the cover, the swipe, the rear, the spit,
+  // the bite, the roar) squeezed the side view to a sliver and opened it again mirrored — the paper flip. Now only
+  // a body in the air, hidden in the cover, waking or striking keeps its own picture (rakewarn: the filmed turn is
+  // its tell, js/nullfang-duel.js). tests/nf-turn.cjs counts the frames he is drawn squeezed: none.
+  if (/^(pounce|spring|dive|lurk|lurkwarn|lurkpounce|lurkland|nullcharge|intro|dorm|daze|bite|swat|swipe|rake)$/.test(b.st) && !b.purified
     && !(b.lair && b.lair.on && b.lair.ph === 'turn')) return null;     // (on the lair's rock: js/lair.js)
   const im = (typeof MEDIA_RAW !== 'undefined') && MEDIA_RAW[BEAST_TURN.key];
   if (!im || !im.naturalWidth) { if (typeof mediaFetch === 'function') mediaFetch(BEAST_TURN.key, true); return null; }
@@ -1563,7 +1568,12 @@ function drawBeast(c, b) {
     // way the turn is going, and the old front composite stays out of it.
     const turn = beastTurnState(b);
     const sgn = turn ? (turn.mirror ? -1 : 1) : (fv < 0 ? 1 : -1);   // authored facing LEFT
-    const ta = turn ? 1 : Math.abs(fv);
+    // ...AND OUTSIDE THE TAKE HE IS NEVER SQUEEZED EITHER (owner, 2026-12-05: "instead of looking 2D when it flips from
+    // left to right"). The side view used to be drawn at |faceVis| of its width: a turn caught by a stagger hung at
+    // two thirds of him for its whole length, and any turn the take did not cover was a sheet of paper folding
+    // over. Every change of facing on the ground is the filmed take now (beastTurnState); off it he is whole.
+    const ta = 1;
+    b._drawTa = turn ? 1 : ta;                       // (the width he is drawn at: tests/nf-turn.cjs)
     // through-the-front turn: inside the window the constructed FRONT view
     // (the artist's pixels, mirror-composited) looks at the camera
     const turnFront = !turn && ta < 0.3 && !b.dead && b.stagT <= 0
@@ -1614,7 +1624,11 @@ function drawBeast(c, b) {
     // Keep authored armour opaque; foeDraw supplies the contact flash.
     // ground shadow lives with every representation
     // (not under him in the air off the lair's rock: what he casts lies on the ground, js/lair.js)
-    if (!(b.lair && b.lair.on && b.lair.air)) {
+    // ...and only while his paws are ON the ground (owner, 2026-12-05: "There shouldn't be a shadow in the sky"):
+    // this flat shade is drawn in his own frame and rose with every leap; in the air his shadow is the one laid
+    // on the ground under him (entities.js groundShadow), smaller the higher he is
+    const gyB = typeof groundShadowY === 'function' ? groundShadowY(cx, footY) : footY;
+    if (!(b.lair && b.lair.on && b.lair.air) && gyB !== null && Math.abs(gyB - footY) <= 8) {
       c.save(); c.globalAlpha *= 0.34; c.fillStyle = '#04070b';
       c.beginPath(); c.ellipse(0, 4, 205, 17, 0, 0, 7); c.fill(); c.restore();
     }
