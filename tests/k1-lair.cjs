@@ -544,7 +544,11 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
           };
           T += 1000 / 60; mainLoop(T); __clear();
           CanvasRenderingContext2D.prototype.drawImage = D0;
+          // (the added sky strip — the owner's 35 rows over the 01 painting, with streaks and blue blocks from its extension —
+          // is never in view: the frame's top at or under the 01 painting's own top, its foot on the painting)
+          const Bt = sy + 270 + 270 / k, top01 = lairW(0, 0)[1];
           const row = { state, end, west: +Math.max(0, R.x - L).toFixed(1), east: +Math.max(0, Rr - (R.x + R.w)).toFixed(1), top: +Math.max(0, R.y - Tp).toFixed(1),
+            intoStrip: +Math.max(0, top01 - Tp).toFixed(1), below: +Math.max(0, Bt - (R.y + R.h)).toFixed(1),
             draws: draws.length, mirrored: draws.filter(d => !d[2] || d[0] !== 0 || d[1] !== 0).length };
           if (end === 'west') {
             // the sun: warm pale blobs in the sky (the painting's own sun, its colour as the game grades it)
@@ -575,6 +579,8 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   const Jall = J.phone.concat(J['16:9']);
   check('J1 the wide painting covers the view at both camera limits, in the fight\'s frame and after it, at 844x390 and 16:9: nothing uncovered west, east or above',
     Jall.length === 8 && Jall.every(r => r.west === 0 && r.east === 0 && r.top === 0), JSON.stringify(J));
+  check('J4 the added sky strip (streaks and blue blocks along its top) is never in view: the frame\'s top at or under the 01 painting\'s top, its foot on the painting',
+    Jall.every(r => r.intoStrip === 0 && r.below === 0), JSON.stringify(Jall.map(r => r.state + '/' + r.end + ' strip ' + r.intoStrip + ' below ' + r.below)));
   check('J2 ...drawn at its own place, never mirrored and never a second copy (each pass draws it once, with a positive transform)',
     Jall.every(r => r.draws >= 1 && r.draws <= 2 && r.mirrored === 0), JSON.stringify(Jall.map(r => r.draws + '/' + r.mirrored)));
   check('J3 at the west limit there is ONE sun on screen and the ONE cart wheel in view', Jall.filter(r => r.end === 'west').every(r => r.suns === 1 && r.wheelIn),

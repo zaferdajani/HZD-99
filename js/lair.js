@@ -96,6 +96,12 @@ function lairPlateRect() {
   const o = LAIR_ART.plate.off || [0, 0], [x0, y0] = lairW(-o[0], -o[1]), s = K1LAIR.scale;
   return { x: x0, y: y0, w: LAIR_ART.plate.w * s, h: LAIR_ART.plate.h * s };
 }
+// THE FIGHT'S FRAME STARTS UNDER THE ADDED SKY (owner, 2026-12-05: blue notches at the very top of the screen). The
+// wide plate's top strip (the owner's 35 added rows, 57 plate px here) carries vertical streaks and blue blocks from
+// its extension; the fight's frame reached 23 px into it. Held 22 px lower in the lair, its top edge sits on the
+// 01 painting's own top and its foot still on the painting (tests/k1-lair.cjs J: both, at both aspects).
+const LAIR_FRAME_DROP = 22;
+function fightFrameDrop() { return lairOn() && lairReady('lairPlate') ? LAIR_FRAME_DROP : 0; }
 // the rock he sleeps on: his paws' line, in the world
 function lairRest() { return lairW(K1LAIR.rest[0], K1LAIR.rest[1]); }
 
@@ -551,6 +557,18 @@ const LAIR_LIGHT = Object.freeze({ wash: [255, 214, 172], k: 0.1, from: 0.18 });
 // corners, on top of the cinematic vignette before it: two dark frames round one picture. Over the
 // lair the scanlines stay and the second vignette goes; measured in tests/k1-lair.cjs (G).
 let LAIR_SCAN = null;
+// ...and no flat night veil over his painting (owner, 2026-12-05: the meadow read greyer than his picture). The
+// world's veil (game.js WORLD_VEIL, 6% of near-black over the whole view) is atmosphere for rooms built of tiles;
+// the lair is lit by its own painted sunset, and the veil only took light out of it.
+(function lairVeilHook() {
+  if (typeof drawWorldFrame !== 'function') return;     // (WORLD_VEIL is game.js's, declared after this file: read only at draw time)
+  const W0 = drawWorldFrame;
+  drawWorldFrame = function () {
+    if (!(lairOn() && lairReady('lairPlate'))) return W0.apply(this, arguments);
+    const v = WORLD_VEIL; WORLD_VEIL = 0;
+    try { return W0.apply(this, arguments); } finally { WORLD_VEIL = v; }
+  };
+})();
 (function lairScanHook() {
   if (typeof scanOverlay !== 'function') return;
   const S0 = scanOverlay;

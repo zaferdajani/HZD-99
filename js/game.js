@@ -8639,13 +8639,23 @@ function* tileBakeSteps(P) {
     // room. Both symptoms, one line.
     const ik = (typeof indoorKey === 'function') && indoorKey();
     const L = ik ? (INDOOR_PAL[ik] || INDOOR_PAL.floorDen) : ZONE_LIGHT[G.roomDef.zone];
+    // ...and ONLY the face (owner, 2026-12-05, of the lair beside his painting: grey haze; the ledger: "never
+    // washed grey"). 'screen' over a transparent pixel paints the wash itself, so the fill laid a 14% veil of
+    // pale teal over every empty pixel of the layer — the whole sky of every outdoor room, over its painting.
+    // The layer's own coverage is kept and given back after the wash (destination-in): the face is lifted,
+    // the air stays clear. tests/k1-lair.cjs G2 reads the layer's empty air.
     if (L) {
+      const keep = document.createElement('canvas'); keep.width = tileCv.width; keep.height = tileCv.height;
+      keep.getContext('2d').drawImage(tileCv, 0, 0);
       tctx.save();
       tctx.globalCompositeOperation = 'screen';
       tctx.globalAlpha = ik ? (L.k || 0.10) : 0.14;
       tctx.fillStyle = 'rgb(' + L.wash[0] + ',' + L.wash[1] + ',' + L.wash[2] + ')';
       tctx.fillRect(0, 0, tileCv.width, tileCv.height);
+      tctx.globalCompositeOperation = 'destination-in'; tctx.globalAlpha = 1;
+      tctx.drawImage(keep, 0, 0);
       tctx.restore();
+      keep.width = keep.height = 0;
     }
   }
   yield;
