@@ -584,6 +584,7 @@ measured within 2%.
 is the photograph.
 
 - `beast/studio-2026-11-13/` — NULLFANG's turn and standing idle: two Seedance 2.5 masters (`turn.mp4`, `idle.mp4`), their start frame (`start_left.png`, frame 0.02 s of `studio-2026-10-04/pounce.mp4`), prompts and job ids in `jobs.json`. Cut to `characters/beast/studio-{turn,idle}.webp` by `tools/lion-studio.py`. Since 2026-11-14 the shipped turn is cut from `turn2.mp4` — the mechanical lion performing the turn of `turn2-reference-lion.mp4`, a generated realistic lion used as a motion reference only; `turn.mp4` is the rejected turntable take. `beast/studio-2026-10-04/grade.json` is the one tone curve every lion strip is matched to. All nine strips were re-keyed 2026-11-14 from these same masters (same sample times) so the body keeps its own dark interior — the first key cut a window through the chest wherever a shadowed socket touched a dark seam.
+- `beast/turn-gpt-2026-12-05/` — NULLFANG's painted turns, the owner's GPT sheets as received: `front_sheet.png` (round toward the camera, his face full on half way) and `back_sheet.png` (round through his haunches), 4x4 poses on #00FF00 each. Prompts: `docs/logbook/web/nullfang_turn.md`. Cut to `characters/beast/studio-turn-{front,back}.webp` by `tools/nf-turn-cut.py` (`--check` measures them).
 - `brand/` — the app icon master (`appicon.png`, 1024 square, opaque), the alternate take, and `jobs.json`. `tools/appicon.cjs` derives every store and launcher size from it.
 
 ## `ratchet/metal/` — the same Ratchet, repainted as metal (2026-11-15)

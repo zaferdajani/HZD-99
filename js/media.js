@@ -28,6 +28,8 @@ const MEDIA_SRC = {
     // the turn (a planted pivot through the front, LEFT to RIGHT) and the
     // standing idle — filmed 2026-11-13 from the same standing frame
     beastStudioTurn: 'assets/characters/beast/studio-turn.webp',
+    beastStudioTurnFront: 'assets/characters/beast/studio-turn-front.webp',
+    beastStudioTurnBack: 'assets/characters/beast/studio-turn-back.webp',
     beastStudioIdle: 'assets/characters/beast/studio-idle.webp',
     beastFall: 'assets/characters/beast/fall.webp',
     demon: 'assets/characters/demon-idle.png',

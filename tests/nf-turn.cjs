@@ -8,7 +8,9 @@
 //   B. every frame he is drawn (read off the draw itself) is at his full width: the filmed take through a turn, the
 //      whole side view off it — never the side view squeezed to a sliver and opened again mirrored (the paper flip: the
 //      wind-ups used to do it — the cover, the swipe, the rear, the roar — and a stagger caught mid-turn hung there);
-//   C. a turn plays the whole take, cell by cell (no turn skips more than two cells between frames).
+//   C. a turn plays the whole take, cell by cell (no turn skips more than two cells between frames);
+//   D. it comes round through his FACE when he turns to face her and through his BACK when he turns away (the owner's
+//      painted turns, tools/nf-turn-cut.py), both seen in a fight, never the wrong one.
 const { chromium } = require('playwright');
 const fails = [];
 const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name + (info ? '  ' + info : '')); if (!ok) fails.push(name); };
@@ -30,7 +32,7 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     loadRoom('A4'); G.state = 'PLAY';
     const x0 = 4 * TILE, f = groundColumnAt(x0); player.x = x0; player.y = Math.min.apply(null, f) - player.h; player.on = true;
     const botFn = new Function('bo', 'P', 'ctx', 'return (' + bot + ')(bo, P, ctx);'), bctx = { dt: 1 / 60, frame: 0 }, hist = [];
-    let T = performance.now(), turns = 0, inTurn = false, lastCell = -1, maxSkip = 0;
+    let T = performance.now(), turns = 0, inTurn = false, lastCell = -1, maxSkip = 0, front = 0, back = 0, filmed = 0, wrongWay = 0;
     const squeezed = {};
     for (let fr = 0; fr < 60 * 180; fr++) {
       for (const k in keys) keys[k] = 0; for (const k in keysP) keysP[k] = 0;
@@ -48,20 +50,30 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
       // (how far round he is drawn: a turn to the left plays the cells mirrored, so its cell c stands where the
       // turn to the right's cell 23 - c does — a reversal mid-turn changes the cell index, not the picture)
       if (turn) {
-        const v = turn.mirror ? (BEAST_TURN.cells - 1 - turn.cell) : turn.cell;
-        if (!inTurn) { inTurn = true; turns++; lastCell = v; }
+        const v = (turn.mirror ? (turn.cells - 1 - turn.cell) : turn.cell) * 24 / turn.cells;   // (in the 24-cell take's steps)
+        if (!inTurn) {
+          inTurn = true; turns++; lastCell = v;
+          // which way round, against where she is as he starts it
+          const toward = (Math.sign(player.x + player.w / 2 - bo.cx()) || 1) === (bo.face || 1);
+          const k = turn.S && turn.S.key;
+          if (k === 'beastStudioTurnFront') { front++; if (!toward) wrongWay++; }
+          else if (k === 'beastStudioTurnBack') { back++; if (toward) wrongWay++; }
+          else filmed++;
+        }
         else { maxSkip = Math.max(maxSkip, Math.abs(v - lastCell)); lastCell = v; }
       } else inTurn = false;
       // drawn on the ground, between its two sides, and not the filmed turn: the side view squeezed (the paper flip)
       G.toasts = []; draw(T);
       if (!/^(lurk|lurkwarn|lurkpounce)$/.test(bo.st) && !bo.dead && (bo._drawTa == null || bo._drawTa < 0.98)) squeezed[bo.st + (bo.stagT > 0 ? ' (staggered)' : '')] = (squeezed[bo.st + (bo.stagT > 0 ? ' (staggered)' : '')] || 0) + 1;
     }
-    return { turns, squeezed, maxSkip };
+    return { turns, squeezed, maxSkip, front, back, filmed, wrongWay };
   }, BOT);
   check('A he turns many times in three minutes of the fight', r.turns >= 10, 'turns ' + r.turns);
   check('B every frame between his two sides is a cell of the filmed turn: never the side view squeezed and mirrored (the paper flip)',
     Object.keys(r.squeezed).length === 0, JSON.stringify(r.squeezed));
   check('C a turn plays its take cell by cell (at most two cells between frames)', r.maxSkip <= 2, 'largest step ' + r.maxSkip);
+  check('D he turns through his FACE when he comes round to face her and through his BACK when he turns away — the painted turns, both seen, never the wrong way round',
+    r.front >= 3 && r.back >= 3 && r.wrongWay === 0 && r.filmed === 0, JSON.stringify({ front: r.front, back: r.back, wrongWay: r.wrongWay, filmedFallback: r.filmed }));
   check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
   await b.close();
   if (fails.length) { console.log('\nFAILED: ' + fails.join(', ')); process.exit(1); }

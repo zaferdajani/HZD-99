@@ -9,6 +9,8 @@ seen. Two sheets of 16 poses each replace it: one turning TOWARD the camera (his
 middle), one turning AWAY (his haunches and tail in the middle). The game plays the front turn when he turns to face
 her and the back turn when he turns away, blending each pose into the next so the 16 drawings read as one motion.
 
+**Delivered 2026-12-05** (both sheets): archived in `assets/source/beast/turn-gpt-2026-12-05/`, cut by `tools/nf-turn-cut.py` to `characters/beast/studio-turn-{front,back}.webp`, played by `js/beast.js` (BEAST_TURN_FRONT / BACK), measured by `tests/nf-turn.cjs`.
+
 References, attached in this order to each prompt:
 1. `1_identity_nullfang_left.png` — NULLFANG as he is in the game now (source: `assets/source/beast/studio-2026-11-13/start_left.png`).
 2. `2_motion_real_lion_turning.jpg` — a real lion turning round, the motion only (a generated reference, `turn2-reference-lion.mp4`).
