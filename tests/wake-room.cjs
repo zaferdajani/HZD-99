@@ -57,7 +57,7 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   });
   await p.goto(process.env.GAME_URL || 'http://127.0.0.1:8220/index.html');
   await p.waitForFunction(() => typeof startGame === 'function' && typeof wrStart === 'function', null, { timeout: 30000, polling: 250 });
-  const ART = ['wrSeat', 'wrUnplug', 'wrSteps', 'wrHatchHer', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrDoorOut', 'wrBulb', 'wrFxBurst', 'wrFxGauge', 'glyph_key_e', 'glyph_ps_1', 'glyph_xb_1', 'glyph_touch_tap'];
+  const ART = ['wrSeat', 'wrUnplug', 'wrDown', 'wrSteps', 'wrHatchHer', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrDoorOut', 'wrBulb', 'wrFxBurst', 'wrFxGauge', 'glyph_key_e', 'glyph_ps_1', 'glyph_xb_1', 'glyph_touch_tap'];
   await p.evaluate((A) => { startGame(newSave(1)); for (const k of A) mediaFetch(k, 1); }, ART);
   await p.waitForFunction((A) => A.every(k => MEDIA_IMG[k] && MEDIA_IMG[k].naturalWidth), ART, { timeout: 30000, polling: 250 });
 
@@ -130,8 +130,13 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     pull.hand && pull.poppedSeated && pull.poppedSeated.ph === 'pull' && Math.abs(pull.poppedSeated.dx) < 4, pull);
   check('D  ...HEARD: a recorded cable pulled out, the cables rattling free, her mew', ['wk_unplug', 'wk_cables', 'wk_mew'].every(k => pull.said.includes(k)), pull.said);
   check('D  ...the Cradle lets its cables hang', pull.cradle === 'released', pull.cradle);
-  check('D  then she gets down by herself, no second question (her own cells), onto the ground',
-    pull.downSeen.some(s => /^wake:unplug:[4-7]$/.test(s)) && pull.on && Math.abs(pull.feet - pull.floor) <= 6, pull);
+  // HER OWN CLIMB-DOWN (the owner's GPT sheet, 2026-12-06, wake_down: "standing up very slowly in very minimal frame
+  // rates instead of smooth standing from the chair going down"): she sits up, crawls forward over the leg rest and
+  // down, and stands — its cells in order, at least twelve of them, none skipped back
+  const downCells = pull.downSeen.map(s => (s.match(/^wake:down:(\d+)$/) || [])[1]).filter(Boolean).map(Number);
+  check('D  then she gets down by herself, no second question (her own climb-down), onto the ground',
+    downCells.length >= 12 && downCells.every((v, i, a) => !i || v > a[i - 1]) && downCells[downCells.length - 1] === 15
+    && pull.on && Math.abs(pull.feet - pull.floor) <= 6, { downCells, on: pull.on, feet: pull.feet, floor: pull.floor });
   check('D  ...the scene over and remembered, her standing in her own cell, and the next word is MOVE',
     pull.done && pull.woke && pull.unplugged && pull.drawn === 'wake:stand' && pull.step === 'move', pull);
 

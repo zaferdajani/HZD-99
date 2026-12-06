@@ -655,13 +655,44 @@ const TINKER_HOLD = {
 // stands across the cell and how tall it is, so his feet sit where he stands and he is his plates' size.
 // (the shield's sheet is not here: its eight frames came back 94-99% the same picture, a loop that would stand
 // still; it is drawn again — docs/logbook/web/npc_work.md)
+// ts / tdx: the turn strip's height as a share of the job's, and where its cell centre sits from the job cell's, in
+// job heights — the best silhouette overlap of his turn's working frame on his job's frames, scale and place both
+// searched (the turn sheet draws him a little bulkier than the boot and axe sheets: at their height he grew as he
+// turned). tools/ratchet-station-cut.py cuts the station; tools/sheet16-cut.py the turn.
 const TINKER_JOBS = {
-  boot: { cells: 8, bodyX: 0.517, bodyFrac: 0.857, strikes: {2: [0.7, 0.55], 4: [0.7, 0.55]}, sound: 'tink_strike' },
-  axe: { cells: 8, bodyX: 0.519, bodyFrac: 0.852, strikes: {2: [0.62, 0.65], 5: [0.62, 0.65]}, sound: 'tink_strike' },
-  gauntlet: { cells: 8, bodyX: 0.498, bodyFrac: 0.965, strikes: {1: [0.6, 0.52], 2: [0.6, 0.52], 6: [0.6, 0.52]}, sound: 'tink_screw' },
-  blade: { cells: 8, bodyX: 0.516, bodyFrac: 0.967, strikes: {1: [0.61, 0.56], 2: [0.61, 0.56], 4: [0.61, 0.56]}, sound: 'tink_grind' },
-  helmet: { cells: 8, bodyX: 0.534, bodyFrac: 0.94, strikes: {1: [0.77, 0.48], 3: [0.77, 0.48], 5: [0.77, 0.48]}, sound: 'tink_tap' },
+  boot: { cells: 8, bodyX: 0.517, bodyFrac: 0.857, ts: 0.92, tdx: -0.09, strikes: {2: [0.7, 0.55], 4: [0.7, 0.55]}, sound: 'tink_strike' },
+  axe: { cells: 8, bodyX: 0.519, bodyFrac: 0.852, ts: 0.92, tdx: -0.12, strikes: {2: [0.62, 0.65], 5: [0.62, 0.65]}, sound: 'tink_strike' },
+  gauntlet: { cells: 8, bodyX: 0.498, bodyFrac: 0.965, ts: 0.98, tdx: -0.14, strikes: {1: [0.6, 0.52], 2: [0.6, 0.52], 6: [0.6, 0.52]}, sound: 'tink_screw' },
+  blade: { cells: 8, bodyX: 0.516, bodyFrac: 0.967, ts: 1.0, tdx: -0.17, strikes: {1: [0.61, 0.56], 2: [0.61, 0.56], 4: [0.61, 0.56]}, sound: 'tink_grind' },
+  helmet: { cells: 8, bodyX: 0.534, bodyFrac: 0.94, ts: 1.02, tdx: -0.04, strikes: {1: [0.77, 0.48], 3: [0.77, 0.48], 5: [0.77, 0.48]}, sound: 'tink_tap' },
 };
+// HE TURNS FROM HIS BENCH TO TALK (the owner's GPT sheet, 2026-12-06: turn_talk, 16 cells of his approved body):
+// 0-2 at work facing his bench, 3-7 the hammer lowered as he turns, 8 to the front, 9 facing her, 10-14 talking (an
+// open palm, pointing, a hand on his belly), 15 facing her. His station stays where it stands, drawn on its own
+// (work/<job>_station.webp), so the bench never goes when he turns from it.
+const TINKER_TURN = { cells: 16, from: 3, face: 9, talk: [9, 14], fps: 10, talkFps: 4.5 };
+// the turn and the talk; false when he is back at his work (the job's own loop draws him)
+function tinkerTurnDraw(c, r, J, ccx, base, h, want, talking, dt) {
+  const T = TINKER_TURN;
+  if (!(r.tf >= 0)) { if (!want) return false; r.tf = T.from; r.tt = 0; }
+  if (want) {
+    if (r.tf < T.face && !(r.tt > 0)) r.tf = Math.min(T.face, r.tf + dt * T.fps);
+    else if (talking) {                                    // his hands as he talks, there and back
+      r.tt = (r.tt || 0) + dt * T.talkFps;
+      const span = T.talk[1] - T.talk[0], p = r.tt % (2 * span);
+      r.tf = T.talk[0] + (p < span ? p : 2 * span - p);
+    } else { r.tt = 0; r.tf = Math.max(T.face, r.tf - dt * T.fps); }   // done talking: facing her, listening
+  } else {
+    r.tt = 0;
+    r.tf -= dt * T.fps;                                    // back round to his bench
+    if (r.tf < T.from) { r.tf = -1; return false; }
+  }
+  const ok = drawStripCell(c, 'ratchetStation_' + r.job2, 0, 1, ccx, base, h, false);
+  const f = Math.max(0, Math.min(T.cells - 1, Math.floor(r.tf)));
+  const drew = drawStripCell(c, 'ratchetTurnTalk', f, T.cells, ccx + J.tdx * h, base, h * J.ts, false);
+  if (drew) G.tinkerFrame = 'turn:' + r.job2 + ':' + f + (ok ? ':station' : '');
+  return drew;
+}
 let TINKER_LAST_JOB = null;
 function tinkerPickJob() {
   const ks = Object.keys(TINKER_JOBS).filter(k => k !== TINKER_LAST_JOB && (typeof G === 'undefined' || !G.save || G.save.tinkerJob !== k));
@@ -1088,7 +1119,17 @@ function drawTinker(c, s, talking) {
   // frame where he holds the piece up to look at it — never a cut to the other robot, never the station gone.
   if (inDen && r.job2) {
     const J = TINKER_JOBS[r.job2], key = 'ratchetJob_' + r.job2, im = MEDIA_RAW[key];
-    if (J && im && im.naturalWidth) {
+    // she is at his elbow on the side he turns to: he lowers his tool and turns from his bench to her
+    const T = MEDIA_RAW.ratchetTurnTalk, Sm = MEDIA_RAW['ratchetStation_' + r.job2];
+    const turnOk = !!(J && im && im.naturalWidth && T && T.naturalWidth && Sm && Sm.naturalWidth);
+    if (J && !turnOk) { mediaFetch('ratchetTurnTalk'); mediaFetch('ratchetStation_' + r.job2); }
+    if (turnOk) {
+      const h = (s.h * 2.6) / J.bodyFrac, cw = h * (im.naturalWidth / J.cells) / im.naturalHeight;
+      const onLeft = player && (player.x + player.w / 2) < cx;
+      drew = tinkerTurnDraw(c, r, J, cx + (0.5 - J.bodyX) * cw, base + 2, h, !working && onLeft, talking, dt);
+      if (drew) G.tinkerJobH = h;
+    }
+    if (!drew && J && im && im.naturalWidth) {
       // NOT A METRONOME: strokes come in bursts at a tempo re-rolled each burst, he dwells on the frame where he
       // holds the piece up to look at it (cell 6), and after a few rounds he puts it down and takes up another job
       const still = !working;                        // she is at his elbow: he holds the piece and listens
@@ -1505,7 +1546,7 @@ function loadRoom(id) {
   // she walks in (drawTinker: nothing stands in for him in the den)
   if (id === 'A0' && typeof isHero === 'function' && !isHero() && typeof tinkerPickJob === 'function') {
     if (!G.denJob) G.denJob = tinkerPickJob();
-    try { mediaFetch('ratchetJob_' + G.denJob); } catch (e) {}
+    try { mediaFetch('ratchetJob_' + G.denJob); mediaFetch('ratchetStation_' + G.denJob); mediaFetch('ratchetTurnTalk'); } catch (e) {}
   }
   // ...and what she has left far behind is let go of, over the device's ceiling (js/media.js artTrim)
   if (typeof artTrim === 'function') { try { artTrim(); } catch (e) {} }

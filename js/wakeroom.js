@@ -60,7 +60,9 @@ const WR = {
   // getting down: 0.75 s (it was 1.3: her four climb-down cells carried slowly across the floor read as standing up
   // in slow motion — owner, 2026-12-06: "standing up very slowly in very minimal frame rates"; the 16-frame climb-down
   // is briefed, docs/logbook/web/wake_room3.md 002); the pull (seated: the paw up behind her head, the plug out at `pop`)
-  rise: 0.75, pull: 1.25,
+  // ...and now (owner's GPT sheet, 2026-12-06: wake_down, 16 cells) her own climb-down: up out of the seat, a crawl
+  // forward over the leg rest, down onto the floor, up on her feet — cells 2-15 over `down` seconds
+  rise: 0.75, down: 1.15, pull: 1.25,
   pop: 0.8,
   zoomIn: 1.12,           // the push in on her eyes, over the exploration camera
   room: 1.3,              // THE ROOM ITSELF IS CLOSE (owner: "single room, zoomed in, just like Ratchet's own room"):
@@ -74,7 +76,15 @@ const WR = {
   emerge: 2.6, crawl: [1.0, 2.1],
   wait: 40,               // the longest the scene holds its black for its pictures before it goes on without them
 };
-const WR_KEYS = { seat: 'wrSeat', unplug: 'wrUnplug', steps: 'wrSteps', hatch: 'wrHatchHer' };
+const WR_KEYS = { seat: 'wrSeat', unplug: 'wrUnplug', down: 'wrDown', steps: 'wrSteps', hatch: 'wrHatchHer' };
+// HER CLIMB-DOWN (wake_down, 16 cells): which cell at k (0..1 of the getting-down), and how far from the seat to the
+// floor she is in it — on the seat while she sits up (2-5), carried over the leg rest as she crawls (6-11), on the
+// floor once her paws are (12-15)
+const WR_DOWN0 = 2;
+function wrDownCell(k) { return Math.min(15, WR_DOWN0 + Math.floor(k * (16 - WR_DOWN0))); }
+function wrDownOff(i) { if (i <= 5) return 0; if (i >= 12) return 1; const u = (i - 5) / 7; return u * u * (3 - 2 * u); }
+function wrDownHave() { const im = typeof MEDIA_IMG !== 'undefined' && MEDIA_IMG.wrDown; return !!(im && im.naturalWidth); }
+function wrRise() { return wrDownHave() ? WR.down : WR.rise; }
 function wrOn() { return !(typeof isHero === 'function' && isHero()) && !(typeof window !== 'undefined' && window.EDITOR); }
 function wrHere() { return wrOn() && typeof G !== 'undefined' && G.roomId === WR_ROOM; }
 function wrImg(k) {
@@ -109,7 +119,7 @@ function wrBulbCell(t) {
   return 7;
 }
 // the pictures the scene cannot be shown without (a quarter-size copy counts: it is the real picture, a beat soft)
-const WR_NEED = ['wrSeat', 'wrUnplug', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrFar', 'wrMid', 'wrBulb',
+const WR_NEED = ['wrSeat', 'wrUnplug', 'wrDown', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrFar', 'wrMid', 'wrBulb',
   'wrFxBurst', 'wrFxSurge', 'wrFxGauge', 'world_wake/ground_body', 'world_wake/wall_body', 'world_wake/fringe'];
 function wrArtReady() {
   if (typeof MEDIA_RAW === 'undefined') return true;
@@ -140,7 +150,7 @@ function wrDark() {
 function wrStart() {
   G.wake = { wr: 1, ph: 'black', t: 0, pt: 0, zoom: 1 };
   wrPlace();
-  for (const k of ['wrSeat', 'wrUnplug', 'wrSteps', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrBulb',
+  for (const k of ['wrSeat', 'wrUnplug', 'wrDown', 'wrSteps', 'wrCradleDark', 'wrCradleFull', 'wrCradleReleased', 'wrBulb',
     'wrFxBurst', 'wrFxGauge', 'wrFxSurge', 'wrFar', 'wrMid'])
     if (typeof mediaFetch === 'function') mediaFetch(k, 1);
   // ...and everything the scene waits for (its ground among it), now, not at its first frame
@@ -203,14 +213,14 @@ function wrUpdate(dt) {
     if (W.pt >= WR.pull) { W.ph = 'down'; W.pt = 0; }
   } else if (W.ph === 'down') {
     // she gets down by herself: off the seat, onto the floor in front of the leg rest
-    const k = Math.min(1, W.pt / WR.rise), s = wrCr(WR.cr.seat);
-    player.x = s.x + (WR.stand - s.x) * k - player.w / 2; player.vx = 0;
+    const k = Math.min(1, W.pt / wrRise()), s = wrCr(WR.cr.seat), o = wrDownHave() ? wrDownOff(wrDownCell(k)) : k;
+    player.x = s.x + (WR.stand - s.x) * o - player.w / 2; player.vx = 0;
     if (k >= 0.7 && !W.landed) { W.landed = 1; wrSay('hzd_land', 0.3); }
     if (k >= 1) { wrEnd(true); return true; }
   }
 
   // the push in on her eyes, eased out again as she gets down
-  const zin = W.t < A.eyes ? 0 : W.ph === 'down' ? Math.max(0, 1 - W.pt / WR.rise) : 1;
+  const zin = W.t < A.eyes ? 0 : W.ph === 'down' ? Math.max(0, 1 - W.pt / wrRise()) : 1;
   W.zoom += ((1 + (WR.zoomIn - 1) * zin) - W.zoom) * Math.min(1, dt * 2.5);
   // the phone's own button for it, rung, while it is asked
   if (typeof TOUCH !== 'undefined' && TOUCH) { TOUCH.hi = wrAsk() && TOUCH.enabled ? 'VINT' : null; TOUCH.hiDir = null; }
@@ -298,7 +308,12 @@ function wrSceneCell() {
   // seated: up out of the recline, the paw up behind her head, the pull (hero.sheet.unplug cells 1-4)
   if (W.ph === 'pull') return { k: 'unplug', i: W.pt < 0.2 ? 0 : W.pt < 0.45 ? 1 : W.pt < WR.pop ? 2 : 3, seat: 1 };
   // getting down: its cells 5-8, carried from the seat to the floor
-  if (W.ph === 'down') { const k = Math.min(1, W.pt / WR.rise); return { k: 'unplug', i: 4 + Math.min(3, Math.floor(k * 4)), seat: 0, off: k }; }
+  // (her own climb-down when its strip is here; the unplug strip's four cells otherwise)
+  if (W.ph === 'down') {
+    const k = Math.min(1, W.pt / wrRise());
+    if (wrDownHave()) { const i = wrDownCell(k); return { k: 'down', i, n: 16, seat: 0, off: wrDownOff(i) }; }
+    return { k: 'unplug', i: 4 + Math.min(3, Math.floor(k * 4)), seat: 0, off: k };
+  }
   return null;
 }
 // where her cell's floor line is drawn, in the scene
@@ -336,7 +351,7 @@ function wrDrawHer(c2) {
   if (sc) {
     if (W.t < WR.at.eyes && wrDark() >= 1) { G.heroDrawn = 'wake:dark'; return true; }   // (the dark: drawn over it, wrDrawHud)
     const at = wrSceneAt(sc);
-    const ok = typeof drawStripCell === 'function' && drawStripCell(c2, WR_KEYS[sc.k], sc.i, 8, at.x, at.base, h, false);
+    const ok = typeof drawStripCell === 'function' && drawStripCell(c2, WR_KEYS[sc.k], sc.i, sc.n || 8, at.x, at.base, h, false);
     if (ok) G.heroDrawn = 'wake:' + sc.k + ':' + sc.i;
     return true;      // (never her standing body in the chair while a strip is in flight)
   }

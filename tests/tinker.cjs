@@ -57,7 +57,8 @@ const IOU_MAX = 0.86;
     // work beats draw instead of a plate — so waiting only for the plate set
     // measured the still fallback and reported a loop that never moved.
     mediaFetch('ratchetLoop');
-    const JOBK = Object.keys(TINKER_JOBS).map(k => 'ratchetJob_' + k);
+    const JOBK = Object.keys(TINKER_JOBS).map(k => 'ratchetJob_' + k)
+      .concat(Object.keys(TINKER_JOBS).map(k => 'ratchetStation_' + k), ['ratchetTurnTalk']);
     JOBK.forEach(k => mediaFetch(k));
     const t0 = Date.now();
     while (Date.now() - t0 < 30000) {
@@ -258,14 +259,22 @@ const IOU_MAX = 0.86;
     }
     // ...SHE WALKS UP AND TALKS (owner, 2026-12-06: "The station appears and disappears ... some poses are not
     // logical"): he is still his job's art, at the same job, never the other robot
+    // ...AND HE TURNS TO HER (the owner's GPT sheet, 2026-12-06: turn_talk): she comes up on the side he turns to;
+    // he lowers his tool and turns from his bench (turn cells 3 -> 9, in order), talks with his hands (10-14) while
+    // the talk is open, and turns back to the same job when she walks off — his station drawn on every turn frame
     const nearSeq = [];
-    player.x = js.x;
+    player.x = js.x + js.w / 2 - 60 - player.w / 2;
     for (let f = 0; f < 300; f++) {
       clock += 1 / 60; q.clearRect(0, 0, W, H); G.tinkerFrame = '';
       drawTinker(q, js, f >= 150);
       nearSeq.push(G.tinkerFrame || '-');
     }
     player.x = s.x + 4000;
+    for (let f = 0; f < 120; f++) {
+      clock += 1 / 60; q.clearRect(0, 0, W, H); G.tinkerFrame = '';
+      drawTinker(q, js, false);
+      nearSeq.push(G.tinkerFrame || '-');
+    }
     performance.now = realNow;
     const strikes = (G.tinkerStrike || 0) - strike0, jobFrames = seq.filter(x => /^job:/.test(x)).length;
     // A NEW JOB EACH VISIT: six rigs made one after another (six visits) never repeat the job just before
@@ -274,7 +283,16 @@ const IOU_MAX = 0.86;
     player.x = jkeep;
     parts.length = 0;
     const distinct = new Set(seq).size;
-    const jobsSeen = [...new Set(seq.concat(nearSeq).map(x => (x.match(/^job:([a-z]+):/) || [])[1] || x))];
+    const jobsSeen = [...new Set(seq.concat(nearSeq).map(x => (x.match(/^(?:job|turn):([a-z]+):/) || [])[1] || x))];
+    // the turn: its cells in the order they were shown, runs collapsed
+    const tcell = x => { const m = x.match(/^turn:[a-z]+:(\d+)/); return m ? +m[1] : -1; };
+    const runs = nearSeq.map(tcell).filter((v, i, a) => !i || v !== a[i - 1]);
+    const firstTurn = runs.indexOf(3), faced = runs.indexOf(9);
+    const turnIn = firstTurn >= 0 && faced > firstTurn && runs.slice(firstTurn, faced + 1).every((v, i, a) => !i || v === a[i - 1] + 1);
+    const talkCells = new Set(nearSeq.slice(150, 300).map(tcell).filter(v => v >= 10 && v <= 14)).size;
+    const turnStation = nearSeq.filter(x => /^turn:/.test(x)).every(x => /:station$/.test(x));
+    const backToWork = /^job:/.test(nearSeq[nearSeq.length - 1]);
+    const turnBack = runs.lastIndexOf(9) >= 0 && runs.slice(runs.lastIndexOf(9), runs.lastIndexOf(3) + 1).every((v, i, a) => !i || v === a[i - 1] - 1);
     const denJobCells = TINKER_JOBS[js._tk.job2] ? TINKER_JOBS[js._tk.job2].cells : 0;
     // normalised autocorrelation, lags from a fifth of a second to five
     // seconds: what fraction of frames match themselves that far back
@@ -286,7 +304,7 @@ const IOU_MAX = 0.86;
       if (sc > bestScore) { bestScore = sc; bestLag = lag; }
     }
     return { poses, missing, shot, iou, puff, puff2, loopBest, loopWorst, loopFoot, loopPx, loopH, jobMotion,
-             seqLen: seq.length, distinct, jobsSeen, denJobCells, nearOk: nearSeq.every(x => /^job:/.test(x)), bestLag, bestScore, tics: seq.filter(x => x === 'tic').length, strikes, jobFrames, visits };
+             seqLen: seq.length, distinct, jobsSeen, denJobCells, nearOk: nearSeq.every(x => /^(job|turn):/.test(x)), turnIn, talkCells, turnStation, backToWork, turnBack, bestLag, bestScore, tics: seq.filter(x => x === 'tic').length, strikes, jobFrames, visits };
   });
 
   if (r.err) { console.log('  FAIL ' + r.err); process.exit(1); }
@@ -384,6 +402,10 @@ const IOU_MAX = 0.86;
   check('one body and one station in his den: every frame is the one job\'s art', r.jobsSeen.length === 1,
         JSON.stringify(r.jobsSeen));
   check('...when she walks up and when he talks too (never the other robot)', r.nearOk);
+  check('he turns from his bench to her: turn cells 3 to 9 in order', r.turnIn);
+  check('...talks with his hands while she talks to him (at least 4 of cells 10-14)', r.talkCells >= 4, r.talkCells + ' talk cells');
+  check('...his station stands where it was on every frame of the turn', r.turnStation);
+  check('...and turns back to his job when she walks off (9 down to 3, then his job)', r.turnBack && r.backToWork);
   check('no short period — he is working, not looping', r.bestScore < 0.55,
         'strongest repeat at ' + (r.bestLag / 60).toFixed(2) + 's matches ' +
         (r.bestScore * 100).toFixed(0) + '% (max 55%)');

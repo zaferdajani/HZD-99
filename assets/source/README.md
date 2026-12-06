@@ -771,6 +771,11 @@ and hurt, and the ending painting drawn again. Taken in by file name with `tools
 `docs/logbook/takes.json` their `hf` reads `gpt:<file name>`. Orthrus now has two designs (ChatGPT's grey plate,
 Grok's earlier rust-brown sheets): the owner picks.
 
+**The owner's two sheets (2026-12-06), SHIPPED as cut.** `ratchet/turn_talk_0.webp` (Ratchet turns from his
+bench and talks, 16 frames) and `hero/sheet_chair_down_0.webp` (HZD-99 climbs down out of the Cradle, 16 frames),
+made in ChatGPT from `docs/logbook/web/npc_work.md` 007 and `wake_room3.md` 002, 1536 x 1408 on flat #00FF00,
+kept lossless as delivered. `tools/sheet16-cut.py` cuts both into the game's strips.
+
 **The CLAWBYTE-Art handoff (2026-12-03).** ChatGPT's next 598 pictures came as a private release
 (`zaferdajani/CLAWBYTE-Art`, tag `art-handoff-2026-12-03`, two zips and every file's SHA256 checked) with a
 consolidated index naming each file by its folder and hash. One take per asset was chosen by path and hash

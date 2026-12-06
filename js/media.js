@@ -461,6 +461,14 @@ const MEDIA_SRC = {
     ratchetJob_gauntlet: 'assets/characters/npc/ratchet/work/gauntlet8.webp',
     ratchetJob_blade: 'assets/characters/npc/ratchet/work/blade8.webp',
     ratchetJob_helmet: 'assets/characters/npc/ratchet/work/helmet8.webp',
+    // ...each job's station on its own, so it stays when he turns from it (tools/ratchet-station-cut.py), and his
+    // turn from the bench to talk (tools/sheet16-cut.py; js/game.js TINKER_TURN)
+    ratchetStation_boot: 'assets/characters/npc/ratchet/work/boot_station.webp',
+    ratchetStation_axe: 'assets/characters/npc/ratchet/work/axe_station.webp',
+    ratchetStation_gauntlet: 'assets/characters/npc/ratchet/work/gauntlet_station.webp',
+    ratchetStation_blade: 'assets/characters/npc/ratchet/work/blade_station.webp',
+    ratchetStation_helmet: 'assets/characters/npc/ratchet/work/helmet_station.webp',
+    ratchetTurnTalk: 'assets/characters/npc/ratchet/turn_talk.webp',
     ratchetWristRelease: 'assets/characters/npc/ratchet/wrist_release.webp',
     yardWinchBase: 'assets/characters/props/winch/base.png',
     yardWinchArm: 'assets/characters/props/winch/arm.png',
@@ -535,6 +543,7 @@ const MEDIA_SRC = {
     // planes and roof edging, its props, the door on the road she comes out of, the five effects
     wrSeat: 'assets/characters/hero/wake_seat.webp',
     wrUnplug: 'assets/characters/hero/wake_unplug.webp',
+    wrDown: 'assets/characters/hero/wake_down.webp',
     wrSteps: 'assets/characters/hero/wake_steps.webp',
     wrHatchHer: 'assets/characters/hero/wake_hatch.webp',
     wrCradleDark: 'assets/characters/wake/cradle_dark.webp',

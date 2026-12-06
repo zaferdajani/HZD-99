@@ -90,6 +90,12 @@ IMAGE 1 is RATCHET the tinker, an old, heavy, rusty humanoid robot smith: keep h
 Owner, 2026-12-06: "Ratchet is lagging, buggy, and doesn't make sense because ... The frames are not actually connected to a single storyline ... Some poses are still, some poses are foggy, others are not logical." His talking and noticing poses are an older design of him (a taller robot without the necklace); his approved body is the one in IMAGE 1. Until this sheet is in, his den shows only his work at his bench, and he holds still at it while she talks.
 
 - Lands in `assets/source/logbook/ratchet/turn_talk_0.webp`
+- **IN THE GAME (2026-12-06):** the owner's GPT take arrived, archived as made (lossless); cut by
+  `tools/sheet16-cut.py` to `characters/npc/ratchet/turn_talk.webp` (16 cells of 340 x 300) and played by
+  `js/game.js` TINKER_TURN: when she comes up on his left he lowers his tool and turns (cells 3-9), talks with his
+  hands while the talk is open (10-14, there and back), and turns back to the same job when she leaves. His
+  station stays put through all of it: `tools/ratchet-station-cut.py` lifts it out of his own job frames
+  (`work/<job>_station.webp`). Size and place against each job fitted by silhouette overlap. `tests/tinker.cjs`
 - Aspect ratio **16:9** - **1 image**
 - References, in this order:
   1. https://raw.githubusercontent.com/zaferdajani/HZD-99/main/assets/source/logbook/ratchet/approve_plate_0.webp
