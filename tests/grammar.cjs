@@ -522,8 +522,8 @@ const DETECTORS = function () {
     const thin = mids.filter(r => (r.mid2.lum - r.probe.lum) < 10);
     check('§9.1 the playable plane stands clear of the background',
           mids.length === results.length && !thin.length,
-          mids.map(r => r.room + ' terrain ' + r.mid2.lum.toFixed(0) +
-                   ' vs bg ' + r.probe.lum.toFixed(0)).join('  '));
+          mids.map(r => r.room + ' terrain ' + r.mid2.lum.toFixed(1) +
+                   ' vs bg ' + r.probe.lum.toFixed(1)).join('  '));
 
     // §9.4: the background is the quiet one. This is the check that was
     // backwards before the background pass existed.

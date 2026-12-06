@@ -18506,7 +18506,7 @@ let BG_TINT = 0.62;    // how much of the zone hue survives the darkening (0 = g
 // 2026-08-25: dropped from 0.40/0.92 — see the note over VISTA_SEAT. A painted
 // plate arrives already graded by the painter; the pass keeps only enough hold
 // that she still reads in front of it.
-let BG_ART_DESAT = 0.05, BG_ART_SIT = 0.18, BG_ART_HAZE = 0.11;
+let BG_ART_DESAT = 0.05, BG_ART_SIT = 0.18, BG_ART_HAZE = 0.06;   // haze inside ART_BIBLE §9.1's 5-10% (was 0.11, over it: a grey wash over the painting, "never washed grey")
 const BG_ART_DESAT_ZONE = { C: 0.30 };
 const BG_ART_SIT_ZONE = { C: 0.45 };
 function bgPlanePass() {
