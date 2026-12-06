@@ -42,7 +42,7 @@ const { chromium } = require('playwright');
     console.log('── ring-gate — every door is a machine ring with a live field, and the errand\'s own is gold and pointed at');
     const page = await (await browser.newContext({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' })).newPage();
     const errors = []; page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(process.env.GAME_URL || 'http://127.0.0.1:8220/index.html', { waitUntil: 'domcontentloaded' });
+    await page.goto(process.env.GAME_URL || 'http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof startGame === 'function');
     const R = await page.evaluate(async () => {
       window.requestAnimationFrame = () => 0;
@@ -69,6 +69,23 @@ const { chromium } = require('playwright');
       for (const room of ['A2', 'A5', 'CV1', 'CV1B', 'CV2', 'CV3', 'GA1T', 'A10']) {
         let ds = []; try { ds = gateDoors(room); } catch (e) {}
         for (const d of ds) {
+          // A DOOR A FIGHT OPENS is measured as she walks through it: its lock
+          // open and its ring woken. Locked, it is dark by design (ringAsleep,
+          // owner 2026-11-16) and stands inside the guardian's arena, framed
+          // whole (boss-cam, owner 2026-11-28: A10's GA2 ring is drawn at 0.75)
+          // — so the locked state is checked for what it is, a dormant ring
+          // drawn in its place, and the picture is measured with the door live.
+          const lockWon = (q) => (q.lock === 'alpha' ? ['alpha', 'bossAlpha'] : [q.lock]).concat([ringWakeKey(q, room)]);
+          let lockedSeen = null;
+          if (d.lock) {
+            enter(room, d.at * ROOMS[room].w * TILE - 150);
+            const lk = ringGateFor(d);
+            for (let w = 0; w < 60 && lk && !(MEDIA_IMG[lk] && MEDIA_IMG[lk].naturalWidth); w++) { draw(performance.now()); await new Promise(r => setTimeout(r, 50)); }
+            draw(performance.now()); const g0 = G.ringGates && (G.ringGates.at || []).find(q => q.to === d.to);
+            lockedSeen = { drawn: g0 ? g0.key : '', dark: !!(g0 && g0.buried) };
+            // (won as G.onBossDead wins it: the Alpha's lock is 'alpha', and his fight is 'bossAlpha')
+            for (const f of lockWon(d)) G.save.flags[f] = 1;
+          }
           enter(room, d.at * ROOMS[room].w * TILE - 150);
           const key = ringGateFor(d);
           for (let w = 0; w < 60 && key && !(MEDIA_IMG[key] && MEDIA_IMG[key].naturalWidth); w++) { draw(performance.now()); await new Promise(r => setTimeout(r, 50)); }
@@ -80,7 +97,8 @@ const { chromium } = require('playwright');
           for (let y = 0; y < a.height; y += 2) for (let x = Math.max(0, sx - Math.round(110 * k)); x < Math.min(W, sx + Math.round(110 * k)); x += 2) { const i = (y * W + x) * 4;
             if (Math.abs(a.data[i] - b0.data[i]) + Math.abs(a.data[i + 1] - b0.data[i + 1]) + Math.abs(a.data[i + 2] - b0.data[i + 2]) > 36) diff++; cnt++; }
           out.doors.push({ room, to: d.to, key: key || '', drawn: g ? g.key : '', changed: +(diff / cnt * 100).toFixed(1), near: gateDoorNear(d),
-            hole: g ? holeMean(a, g, k) : null, goal: !!(g && g.goal) });
+            hole: g ? holeMean(a, g, k) : null, goal: !!(g && g.goal), locked: lockedSeen });
+          if (d.lock) for (const f of lockWon(d)) delete G.save.flags[f];
         }
       }
       // ---- B: the plates against the table, and the field against the plate ----
@@ -153,6 +171,7 @@ const { chromium } = require('playwright');
       return out;
     });
     for (const d of R.doors) check('A  ' + d.room + ' → ' + d.to + ': a ring stands there, in the cast\'s plane, and owns the picture at the door', !!d.key && d.drawn === d.key && d.near && d.changed >= 25, (d.drawn || 'NOTHING') + '; ' + d.changed + '% of the pixels at the door are its');
+    for (const d of R.doors.filter(q => q.locked)) check('A  ' + d.room + ' → ' + d.to + ', still locked: its ring stands there dark, waiting to be woken', d.locked.drawn === d.key && d.locked.dark, (d.locked.drawn || 'NOTHING') + (d.locked.dark ? ', dark' : ', LIT'));
     check('A  (the chapter\'s passages were there to measure)', R.doors.length >= 9, R.doors.length + ' doors');
     for (const key of Object.keys(R.plates)) { const P = R.plates[key], T = R.table[key];
       check('B  ' + key + ': the plate is a closed ring, and its hole is where the table says', !!P && !P.edge && Math.abs(P.cx - T.cx) < 0.012 && Math.abs(P.top - T.top) < 0.012 && Math.abs(P.bot - T.bot) < 0.012 && Math.abs(P.rx - T.rx) < 0.012,
