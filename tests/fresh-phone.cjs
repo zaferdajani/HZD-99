@@ -29,7 +29,7 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   await cdp.send('Network.enable');
   await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: 6e6 / 8, uploadThroughput: 1e6 / 8 });
   const reqs = []; const t0 = Date.now();
-  p.on('request', r => reqs.push({ u: r.url().replace(/^https?:\/\/[^/]+\//, '').split('?')[0], t: Date.now() - t0 }));
+  p.on('request', r => reqs.push({ u: r.url().replace(/^https?:\/\/[^/]+\/(HZD-99\/)?/, '').split('?')[0], t: Date.now() - t0 }));
   await p.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html', { timeout: 90000 });
   await p.waitForFunction(() => typeof G !== 'undefined' && G.state === 'MENU', { timeout: 90000 });
   let cutAt = -1;
