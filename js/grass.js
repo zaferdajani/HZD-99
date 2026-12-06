@@ -27,7 +27,7 @@ const GRASS_H0 = 24;                // the card's nominal drawn height, px (its 
 const GRASS_CROP = 0.8;             // the part of the card's height that is drawn (from its tips)
 const GRASS_ROOT = 0.45;            // the stems below the card's own foot, as a share of its height (grassCard): they lie in the soil
 const GRASS_OVER = 1.8;             // each column is drawn this many columns wide, over its neighbour
-const GRASS = { room: null, cols: [], key: null, collect: null, t: 0, last: 0, ready: false, wait: null };
+const GRASS = { room: null, cols: [], key: null, collect: null, still: null, t: 0, last: 0, ready: false, wait: null };
 
 function grassImg(key) {
   if (!key) return null;
@@ -118,6 +118,7 @@ function grassTile(x, X, Y, tx, ty, kind, groundY) {
     // (y is the card's foot, as it always was; its stems run on `r` further down into the ground)
     const col = { x: cx, y: gA + 7, s: (gB - gA) / w, w, h, r: h * GRASS_ROOT, a: 0, v: 0, e: 1, sq: 0 };
     if (GRASS.collect) GRASS.collect.push(col);
+    else if (GRASS.still) GRASS.still.push({ col, card: grassCard(key, im) });
     else grassDrawCol(x, grassCard(key, im), col, 0, null);
   }
   GRASS.key = key;
@@ -162,11 +163,47 @@ function grassDrawCol(c, im, col, a, M) {
 function grassBegin() { GRASS.collect = []; GRASS.key = null; GRASS.wait = null; }
 function grassEnd() {
   GRASS.cols = GRASS.collect || []; GRASS.collect = null;
-  GRASS.cols.sort((p, q) => p.x - q.x);
-  // where a run of grass ends (a ledge, a gap, a step), its last three columns taper. A column's
-  // neighbour is the one in the next slot whose foot meets its own — not simply the next in x: where
-  // a deck runs above the ground the two layers interleave, and each must find its own
-  const cs = GRASS.cols, w0 = cs.length ? cs[0].w : 8, slot = new Map();
+  grassTaper(GRASS.cols);
+  GRASS.room = G.roomId; GRASS.ready = GRASS.cols.length > 0;
+}
+// THE SAME VERGE FROM NEXT DOOR (tests/seam-look.cjs, up A12 -> A3). A neighbour's grass, seen across
+// a seam (js/game.js vlinkFringe, drawVLinkArt), was not the grass she then stood on, twice over:
+//   - it was painted the moment paintFringe found each column, at full height, while the room she
+//     stands in tapers the last columns of every run — at the hole's lip the verge she landed on was
+//     half the one she had seen from below (6% of the band against 12%);
+//   - it was painted into the neighbour's world-sized fringe canvas and that canvas scaled down to the
+//     screen, so on the low tier (half a pixel per world pixel, the phone's default) its thin blades
+//     were averaged into the soil: a faint verge from below (3%), a full one standing on it (6%).
+// So a neighbour's columns are gathered, tapered by the same rule (grassTaper), kept beside its bake,
+// and drawn standing still straight onto the screen the way the live room draws its own (grassDrawStill).
+function grassStillBegin() { GRASS.still = []; }
+function grassStillEnd() {
+  const list = GRASS.still || []; GRASS.still = null;
+  grassTaper(list.map(s => s.col));
+  list.sort((p, q) => p.col.x - q.col.x);
+  return list;
+}
+// a neighbour's columns, in its own coordinates, where that room sits at (ox, oy) in this one; only
+// those between its x0 and x1 (the part of it on screen)
+function grassDrawStill(c, list, ox, oy, x0, x1) {
+  if (!list || !list.length) return;
+  c.save();
+  c.translate(ox, oy);
+  const M = c.getTransform();
+  let lo = 0, hi = list.length;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (list[m].col.x < x0 - 40) lo = m + 1; else hi = m; }
+  for (let i = lo; i < list.length; i++) {
+    const s = list[i]; if (s.col.x > x1 + 40) break;
+    grassDrawCol(c, s.card, s.col, 0, M);
+  }
+  c.restore();
+}
+// where a run of grass ends (a ledge, a gap, a step), its last three columns taper (sorts `cs` by x)
+function grassTaper(cs) {
+  cs.sort((p, q) => p.x - q.x);
+  // A column's neighbour is the one in the next slot whose foot meets its own — not simply the next
+  // in x: where a deck runs above the ground the two layers interleave, and each must find its own
+  const w0 = cs.length ? cs[0].w : 8, slot = new Map();
   for (const q of cs) { const k = Math.round(q.x / w0); if (!slot.has(k)) slot.set(k, []); slot.get(k).push(q); }
   const right = p => (slot.get(Math.round(p.x / w0) + 1) || []).find(q => Math.abs(q.y - (p.y + (p.s || 0) * p.w)) < 8) || null;
   const left = q => (slot.get(Math.round(q.x / w0) - 1) || []).find(p => Math.abs(q.y - (p.y + (p.s || 0) * p.w)) < 8) || null;
@@ -176,7 +213,6 @@ function grassEnd() {
     while (r < 3 && (b = right(b))) r++;
     q.e = Math.min(1, (Math.min(l, r) + 0.6) / 3.6);
   }
-  GRASS.room = G.roomId; GRASS.ready = GRASS.cols.length > 0;
 }
 
 // the room was built while its grass was still on its way: rebuild once it lands

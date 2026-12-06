@@ -2799,9 +2799,10 @@ function drawVLinkFade() {
   c.restore();
   G.vlinkFades = (G.vlinkFades | 0) + 1;
 }
-function drawVLinkArt() {
-  const V = G.vlink;
-  if (!V) return;
+// the part of each neighbour on screen: [L, its tile entry, sx0, sy0, sx1, sy1] in its own coordinates
+function vlinkSpans() {
+  const V = G.vlink, out = [];
+  if (!V) return out;
   const z = cam.zoom || 1, ozx = 480 * (1 - 1 / z), ozy = 270 * (1 - 1 / z);
   const vx0 = camSX() + ozx, vy0 = camSY() + ozy, vx1 = camSX() + 960 - ozx, vy1 = camSY() + 540 - ozy;
   for (const side of ['T', 'B']) {
@@ -2813,13 +2814,28 @@ function drawVLinkArt() {
     const sx0 = Math.max(0, Math.floor(vx0 - L.ox) - 2), sy0 = Math.max(0, Math.floor(vy0 - L.oy) - 2);
     const sx1 = Math.min(e.cv.width, Math.ceil(vx1 - L.ox) + 2), sy1 = Math.min(e.cv.height, Math.ceil(vy1 - L.oy) + 2);
     if (sx1 <= sx0 || sy1 <= sy0) continue;
+    out.push([L, e, sx0, sy0, sx1, sy1]);
+  }
+  return out;
+}
+function drawVLinkArt() {
+  for (const [L, e, sx0, sy0, sx1, sy1] of vlinkSpans())
     c.drawImage(e.cv, sx0, sy0, sx1 - sx0, sy1 - sy0, L.ox + sx0, L.oy + sy0, sx1 - sx0, sy1 - sy0);
-    // ...AND WHAT GROWS ON IT. The fringe is not in the baked layer (the live
-    // room draws its own over her feet), so a neighbour seen across the seam
-    // used to show its floor bare — and then grassed the moment she stood on
-    // it. Its blades come with it now, from the same deterministic plan.
+}
+// ...AND WHAT GROWS ON IT. The fringe is not in the baked layer (the live
+// room draws its own over her feet), so a neighbour seen across the seam
+// used to show its floor bare — and then grassed the moment she stood on
+// it. Its blades come with it now, from the same deterministic plan.
+// IN THE SAME PASS AS THE ROOM'S OWN (tests/seam-look.cjs, up A12 -> A3). Drawn with the neighbour's
+// floor, under the world's veil and the braid's washes, its verge was a dimmer thing than the one she
+// then stood on, which the live room draws over them (drawFringe): the same grass, two faces. It is
+// drawn from drawFringe now, beside the room's own, at the screen's resolution (js/grass.js).
+function drawVLinkFringe() {
+  for (const [L, e, sx0, sy0, sx1, sy1] of vlinkSpans()) {
     const fr = vlinkFringe(L, e);
-    if (fr) c.drawImage(fr, sx0, sy0, sx1 - sx0, sy1 - sy0, L.ox + sx0, L.oy + sy0, sx1 - sx0, sy1 - sy0);
+    if (!fr) continue;
+    c.drawImage(fr, sx0, sy0, sx1 - sx0, sy1 - sy0, L.ox + sx0, L.oy + sy0, sx1 - sx0, sy1 - sy0);
+    if (e.grass && typeof grassDrawStill === 'function') grassDrawStill(c, e.grass, L.ox, L.oy, sx0, sx1);
   }
 }
 // The neighbour's fringe, painted once in the neighbour's own clothes (the
@@ -2837,8 +2853,12 @@ function vlinkFringe(L, e) {
   const sv = { id: G.roomId, def: G.roomDef, grid: G.grid, sc: surfCurve, sr: surfRoom };
   G.roomId = L.id; G.roomDef = ROOMS[L.id]; G.grid = L.grid;
   surfCurve = e.curve || null; surfRoom = e.curve ? L.id : null;
-  try { paintFringe(f.getContext('2d'), W, H); }
+  // (its grass is not painted into the canvas: gathered, tapered at the ends of its runs as the live
+  // room's is, and kept beside it to be drawn at the screen's own resolution — js/grass.js grassDrawStill)
+  if (typeof grassStillBegin === 'function') grassStillBegin();
+  try { paintFringe(f.getContext('2d'), W, H); e.grass = typeof grassStillEnd === 'function' ? grassStillEnd() : null; }
   finally {
+    if (typeof GRASS !== 'undefined') GRASS.still = null;
     if (surfRoom === L.id && surfCurve) e.curve = surfCurve;
     G.roomId = sv.id; G.roomDef = sv.def; G.grid = sv.grid; surfCurve = sv.sc; surfRoom = sv.sr;
   }
@@ -6108,6 +6128,7 @@ function drawFringe() {
   if (fringeDirty) buildFringe();
   if (fringeCv) c.drawImage(fringeCv, 0, 0);
   if (typeof drawGrass === 'function') drawGrass(c);    // the grass that bends (js/grass.js)
+  drawVLinkFringe();                                    // ...and what grows on the room above / below
 }
 const STRATA = { C: 'strataLava', D: 'strataIceB', E: 'strataRubble' };
 const STRATA_TW = 512, STRATA_TH = 160;         // both multiples of TILE
