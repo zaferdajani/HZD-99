@@ -623,6 +623,86 @@ function ghHurtBox(b) {
   const y0 = Math.min(B.front.y, B.rear.y, B.head.y), y1 = b.y + b.h;
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
+// THE CHARGE HITS WITH WHAT IS DRAWN (2026-12-06; the ledger: "what looks sharp cuts: the hit is the
+// drawn shape"). ghBoxes are upright boxes round turned parts. In the rush his head is pitched down and
+// its box stood on the air over his brow; the rump's box stood on the air off the round of his back. A
+// jump that cleared every drawn pixel of him was hit by the corner of a box (measured at a fixed step: a
+// take-off 0.12-0.14 s before contact, and the landing after one 0.38-0.40 s before it, both hit with no
+// pixel of him under her) — and the horn that leads the charge did not cut at all. The moving body now
+// hurts with the plates' own outlines: each plate's top and underside traced column by column off the
+// fired art (part-local px, as ghPart places it, to within a pixel; areas within 1% of the drawn but
+// the roaring head's open jaw), the horns, the hooves, and the legs on the IK's bones.
+// tests/gravehorn.cjs holds every hit to his drawing.
+const GH_SHAPE = {
+  body: [[-90, -2.5], [-79.25, -23], [-76, -32.5], [-67.25, -38], [-49, -55.75], [-34, -60.75], [-23.5, -61.25], [-11.75, -60.75], [-10.75, -58.5], [1, -54], [2, -52], [23.75, -44.25], [25.5, -42], [48, -40.5], [53.25, -42.75], [70.25, -38.5], [85.25, -28], [85.5, -24.5], [92, -14.25], [93, -4.5], [93, 4], [81, 26.5], [65.75, 36], [33.5, 38.5], [28.5, 41.25], [21.25, 42.25], [-8, 43.5], [-46.75, 40], [-56, 36.25], [-68.75, 36.25], [-84.25, 21], [-90, 0.25]],
+  head: [[-81, 12.25], [-79.75, -5.25], [-72.5, -14], [-64, -18.25], [-58.75, -16.75], [-52.25, -24.75], [-47.5, -27], [-44.25, -26.25], [-34, -34.75], [-14.75, -39], [-12.75, -39], [-10.75, -36], [-10, -28.5], [-4.5, -27.5], [-3.25, -25.5], [-1, 7.75], [-1, 12], [-5.25, 13.5], [-14, 25], [-22.5, 23], [-63.75, 34], [-68.25, 33.25], [-70.5, 31.25], [-81, 13.25]],
+  head_roar: [[-81, 10.75], [-79.75, -5.75], [-72.75, -14], [-64.25, -18.25], [-59, -16.75], [-53, -24.25], [-47.75, -27], [-43.75, -26.75], [-34.5, -34.5], [-12.75, -39], [-10.25, -35.25], [-9.75, -28.5], [-3.25, -26.25], [-0.75, 10.5], [-0.75, 11.5], [-5.5, 14], [-11.25, 23.75], [-15.25, 26.75], [-21.75, 40], [-51.5, 53.25], [-57, 52.25], [-62.25, 45.75], [-62.5, 20.75], [-63.75, 20.25], [-64, 28], [-65.25, 28.25], [-71.5, 22.75], [-76.5, 21.5], [-81, 12]],
+  horn_big: [[-20.5, -53.25], [-18.75, -58.5], [-6.25, -35], [9.25, -11.5], [13, -8.75], [14.25, -4.25], [14.25, -3.25], [12, 0.75], [-2.25, 5], [-11.5, 6], [-12.5, -9], [-16.75, -24], [-20.5, -49.25]],
+  horn_small: [[-8.5, -19.25], [-7.75, -30], [6.25, -6], [9.25, -4.25], [9.25, -3], [8.75, 1], [-7, 2.25], [-8.5, -19]],
+  hoof: [[-32.3, -11.8], [14.5, -11.8], [14.5, 0], [-32.3, 0]],
+  legR: 11,                       // half a leg plate's width, round the IK's bones
+};
+// his drawn body in world px: polygons, and the legs as bones with a radius
+function ghDrawnShapes(b, P) {
+  P = P || ghPose(b);
+  const m = -(b.face || -1), cx = b.cx(), fy = b.y + b.h;
+  const W = (x, y) => [cx + x * m, fy + y];
+  const part = (shape, ox, oy, rot) => shape.map(p => { const r = ghRot(p[0], p[1], rot); return W(ox + r[0], oy + r[1]); });
+  const polys = [part(GH_SHAPE.body, P.bpx, P.bpy, P.br), part(P.jaw ? GH_SHAPE.head_roar : GH_SHAPE.head, P.neck[0], P.neck[1], P.ha)];
+  if (b.hornBig !== false) polys.push(part(GH_SHAPE.horn_big, P.sockBig[0], P.sockBig[1], P.hornA));
+  if (b.hornSmall !== false) polys.push(part(GH_SHAPE.horn_small, P.sockSmall[0], P.sockSmall[1], P.hornA));
+  const bones = [];
+  for (const Lg of ghLegs(b, P)) {
+    bones.push([W(Lg.hip[0], Lg.hip[1]), W(Lg.kn.x, Lg.kn.y)], [W(Lg.kn.x, Lg.kn.y), W(Lg.foot[0], Lg.foot[1])]);
+    polys.push(part(GH_SHAPE.hoof, Lg.foot[0], Lg.foot[1], 0));
+  }
+  return { polys, bones, r: GH_SHAPE.legR };
+}
+// an outline (any simple polygon) against a box: a corner of one inside the other, or an edge through it
+function ghPolyBox(poly, q) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const p of poly) { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; }
+  const qx1 = q.x + q.w, qy1 = q.y + q.h;
+  if (x1 <= q.x || x0 >= qx1 || y1 <= q.y || y0 >= qy1) return false;
+  for (const p of poly) if (p[0] > q.x && p[0] < qx1 && p[1] > q.y && p[1] < qy1) return true;
+  // the box's middle inside the outline (even-odd)
+  const mx = q.x + q.w / 2, my = q.y + q.h / 2;
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i], c2 = poly[j];
+    if ((a[1] > my) !== (c2[1] > my) && mx < (c2[0] - a[0]) * (my - a[1]) / (c2[1] - a[1]) + a[0]) inside = !inside;
+  }
+  if (inside) return true;
+  // an edge of the outline through the box (clipped to it)
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], c2 = poly[(i + 1) % poly.length], dx = c2[0] - a[0], dy = c2[1] - a[1];
+    let t0 = 0, t1 = 1, ok = true;
+    for (const [pp, qq] of [[-dx, a[0] - q.x], [dx, qx1 - a[0]], [-dy, a[1] - q.y], [dy, qy1 - a[1]]]) {
+      if (pp === 0) { if (qq <= 0) { ok = false; break; } continue; }
+      const r = qq / pp;
+      if (pp < 0) { if (r > t1) { ok = false; break; } if (r > t0) t0 = r; } else { if (r < t0) { ok = false; break; } if (r < t1) t1 = r; }
+    }
+    if (ok && t0 < t1) return true;
+  }
+  return false;
+}
+// a bone of radius r against a box
+function ghBoneBox(a, c2, r, q) {
+  const n = Math.max(1, Math.ceil(Math.hypot(c2[0] - a[0], c2[1] - a[1]) / 4));
+  for (let i = 0; i <= n; i++) {
+    const x = a[0] + (c2[0] - a[0]) * i / n, y = a[1] + (c2[1] - a[1]) * i / n;
+    const dx = Math.max(q.x - x, 0, x - q.x - q.w), dy = Math.max(q.y - y, 0, y - q.y - q.h);
+    if (dx * dx + dy * dy < r * r) return true;
+  }
+  return false;
+}
+// does this box touch him as he is drawn? (mid-turn he is a plate, not the rig: the boxes stand in)
+function ghTouchesDrawn(b, q, P) {
+  P = P || ghPose(b);
+  if (ghTurnView(b)) { const B = ghBoxes(b, P); return [B.front, B.rear, B.head].some(x => aabb(x, q)); }
+  const D = ghDrawnShapes(b, P);
+  return D.polys.some(p => ghPolyBox(p, q)) || D.bones.some(s => ghBoneBox(s[0], s[1], D.r, q));
+}
 // the floor under a foot: the drawn heightfield, never more than a hand away
 // from the floor the body itself is standing on
 function ghGround(b, x) {
@@ -1549,20 +1629,22 @@ function ghHeadBonus(b) {
 }
 function ghContact(b) {
   if (player.dead || b.st === 'dorm' || b.dead) return;
-  const B = ghBoxes(b);
+  const P = ghPose(b), B = ghBoxes(b, P);
   const boxes = [B.front, B.rear, B.head];
   let over = null;
   for (const bx of boxes) if (aabb(bx, player)) { over = bx; break; }
-  if (!over) return;
   const cine = GH_CINE[b.st] || b.st === 'ghspeak2';
   const moving = !cine && (b.st === 'rush' || Math.abs(b.vx) > 150);
   if (moving) {
+    // the blow is his drawn body, horns and legs, never the air in a box round it (GH_SHAPE); the
+    // air a slower body's box holds still moves her out, as before
+    if (!ghTouchesDrawn(b, player, P)) { if (over && b.st !== 'rush') ghWall(b, B, over); return; }
     // one blow per charge: she is thrown clear, not pinned and hit again
     // (and a body that cannot hurt her this frame is still a body: only the charge itself runs
     // OVER her — anything slower moves her out of it, 2026-12-03, the playtest: she was drawn inside
     // him after a blow, her blink running while he skidded through her)
     if (b.st === 'rush' && (player.iT > 0 || b.rushHit)) return;
-    if (player.iT > 0) { ghWall(b, B, over); return; }
+    if (player.iT > 0) { if (over) ghWall(b, B, over); return; }
     const c0 = player.cores, face = b.face || -1;
     player.hurt(DF().edmg, b.cx(), b.st === 'rush' ? 'horn.charge' : 'horn.trample');
     if (player.cores < c0) {
@@ -1573,7 +1655,7 @@ function ghContact(b) {
   }
   // standing still he is a wall: she is moved out of him, not hurt by him (in a cinematic beat too:
   // held where she stood, she was left inside his kneeling body)
-  ghWall(b, B, over);
+  if (over) ghWall(b, B, over);
 }
 function ghWall(b, B, over) {
   if (B.head === over) return;
@@ -1660,6 +1742,22 @@ function ghGait(b, dt, dx) {
   const maxAir = run ? 3 : 2;
   const moving = spd > 12 && b.on;
   const dir = Math.sign(b.vx) || (b.face || -1);
+  // THE LEG'S OWN REACH (2026-12-06, measured: a planted hoof slid 0.5-1.1 px). Where the drawn floor
+  // under his feet lies below the floor his body stands on (CV3: ~10 px), a hoof planted 25-37 px
+  // off its hip was beyond the two bones (rigIK clamps at 0.998 of L1+L2), and was drawn short of
+  // its plant, creeping as the body came over it. A foot is landed inside the reach, and a planted
+  // one is lifted before the body (one step ahead) carries its hip out of reach.
+  const Pq = ghPose(b), mq = -(b.face || -1), RCH = (GH_RIG.L1 + GH_RIG.L2) * 0.998 - 0.5;
+  const hipAt = (i, ahead) => { const h = Pq.toRig(GH_LEGS[i].hip[0], GH_LEGS[i].hip[1]); return [b.cx() + h[0] * mq + ahead, b.y + b.h + h[1]]; };
+  const inReach = (i, x, y, ahead) => { const h = hipAt(i, ahead); return Math.hypot(x - h[0], y - h[1]) <= RCH; };
+  // (where even the spot under the hip is out of reach, the old rules stand: no shuffle on the spot)
+  const canPlant = (i) => { const h = hipAt(i, 0); return ghGround(b, h[0]) - h[1] < RCH - 1; };
+  const reachX = (i, x) => {
+    const h = hipAt(i, 0), dy = ghGround(b, x) - h[1];
+    if (dy >= RCH) return x;
+    const mx = Math.sqrt(RCH * RCH - dy * dy);
+    return clamp(x, h[0] - mx, h[0] + mx);
+  };
   let air = 0;
   for (const F of b.feet) if (F.sw) air++;
   // land the feet already in the air
@@ -1670,6 +1768,7 @@ function ghGait(b, dt, dx) {
     // the landing spot travels with the body until the hoof comes down
     const hipX = ghHipWorld(b, i);
     if (F.mode === 'step') F.tx = hipX + b.vx * (1 - F.k) * F.T + dir * reach * 0.9;
+    F.tx = reachX(i, reachX(i, F.tx));
     F.x = lerp(F.sx, F.tx, ghEase(F.k));
     F.y = ghGround(b, F.x); F.lift = Math.sin(Math.PI * F.k) * F.h;
     if (F.k >= 1) ghLand(b, F, i, F.run);
@@ -1685,7 +1784,8 @@ function ghGait(b, dt, dx) {
       // over-stretched for a frame — the hoof dragged off its plant
       const lag = (F.x - ghHipWorld(b, i)) * dir - spd * Math.min(dt, 0.1);
       const turn = n === 0;
-      if ((turn && lag < -reach && air < maxAir) || lag < -reach - 6) {
+      const far = !inReach(i, F.x, F.y, b.vx * Math.min(dt, 0.1)) && (inReach(i, F.x, F.y, 0) || canPlant(i));
+      if ((turn && lag < -reach && air < maxAir) || lag < -reach - 6 || far) {
         F.sw = true; F.mode = 'step'; F.k = 0; F.T = T; F.h = liftH; F.run = run;
         F.sx = F.x; F.tx = ghHipWorld(b, i) + b.vx * T + dir * reach * 0.9;
         air++;

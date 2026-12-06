@@ -83,6 +83,31 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       // the state log is HIS: ghStep stamps every state change on his own sim
       // clock (b.ghLog), so a wind-up is measured to the step, not to the
       // browser's frame (this box draws at ~10 fps headless)
+      // THE WORLD HELD, AND STEPPED BY HAND (2026-12-06). This box draws at ~10 frames a second
+      // headless and slower when other harnesses share it: a frame carried the charge 64 px, and a
+      // keydown timed from a poll outside the page reached the step that read it up to a frame late
+      // (a jump sent at 0.19 s to contact landed in the step at ~0.1 s, and was hit). Where a check
+      // turns on WHEN a key goes down, the frame loop is stopped, the world is stepped at a fixed
+      // 1/60 s exactly as mainLoop steps it (a pressed edge belongs to one step), the dice are
+      // seeded, and the keys are still the real keyboard, pressed between two steps.
+      async hold() {
+        if (T.held) return;
+        T.raf = window.requestAnimationFrame; window.requestAnimationFrame = () => 0;
+        // ...the frame already asked for still runs once: it must not step the world
+        const u = update; window.update = () => {};
+        await new Promise(r => setTimeout(r, 250));
+        window.update = u; T.held = true;
+        T.rnd0 = Math.random; let s = 0x6a7e5;
+        Math.random = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+      },
+      release() {
+        if (!T.held) return;
+        T.held = false; Math.random = T.rnd0;
+        window.requestAnimationFrame = T.raf; lastT = performance.now(); T.raf.call(window, mainLoop);
+      },
+      step(n) { for (let i = 0; i < n; i++) { update(1 / 60); G.simClock = (G.simClock || 0) + 1 / 60; for (const k in keysP) keysP[k] = 0; } },
+      // step until pred() returns something truthy (returned), at most n steps
+      until(pred, n) { for (let i = 0; i < n; i++) { const r = pred(); if (r) return r; T.step(1); } return pred() || null; },
       rec() { T.recOn = true; if (G.boss) G.boss.ghLog = []; },
       stop() { T.recOn = false; return (G.boss && G.boss.ghLog || []).slice(); },
       s() {
@@ -232,38 +257,84 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // ======================================================================
   // 3. THE CHARGE IS JUMPABLE — with the keyboard
   // ======================================================================
-  const chargeAt = async (jumpLead) => {
-    await page.evaluate(() => { T.stage({ ghMet: 1 }); T.arena(1100, 520); G.boss.chainLeg = 0; T.go('chargewarn', GH.chargeTell); });
-    const c0 = (await S()).cores;
-    let jumped = null;
-    const t0 = Date.now();
-    while (Date.now() - t0 < 4000) {
-      const s = await S();
-      if (s.st === 'rush' && jumpLead != null && !jumped) {
-        const snout = s.bx + s.face * 150;
-        const ttc = (Math.abs(snout - s.px) - 12) / Math.max(60, Math.abs(s.vx));
-        if (ttc <= jumpLead) { jumped = { ttc: +ttc.toFixed(3), vx: Math.round(s.vx) }; await page.keyboard.down('Space'); }
+  // (held and stepped: T.hold — the time to contact is read on the step itself, and the Space bar
+  // goes down through the keyboard between that step and the next)
+  const chargeAt = async (jumpLead, drawn) => {
+    await page.evaluate(() => T.hold());
+    await page.evaluate((drawn) => {
+      T.stage({ ghMet: 1 }); T.arena(1100, 520); G.boss.chainLeg = 0; T.go('chargewarn', GH.chargeTell); T.c0 = player.cores;
+      // what of him is DRAWN under her when the charge hurts her, and the most of him drawn under
+      // her on a step it did not (his own picture, rendered off screen: tests what you see)
+      T.drawnAt = null; T.drawnMiss = 0;
+      if (drawn) {
+        const b = G.boss, cv = T.cv || (T.cv = document.createElement('canvas'));
+        cv.width = 900; cv.height = 400; const c = cv.getContext('2d', { willReadFrequently: true });
+        const under = (pad) => {
+          const ox = b.cx() - 450, oy = b.y + b.h - 300;
+          c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 900, 400); c.translate(-ox, -oy);
+          G.artProbe = true; try { drawGravehorn(c, b); } finally { G.artProbe = false; }
+          const x0 = Math.round(player.x - ox) - pad, y0 = Math.round(player.y - oy) - pad, w = player.w + 2 * pad, h = player.h + 2 * pad;
+          if (x0 + w <= 0 || x0 >= 900 || y0 + h <= 0 || y0 >= 400) return 0;
+          const d = c.getImageData(Math.max(0, x0), Math.max(0, y0), w, h).data; let n = 0;
+          for (let i = 3; i < d.length; i += 4) if (d[i] > 128) n++;
+          return n;
+        };
+        const h0 = T.hurt0 || (T.hurt0 = player.hurt);
+        player.hurt = function () { if (T.drawnAt == null) T.drawnAt = { px: under(2), src: arguments[2], at: [Math.round(player.x + player.w / 2 - b.cx()), Math.round(b.y + b.h - player.y - player.h)] }; return h0.apply(this, arguments); };
+        const u = T.step0 = T.step;
+        T.step = (n) => { for (let i = 0; i < n; i++) { u(1); if (T.drawnAt == null && b.st === 'rush') T.drawnMiss = Math.max(T.drawnMiss, under(0)); } };
       }
-      if (['skid', 'recover', 'stunned', 'wallslam', 'idle'].includes(s.st) && Date.now() - t0 > 900) break;
-      await sleep(4);
+    }, !!drawn);
+    let jumped = null;
+    if (jumpLead != null) {
+      jumped = await page.evaluate((lead) => T.until(() => {
+        const b = G.boss; if (b.st !== 'rush') return null;
+        const px = player.x + player.w / 2, snout = b.cx() + b.face * 150;
+        const ttc = (Math.abs(snout - px) - 12) / Math.max(60, Math.abs(b.vx));
+        return ttc <= lead ? { ttc: +ttc.toFixed(3), vx: Math.round(b.vx) } : null;
+      }, 240), jumpLead);
+      if (jumped) await page.keyboard.down('Space');
     }
+    await page.evaluate(() => T.until(() => G.boss.st !== 'chargewarn' && G.boss.st !== 'rush', 240));
     await page.keyboard.up('Space');
-    await sleep(300);
-    const s = await S();
-    return { lost: c0 - s.cores, jumped, behind: (s.px - s.bx) * s.face < 0 };
+    await page.evaluate(() => T.step(18));
+    const r = await page.evaluate(() => {
+      const s = T.s(), out = { lost: T.c0 - s.cores, behind: (s.px - s.bx) * s.face < 0, drawnAt: T.drawnAt, drawnMiss: T.drawnMiss };
+      if (T.hurt0) { player.hurt = T.hurt0; T.hurt0 = null; }
+      if (T.step0) { T.step = T.step0; T.step0 = null; }
+      T.release(); return out;
+    });
+    r.jumped = jumped;
+    return r;
   };
   {
-    const still = await chargeAt(null);
+    await page.waitForFunction(() => ['body', 'head', 'horn_big', 'horn_small', 'fleg_up', 'fleg_low', 'hleg_up', 'hleg_low', 'hoof'].every(k => ghPlate(k)), { timeout: 30000 });
+    const still = await chargeAt(null, true);
     check('standing in the charge costs a core (the control)', still.lost >= 1, 'lost ' + still.lost);
     const jump = await chargeAt(0.25);
     check('a keyboard jump at the right moment clears him: no core lost', jump.lost === 0 && !!jump.jumped,
       'jumped at time-to-contact ' + (jump.jumped && jump.jumped.ttc) + ' s, charge ' + (jump.jumped && jump.jumped.vx) + ' px/s');
     check('...and she lands behind him', jump.behind);
-    // the window: which take-off times clear him
-    const win = [];
-    for (const lead of [0.1, 0.16, 0.2, 0.3, 0.36, 0.44, 0.52]) { const r = await chargeAt(lead); win.push(lead + ':' + (r.lost ? 'hit' : 'clear')); }
+    // the window: which take-off times clear him — and THE HIT IS WHAT IS DRAWN (ledger: "what looks
+    // sharp cuts: the hit is the drawn shape"): every take-off the charge hurts, some pixel of him as
+    // drawn lies under her (or within 2 px of her: the plate's soft edge); every step it does not, no
+    // more of him than that soft edge is under her. (Before 2026-12-06 the hit was upright boxes round
+    // his turned parts: take-offs 0.12-0.14 s early were hit by the air over his lowered brow, and
+    // landings off 0.38-0.40 s by the air off the round of his rump — and his horn did not cut.)
+    const win = [], hitsOff = [], missesOn = []; let maxMiss = still.drawnMiss;
+    for (const R of [['stood', still]]) if (!R[1].drawnAt || R[1].drawnAt.px < 1) hitsOff.push(R[0] + ' ' + JSON.stringify(R[1].drawnAt));
+    for (const lead of [0.04, 0.08, 0.1, 0.12, 0.16, 0.2, 0.24, 0.3, 0.36, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6]) {
+      const r = await chargeAt(lead, true);
+      win.push(lead + ':' + (r.lost ? 'hit' : 'clear'));
+      if (r.lost && (!r.drawnAt || r.drawnAt.px < 1)) hitsOff.push(lead + ' ' + JSON.stringify(r.drawnAt));
+      maxMiss = Math.max(maxMiss, r.drawnMiss);
+      if (r.drawnMiss > 6) missesOn.push(lead + ': ' + r.drawnMiss + ' px');
+    }
     moves.jumpWindow = win.join(' ');
     console.log('       jump take-off (time to contact, s) -> ' + moves.jumpWindow);
+    check('the charge hurts only with what is drawn: every hit has his drawn body, horn or leg under her', !hitsOff.length,
+      hitsOff.join(' | ') || 'stood: ' + still.drawnAt.px + ' px of him under her (' + still.drawnAt.src + ')');
+    check('...and what is drawn always hurts: no step of the rush passes his drawing through her unhurt', !missesOn.length, missesOn.join(', ') || 'the most of him under her unhurt: ' + maxMiss + ' px (the soft edge)');
   }
 
   // ======================================================================
@@ -296,26 +367,29 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       return { lost: c0 - player.cores, st: worst };
     });
     check('...and he does not start a move on a dizzy body (no blow lands until it passes)', fair.lost === 0, JSON.stringify(fair));
-    // THE RULE, through the keyboard: walk only
-    await page.evaluate(() => { T.arena(1100, 400); playerDizzy(GH.dizzy); });
-    await sleep(120);
+    // THE RULE, through the keyboard: walk only — held and stepped (T.hold): on a loaded box the
+    // polls between the presses ran past the 1.4 s of the dizzy, and the stack was tried on a
+    // body no longer dizzy
+    await page.evaluate(() => T.hold());
+    await page.evaluate(() => { T.arena(1100, 400); playerDizzy(GH.dizzy); T.step(7); });
     const y0b = (await S()).py;
-    await page.keyboard.press('Space'); await sleep(150);
+    await page.keyboard.press('Space'); await page.evaluate(() => T.step(9));
     const sj = await S();
-    await page.keyboard.press('KeyX'); await sleep(30);
+    await page.keyboard.press('KeyX'); await page.evaluate(() => T.step(2));
     const sx = await S();
-    await page.keyboard.down('ArrowLeft'); await sleep(260);
+    await page.keyboard.down('ArrowLeft'); await page.evaluate(() => T.step(16));
     const sv = await S();
     await page.keyboard.up('ArrowLeft');
-    const stack = await page.evaluate(() => { const a = player.dizzyT; const r = playerDizzy(5); return { a, r, grew: player.dizzyT > a + 0.01 }; });
+    const stack = await page.evaluate(() => { const a = player.dizzyT; const r = playerDizzy(5); return { a: +a.toFixed(3), r, grew: player.dizzyT > a + 0.01 }; });
     check('dizzy: the jump does nothing', sj.dz > 0 && Math.abs(sj.py - y0b) < 4, Math.round(y0b - sj.py) + ' px');
     check('dizzy: the strike does nothing', sx.dz > 0 && !sx.swing);
     check('dizzy: she can walk, at under half speed', sv.dz > 0 && Math.abs(sv.pvx) > 20 && Math.abs(sv.pvx) <= 340 * 0.45 + 1, Math.round(Math.abs(sv.pvx)) + ' px/s');
-    check('dizzy never stacks', !stack.r && !stack.grew, JSON.stringify(stack));
-    const gone = await waitFor(s => s.dz <= 0, 3000);
-    await sleep(60);
-    await page.keyboard.press('Space'); await sleep(140);
+    check('dizzy never stacks', stack.a > 0 && !stack.r && !stack.grew, JSON.stringify(stack));
+    const gone = await page.evaluate(() => T.until(() => !(player.dizzyT > 0), 240));
+    await page.evaluate(() => T.step(4));
+    await page.keyboard.press('Space'); await page.evaluate(() => T.step(8));
     const back = await S();
+    await page.evaluate(() => T.release());
     check('...and when it passes she jumps again', !!gone && !back.on);
   }
 
@@ -564,10 +638,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     check('...never from in front', !deck.front.kickprep, JSON.stringify(deck.front));
     check('...and never in phase one (he turns instead — that turn is the opening)', !deck.p1behind.kickprep && (deck.p1behind.turn || 0) > 100, JSON.stringify(deck.p1behind));
     // the kick lands behind him, and only there
-    await page.evaluate(() => { T.arena(800, 800 + 150, { face: -1, phase: 2 }); T.go('kickprep', GH.kickTell); });
-    const c0 = (await S()).cores;
-    await waitFor(s => s.st === 'kickrecover', 2000);
+    // (held and stepped, T.hold: her cores were read in a second round trip after he was set
+    // going, and on a loaded box that read came after the hoof had already landed — 'lost 0')
+    await page.evaluate(() => T.hold());
+    const c0 = await page.evaluate(() => { T.arena(800, 800 + 150, { face: -1, phase: 2 }); T.go('kickprep', GH.kickTell); return player.cores; });
+    await page.evaluate(() => T.until(() => G.boss.st === 'kickrecover', 120));
     const kb = await S();
+    await page.evaluate(() => T.release());
     check('the kick connects behind: a core, and she is driven away', kb.cores === c0 - 1 && kb.px > 950, 'lost ' + (c0 - kb.cores) + ', at ' + Math.round(kb.px));
     // THE HIT IS THE HOOVES (owner, 2026-11-20: "the back hit is reaching too
     // far. It's not proportionate to the actual leg distance. And I don't see
