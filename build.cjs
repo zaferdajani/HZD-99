@@ -12,7 +12,42 @@ for (const [key,file] of Object.entries({heroStates:'states.webp', gaitWalk:'gai
 // them outside this list made Pages, desktop and local builds run different
 // games. They are now part of BUILD_ID and every target executes the same code.
 const comicManifest = require('./tools/validate-comics.cjs')();
-const files = require('./source-files.json').map(f => fs.readFileSync('js/' + f + '.js', 'utf8'));
+// THE PAGE CARRIES THE CODE, NOT ITS NOTES (owner, 2026-12-06, on his phone: "Loading is taking so much time
+// and still did not start"). Two fifths of every source line is a comment that explains it; the page is the
+// whole game in one download, so on a phone line those notes were ~0.9 MB of the 3 MB that has to arrive before
+// even the loading bar is drawn. Whole-line `//` comments are dropped from the built page (the sources in js/
+// keep every word). Only whole lines, never a trailing comment, never inside a string or a `template` (the
+// shaders in js/fxgl.js keep theirs): the code itself reaches the page byte for byte, so anything that reads a
+// function's own text (a harness's toString) sees what it always saw. tests/page-weight.cjs holds it.
+function stripLineComments(src) {
+  const out = []; let i = 0, ls = 0, inS = null, inBC = false, depth = [], lineStart = true, drop = false;
+  const top = () => depth[depth.length - 1];
+  while (i <= src.length) {
+    const ch = src[i], nx = src[i + 1];
+    if (ch === '\n' || i === src.length) {
+      if (!drop) out.push(src.slice(ls, i));
+      if (inS === "'" || inS === '"') inS = null;
+      ls = i + 1; lineStart = true; drop = false; i++; continue;
+    }
+    if (lineStart && (ch === ' ' || ch === '\t' || ch === '\r')) { i++; continue; }
+    if (lineStart) {
+      lineStart = false;
+      if (!inBC && !inS && top() !== 'T' && ch === '/' && nx === '/' && src[i + 2] !== '#') { drop = true; i = src.indexOf('\n', i); if (i < 0) i = src.length; continue; }
+    }
+    if (inBC) { if (ch === '*' && nx === '/') { inBC = false; i += 2; continue; } i++; continue; }
+    if (inS) { if (ch === '\\') { i += 2; continue; } if (ch === inS) inS = null; i++; continue; }
+    if (top() === 'T') { if (ch === '\\') { i += 2; continue; } if (ch === '`') { depth.pop(); i++; continue; } if (ch === '$' && nx === '{') { depth.push('E'); i += 2; continue; } i++; continue; }
+    if (ch === '/' && nx === '/') { const e = src.indexOf('\n', i); i = e < 0 ? src.length : e; continue; }
+    if (ch === '/' && nx === '*') { inBC = true; i += 2; continue; }
+    if (ch === "'" || ch === '"') { inS = ch; i++; continue; }
+    if (ch === '`') { depth.push('T'); i++; continue; }
+    if (ch === '{' && (top() === 'E' || top() === 'B')) { depth.push('B'); i++; continue; }
+    if (ch === '}' && (top() === 'E' || top() === 'B')) { depth.pop(); i++; continue; }
+    i++;
+  }
+  return out.join('\n');
+}
+const files = require('./source-files.json').map(f => stripLineComments(fs.readFileSync('js/' + f + '.js', 'utf8')));
 let roomAssets='null'; try{roomAssets=fs.readFileSync('assets/roomassets.json','utf8').trim();}catch(e){}
 // where every hostile body's eyes are, per cell of its art (tools/eyemap.cjs) — the infection's eye smoke anchors to it
 let eyeMap='{}'; try{eyeMap=fs.readFileSync('assets/eyes.json','utf8').trim();}catch(e){}

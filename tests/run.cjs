@@ -432,6 +432,7 @@ const SUITE = [
   ['k1-lair',   "the lion's lair: he wakes on his rock, lands on her ground and fights; the door under the same rock; the wide painting at every camera limit"],
   ['nf-turn',   'NULLFANG turns as the lion turns: every turn on the ground is the filmed take, never the side view squeezed and mirrored'],
   ['ground-shadow', 'what a body casts lies on the ground under it, smaller and paler the higher it is — never a shadow in the sky'],
+  ['page-weight', 'the built page carries the code and not its notes: no whole-line comment, every code line in order, under 2.4 MB to download'],
   ['no-standin', 'the six shop-door structures draw their painted plate and nothing at all until it is here — no code-drawn stand-in'],
   ['one-plate', 'one line on screen at a time, a line never said twice, and two reward cards given together are both shown'],
   ['fresh-phone', 'a first visit on a phone: the light films, the sound bank waits for the film, the opening theme is never given up while it downloads'],
