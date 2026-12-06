@@ -1170,7 +1170,14 @@ async function quarryPillar(s) {
   const pil = info.statics.find(q => q.type === 'pillar');
   if (!pil) { log('no pillar in CV3'); await sleep(500); return; }
   const px = s.p.x + 12, cx = pil.x + pil.w / 2;
-  const side = px < cx ? -1 : 1;
+  // THE PILLAR STANDS AGAINST CV3's EAST WALL (x 1657..1703, the rock from 1704). The pillar is no body,
+  // so she walks into it; once her middle was past its middle the bot chose the east side to strike from,
+  // a spot inside the rock, and it pressed into the wall calling itself stuck until a random hop put her
+  // back west (campaign run 2026-12-06: eight STUCKs at x=1672). A player strikes it from where she can
+  // stand: the side whose spot is open ground.
+  const open = x => !model || !model.solid(Math.floor(x / TL), Math.floor((pil.y + pil.h - 8) / TL));
+  let side = px < cx ? -1 : 1;
+  if (!open(cx + side * (pil.w / 2 + 22))) side = -side;
   const stand = cx + side * (pil.w / 2 + 22);
   if (Math.abs(px - stand) > 14 || !s.p.on) { const r = await walkTo(s, { x: stand, tol: 12, y: pil.y + pil.h, ytol: 40 }); if (r === 'stuck') await unstick(s, 'the marble pillar'); return; }
   await hold([]);
