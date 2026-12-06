@@ -126,7 +126,11 @@ const { chromium } = require('playwright');
       const { ctx, page, errors } = await open(true);
       await page.waitForTimeout(1500);
       const R = await page.evaluate(async () => {
-        const sv = newSave(1); sv.time = 99; sv.flags.tut = sv.flags.woke = 1; startGame(sv); G.wake = G.dialog = G.cut = null; G.state = 'PLAY'; loadRoom('A2');
+        // (every comic page already read: a page due in A2 for this save opens over the room and holds it
+        // in PANELS, where no world frame is drawn and so no probe looks — G measured 0 looks for that reason)
+        const all = Object.fromEntries(PANEL_SEQ.map(q => [q.id, 1]));
+        const sv = newSave(1); sv.time = 99; sv.flags.tut = sv.flags.woke = 1; sv.panels = { v: 1, seen: Object.assign({}, all), past: {}, n: 0, k: Object.assign({}, all) };
+        startGame(sv); G.wake = G.dialog = G.cut = null; G.state = 'PLAY'; loadRoom('A2');
         const pol = preloadPolicy();
         const near = () => Object.keys(ART_BM.near).filter(k => MEDIA_SRC.images[k]);
         const t0 = performance.now(); let ready = -1;
@@ -139,12 +143,12 @@ const { chromium } = require('playwright');
         await new Promise(r => setTimeout(r, 9000));
         clearInterval(tm);
         return { pol, near: ks.length, here: here.length, dec: dec.length, ready: Math.round(ready), mb: +(ART_BM.bytes / 1048576).toFixed(0), cap: +(artBmCap() / 1048576).toFixed(0), n: ART_BM.n,
-          looks: (G.liftLooks | 0) - looks0, secs: +((performance.now() - l0) / 1000).toFixed(1), failed: ART_BM.failed, room: G.roomId };
+          looks: (G.liftLooks | 0) - looks0, secs: +((performance.now() - l0) / 1000).toFixed(1), failed: ART_BM.failed, room: G.roomId, state: G.state };
       });
       check('F  (this is the packaged app\'s policy: everything fetched, no quarter-size copies)', R.pol.far && !R.pol.lowAll, JSON.stringify(R.pol));
       check('F  in the app, the art within a door of her has its pixels moments after she enters', R.ready >= 0 && R.dec >= R.here * 0.9 && R.here === R.near, R.dec + ' of ' + R.near + ' sheets decoded ' + (R.ready / 1000).toFixed(1) + ' s after the room loaded; ' + R.mb + ' MB of a ' + R.cap + ' MB ceiling');
       check('F  ...and none of them failed to decode', R.failed === 0, R.failed + ' failed');
-      check('G  standing in one room, the brightness probe reads the canvas back once every three seconds, not twice a second', R.looks >= 2 && R.looks <= 5, R.looks + ' looks in ' + R.secs + ' s (it was ' + Math.round(R.secs * 2) + ')');
+      check('G  standing in one room, the brightness probe reads the canvas back once every three seconds, not twice a second', R.state === 'PLAY' && R.looks >= 2 && R.looks <= 5, R.looks + ' looks in ' + R.secs + ' s (it was ' + Math.round(R.secs * 2) + '), ' + R.state);
       check('no page errors (app)', errors.length === 0, errors.slice(0, 2).join(' | '));
       await ctx.close();
     }
