@@ -177,7 +177,7 @@ const SUITE = [
   ['story-meeting', 'the first meeting takes nothing from her, and gives her controls back as he turns to go'],
   ['first-sage-route', 'pre-guardian route through quarry maintenance passage'],
   ['script-route', 'the story script draws the route the game plays', {noBrowser:true}],
-  ['guardian-break', "comic page 29: NULLFANG lets go, and the bell writes the order back"],
+  ['guardian-break', "comic page 29: NULLFANG's break is heard from the lair and the bell writes the order back — once, inside its window, no body shown, no core, no input taken"],
   ['sage-quiet', "comic page 26: the sage's promise closes its end of the network"],
   ['mobile-platform', 'the shipped touch recognizer and the two-state pause, in both built pages'],
   ['gesture-input', 'the picture answers taps and swipes, and nothing the controller owns changes'],

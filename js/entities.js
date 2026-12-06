@@ -3102,7 +3102,10 @@ class Player {
     } else if (onSpike(this)) {
       if (!(typeof G !== 'undefined' && G.rescue)) this.hurt(1, this.x - this.vx, 'hazard.teeth');
       if (!this.dead) hazardRescue(this);
-    } else if (this.on && this.vy === 0) {
+    } else if (this.on && this.vy === 0 && !(typeof kgUnderWater === 'function' && kgUnderWater(this.x + this.w / 2, this.y + this.h - 1))) {
+      // (never the bed of the water: the Outfall is one tile deep over solid floor, so she stood
+      // there on it, the bed counted as footing, and the water "gave her back" to where she
+      // already was — tests/mire-ferry.cjs, tests/piranha.cjs G)
       // remember a safe spot (solid, non-hazard footing) — and one she is not set
       // straight back down at the lip of the pit from (playtest, 2026-12-03, B2 and E2:
       // "holding right drops her into a saw pit, fade to black, reset to the same spot,

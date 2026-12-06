@@ -17,19 +17,28 @@
 //   node tools/aactier.cjs            derive what is missing or stale
 //   node tools/aactier.cjs --all      re-derive everything
 //   node tools/aactier.cjs --check    exit 1 if the tier is not complete (no writes)
+//
+// STALE IS A CONTENT QUESTION. git writes every file of a checkout with the
+// checkout's own time, in its own order, so "the copy is older than its Ogg"
+// read 249 of 375 copies as stale in a fresh clone that had changed nothing.
+// tools/aactier.sums.json (unpublished: tools/) keeps each Ogg's hash as it was when its copy was
+// derived; a copy is stale when that hash is not the Ogg's now.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), OUT = 'assets/aac', SRC = ['assets/sfx', 'assets/vox'];
 const ALL = process.argv.includes('--all'), CHECK = process.argv.includes('--check');
 const walk = (d) => fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })
   .flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : /\.ogg$/i.test(e.name) ? [d + '/' + e.name] : []) : [];
 const oggs = SRC.flatMap(walk).sort();
-const index = {}, missing = [];
+const SUMS = 'tools/aactier.sums.json', sha = (f) => require('crypto').createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 16);
+let had = {}; try { had = JSON.parse(fs.readFileSync(path.join(ROOT, SUMS), 'utf8')); } catch (e) {}
+const index = {}, sums = {}, missing = [];
 let made = 0, bytesIn = 0, bytesOut = 0;
 for (const ogg of oggs) {
   const m4a = OUT + '/' + ogg.replace(/^assets\//, '').replace(/\.ogg$/i, '.m4a');
   index[ogg] = m4a;
   const a = path.join(ROOT, ogg), b = path.join(ROOT, m4a);
-  const stale = !fs.existsSync(b) || fs.statSync(b).mtimeMs < fs.statSync(a).mtimeMs || fs.statSync(b).size === 0;
+  sums[ogg] = sha(a);
+  const stale = !fs.existsSync(b) || fs.statSync(b).size === 0 || had[ogg] !== sums[ogg];
   if (stale && CHECK) { missing.push(ogg); continue; }
   if (stale || ALL) {
     fs.mkdirSync(path.dirname(b), { recursive: true });
@@ -43,7 +52,7 @@ for (const ogg of oggs) {
 }
 if (CHECK) {
   let want = '{}'; try { want = fs.readFileSync(path.join(ROOT, OUT, 'index.json'), 'utf8'); } catch (e) {}
-  const same = JSON.stringify(JSON.parse(want)) === JSON.stringify(index);
+  const same = JSON.stringify(JSON.parse(want)) === JSON.stringify(index) && JSON.stringify(had) === JSON.stringify(sums);
   if (missing.length || !same) { console.error('AAC tier incomplete: ' + missing.length + ' missing/stale' + (same ? '' : ', index out of date') + '. Run node tools/aactier.cjs'); process.exit(1); }
   console.log('AAC tier complete: ' + oggs.length + ' files'); process.exit(0);
 }
@@ -54,4 +63,5 @@ const prune = (d) => { if (!fs.existsSync(path.join(ROOT, d))) return; for (cons
 prune(OUT);
 fs.mkdirSync(path.join(ROOT, OUT), { recursive: true });
 fs.writeFileSync(path.join(ROOT, OUT, 'index.json'), JSON.stringify(index) + '\n');
+fs.writeFileSync(path.join(ROOT, SUMS), JSON.stringify(sums) + '\n');
 console.log(oggs.length + ' ogg: ' + (bytesIn / 1048576).toFixed(2) + ' MB -> ' + (bytesOut / 1048576).toFixed(2) + ' MB of AAC (' + made + ' derived this run)');

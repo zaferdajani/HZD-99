@@ -17,9 +17,16 @@
 //
 //   node tools/bodybox.cjs            # writes assets/bodybox.json
 //   node tools/bodybox.cjs --print    # measure and print, write nothing
+//   node tools/bodybox.cjs --refresh  # re-measure only the rows already in the table, add none
+//
+// THE TABLE IS CHOSEN, NOT EVERY KIND MEASURED. A kind with no row is a wall
+// the size of its hurt box, and some are kept that way on purpose: a merge
+// that regenerated the whole table gave MIREJAW a box production never had and
+// a reader lost his fight (a5758f3c). When a body's art moves, --refresh
+// brings its row back to the drawing without adding the kinds left out.
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const PRINT = process.argv.includes('--print');
+const PRINT = process.argv.includes('--print'), REFRESH = process.argv.includes('--refresh');
 async function measure(url) {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   try {
@@ -98,11 +105,14 @@ async function measure(url) {
 module.exports = { measure };
 if (require.main === module) (async () => {
   const R = await measure(process.env.GAME_URL || 'http://127.0.0.1:8220/index.html');
-  const table = {};
+  const table = {}, file = path.join(__dirname, '..', 'assets', 'bodybox.json');
+  let had = null; if (REFRESH) { had = JSON.parse(fs.readFileSync(file, 'utf8')); }
   for (const k of Object.keys(R).sort()) {
-    const m = R[k]; if (!m) { console.log(k.padEnd(14), 'no art measured'); continue; }
+    if (had && !had[k]) continue;
+    const m = R[k]; if (!m) { console.log(k.padEnd(14), 'no art measured'); if (had) table[k] = had[k]; continue; }
     console.log(k.padEnd(14), 'hurt', m.hurt.join('x').padEnd(8), 'art reaches', String(m.l).padStart(4), 'left', String(m.r).padStart(4), 'right', String(m.top).padStart(4), 'up   (' + m.px + ' px, ' + m.room + ')');
     table[k] = { l: m.l, r: m.r, top: m.top, w: m.hurt[0], h: m.hurt[1] };
   }
-  if (!PRINT) { fs.writeFileSync(path.join(__dirname, '..', 'assets', 'bodybox.json'), JSON.stringify(table) + '\n'); console.log('wrote assets/bodybox.json (' + Object.keys(table).length + ' bodies)'); }
+  if (had) for (const k of Object.keys(had)) if (!table[k]) { table[k] = had[k]; console.log(k.padEnd(14), 'not met in any room: its row kept'); }
+  if (!PRINT) { fs.writeFileSync(file, JSON.stringify(table) + '\n'); console.log('wrote assets/bodybox.json (' + Object.keys(table).length + ' bodies)'); }
 })().catch(e => { console.error(e); process.exit(1); });
