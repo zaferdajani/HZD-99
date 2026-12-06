@@ -215,6 +215,11 @@ const TAG = process.env.SEAM_LOOK_TAG || '';
   // wait for the floors to have their art: a bake made before the rock slab
   // arrives is the procedural stand-in, on both sides alike, and proves nothing
   await page.waitForFunction(() => typeof rockBakeReady === 'function' && rockBakeReady('A'), { timeout: 30000 }).catch(() => {});
+  // ...and the grass's own picture: since 2026-12-05 nothing grows until it has arrived (game.js
+  // paintFringe, grass.js grassWants), and the first crossing is walked inside one synchronous turn,
+  // so A1 -> A6 was measured standing on a verge whose picture had not loaded yet (0%) and seen
+  // across the seam a turn later, once it had (40%)
+  await page.waitForFunction(() => typeof grassImg !== 'function' || !!grassImg(GRASS_ART[FRINGE_KIND.A]), { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(1500);
 
   const shot = async (name) => {
