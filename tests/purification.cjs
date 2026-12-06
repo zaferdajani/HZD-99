@@ -3,7 +3,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs');const {chromium
 const p=await b.newPage({viewport:{width:960,height:540}}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
 await p.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');await p.waitForFunction(()=>typeof purificationBegin==='function');
 await p.evaluate(async()=>{window.requestAnimationFrame=()=>0;const s=newSave(1);s.time=99;Object.assign(s.flags,{woke:1,tut:1,heal:1,crystal:1,nfBreak:1,bossChime:1});startGame(s);loadRoom('A4');G.dialog=G.wake=G.cut=G.meet=G.bossEntry=null;G.state='PLAY';G.enemies=[];G.projs=[];G.tut=null;for(const k of Object.keys(MEDIA_SRC.images))mediaFetch(k,1);await new Promise(r=>setTimeout(r,4000));delete PURIFICATION_MOVIES.glitch;window.__tick=(n)=>{for(let i=0;i<n;i++){update(1/60);clearP();}};});
-const initial=await p.evaluate(()=>{const b=G.boss;b.st='idle';b.meet=false;b.hp=0;b.die();return{state:G.state,alive:!b.dead,hp:b.hp,paid:!!G.save.flags.bossGlitch};});assert.equal(initial.state,'PURIFY');assert.equal(initial.alive,true);assert.equal(initial.paid,false);
+// (where the last blow leaves them: beside him on the floor, as tests/purify-stage.cjs stands her. Since the lair
+// (2026-12-04) he sleeps on his painted rock at the room's far end, so killed at load he lay further from her
+// entry than the staging's walk covers in its 3.4 s, and she was asked to purify him from 336 px away)
+const initial=await p.evaluate(()=>{const b=G.boss;b.st='idle';b.meet=false;
+ player.x=b.x-player.w-40;{const g=groundColumnAt(player.x+player.w/2);if(g)player.y=Math.min(...g.filter(y=>y>=b.y+b.h-40).concat([Math.max(...g)]))-player.h;}
+ b.hp=0;b.die();return{state:G.state,alive:!b.dead,hp:b.hp,paid:!!G.save.flags.bossGlitch};});assert.equal(initial.state,'PURIFY');assert.equal(initial.alive,true);assert.equal(initial.paid,false);
 // (2026-11-16: the ritual is STAGED first — he comes down, she is walked to him — and only then is she asked)
 const staged=await p.evaluate(()=>{const P=G.purification,b=G.boss,x0=player.x;let n=0;const first=P.phase;while(G.purification&&G.purification.phase==='stage'&&n<400){__tick(1);n++;}
  const g=groundColumnAt(b.cx()),gp=groundColumnAt(player.x+player.w/2);return{first,frames:n,phase:G.purification&&G.purification.phase,gap:Math.round(Math.abs(b.cx()-(player.x+player.w/2))-b.w/2),faces:Math.sign(b.cx()-player.x-player.w/2)===player.face,bossOnFloor:Math.abs(b.y+b.h-Math.min(...g.filter(y=>y>=b.y+b.h-12).concat([1e9])))<3,herOnFloor:Math.abs(player.y+player.h-Math.min(...gp.filter(y=>y>=player.y+player.h-12).concat([1e9])))<3,down:b.stagT>0,walked:Math.round(Math.abs(player.x-x0))};});
