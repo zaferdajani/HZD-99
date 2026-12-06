@@ -16373,7 +16373,6 @@ function updateLesson(dt) {
   if (L.hold > 0) {
     L.hold -= dt;
     if (L.hold <= 0) {
-      if (G.save.flags) G.save.flags['les_' + L.id] = 1;
       G.lesson = null;
       if (typeof TOUCH !== 'undefined' && TOUCH) TOUCH.hi = null;
       persist();
@@ -16383,6 +16382,11 @@ function updateLesson(dt) {
   let ok = false;
   try { ok = M.done(); } catch (e) { ok = false; }
   if (ok && L.t > 0.3) {
+    // LEARNED THE MOMENT SHE DOES IT (tests/lesson.cjs). The flag used to wait for the end of the 1.1 s
+    // tick, so anything that took the frame in that second — a dash through the room's edge (the chip
+    // belongs to its room), the meeting's pages, a death — dropped a lesson she had already done, unsaved:
+    // the next grant taught it again. The tick is the reward; the save is the deed.
+    if (G.save.flags) { G.save.flags['les_' + L.id] = 1; persist(); }
     L.hold = 1.1;
     sfx('pick');
     burst(player.x + player.w / 2, player.y + 4, 14, '#37ffd0', 200, 0.5, 220, 3, true);

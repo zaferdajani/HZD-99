@@ -218,7 +218,7 @@ const SUITE = [
   ['regress',   'boots both builds, walks every room in ROOMS, watches for page errors'],
   ['wake',      'the opening: film, waking floor, move -> jump -> gates -> straight into Ratchet\'s booth'],
   ['wake-room', 'the wake, played: a new game opens black in the Sleep Storage with her in the Cradle; the bulb breaks, the surge runs into the chair, its gauge fills green (recordings, generated pictures), her eyes open and the black lifts; STAND and UNPLUG are one word each beside the picture of her own key or button and answer on keyboard, PlayStation and Xbox pads and the phone; she stands on the ground; either edge takes her out of the door in the road\'s background; the five wake panels are gone'],
-  ['lesson',    'every power teaches itself and completes on real use'],
+  ['lesson',    'every power teaches itself and completes on real use: its card, its lesson in the room she is in, learned (and saved) the moment she does it, gone after its tick, never taught twice — not after a dash through the door before the tick ends, not after a reload'],
   ['nodes',     'all eight Mind Nodes open a puzzle and pay out'],
   ['memnode-retry', 'copying the lights never answers, and a miss at a Mind Node asks again instead of ejecting her'],
   ['denfloor', 'the den stands on one floor — her, the tinker and the table — and a door is a two-second run'],
