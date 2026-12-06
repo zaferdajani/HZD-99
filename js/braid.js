@@ -295,6 +295,8 @@ function brKill(room) {
 // the readout itself, top-centre, in screen space
 function drawBrDelta() {
   const d = G.brDelta; if (!d || d.t <= 0) return;
+  // (its clock runs in play only; under a card it was a second panel of words showing through the card)
+  if (G.state !== 'PLAY') return;
   const k = clamp(d.t / 0.6, 0, 1) * clamp((d.t0 - d.t) / 0.25, 0, 1);
   c.save();
   c.globalAlpha = k;

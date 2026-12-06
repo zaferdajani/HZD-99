@@ -191,7 +191,7 @@ const BENCH_ROOMS = ['A3', 'B3', 'D2', 'E2'];   // (D2: the archive's pod is at 
 const G = {
   state: 'MENU', save: null, grid: null, roomId: '', roomDef: null,
   enemies: [], projs: [], pickups: [], statics: [], boss: null,
-  trans: null, fade: 0, toasts: [], zoneToast: null, lastZone: '',
+  trans: null, fade: 0, toasts: [], noticeQ: [], zoneToast: null, lastZone: '',
   menuIdx: 0, diffIdx: 1, pauseIdx: 0, crestIdx: 0, shopIdx: 0,
   dialog: null, deadT: 0, winT: 0, near: null, time: 0,
   hitStop: 0, flash: 0, rings: [], wrecks: [],
@@ -219,7 +219,21 @@ const G = {
     if (this.meet) return;
     if (typeof storyToast === 'function' && storyToast(text)) return;
     if (typeof menuMsgSet === 'function') menuMsgSet(text);
+    // ...and it waits its turn behind a reward that is being said (G.notice): a line arriving while the
+    // reward's lines are going by joins the end of them instead of stacking a second plate under one
+    if ((this.noticeQ && this.noticeQ.length) || this.toasts.some(q => q.notice)) { this.noticeQ.push(text); return; }
     this.toasts.push({ text, t: typeof toastLife === 'function' ? toastLife(text) : 3 });
+  },
+  // A REWARD IS SAID ONE LINE AT A TIME (owner, 2026-12-06, of NULLFANG purified: a pile of reward lines
+  // on the screen at once — "minimize all the text that we see"). What a guardian's purification pays out
+  // in words is queued here and shown alone, each on its own plate for its reading time, after the cards
+  // and the world's readout (noticePump): never two plates together, never over a card or a spoken line.
+  // tests/k1-lair.cjs K measures every drawn frame of it.
+  notice(text) {
+    text = String(text == null ? '' : text).trim();
+    if (!text) return;
+    if (this.meet) return;
+    (this.noticeQ || (this.noticeQ = [])).push(text);
   },
   breakTile(tx, ty) {
     // The hub's hatch (A2, 12-14) is not handled here any more. It used to be
@@ -324,9 +338,13 @@ const G = {
     // event, not a secret. What waits inside each grotto is its own story.
     {
       const opened = kind === 'alpha' ? 'alpha' : 'boss' + cap;
+      // (NULLFANG's door is named by the goal line the moment he is purified, "Through the lion's door",
+      // and his roar tears its vines in view: a line saying a door opened is one line too many. Owner,
+      // 2026-12-06: the purification's words came as a pile; each now waits its turn, G.notice)
+      const named = kind === 'glitch' && typeof revisedStory === 'function' && revisedStory();
       for (const rid in (typeof GATE_ROOM !== 'undefined' ? GATE_ROOM : {})) {
         if (!gateDoorsAll(rid).some(d => d.need === opened || d.lock === opened)) continue;
-        G.toast(t('cave_open'));
+        if (!named) G.notice(t('cave_open'));
         sfx('chargeReady');
         break;
       }
@@ -382,8 +400,10 @@ const G = {
     const grants = { glitch: 'dash', brood: 'djump', atlas: 'emp', zero: 'key' };
     if (grants[kind]) grantMod(grants[kind]);
     // WHO POINTS HER ON. The lion was the Meadows' gate (world.js A3's climb):
-    // the moment it is free, the world says where the road now goes.
-    if (kind === 'glitch' && typeof revisedStory === 'function' && revisedStory()) G.toast(t('conduits_open'));
+    // the moment it is free, the world says where the road now goes: the goal line, "Through the lion's
+    // door" (js/opening.js op_o_conduits), and his roar tearing the vines off it (js/k2door.js). The
+    // pop-up that said it a third time ('conduits_open') is not raised: few lines, one at a time (owner,
+    // 2026-12-06, the pile of reward lines after his purification).
     // THE CELL. Every guardian was built around one, and it comes out when the
     // guardian stops. NULLFANG's is the one that opens the shop — which is why
     // the trader is standing in the room next door and why he has been dark
@@ -410,7 +430,7 @@ const G = {
     if (tr && !(this.save.relics || []).includes(tr)) {
       if (!this.save.relics) this.save.relics = [];
       this.save.relics.push(tr);
-      this.toast(t('rl_' + tr) + ' — ' + t('rl_' + tr + 'd'));
+      this.notice(t('rl_' + tr) + ' — ' + t('rl_' + tr + 'd'));
     }
     // THE SECOND SWORD IS THE SECOND SAGE'S GIFT (owner, 2026-11-21: "getting
     // the second sword should probably happen while beating the second sage").
@@ -1811,7 +1831,7 @@ function startGame(save) {
   G.impact = null; G.flash = 0; G.hitStop = 0; G.rings = []; if (typeof clearBossVfx === 'function') clearBossVfx();
   if (typeof FXGL !== 'undefined') FXGL.list.length = 0;
   G.lesson = null; G.armLesson = null; G.brDelta = null; G.elemPop = null; G.songWave = null;
-  G.dialog = null; G.toasts = []; G.zoneToast = null; G.lastZone = ''; G.menuMsg = null; G.sceneCaps = null;
+  G.dialog = null; G.toasts = []; G.noticeQ = []; G.zoneToast = null; G.lastZone = ''; G.menuMsg = null; G.sceneCaps = null;
   if (typeof overlayClear === 'function') overlayClear();
   G.tut = null; G.wake = null; G.meet = null; G.break = null; G.trans = null; G.gateWalk = null;
   G.coreFlash = null; G.coresFullT = 0; G.bolt = null; G.wounds = {};
@@ -3768,8 +3788,10 @@ function update(dt) {
     updateCam(player.x + player.w / 2, player.y + player.h / 2, G.roomDef.w * TILE, G.roomDef.h * TILE, dt);
     updateParts(dt);
     infEyeUpdate(dt);
-    for (const tt of G.toasts) tt.t -= dt;
+    // (a notice waits under a spoken line, and its clock with it: toastHeld)
+    if (!toastHeld()) for (const tt of G.toasts) tt.t -= dt;
     G.toasts = G.toasts.filter(tt => tt.t > 0);
+    noticePump();
     if (G.zoneToast) { G.zoneToast.t -= dt; if (G.zoneToast.t <= 0) G.zoneToast = null; }
   }
   else if (G.state === 'DEAD') {
@@ -16323,13 +16345,22 @@ const MOD_LESSON = {
 function lessonStart(id) {
   if (!MOD_LESSON[id]) return;
   if (G.save && G.save.flags && G.save.flags['les_' + id]) return;
-  G.lesson = { id, t: 0, hold: 0 };
+  G.lesson = { id, t: 0, hold: 0, room: G.roomId };
 }
+// THE LESSON BELONGS TO ITS ROOM (owner, 2026-12-06: the Dash Jets chip kept showing after she left into
+// the tunnel). It ends when she has done it, or when she leaves the room it was given in: it is not drawn
+// over the walk through a door, and on the other side of it, it is gone (tests/k1-lair.cjs L).
+function lessonGone(L) { return !!(L && L.room && (G.roomId !== L.room || G.gateWalk || G.trans)); }
 function updateLesson(dt) {
   const L = G.lesson;
   if (!L || !player || player.dead) return;
   const M = MOD_LESSON[L.id];
   if (!M) { G.lesson = null; return; }
+  if (L.room && G.roomId !== L.room) {
+    G.lesson = null;
+    if (typeof TOUCH !== 'undefined' && TOUCH && TOUCH.hi === M.vb) TOUCH.hi = null;
+    return;
+  }
   if (G.brDelta) return;             // it waits behind the world readout (drawLesson)
   if (typeof TOUCH !== 'undefined' && TOUCH && TOUCH.enabled && !G.tut) TOUCH.hi = M.vb || null;
   L.t += dt;
@@ -16361,6 +16392,7 @@ function drawLesson() {
   // same bottom-centre spot), and tutHand(M) — M has no action — named the
   // key '→'. The readout plays first; the chip names the bound DASH control.
   if (G.brDelta) return;
+  if (lessonGone(L)) return;          // she is walking out of its room
   const hand = tutHandPic(M.vb ? tutHand({ action: M.vb.slice(1) }) : '← →');
   tutCard(typeof worldScreenX==='function'?worldScreenX(player.x+player.w/2):player.x+player.w/2-cam.x, typeof worldScreenY==='function'?worldScreenY(player.y-12):player.y-cam.y, hand,
     t('m_' + L.id), t('les_' + L.id), L.hold > 0, L.hold / 1.1);
@@ -16741,13 +16773,18 @@ function drawHUD() {
   // so it is not lost: it waits and is shown, whole, when the talk closes.
   const toastHidden = { SKILLS: 1, CREST: 1, RELICS: 1, MAP: 1, BRAID: 1, PAUSE: 1,
                         CTRL: 1, SHOP: 1, TRIAL: 1, TCFG: 1, CINE: 1, DIALOG: 1 };
-  if (!toastHidden[G.state]) {
+  // ...AND NOT UNDER A SPOKEN LINE (owner, 2026-12-06: "Hold to repair" printed across NULLFANG's "I've been
+  // waiting for you."). A scene's caption (js/overlay.js drawSceneCaption) stands in this same band: while
+  // one is up the notice waits, its clock held, and is shown whole when the line has gone (toastHeld).
+  G.toastDrawn = [];
+  if (!toastHidden[G.state] && !toastHeld()) {
     // ...and it sits in the SKY, not on the floor. At 452 a notification landed
     // squarely on the ground the player and everything hunting her are standing
     // on — a plate makes it legible, it does not make it welcome there. The band
     // under the HUD is the one part of the frame that is empty in almost every
     // room, and it is where the eye already goes for the zone name.
     toastLayout().forEach(R => {
+      G.toastDrawn.push({ text: R.tt.text, x: R.x, y: R.y, w: R.w, h: R.h, notice: !!R.tt.notice });
       const tt = R.tt, y = R.y + 14, w = R.w;
       const a = clamp(tt.t, 0, 1);
       c.font = '700 15px "Segoe UI", Tahoma, sans-serif';
@@ -16794,7 +16831,19 @@ function drawHUD() {
 // lesson chip: on a phone the chip stands in this very band, and "Solved! +10
 // IQ" was printed across "Into the meadow". The stack steps below the chip.
 const TOAST_H = 28, TOAST_STEP = 36;
+// a scene's spoken line is up (js/overlay.js sceneCaption): the notices wait under it, unseen and unspent
+function toastHeld() { return !!(G.sceneCaps && G.sceneCaps.length); }
+// the next line of a reward (G.notice), once the screen has nothing else to be read on it: no other notice,
+// no card open or waiting, no spoil coming, no finishing blow, the world's readout gone, no spoken line
+function noticePump() {
+  const Q = G.noticeQ;
+  if (!Q || !Q.length || G.state !== 'PLAY' || (G.toasts && G.toasts.length) || toastHeld()) return;
+  if (G.dialog || G.spoilQ || G.brDelta || G.finish || G.cut || (typeof OVERLAY_Q !== 'undefined' && OVERLAY_Q.length)) return;
+  const text = Q.shift();
+  G.toasts.push({ text, t: typeof toastLife === 'function' ? toastLife(text) : 3, notice: true });
+}
 function toastLayout() {
+  if (toastHeld()) return [];
   let y0 = ((G.state === 'DIALOG' || G.state === 'OFFER') ? 178 : 146) - TOAST_H / 2;
   const chip = G.tutChip;
   const n = Math.max(1, (G.toasts || []).length);

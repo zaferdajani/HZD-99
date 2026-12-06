@@ -250,13 +250,16 @@ function sceneCaptionTick(dt) {
 }
 function drawSceneCaption() {
   const L = G.sceneCaps;
+  G.capDrawn = [];
   if (!L || !L.length || G.state !== 'PLAY') return;
   let y = 168;
   for (const cr of L) {
     const n = (cr.pages[cr.pg] || []).length || 1;
     y += (n - 1) * CAP_LH / 2;
     const lh = cr.st ? cr.st.lh : CAP_LH;
+    cr.drawn = null;
     drawCaption(cr, Math.min(1, cr.R.t / 0.4) * Math.max(0, 1 - Math.max(0, cr.fade - 0.4) / 0.8), y);
+    if (cr.drawn) G.capDrawn.push(cr.drawn);
     y += (n - 1) * lh / 2 + lh + 18;
   }
 }
@@ -360,6 +363,7 @@ function drawCaption(cr, alpha, yBase) {
   else g2.addColorStop(0.5, 'rgba(4,8,12,0.74)');
   g2.addColorStop(1, 'rgba(4,8,12,0)');
   c.fillStyle = g2; c.fillRect(480 - w2 / 2 - 30, top, w2 + 60, h);
+  cr.drawn = { x: 480 - w2 / 2 - 30, y: top, w: w2 + 60, h };   // its band, where a notice may not stand (G.toastDrawn)
   const y0 = yMid - (n - 1) * LH / 2;
   drawRevealLines(c, cr.R, 480, y0, LH, 'center',
     (str, x, y, al) => ftxt(str, x, y, st ? st.px : 22, st ? st.col : '#eaf4ff', al, 'rgba(0,0,0,0.85)', st ? '700' : '600'));
