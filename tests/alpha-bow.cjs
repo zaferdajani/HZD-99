@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
   const p = await b.newPage({ viewport: { width: 960, height: 540 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.addInitScript(() => { localStorage.setItem('cb_intro_seen', '1'); window.requestAnimationFrame = () => 0; });
-  await p.goto('http://127.0.0.1:8220/index.html');
+  await p.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await p.waitForFunction(() => typeof startGame === 'function', { timeout: 30000 });
   const R = await p.evaluate(async () => {
     const sv = newSave(1); sv.time = 99; sv.storyVersion = 2; Object.assign(sv.flags, { woke: 1, tut: 1, gateOpened: 1, heal: 1, crystal: 1, opNote: 1 });

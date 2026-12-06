@@ -31,7 +31,7 @@ const { chromium } = require('playwright');
   const fight = async (room, mode, bot, r) => {
     const p = await b.newPage({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' });
     p.on('pageerror', e => errors.push(String(e)));
-    await p.goto(process.env.GAME_URL || 'http://127.0.0.1:8220/index.html', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof startGame === 'function');
+    await p.goto(process.env.GAME_URL || 'http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof startGame === 'function');
     const res = await p.evaluate(({ room, mode, bot, seed }) => { window.requestAnimationFrame = () => 0;
       let h = seed * 2654435761 >>> 0; Math.random = () => ((h = Math.imul(h ^ (h >>> 15), 2246822519) + 0x9e3779b9 >>> 0) % 100000) / 100000;
       const sv = newSave(1); sv.time = 99; Object.assign(sv.flags, { tut: 1, woke: 1, 'on_A0B|ratchet': 1, ratchetRepaired: 1, heal: 1, nfMeet: 1, rubbleA5: 1, rubbleCV1B: 1, crystal: 1, pl_cshard: 1, beacon: 1, bossHorn: 1, ghMet: 1, gateOpened: 1 });

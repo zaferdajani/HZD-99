@@ -926,7 +926,12 @@ function alphaQuestOffer() {
 //   walk  when nothing reaches her: it walks in toward its band for this long, at its prowl (open
 //         time, as the far roar's wind-up and rest were — a lope straight at her was measured making
 //         the fight a third shorter for the player who lost it, and the owner asked for easier)
-const ALPHA_REACH = { claw: 200, roar: 230, leap: 300, walk: 0.6, walks: 2 };
+//   open  THE BEAT BETWEEN TWO MOVES IS ONE OPENING, NOT A STACK OF THEM (2026-12-06, tests/openings.cjs:
+//         the roar's rest, a repositioning beat and two walk-ins came to 2.35 s of a body that could not
+//         hurt her — a second gift beside the missed leap). Once this long has passed since its last
+//         move ended, it takes no more beats to walk to its band: it throws whichever move reaches her
+//         from where it stands, and walks only if none does (then she has stood off, and it comes)
+const ALPHA_REACH = { claw: 200, roar: 230, leap: 300, walk: 0.6, walks: 2, open: 0.7 };
 function alphaReach(b) {
   const rr = typeof ALPHA_FX !== 'undefined' ? b.w * 0.5 + 10 + ALPHA_FX.rendReach - 16 : ALPHA_REACH.leap;
   return { claw: ALPHA_REACH.claw, roar: ALPHA_REACH.roar, leap: ALPHA_REACH.leap, rend: Math.max(ALPHA_REACH.leap, rr) };
@@ -1042,6 +1047,8 @@ function alphaStep(b, dt, px, py) {
   if (typeof alphaWitStep === 'function' && alphaWitStep(b, dt, px, py)) return alphaMove(b, dt, adist);
   const airborne = b.st === 'leap';
   if (b.st === 'rest' || b.st === 'idle') b.face = Math.sign(dist) || b.face;
+  // how long it has stood open since its last move ended (ALPHA_REACH.open)
+  b.openT = (b.st === 'rest' || b.st === 'idle') ? (b.openT || 0) + dt : 0;
   // ...and the wake's last beat is no free one: with her already at its throat it moves at once
   if (b.st === 'idle' && !b.called && !b.moveAt && adist <= ALPHA_KIT.close + 40 && b.t > 0.06) b.t = 0.06;
 
@@ -1065,7 +1072,7 @@ function alphaStep(b, dt, px, py) {
       // what a predator circling something actually does.
       b.band = ((b.band == null ? -1 : b.band) + 1) % 3;
       // ...unless a move has gone unthrown too long: its band comes next (THE DECK REMEMBERS, above)
-      { const sb = alphaStarvedBand(b); if (sb != null && b.called) b.band = sb; }
+      { const sb = alphaStarvedBand(b); if (sb != null && (b.called || b.answered)) b.band = sb; }
       b.fired = false; b._tellDur = 0;
       // IT OPENS BY CALLING THEM. The first thing the king does in its own den
       // is put its head back — the fight used to open on a claw from wherever
@@ -1075,7 +1082,11 @@ function alphaStep(b, dt, px, py) {
       // struck three times before it did anything — a free opener). With her inside its leap the king
       // answers her first, from the band that reaches her; the call waits until she stands off.
       if (!b.called && adist > alphaReach(b).leap) { b.called = 1; b.band = 2; b.st = 'broodcall'; b.t = TELL_HEAVY; return alphaMove(b, dt, adist); }
-      if (!b.called) b.band = adist <= ALPHA_KIT.close ? 0 : 1;
+      // ...and ONLY THE FIRST MOVE is that answer. Every rest after it used to be read the same way, so a
+      // player who never stood off was never shown the far band: no howl and no roar in a whole fight
+      // (tests/boss-skill.cjs, the kit — 2026-12-06). After the answer the bands turn as they always did,
+      // and the far band's howl is the call.
+      if (!b.called && !b.answered) { b.answered = 1; b.band = adist <= ALPHA_KIT.close ? 0 : 1; }
       const packRoom = G.enemies.filter(e => !e.dead && isWolf(e)).length < ALPHA_KIT.packMax;
       // It walks to the band first — but only for so long. She moves faster
       // than it does, so "wait until you are in range" is a condition she can
@@ -1091,7 +1102,9 @@ function alphaStep(b, dt, px, py) {
       // hurt her while it paces), and tests/openings.cjs measured the claw's
       // opening at 1.2 s with the old walk on top of its rest — a gift on the
       // move that was meant to be the stingy one.
-      if (!inBand && (b.reposN = (b.reposN || 0) + 1) < 2) {
+      const spent = (b.openT || 0) >= ALPHA_REACH.open;   // (ALPHA_REACH.open: the opening has been had)
+      if (!inBand && !spent && (b.reposN = (b.reposN || 0) + 1) < 2) {
+        b.goBand = b.band;                          // (walk to THIS band: alphaMove read the held one, and backed off)
         b.t = 0.2; b.band = (b.band + 2) % 3;      // hold the band, walk to it
         return alphaMove(b, dt, adist);
       }
@@ -1101,7 +1114,9 @@ function alphaStep(b, dt, px, py) {
       // use — the leap kicked off her, the bite held her, the roar froze her.
       // The next move is the close pair (the shortest tell, and it always
       // opens), and it waits an extra beat first so the opening is unmissable.
-      if ((b.denied || 0) >= 3) { b.denied = 0; b.band = 0; b.t = 0.7; return alphaMove(b, dt, adist); }
+      // (band 2 held, walking to 0: the rotation above turns it to the close pair at the next commit — it
+      // used to hold 0, which the rotation turned to the middle band's leap)
+      if ((b.denied || 0) >= 3) { b.denied = 0; b.band = 2; b.goBand = 0; b.t = 0.7; return alphaMove(b, dt, adist); }
       b.alphaAlt = !b.alphaAlt;
       // NO MOVE IS THROWN THAT CANNOT TOUCH HER (owner, 2026-11-27: "the wolf is doing shockwaves
       // even when I'm away from it, which is irrelevant and does not serve a purpose. It does not
@@ -1137,13 +1152,13 @@ function alphaStep(b, dt, px, py) {
       // the band's own move does not reach her. It WALKS IN for it first (open time, the beat the
       // whiff and the far roar used to be), twice; then it throws the move that does reach her,
       // nearest first — and if none does, it keeps walking
-      else if ((b.walkN = (b.walkN || 0) + 1) <= ALPHA_REACH.walks) { b.band = (b.band + 2) % 3; b.t = ALPHA_REACH.walk; b.alphaAlt = !b.alphaAlt; b.walkIn = 1; return alphaMove(b, dt, adist); }
+      else if (!spent && (b.walkN = (b.walkN || 0) + 1) <= ALPHA_REACH.walks) { b.goBand = b.band; b.band = (b.band + 2) % 3; b.t = ALPHA_REACH.walk; b.alphaAlt = !b.alphaAlt; b.walkIn = 1; return alphaMove(b, dt, adist); }
       else if (adist <= R.claw) claw();
       else if (adist <= R.roar && b.band === 2) roar();
       else if (adist <= R.leap) leap();
       else if (adist <= R.rend) rend();
-      else { b.band = (b.band + 2) % 3; b.t = ALPHA_REACH.walk; b.alphaAlt = !b.alphaAlt; b.walkIn = 1; return alphaMove(b, dt, adist); }
-      b.walkN = 0; b.walkIn = 0;
+      else { b.goBand = b.band; b.band = (b.band + 2) % 3; b.t = ALPHA_REACH.walk; b.alphaAlt = !b.alphaAlt; b.walkIn = 1; return alphaMove(b, dt, adist); }
+      b.walkN = 0; b.walkIn = 0; b.goBand = null; b.reposN = 0;
     }
   } else if (b.st === 'clawwarn' || b.st === 'bitewarn') {
     // it STEPS INTO the swing rather than planting and swinging at air — which
@@ -1255,7 +1270,7 @@ function alphaStep(b, dt, px, py) {
     b.vx *= Math.pow(0.02, dt);
     if (b.t <= 0) { b.st = 'rest'; b.t = bossRest(b, 1.15); }
   } else if (b.st === 'broodcall') {
-    b.windT = TELL_HEAVY;
+    b.windT = TELL_HEAVY; b.called = 1;          // (from the far band too: that howl is the call)
     b.vx *= Math.pow(0.05, dt);
     if (b.t <= 0) { b.st = 'howl'; b.t = 0.45; b.fired = false; }
   } else if (b.st === 'howl') {
@@ -1318,8 +1333,10 @@ function alphaMove(b, dt, adist) {
     // (the far band stands off to HOWL — the pack's call needs no reach — and comes in to ROAR, whose
     // stun does: the next commit flips alphaAlt, so a howl is next when it is false now)
     const howlNext = !b.alphaAlt && G.enemies.filter(e => !e.dead && isWolf(e)).length < ALPHA_KIT.packMax;
-    const tgt = b.band === 0 ? Math.max(ALPHA_KIT.close * 0.55, b.w * 0.5 + 34)   // (close, never INTO her: a walk that ends inside her was a body blow nobody threw)
-              : b.band === 1 ? (ALPHA_KIT.close + ALPHA_KIT.near) * 0.5
+    // (walking to a band it has chosen, it walks to THAT band: b.band holds the one before it until it commits)
+    const band = (b.st === 'rest' || b.st === 'idle') && b.goBand != null ? b.goBand : b.band;
+    const tgt = band === 0 ? Math.max(ALPHA_KIT.close * 0.55, b.w * 0.5 + 34)   // (close, never INTO her: a walk that ends inside her was a body blow nobody threw)
+              : band === 1 ? (ALPHA_KIT.close + ALPHA_KIT.near) * 0.5
               : howlNext ? ALPHA_KIT.near * 1.25 : ALPHA_REACH.roar * 0.7;
     // close if the gap is bigger than the band wants, back off if it is
     // smaller, and stand still inside a dead band so it does not jitter on the

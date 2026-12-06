@@ -18,7 +18,7 @@ const { chromium } = require('playwright');
   try {
     const page = await browser.newPage({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' });
     const errors = []; page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(process.env.GAME_URL || 'http://127.0.0.1:8220/index.html', { waitUntil: 'domcontentloaded' });
+    await page.goto(process.env.GAME_URL || 'http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => typeof startGame === 'function');
     console.log('── alpha-kit — the rend, the fury, the quake, and what every old move wears now');
     const stage = `
