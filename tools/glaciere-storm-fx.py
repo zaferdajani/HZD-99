@@ -93,7 +93,9 @@ def mix(name, layers, seconds, peak=0.85):
         i = round(t * SR); n = min(out.size - i, v.size)
         if n > 0:
             out[i:i + n] += v[:n] * amp
-    out *= np.clip(np.arange(len(out))[::-1] / (SR * 0.05), 0, 1)
+    # the tail law (tests/tails.cjs: the last 25 ms 35 dB under the peak): 50 ms of fade left
+    # glc_storm_tell and hf_land at -29 dB, still hot; 120 ms (or a third of a short take)
+    out *= np.clip(np.arange(len(out))[::-1] / (SR * min(0.12, len(out) / SR / 3)), 0, 1)
     out = np.tanh(out * 1.6); out *= peak / (np.max(np.abs(out)) + 1e-7)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-',
                     '-c:a', 'libvorbis', '-q:a', '5', os.path.join(SFX, name + '.ogg')], input=out.astype('<f4').tobytes(), check=True)
