@@ -70,19 +70,9 @@ He asks: **"Be honest."** · "I'm looking for your honest description."
 
 ## Commands
 
-```bash
-node build.cjs; node tests/serve.cjs & # :8220
-node tests/run.cjs; npm run app:pack
-```
-
-What bites:
-
-- `build.cjs` **concatenates** `js/*.js`: two files declaring one `const` = a
-  black page. `node --check` it, then build.
-- **Nothing in code may name a file not on disk.** After art changes:
-  `node tools/lowres.cjs`, `node tools/roomassets.cjs`, then build.
-  Film: `tools/faststart.cjs`; plate: `tools/defringe.cjs --check`.
-- **Never edit or rebuild a tree a harness is using.**
+Build, serve (:8220), run, pack, and what bites — the concatenation, files on
+disk: skill `engine-map`, its first section.
+**Never edit or rebuild a tree a harness is using.**
 
 ## Where the rest is
 

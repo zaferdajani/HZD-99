@@ -58,7 +58,10 @@ const engine=process.env.QA_BROWSER==='webkit'?webkit:chromium;
    const rooms=[];for(const id of ['W1','W2','A0','A0B','A1','CV1','A3']){
      stage(id);player.x=Math.min(300,G.roomDef.w*TILE/2);player.y=300;tick(70);
      updateCam(player.x+player.w/2,player.y+player.h/2,G.roomDef.w*TILE,G.roomDef.h*TILE,1);
-     rooms.push({id,zoom:cam.zoom,x:worldScreenX(player.x+player.w/2),y:worldScreenY(player.y+player.h/2)});
+     // (the wake room is framed closer, by the owner's order — "single room, zoomed in, just like Ratchet's own room":
+     // js/wakeroom.js WR.room over the exploration camera; every other room is the exploration camera itself)
+     const want=1.52*(id==='W1'&&typeof WR!=='undefined'?WR.room:1);
+     rooms.push({id,zoom:cam.zoom,want,x:worldScreenX(player.x+player.w/2),y:worldScreenY(player.y+player.h/2)});
    }
    // Actual charge/landing states retain locomotion at running velocity.
    player.on=true;player.vx=300;player.chargeT=.5;player.landT=.1;player.idleT=0;
@@ -89,7 +92,7 @@ const engine=process.env.QA_BROWSER==='webkit'?webkit:chromium;
  // moves with it: 0.253 * 0.80 = 0.202. The window is the same +-0.03; only
  // its centre follows the zoom, and it is never widened to absorb one.
  assert(result.body.viewportRatio>=.172&&result.body.viewportRatio<=.232,'protagonist fraction '+result.body.viewportRatio);record('actual rendered hero size',result.body);
- assert(result.rooms.every(r=>r.zoom===1.52&&r.x>40&&r.x<920&&r.y>80&&r.y<520));record('seven room camera/framing transitions',result.rooms);
+ assert(result.rooms.every(r=>Math.abs(r.zoom-r.want)<1e-9&&r.x>40&&r.x<920&&r.y>80&&r.y<520));record('seven room camera/framing transitions',result.rooms);
  // The critical-motion gate now names the pending STATE rather than a fixed
  // 'gait' label ('loading:run_b', not 'loading:gait') so the diag panel can
  // tell which strip is missing; the guarantee under test is unchanged — a

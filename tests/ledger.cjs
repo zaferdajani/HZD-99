@@ -39,7 +39,7 @@ const moved = [['docs/OWNER_ORDERS.md', ['NO BACKLOG RECITALS', 'NO LIGHT ROUND 
   ['docs/SESSION_FLEET.md', ['ONE BRANCH', 'THE SESSION FLEET', 'KINGDOMS ARE THE UNIT']],
   ['.claude/skills/terrain-doors/SKILL.md', ['NO RIGHT ANGLES', 'THE ROOF LAW', 'MACHINE RING']],
   ['.claude/skills/platform-delivery/SKILL.md', ['RULE ZERO', 'RULE ONE']],
-  ['.claude/skills/engine-map/SKILL.md', ['## Architecture', '## Audio', 'How the build works', 'gravehorn.js']]];
+  ['.claude/skills/engine-map/SKILL.md', ['## Architecture', '## Audio', 'How the build works', 'gravehorn.js', 'Commands and what bites', 'Nothing in code may name a file not on disk']]];
 const lost = []; for (const [f, keys] of moved) { const t = read(f); if (!t) { lost.push(f + ' is missing'); continue; } for (const k of keys) if (!t.includes(k)) lost.push(f + ' has lost "' + k + '"'); if (!md.includes(f.replace('.claude/skills/', '').replace('/SKILL.md', '')) && !md.includes(f)) lost.push('the index does not point to ' + f); }
 check('F  nothing was lost: every moved section is where the index says', lost.length === 0, lost.slice(0, 4));
 const idx = [...md.slice(md.indexOf('## Where the rest is')).matchAll(/skills? ((?:`[a-z-]+`[, ]*)+)/g)].flatMap(m => [...m[1].matchAll(/`([a-z-]+)`/g)].map(q => q[1]));

@@ -3,6 +3,23 @@ name: engine-map
 description: The map of the engine — what lives in each file of js/, the row for every system (bosses, the pack, the cats, the agents, the map, the shop, the gear screen, rings, decks, the rig), how build.cjs concatenates the sources and what that breaks, global state, rendering, audio, style, testing and character art classes. Load before editing any file in js/ or tools/, when looking for where something lives, and when a build boots to a black page.
 ---
 
+## Commands and what bites (moved from CLAUDE.md, 2026-12-06, unedited)
+
+```bash
+node build.cjs; node tests/serve.cjs & # :8220
+node tests/run.cjs; npm run app:pack
+```
+
+What bites:
+
+- `build.cjs` **concatenates** `js/*.js`: two files declaring one `const` = a
+  black page. `node --check` it, then build.
+- **Nothing in code may name a file not on disk.** After art changes:
+  `node tools/lowres.cjs`, `node tools/roomassets.cjs`, then build.
+  Film: `tools/faststart.cjs`; plate: `tools/defringe.cjs --check`.
+- **Never edit or rebuild a tree a harness is using.**
+
+
 # The engine, file by file
 
 Moved from `CLAUDE.md` on 2026-11-17, unedited. **Keep it current**: a change
