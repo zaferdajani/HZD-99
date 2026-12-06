@@ -63,7 +63,7 @@ const FIGHTS = [
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
-  await page.goto('http://127.0.0.1:8220/index.html');
+  await page.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await page.waitForFunction(() => typeof startGame === 'function', { timeout: 20000 });
   const fails = [];
   const check = (name, ok, detail) => {
@@ -159,8 +159,14 @@ const FIGHTS = [
           // (...or standing on ground a jump above it. The Alpha climbs the den's
           // hulk now — it used to stop at its foot, which is where she hid — and
           // a rest taken up there is one jump away, not out of reach.)
-          const gcol = typeof groundColumnAt === 'function' ? groundColumnAt(b.cx()) : null;
-          const stood = !!(gcol && gcol.length) && Math.abs((b.y + b.h) - Math.min.apply(null, gcol)) <= 10;
+          // (anywhere under its body, not only under its centre: 2026-12-06, the king's bite stepped it onto
+          // the hulk's lip — feet on the rock at the box's edge, its centre over the slope below — and a rest
+          // stood on that rock measured 50 ms of 567 as out of reach)
+          let stood = false;
+          if (typeof groundColumnAt === 'function') for (let gx = b.x + 4; gx <= b.x + b.w - 4 && !stood; gx += 8) {
+            const gcol = groundColumnAt(gx);
+            if (gcol && gcol.length && Math.abs((b.y + b.h) - Math.min.apply(null, gcol)) <= 10) stood = true;
+          }
           frames.push({ st: b.st, reach: !AIR && (dy <= 60 || (stood && dy <= 200)), dx: Math.round(dx), moved });
         }
         // sort the frames and cut the openings
