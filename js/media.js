@@ -2252,6 +2252,23 @@ function mediaAudio(k) {
     .then(buf => { MBUF[k] = buf; })
     .catch(() => {});
 }
+// The tail of the sound bank yields the line to a film for as long as it plays
+// (a film needs none of it; skipping the film ends the wait) and to a score that
+// has not buffered for at most 40 s, so a stream that can never buffer cannot
+// hold the effects back; after three minutes it goes regardless.
+let AUDIO_TAIL_T0 = 0;
+function audioTailWait() {
+  const now = Date.now();
+  if (!AUDIO_TAIL_T0) AUDIO_TAIL_T0 = now;
+  const age = now - AUDIO_TAIL_T0;
+  if (age > 180000) return false;
+  try {
+    if (typeof G !== 'undefined' && G && G.state === 'CUT') return true;
+    const n = typeof RECNODE !== 'undefined' ? RECNODE : null;
+    if (age < 40000 && n && n.el && !n.el.error && n.el.readyState < 4) return true;
+  } catch (e) {}
+  return false;
+}
 let mediaAudioLoaded = false;
 function loadMedia() {
   if (mediaAudioLoaded || typeof AC === 'undefined' || !AC) return;
@@ -2262,9 +2279,21 @@ function loadMedia() {
   // four at a time, a third of a second apart: the tail is fully in memory
   // about a second and a half later, without ever being in competition with
   // the sounds the player can already trigger
+  // ...AND NOT WHILE THE SCORE OR A FILM IS STILL ON ITS WAY IN. 375 effects are
+  // 7.5 MB on an iPhone (the AAC tier); on a first visit (a private tab, owner
+  // 2026-12-06) they went out with the opening's music and film, the opening's
+  // theme never got a full second in fourteen, and the watchdog gave it up for
+  // the title track. The tail waits while the stream that is playing has not
+  // buffered or a film is on screen — the sounds she can trigger are the CORE
+  // set above, already in; the rest are minutes away from being needed.
   const drain = () => {
-    for (let i = 0; i < 4 && rest.length; i++) mediaAudio(rest.shift());
-    if (rest.length) setTimeout(drain, 320);
+    if (audioTailWait()) { setTimeout(drain, 600); return; }
+    // the room's pictures first: while any sheet is on the wire the tail goes
+    // one at a time, so a stand-in is never left on screen behind a queue of
+    // effects nobody has triggered yet
+    const art = typeof MEDIA_PEND !== 'undefined' && Object.keys(MEDIA_PEND).length > 0;
+    for (let i = 0; i < (art ? 1 : 4) && rest.length; i++) mediaAudio(rest.shift());
+    if (rest.length) setTimeout(drain, art ? 600 : 320);
   };
   setTimeout(drain, 320);
 }

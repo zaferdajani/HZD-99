@@ -6221,7 +6221,13 @@ function videoLight() {
   if (packaged) return false;
   const c = (typeof navigator !== 'undefined') &&
     (navigator.connection || navigator.mozConnection || navigator.webkitConnection);
-  if (!c) return false;                       // unknown: assume a desk, give it the master
+  // unknown: a desk gets the master — but a TOUCH device that will not say is
+  // every iPhone (Safari has no navigator.connection), on whatever line it is
+  // on. The light cut is the same frame size at half the bytes; on a phone's
+  // screen nobody sees the difference, and on a first visit the master made the
+  // opening crawl while it fought the rest of the game for the line (owner,
+  // 2026-12-06, a private tab: "very low in frame rate... because it's very slow")
+  if (!c) return (typeof navigator !== 'undefined' && (navigator.maxTouchPoints || 0) > 0);
   if (c.saveData) return true;
   const t = c.effectiveType || '4g';
   return t === 'slow-2g' || t === '2g' || t === '3g';

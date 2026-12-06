@@ -138,7 +138,19 @@ function musKick() {
     const t = el.currentTime || 0, now = Date.now();
     if (n.lastT !== t || el.paused || hidden || el.readyState >= 3 || !n.movedAt) n.movedAt = now;
     n.lastT = t;
-    if (el.error || el.networkState === 3 || now - n.movedAt > 6000) {
+    // A STREAM STILL ARRIVING IS NOT A DEAD ONE. On a first visit over a phone
+    // line the opening's theme took longer than six seconds to buffer, and three
+    // rebuilds later it was marked dead and the title track played instead
+    // (owner, 2026-12-06: "It fell back to the old music instead of the regular
+    // music"). A rebuild only starts the download again; while data came in
+    // within the last six seconds, the clock standing still means wait.
+    // ...and a track that has not played a note yet is WAITING, not stalled: no
+    // fallback can sound sooner than the track already on the wire, so it gets
+    // forty-five seconds before anything else is tried. Only a real error (or no
+    // source at all) gives it up before that.
+    const arriving = (n.progAt && now - n.progAt < 6000 && el.readyState < 3)
+      || (!n.played && now - (n.bornAt || now) < 45000);
+    if (el.error || el.networkState === 3 || (now - n.movedAt > 6000 && !arriving)) {
       const key = n.key, gain = n.target, nm = MUS.name;
       MUS_FAILS[key] = (MUS_FAILS[key] || 0) + 1;
       if (t > 0 && !MUS_RESTART.test(key)) MUS_POS[key] = t;
@@ -196,6 +208,10 @@ function playRecorded(key, gain) {
       seek();
       el.addEventListener('loadedmetadata', seek, { once: true });
     }
+    // bytes arriving: the stream is LATE, not broken (musKick below)
+    el.addEventListener('progress', () => { node.progAt = Date.now(); });
+    el.addEventListener('playing', () => { node.played = true; });
+    node.bornAt = Date.now();
     ['pause', 'stalled', 'suspend', 'waiting', 'ended'].forEach(ev =>
       el.addEventListener(ev, () => setTimeout(musKick, 150)));
     RECNODE = node;
