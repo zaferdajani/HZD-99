@@ -3340,6 +3340,24 @@ function doInteract(s) {
         }
       };
     }
+    // THE JOINED BLADE IS CAST BEFORE THE FURNACE (owner, 2026-12-04: the dragon's beam is jumped "unless I do have
+    // the throwing sword skill ... which NPC will forge it"; 2026-12-06: "Do what's best"). The connector used to lie
+    // behind FURNACE CHOIR's own arena, so the throw that splits his breath could never exist in his fight. Patch-7,
+    // whose forge stands before the Foundry's gate, casts it the first time she comes to him carrying both blades:
+    // the second is the Prowler's, so the road is NULLFANG -> the Prowler -> Patch-7 -> the Furnace. The old pickup
+    // in C4 stays the way in for a save that walked past him. tests/connector-forge.cjs.
+    const patchForging = s.extra === 'patch' && !isHero() && typeof weaponOwned === 'function' && weaponOwned('dual') && !weaponOwned('joined');
+    if (patchForging) {
+      after = () => {
+        if (weaponOwned('joined')) return;
+        G.save.flags.sr_connector = 1; G.save.flags.connectorForged = 1;
+        grantWeapon('joined');
+        persist();
+        if (typeof sfx === 'function') sfx('chargeReady');
+        G.flash = Math.max(G.flash || 0, 0.5);
+        showItem(t('i_connector'), t('i_connectord'));
+      };
+    }
     // ...and the first thing out of their mouth is what they make of her NOW.
     // AFTER the errand branch, not before it: an NPC with a job outstanding
     // replaces `lines` wholesale, so a greeting written above it is thrown away
@@ -3408,6 +3426,8 @@ function doInteract(s) {
     }
     if (typeof survivorStory === 'function') lines = survivorStory(s, lines);
     if (typeof ctlFill === 'function') lines = lines.map(ctlFill);   // {JUMP} -> her own bound control
+    // the forging is said alone: his two lines, nothing stacked in front of them (few words to read)
+    if (patchForging) lines = t('d_patch_forge').slice();
     G.dialog = { name: t('n_' + s.extra), lines, i: 0, npc: s.extra, onEnd: after };
     G.state = 'DIALOG'; npcSay(s.extra, 0);
   } else if (s.type === 'term') {

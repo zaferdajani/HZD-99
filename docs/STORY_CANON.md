@@ -219,7 +219,7 @@ Extra histories may expand the foundation but are not owner-confirmed facts.
 | 5 | Return to the NPC | Forge one cleansing sword |
 | 6 | Reach and free the first sage | Begin restoring the kingdoms |
 | 7 | Later find a second sword | Permanently unlock two separate swords |
-| 8 | Later find a separate connector | Unlock a joined double-bladed weapon |
+| 8 | Bring both swords to Patch-7's forge in the Foundry, before the Furnace: he casts the connector (owner, 2026-12-06) | Unlock a joined double-bladed weapon; its returning throw splits FURNACE CHOIR's breath |
 
 **THE DOOR TO KINGDOM 2 (owner, 2026-11-25).** The robot story leaves the Meadows
 through a door in NULLFANG's arena (A4), of the Conduits' own make and grown over

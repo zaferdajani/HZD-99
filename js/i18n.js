@@ -1647,6 +1647,7 @@ const STORY_OCT4_TEXT = {
 // js/story-opening.js), never a hard-coded key.
 const STORY_ORDER_TEXT = {
   en: {
+    d_patch_forge: ['Two purifier blades? Hand them here.', 'A connector, cast from Foundry steel: now they are one. Throw it and it comes back.'],
     nf_break1_road: 'NULLFANG comes along the road from his enclosure and stops. The purple goes out of him. He is looking at you, and nothing is driving it.',
     rl_sigil3d: 'Hidden on a ledge in the Foundry tower. The last seal of the old vault.',
     vault_where3: 'The third seal was carried down into the Foundry tower.',
@@ -1736,6 +1737,7 @@ const STORY_ORDER_TEXT = {
     intro2: "Then an evil robot hijacked Mother's song… and machine after machine answered.",
   },
   ar: {
+    d_patch_forge: ['نصلا تطهير؟ أعطيني إياهما.', 'وصلة من فولاذ المسبك: صارا سلاحاً واحداً. ارميه فيعود إليك.'],
     nf_break1_road: 'يأتي ناب العدم على الطريق من حظيرته ويتوقف. ينطفئ البنفسجي فيه. ينظر إليك، ولا شيء يقوده.',
     rl_sigil3d: 'مخبّأ على حافّة في برج المسبك. آخر أختام القبو القديم.',
     vault_where3: 'حُمل الختم الثالث نزولاً إلى برج المسبك.',
@@ -1825,6 +1827,7 @@ const STORY_ORDER_TEXT = {
     intro2: 'ثم اختطف روبوت شرير أغنية الأم… وأجابت آلة بعد آلة.',
   },
   tr: {
+    d_patch_forge: ['İki arındırıcı kılıç mı? Ver bakalım.', 'Dökümhane çeliğinden bir bağlayıcı: artık tek silah. Fırlat, geri döner.'],
     nf_break1_road: 'NULLFANG ağılından yol boyunca gelir ve durur. Mor ondan çekilir. Sana bakıyor ve onu hiçbir şey sürmüyor.',
     rl_sigil3d: 'Dökümhane kulesinde bir çıkıntıda saklı. Eski kasanın son mührü.',
     vault_where3: 'Üçüncü mühür aşağıya, Dökümhane kulesine taşındı.',
@@ -1914,6 +1917,7 @@ const STORY_ORDER_TEXT = {
     intro2: 'Sonra kötü bir robot Anne’nin şarkısını kaçırdı… ve makine makine ardına cevap verdi.',
   },
   zh: {
+    d_patch_forge: ['两把净化之剑？给我。', '用铸造厂的钢铸一个连接器：现在它们合而为一。掷出去，它会回来。'],
     nf_break1_road: 'NULLFANG沿着道路从围栏那边走来，停下了。他身上的紫光褪去。他看着你，没有任何东西在驱使他。',
     rl_sigil3d: '藏在铸造厂高塔的一处岩架上。旧金库的最后一枚封印。',
     vault_where3: '第三枚封印被带进了铸造厂的高塔。',
@@ -2003,6 +2007,7 @@ const STORY_ORDER_TEXT = {
     intro2: '后来，一个邪恶的机器人劫持了母亲的歌……机器一台接一台地回应了。',
   },
   ru: {
+    d_patch_forge: ['Два очищающих клинка? Давай сюда.', 'Соединитель из стали литейной: теперь это одно оружие. Брось — оно вернётся.'],
     nf_break1_road: 'NULLFANG выходит на дорогу от своего загона и останавливается. Фиолетовое уходит из него. Он смотрит на тебя, и ничто им не управляет.',
     rl_sigil3d: 'Спрятана на уступе в башне Литейной. Последняя печать старого хранилища.',
     vault_where3: 'Третью печать унесли вниз, в башню Литейной.',

@@ -48,6 +48,13 @@ function stripLineComments(src) {
   return out.join('\n');
 }
 const files = require('./source-files.json').map(f => stripLineComments(fs.readFileSync('js/' + f + '.js', 'utf8')));
+// A PAGE THAT DOES NOT PARSE IS NEVER WRITTEN: one stray quote in one file stops the whole game at its loading
+// screen, on every platform at once. Every source, and the joined script the pages carry, must compile here.
+{
+  const vm = require('vm'), names = require('./source-files.json');
+  files.forEach((src, i) => { try { new vm.Script(src, { filename: 'js/' + names[i] + '.js' }); } catch (e) { console.error('build refused: js/' + names[i] + '.js does not parse: ' + e.message); process.exit(1); } });
+  try { new vm.Script(files.join('\n'), { filename: 'game-script' }); } catch (e) { console.error('build refused: the joined game script does not parse: ' + e.message); process.exit(1); }
+}
 let roomAssets='null'; try{roomAssets=fs.readFileSync('assets/roomassets.json','utf8').trim();}catch(e){}
 // where every hostile body's eyes are, per cell of its art (tools/eyemap.cjs) — the infection's eye smoke anchors to it
 let eyeMap='{}'; try{eyeMap=fs.readFileSync('assets/eyes.json','utf8').trim();}catch(e){}

@@ -498,6 +498,10 @@ as the supercharged two swords stuck together with the piece that we will find l
 jumps. The joined sword's returning throw splits the beam in two, forking up and down at its end. Open: where the
 connector is found, by which challenge, and who forges it (canon: the connector unlocks the joined weapon; today it
 is gated AFTER the Furnace, so it must move before him for the counter to exist).
+→ **Decided 2026-12-06 ("Do what's best"):** Patch-7, the Tinker, casts the connector in his forge (C5B, off C2,
+before the Furnace's gate) the first time she brings both blades; the second blade is the Prowler's. The old pickup
+behind the Furnace (C4) stays only for a save that walked past him. tests/connector-forge.cjs. GLACIERE's throne:
+redrawn for D3's six-tile crown, the fight kept (prompts: docs/logbook/web/glaciere_throne.md).
 
 ## 2026-12-04 — the sages wait for her, and speak once
 
