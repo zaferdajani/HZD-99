@@ -40,7 +40,7 @@ const IOU_MAX = 0.86;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
-  await page.goto('http://127.0.0.1:8220/index.html');
+  await page.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await page.waitForFunction(() => typeof startGame === 'function', { timeout: 20000 });
 
   const r = await page.evaluate(async () => {
@@ -73,9 +73,12 @@ const IOU_MAX = 0.86;
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const q = cv.getContext('2d', { willReadFrequently: true });
     const shot = {};
+    // the plate set is measured where it is still how he is drawn: outside his den (npcKey reads the room)
+    const ridKeep = G.roomId, svKeep = G.save.storyVersion; G.roomId = 'A0'; G.save.storyVersion = 1;   // (the current story keys him to his den everywhere: the set lives on in an old save's camp)
     for (const pose of poses) {
       q.clearRect(0, 0, W, H);
-      const shim = { x: 0, y: 0, w: s.w, h: s.h, extra: 'ratchet', room: 'A0B', t: 0, _tk: null };
+      // (outside the den: in it he is only ever his job's art — see the den checks below)
+      const shim = { x: 0, y: 0, w: s.w, h: s.h, extra: 'ratchet', room: 'A0', t: 0, _tk: null };
       q.save(); q.translate(W / 2, BASE); q.scale(Z, Z); q.translate(-shim.w / 2, -shim.h);
       // BUILD THE STATE WITHOUT DRAWING, then draw once. Calling drawTinker to
       // create the rig and again to draw the forced pose leaves BOTH poses on
@@ -217,7 +220,7 @@ const IOU_MAX = 0.86;
     // above would notice if the vent stopped emitting. Force the vent beat and
     // count what it puts into the particle system.
     parts.length = 0;
-    const vs = { x: 0, y: 0, w: s.w, h: s.h, extra: 'ratchet', room: 'A0B', t: 0, _tk: null };
+    const vs = { x: 0, y: 0, w: s.w, h: s.h, extra: 'ratchet', room: 'A0', t: 0, _tk: null };
     tinkerRig(vs);
     vs._tk.pose = 'vent'; vs._tk.t = 9; vs._tk.blew = false;
     drawTinker(q, vs, false);
@@ -226,6 +229,7 @@ const IOU_MAX = 0.86;
     drawTinker(q, vs, false);
     const puff2 = parts.length;
     parts.length = 0;
+    G.roomId = ridKeep; G.save.storyVersion = svKeep;
 
     // ---- THE JOB DOES NOT REPEAT -------------------------------------------
     // The loop checks above ask whether the strip MOVES. This asks the owner's
@@ -252,6 +256,16 @@ const IOU_MAX = 0.86;
       drawTinker(q, js, false);
       seq.push(G.tinkerFrame || '-');
     }
+    // ...SHE WALKS UP AND TALKS (owner, 2026-12-06: "The station appears and disappears ... some poses are not
+    // logical"): he is still his job's art, at the same job, never the other robot
+    const nearSeq = [];
+    player.x = js.x;
+    for (let f = 0; f < 300; f++) {
+      clock += 1 / 60; q.clearRect(0, 0, W, H); G.tinkerFrame = '';
+      drawTinker(q, js, f >= 150);
+      nearSeq.push(G.tinkerFrame || '-');
+    }
+    player.x = s.x + 4000;
     performance.now = realNow;
     const strikes = (G.tinkerStrike || 0) - strike0, jobFrames = seq.filter(x => /^job:/.test(x)).length;
     // A NEW JOB EACH VISIT: six rigs made one after another (six visits) never repeat the job just before
@@ -260,6 +274,8 @@ const IOU_MAX = 0.86;
     player.x = jkeep;
     parts.length = 0;
     const distinct = new Set(seq).size;
+    const jobsSeen = [...new Set(seq.concat(nearSeq).map(x => (x.match(/^job:([a-z]+):/) || [])[1] || x))];
+    const denJobCells = TINKER_JOBS[js._tk.job2] ? TINKER_JOBS[js._tk.job2].cells : 0;
     // normalised autocorrelation, lags from a fifth of a second to five
     // seconds: what fraction of frames match themselves that far back
     let bestLag = 0, bestScore = 0;
@@ -270,7 +286,7 @@ const IOU_MAX = 0.86;
       if (sc > bestScore) { bestScore = sc; bestLag = lag; }
     }
     return { poses, missing, shot, iou, puff, puff2, loopBest, loopWorst, loopFoot, loopPx, loopH, jobMotion,
-             seqLen: seq.length, distinct, bestLag, bestScore, tics: seq.filter(x => x === 'tic').length, strikes, jobFrames, visits };
+             seqLen: seq.length, distinct, jobsSeen, denJobCells, nearOk: nearSeq.every(x => /^job:/.test(x)), bestLag, bestScore, tics: seq.filter(x => x === 'tic').length, strikes, jobFrames, visits };
   });
 
   if (r.err) { console.log('  FAIL ' + r.err); process.exit(1); }
@@ -361,8 +377,13 @@ const IOU_MAX = 0.86;
   // short... make it not repeat". A fixed-rate cycle of any length shows a
   // sharp peak at its period; a job with stages, bursts and varying tempo has
   // no period to find.
-  check('he draws a long, varied sequence', r.seqLen > 900 && r.distinct >= 10,
-        r.seqLen + ' frames, ' + r.distinct + ' distinct');
+  // ONE JOB, ONE STATION, THE WHOLE VISIT (owner, 2026-12-06): the variety is every frame of his job, unrepeated
+  // in rhythm (the period check below), and a different job on the next visit (the visits check)
+  check('he draws a long sequence that uses every frame of his job', r.seqLen > 900 && r.distinct === r.denJobCells,
+        r.seqLen + ' frames, ' + r.distinct + ' distinct of the job\'s ' + r.denJobCells);
+  check('one body and one station in his den: every frame is the one job\'s art', r.jobsSeen.length === 1,
+        JSON.stringify(r.jobsSeen));
+  check('...when she walks up and when he talks too (never the other robot)', r.nearOk);
   check('no short period — he is working, not looping', r.bestScore < 0.55,
         'strongest repeat at ' + (r.bestLag / 60).toFixed(2) + 's matches ' +
         (r.bestScore * 100).toFixed(0) + '% (max 55%)');

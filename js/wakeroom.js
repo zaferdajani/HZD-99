@@ -57,7 +57,10 @@ const WR = {
   surgeLeg: 0.6,           // of the surge's time, the share each leg takes (they overlap by 0.2)
   lit: 1.0,               // how long the black takes to lift, from at.light
   dimSeen: 0.32,          // how much of the Cradle (and her in it) the dark lets through as its gauge fills
-  rise: 1.3, pull: 1.25,  // getting down; the pull (seated: the paw up behind her head, the plug out at `pop`)
+  // getting down: 0.75 s (it was 1.3: her four climb-down cells carried slowly across the floor read as standing up
+  // in slow motion — owner, 2026-12-06: "standing up very slowly in very minimal frame rates"; the 16-frame climb-down
+  // is briefed, docs/logbook/web/wake_room3.md 002); the pull (seated: the paw up behind her head, the plug out at `pop`)
+  rise: 0.75, pull: 1.25,
   pop: 0.8,
   zoomIn: 1.12,           // the push in on her eyes, over the exploration camera
   room: 1.3,              // THE ROOM ITSELF IS CLOSE (owner: "single room, zoomed in, just like Ratchet's own room"):

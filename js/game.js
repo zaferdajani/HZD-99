@@ -681,7 +681,8 @@ function tinkerRig(s) {
     // must not be fetched.
     const all = npcKey(s) === 'A0B|ratchet';
     if (all) {
-      Object.assign(s._tk, { job2: tinkerPickJob(), jc: 0, jlast: -1, jloops: 0, jmax: Math.floor(rnd(3, 6)), jrun: 0, jhold: 0, jfps: 7 });
+      const pre = G.denJob; G.denJob = null;
+      Object.assign(s._tk, { job2: pre || tinkerPickJob(), jc: 0, jlast: -1, jloops: 0, jmax: Math.floor(rnd(3, 6)), jrun: 0, jhold: 0, jfps: 7 });
       mediaFetch('ratchetJob_' + s._tk.job2);
     }
     for (const k in TINKER_PLATE) {
@@ -1079,12 +1080,20 @@ function drawTinker(c, s, talking) {
   // same deal every other sheet in this file has.
   let drew = false;
   // IN HIS DEN HE IS AT ONE OF HIS JOBS: the job's loop, at his plates' size, his feet where he stands
-  if (working && inDen && r.job2 && r.pose !== 'vent') {
+  // ONE BODY IN HIS DEN (owner, 2026-12-06: "the frames are not actually connected to a single storyline ... The
+  // station appears and disappears ... some poses are still, some poses are foggy"). The talk, notice, tic and vent
+  // plates are an older design of him (a taller robot, no necklace); his approved plate (assets/source/logbook/
+  // ratchet/approve_plate_0) is the body of the job sheets, whose station is drawn with him. So in the den he is
+  // only ever the job's art: one job, one station, the whole visit; when she comes close or talks he stops at the
+  // frame where he holds the piece up to look at it — never a cut to the other robot, never the station gone.
+  if (inDen && r.job2) {
     const J = TINKER_JOBS[r.job2], key = 'ratchetJob_' + r.job2, im = MEDIA_RAW[key];
     if (J && im && im.naturalWidth) {
       // NOT A METRONOME: strokes come in bursts at a tempo re-rolled each burst, he dwells on the frame where he
       // holds the piece up to look at it (cell 6), and after a few rounds he puts it down and takes up another job
-      if (r.jhold > 0) r.jhold -= dt;
+      const still = !working;                        // she is at his elbow: he holds the piece and listens
+      if (still) { const look = 6 % J.cells; if (Math.floor(r.jc) % J.cells !== look) r.jc = Math.floor(r.jc) - (Math.floor(r.jc) % J.cells) + look; }
+      else if (r.jhold > 0) r.jhold -= dt;
       else {
         if (!(r.jrun > 0)) { r.jrun = rnd(5, 12); r.jfps = rnd(5, 8.5); }
         const st = dt * r.jfps;
@@ -1093,10 +1102,7 @@ function drawTinker(c, s, talking) {
         const now = Math.floor(r.jc);
         if (now !== before && now % J.cells === 6) r.jhold = rnd(0.5, 1.5);          // he looks at his work
         else if (r.jrun <= 0) r.jhold = rnd(0.15, 0.5);
-        if (now !== before && now % J.cells === 0 && ++r.jloops >= r.jmax) {     // done with this piece
-          r.job2 = tinkerPickJob(); r.jc = 0; r.jloops = 0; r.jmax = Math.floor(rnd(3, 6)); r.jlast = -1;
-          mediaFetch('ratchetJob_' + r.job2);
-        }
+        // (one piece per visit: changing job mid-visit swapped the station out from under him)
       }
       const cell = Math.floor(r.jc) % J.cells;
       const h = (s.h * 2.6) / J.bodyFrac;
@@ -1119,6 +1125,9 @@ function drawTinker(c, s, talking) {
       }
     }
   }
+  // ...and in the den nothing else is ever drawn for him: until his job's sheet is here he is not drawn at all
+  // (it is fetched from the room outside, so it is here when she comes in) — never the other robot standing in
+  if (inDen && r.job2) { if (!drew) mediaFetch('ratchetJob_' + r.job2, true); return true; }
   if (!drew && working && (r.pose === 'work1' || r.pose === 'work2')) {
     // CHECK is the one stage that is a PLATE: he folds over the piece and turns
     // it, which is a different silhouette rather than a different frame of the
@@ -1492,6 +1501,12 @@ function loadRoom(id) {
   surfCurve = null; surfRoom = null;   // the surface curve belongs to the room
   // re-aim the prefetcher: the art for the rooms she can now REACH
   if (typeof preloadRoom === 'function') { try { preloadRoom(id); } catch (e) {} }
+  // the job he will be at in his den is chosen at his door, and its sheet fetched then, so he is there working when
+  // she walks in (drawTinker: nothing stands in for him in the den)
+  if (id === 'A0' && typeof isHero === 'function' && !isHero() && typeof tinkerPickJob === 'function') {
+    if (!G.denJob) G.denJob = tinkerPickJob();
+    try { mediaFetch('ratchetJob_' + G.denJob); } catch (e) {}
+  }
   // ...and what she has left far behind is let go of, over the device's ceiling (js/media.js artTrim)
   if (typeof artTrim === 'function') { try { artTrim(); } catch (e) {} }
   if (typeof k2RoomLoaded === 'function') k2RoomLoaded(id);   // the swamp's raft and its insects (conduits-road.js)
