@@ -73,7 +73,7 @@ const plist = (f) => { const s = read(f); return { has: (k) => s.includes('<key>
       if (noOgg) await page.addInitScript(() => { const real = HTMLMediaElement.prototype.canPlayType; HTMLMediaElement.prototype.canPlayType = function (t) { return /ogg|vorbis/i.test(t) ? '' : real.call(this, t); }; });
       const asked = []; page.on('request', r => { const u = r.url(); if (/\.(ogg|m4a)(\?|$)/.test(u) && /assets\/(sfx|vox|aac)\//.test(u)) asked.push(u.replace(/^.*\/assets\//, 'assets/')); });
       const errors = []; page.on('pageerror', e => errors.push(String(e)));
-      await page.goto(process.env.GAME_URL || 'http://127.0.0.1:8220/index.html', { waitUntil: 'domcontentloaded' });
+      await page.goto(process.env.GAME_URL || 'http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html', { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => typeof startGame === 'function' && typeof audioSrc === 'function');
       const r = await page.evaluate(async () => {
         const out = { ogg: oggOK(), tier: Object.keys(window.AAC_TIER || {}).length, voice: audioSrc(Object.values(window.VOX_FILES || {})[0] || ''), wav: audioSrc('assets/sfx/vox/hzd_yalla.wav'), music: audioSrc('assets/music/mus_title.m4a') };

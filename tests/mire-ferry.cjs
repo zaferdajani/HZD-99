@@ -22,7 +22,7 @@ const { chromium } = require('playwright');
   const p = await b.newPage({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.addInitScript(() => { localStorage.setItem('cb_intro_seen', '1'); window.requestAnimationFrame = () => 0; });
-  await p.goto('http://127.0.0.1:8220/index.html');
+  await p.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await p.waitForFunction(() => typeof startGame === 'function', { timeout: 30000 });
   console.log('── mire-ferry — the culvert, Bilge\'s question, the fare, the raft, the water, the errand');
   const R = await p.evaluate(async () => {

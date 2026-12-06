@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium' });
   try {
     const p = await b.newPage();
-    await p.goto('http://127.0.0.1:8220/index.html');
+    await p.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
     await p.waitForFunction(() => typeof startGame === 'function');
     const r = await p.evaluate(async () => {
       window.requestAnimationFrame = () => 0;

@@ -31,7 +31,7 @@ async function boot(browser, page0) {
   const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(String(e)));
   await page.addInitScript(() => localStorage.setItem('cb_intro_seen', '1'));
-  await page.goto('http://127.0.0.1:8220/' + page0);
+  await page.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/' + page0);
   await page.waitForFunction(() => typeof startGame === 'function' && typeof loadRoom === 'function', null, { timeout: 30000 });
   return { ctx, page, errs };
 }

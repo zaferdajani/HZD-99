@@ -26,7 +26,7 @@ const { measure } = require('../tools/bodybox.cjs');
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
   const fails = [];
   const check = (name, ok, detail) => { console.log('  ' + (ok ? 'ok   ' : 'FAIL ') + name + (detail == null ? '' : '  ' + detail)); if (!ok) fails.push(name); };
-  const url = process.env.GAME_URL || 'http://127.0.0.1:8220/index.html';
+  const url = process.env.GAME_URL || 'http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html';
   try {
     const page = await browser.newPage({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' });
     const errors = []; page.on('pageerror', e => errors.push(String(e)));
