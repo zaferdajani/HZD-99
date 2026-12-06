@@ -8,7 +8,10 @@
 // New Game into the opening film:
 //   A. the film's clips are the light cut (assets/video/light/), never the masters;
 //   B. while the film plays, none of the sound bank's tail goes out (only its core set, before);
-//   C. the opening's theme is never given up: nothing is marked dead, and the title track never plays over it;
+//   C. the film plays under her theme (the title slot's lead): nothing is marked dead, no other track plays, and
+//      the retired history track (mus_intro, owner 2026-12-06: "a redundant one that it was supposed to be deleted")
+//      is neither shipped nor requested;
+//   E. every film shipped is one the game plays (no superseded take left on disk);
 //   D. the watchdog itself: a track that has not played a note yet, twenty seconds in with no error, is still
 //      waiting (not rebuilt, not dead); with a real error it is let go as before.
 const { chromium, devices } = require('playwright');
@@ -54,9 +57,10 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   const tail = reqs.filter(r => r.t > cutAt + 300 && r.t < filmEnd && /^assets\/(sfx|vox|aac)\//.test(r.u) && core.indexOf(r.u) < 0);
   check('B. no sound-bank tail on the wire while the film plays', tail.length === 0, tail.length + ' requests, e.g. ' + tail.slice(0, 3).map(r => r.u).join(' '));
   const dead = seen.length ? seen[seen.length - 1].dead : [];
-  const title = seen.filter(s => s.key === 'mus_title').length;
-  check('C. the opening\'s theme is never given up for the title track', seen.length >= 10 && dead.length === 0 && title === 0,
-    seen.length + ' samples; dead [' + dead.join(',') + ']; title samples ' + title + '; last ' + (seen.length ? seen[seen.length - 1].key : '-'));
+  const other = seen.filter(s => s.key !== 'mus_hero').map(s => s.key);
+  const retired = (await p.evaluate(() => !!(window.MUS_FILES && window.MUS_FILES.mus_intro))) || reqs.some(r => /mus_intro/.test(r.u));
+  check('C. the film plays under her theme, never given up and never the retired history track', seen.length >= 10 && dead.length === 0 && other.length === 0 && !retired,
+    seen.length + ' samples; dead [' + dead.join(',') + ']; other streams [' + [...new Set(other)].join(',') + ']; history track shipped ' + retired);
   const d = await p.evaluate(() => {
     const now = Date.now();
     const mk = (err) => ({ readyState: 0, networkState: err ? 3 : 2, currentTime: 0, paused: false, error: err ? { code: 4 } : null,
@@ -72,6 +76,13 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
     return { waited, letGo };
   });
   check('D. a track not yet started is waited for; a broken one is let go', d.waited && d.letGo, JSON.stringify(d));
+  // E. nothing shipped that the game never plays (owner, 2026-12-06: the history track "was supposed to be
+  // deleted... making it heavier than it should be"): every film on disk is named by the game's code
+  const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+  const code = fs.readdirSync(path.join(root, 'js')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(path.join(root, 'js', f), 'utf8')).join('\n');
+  const films = fs.readdirSync(path.join(root, 'assets/video')).filter(f => /\.(mp4|webm)$/.test(f)).map(f => f.replace(/\.\w+$/, ''));
+  const unplayed = [...new Set(films)].filter(k => !new RegExp("['\"/]" + k + "['\".]|\\b" + k + ":").test(code));
+  check('E. every film shipped is one the game plays', unplayed.length === 0, unplayed.join(' '));
   check('no page errors', errs.length === 0, errs.slice(0, 2).join(' | '));
   await b.close();
   console.log(fails.length ? '\nFAILED: ' + fails.join(', ') : '\nall passed');

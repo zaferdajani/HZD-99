@@ -52,7 +52,7 @@ let RECNODE = null;
 // now picks up where it left off. Fights and fanfares are excluded: those are
 // meant to start at the top every time.
 const MUS_POS = {};
-const MUS_RESTART = /^(boss|mus_boss|mus_null|mus_talon|mus_furnace|mus_glaciere|mus_prism|mus_mother|mus_title|mus_intro|mus_ending|ambient$)/;
+const MUS_RESTART = /^(boss|mus_boss|mus_null|mus_talon|mus_furnace|mus_glaciere|mus_prism|mus_mother|mus_title|mus_ending|ambient$)/;
 // EVERY MUSIC ELEMENT EVER MADE, so exactly one of them can be playing. A
 // stream that was asked for while the page was still silent is not playing and
 // not stopped — it is pending, and the tap that finally unlocks audio can wake
@@ -2842,7 +2842,10 @@ const RECORDED_TRACKS = {
   // back by reordering. mus_boss is the shared fallback behind all of them —
   // authored, so a fallback is still the score.
   title: [['mus_hero', 0.55], ['mus_title', 0.55]],
-  intro: [['mus_intro', 0.75], ['mus_title', 0.55]],
+  // THE OPENING PLAYS UNDER HER THEME. Its own track (mus_intro, the history
+  // prologue's) was retired: the owner heard it on a first visit and called it
+  // "a redundant one that it was supposed to be deleted" (2026-12-06). The file
+  // is gone; the opening keeps the title slot's music, which is still playing.
   A: [['mus_meadows', 0.55]], B: [['mus_conduits', 0.55]], C: [['mus_foundry', 0.55]],
   D: [['mus_archives', 0.55]], E: [['mus_nest', 0.55]], X: [['mus_cache', 0.55]],
   // THE SILT MIRE has its own air (owner, 2026-11-21: "background, music,

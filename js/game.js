@@ -6146,9 +6146,9 @@ function strataTex(zone) {
 // ===========================================================================
 const PURIFY_VID = {
   // THE FORGING — §1d's film: Ratchet at his anvil, the shard, the chest
-  // crystal, ending on the same white flare the grant flashes. It supersedes
-  // sword_gift.mp4 (the tight handover close-up), which stays on disk as good
-  // work but is no longer the moment the quest pays off on.
+  // crystal, ending on the same white flare the grant flashes. It superseded
+  // sword_gift.mp4 (the tight handover close-up), removed 2026-12-06 with the
+  // other redundant media the owner asked to be gone.
   // THE WAKING (owner, 2026-10-12) — she pushes his cell home, the light
   // runs up through him, his visor comes on and he looks down at her. It
   // replaced memory.mp4 (his own hands pulling the cable), which told the
@@ -19590,12 +19590,8 @@ function startCine() {
 function startCineNow() {
   try { purifyGesture(); } catch (e) {}
   G.cine = { i: 0, t: 0 };
-  // THE OPENING HAS ITS OWN SCORE, and until now nothing ever asked for it:
-  // the slot existed, the track sat in assets/music, and setMusic('intro') was
-  // not called from anywhere in the game. So the prologue — a benevolent
-  // broadcast being overwritten into a command, and five guardians going to
-  // their knees — played out under the friendly title theme.
-  setMusic('intro');
+  // The opening plays under the title's music, which is already on: its own
+  // history track was retired (owner, 2026-12-06), see RECORDED_TRACKS in audio.js.
   if (startIntroFilm()) return;
   G.state = 'CINE';
 }
