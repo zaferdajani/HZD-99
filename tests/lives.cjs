@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
   const p = await b.newPage();
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.addInitScript(() => { localStorage.setItem('cb_intro_seen', '1'); window.requestAnimationFrame = () => 0; });
-  await p.goto('http://127.0.0.1:8220/index.html');
+  await p.goto('http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html');
   await p.waitForFunction(() => typeof startGame === 'function', { timeout: 30000 });
   const fails = [];
   const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name + (info ? '  ' + info : '')); if (!ok) fails.push(name); };

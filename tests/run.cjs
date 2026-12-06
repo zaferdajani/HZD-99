@@ -430,6 +430,7 @@ const SUITE = [
   ['k1-lair',   "the lion's lair: he wakes on his rock, lands on her ground and fights; the door under the same rock; the wide painting at every camera limit"],
   ['nf-turn',   'NULLFANG turns as the lion turns: every turn on the ground is the filmed take, never the side view squeezed and mirrored'],
   ['ground-shadow', 'what a body casts lies on the ground under it, smaller and paler the higher it is — never a shadow in the sky'],
+  ['one-plate', 'one line on screen at a time, a line never said twice, and two reward cards given together are both shown'],
   ['fresh-phone', 'a first visit on a phone: the light films, the sound bank waits for the film, the opening theme is never given up while it downloads'],
   ['twin',      'the swirl: four passes, a ring not a punch, and two blades afterwards'],
   ['crystal',   'the purifier: gift, tree, reach, rising finisher, launcher, the throw that returns'],

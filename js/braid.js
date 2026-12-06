@@ -435,14 +435,24 @@ function bossSpoil(kind, pick) {
 // runs a film, or a scripted finishing blow, or a collapse — opening a dialog
 // on top of any of those eats the moment. This queue holds the card until the
 // game is actually back in the player's hands.
+// ...and it is a QUEUE, not a slot. A sage's fall pays a life and then the fork's
+// gift (the Oath, or the spoil) in the same breath; one slot kept only the last,
+// so the "+1 life" card was overwritten and the player was never told the life
+// was theirs (found 2026-12-06 after NULLFANG). Each waits for the one before.
 function spoilLater(sp) {
-  if (sp) G.spoilQ = { name: sp.name, desc: sp.desc, t: 0.7 };
+  if (!sp) return;
+  const card = { name: sp.name, desc: sp.desc, t: 0.7 };
+  if (!G.spoilQ) G.spoilQ = card;
+  else (G.spoilMore = G.spoilMore || []).push(card);
 }
 function updateSpoilQ(dt) {
   const q = G.spoilQ; if (!q) return;
   if (G.state !== 'PLAY' || G.finish || G.dialog) return;
   q.t -= dt;
-  if (q.t <= 0) { G.spoilQ = null; if (typeof showItem === 'function') showItem(q.name, q.desc); }
+  if (q.t <= 0) {
+    G.spoilQ = (G.spoilMore && G.spoilMore.length) ? G.spoilMore.shift() : null;
+    if (typeof showItem === 'function') showItem(q.name, q.desc);
+  }
 }
 
 function brAnswer(pick) {

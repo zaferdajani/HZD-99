@@ -222,6 +222,15 @@ const G = {
     // ...and it waits its turn behind a reward that is being said (G.notice): a line arriving while the
     // reward's lines are going by joins the end of them instead of stacking a second plate under one
     if ((this.noticeQ && this.noticeQ.length) || this.toasts.some(q => q.notice)) { this.noticeQ.push(text); return; }
+    // ONE PLATE AT A TIME, every line (the lair's reward lines were the first; "Saved" stacked over "The
+    // passage is open." was the same pile). A line already on screen or waiting is not said twice; a new one
+    // waits for the plate to clear, and at most three wait — a fourth pushes out the stalest.
+    if (this.toasts.some(q => q.text === text) || (this.toastWait || []).indexOf(text) >= 0) return;
+    if (this.toasts.length) {
+      const W = this.toastWait || (this.toastWait = []);
+      W.push(text); if (W.length > 3) W.shift();
+      return;
+    }
     this.toasts.push({ text, t: typeof toastLife === 'function' ? toastLife(text) : 3 });
   },
   // A REWARD IS SAID ONE LINE AT A TIME (owner, 2026-12-06, of NULLFANG purified: a pile of reward lines
@@ -1831,7 +1840,7 @@ function startGame(save) {
   G.impact = null; G.flash = 0; G.hitStop = 0; G.rings = []; if (typeof clearBossVfx === 'function') clearBossVfx();
   if (typeof FXGL !== 'undefined') FXGL.list.length = 0;
   G.lesson = null; G.armLesson = null; G.brDelta = null; G.elemPop = null; G.songWave = null;
-  G.dialog = null; G.toasts = []; G.noticeQ = []; G.zoneToast = null; G.lastZone = ''; G.menuMsg = null; G.sceneCaps = null;
+  G.dialog = null; G.toasts = []; G.toastWait = []; G.noticeQ = []; G.zoneToast = null; G.lastZone = ''; G.menuMsg = null; G.sceneCaps = null;
   if (typeof overlayClear === 'function') overlayClear();
   G.tut = null; G.wake = null; G.meet = null; G.break = null; G.trans = null; G.gateWalk = null;
   G.coreFlash = null; G.coresFullT = 0; G.bolt = null; G.wounds = {};
@@ -3791,6 +3800,10 @@ function update(dt) {
     // (a notice waits under a spoken line, and its clock with it: toastHeld)
     if (!toastHeld()) for (const tt of G.toasts) tt.t -= dt;
     G.toasts = G.toasts.filter(tt => tt.t > 0);
+    if (!G.toasts.length && G.toastWait && G.toastWait.length && !toastHeld()) {
+      const text = G.toastWait.shift();
+      G.toasts.push({ text, t: typeof toastLife === 'function' ? toastLife(text) : 3 });
+    }
     noticePump();
     if (G.zoneToast) { G.zoneToast.t -= dt; if (G.zoneToast.t <= 0) G.zoneToast = null; }
   }
