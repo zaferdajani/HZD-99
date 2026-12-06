@@ -13609,7 +13609,7 @@ class Boss {
             // tools/castreel.cjs caught the first time every boss fell on film.
             const pk = { glitch: 'pure_beast', brood: 'pure_brood', atlas: 'pure_atlas',
                          zero: 'pure_zero', prism: 'pure_prism' }[this.kind];
-            if (pk) G.toast(t(pk));
+            if (pk) G.notice(t(pk));          // the reward's first line, said alone (G.notice)
           }
           if (this.rewardPend) { this.rewardPend = false; G.onBossDead(this.kind); }
         }
@@ -15854,7 +15854,7 @@ class Boss {
       // a film plays) and reads the moment play resumes.
       const pkF = { glitch: 'pure_beast', brood: 'pure_brood', atlas: 'pure_atlas',
                     zero: 'pure_zero', prism: 'pure_prism' }[this.kind];
-      if (pkF) G.toast(t(pkF));
+      if (pkF) G.notice(t(pkF));          // said alone, after the film and the cards (G.notice)
       sfx('win'); sfx('winSting');   // her motif over the trumpet - a guardian fell
       if (typeof checkEvo === 'function') checkEvo(1, true);   // she grows on THIS frame; the card waits for the cut
       return;
@@ -15875,7 +15875,7 @@ class Boss {
       G.dropScrap(this.cx(), this.cy(), bossScrap(this));
       const pk = { glitch: 'pure_beast', brood: 'pure_brood', atlas: 'pure_atlas',
                    zero: 'pure_zero', prism: 'pure_prism' }[this.kind];
-      if (pk) G.toast(t(pk));
+      if (pk) G.notice(t(pk));
       cleanseBegin(this.x, this.y, this.w, this.h, 'pg_freed', this);
       if (typeof checkEvo === 'function') checkEvo(1, true);
       return;

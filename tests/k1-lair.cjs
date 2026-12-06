@@ -519,6 +519,113 @@ const check = (name, ok, info) => { console.log((ok ? 'ok   ' : 'FAIL ') + name 
   check('I6 his line is a spoken caption (31 px, a 0.9 band), one page in all five tongues',
     ['en', 'ar', 'tr', 'zh', 'ru'].every(l => I.line[l] && I.line[l].px >= 31 && I.line[l].band >= 0.85 && I.line[l].pages === 1), JSON.stringify(I.line));
 
+  // ---- K. AFTER HIS PURIFICATION, ONE LINE AT A TIME (owner, 2026-12-06: a pile of reward lines on the screen at once;
+  // the ledger: "minimize all the text that we see") ------------------------------------------------------------------
+  // The real fight is woken and fought until his line has gone, then the blow that ends it opens the purification; the
+  // film is let run out, every card is read and closed, and every drawn frame after is measured until the last word is
+  // gone: never two notices on screen together, none over a card or beside the world's readout, the readout never
+  // drawn under a card, and the lines said are few: his purification, the trophy, the claw — not the door twice over
+  // (the goal line names it).
+  const K = await p.evaluate(() => {
+    __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(14 * TILE);
+    let T = performance.now();
+    const step = () => { G.toastDrawn = []; G.capDrawn = []; T += 1000 / 60; mainLoop(T); player.iT = 99; };
+    for (let i = 0; i < 60 * 14 && !(G.boss && G.boss.st === 'idle'); i++) step();
+    for (let i = 0; i < 60 * 6; i++) step();
+    const out = { capsAtBlow: (G.sceneCaps || []).length, frames: 0, multi: 0, overCard: 0, withReadout: 0, readoutUnderCard: 0, overCap: 0, lines: [], cards: [], done: false };
+    const F0 = window.ftxt;
+    window.ftxt = function (s) { if (G.brDelta && s === G.brDelta.id && G.state !== 'PLAY') out.readoutUnderCard++; return F0.apply(this, arguments); };
+    const bo = G.boss; bo.hp = 0; purificationBegin(bo);
+    const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    for (let i = 0; i < 60 * 60; i++) {
+      if (G.purification && G.purification.phase === 'hold') { G.purification.armed = true; purificationPointer = true; }
+      if (G.state === 'CUT' && G.cut) { G.cut.ran = true; endPurifyCut(); }
+      if (G.state === 'DIALOG' && G.dialog && G.dialog._age > 1.2) { const d = G.dialog; out.cards.push(dlgLineText(d)); revealSkip(dlgReveal(d)); dialogAdvance(d); }
+      step(); out.frames++;
+      const D = G.toastDrawn || [];
+      if (D.length > 1) out.multi++;
+      if (D.length && G.state !== 'PLAY') out.overCard++;
+      if (D.length && G.brDelta && G.state === 'PLAY') out.withReadout++;
+      for (const r of D) { if (!out.lines.includes(r.text)) out.lines.push(r.text); for (const cp of (G.capDrawn || [])) if (hit(r, cp)) out.overCap++; }
+      if (i > 300 && G.state === 'PLAY' && !G.toasts.length && !(G.noticeQ || []).length && !G.brDelta && !G.dialog && !OVERLAY_Q.length && !G.spoilQ && !G.cut && !G.purification) { out.done = true; break; }
+    }
+    window.ftxt = F0;
+    out.want = { pure: t('pure_beast'), trophy: t('rl_fang') + ' — ' + t('rl_fangd'), claw: grapIntroText(), cave: t('cave_open'), door: t('conduits_open') };
+    out.lesson = G.lesson && G.lesson.id;
+    return out;
+  });
+  check('K1 after his purification every word is read and gone, and never two notices on screen at once (every drawn frame)',
+    K.done && K.multi === 0 && K.lines.length >= 1, JSON.stringify({ done: K.done, frames: K.frames, multi: K.multi, lines: K.lines }));
+  check('K2 ...no notice drawn over a card, beside the world\'s readout, or across a spoken line; the readout never drawn under a card',
+    K.overCard === 0 && K.withReadout === 0 && K.overCap === 0 && K.readoutUnderCard === 0, JSON.stringify({ overCard: K.overCard, withReadout: K.withReadout, overCap: K.overCap, readoutUnderCard: K.readoutUnderCard }));
+  check('K3 ...few lines: his purification and what he gave (at most three, each said once), never the door twice over (the goal line names it)',
+    K.lines.length <= 3 && K.lines.includes(K.want.pure) && K.lines.includes(K.want.trophy) && !K.lines.includes(K.want.cave) && !K.lines.includes(K.want.door),
+    JSON.stringify({ lines: K.lines, cards: K.cards }));
+
+  // ---- L. THE DASH JETS CHIP STAYS IN ITS ROOM (owner, 2026-12-06: it kept showing after she left into the tunnel) ----
+  // Given in the lair and not yet done, it is drawn there; it is not drawn over her walk through the door, and on the
+  // other side the lesson is gone. Done in its room, it ticks and goes, as before.
+  const L = await p.evaluate(() => {
+    const out = { inRoom: 0, walk: 0, after: 0, room: null, lessonAfter: null, walked: false, done: null };
+    const chips = [];
+    const TC = window.tutCard;
+    window.tutCard = function (x, y, hand, label) { if (label === t('m_dash')) chips.push(1); return TC.apply(this, arguments); };
+    const run = (more, fn) => { __fresh(more); loadRoom('A4'); __clear(); G.state = 'PLAY'; G.save.abil = G.save.abil || {}; G.save.abil.dash = 1; G.save.flags.les_dash = 0; G.brDelta = null; fn(); };
+    run({ bossGlitch: 1, sageTame_A4: 1, 'rw_A4>A14': 1 }, () => {
+      const gx = gateWorldX(GATE_STORY.A4); __stand(gx);
+      lessonStart('dash');
+      let T = performance.now();
+      for (let i = 0; i < 20; i++) { chips.length = 0; T += 1000 / 60; mainLoop(T); __clear(); player.iT = 99; out.inRoom += chips.length ? 1 : 0; }
+      keysP.ArrowUp = 1;
+      for (let i = 0; i < 600 && G.roomId === 'A4'; i++) {
+        chips.length = 0; T += 1000 / 60; mainLoop(T); keysP.ArrowUp = 0; __clear(); player.iT = 99;
+        if (G.gateWalk) { out.walked = true; out.walk += chips.length ? 1 : 0; }
+      }
+      out.room = G.roomId;
+      for (let i = 0; i < 60; i++) { chips.length = 0; T += 1000 / 60; mainLoop(T); __clear(); player.iT = 99; out.after += chips.length ? 1 : 0; }
+      out.lessonAfter = G.lesson && G.lesson.id;
+    });
+    // done in its room: it ticks and goes
+    run({ bossGlitch: 1, sageTame_A4: 1, 'rw_A4>A14': 1 }, () => {
+      __stand(10 * TILE); lessonStart('dash');
+      let T = performance.now();
+      for (let i = 0; i < 30; i++) { T += 1000 / 60; mainLoop(T); __clear(); player.iT = 99; }
+      for (let i = 0; i < 120 && G.lesson; i++) { player.dashT = 0.2; T += 1000 / 60; mainLoop(T); __clear(); player.iT = 99; }
+      out.done = { lesson: G.lesson && G.lesson.id, flag: !!G.save.flags.les_dash };
+    });
+    window.tutCard = TC;
+    return out;
+  });
+  check('L1 the Dash Jets chip is drawn in the lair where it was given', L.inRoom > 0, JSON.stringify(L));
+  check('L2 ...not over her walk through the door into the tunnel, and gone on the other side (no chip, no lesson)',
+    L.walked && L.walk === 0 && L.room !== 'A4' && L.after === 0 && !L.lessonAfter, JSON.stringify(L));
+  check('L3 ...and done in its room, it ticks and goes, remembered', L.done && !L.done.lesson && L.done.flag, JSON.stringify(L.done));
+
+  // ---- M. "HOLD TO REPAIR" NEVER ON HIS LINE (owner, 2026-12-06: the repair prompt was printed across "I've been
+  // waiting for you.") ----------------------------------------------------------------------------------------------
+  // She enters hurt and charged; the prompt is raised on the very frame his line appears. Every drawn frame: the
+  // prompt's plate and the line's band never intersect; the prompt is shown, whole, once the line has gone.
+  const M = await p.evaluate(() => {
+    __fresh(); loadRoom('A4'); __clear(); G.state = 'PLAY'; __stand(14 * TILE);
+    G.healToasted = true;
+    const out = { capFrames: 0, both: 0, over: 0, shownAfter: false, raised: false, text: ctlFill(t('heal_hint')) };
+    const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    let T = performance.now();
+    for (let i = 0; i < 60 * 20; i++) {
+      G.toastDrawn = []; G.capDrawn = [];
+      T += 1000 / 60; mainLoop(T); player.iT = 99;
+      if (!out.raised && (G.sceneCaps || []).length) { out.raised = true; G.toasts = []; G.healToasted = false; player.cores = 2; player.volts = player.voltMax(); }
+      const D = G.toastDrawn || [], C = G.capDrawn || [];
+      if (C.length) out.capFrames++;
+      if (C.length && D.length) out.both++;
+      for (const r of D) for (const cp of C) if (hit(r, cp)) out.over++;
+      if (out.raised && !C.length && D.some(r => r.text === out.text)) { out.shownAfter = true; break; }
+    }
+    return out;
+  });
+  check('M1 the repair prompt and his line never overlap: their drawn boxes do not intersect on any frame', M.raised && M.capFrames > 0 && M.over === 0, JSON.stringify(M));
+  check('M2 ...the prompt waits for the line and is shown whole once it has gone', M.shownAfter && M.both === 0, JSON.stringify(M));
+
   // ---- J. THE WIDE PLATE (the owner's GPT art, 2026-12-05: "the wider backdrop: no mirroring, no second sun or cart
   // wheel") ---------------------------------------------------------------------------------------------------------
   // At both ends of the room, in the fight's frame and after it, on the phone (844x390) and at the widest view (16:9):
