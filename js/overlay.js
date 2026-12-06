@@ -233,7 +233,6 @@ function storyToast(text) {
 function sceneCaption(text, voice) {
   const cr = capReader(text, voice ? CAP_VOICE : null); cr.fade = 0;
   (G.sceneCaps || (G.sceneCaps = [])).push(cr);
-  while (G.sceneCaps.length > 3) G.sceneCaps.shift();          // never a wall of text
 }
 function sceneCaptionShown() {
   return !(G.sceneCaps || []).some(cr => !(cr.pg + 1 >= cr.pages.length && revealDone(cr.R)));
@@ -242,17 +241,18 @@ function sceneCaptionRead() { return !(G.sceneCaps || []).some(cr => !capRead(cr
 function sceneCaptionTick(dt) {
   const L = G.sceneCaps;
   if (!L || !L.length) return;
-  for (const cr of L) {
-    capTick(cr, dt); capAutoTurn(cr);
-    if (capRead(cr)) cr.fade += dt;
-  }
-  G.sceneCaps = L.filter(cr => cr.fade <= 1.2);
+  // One readable line at a time. Later lines remain untouched in FIFO order;
+  // they cannot finish off-screen and no fourth line can evict an unread one.
+  const cr = L[0];
+  capTick(cr, dt); capAutoTurn(cr);
+  if (capRead(cr)) cr.fade += dt;
+  if (cr.fade > 1.2) L.shift();
 }
 function drawSceneCaption() {
   const L = G.sceneCaps;
   if (!L || !L.length || G.state !== 'PLAY') return;
   let y = 168;
-  for (const cr of L) {
+  for (const cr of L.slice(0, 1)) {
     const n = (cr.pages[cr.pg] || []).length || 1;
     y += (n - 1) * CAP_LH / 2;
     const lh = cr.st ? cr.st.lh : CAP_LH;

@@ -1,0 +1,11 @@
+
+── tails  — every authored sound decays to silence instead of stopping
+── tails — every authored sound decays to silence instead of stopping (376 files)
+  measured 367 one-shots, skipped 9 loops
+  hottest tails: pr_back.ogg -35.0 dB, jc_nut0.ogg -35.4 dB, metal_heavy_0.ogg -35.6 dB, hzd_hurtbad.wav -35.6 dB
+  ok   every one-shot ends at least 35 dB under its peak, and none starts on a click
+
+OK — nothing is cut; every sound has its decay
+   (tails: 2.6 s)
+
+all 1 harnesses ran

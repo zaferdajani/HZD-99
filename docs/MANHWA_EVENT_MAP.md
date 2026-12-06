@@ -72,19 +72,6 @@ player's input rules.
 
 ## The map
 
-### wake — The cradle
-
-- **Event / trigger:** new game: after the difficulty card, before the waking (wakeStart). Played by its own moment (see the trigger).
-- **Completion flag:** `G.save.panels.seen.wake` (set when it starts; `past.wake` if the save had already passed the event).
-
-| # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
-|---|---|---|---|---|
-| 1 | `assets/manhua/ch1/game/w_cradle.webp` (game: w_cradle) | [0, 0, 1600, 1600] | `pc_w_cradle` | Forgotten in a service cradle, a small maintenance cat slept through the broadcast. |
-| 2 | `assets/manhua/ch1/game/w_eyes.webp` (game: w_eyes) | [0, 0, 1600, 1986] | `pc_w_wake` | Then her eyes came on. |
-| 3 | `assets/manhua/ch1/game/w_sit.webp` (game: w_sit) | [0, 0, 1600, 679] | — (silent) |  |
-| 4 | `assets/manhua/ch1/game/w_unplug.webp` (game: w_unplug) | [0, 0, 1600, 1600] | — (silent) |  |
-| 5 | `assets/manhua/ch1/game/w_quiet.webp` (game: w_quiet) | [0, 0, 1600, 893] | `pc_quiet` | ...quiet. |
-
 ### gate — The city gate
 
 - **Event / trigger:** gateOpened — through the gates, first arrival inside the city (W2 → A0). Played by its own moment (see the trigger).
@@ -176,9 +163,8 @@ player's input rules.
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
 |---|---|---|---|---|
-| 1 | `assets/manhua/ch1/clean/p14.webp` (p14 panel 1) | [23, 18, 1154, 334] | — (silent) |  |
-| 2 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk) | [0, 0, 1600, 1075] | — (silent) |  |
-| 3 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk (his face)) | [650, 215, 900, 452] | `pc_bored` | She was nothing to it. It got bored of her. |
+| 1 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk) | [0, 0, 1600, 1075] | — (silent) |  |
+| 2 | `assets/manhua/ch1/game/m_stalk.webp` (game: m_stalk (his face)) | [650, 215, 900, 452] | `pc_bored` | She was nothing to it. It got bored of her. |
 
 ### break — NULLFANG resists
 
@@ -189,6 +175,17 @@ player's input rules.
 |---|---|---|---|---|
 | 1 | `assets/manhua/ch1/game/break_a.webp` (game: break_a) | [0, 0, 1600, 893] | `pc_b_stop` | The purple went out of him. Nothing was driving him. |
 | 2 | `assets/manhua/ch1/game/break_b.webp` (game: break_b) | [0, 0, 1600, 893] | `pc_b_bell` | Then a bell answered from above the meadow, and the order was written back into him. |
+
+### chime — CHIME
+
+- **Event / trigger:** CHIME silenced (bossChime), once its cell is paid. Plays over the crossing into `A9` if it is already due when she arrives; otherwise in `A9` the moment its event is over.
+- **Completion flag:** `G.save.panels.seen.chime` (set when it starts; `past.chime` if the save had already passed the event).
+
+| # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
+|---|---|---|---|---|
+| 1 | `assets/manhua/ch1/clean/p20.webp` (p20 panel 2) | [425, 49, 725, 505] | `pc_singing` | It was singing at her. |
+| 2 | `assets/manhua/ch1/clean/p20.webp` (p20 panel 4) | [425, 1091, 725, 298] | `pc_nobody` | Destroyed. There was nobody in it. |
+| 3 | `assets/manhua/ch1/game/c_bell.webp` (game: c_bell) | [0, 0, 1600, 679] | `pc_made` | A guardian is a machine that was infected. This was not. It had been MADE by the source of the Song, and there was nothing under the virus to give back. |
 
 ### sage — TALLYMAN
 
@@ -203,17 +200,6 @@ player's input rules.
 | 4 | `assets/manhua/ch1/game/s_cell.webp` (game: s_cell) | [0, 0, 1600, 679] | `pc_cell` | It had counted every machine that fell in the scrap fields — and kept one power cell safe for whoever came with clean light. |
 | 5 | `assets/manhua/ch1/game/sage_rev.webp` (game: sage_rev) | [0, 0, 1600, 893] | `pc_s_point` | It pointed up, toward the climb above the meadow. |
 | 6 | `assets/manhua/ch1/game/sage_bell.webp` (game: sage_bell) | [0, 0, 1600, 679] | `pc_s_bell` · conditional | NULLFANG is still resisting. But CHIME writes the command back whenever he breaks it. |
-
-### chime — CHIME
-
-- **Event / trigger:** CHIME silenced (bossChime), once its cell is paid. Plays over the crossing into `A9` if it is already due when she arrives; otherwise in `A9` the moment its event is over.
-- **Completion flag:** `G.save.panels.seen.chime` (set when it starts; `past.chime` if the save had already passed the event).
-
-| # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
-|---|---|---|---|---|
-| 1 | `assets/manhua/ch1/clean/p20.webp` (p20 panel 2) | [425, 49, 725, 505] | `pc_singing` | It was singing at her. |
-| 2 | `assets/manhua/ch1/clean/p20.webp` (p20 panel 4) | [425, 1091, 725, 298] | `pc_nobody` | Destroyed. There was nobody in it. |
-| 3 | `assets/manhua/ch1/game/c_bell.webp` (game: c_bell) | [0, 0, 1600, 679] | `pc_made` | A guardian is a machine that was infected. This was not. It had been MADE by the source of the Song, and there was nothing under the virus to give back. |
 
 ### free — NULLFANG, free
 

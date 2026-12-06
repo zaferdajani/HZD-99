@@ -59,9 +59,15 @@ function direct(f) {
 const aac = JSON.parse(rd('assets/aac/index.json')), aacOf = Object.fromEntries(Object.entries(aac).map(([k, v]) => [v, k]));
 const low = JSON.parse(rd('assets/lowres/index.json')), lowOf = Object.fromEntries(Object.entries(low).map(([k, v]) => [v, k]));
 const clean = new Set([...js.matchAll(/PANEL_CLEAN\((\d+)\)/g)].map(m => +m[1]));
+// glyphs.js registers the complete 0..15 PlayStation/Xbox button families in a
+// loop. The source-level dependency audit cannot execute that loop, so teach it
+// the same bounded family instead of reporting the four d-pad images as orphans.
+const generatedPadGlyph = f => /^assets\/ui\/prompts\/(?:ps|xb)_(?:[0-9]|1[0-5])\.png$/.test(f)
+  && /for \(let i = 0; i < 16; i\+\+\) ids\.push\('xb_' \+ i, 'ps_' \+ i\)/.test(js);
 function why(f) {
   const stem = path.basename(f).replace(/\.[^.]+$/, '');
   if (LISTING.has(f)) return 'manifest';
+  if (generatedPadGlyph(f)) return 'generated pad glyph';
   if (/(^|\/)(CREDITS|LICEN[CS]E|[A-Za-z-]*OFL)[^/]*$/i.test(f)) return 'licence';
   if (f.startsWith('assets/aac/')) return aacOf[f] && pub.has(aacOf[f]) && why(aacOf[f]) ? 'aac' : null;
   if (f.startsWith('assets/lowres/')) return lowOf[f] && named(js, lowOf[f]) ? 'low' : null;

@@ -1,0 +1,6 @@
+
+── caption-sequence-contract  — scene captions keep every unread line in FIFO order and NULLFANG waits for his line to finish before roaring
+PASS scene captions are lossless FIFO and NULLFANG waits for the line to finish before roaring
+   (caption-sequence-contract: 0.1 s)
+
+all 1 harnesses ran

@@ -158,8 +158,9 @@ three times the hero's height, the Eye's lens in its hood, the sword HUSH (dark 
 every song and had none of its own, so it took Mother's. **Mother is not infected: she is held**, pinned on THE STAVE
 like a note, singing and unable to stop; her own Song does not touch her because she sings it. **MOTHER-V is the shell
 the Unsung grew around her**, singing in her voice: the player breaks it expecting to purify Mother, and finds her
-trapped. THE EYE is the Unsung's face, not a separate final fight. The Unsung is killed, not purified, like its
-agents. The ending answers the opening: the sages fell with the Song; with Mother free, they rise. Full arc:
+trapped. THE EYE is the Unsung's face, not a separate final fight. The Unsung alone is killed, not purified; its
+agents remain purified under the explicit 2026-11-16 ruling above. The ending answers the opening: the sages fell
+with the Song; with Mother free, they rise. Full arc:
 `docs/FINAL_BOSS.md`. This supersedes "The evil robot's final name, motives and ending are not fixed" below.
 
 ## THE WAKE, PLAYED, AND THE CRADLE (owner, 2026-12-02)
@@ -167,8 +168,9 @@ agents. The ending answers the opening: the sages fell with the Song; with Mothe
 The game opens with her asleep in the last occupied chair of the Sleep Storage (the comic's "LEGACY UNITS - SLEEP
 STORAGE"), in the dark. A light bulb by her chair breaks; the break sends one surge down the wires into her chair, the
 machine starts and its gauge goes green, and the chair wakes its sleeper: she wakes by accident, not because anyone
-came (owner, 2026-12-03). The player gets her up and unplugs her (the interact key, twice) and walks her out; on the
-road she comes out of the storage's door. The chair and its charge pod are THE CRADLE, and every save point in the game is a Cradle: resting is sitting back
+came (owner, 2026-12-03). The player presses interact once to unplug her while she is still seated; she gets down by
+herself and walks right to the storage's only exit, then comes out of its door on the road (owner correction,
+2026-12-04). The chair and its charge pod are THE CRADLE, and every save point in the game is a Cradle: resting is sitting back
 in the chair she woke in. `docs/WAKE_ROOM.md`.
 
 ## HER NAME IS HAYA (owner, 2026-12-03)
