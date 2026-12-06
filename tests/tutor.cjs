@@ -89,6 +89,10 @@ const { chromium } = require('playwright');
   // her upward from wherever she stood never got there, and this harness
   // sat at "jump, jump, jump" for nine days while the lessons behind it went
   // unmeasured. Walk her under the shelf, let a frame see it, then jump.
+  // (Since the owner's order of 2026-12-04, 122cf59f, there is no shelf in the air: "jumping up for
+  // a higher terrain to continue running" — the ROAD rises, three tiles of solid ground at once. So
+  // she is walked to the foot of the first rise of more than a walk-up, facing it, the way a player
+  // running right stops there; a shelf, if a room has one again, is found the old way.)
   now = await drive('jump', () => {
     if (G.roomId !== 'W2') { loadRoom('W2'); return; }
     if (!G.tut || !G.tut.jumpShown) {
@@ -97,10 +101,21 @@ const { chromium } = require('playwright');
         if (tileAt(tx, ty) !== '=') continue;
         let fy = ty + 1; while (fy < G.roomDef.h - 1 && !solidAt(tx, fy)) fy++;
         const rise = (fy - ty) * TILE;
-        if (rise >= 64 && rise <= 180) spot = { tx, feet: fy * TILE };
+        if (rise >= 64 && rise <= 180) spot = { x: tx * TILE + 16 - player.w / 2, feet: fy * TILE };
       }
-      if (spot) { player.x = spot.tx * TILE + 16 - player.w / 2; player.y = spot.feet - player.h; }
-      player.on = true; player.vx = 0; player.vy = 0;
+      // the rise: the first column, walking right from the door she came in by, whose ground
+      // stands more than a walk-up over the ground just before it
+      const top = (tx) => { let y = 1; while (y < G.roomDef.h - 1 && !solidAt(tx, y)) y++; return y; };
+      for (let tx = 2; tx < G.roomDef.w - 2 && !spot; tx++) {
+        const rise = (top(tx - 1) - top(tx)) * TILE;
+        if (rise > PLAYER_STEP_UP && rise < 120) spot = { x: tx * TILE - player.w - 4, feet: top(tx - 1) * TILE };
+      }
+      if (spot) {
+        player.x = spot.x; const g = groundColumnAt(player.x + player.w / 2);
+        player.y = (g ? Math.min.apply(null, g) : spot.feet) - player.h;
+      }
+      player.on = true; player.vx = 0; player.vy = 0; player.face = player.faceVis = 1;
+      update(1 / 60);
       return;
     }
     player.on = false; player.vy = -300;
