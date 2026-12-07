@@ -3411,11 +3411,23 @@ class Player {
   updateBoomer(dt) {
     const b = G.boomer;
     if (!b) return;
-    b.t += dt; b.spin += dt * 22;
-    if (b.out) {
-      b.vx *= Math.pow(0.14, dt);            // the air bleeds the throw off
-      if (Math.abs(b.vx) < 130 || b.t > 0.55) { b.out = false; b.set.clear(); }
+    // (a blade put in flight by other code — a harness, an old save's state — starts its flight where it is)
+    if (b.sx == null) { b.sx = b.x; b.sy = b.y; b.dir = Math.sign(b.vx || 0) || 1; b.t = 0; b.home = b.out === false; }
+    b.t += dt; b.spin += dt * 24;
+    (b.trail || (b.trail = [])).push({ x: b.x, y: b.y, spin: b.spin });
+    if (b.trail.length > 7) b.trail.shift();
+    const u = b.t / BOOMER.T;
+    if (!b.home && u < BOOMER.loop) {
+      // the flight: x out to its reach and back; it leaves her paw at hand height, climbs over the far stretch as
+      // it turns, and comes back down the same way — low where the walkers are, high where it turns
+      const px = b.x, py = b.y, a = 2 * Math.PI * u, sn = Math.sin(Math.PI * u);
+      const nx = b.sx + b.dir * BOOMER.R * (1 - Math.cos(a)) / 2;
+      const ny = b.sy - BOOMER.H * sn * sn;
+      b.vx = (nx - px) / Math.max(dt, 1e-3); b.vy = (ny - py) / Math.max(dt, 1e-3);
+      if (b.out && u >= 0.5) { b.out = false; b.set.clear(); }      // it turns: it cuts again on the way home
+      b.x = nx; b.y = ny;
     } else {
+      if (!b.home) { b.home = true; b.out = false; }
       // homing return — to where she IS, not where she stood when she threw
       const tx = this.x + this.w / 2, ty = this.y + this.h / 2 - 4;
       const dx = tx - b.x, dy = ty - b.y, d = Math.hypot(dx, dy) || 1;
@@ -3431,9 +3443,10 @@ class Player {
         return;
       }
     }
-    b.x += b.vx * dt; b.y += (b.vy || 0) * dt;
+    if (b.home) { b.x += b.vx * dt; b.y += (b.vy || 0) * dt; }
     // it cuts both ways, once per pass
-    const bb = { x: b.x - 16, y: b.y - 16, w: 32, h: 32 };
+    // (the spinning blades' own reach: the hit is the drawn shape, drawBoomer's 84 px, the tips' sweep inside it)
+    const bb = { x: b.x - 30, y: b.y - 30, w: 60, h: 60 };
     const targets = G.enemies.concat(G.boss && !G.boss.dead && G.boss.st !== 'intro' && G.boss.st !== 'dorm' && !(typeof nfHidden === 'function' && nfHidden(G.boss)) ? [G.boss] : []);
     for (const e of targets) {
       if (e.dead || e.disabled || e.rescued || b.set.has(e)) continue;
@@ -3451,8 +3464,8 @@ class Player {
         if (e.hp <= 0) e.die(Math.sign(b.vx) || 1, -0.3);
       }
     }
-    // walls turn it around early rather than eating it
-    if (b.out && solidAt(Math.floor((b.x + Math.sign(b.vx) * 16) / TILE), Math.floor(b.y / TILE))) { b.out = false; b.set.clear(); }
+    // a wall, a roof or the floor turns it home early rather than eating it
+    if (!b.home && solidAt(Math.floor((b.x + Math.sign(b.vx) * 16) / TILE), Math.floor((b.y + Math.sign(b.vy || 0) * 10) / TILE))) { b.home = true; b.out = false; b.set.clear(); }
   }
   // ---- THE SWIRL: the twin-blade supercharge --------------------------------
   //
@@ -3528,8 +3541,11 @@ class Player {
     this.chargeT = 0; this.comboT = 0; this.combo = 0;
     this.swing = null; this.swingVis = null; this.atkBuf = 0;
     this.atkCD = 0.5;
-    G.boomer = { x: this.x + this.w / 2, y: this.y + this.h / 2 - 4,
-      vx: dir * 640, vy: 0, t: 0, out: true, spin: 0, set: new Set() };
+    // A REAL BOOMERANG'S FLIGHT (owner, 2026-12-07: "Boomerang should throw the two swords further away. It
+    // should move in a boomerang motion"): seen from the side it climbs as it flies out, turns at the far end
+    // and comes home on a lower curve, a tilted loop — then into her paw wherever she is (BOOMER below)
+    const sx = this.x + this.w / 2, sy = this.y + this.h / 2 - 4;
+    G.boomer = { x: sx, y: sy, sx, sy, dir, vx: dir * 700, vy: 0, t: 0, out: true, spin: 0, set: new Set(), trail: [] };
     this.vx -= dir * 90;
     this.throwPoseT = 0.18; this.catchPoseT = 0;
     this.healT = 0;
@@ -12587,6 +12603,9 @@ function drawCrystalArc(c, pl, mk, sv, p, abody) {
   }
   c.restore();
 }
+// THE BOOMERANG'S FLIGHT: T seconds out and back, R its reach, H how high it climbs where it turns; after `loop`
+// of it, it homes into her paw wherever she is
+const BOOMER = { T: 1.05, R: 390, H: 110, loop: 0.86 };
 // The blade in flight — a dark grip with two white crystal ends, spinning.
 // Drawn in world space from the game's draw pass (after projectiles).
 function drawBoomer(c) {
@@ -12597,17 +12616,18 @@ function drawBoomer(c) {
   c.rotate(b.spin);
   const art=typeof MEDIA_RAW!=='undefined' && MEDIA_RAW.heroJoinedProjectile;
   if(art && art.naturalWidth){
-    const fx=MEDIA_RAW.swingDualFx;
-    // its own spinning light (skillfx 'boomer'), drawn unrotated: the strip turns by itself
-    if(typeof bossVfxReady==='function' && bossVfxReady('sk_boomer')){
-      c.save();c.rotate(-b.spin);drawBossVfxLoop(c,'sk_boomer',G.time||0,0,0,92,b.vx<0,0,0.9);c.restore();
-    } else if(fx && fx.complete && fx.naturalWidth){
-      const cw=fx.naturalWidth/8;
-      c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.55;
-      c.drawImage(fx,3*cw,0,cw,fx.naturalHeight,-38,-38,76,76);c.restore();
+    // NOT THE SUPERCHARGE'S LIGHT (owner, 2026-12-07: the throw "looks so much similar to the supercharged sword
+    // attack"): the joined blades themselves, bigger, spinning, and the path they cut shown by their own
+    // after-images along the loop — never the swirl's ring of light
+    c.restore();
+    const S = 84, tr = b.trail || [];
+    for (let i = 0; i < tr.length; i++) {
+      const p = tr[i], k = (i + 1) / (tr.length + 1);
+      c.save(); c.globalAlpha = 0.32 * k * k; c.translate(p.x, p.y); c.rotate(p.spin);
+      c.drawImage(art, -S / 2 * (0.8 + 0.2 * k), -S / 2 * (0.8 + 0.2 * k), S * (0.8 + 0.2 * k), S * (0.8 + 0.2 * k)); c.restore();
     }
-    // Rotation follows the actual projectile; collision, return and catch are unchanged.
-    c.drawImage(art,-30,-30,60,60);
+    c.save(); c.translate(b.x, b.y); c.rotate(b.spin);
+    c.drawImage(art, -S / 2, -S / 2, S, S);
     c.restore();
     return;
   }
