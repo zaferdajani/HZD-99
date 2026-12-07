@@ -1,0 +1,19 @@
+no,slug,file to deliver,grid,aspect,in the game
+001,talonhost.approve.plate,talonhost.approve.plate__A.png,1,16:9,the design
+002,talonhost.sheet.idle,talonhost.sheet.idle__A.png,4x2,16:9,idle (hangs high over the arena between moves)
+003,talonhost.sheet.walk,talonhost.sheet.walk__A.png,4x2,16:9,glide (travelling across the arena)
+004,talonhost.sheet.run,talonhost.sheet.run__A.png,4x2,16:9,"fast flight (rise, chase)"
+005,talonhost.sheet.air,talonhost.sheet.air__A.png,4x2,16:9,rise from the ground; land on the deck
+006,talonhost.sheet.awake,talonhost.sheet.awake__A.png,4x2,16:9,wake (the fight starts)
+007,talonhost.sheet.atk1,talonhost.sheet.atk1__A.png,4x2,16:9,volley (throws its metal feather blades)
+008,talonhost.sheet.atk2,talonhost.sheet.atk2__A.png,4x2,16:9,swoopwarn / swoop (a low raking pass across the floor)
+009,talonhost.sheet.atk3,talonhost.sheet.atk3__A.png,4x4,16:9,stoopclimb / stoop / its strike (the killing dive)
+010,talonhost.sheet.special1,talonhost.sheet.special1__A.png,4x2,16:9,broodcall (screams; its small drones come)
+011,talonhost.sheet.bind,talonhost.sheet.bind__A.png,4x2,16:9,bind (it has her in its talons)
+012,talonhost.sheet.stuck,talonhost.sheet.stuck__A.png,4x2,16:9,stoopland (its open moment after a missed dive)
+013,talonhost.sheet.hide,talonhost.sheet.hide__A.png,4x2,16:9,"rest / restlow (on the ground, open to her blade)"
+014,talonhost.sheet.hurt,talonhost.sheet.hurt__A.png,4x2,16:9,hurt; daze (the break: down on its chest)
+015,talonhost.sheet.end,talonhost.sheet.end__A.png,4x2,16:9,defeat; its purification
+016,talonhost.fx.feather,talonhost.fx.feather__A.png,4x2,16:9,the volley's projectiles
+017,talonhost.bg.aerie,talonhost.bg.aerie__A.png,1,21:9,"room B4, widened to fit it"
+018,talonhost.film.purify,talonhost.film.purify__A.mp4,video,"16:9 video, 10 s",assets/video/purify_brood.mp4 (replaces it)
