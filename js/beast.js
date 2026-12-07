@@ -1310,10 +1310,11 @@ const BEAST_TURN = { key: 'beastStudioTurn', cells: 24, k: 1, ax: 0.7 };
 // see real live lion rotating, whether it's from the back or the front"). Two painted turns of 16 poses each, cut in
 // the filmed turn's own frame (tools/nf-turn-cut.py, the owner's GPT sheets): turning to face HER he comes round
 // toward the camera — his face, both eyes, the fangs, full on half way — and turning away from her he goes round
-// through his haunches. Chosen once as the turn begins and held to its end; each pose is blended into the next
-// (beastStrip), so sixteen drawings play as one motion. The filmed take stays as the fallback until they land.
-const BEAST_TURN_FRONT = { key: 'beastStudioTurnFront', cells: 16, k: 1, ax: 0.7, blend: true };
-const BEAST_TURN_BACK = { key: 'beastStudioTurnBack', cells: 16, k: 1, ax: 0.7, blend: true };
+// through his haunches. Chosen once as the turn begins and held to its end. These are already sixteen authored
+// poses across a half-second turn; dissolving whole bodies between them doubles paws, tails and haunches at play
+// scale. Use the nearest painted pose without a full-sprite crossfade. The filmed take stays as the fallback.
+const BEAST_TURN_FRONT = { key: 'beastStudioTurnFront', cells: 16, k: 1, ax: 0.7 };
+const BEAST_TURN_BACK = { key: 'beastStudioTurnBack', cells: 16, k: 1, ax: 0.7 };
 // THE LANDED LION IS LONGER THAN THE STANDING ONE: forepaws 47 strip px ahead
 // of where they stand at rest, hind paws 14 behind (the take's `feet`, cell 29
 // against cell 0). There are no frames between that stretch and the stand, so

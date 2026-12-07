@@ -1,5 +1,10 @@
 # The final arc: THE UNSUNG
 
+> **Production status — concept and generation brief only (2026-12-02).** The Unsung, HUSH, the Stave,
+> the Underscore, the three-movement encounter and the ending reel are not runtime gameplay yet. Existing Eye
+> and MOTHER-V source sheets are archived candidates, not proof that this finale is approved, wired or observed.
+> Track approval, cutting, runtime consumers, localization, tests and gameplay-size captures separately.
+
 The owner's order, 2026-12-01: *"give grok the ultimate enemy concept, the one that controlled mother ...
 the gamer will think that he is going to release mother, but instead they will see mother trapped,
 unaffected by her song because she is the one who sings it, but trapped behind something flashy,
@@ -105,8 +110,9 @@ voice**. The screen inverts into the Underscore.
 - The Eye stays open the whole verse, so this is the reckoning.
 - It is short: three openings, and it is over.
 
-**The end.** The agents were killed, not purified, and so is their maker. When HUSH breaks, the Unsung
-comes apart from the inside. The Song it stole pours out of it as light and runs back along the five
+**The end.** The agents were purified under the owner's 2026-11-16 ruling. Their maker is different: the Unsung
+alone is killed, not purified. When HUSH breaks, the Unsung comes apart from the inside. The Song it stole pours
+out of it as light and runs back along the five
 lines into Mother. She cuts the Stave with her own note. The Underscore turns right side up.
 
 ## The closure: the opening, answered
