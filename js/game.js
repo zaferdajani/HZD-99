@@ -3124,7 +3124,9 @@ function findNear() {
     if ((s.type === 'chest' || s.type === 'riddle') && s.opened) continue;
     const dx = (player.x + player.w / 2) - (s.x + s.w / 2);
     const dy = (player.y + player.h / 2) - (s.y + s.h / 2);
-    const reach = s.type === 'npc' ? npcReach(s) : 46;
+    // (Bilge stands on his raft past the dock's end, a stride out over the water: talk reaches him from the
+    // dock's last boards — owner, 2026-12-07: "there's no way to actually start a dialogue with it")
+    const reach = s.type === 'npc' ? npcReach(s) : s.type === 'ferry' ? 104 : 46;
     if (Math.abs(dx) < reach && Math.abs(dy) < 60) {
       const d = dx * dx + dy * dy;
       if (d < bestD) { bestD = d; best = s; }
@@ -14725,6 +14727,9 @@ function drawBreakHint() {
   // yet taught, beside a pocket that is not on the lesson. One instruction at
   // a time: the tell waits until the walk is behind her.
   if (G.tut && !fl.tut && TUT_ROOMS[G.roomId] !== undefined) return;
+  // ...and never over someone she can talk to, or anything she can use: one thing asked at a time (owner,
+  // 2026-12-07, at Bilge: the loose rock's line stood over him and no talk was offered)
+  if (G.near) return;
   const fracture = typeof brHas === 'function' && brHas('fracture');
   const brittle = (tx, ty) => {
     const q = tileAt(tx, ty);

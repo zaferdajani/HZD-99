@@ -17,7 +17,7 @@ No session remembers; this is what he ALREADY corrected.
 | 15× | **A boss is beaten by fighting it: no one move repeated, no place to hide, never easy, never long, built on its signature move and its weak point; its arena framed 15% in from whole, sliding sideways only** — sweep every boss with its bot | "a easy hack" · "I can just simply hide where the crystal is" · "he was super easy to beat" · "a place where the lion goes inside and hide" · "the sword is weak" · "should not move with me" · "decrease zoom in with 15%" | `boss-skill` `gravehorn` `gravehorn-ground` `alpha-run` `fight-seal` `tallyman` `nf-dash` `nf-phase2` `mirejaw` `boss-ladder` `nf-ambush` `boss-cam` `hit-count` `alpha-reach` `fair-hits` |
 | 15× | **All art, video and structures come from Higgsfield or GPT, never faked by code, in its own colour, never washed grey; keep only what he agreed and the game uses; every prompt he pastes exact** — CC0 he asks for, credited | "You are not good at it. You can create the code... but not the art." · "boss attk graphics so basic" · "only keep the ones that we agreed on" · "supposed to be deleted" · "absolutely not a crocodile skin" · "still using the linear circles and linear attacks" · "color saturation and contrast is horrible" · "instead of the actual power" · "The splash needs a real animation, not one picture growing" · "not very precise and accurate" · "code drawn shapes instead of actual ones" · "No bare arc()/stroke() circles" · "the light surge electricity was not clear enough" · "should not exist anymore" | `water` `artbible` `boss-vfx` `archive-clean` `sewer` `neural-tree` `grade` `prompt-paste` `wake-room` `vfx-primitives` `fresh-phone` `no-standin` `fight-art` · skills `art-bible` `rig-animation` |
 | 13× | **Terrain is shaped ground she stands on, in every kingdom** — never squares, straight lines or decoration; a deck only where it is the way up, and solid; grass painted, edgeless, bending underfoot | "No 90-degree elevation or walls in all game" · "instead of these green lines" · "squares stuck together" · "patches of square-shaped grasses stuck together" · "segments and fragments" · "missing the bottom segment" · "sharp edges and straight lines for the ground" · "jumping up for a higher terrain to continue running" | `kingdom-ground` `seam` `ring-pads` `fired-art` `grass` `palm-ledges` `ground-seamless` `palm-trunk` `arena-ground` `archives-climb` `wake-room` · skill `terrain-doors` |
-| 10× | **Tell the player what they have, where to go and why** | "I'm confused. I have no idea where I am" · "the arrow keeps directing me back to the gate entrance" · "no direct way that tells me how to switch" · "to direct the player to it" · "does not show any life" · "instead of these silly tags" · "The purpose is unclear" · "does not tell how to unlock it" · "the arrow is directing to the right while your video is going to the left" | `shop-ask` `gear-how` `map-read` `route-arrow` `arm-lesson` `marble-glint` `foe-bar` `char-menu` `neural-tree` `wake-room` |
+| 11× | **Tell the player what they have, where to go and why** | "I'm confused. I have no idea where I am" · "the arrow keeps directing me back to the gate entrance" · "no direct way that tells me how to switch" · "to direct the player to it" · "does not show any life" · "instead of these silly tags" · "The purpose is unclear" · "does not tell how to unlock it" · "the arrow is directing to the right while your video is going to the left" · "no way to actually start a dialogue" | `shop-ask` `gear-how` `map-read` `route-arrow` `arm-lesson` `marble-glint` `foe-bar` `char-menu` `neural-tree` `wake-room` `ferry-talk` |
 | 10× | **An enemy is HEARD over the score, on a phone, as a real animal or a real material — recorded, never oscillators, never the same hit twice; the score never dies** — measure the level | "There is no sound for the howling" · "alfa still has no sound" · "why music stoped ?" · "why arent you looking for free libraries for voices ???" · "the old geeky useless sounds" · "keep the music playing under the roar" · "fell back to the old music" · "I need juice to be in the game for all kingdoms and enemies" | `juice` `meet` `voice-heard` `whatplays` `media-container` `hit-voices` `nf-phase2` `fight-foley` `howl-pace` `fresh-phone` |
 | 8× | **A door is an object that leads somewhere new; in a floor, a hole in broken ground; one ring to a frame, nothing in it** | "neon doors?" · "pods... superimposed on doors" · "a hole in the ground" · "The city gate now is gone" | `ring-gate` `city-gate` `ring-pads` `ring-wake` `pod-door` `purify-stage` `sewer` `k1-lair` |
 | 8× | **Taps answer; turning the phone brings the game up, plays smooth (low by default), every ✕ closes, a key moves one cell** — on a phone, upright first | "User stuck on rotate with nothing" · "Standard resolution should be low" · "Can't close" · "takes me to the end of the table" · "Screen non responsive" · "most of the assets are not showing" · "very low in frame rate" · "Loading is taking so much time" | `rotate` `qual-default` `menu-close` `neural-tree` `touch-wake` `slow-line` `fresh-phone` `page-weight` |
@@ -54,13 +54,13 @@ He asks: **"Be honest."** · "I'm looking for your honest description."
 
 ## How to work here
 
-- **Finish the whole task**: build, test, ship, verify live.
+- **Finish the whole task**: build, test, ship, verify.
   Never claim unverified or weaken a test.
 - **Report what shipped**; he decides: `docs/ART_QUEUE.md`.
 - **One branch**: `claude/clawbyte-repo-migration-byhyl8`. Fetch first.
-  Verify, push, mirror to `main`, `odyssey`. Never force-push or
-  reset others' work. Built pages: rebuild, not hand-merge.
-- **Live:** https://zaferdajani.github.io/HZD-99/ (the only URL).
+  Verify, push, mirror to `main`, `odyssey`. Never force-push.
+  Built pages: rebuild, not hand-merge.
+- **Live:** https://zaferdajani.github.io/HZD-99/ only.
 - **Story**: `docs/STORY_CANON.md` wins.
 - **RULE ZERO**: author full quality; tools derive cheap tiers.
 - **RULE ONE**: web, phone, app, desktop are ONE build. After
@@ -69,7 +69,7 @@ He asks: **"Be honest."** · "I'm looking for your honest description."
 
 ## Commands
 
-Build, serve, run, pack: skill `engine-map`, first section.
+Build, serve, run, pack: skill `engine-map`.
 **Never edit or rebuild a tree a harness is using.**
 
 ## Where the rest is

@@ -69,7 +69,8 @@ const LP_ROAD = [
   // game.js meetStep
   ['meeting', 'A2', () => lpSet('nfMeet')],
   // game.js, the Deaf System's log
-  ['beacon', 'CV2', () => lpSet('beacon')],
+  // (the way down to the caves is cut through a loose floor and a hollow wall: both lessons are behind her)
+  ['beacon', 'CV2', () => lpSet('beacon', 'taughtFloor', 'taughtWall')],
   // gravehorn.js: met, then driven off (ghGone: bossHorn, ghWon, the horn-star suit)
   ['gravehorn', 'CV3', () => { lpSet('ghMet'); ghGone(lpBody('horn')); }],
   // entities.js: the stone broken (pl_cshard) and the marble in her bag (questTake)
