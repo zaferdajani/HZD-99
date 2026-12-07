@@ -94,6 +94,8 @@ console.log('── landing-points — every pod, loaded as the story would have
       for (const d of gateDoorsAll(id)) {
         G.gateWalk = null;
         player.x = gateWorldX(d) - player.w / 2; player.y = (def.h - 3) * TILE; player.vx = 0;
+        // (a door reached only on the floor — the lair's, under its rock — is tried standing on the floor)
+        if (d.floorOnly) { player.y = (def.h - 2) * TILE - player.h; player.on = true; }
         if (typeof ringAsleep === 'function' && ringAsleep(d)) G.save.flags[ringWakeKey(d)] = 1;
         if (gateEnter() && G.gateWalk && G.gateWalk.to === d.to) out.push(d.to);
         G.gateWalk = null;
@@ -331,10 +333,10 @@ console.log('── landing-points — every pod, loaded as the story would have
     press('GP_D'); out.padCell = sel() === pods[1];
     press('GP_BACK'); out.padBack = G.state === 'MENU';
     // the names: kingdom headings in the game's words, each pod named, all in the window
-    out.heads = LP.rows.filter(r => r.head).map(r => t('z_' + r.k));
+    out.heads = LP.rows.filter(r => r.head).map(r => t(r.k === 'fights' ? 'lp_fights' : 'z_' + r.k));
     out.names = LP.rows.filter(r => !r.head).map(r => r.room + ':' + r.name);
     // every language has every word
-    const keysL = ['lp_menu', 'lp_title', 'lp_test', 'lp_kept', 'lp_before', 'lp_grotto', 'lp_pod', 'lp_with', 'lp_hint_k', 'lp_hint_t'];
+    const keysL = ['lp_menu', 'lp_title', 'lp_test', 'lp_kept', 'lp_before', 'lp_grotto', 'lp_pod', 'lp_with', 'lp_hint_k', 'lp_hint_t', 'lp_fights', 'lp_fight'];
     out.langs = [];
     for (const l of LANGS) {
       LANG = l.id;
@@ -354,7 +356,7 @@ console.log('── landing-points — every pod, loaded as the story would have
   check('...and at the bottom it stops on the last pod, the view following', I.bottom && I.scrolled);
   check('Esc goes back to the title', I.escBack);
   check('a pad opens it, moves one cell and backs out', I.padOpen && I.padCell && I.padBack, JSON.stringify({ o: I.padOpen, c: I.padCell, b: I.padBack }));
-  check('grouped by kingdom in the game\'s own names (' + I.heads.length + ')', I.heads.length >= 6 && I.heads.every(h => h && !/^z_/.test(h)), I.heads.join(' > '));
+  check('grouped by kingdom in the game\'s own names (' + I.heads.length + ')', I.heads.length >= 6 && I.heads.every(h => h && !/^(z_|lp_)/.test(h)), I.heads.join(' > '));
   console.log('       ' + I.names.join('  |  '));
   check('every word in all ' + 5 + ' languages, every pod named in each', !I.langs.length, I.langs.slice(0, 6).join(' | '));
   check('the rows fit the panel', I.fit);

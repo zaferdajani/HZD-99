@@ -247,12 +247,92 @@ function lpRows() {
   for (const p of pods) if (first[p.k] == null || p.step < first[p.k]) first[p.k] = p.step;
   pods.sort((a, b) => (first[a.k] - first[b.k]) || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0) || (a.step - b.step) || (a.i - b.i));
   const rows = []; let k = null, n = 0;
+  // every fight first, in the order the road comes to them
+  rows.push({ head: 1, k: 'fights' });
+  for (const f of lpFights()) rows.push({ fight: f, room: f.room, step: f.step, k: 'fights', name: t('lp_fight').replace('%s', lpFightName(f)) });
   for (const p of pods) {
     if (p.k !== k) { k = p.k; n = 0; rows.push({ head: 1, k }); }
     n++;
     rows.push({ room: p.room, step: p.step, k, name: lpPodName(p.room, p.step, n) });
   }
   return rows;
+}
+// ---- EVERY FIGHT (owner, 2026-12-07: "create a saving point for all bosses to choose from, and just attack
+// them and try it out") --------------------------------------------------------------------------------------
+// Every boss, guardian and agent in the world, read from ROOMS (a 'boss' or a 'sage' in a room — never listed by
+// hand), each a landing of its own: she stands at its arena's door with everything she has when she first comes to
+// it, and it is alive. On the road, that is the road through the beat before it; off the road, a grotto's agent
+// is met with what its pod gives, and a side fight with what she has at the end of its kingdom's road.
+// Dying there wakes her at the same door, so a fight can be tried again at once.
+function lpFights() {
+  const out = [];
+  for (const room in ROOMS) {
+    const ents = ROOMS[room].ents || [];
+    const be = ents.find(e => e[0] === 'boss' || e[0] === 'sage');
+    if (!be) continue;
+    const kind = be[0] === 'sage' ? 'sage' : be[3];
+    let step = -2;
+    const beat = LP_ROAD.findIndex(r => r[1] === room && !/^(quarry|shell|rivet|connector|forge|vault|ferry)$/.test(r[0]));
+    if (beat >= 0) step = beat - 1;
+    else {
+      const pod = LP_PODS.find(p => p[0] === room.replace(/D$/, ''));
+      if (pod) step = lpStepIdx(pod[1]);
+      else {
+        const k = lpKingdom(room);
+        for (let j = 0; j < LP_ROAD.length; j++) if (lpKingdom(LP_ROAD[j][1]) === k) step = j;
+      }
+    }
+    if (step < -1) continue;
+    out.push({ room, kind, step, tx: be[1], ty: be[2] });
+  }
+  out.sort((a, b) => (a.step - b.step) || (a.room < b.room ? -1 : 1));
+  return out;
+}
+function lpFightName(f) {
+  if (f.kind === 'sage') { const k = 'sg_t_' + f.room, s = t(k); return s !== k ? s.split(' — ')[0] : f.room; }
+  return lpFoeName(f.kind);
+}
+// the door she comes in by: the side of the room the road comes from (the exit whose room she has been in by
+// then), else the side away from the fight; three tiles in, on the ground
+function lpFightDoor(f, sv) {
+  const def = ROOMS[f.room], W = def.w * TILE, bx = f.tx * TILE;
+  let side = bx > W / 2 ? 'L' : 'R';
+  for (const sd of ['L', 'R']) {
+    const v = (def.exits || {})[sd], to = v && typeof v === 'object' ? v.to : v;
+    if (to && sv.visited[to]) { side = sd; break; }
+  }
+  return side === 'L' ? 3 * TILE : W - 3 * TILE;
+}
+function lpFightLoad(f) {
+  const sv = lpState(f.step);
+  const x = lpFightDoor(f, sv);
+  sv.bench = { room: f.room, x, y: 0 };
+  sv.visited[f.room] = 1;
+  LP.live = true;
+  G.pendTheme = 'robo';
+  startGame(sv);
+  if (G.roomId !== f.room) loadRoom(f.room);
+  // on ground: from the door inward, the first column whose floor is solid to the room's bottom (a room entered
+  // from below has its way in under the door's side — HOARFROST's — and standing there she falls back out)
+  const H = G.roomDef.h, dir = f.tx * TILE > x ? 1 : -1;
+  let px = x, top = null;
+  for (let i = 0; i < 24 && top == null; i++) {
+    const tx = Math.floor((x + i * dir * TILE + 10) / TILE);
+    if (!solidAt(tx, H - 1)) continue;
+    let ty = H - 1; while (ty > 0 && solidAt(tx, ty - 1)) ty--;
+    top = ty * TILE; px = tx * TILE + 2;
+  }
+  const gc = typeof groundColumnAt === 'function' ? groundColumnAt(px + 10) : null;
+  const floor = gc && gc.length && top != null ? Math.min(top, Math.min.apply(null, gc)) : top != null ? top : (H - 2) * TILE;
+  player.x = px; player.y = floor - player.h - 1; player.vx = player.vy = 0;
+  G.save.bench = { room: f.room, x: player.x, y: player.y };
+  player.lastSafe = { x: player.x, y: player.y, room: f.room };
+  player.face = f.tx * TILE > x ? 1 : -1;
+  updateCam(player.x, player.y, G.roomDef.w * TILE, G.roomDef.h * TILE, 1);
+  G.wake = null; G.winT = 0; G.mapGive = null; G.mapBtnNew = 0; G.mapPointT = 0;
+  G.state = 'PLAY';
+  persist();
+  return true;
 }
 // load one: a new run in the test slot, standing at the pod
 function lpLoad(room) {
@@ -305,6 +385,7 @@ function lpLayout() {
   };
 }
 function lpSel() { return (LP.rows || [])[LP.idx]; }
+function lpLand(r) { return r.fight ? lpFightLoad(r.fight) : lpLoad(r.room); }
 function lpScrollTo() {
   const U = LP_UI;
   // the kingdom's heading stays in sight above the first of its pods
@@ -328,7 +409,7 @@ function lpUpdate() {
   if (inP('BACK') || inP('PAUSE')) { lpBack(); return; }
   if (inP('UP')) lpMove(-1);
   if (inP('DOWN')) lpMove(1);
-  if (inP('OK')) { const r = lpSel(); if (r && !r.head) { sfx('ok'); lpLoad(r.room); } }
+  if (inP('OK')) { const r = lpSel(); if (r && !r.head) { sfx('ok'); lpLand(r); } }
 }
 // a tap: the ✕ closes, the arrows page, a row is chosen and a second tap on it lands
 function lpTap(x, y) {
@@ -342,7 +423,7 @@ function lpTap(x, y) {
     if (Math.abs(y - v.y) > LP_UI.step / 2) continue;
     const r = LP.rows[v.i];
     if (!r || r.head) return true;
-    if (v.i === LP.idx) { sfx('ok'); lpLoad(r.room); }
+    if (v.i === LP.idx) { sfx('ok'); lpLand(r); }
     else { LP.idx = v.i; sfx('ui'); }
     return true;
   }
@@ -360,7 +441,7 @@ function lpDraw(tsec) {
   ftxt(t('lp_kept'), U.x + 30, U.y + 64, 13, '#8aa2b5', 'left');
   for (const v of L.vis) {
     const r = rows[v.i];
-    if (r.head) { ftxt(t('z_' + r.k), L.rowX, v.y, 15, '#ffd98a', 'left', null, '800'); continue; }
+    if (r.head) { ftxt(t(r.k === 'fights' ? 'lp_fights' : 'z_' + r.k), L.rowX, v.y, 15, '#ffd98a', 'left', null, '800'); continue; }
     const sel = v.i === LP.idx;
     if (sel) { c.fillStyle = 'rgba(55,255,208,0.13)'; rr(c, L.rowX - 8, v.y - U.step / 2 + 2, L.rowW + 16, U.step - 4, 8); c.fill(); }
     ftxt((sel ? '▸ ' : '   ') + r.name, L.rowX + 14, v.y, 18, sel ? '#eef3fa' : '#9fb8c8', 'left', sel ? '#37ffd0' : null);
