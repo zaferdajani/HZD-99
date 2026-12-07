@@ -447,6 +447,7 @@ const SUITE = [
   ['packs',     'a campaign pack is a folder of JSON: loads by query, saves apart, base game untouched'],
   ['warp',      "?room= drops the owner into any room: locked, loud when refused, and never his save"],
   // the owner's test tool of 2026-12-04 (js/landing.js, LP_ON): start at any pod, loaded as the road leaves her
+  ['fight-art', 'every fight shown only from its own pictures: behind an opaque loading dark until they are in, then no stand-in asked for', { timeout: 600000 }],
   ['landing-fights', 'every boss, guardian and agent a landing of its own: in its room, alive, a blow lands within 25 s, dying wakes her at its door', { timeout: 600000 }],
   ['landing-points', 'every pod a landing point: the beat it belongs to re-derived through the gates, the loadout paid by the game\'s own grant points in story order, she stands on its ground, fights before won and none after, his save untouched, keys/pad/finger/✕', { timeout: 600000 }],
   ['denlight',  'every interior at full glow, the way a strong phone shows it: lit, not a disc'],

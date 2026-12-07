@@ -331,6 +331,7 @@ function lpFightLoad(f) {
   updateCam(player.x, player.y, G.roomDef.w * TILE, G.roomDef.h * TILE, 1);
   G.wake = null; G.winT = 0; G.mapGive = null; G.mapBtnNew = 0; G.mapPointT = 0;
   G.state = 'PLAY';
+  if (typeof artVeilStart === 'function') artVeilStart(G.roomId);   // (the room shown when its pictures are in)
   persist();
   return true;
 }
@@ -355,6 +356,7 @@ function lpLoad(room) {
   }
   G.wake = null; G.winT = 0; G.mapGive = null; G.mapBtnNew = 0; G.mapPointT = 0;
   G.state = 'PLAY';
+  if (typeof artVeilStart === 'function') artVeilStart(G.roomId);   // (the room shown when its pictures are in)
   persist();
   return true;
 }

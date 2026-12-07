@@ -1820,6 +1820,8 @@ function loadRoom(id) {
   { const zk = typeof zoneLabelKey === 'function' ? zoneLabelKey(id) : 'z_' + def.zone;
     if (zk !== G.lastZone) { G.zoneToast = { text: t(zk), t: 2.6 }; G.lastZone = zk; } }
   cam.x = 0; cam.y = 0; cam.room = null; cam.extUp = 0; cam.extDn = 0; cam.soft = 0;
+  // a fight still to be had waits behind its loading dark for its own pictures (js/artveil.js)
+  if (typeof artVeilRoom === 'function' && artVeilRoom(id)) artVeilStart(id);
   persistSoon();           // the next quiet moment writes it; see persistSoon
 }
 // ---------------------------------------------------------------------------
@@ -20591,7 +20593,8 @@ function mainLoop(tms) {
   G.simClock = (G.simClock || 0) + acc;
   while (acc > 1e-4) {
     const st = Math.min(acc, SIM_STEP);
-    if (artReady || G.state !== 'PLAY') update(st);
+    // (a fight behind its loading dark does not step until its pictures are in: js/artveil.js)
+    if ((artReady && !(typeof artVeilOn === 'function' && artVeilOn())) || G.state !== 'PLAY') update(st);
     // Held controls survive. A pressed edge belongs to one simulation step,
     // including a frame that catches up two or three physics steps.
     for (const key in keysP) keysP[key] = 0;
@@ -20609,7 +20612,9 @@ function mainLoop(tms) {
   // the music steps back while a trial is open: the trial's notes are the
   // interface, and they lose to a stream at full volume (audio.js MUS_DUCK)
   if (typeof MUS_DUCK !== 'undefined') MUS_DUCK = G.state === 'TRIAL' ? 0.3 : 1;
+  if (typeof artVeilBegin === 'function') artVeilBegin();
   draw(tms);
+  if (typeof artVeilEnd === 'function') { artVeilEnd(Math.min(raw, 0.1)); artVeilDraw(); }
   if (G.purificationReturn > 0) { c.fillStyle='rgba(0,0,0,'+Math.min(1,G.purificationReturn/.65)+')'; c.fillRect(0,0,960,540); }
   drawTouchUI();
   clearP();

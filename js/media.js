@@ -1565,6 +1565,7 @@ function mediaLow(k) {
 // sheet is fetched and published as it always was, and its pixels are decoded
 // later, when she comes within a door of it — see DECODED BEFORE IT IS DRAWN.
 function mediaFetch(k, urgent, bust, far) {
+  if (typeof artVeilWant === 'function') artVeilWant(k);   // (a fight behind its loading dark waits for this: js/artveil.js)
   if (urgent) mediaLow(k);
   if (MEDIA_RAW[k] && MEDIA_LOW[k] !== 2) return;   // a stand-in still wants the real one
   if (MEDIA_PEND[k]) { if (!far) MEDIA_PEND[k] = 2; return; }   // somebody nearer wants it: decode it on arrival
