@@ -2307,6 +2307,9 @@ class Player {
   update(dt) {
     this.sinceSwing = (this.sinceSwing == null ? 9 : this.sinceSwing) + dt;
     if (this.dead) return;
+    // IN THE FALCON'S TALONS (TALON_STOOP): held where TALONHOST carries her, no move, no blow, until she is let go
+    if (G.bound && !G.bound.dead && G.bound.st === 'bind') { this.vx = 0; this.vy = 0; this.on = false; this.swing = null; return; }
+    if (G.bound) G.bound = null;
     // HELD BY THE ROAR (owner, 2026-11-27: "Whenever the nilfang appears to intimidate the player,
     // screen should freeze, I should freeze instead of glitching. That might make me fall down").
     // She stands exactly where the roar found her — no shove, no stagger, no slide, no gravity in
@@ -12273,7 +12276,9 @@ const BSTAT = Object.assign({
   // (harder, owner 2026-11-20: "fighting Nelfang was so much easier than the
   // first boss ... make Nelfang a little bit more harder" — was 220 hp)
   glitch: { w: 84, h: 56, hp: 300, dazeAt: 6, zone: 'A' },
-  brood: { w: 96, h: 64, hp: 320, dazeAt: 6, dazeSpan: 3.2, zone: 'B' },
+  // (harder, owner 2026-12-07: "it was super easy to kill for a boss that's late in the game" — a walk-in masher
+  // killed it in 6.7 s: 320 hp, and six hits broke it for 3.2 s. The falcon's stoop is its signature now: TALON_STOOP)
+  brood: { w: 96, h: 64, hp: 800, dazeAt: 9, dazeSpan: 2.2, zone: 'B' },
   // `tell` overrides the warning size footprint would derive (see
   // Boss.tellCue). FURNACE CHOIR is tall and narrow, so its footprint reads
   // small, but it is a foundry that warns with bells and a hymn — the light
@@ -13185,7 +13190,7 @@ const POGO_MEMORY = 5.0;
 // no longer guesses from state names — it watches for states that set `windT`,
 // because setting windT IS the engine declaring "I am winding up", and any state
 // that declares that and earns no cue is a one-channel telegraph by construction.
-const TELL_ST = /warn|charge|crouch|coil|lock|prep|spin|gather|roar|volley|broodcall|forgebell|hymn/i;
+const TELL_ST = /warn|charge|crouch|coil|lock|prep|spin|gather|roar|volley|broodcall|forgebell|hymn|stoopclimb/i;
 // ONE COLOUR THAT MEANS ONE THING. The Hue Law already says crimson is infected
 // and cyan is clean — but those encode WHOSE side a thing is on, and nothing in
 // the palette meant "this is about to hit you". A tell needs a channel of its
@@ -13264,10 +13269,21 @@ function glcCast(b, mv, px, py) {
 // before she climbs back to the cable. Short — the REST beat is still the big
 // one and the fight's identity — but present after everything (boss-openings
 // §3, rung 1: zone B is where openings are still obvious).
-const BROOD_HOLD = { volley: [0.6, 0.5], swoop: [0.55, 0.45], call: [0.7, 0.55] };
+const BROOD_HOLD = { volley: [0.4, 0.32], swoop: [0.36, 0.3], call: [0.5, 0.4] };
+// THE STOOP — the peregrine's own attack, and TALONHOST's signature (owner, 2026-12-07: "more challenging and more
+// realistic"). A falcon climbs high over its prey, folds its wings and drops on it near-vertically, faster than
+// anything else alive, striking with the talons and binding to what it hits. Here: she CLIMBS out of reach over
+// HZD-99 (`climb` s, her shadow on the floor following the cat), LOCKS (`lock` s before the drop: the shadow stops
+// following and the folded body shivers), then DROPS at `v` px/s. A dash or a step out of the shadow beats it;
+// a miss buries her talons in the floor (`stuck` s: the opening, on the ground). A hit BINDS: carried up `lift` s
+// and dropped, `dmg` cores. Phase two: a shorter climb and lock, and she may stoop twice in a row.
+const TALON_OPEN_CAP = 0.15;
+const TALON_STOOP = { climb: [1.0, 0.8], lock: [0.42, 0.34], v: 1450, stuck: [1.1, 0.9], lift: 0.75, dmg: 5, top: 22 };
 function broodRecover(b, hold) {
+  // (a short labour low after a move — one blow's worth, and that blow is turned on her hide (0.3): it was where a
+  // walk-in masher did most of its damage, 2026-12-07; her real openings are the stoop she misses, the rest, the crash)
   const s = bossRecSpot(b);
-  b.st = 'recover'; b.t = hold; b.recX = s.x; b.recY = s.y; b.recSink = 0.7;
+  b.st = 'recover'; b.t = hold; b.recX = s.x; b.recY = s.y; b.recSink = 0.5;
 }
 // FURNACE CHOIR'S WINDOWS (FURN_REC, furnRecover) live with his machine in
 // js/furnace-fight.js.
@@ -13351,8 +13367,8 @@ function bossRecTrack(b, lift) {
 // is the point of the break, and a floating stagger is a window you cannot
 // reach — which is the complaint this whole pass is answering.
 const BREAK_KIT = {
-  brood:  { dur: [1.7, 1.35], cd: [6, 7.5], fly: true,  after: 'rise', col: '#8fd8ff',
-            busy: { swoop: 1, cfcrash: 1, cffloor: 1 } },
+  brood:  { dur: [1.5, 1.3], cd: [8, 9.5], fly: true,  after: 'rise', col: '#8fd8ff',
+            busy: { swoop: 1, cfcrash: 1, cffloor: 1, stoop: 1, stoopclimb: 1, bind: 1 } },
   atlas:  { dur: [1.6, 1.3],  cd: [6, 7.5], fly: false, after: 'idle', col: '#ffb060',
             busy: { meltwarn: 1, ventwarn: 1, vent: 1, rise: 1, droplock: 1, dive: 1 } },
   zero:   { dur: [1.8, 1.5],  cd: [6, 7.5], fly: true,  after: 'idle', col: '#a5d8ff',
@@ -14683,6 +14699,24 @@ class Boss {
       }
       // ---- Broodmother: hangs above, spawns and slams ----
       case 'brood': {
+        // HER HIDE (types.js dealDmg hideK): whole only where she is open — talons buried after a missed stoop, the
+        // rest on the floor, the coolant crash — and turned everywhere else; the low hover after a fan or a swoop
+        // takes a turned blow, not a free combo (a walk-in masher killed her in 6.7 s, 2026-12-07)
+        // (read at the blow itself, types.js hideAt: a value set here went stale whenever her own machine was skipped —
+        // a stagger, the frame a break or a rest ended — and those blows landed whole)
+        if (!this.hideAt) this.hideAt = () => (/^(stoopland|restlow|rest|cffloor)$/.test(this.st) ? 1
+          : this.st === 'recover' ? 0.15 : this.st === 'rise' ? 0.05 : 0.08);
+        // AN OPENING HAS A PRICE, NOT A BILL: once a rest or a break has cost her TALON_OPEN_CAP of her health she
+        // tears herself up out of it, screeching (a late-game guardian is not emptied in one window)
+        if (!this.onStruck) this.onStruck = (out) => {
+          if (!/^(rest|restlow|daze|cffloor)$/.test(this.st)) { this.openTake = 0; return; }
+          this.openTake = (this.openTake || 0) + out;
+          if (this.openTake >= this.hpMax * TALON_OPEN_CAP && this.hp > 0) {
+            this.openTake = 0; this.st = 'rise'; this.t = 0.7; this.dazeHits = 0; this.dazeWin = 0;
+            this.dazeCD = Math.max(this.dazeCD || 0, 6);
+            sfx('roar_eagle'); cam.shake = Math.max(cam.shake, 6);
+          }
+        };
         // ---- TALONHOST: hangs from the ceiling mount, rains metallic
         // feathers in fans, swoops through the arena with a wind wake, and
         // must come down low to rest its wings — that's your window ----
@@ -14707,6 +14741,8 @@ class Boss {
           }
           this.y = this.homeY + Math.sin(this.anim * 1.6) * 8;
           this.t -= dt;
+          // (a cat that stops to mend itself is prey that has stopped: she does not wait out her circle)
+          if (player && (player.healT || 0) > 0) this.t = Math.min(this.t, 0);
           if (!this.frozeUsed && this.hp <= this.hpMax * 0.4) {
             // COOLANT FREEZE: once per fight the ruptured coolant system
             // drops it out of the sky — an uncontrolled fall, not a swoop
@@ -14732,10 +14768,14 @@ class Boss {
             const ledge = (player.y + player.h) < (G.roomDef.h - 2) * TILE - 40;
             const middle = midDx < 220 && !ledge;
             const since = this.sinceRest || 0;
-            const which = since >= 3 ? 'rest'
-              : bossDraw(this, [['volley', middle ? 3 : 0.25], ['swoop', middle ? 0.4 : 3], ['rest', since >= 2 ? 1 : 0]]);
+            const p2s = this.phase === 2;
+            // (prey that stops to mend itself is prey that has stopped: she stoops on a cat that is healing)
+            const mending = player && (player.healT || 0) > 0;
+            const which = mending ? 'stoop' : since >= 5 ? 'rest'
+              : bossDraw(this, [['volley', middle ? 1.2 : 0.2], ['swoop', middle ? 0.2 : 2.6], ['stoop', (middle ? 5.2 : 3.0) * (p2s ? 1.3 : 1)], ['rest', since >= 4 ? 0.5 : 0]]);
             this.sinceRest = which === 'rest' ? 0 : since + 1;
             if (which === 'rest') { this.st = 'rest'; this.t = bossRest(this, 0.9); }
+            else if (which === 'stoop') { this.st = 'stoopclimb'; this.t = TALON_STOOP.climb[p2s ? 1 : 0]; this.stoopN = p2s ? 2 : 1; this.stoopX = px; sfx('roar_eagle'); }
             else if (which === 'swoop') { this.st = 'swoopwarn'; this.t = 0.55; this.tx = px; this.ty = py; }
             else {
               this.st = 'volley'; this.t = this.phase === 2 ? 1.6 : 1.9; this.fired = 0;
@@ -14782,6 +14822,62 @@ class Boss {
             // station 350 px over the floor, which is no window at all
             broodRecover(this, BROOD_HOLD.volley[this.phase === 2 ? 1 : 0]);
           }
+        } else if (this.st === 'stoopclimb') {
+          // THE CLIMB: up out of her reach, over her — the shadow on the floor follows the cat until it locks
+          const S2 = TALON_STOOP, p2s = this.phase === 2 ? 1 : 0;
+          this.t -= dt; this.windT = 0.3;
+          if (this.t > S2.lock[p2s]) this.stoopX = lerp(this.stoopX, px, Math.min(1, dt * 5));
+          this.x = lerp(this.x, clamp(this.stoopX, 60, G.roomDef.w * TILE - 60) - this.w / 2, Math.min(1, dt * 6));
+          this.y = lerp(this.y, S2.top, Math.min(1, dt * 4));
+          if (this.t <= 0) { this.st = 'stoop'; this.vx = 0; this.vy = S2.v; sfx('dash'); }
+        } else if (this.st === 'stoop') {
+          // THE DROP: straight down the locked line, faster than she can be reached; talons first
+          const S2 = TALON_STOOP, p2s = this.phase === 2 ? 1 : 0;
+          this.vy = S2.v; this.y += this.vy * dt;
+          if (chance(0.8)) addPart(this.cx() + rnd(-18, 18), this.y, rnd(-20, 20), -260, 0.25, '#d6f2fb', 2.6, 0, true);
+          const talons = { x: this.x + this.w * 0.2, y: this.y + this.h * 0.5, w: this.w * 0.6, h: this.h * 0.55 };
+          if (player && !player.dead && (player.iT || 0) <= 0 && !(player.dashT > 0) && aabb(talons, player)) {
+            // BOUND: her talons close on the cat
+            this.st = 'bind'; this.t = S2.lift; this.vy = 0;
+            G.bound = this; player.vx = 0; player.vy = 0;
+            player.iT = Math.max(player.iT || 0, S2.lift + 0.05);   // (her body does not wound her as well: the drop does)
+            sfx('bosshit'); cam.shake = Math.max(cam.shake, 9); G.hitStop = Math.max(G.hitStop, 0.08);
+            if (typeof padRumble === 'function') padRumble(0.9, 0.7, 260);
+          } else {
+            const floor = (G.roomDef.h - 2) * TILE - this.h;
+            if (this.y >= floor) {
+              // MISSED: the talons drive into the floor and hold her there — the window
+              this.y = floor; this.vy = 0; this.st = 'stoopland'; this.t = S2.stuck[p2s];
+              cam.shake = Math.max(cam.shake, 10); sfx('slam');
+              if (typeof juicePic === 'function') juicePic('metal_impact', this.cx(), this.y + this.h, { h: 90 });
+              burst(this.cx(), this.y + this.h, 16, '#9aa6b2', 260, 0.5, 400, 3, false);
+            }
+          }
+        } else if (this.st === 'stoopland') {
+          // talons buried, wings mantled over them, wrenching free
+          this.t -= dt;
+          if (this.t <= 0) {
+            if ((this.stoopN || 1) > 1) { this.stoopN--; this.st = 'stoopclimb'; this.t = TALON_STOOP.climb[1] * 0.8; this.stoopX = px; }
+            else { this.st = 'rise'; this.t = 1.0; }
+          }
+        } else if (this.st === 'bind') {
+          // CARRIED: up with her in the talons, then let go from high
+          this.t -= dt;
+          this.y = lerp(this.y, 70, Math.min(1, dt * 3));
+          this.x += Math.sin(this.anim * 3) * 40 * dt;
+          if (player && G.bound === this) {
+            player.x = this.cx() - player.w / 2; player.y = this.y + this.h * 0.82; player.vx = 0; player.vy = 0;
+          }
+          if (this.t <= 0) {
+            G.bound = null;
+            if (player && !player.dead) {
+              player.vy = 120; player.vx = (chance(0.5) ? -1 : 1) * 120;
+              player.iT = 0;
+              // (no attacker named: the drop from her talons is a fall, not a blow — it cannot be parried)
+              player.hurt(TALON_STOOP.dmg, this.cx(), 'brood.bind', null);
+            }
+            broodRecover(this, BROOD_HOLD.swoop[this.phase === 2 ? 1 : 0]);
+          }
         } else if (this.st === 'swoopwarn') {
           // locks on, talons splayed — then the dive
           this.t -= dt; this.windT = 0.3;
@@ -14804,7 +14900,7 @@ class Boss {
           }
         } else if (this.st === 'swoop') {
           // one diagonal dive straight through where you stood, wind trailing
-          this.t += dt / 1.05;
+          this.t += dt / (this.phase === 2 ? 0.8 : 0.9);
           const u = Math.min(1, this.t), iu = 1 - u;
           const nx = iu * iu * this.sx + 2 * iu * u * (this.mx - this.w / 2) + u * u * this.ex;
           const ny = iu * iu * this.sy + 2 * iu * u * (this.my - this.h / 2) + u * u * (this.sEndY == null ? this.homeY : this.sEndY);
@@ -14848,7 +14944,7 @@ class Boss {
           this.y = lerp(this.y, 12.4 * TILE, dt * 2.8);
           this.x += Math.sin(this.anim * 2.2) * 22 * dt;
           this.t -= dt;
-          if (this.t <= 0 && this.y > 11.6 * TILE) { this.st = 'restlow'; this.t = bossRest(this, 1.5); }
+          if (this.t <= 0 && this.y > 11.6 * TILE) { this.st = 'restlow'; this.t = bossRest(this, 1.0); }
         } else if (this.st === 'restlow') {
           this.y += Math.sin(this.anim * 3) * 8 * dt;
           this.t -= dt;
@@ -15502,7 +15598,9 @@ class Boss {
       && this.st !== 'lsvanish' && this.st !== 'arcstorm' && !(typeof nfHidden === 'function' && nfHidden(this)) && !(this.kind === 'glitch' && this.st === 'lurkpounce')
       && !(this.kind === 'alpha' && typeof ALPHA_SOFT !== 'undefined' && ALPHA_SOFT[this.st])
       && !(this.kind === 'zero' && typeof GLC_BODY_HURTS !== 'undefined' && !GLC_BODY_HURTS[this.st])
-      && !(this.kind === 'chime' && this.st === 'tollrest')) player.hurt(DF().edmg, this.cx(), this.kind + '.body');   // (named: the gauntlet counted 5 of 15 lost cores as '?')
+      && !(this.kind === 'chime' && this.st === 'tollrest')
+      // (TALONHOST open — talons in the floor, resting, crashed, broken, or holding her — is not a body to fall on)
+      && !(this.kind === 'brood' && /^(stoopland|rest|restlow|cffloor|daze|bind)$/.test(this.st))) player.hurt(DF().edmg, this.cx(), this.kind + '.body');   // (named: the gauntlet counted 5 of 15 lost cores as '?')
       // (NULLFANG's burst from the leaves hurts with its drawn body only, js/nullfang-duel.js nfBurstBox:
       // the plain box sits in the clump while the drawn lion is still coming out of it — ledger, the hit
       // is the drawn shape)

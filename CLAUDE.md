@@ -14,8 +14,8 @@ No session remembers; this is what he ALREADY corrected.
 |---|---|---|---|
 | 29× | **Motion looks like the real animal or machine** — never a slideshow, a tic, a flip or a slide; a new species gets art for every move first | "rotating as a simple paper leaf" · "you just made it like closing shut its mouth" · "I should freeze instead of glitching" · "roam around without... self-awareness" · "instead of becoming on it" · "The motions are bad" · "the full length of the tail should reach in front of it" · "It is a curve, continuous curve" · "jumping backward instead of an actual retreat jump" · "next to its working station and working" · "repeated loops without any purpose" · "flying like a floating leaflet" · "It floated without any motions" · "there are no wires to unplug from" · "instead of looking 2D when it flips from left to right" · "very minimal frame rates" | `frames` `enemygait` `turn-roar` `agent-rig` `glimpse` `pet-motion` `fight-seal` `tallyman` `hero-still` `purify-stage` `nf-phase2` `mirejaw` `species-moveset` `nf-ambush` `filmflow` `wolf-mind` `roar-hold` `venomspire-motion` `venomspire-art` `meet` `slump` `glaciere-perch` `wake-room` `nf-turn` · skill `creature-motion-combat` |
 | 18× | **A character looks like itself at its own size, assembled as its plate, holds and wears only what it has: the crystal sword from its plates** | "more like a ninja, not like my hero" · "holding my sword when i dont have it yet" · "a very big, oversized lion instead of its actual size" · "the same size as the wolf I am summoning" · "wrong versions of the sword" · "This is a wrong art" · "hero should change look according to gear" · "failing at actually putting them together in a natural way" · "should actually replace the parts it is covering" · "Widow looks like an ant" · "changes its size from big to small" · "Why is the hero in two sizes?" · "The station appears and disappears" | `fired-art` `artbible` `panels` `panel-continuity` `glimpse` `nf-break` `purify-stage` `weapon-canon` `gear-look` `venomspire-art` `gear-worn` `spider-cave` `tinker` `wake-room` |
-| 15× | **A boss is beaten by fighting it: no one move repeated, no place to hide, never easy, never long, built on its signature move and its weak point; its arena framed 15% in from whole, sliding sideways only** — sweep every boss with its bot | "a easy hack" · "I can just simply hide where the crystal is" · "he was super easy to beat" · "a place where the lion goes inside and hide" · "the sword is weak" · "should not move with me" · "decrease zoom in with 15%" | `boss-skill` `gravehorn` `gravehorn-ground` `alpha-run` `fight-seal` `tallyman` `nf-dash` `nf-phase2` `mirejaw` `boss-ladder` `nf-ambush` `boss-cam` `hit-count` `alpha-reach` `fair-hits` |
-| 15× | **All art, video and structures come from Higgsfield or GPT, never faked by code, in its own colour, never washed grey; keep only what he agreed and the game uses; every prompt he pastes exact** — CC0 he asks for, credited | "You are not good at it. You can create the code... but not the art." · "boss attk graphics so basic" · "only keep the ones that we agreed on" · "supposed to be deleted" · "absolutely not a crocodile skin" · "still using the linear circles and linear attacks" · "color saturation and contrast is horrible" · "instead of the actual power" · "The splash needs a real animation, not one picture growing" · "not very precise and accurate" · "code drawn shapes instead of actual ones" · "No bare arc()/stroke() circles" · "the light surge electricity was not clear enough" · "should not exist anymore" | `water` `artbible` `boss-vfx` `archive-clean` `sewer` `neural-tree` `grade` `prompt-paste` `wake-room` `vfx-primitives` `fresh-phone` `no-standin` `fight-art` · skills `art-bible` `rig-animation` |
+| 16× | **A boss is beaten by fighting it: no one move repeated, no place to hide, never easy, never long, built on its signature move and its weak point; its arena framed 15% in from whole, sliding sideways only** — sweep every boss with its bot | "a easy hack" · "I can just simply hide where the crystal is" · "he was super easy to beat" · "a place where the lion goes inside and hide" · "the sword is weak" · "should not move with me" · "decrease zoom in with 15%" · "super easy to kill" | `boss-skill` `gravehorn` `gravehorn-ground` `alpha-run` `fight-seal` `tallyman` `nf-dash` `nf-phase2` `mirejaw` `boss-ladder` `nf-ambush` `boss-cam` `hit-count` `alpha-reach` `fair-hits` `talonhost` |
+| 16× | **All art, video and structures come from Higgsfield or GPT, never faked by code, in its own colour, never washed grey; keep only what he agreed and the game uses; every prompt he pastes exact** — CC0 he asks for, credited | "You are not good at it. You can create the code... but not the art." · "boss attk graphics so basic" · "only keep the ones that we agreed on" · "supposed to be deleted" · "absolutely not a crocodile skin" · "still using the linear circles and linear attacks" · "color saturation and contrast is horrible" · "instead of the actual power" · "The splash needs a real animation, not one picture growing" · "not very precise and accurate" · "code drawn shapes instead of actual ones" · "No bare arc()/stroke() circles" · "the light surge electricity was not clear enough" · "should not exist anymore" · "so bad and so basic" | `water` `artbible` `boss-vfx` `archive-clean` `sewer` `neural-tree` `grade` `prompt-paste` `wake-room` `vfx-primitives` `fresh-phone` `no-standin` `fight-art` · skills `art-bible` `rig-animation` |
 | 13× | **Terrain is shaped ground she stands on, in every kingdom** — never squares, straight lines or decoration; a deck only where it is the way up, and solid; grass painted, edgeless, bending underfoot | "No 90-degree elevation or walls in all game" · "instead of these green lines" · "squares stuck together" · "patches of square-shaped grasses stuck together" · "segments and fragments" · "missing the bottom segment" · "sharp edges and straight lines for the ground" · "jumping up for a higher terrain to continue running" | `kingdom-ground` `seam` `ring-pads` `fired-art` `grass` `palm-ledges` `ground-seamless` `palm-trunk` `arena-ground` `archives-climb` `wake-room` · skill `terrain-doors` |
 | 11× | **Tell the player what they have, where to go and why** | "I'm confused. I have no idea where I am" · "the arrow keeps directing me back to the gate entrance" · "no direct way that tells me how to switch" · "to direct the player to it" · "does not show any life" · "instead of these silly tags" · "The purpose is unclear" · "does not tell how to unlock it" · "the arrow is directing to the right while your video is going to the left" · "no way to actually start a dialogue" | `shop-ask` `gear-how` `map-read` `route-arrow` `arm-lesson` `marble-glint` `foe-bar` `char-menu` `neural-tree` `wake-room` `ferry-talk` |
 | 10× | **An enemy is HEARD over the score, on a phone, as a real animal or a real material — recorded, never oscillators, never the same hit twice; the score never dies** — measure the level | "There is no sound for the howling" · "alfa still has no sound" · "why music stoped ?" · "why arent you looking for free libraries for voices ???" · "the old geeky useless sounds" · "keep the music playing under the roar" · "fell back to the old music" · "I need juice to be in the game for all kingdoms and enemies" | `juice` `meet` `voice-heard` `whatplays` `media-container` `hit-voices` `nf-phase2` `fight-foley` `howl-pace` `fresh-phone` |
@@ -38,7 +38,7 @@ No session remembers; this is what he ALREADY corrected.
 1. **Fix what he pointed at.**
 2. **Sweep** every place breaking the rule in one change;
    never ask what a line above decides.
-3. **Put it in this table** in his words: a new row or a count raised.
+3. **Put it in this table** in his words: new row or count raised.
 4. **Give it a harness** that fails if it returns; name it in the row.
 5. **Tell him what the sweep found**, briefly; never why.
 
@@ -56,25 +56,25 @@ He asks: **"Be honest."** · "I'm looking for your honest description."
 
 - **Finish the whole task**: build, test, ship, verify.
   Never claim unverified or weaken a test.
-- **Report what shipped**; he decides: `docs/ART_QUEUE.md`.
+- **Report what shipped**: `docs/ART_QUEUE.md`.
 - **One branch**: `claude/clawbyte-repo-migration-byhyl8`. Fetch first.
   Verify, push, mirror to `main`, `odyssey`. Never force-push.
-  Built pages: rebuild, not hand-merge.
+  Pages: rebuild, never hand-merge.
 - **Live:** https://zaferdajani.github.io/HZD-99/ only.
 - **Story**: `docs/STORY_CANON.md` wins.
 - **RULE ZERO**: author full quality; tools derive cheap tiers.
 - **RULE ONE**: web, phone, app, desktop are ONE build. After
-  assets, pages or input change: `node build.cjs && npm run app:pack`.
+  any change: `node build.cjs && npm run app:pack`.
 - **Text**: `js/i18n.js`, 5 tongues.
 
 ## Commands
 
 Build, serve, run, pack: skill `engine-map`.
-**Never edit or rebuild a tree a harness is using.**
+**Never rebuild a tree a harness is using.**
 
 ## Where the rest is
 
-Rooms, doors: skill `terrain-doors`. Code: skill `engine-map`.
+Rooms, doors: skill `terrain-doors`.
 Assets: skill `platform-delivery`. Art: skills `art-bible`, `art-prompts`.
 Moves: skill `rig-animation`. Fights: skills `combat-design`, `boss-*`.
 His orders: `docs/OWNER_ORDERS.md`. History: `docs/SESSION_FLEET.md`.

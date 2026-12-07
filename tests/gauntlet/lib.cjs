@@ -38,10 +38,12 @@ const { chromium } = require('playwright');
 const HUMA = require('./hum-arenas.cjs');
 // THE HUM (2026-11-28): WAXWARD F3, WIDOWLOOM F5, VENOMSPIRE F7 — stood in by hum-arenas.cjs until the rooms
 // are in the tree; she meets them with the joined purifier, the dash and the double jump
-const ROOMS = Object.assign({ horn: 'CV3', tally: 'GA1D', glitch: 'A4', alpha: 'A10', chime: 'A9', smoker: 'GF1D', hoarfrost: 'D7' }, HUMA.HUM_ROOM);
+const ROOMS = Object.assign({ horn: 'CV3', tally: 'GA1D', glitch: 'A4', alpha: 'A10', chime: 'A9', smoker: 'GF1D', hoarfrost: 'D7', brood: 'B4' }, HUMA.HUM_ROOM);
 // HOARFROST (D7, js/hoarfrost.js): she reaches the Peaks with both crystal blades (the Prowler's second sword), the dash and the double jump (the
 // Frozen Archives come after TALONHOST and the Furnace in the robot world's order: js/types.js BOSS_ORDER)
-const KINGDOM = { hoarfrost: { flags: { crystal: 1, connector: 1, bossBrood: 1, bossAtlas: 1, bossPrism: 1, alpha: 1 }, abil: { dash: 1, djump: 1, wall: 1 }, weapon: 'dual', place: [12, 15] } };   // (place: she has climbed out of the shaft onto the floor)
+// TALONHOST (B4): she comes to him with the joined purifier (the connector, Patch-7's forge) after the Prowler and
+// the Furnace (js/landing.js LP_ROAD), the dash and the EMP; not yet the double jump (GLACIERE's)
+const KINGDOM = { brood: { flags: { crystal: 1, connector: 1, sr_connector: 1, bossPrism: 1, bossAtlas: 1, alpha: 1, bossCarrier: 1 }, abil: { dash: 1, emp: 1 }, weapon: 'joined' }, hoarfrost: { flags: { crystal: 1, connector: 1, bossBrood: 1, bossAtlas: 1, bossPrism: 1, alpha: 1 }, abil: { dash: 1, djump: 1, wall: 1 }, weapon: 'dual', place: [12, 15] } };   // (place: she has climbed out of the shaft onto the floor)
 // A CHAMBER THAT IS NOT BUILT YET IN THIS TREE (the Hum's rooms are built in parallel with its foes):
 // the fight is run in a stand-in chamber made here, for the test only — the deep-chamber shape every
 // agent's network has (js/world.js GROTTOES), the agent at its far end. A tree that has the real room
@@ -61,7 +63,7 @@ async function fight(o) {
   await page.waitForFunction(() => typeof startGame === 'function', { timeout: 30000 });
   const hum = !!HUMA.HUM_ROOM[o.boss];
   if (hum) await page.evaluate(HUMA.SETUP);
-  const r = await page.evaluate(({ boss, room, entry, seed, bot, secs, flags, react, arena, agent, hum, humFlags, humAbil, kingdom }) => {
+  const r = await page.evaluate(({ boss, room, entry, seed, bot, secs, flags, react, arena, agent, hum, humFlags, humAbil, kingdom, landing }) => {
     if (arena && !ROOMS[room]) (new Function(arena))();
     window.requestAnimationFrame = () => 0;
     let h = (seed || 1) * 2654435761 >>> 0; Math.random = () => ((h = Math.imul(h ^ (h >>> 15), 2246822519) + 0x9e3779b9 >>> 0) % 100000) / 100000;
@@ -72,6 +74,8 @@ async function fight(o) {
     if (hum) { Object.assign(sv.flags, humFlags); sv.abil = Object.assign(sv.abil || {}, humAbil); sv.weaponMode = 'joined'; }
     if (kingdom) { Object.assign(sv.flags, kingdom.flags); sv.abil = Object.assign(sv.abil || {}, kingdom.abil); sv.weaponMode = kingdom.weapon; }
     startGame(sv); if (entry) loadRoom(room, entry); else loadRoom(room);
+    // AS THE STORY HAS HER THERE (js/landing.js): her loadout replayed from the road's own grant points, at the door
+    if (landing && typeof lpFights === 'function') { const lf = lpFights().find(x => x.kind === boss); if (lf) lpFightLoad(lf); }
     if (kingdom && kingdom.place) { player.x = kingdom.place[0] * TILE; player.y = kingdom.place[1] * TILE - player.h; player.vx = player.vy = 0; }
     const clear = () => { if (G.dialog || G.cut || G.panels || G.meet || G.state !== 'PLAY') { G.dialog = G.cut = G.panels = G.meet = G.wake = null; G.state = 'PLAY'; } };
     const B = () => agent ? G.enemies.find(e => e.kind === 'sage') : (G.boss || G.enemies.find(e => e.kind === boss));
@@ -114,7 +118,7 @@ async function fight(o) {
       dps: secsF > 0 ? +(lost / secsF).toFixed(2) : 0, bossHp: bo ? Math.round(Math.max(0, bo.hp)) + '/' + Math.round(bo.hpMax || bo.hpMax0 || 0) + (bo.kind === 'sage' ? ' (broken at ' + Math.round((bo.hpMax0 || 0) * 0.3) + ')' : '') : '?',
       openShare: probes ? +(opens / probes).toFixed(3) : 0, moves, distinct: Object.keys(moves).filter(k => !idle.test(k)).length, tells, botError: ctx.err || null,
       gameErrors: (G.hfErrors || []).slice(0, 3) };   // (a fight's own machine that caught an error and carried on: js/hoarfrost.js)
-  }, { boss: o.boss, room: ROOMS[o.boss], entry: ENTRY[o.boss] || null, seed: o.seed || 1, bot: o.bot, secs: o.secs || 150, flags: o.flags || null, react: o.react,
+  }, { boss: o.boss, room: ROOMS[o.boss], entry: ENTRY[o.boss] || null, seed: o.seed || 1, landing: !!o.landing, bot: o.bot, secs: o.secs || 150, flags: o.flags || null, react: o.react,
     arena: ARENA[ROOMS[o.boss]] || null, agent: !!AGENTS[o.boss],
         hum, humFlags: HUMA.HUM_FLAGS, humAbil: HUMA.HUM_ABIL, kingdom: KINGDOM[o.boss] || null });
   r.pageErrors = errs.slice(0, 3);

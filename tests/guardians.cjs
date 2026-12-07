@@ -33,9 +33,10 @@ const FIGHTS_ALL = [
   // TALONHOST hangs off the player's shoulder wherever she goes, so its range
   // is how far she is from the middle of the arena — where its fan falls
   { name: 'TALONHOST', kind: 'brood', room: 'B4', metric: 'mid',
-    release: { volley: 'volley', swoop: 'swoop', broodcall: 'broodcall' },
-    tell: ['volley', 'swoopwarn', 'broodcall'], hit: ['swoop', 'cfcrash'],
-    pick: { volley: 'volley', swoopwarn: 'swoop', rest: 'rest' }, decide: ['idle'] },
+    // ...and the falcon's STOOP (2026-12-07, its signature): released out of the drop, its window the talons buried
+    release: { volley: 'volley', swoop: 'swoop', broodcall: 'broodcall', stoop: 'stoop' },
+    tell: ['volley', 'swoopwarn', 'broodcall', 'stoopclimb'], hit: ['swoop', 'cfcrash', 'stoop'],
+    pick: { volley: 'volley', swoopwarn: 'swoop', stoopclimb: 'stoop', rest: 'rest' }, decide: ['idle'] },
   // FURNACE CHOIR's A5 move set (js/furnace-fight.js): the phase-two drop is
   // released out of its dive and wound up by its crouch and its lock; the
   // bellows (ventwarn -> vent) only answers a third hit, which this scripted

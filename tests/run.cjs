@@ -447,6 +447,7 @@ const SUITE = [
   ['packs',     'a campaign pack is a folder of JSON: loads by query, saves apart, base game untouched'],
   ['warp',      "?room= drops the owner into any room: locked, loud when refused, and never his save"],
   // the owner's test tool of 2026-12-04 (js/landing.js, LP_ON): start at any pod, loaded as the road leaves her
+  ['talonhost', 'TALONHOST, the falcon: the masher, the back-bouncer and the heal-trader never win; a reader of the stoop wins two in three inside two minutes, never bound', { timeout: 900000 }],
   ['boomerang', 'the thrown blades fly like a boomerang: 350 px out, climbing where they turn, home to her paw, never the swirl\'s light', { timeout: 120000 }],
   ['ferry-talk', 'Bilge is talked to from the dock\'s end, paid or not; no loose-rock line over a talk; DOWN + X breaks the planks', { timeout: 120000 }],
   ['fight-art', 'every fight shown only from its own pictures: behind an opaque loading dark until they are in, then no stand-in asked for', { timeout: 600000 }],

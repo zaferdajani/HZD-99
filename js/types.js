@@ -229,6 +229,7 @@ function hurtBoxOf(e) {
 // to frame-count, and a player poking from range never does.
 const DAZE_WINDOW = 1.1, DAZE_MUL = 1.6;
 
+const WEAK_STAG_CD = 2.4;
 function dealDmg(e, dm, atkEl, x, y, noPenalty, move) {
   if (typeof combatProtected === 'function' && combatProtected(e)) return 0;
   if (!Number.isFinite(dm) || dm <= 0) return 0;
@@ -362,7 +363,12 @@ function dealDmg(e, dm, atkEl, x, y, noPenalty, move) {
   // winch knocks scrap out of its housing: js/winch.js onStruck)
   if (typeof e.onStruck === 'function') e.onStruck(out, x, y);
   if (mul >= 2) {
-    e.stagT = Math.max(e.stagT || 0, 0.32);
+    // THE WEAKNESS STAGGERS ONCE, NOT EVERY BLOW (2026-12-07). 0.32 s on every hit of the right element, at three
+    // hits a second, held a guardian frozen for as long as a masher stood beside it pressing attack: the late
+    // bosses died in 11-12 s without landing a blow (the masher sweep, tests/boss-sweep.cjs). The blow still lands
+    // double; the stagger it buys comes once every WEAK_STAG_CD seconds of the fight.
+    const now = G.save ? (G.save.time || 0) : 0;
+    if (!(e.weakStagAt > now - WEAK_STAG_CD)) { e.stagT = Math.max(e.stagT || 0, 0.32); e.weakStagAt = now; }
     burst(x, y, 16, ELEM[atkEl] ? ELEM[atkEl].glow : '#ffffff', 360, 0.45, 120, 4, true);
     cam.shake = Math.max(cam.shake, 6);
     G.hitStop = Math.max(G.hitStop, 0.07);

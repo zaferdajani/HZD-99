@@ -1,0 +1,2 @@
+// THE MASH BOT for a flier: walks under it, jumps at it and presses attack. Reads the boss live (it never dodges).
+module.exports = { boss: 'brood', bot: `(bo, P, ctx) => { const dx = bo.cx() - (P.x + P.w/2), dy = (bo.y + bo.h/2) - (P.y + P.h/2); keys[dx > 0 ? 'ArrowRight' : 'ArrowLeft'] = Math.abs(dx) > 50 ? 1 : 0; keys.ArrowUp = dy < -60 ? 1 : 0; if (dy < -40 && P.on && ctx.frame % 20 === 0) { keysP.KeyZ = 1; keys.KeyZ = 1; } else keys.KeyZ = 0; if (Math.abs(dx) < 130) keysP.KeyX = 1; }` };

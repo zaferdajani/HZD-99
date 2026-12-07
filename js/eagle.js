@@ -293,6 +293,23 @@ function drawEagle(c, b) {
         egChestGlow(c, 1.2);
         c.restore();
       }
+    } else if (b.st === 'stoopclimb') {
+      // THE CLIMB: hard, high wingbeats up over her; at the lock the wings fold to the body
+      const lk = (b.t != null && b.t < TALON_STOOP.lock[b.phase === 2 ? 1 : 0]);
+      if (lk) { c.translate((bossPoseNoise(b.anim, 27) - 0.5) * 2.4, 0); egFigA(c, 'pDown', 1, 0.9); egChestGlow(c, 1.4); }
+      else { egFlap(c, b._stT || 0, 14, 0, true); egChestGlow(c, 0.8); }
+    } else if (b.st === 'stoop' || b.st === 'bind') {
+      // THE STOOP: folded, head down, dropping; BOUND: the same body, the cat in its feet, beating up
+      if (b.st === 'stoop') {
+        c.save(); c.globalAlpha *= 0.18; c.translate(0, -(b.vy || 0) * 0.02 / S); egFigA(c, 'pDown', 1, 1.15); c.restore();
+        egFigA(c, 'pDown', 1, 1.15);
+      } else egFlap(c, b._stT || 0, 15.7, 0, true);
+      egChestGlow(c, 1.3);
+    } else if (b.st === 'stoopland') {
+      // talons driven into the floor, wings mantled over them, wrenching free
+      c.rotate(0.18 + Math.sin(t * 14) * 0.03);
+      egFigA(c, 'pRest', 1, 0.2);
+      egChestGlow(c, 0.3);
     } else if (b.st === 'swoopwarn') {
       // agitated hover, locking on — the tremor builds until she commits
       const j = Math.min(1, (b._stT || 0) / 0.4);
