@@ -1,0 +1,331 @@
+{
+ "subject": "Peregrine falcon (Falco peregrinus) \u2014 motion reference for TALONHOST",
+ "source": "iNaturalist, research grade, commercially usable licences only (CC0, CC-BY, CC-BY-SA)",
+ "files": [
+  {
+   "file": "pf_attack_426251599.jpg",
+   "query": "attack",
+   "photo": "https://www.inaturalist.org/photos/426251599",
+   "observation": "https://www.inaturalist.org/observations/239339230",
+   "licence": "cc-by",
+   "attribution": "(c) Rev. Lee A. Payne, Jr., some rights reserved (CC BY)",
+   "motion": "braking, wings up, talons down"
+  },
+  {
+   "file": "pf_attack_630352588.jpg",
+   "query": "attack",
+   "photo": "https://www.inaturalist.org/photos/630352588",
+   "observation": "https://www.inaturalist.org/observations/345852763",
+   "licence": "cc-by",
+   "attribution": "(c) Sunny Joseph, some rights reserved (CC BY)",
+   "motion": "two in the air, talons out (aerial fight)"
+  },
+  {
+   "file": "pf_dive_12599735.jpg",
+   "query": "dive",
+   "photo": "https://www.inaturalist.org/photos/12599735",
+   "observation": "https://www.inaturalist.org/observations/9293609",
+   "licence": "cc-by",
+   "attribution": "(c) Chris LaRosee, some rights reserved (CC BY)",
+   "motion": "stoop: wings folded, a teardrop"
+  },
+  {
+   "file": "pf_dive_172976041.jpg",
+   "query": "dive",
+   "photo": "https://www.inaturalist.org/photos/172976041",
+   "observation": "https://www.inaturalist.org/observations/103364395",
+   "licence": "cc-by",
+   "attribution": "(c) Jay Solanki, some rights reserved (CC BY)",
+   "motion": "gliding, wings full"
+  },
+  {
+   "file": "pf_dive_187516022.jpg",
+   "query": "dive",
+   "photo": "https://www.inaturalist.org/photos/187516022",
+   "observation": "https://www.inaturalist.org/observations/111105066",
+   "licence": "cc-by",
+   "attribution": "(c) Daniel Levitis, some rights reserved (CC BY)",
+   "motion": "power stroke, from below"
+  },
+  {
+   "file": "pf_dive_189511523.jpg",
+   "query": "dive",
+   "photo": "https://www.inaturalist.org/photos/189511523",
+   "observation": "https://www.inaturalist.org/observations/112205019",
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "motion": "carrying prey in its talons"
+  },
+  {
+   "file": "pf_dive_189512088.jpg",
+   "query": "dive",
+   "photo": "https://www.inaturalist.org/photos/189512088",
+   "observation": "https://www.inaturalist.org/observations/112205019",
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "motion": "carrying prey, wings driving"
+  },
+  {
+   "file": "pf_dive_602811425.jpg",
+   "query": "dive",
+   "photo": "https://www.inaturalist.org/photos/602811425",
+   "observation": "https://www.inaturalist.org/observations/332194524",
+   "licence": "cc-by",
+   "attribution": "(c) Leon Haag-Fank, some rights reserved (CC BY)",
+   "motion": "stoop: tucked, from below"
+  },
+  {
+   "file": "pf_flight_241681856.jpg",
+   "query": "flight",
+   "photo": "https://www.inaturalist.org/photos/241681856",
+   "observation": "https://www.inaturalist.org/observations/141120185",
+   "licence": "cc-by",
+   "attribution": "(c) Michael Warner, some rights reserved (CC BY)",
+   "motion": "mantling over prey on a bar"
+  },
+  {
+   "file": "pf_flight_443764579.jpg",
+   "query": "flight",
+   "photo": "https://www.inaturalist.org/photos/443764579",
+   "observation": "https://www.inaturalist.org/observations/248372883",
+   "licence": "cc-by",
+   "attribution": "(c) er-birds, some rights reserved (CC BY)",
+   "motion": "banking with prey"
+  },
+  {
+   "file": "pf_flight_443764596.jpg",
+   "query": "flight",
+   "photo": "https://www.inaturalist.org/photos/443764596",
+   "observation": "https://www.inaturalist.org/observations/248372883",
+   "licence": "cc-by",
+   "attribution": "(c) er-birds, some rights reserved (CC BY)",
+   "motion": "gliding, wings flat"
+  },
+  {
+   "file": "pf_flying_104429868.jpg",
+   "query": "flying",
+   "photo": "https://www.inaturalist.org/photos/104429868",
+   "observation": "https://www.inaturalist.org/observations/64910030",
+   "licence": "cc-by",
+   "attribution": "(c) Jonathan Eisen, some rights reserved (CC BY)",
+   "motion": "downstroke"
+  },
+  {
+   "file": "pf_flying_104429875.jpg",
+   "query": "flying",
+   "photo": "https://www.inaturalist.org/photos/104429875",
+   "observation": "https://www.inaturalist.org/observations/64910030",
+   "licence": "cc-by",
+   "attribution": "(c) Jonathan Eisen, some rights reserved (CC BY)",
+   "motion": "wings swept back, closing in"
+  },
+  {
+   "file": "pf_flying_1365816.jpg",
+   "query": "flying",
+   "photo": "https://www.inaturalist.org/photos/1365816",
+   "observation": "https://www.inaturalist.org/observations/1087377",
+   "licence": "cc-by",
+   "attribution": "(c) Ken-ichi Ueda, some rights reserved (CC BY)",
+   "motion": "standing over prey, talons"
+  },
+  {
+   "file": "pf_flying_1365836.jpg",
+   "query": "flying",
+   "photo": "https://www.inaturalist.org/photos/1365836",
+   "observation": "https://www.inaturalist.org/observations/1087377",
+   "licence": "cc-by",
+   "attribution": "(c) Ken-ichi Ueda, some rights reserved (CC BY)",
+   "motion": "perched, front view"
+  },
+  {
+   "file": "pf_flying_180480116.jpg",
+   "query": "flying",
+   "photo": "https://www.inaturalist.org/photos/180480116",
+   "observation": "https://www.inaturalist.org/observations/107323170",
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "motion": "wings full span, head on"
+  },
+  {
+   "file": "pf_hunting_336362177.jpg",
+   "query": "hunting",
+   "photo": "https://www.inaturalist.org/photos/336362177",
+   "observation": "https://www.inaturalist.org/observations/191700765",
+   "licence": "cc-by",
+   "attribution": "(c) Brooke J., some rights reserved (CC BY)",
+   "motion": "wings back, closing in"
+  },
+  {
+   "file": "pf_hunting_344877932.jpg",
+   "query": "hunting",
+   "photo": "https://www.inaturalist.org/photos/344877932",
+   "observation": "https://www.inaturalist.org/observations/195959054",
+   "licence": "cc-by",
+   "attribution": "(c) Codrin Bucur, some rights reserved (CC BY)",
+   "motion": "wings down, powering"
+  },
+  {
+   "file": "pf_hunting_344878465.jpg",
+   "query": "hunting",
+   "photo": "https://www.inaturalist.org/photos/344878465",
+   "observation": "https://www.inaturalist.org/observations/195959465",
+   "licence": "cc-by",
+   "attribution": "(c) Codrin Bucur, some rights reserved (CC BY)",
+   "motion": "wings swept, diving"
+  },
+  {
+   "file": "pf_hunting_344878476.jpg",
+   "query": "hunting",
+   "photo": "https://www.inaturalist.org/photos/344878476",
+   "observation": "https://www.inaturalist.org/observations/195959465",
+   "licence": "cc-by",
+   "attribution": "(c) Codrin Bucur, some rights reserved (CC BY)",
+   "motion": "wings swept, diving (2)"
+  },
+  {
+   "file": "pf_hunting_346285092.jpg",
+   "query": "hunting",
+   "photo": "https://www.inaturalist.org/photos/346285092",
+   "observation": "https://www.inaturalist.org/observations/196718846",
+   "licence": "cc-by",
+   "attribution": "(c) Bill Levine, some rights reserved (CC BY)",
+   "motion": "wings full spread, turning"
+  },
+  {
+   "file": "pf_prey_106610834.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/106610834",
+   "observation": "https://www.inaturalist.org/observations/66168693",
+   "licence": "cc-by-sa",
+   "attribution": "(c) Jon Robson, some rights reserved (CC BY-SA)",
+   "motion": "mantling, tearing prey"
+  },
+  {
+   "file": "pf_prey_169427630.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/169427630",
+   "observation": "https://www.inaturalist.org/observations/101447099",
+   "licence": "cc-by",
+   "attribution": "(c) Nicole, some rights reserved (CC BY)",
+   "motion": "on prey on the ground, head up"
+  },
+  {
+   "file": "pf_prey_169427638.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/169427638",
+   "observation": "https://www.inaturalist.org/observations/101447099",
+   "licence": "cc-by",
+   "attribution": "(c) Nicole, some rights reserved (CC BY)",
+   "motion": "on prey, wings hunched"
+  },
+  {
+   "file": "pf_prey_198008401.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/198008401",
+   "observation": "https://www.inaturalist.org/observations/117256887",
+   "licence": "cc-by",
+   "attribution": "(c) Nicole, some rights reserved (CC BY)",
+   "motion": "mantling, wings spread over prey"
+  },
+  {
+   "file": "pf_prey_314198793.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/314198793",
+   "observation": "https://www.inaturalist.org/observations/180383108",
+   "licence": "cc-by",
+   "attribution": "(c) A.L., some rights reserved (CC BY)",
+   "motion": "carrying prey, wings flat"
+  },
+  {
+   "file": "pf_prey_314198796.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/314198796",
+   "observation": "https://www.inaturalist.org/observations/180383108",
+   "licence": "cc-by",
+   "attribution": "(c) A.L., some rights reserved (CC BY)",
+   "motion": "carrying prey, from below"
+  },
+  {
+   "file": "pf_prey_626620194.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/626620194",
+   "observation": "https://www.inaturalist.org/observations/343942353",
+   "licence": "cc-by",
+   "attribution": "(c) Rhys, some rights reserved (CC BY)",
+   "motion": "braking onto a spire, wings open"
+  },
+  {
+   "file": "pf_prey_626620219.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/626620219",
+   "observation": "https://www.inaturalist.org/observations/343942353",
+   "licence": "cc-by",
+   "attribution": "(c) Rhys, some rights reserved (CC BY)",
+   "motion": "braking, talons reaching"
+  },
+  {
+   "file": "pf_prey_626620639.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/626620639",
+   "observation": "https://www.inaturalist.org/observations/343942608",
+   "licence": "cc-by",
+   "attribution": "(c) Rhys, some rights reserved (CC BY)",
+   "motion": "strike pose, talons forward"
+  },
+  {
+   "file": "pf_prey_626620656.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/626620656",
+   "observation": "https://www.inaturalist.org/observations/343942608",
+   "licence": "cc-by",
+   "attribution": "(c) Rhys, some rights reserved (CC BY)",
+   "motion": "landing, talons forward"
+  },
+  {
+   "file": "pf_prey_646927594.jpg",
+   "query": "prey",
+   "photo": "https://www.inaturalist.org/photos/646927594",
+   "observation": "https://www.inaturalist.org/observations/354647320",
+   "licence": "cc-by",
+   "attribution": "(c) Ben Jobson, some rights reserved (CC BY)",
+   "motion": "stoop silhouette"
+  },
+  {
+   "file": "pf_stoop_289086218.jpg",
+   "query": "stoop",
+   "photo": "https://www.inaturalist.org/photos/289086218",
+   "observation": "https://www.inaturalist.org/observations/166915495",
+   "licence": "cc0",
+   "attribution": "no rights reserved",
+   "motion": "landing, talons thrown forward"
+  },
+  {
+   "file": "pf_stoop_41695266.jpg",
+   "query": "stoop",
+   "photo": "https://www.inaturalist.org/photos/41695266",
+   "observation": "https://www.inaturalist.org/observations/26836496",
+   "licence": "cc-by",
+   "attribution": "(c) Jeff Young, some rights reserved (CC BY)",
+   "motion": "rising with prey, wings up"
+  },
+  {
+   "file": "pf_talons_369388365.jpg",
+   "query": "talons",
+   "photo": "https://www.inaturalist.org/photos/369388365",
+   "observation": "https://www.inaturalist.org/observations/208760516",
+   "licence": "cc-by",
+   "attribution": "(c) Tristan A. McKnight, some rights reserved (CC BY)",
+   "motion": "two fighting, talons locked"
+  },
+  {
+   "file": "pf_talons_65148474.jpg",
+   "query": "talons",
+   "photo": "https://www.inaturalist.org/photos/65148474",
+   "observation": "https://www.inaturalist.org/observations/41088185",
+   "licence": "cc-by",
+   "attribution": "(c) Garth Harwood, some rights reserved (CC BY)",
+   "motion": "taking off from the ground"
+  }
+ ],
+ "note": "Chosen from 244 research-grade photos for what each shows of a peregrine hunting: the stoop, power strokes, talons forward, binding and carrying prey, mantling, braking and landing, take-off. References for docs/logbook/web/talonhost.md, never shipped."
+}
