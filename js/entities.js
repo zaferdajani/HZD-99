@@ -8642,7 +8642,7 @@ class Enemy {
     this.spd = k.spd * DF().espd * (0.88 + zk * 0.12) * (0.94 + pw * 0.06) * ts;
     this.vx = 0; this.vy = 0; this.dir = chance(0.5) ? 1 : -1;
     this.t = rnd(0.5, 2); this.sx = x; this.sy = y; this.hurtT = 0; this.dead = false; this.anim = rnd(0, 9);
-    this.kbT = 0; this.tr = [];
+    this.kbT = 0;
     // GROUNDED, LIKE THE HERO (see moveEnt). Born with the answer the floor
     // gives at its spawn rather than a guess, so a turret bolted to a ledge —
     // which never moves and so never asks again — still knows it is standing,
@@ -8765,14 +8765,9 @@ class Enemy {
       return;
     }
     if (this.stagT > 0) { this.stagT -= dt; this.vx = 0; return; }
-    // light trail — infected machines smear glowing red light as they move
-    const mx = this.x + this.w / 2, my = this.y + this.h / 2;
-    if (!this.tr.length || Math.hypot(mx - this.tr[0].x, my - this.tr[0].y) > 3) {
-      this.tr.unshift({ x: mx, y: my });
-      if (this.tr.length > 9) this.tr.pop();
-      if ((Math.abs(this.vx) > 30 || Math.abs(this.vy) > 30) && chance(0.3))
-        addPart(mx + rnd(-4, 4), my + rnd(-4, 4), -this.vx * 0.12, -this.vy * 0.12 - 14, 0.4, '#ff4f6d', 2.2, 0, true);
-    } else if (this.tr.length > 1 && chance(0.25)) this.tr.pop();
+    // Infection light belongs to the finite, eye-anchored system in
+    // infection-eyes.js. Do not recreate the retired body-centre ribbon here:
+    // it ignored pose anchors, stayed red on bosses, and could outlive a cure.
     // knocked back: physics only — can be launched into spikes or off ledges
     if (this.kbT > 0) {
       this.kbT -= dt;
@@ -9267,7 +9262,6 @@ class Enemy {
       //   gather -> EMBER RING                 (grounded; jump it)
       // Three denied openings force a long exhale — the cold-dice floor.
       case 'sage': {
-        if(typeof sageDuelActive==='function'&&sageDuelActive(this)){sageDuelStep(this,dt);break;}
         if (this.tame) {
           // purified: it kneels in peace and cannot touch her (return skips
           // the contact hit at the bottom, the wolves' own law)
@@ -9276,6 +9270,10 @@ class Enemy {
           if (chance(dt * 1.4)) addPart(cx + rnd(-8, 8), this.y + 6, rnd(-6, 6), -18, 0.7, '#57a8ff', 1.8, -20, true);
           return;
         }
+        // Purity is checked before the chapter-one duel override. A rescued
+        // TALLYMAN must never resume a hostile tell, projectile, or chase on
+        // the frame after purification or after a saved room is reloaded.
+        if(typeof sageDuelActive==='function'&&sageDuelActive(this)){sageDuelStep(this,dt);break;}
         if (this.locked) {
           // SONG-LOCKED: kneeling, chanting, knitting itself back together.
           // Claws got it here; only the crystal gets it further (sageStruck).
@@ -10061,14 +10059,14 @@ class Enemy {
     // The room takes it instead: it is gone for this visit, unrecorded, and
     // wakes as itself the next time she comes through.
     if (this.storyKey && this.actorRole === 'infected-person' && this._envDeath) {
-      this.dead = true; this.vx = this.vy = 0; this.tr.length = 0;
+      this.dead = true; this.vx = this.vy = 0;
       burst(this.x + this.w / 2, this.y + this.h / 2, 8, '#8a8a96', 160, 0.4, 300, 2.5, true);
       return;
     }
     if (this.storyKey && this.actorRole === 'infected-person') {
       this.disabled = true; this.hp = 1; this.vx = this.vy = 0;
       this._fallAt = this.anim || 0;            // the moment it went down: a filmed fold plays from here (wolves.js)
-      this.cleanseT = 0; this.tr.length = 0;
+      this.cleanseT = 0;
       (G.save.rescues || (G.save.rescues = {}))[this.storyKey] = 'disabled';
       persist();
       return;
@@ -10192,17 +10190,9 @@ class Enemy {
       if (this.cleanseT > 0) { c.fillStyle = '#b9f3ff'; c.fillRect(cx - 12, this.y - 24, 24 * (1 - this.cleanseT / 0.65), 3); }
       c.restore();
     }
-    // light trail — glowing red smear behind the moving machine
-    if (this.tr.length > 2) {
-      c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
-      for (let i = 1; i < this.tr.length; i++) {
-        const a = (1 - i / this.tr.length) * 0.28;
-        c.strokeStyle = 'rgba(255,79,109,' + a.toFixed(3) + ')';
-        c.lineWidth = Math.max(1, 6 * (1 - i / this.tr.length));
-        c.beginPath(); c.moveTo(this.tr[i - 1].x, this.tr[i - 1].y); c.lineTo(this.tr[i].x, this.tr[i].y); c.stroke();
-      }
-      c.restore();
-    }
+    // Infection trails are drawn once, from authored eye anchors, by
+    // infection-eyes.js. A second body-centred trail would violate that
+    // authority and make cured/boss colour states lie.
     // KINGDOM B'S WARNINGS, in world space and above every early return below —
     // an authored plate and the eagle-mini flier both return before the
     // procedural body is reached, and a telegraph that vanishes the day the
@@ -12807,7 +12797,11 @@ function sageTame(e) {
 function drawSage(c, e) {
   const cx = e.x + e.w / 2, base = e.y + e.h;
   const t2 = e.anim;
-  const kneel = e.locked || e.tame;
+  // A purified agent kneels only while stationary. If its rig is cold or
+  // unavailable, the authored walk strip must still follow its moving body —
+  // never slide the pure kneel plate across the floor.
+  const agentMoving = Math.abs(e.vx || 0) > 12;
+  const kneel = e.locked || (e.tame && !agentMoving);
   const bob = kneel || (typeof sageDuelActive==='function'&&sageDuelActive(e)) ? 0 : Math.sin(t2 * 2.2) * 1.6;
   // NOTHING IS DRAWN BEHIND IT (owner, 2026-11-17: "remove the ring"). While
   // she carried crystal light an infected agent wore a dark disc with an ember
@@ -12855,7 +12849,7 @@ function drawSage(c, e) {
   const agentFace = (e.lungeT > 0 && Math.abs(e.vx || 0) > 1) ? e.vx > 0 : towardHer;
   if (!sageDrew && exhale && typeof drawStripCell === 'function')
     sageDrew = drawStripCell(c, AK('sageExhale'), 0, 1, cx, base, e.h * AH('sageExhale', 1.07), towardHer);
-  else if (!sageDrew && !kneel && sagePlate === 'sageStand' && Math.abs(e.vx || 0) > 12 && typeof drawStripCell === 'function') {
+  else if (!sageDrew && !kneel && (sagePlate === 'sageStand' || e.tame) && agentMoving && typeof drawStripCell === 'function') {
     // one stride per 56 px of floor it covers (moveEnt's walkD), like every
     // walker — never the clock, or the robe would pace faster than the feet
     const cell = Math.floor(((((e.walkD || 0) / 56) % 1) + 1) % 1 * 8);
@@ -13816,6 +13810,11 @@ class Boss {
     }
     if (this.st === 'intro') {
       this.t -= dt;
+      // NULLFANG'S LINE, THEN ROAR: slow text and long translations must finish
+      // their protected read and fade before the roar can begin. Hold the intro
+      // clock just above its roar threshold while the caption queue owns it.
+      if (this.kind === 'glitch' && !this.roared && G.sceneCaps && G.sceneCaps.length)
+        this.t = Math.max(this.t, 0.86);
       if (!this.roared && this.t <= 0.85) {
         // THE ROAR — each guardian announces itself in its own voice, and
         // the room answers: shake, rumble, a burst off the body

@@ -327,7 +327,8 @@
    "id": "chime",
    "room": "A9",
    "requires": [
-    "crystal"
+    "crystal",
+    "bossGlitch"
    ],
    "sets": [
     "bossChime"
@@ -423,7 +424,8 @@
    "id": "alpha",
    "room": "A10",
    "requires": [
-    "crystal"
+    "crystal",
+    "bossGlitch"
    ],
    "sets": [
     "alpha",

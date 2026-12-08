@@ -9,17 +9,17 @@
 // every landing), the frame is still drawn — that is what asks for the art, through mediaFetch and every image a
 // renderer makes — but behind an opaque dark with "Loading n / m", and the world does not step. Every key a draw
 // asks mediaFetch for and every image element given a source while the veil is up is waited for; when all of it is
-// in (a quarter-size copy is the real picture and counts) the dark lifts and the fight begins. VEIL.cap seconds at
-// the most, for a file that never comes.
+// in (a quarter-size copy is the real picture and counts) the dark lifts and the fight begins. If a file never
+// comes, the veil fails closed with a reload instruction: the old stand-in must never be exposed by a timeout.
 //
 // It lives in the frame loop (game.js mainLoop), not in update(): the harnesses that drive update() themselves see
 // the game exactly as before. tests/no-standin.cjs D
 // ===========================================================================
 // (a var: media.js asks artVeilWant from the first fetches at load, before this line has run)
-var VEIL = { on: false, room: null, t: 0, frames: 0, quiet: 0, keys: new Set(), imgs: new Set(), rec: false, cap: 45, have: 0, need: 0 };
+var VEIL = { on: false, room: null, t: 0, frames: 0, quiet: 0, keys: new Set(), imgs: new Set(), rec: false, cap: 45, failed: false, have: 0, need: 0 };
 function artVeilStart(room) {
   if (typeof isHero === 'function' && isHero()) return;
-  VEIL.on = true; VEIL.room = room; VEIL.t = 0; VEIL.frames = 0; VEIL.quiet = 0;
+  VEIL.on = true; VEIL.room = room; VEIL.t = 0; VEIL.frames = 0; VEIL.quiet = 0; VEIL.failed = false;
   VEIL.keys = new Set(); VEIL.imgs = new Set();
   // ...and what the room is known to show later (tools/roomassets.cjs: an agent's walk, the insects, a bat),
   // asked for now, so the fight's first steps are its own pictures too
@@ -60,7 +60,8 @@ function artVeilEnd(dt) {
   VEIL.need = need; VEIL.have = have;
   // all of it in, and nothing new asked for over a few frames (a sheet that lands can ask for the next)
   if (have === need && VEIL.frames >= 3) VEIL.quiet += dt; else VEIL.quiet = 0;
-  if (VEIL.quiet >= 0.25 || VEIL.t >= VEIL.cap) VEIL.on = false;
+  if (VEIL.quiet >= 0.25) VEIL.on = false;
+  else if (VEIL.t >= VEIL.cap) VEIL.failed = true;
 }
 // the dark over the whole frame, its count in the middle
 function artVeilDraw() {
@@ -70,8 +71,11 @@ function artVeilDraw() {
   c.fillStyle = '#05070b'; c.fillRect(0, 0, c.canvas.width, c.canvas.height);
   c.restore();
   c.save();
-  c.globalAlpha = 0.55 + 0.25 * Math.sin(performance.now() / 300);
+  c.globalAlpha = VEIL.failed ? 0.9 : 0.55 + 0.25 * Math.sin(performance.now() / 300);
   c.font = '600 14px "Segoe UI", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#9fb9c4';
-  c.fillText((typeof t === 'function' ? t('wr_loading') : 'Loading') + '  ' + VEIL.have + ' / ' + Math.max(VEIL.need, 1), 480, 300);
+  const line = VEIL.failed
+    ? (typeof t === 'function' ? t('wr_art_failed') : 'Art failed to load — reload')
+    : (typeof t === 'function' ? t('wr_loading') : 'Loading') + '  ' + VEIL.have + ' / ' + Math.max(VEIL.need, 1);
+  c.fillText(line, 480, 300);
   c.restore();
 }

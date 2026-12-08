@@ -1,0 +1,12 @@
+
+── artveil-fail-closed-contract  — a missing fight image cannot time out into the rejected code-drawn stand-in
+ok   timeout records a failed load
+  ok   timeout cannot lower the veil
+  ok   a new room clears the prior failure
+  ok   failed veil remains opaque and gives a reload instruction
+  ok   the failure instruction exists in every shipped language
+
+all good
+   (artveil-fail-closed-contract: 0.1 s)
+
+all 1 harnesses ran

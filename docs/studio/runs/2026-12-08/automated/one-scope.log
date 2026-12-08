@@ -1,0 +1,9 @@
+
+── one-scope  — one name in the one concatenated script (2026-11-28: a second function of the same name silently replaced the Hum bosses' update): every top-level const, let, class and function across js/ is declared once
+── one-scope — every top-level name in the one concatenated script is declared once
+ok   3994 top-level names across 126 files, each declared once
+
+OK — one scope, one name
+   (one-scope: 0.6 s)
+
+all 1 harnesses ran

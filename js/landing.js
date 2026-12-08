@@ -42,7 +42,9 @@
 // baked here and tests/landing-points.cjs RE-DERIVES it from the build and
 // fails, printing the right table, the moment it drifts.
 // ===========================================================================
-const LP_ON = true;
+// A release URL never exposes the studio's state-skipping tool. QA can opt in
+// explicitly without changing or recompiling the production build.
+const LP_ON = typeof location !== 'undefined' && /(?:^|[?&])qa=landing(?:&|$)/.test(location.search);
 function lpOn() {
   return LP_ON && typeof gameLock === 'function' && gameLock() === 'robo';
 }

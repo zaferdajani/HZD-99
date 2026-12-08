@@ -1,0 +1,6 @@
+
+── npc-light-contract  — NPC bodies have grounded readability without a body-centred halo
+PASS live NPCs use authored/room lighting without a body-centred halo or rim
+   (npc-light-contract: 0.1 s)
+
+all 1 harnesses ran

@@ -1,0 +1,6 @@
+
+── pack-migration-contract  — legacy wolf-pack and ride saves migrate idempotently without duplicate unlocks
+PASS legacy Pack and mount saves retain earned capability exactly once
+   (pack-migration-contract: 0.1 s)
+
+all 1 harnesses ran

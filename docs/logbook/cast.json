@@ -494,7 +494,7 @@
   "facts": [
    [
     "Role",
-    "Agent of the Eye (killed, not purified)"
+    "Agent of the Eye (purified)"
    ],
    [
     "Story",
@@ -545,7 +545,7 @@
   "facts": [
    [
     "Role",
-    "Agent of the Eye (killed, not purified)"
+    "Agent of the Eye (purified)"
    ],
    [
     "Story",
@@ -1105,7 +1105,7 @@
   "facts": [
    [
     "Role",
-    "Agent of the Eye (killed, not purified)"
+    "Agent of the Eye (purified)"
    ],
    [
     "Story",
@@ -1793,7 +1793,7 @@
   "facts": [
    [
     "Role",
-    "Agent of the Eye (killed, not purified)"
+    "Agent of the Eye (purified)"
    ],
    [
     "Story",
@@ -2426,7 +2426,7 @@
   "facts": [
    [
     "Role",
-    "Agent of the Eye (killed, not purified)"
+    "Agent of the Eye (purified)"
    ],
    [
     "Story",
@@ -2664,7 +2664,7 @@
   "facts": [
    [
     "Role",
-    "Agent of the Eye (killed, not purified)"
+    "Agent of the Eye (purified)"
    ],
    [
     "Story",
@@ -3474,7 +3474,7 @@
   "facts": [
    [
     "Role",
-    "Agent of the Eye (killed, not purified)"
+    "Agent of the Eye (purified)"
    ],
    [
     "Story",
@@ -3941,7 +3941,7 @@
   "facts": [
    [
     "Role",
-    "Agent of the Eye (killed, not purified)"
+    "Agent of the Eye (purified)"
    ],
    [
     "Story",
@@ -4232,7 +4232,7 @@
   "facts": [
    [
     "Role",
-    "Agent of the Eye (killed, not purified)"
+    "Agent of the Eye (purified)"
    ],
    [
     "Story",
@@ -4287,7 +4287,7 @@
   "facts": [
    [
     "Role",
-    "Sage (purified)"
+    "Boss shell around Mother (destroyed)"
    ],
    [
     "Story",
@@ -4338,7 +4338,7 @@
   "facts": [
    [
     "Role",
-    "Sage (purified)"
+    "The Unsung's face and lens"
    ],
    [
     "Story",
@@ -4466,13 +4466,13 @@
   "kingdom": "The Final Arc",
   "korder": 9,
   "order": 9.6082,
-  "role": "agent",
+  "role": "gear",
   "stage": "cast",
   "brief": "",
   "facts": [
    [
     "Role",
-    "Agent of the Eye (killed, not purified)"
+    "Weapon of the Unsung (broken)"
    ],
    [
     "Story",
@@ -4514,7 +4514,7 @@
   "facts": [
    [
     "Role",
-    "Sage (purified)"
+    "Final boss (destroyed, not purified)"
    ],
    [
     "Story",
@@ -4554,13 +4554,13 @@
   "kingdom": "The Final Arc",
   "korder": 9,
   "order": 9.7083,
-  "role": "boss",
+  "role": "env",
   "stage": "cast",
   "brief": "",
   "facts": [
    [
     "Role",
-    "Sage (purified)"
+    "Prison construct (shattered)"
    ],
    [
     "Story",

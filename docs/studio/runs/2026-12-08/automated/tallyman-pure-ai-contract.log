@@ -1,0 +1,10 @@
+
+── tallyman-pure-ai-contract  — a purified TALLYMAN cannot re-enter the hostile duel state machine
+ok   sage update branch found
+  ok   purified branch runs before duel AI
+  ok   purified branch returns before hostile state machine
+
+all good
+   (tallyman-pure-ai-contract: 0.1 s)
+
+all 1 harnesses ran

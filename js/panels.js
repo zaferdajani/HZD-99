@@ -187,9 +187,8 @@ const PANEL_SEQ = [
     when: f => !!f.nfMeet,
     past: f => !!f.nfMeet,
     panels: [
-      { ref: 'p14 panel 1', src: PANEL_CLEAN(14), crop: [23, 18, 1154, 334], cap: null, hold: 1.4, move: 'left', focus: [0.5, 0.5] },
-      // (the panel of her lying in the scrap is gone with the swipe that put her there: the meeting
-      // no longer touches her — owner, 2026-11-30)
+      // The entry now has no contact beat. Page 14 panel 1 reads as a swipe/impact,
+      // so the automatic meeting uses only the authored stalking art.
       // (2026-11-17: page 14's own panels 3 and 4 drew him WHITE — "does not look like the
       // actual Nilfang". One new panel in his gunmetal, seen twice: the whole of him, then his face.)
       { ref: 'game: m_stalk', src: PANEL_GAME('m_stalk'), crop: [0, 0, 1600, 1075], cap: null, move: 'right', focus: [0.6, 0.45] },
@@ -207,6 +206,15 @@ const PANEL_SEQ = [
       { ref: 'game: break_a', src: PANEL_GAME('break_a'), crop: PG_FULL, cap: 'pc_b_stop', move: 'in', focus: [0.6, 0.45] },
       { ref: 'game: break_b', src: PANEL_GAME('break_b'), crop: PG_FULL, cap: 'pc_b_bell', move: 'in', focus: [0.55, 0.4] },
     ] },
+  { id: 'chime', title: 'pn_s_chime', room: 'A9', prefetch: ['A8', 'A9'],
+    event: 'CHIME silenced (bossChime), once its cell is paid',
+    when: f => !!f.bossChime,
+    past: f => !!f.bossChime,
+    panels: [
+      { ref: 'p20 panel 2', src: PANEL_CLEAN(20), crop: [425, 49, 725, 505], cap: 'pc_singing', move: 'in', focus: [0.5, 0.4] },
+      { ref: 'p20 panel 4', src: PANEL_CLEAN(20), crop: [425, 1091, 725, 298], cap: 'pc_nobody', move: 'in', focus: [0.45, 0.6] },
+      { ref: 'game: c_bell', src: PANEL_GAME('c_bell'), crop: [0, 0, 1600, 679], cap: 'pc_made', move: 'in', focus: [0.45, 0.5] },
+    ] },
   { id: 'sage', title: 'pn_s_sage', room: 'GA1D', prefetch: ['GA1T', 'GA1D'],
     event: 'the first Sage cleansed (sageTame_GA1D), after its gift card and revelation',
     when: f => !!f.sageTame_GA1D,
@@ -222,15 +230,6 @@ const PANEL_SEQ = [
       { ref: 'game: sage_rev', src: PANEL_GAME('sage_rev'), crop: PG_FULL, cap: 'pc_s_point', move: 'in', focus: [0.7, 0.35] },
       { ref: 'game: sage_bell', src: PANEL_GAME('sage_bell'), crop: [0, 0, 1600, 679], cap: 'pc_s_bell', move: 'out', focus: [0.4, 0.4],
         cond: (s, f) => !f.bossChime },
-    ] },
-  { id: 'chime', title: 'pn_s_chime', room: 'A9', prefetch: ['A8', 'A9'],
-    event: 'CHIME silenced (bossChime), once its cell is paid',
-    when: f => !!f.bossChime,
-    past: f => !!f.bossChime,
-    panels: [
-      { ref: 'p20 panel 2', src: PANEL_CLEAN(20), crop: [425, 49, 725, 505], cap: 'pc_singing', move: 'in', focus: [0.5, 0.4] },
-      { ref: 'p20 panel 4', src: PANEL_CLEAN(20), crop: [425, 1091, 725, 298], cap: 'pc_nobody', move: 'in', focus: [0.45, 0.6] },
-      { ref: 'game: c_bell', src: PANEL_GAME('c_bell'), crop: [0, 0, 1600, 679], cap: 'pc_made', move: 'in', focus: [0.45, 0.5] },
     ] },
   // NOT PLAYED IN THE ROOM ANY MORE (owner, 2026-11-16, at its last page:
   // "there's no need for this comic afterwards. You've already showed the
@@ -280,7 +279,7 @@ function panelsSeq(id) { return PANEL_SEQ.find(s => s.id === id) || null; }
 // The save's own record, created on first sight of a save. A sequence whose
 // event this save had ALREADY passed is marked past, not played: a player who
 // loads a long run on this build is not handed every story beat as a recap.
-const PANEL_V1 = ['bay', 'gate', 'ratchet', 'cave', 'forge', 'meet', 'sage', 'chime', 'free', 'ch2'];
+const PANEL_V1 = ['bay', 'gate', 'ratchet', 'cave', 'forge', 'meet', 'chime', 'sage', 'free', 'ch2'];
 function panelsState() {
   const sv = G.save;
   if (!sv) return null;

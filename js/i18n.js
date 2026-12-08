@@ -1575,6 +1575,7 @@ const STORY_OCT4_TEXT = {
     ],
     "i_crystald": "Ratchet forged this glowing white sword from the cave marble. It neutralizes the virus and purifies infected robots. Its handle can later connect to another weapon.",
     "alpha_den": "ALPHA DEN · OPTIONAL",
+    "alpha_den_locked": "The den trail is cold. Ask Ratchet after NULLFANG is free.",
     "alpha_escape": "Break free: tap Jump or Attack four times!",
     "q_name_alpha_pack": "The lost wardens",
     "q_goal_alpha_pack": "Optional: follow the howl to the Meadow den. Purify the Alpha, and its pack follows.",
@@ -1625,6 +1626,7 @@ const STORY_OCT4_TEXT = {
     ],
     "i_crystald": "صنع راتشيت هذا السيف الأبيض المتوهج من رخام الكهف. يحيّد الفيروس ويحرّر الروبوتات المصابة. يمكن ربط مقبضه بسلاح آخر لاحقًا.",
     "alpha_den": "وكر الألفا · اختياري",
+    "alpha_den_locked": "أثر الوكر بارد. اسأل راتشيت بعد تحرير نالفانغ.",
     "alpha_escape": "تحرّر: اضغط القفز أو الهجوم أربع مرات!",
     "q_name_alpha_pack": "الحراس الضائعون",
     "q_goal_alpha_pack": "اختياري: اتبع العواء إلى وكر المرج. حرّر الألفا لإنقاذ قطيعه.",
@@ -2153,11 +2155,11 @@ TEXT_LAYERS.push({
 // THE WAKE, PLAYED (owner, 2026-12-02/03; js/wakeroom.js): the two words asked in the Cradle — get up,
 // then unplug — each beside the picture of her own control for it (js/glyphs.js)
 TEXT_LAYERS.push({
-  en: { wr_unplug: 'Unplug', wr_loading: 'Loading' },
-  ar: { wr_unplug: 'افصلي', wr_loading: 'جارٍ التحميل' },
-  tr: { wr_unplug: 'Çıkar', wr_loading: 'Yükleniyor' },
-  zh: { wr_unplug: '拔出', wr_loading: '加载中' },
-  ru: { wr_unplug: 'Отключись', wr_loading: 'Загрузка' },
+  en: { wr_unplug: 'Unplug', wr_loading: 'Loading', wr_art_failed: 'Art failed to load — reload' },
+  ar: { wr_unplug: 'افصلي', wr_loading: 'جارٍ التحميل', wr_art_failed: 'تعذّر تحميل الرسوم — أعيدي التحميل' },
+  tr: { wr_unplug: 'Çıkar', wr_loading: 'Yükleniyor', wr_art_failed: 'Görseller yüklenemedi — yeniden yükle' },
+  zh: { wr_unplug: '拔出', wr_loading: '加载中', wr_art_failed: '美术资源加载失败——请重新加载' },
+  ru: { wr_unplug: 'Отключись', wr_loading: 'Загрузка', wr_art_failed: 'Графика не загрузилась — перезагрузите игру' },
 });
 // LANDING POINTS, a TEST feature (owner, 2026-12-04; js/landing.js, LP_ON): the title's corner entry
 // and its list of pods. Delete this layer with the feature.

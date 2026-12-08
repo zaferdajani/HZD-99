@@ -41,6 +41,9 @@ const GLYPH_KEYWORD = { Space: 'Space', Enter: 'Enter', Tab: 'Tab', Escape: 'Esc
   ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', PageUp: 'PgUp', PageDown: 'PgDn' };
 // the directions are not bindings on a pad (the stick and the d-pad, engine.js), and on a phone they are
 // the finger on the stick: each has its own picture
+// Keep the concrete shipped ids named here as well as the numeric gamepad mapping. Besides making the
+// four directions reviewable at a glance, this lets the publisher's source-name audit prove that these
+// dynamically selected files are intentional: xb_12, xb_13, xb_14, xb_15, ps_12, ps_13, ps_14, ps_15.
 const GLYPH_DIR_PAD = { UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15 };
 const GLYPH_TOUCH = { MOVE: 'touch_swipe_h', UP: 'touch_swipe_up', DOWN: 'touch_swipe_down', LEFT: 'touch_swipe_left', RIGHT: 'touch_swipe_right',
   INT: 'touch_tap', OK: 'touch_tap', BACK: 'touch_close' };

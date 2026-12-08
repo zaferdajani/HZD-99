@@ -1,0 +1,32 @@
+{
+  "root": "/workspace/scratch/b4e9aa23d77e/hzd08",
+  "base": "http://127.0.0.1:8220/",
+  "takenAt": "2026-12-08T08:56:19.177Z",
+  "files": {
+    "index.html": {
+      "sha256": "30c0a98e8bf58af01d3640a5c50d1a3d4e236e5cfd6f509d005917c1b1bc9bb4",
+      "bytes": 5244133,
+      "buildId": "df06c63bb242"
+    },
+    "odyssey.html": {
+      "sha256": "df21b045a052372380efb3ef1ce6a944e021ac6fa50fee9809a587411fb38460",
+      "bytes": 3958898,
+      "buildId": "df06c63bb242"
+    },
+    "sw.js": {
+      "sha256": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+      "bytes": 2494,
+      "buildId": null
+    },
+    "assets/eyes.json": {
+      "sha256": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+      "bytes": 24954,
+      "buildId": null
+    },
+    "assets/lowres/alBite.webp": {
+      "sha256": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67",
+      "bytes": 22640,
+      "buildId": null
+    }
+  }
+}
