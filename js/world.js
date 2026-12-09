@@ -1172,6 +1172,8 @@ const ROOMS = {
           ],
     build(g) {
       frame(g); openL(g); openR(g); hline(g, 8, 15, 12, '=');
+      // (its west sill stands at the aerie's raised deck, two tiles up, so the join to B4 agrees on both sides: js/aerie.js)
+      rect(g, 0, 13, 0, 14, '#');
       // the secret shaft up to the Crystal Cache — the kingdom's true end,
       // beyond TALONHOST, behind a breakable ceiling
       rect(g, 6, 0, 8, 0, '.'); rect(g, 6, 1, 8, 1, 'B');

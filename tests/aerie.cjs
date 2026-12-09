@@ -49,14 +49,16 @@ const check = (n, ok, d) => { console.log('  ' + (ok ? 'ok  ' : 'FAIL') + ' ' + 
     for (const [from, side] of [['B3', 'R'], ['B5', 'L']]) {
       loadRoom(from); G.state = 'PLAY';
       const W = G.roomDef.w * TILE;
-      player.x = side === 'R' ? W - player.w - 4 : 4; player.y = 15 * TILE - player.h; player.vx = side === 'R' ? 200 : -200; player.vy = 0;
+      player.x = side === 'R' ? W - player.w - 4 : 4;
+      // (on the ground at that edge: B5's west sill stands two tiles up, at the aerie's raised deck)
+      { const tx = Math.floor((player.x + player.w / 2) / TILE); let ty = 11; /* (from the doorway's top row down) */ while (ty < G.grid.length - 1 && !solidAt(tx, ty)) ty++; player.y = ty * TILE - player.h - 1; } player.vx = side === 'R' ? 200 : -200; player.vy = 0;
       let n = 0; while (G.roomId !== 'B4' && n++ < 240) { player.vx = side === 'R' ? 200 : -200; update(1 / 60); clearP(); }
       out.D[from] = { room: G.roomId, inRock: inRock(), y: Math.round(player.y + player.h) };
       step(30);
       out.D[from].after = { inRock: inRock(), on: !!player.on };
     }
     // E — the wall to B5 stands, and the ground cover leaves it showing
-    const g = G.grid; let walls = 0; for (const row of g) for (const ch of row) if (ch === 'B') walls++;
+    const g = buildRoom('B4'); let walls = 0; for (const row of g) for (const ch of row) if (ch === 'B') walls++;
     out.E = { walls };
     return out;
   });
