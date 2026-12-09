@@ -450,6 +450,7 @@ const SUITE = [
   ['talonhost', 'TALONHOST, the falcon: the masher, the back-bouncer and the heal-trader never win; a reader of the stoop wins two in three inside two minutes, never bound', { timeout: 900000 }],
   ['boomerang', 'the thrown blades fly like a boomerang: 350 px out, climbing where they turn, home to her paw, never the swirl\'s light', { timeout: 120000 }],
   ['talon-art', 'TALONHOST drawn as the robot peregrine from the owner\'s sheets: every beat its own strip, never the old eagle or its cable, on the ground its feet on the ground, it wakes on the floor, its feather the sheet\'s blade', { timeout: 180000 }],
+  ['aerie', 'TALONHOST\'s arena is the owner\'s painting: 46 wide, its deck her floor within 8 px, both dishes perches, arriving from either side she stands, the wall to B5 there to break', { timeout: 180000 }],
   ['ferry-talk', 'Bilge is talked to from the dock\'s end, paid or not; no loose-rock line over a talk; DOWN + X breaks the planks', { timeout: 120000 }],
   ['fight-art', 'every fight shown only from its own pictures: behind an opaque loading dark until they are in, then no stand-in asked for', { timeout: 600000 }],
   ['landing-fights', 'every boss, guardian and agent a landing of its own: in its room, alive, a blow lands within 25 s, dying wakes her at its door', { timeout: 600000 }],

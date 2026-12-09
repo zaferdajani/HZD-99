@@ -39,6 +39,9 @@ function thPose(b) {
     // held down while she lays her paw on it: the red going out of it
     return ['end', 2 + (Math.floor((G.purification.clock || 0) * 1.5) % 3), 1];
   }
+  // THE PURIFIED FALCON AT HOME (game.js PET_HOMES: it lives on in the aerie): standing, breathing, looking about —
+  // its idle sheet, with the Eye's red gone to the calm blue of its other eye (thPure)
+  if (b.dead && b.purified && b.deathFinale && !(b.deathAnimT > 0)) return ['idle', thLoop(t, 4, 8), 1, 'pure'];
   if (b.dead) {
     // (deathAnimT runs 1.6 -> 0 from the last blow)
     const u = 1 - Math.max(0, Math.min(1, (b.deathAnimT || 0) / 1.6));
@@ -101,7 +104,9 @@ function thPose(b) {
 // the ground under it (null: none within reach)
 function thGround(b) {
   if (typeof shadowGroundY !== 'function') return G.roomDef ? (G.roomDef.h - 2) * TILE : null;
-  const gy = shadowGroundY(b, 400);
+  // (looked for from a little above its feet: a body set down a few px into the deck — the purified falcon at home is —
+  // would otherwise find the tile row under the deck)
+  const gy = shadowGroundY({ x: b.x, y: b.y - 12, w: b.w, h: b.h }, 412);
   return gy == null || !Number.isFinite(gy) ? null : gy;
 }
 // WHICH WAY IT FACES: the way it flies when it is flying fast, otherwise at her; it comes round over a few frames
@@ -125,7 +130,7 @@ function drawTalon(c, b) {
   if (!thReady('th_run')) return false;
   const T = b._th || (b._th = {});
   const now = b.anim || 0, dt = T.last == null ? 0 : Math.max(0, Math.min(0.1, now - T.last)); T.last = now;
-  let [mv, cell, grounded] = thPose(b);
+  let [mv, cell, grounded, pure] = thPose(b);
   const fv = thFace(b, dt);
   let key = 'th_' + mv;
   if (!thReady(key)) { key = 'th_run'; mv = 'run'; cell = thLoop(now, TH.flap, 8); grounded = 0; }
@@ -133,7 +138,7 @@ function drawTalon(c, b) {
   const turning = Math.abs(fv) < 0.7;
   if (turning && !grounded && /^(run|walk)$/.test(mv)) cell = 0;
   const A = TH_ART, M = A.moves[mv], C = M.cells[Math.max(0, Math.min(M.n - 1, cell))];
-  const im = MEDIA_RAW[key], cw = im.naturalWidth / M.n, ch = im.naturalHeight, k = TH.K;
+  const im = pure ? thPure(MEDIA_RAW[key]) : MEDIA_RAW[key], cw = (im.naturalWidth || im.width) / M.n, ch = im.naturalHeight || im.height, k = TH.K;
   const cx = b.x + b.w / 2;
   let rx, ry;
   if (grounded) {
@@ -163,6 +168,32 @@ function drawTalon(c, b) {
   T.drawn = { key, cell, x: rx, y: ry, flip: fv > 0, grounded: !!grounded };
   if (typeof G !== 'undefined') G.lastStrip = key + ':' + cell;
   return true;
+}
+
+// PURIFIED: the infection's red (its eye, the cracks down its neck) turned to the calm blue its far eye already has —
+// the light the owner's sheet gives it once purified (sheet.end, frames 5-8), on the sheets that move
+const TH_PURE = new Map();
+function thPure(im) {
+  if (!im || !im.naturalWidth) return im;
+  if (TH_PURE.has(im)) return TH_PURE.get(im);
+  let out = im;
+  try {
+    const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+    const id = x.getImageData(0, 0, cv.width, cv.height), d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      if (d[i + 3] && r > 110 && r > g * 1.7 && r > b * 1.6) {
+        const v = r / 255;
+        d[i] = 70 * v + 20; d[i + 1] = 165 * v + 30; d[i + 2] = 235 * v + 20;
+      }
+    }
+    x.putImageData(id, 0, 0);
+    cv.naturalWidth = cv.width; cv.naturalHeight = cv.height;
+    out = cv;
+  } catch (e) { out = im; }
+  TH_PURE.set(im, out);
+  return out;
 }
 
 // ITS THROWN FEATHER BLADE: the sheet's own blade, point first along its flight (no glow round it)

@@ -1147,15 +1147,17 @@ const ROOMS = {
       frame(g);
       hline(g, 18, 22, 12, '=');          // the rack loft over her data corner
     } },
-  B4: { zone: 'B', w: 32, h: 17, exits: { L: 'B3', R: 'B5' },
-    ents: [['boss', 15, 15, 'brood']],
+  // THE AERIE (owner, 2026-12-07: "a different background, needs a wider screen, needs so much interaction"):
+  // TALONHOST's arena, built on the owner's painting of the top of a broken relay mast (js/aerie.js) — 48 wide, the
+  // painted deck her floor, the two dishes her perches, the breakable wall to B5 above the raised deck at its east end
+  // (46 wide)
+  B4: { zone: 'B', sky: 1, w: 46, h: 17, aerie: 1, exits: { L: 'B3', R: 'B5' },
+    ents: [['boss', 23, 15, 'brood']],
     build(g) {
       frame(g); openL(g);
-      hline(g, 5, 8, 11, '='); hline(g, 21, 24, 11, '=');
-      rect(g, 28, 11, 29, 14, 'B');         // secret wall → B5
-      rect(g, 30, 11, 31, 14, '.');         // ...and the passage BEHIND it:
-                                            // breaking the wall used to reveal
-                                            // two more columns of solid frame
+      if (typeof aerieBuild === 'function') aerieBuild(g);
+      else { rect(g, 42, 11, 43, 14, 'B'); rect(g, 44, 11, 45, 14, '.'); }
+      skyLid(g);                            // the top of the mast: open sky over it, no roof plate
     } },
   // The east side leads where the three-sigil vault leads (V1), so it opens on
   // the vault's own condition: an open side door was the way around the lock.

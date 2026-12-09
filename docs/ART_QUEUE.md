@@ -7323,6 +7323,12 @@ ground, the break, the fall and the purification. It wakes on the floor and clim
 (`eagleParts`, js/eagle.js) is no longer drawn for it; its brood (the small fliers) keep their own strips.
 `tests/talon-art.cjs`, `tests/artbible.cjs` (idle vs stoop), `tests/sharp.cjs` (the feather blade).
 
-Not yet: **the aerie as its arena** (B4 widened to the painting, its deck as her floor, the two dishes as perches —
-in progress), and **the purification film** (prompt 018, the owner's video tool; `purify_brood.mp4` is still the old
-one).
+**The aerie is its arena** (`js/aerie.js`): B4 is 46 tiles wide (it was 32), built on the painting mirrored so its
+low deck meets the doorway from B3 and its raised deck runs to the breakable wall to B5. The painted deck is her
+floor (the tiles follow it, the surface is laid on its line, read off the painting every 50 px), both broken dishes
+are perches along their painted rims, the room is open sky over the mast (no roof plate), and the painting is drawn
+as the backdrop and over the room's own ground, so no tile-drawn square ground shows; only the wall to B5 is drawn
+by the tiles. Coming in from either side she arrives standing (a side crossing now lifts her out of a higher floor
+at the edge: `js/game.js`). `tests/aerie.cjs`, `tests/kingdom-ground.cjs` (no straight run, the swell).
+
+Not yet: **the purification film** (prompt 018, the owner's video tool; `purify_brood.mp4` is still the old one).

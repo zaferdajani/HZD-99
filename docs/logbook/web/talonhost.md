@@ -6,7 +6,7 @@ and so basic. Everything about it ... Even by the way, the background, the envir
 needs so much interaction ... You need to download a lot of real falcons images in multiple motions in their
 attacks and learn from it to do the artwork that we need."
 
-**IN THE GAME (2026-12-09):** the owner's ChatGPT round for 001-017 is drawn by `js/talon.js` (cut by `tools/talon-cut.py`); the aerie arena is being built; the film (018) is still owed.
+**IN THE GAME (2026-12-09):** the owner's ChatGPT round for 001-017 is drawn by `js/talon.js` (cut by `tools/talon-cut.py`); the aerie is its arena (`js/aerie.js`, B4 46 wide); the film (018) is still owed.
 
 **The full GPT pack (18 prompts, the sage set: plate, 13 move sheets, its thrown feather, the arena, the film; with every reference) is `docs/handoff/talonhost_gpt/` — start at its `READ_FIRST_FOR_GPT.md`. The blocks below are the first draft it grew from.**
 

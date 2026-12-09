@@ -321,6 +321,7 @@ function lpFightLoad(f) {
     const tx = Math.floor((x + i * dir * TILE + 10) / TILE);
     if (!solidAt(tx, H - 1)) continue;
     let ty = H - 1; while (ty > 0 && solidAt(tx, ty - 1)) ty--;
+    if (G.grid[ty] && G.grid[ty][tx] === 'B') continue;    // (a breakable wall is not ground: the aerie's wall to B5)
     top = ty * TILE; px = tx * TILE + 2;
   }
   const gc = typeof groundColumnAt === 'function' ? groundColumnAt(px + 10) : null;

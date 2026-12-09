@@ -2532,6 +2532,13 @@ function applyTransition() {
   const dAir = (G.roomDef.air | 0) * TILE - fromAir;
   if (tr.side === 'L') { player.x = W - player.w - 10; player.y = from.y + dAir; }
   else if (tr.side === 'R') { player.x = 10; player.y = from.y + dAir; }
+  // ...and never INSIDE the ground she arrives at: where the far room's floor at its edge stands higher than the one
+  // she left (the aerie's raised deck at the wall to B5, js/aerie.js), she is lifted out of it onto its top, up to two
+  // tiles — kept y is right everywhere the two floors meet on one row, and this changes nothing there
+  if (tr.side === 'L' || tr.side === 'R') {
+    const inRock = () => { for (let y = player.y + 2; y < player.y + player.h - 1; y += 6) for (const x of [player.x + 2, player.x + player.w - 2]) if (solidAt(Math.floor(x / TILE), Math.floor(y / TILE))) return true; return false; };
+    for (let i = 0; i < 2 * TILE && inRock(); i += 2) player.y -= 2;
+  }
   else if (tr.side === 'T') {
     const arr = topArrival(G.roomId, tr.at, from.x);
     player.x = arr.x;
@@ -16627,7 +16634,7 @@ function drawWorldFrame() {
   // luminance 152 to 82 here, because an empty fight trail hashes to a STARLESS world (a 40%
   // black sheet) and the rot adds 8% violet on top. STARLESS is the ceiling lights failing; the
   // lair is open sky. (js/lair.js; "never washed grey")
-  if (typeof universe === 'function' && !(typeof lairOn === 'function' && lairOn())) {
+  if (typeof universe === 'function' && !(typeof lairOn === 'function' && lairOn()) && !(typeof aerieOn === 'function' && aerieOn())) {
     const U = universe(), zi = U.inf[G.roomDef.zone] != null ? U.inf[G.roomDef.zone] : 1;
     if (zi > 0.4) {
       c.fillStyle = 'rgba(120,20,90,' + ((zi - 0.4) * 0.13).toFixed(3) + ')';
