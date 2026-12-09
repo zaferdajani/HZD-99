@@ -65,8 +65,10 @@ const CAST = [
   },
   {
     kind: 'brood', name: 'TALONHOST', room: 'B4',
-    states: { idle: { vx: 0, vy: 0, t: 1 }, dive: { vx: -400, vy: 420, t: 0 } },
-    rest: 'idle', pairs: [['idle', 'dive', 0.90]],
+    // (the robot peregrine, js/talon.js, 2026-12-09: its dive is the STOOP, the machine's own state — 'dive' was no
+    // state of its machine and only ever drew the old eagle's fallback flap)
+    states: { idle: { vx: 0, vy: 0, t: 1 }, stoop: { vx: 0, vy: 1450, t: 0 } },
+    rest: 'idle', pairs: [['idle', 'stoop', 0.90]],
     tell: [], cold: ['idle'], grnd: [],
   },
   // FURNACE CHOIR's move set (js/furnace-fight.js, handoff A5): every new

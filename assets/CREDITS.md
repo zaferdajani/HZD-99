@@ -513,3 +513,12 @@ Kept by `tools/prompt-glyphs.py`: only the glyphs a binding can name, each at 64
 ## TALONHOST'S FALCON REFERENCES (2026-12-07) — NOT SHIPPED
 
 `source/reference/falcon/pf_*.jpg`: 36 photographs of real peregrine falcons (Falco peregrinus) from iNaturalist research-grade observations, chosen for their motion (stoop, power stroke, strike, bind and carry, mantling, braking, take-off), used only as references for the TALONHOST prompts in `docs/logbook/web/talonhost.md`; never shipped. Each photo's licence (CC0 1.0, CC BY 4.0 or CC BY-SA 4.0), photographer attribution, photo page and observation page are listed file by file in `source/reference/falcon/SOURCES.json`. `_study.jpg` is a labelled contact sheet of them.
+
+## TALONHOST, THE ROBOT PEREGRINE (2026-12-09)
+
+| file | what it is | source |
+|---|---|---|
+| `characters/talonhost/th_*.webp` | TALONHOST's fourteen moves and its thrown feather blade | **AI-generated** with ChatGPT (GPT Image) by the owner for CLAWBYTE, from the prompts in `docs/handoff/talonhost_gpt/PROMPTS.md`; originals in `source/logbook/talonhost/falcon_2026-12-09/`; keyed and cut by `tools/talon-cut.py` |
+| `backgrounds/talon_aerie.webp` | THE AERIE, the top of a broken relay mast above the clouds | **AI-generated** with ChatGPT (GPT Image) by the owner for CLAWBYTE (prompt 017) |
+
+Motion references for the prompts only (never in the art): the peregrine photos credited above (`source/reference/falcon/`).

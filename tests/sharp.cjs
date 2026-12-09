@@ -16,7 +16,9 @@ let bad = 0; const check = (n, ok, d) => { console.log((ok ? 'ok   ' : 'FAIL ') 
   await page.goto('http://127.0.0.1:' + PORT + '/index.html', { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => typeof startGame === 'function', { timeout: 20000 });
   const R = await page.evaluate(async () => { window.requestAnimationFrame = () => 0; const out = {};
     const sv = newSave(1); sv.time = 99; sv.storyVersion = 2; Object.assign(sv.flags, { tut: 1, woke: 1, heal: 1, nfMeet: 1 }); startGame(sv); loadRoom('A1'); G.state = 'PLAY'; G.wake = G.dialog = G.cut = null;
-    for (let n = 0; n < 100; n++) { const a = eagleImg(), b = glcImg(); if (a && a.naturalWidth && b && b.naturalWidth) break; await new Promise(r => setTimeout(r, 100)); }
+    // (the feather wears TALONHOST's own blade since 2026-12-09, js/talon.js th_feather: wait for THAT picture)
+    mediaFetch('th_feather');
+    for (let n = 0; n < 100; n++) { const a = MEDIA_RAW.th_feather, b = glcImg(); if (a && a.naturalWidth && b && b.naturalWidth) break; await new Promise(r => setTimeout(r, 100)); }
     const make = { feather: () => { const f = new Proj(0, 0, 520, 0, false, 1, 7, '#ff4c5c', 0, 4); f.feather = true; return f; },
       lance: () => { const f = new Proj(0, 0, 185, 0, false, 1, 13, '#d24bff', 0, 4.2); f.glcFx = 'lance'; return f; },
       shard: () => { const f = new Proj(0, 0, 350, 0, false, 1, 8, '#a5d8ff', 0, 2.2); f.glcFx = 'shard'; return f; },

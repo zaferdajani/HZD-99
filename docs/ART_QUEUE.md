@@ -7310,3 +7310,19 @@ sheets of 2026-12-03 (idle, walk, run, air, awake, the four attacks, both specia
 Drawn as they came, not repainted: the screech sheet (special2) has pale-blue eyes while every other attack sheet has
 the Eye's purple, so the eyes change colour while it screeches.
 
+
+## TALONHOST, the robot peregrine — in the game (2026-12-09)
+
+The owner's ChatGPT round (the pack `docs/handoff/talonhost_gpt/`, prompts 001-017; archived as made in
+`assets/source/logbook/talonhost/falcon_2026-12-09/`) is in: the plate, thirteen move sheets, its thrown feather and
+the aerie. `tools/talon-cut.py` keys and cuts them into `assets/characters/talonhost/th_*.webp` (one scale, every
+frame on one root) and `js/talon.js` draws every beat of the fight from them: the power-flight wingbeat while it
+hunts, the volley (wings drawn back, snapped forward), the swoop, THE STOOP (climb, turn-over, the teardrop fold,
+the dive, the talons thrown forward), the carry and the throw, its talons stuck in the floor, the mantle on the
+ground, the break, the fall and the purification. It wakes on the floor and climbs. The heraldic eagle on its cable
+(`eagleParts`, js/eagle.js) is no longer drawn for it; its brood (the small fliers) keep their own strips.
+`tests/talon-art.cjs`, `tests/artbible.cjs` (idle vs stoop), `tests/sharp.cjs` (the feather blade).
+
+Not yet: **the aerie as its arena** (B4 widened to the painting, its deck as her floor, the two dishes as perches —
+in progress), and **the purification film** (prompt 018, the owner's video tool; `purify_brood.mp4` is still the old
+one).

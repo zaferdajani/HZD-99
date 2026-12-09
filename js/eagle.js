@@ -363,21 +363,7 @@ function drawEagle(c, b) {
   } catch (e) { c.restore(); return false; }
 }
 
-// metallic feather projectile: the sheet's own art, rotated to its velocity
-function drawFeather(c, pr) {
-  const im = eagleImg(); if (!im || !im.naturalWidth) return false;
-  try {
-    const s = EAGLE_P[Math.abs(pr.vx) + Math.abs(pr.vy) > 460 ? 'fea1' : 'fea0'];
-    c.save();
-    c.translate(pr.x, pr.y);
-    c.rotate(Math.atan2(pr.vy, pr.vx) + Math.PI);   // art points left, trail behind
-    c.shadowColor = '#ff4c5c'; c.shadowBlur = 10;
-    const k = 0.42;
-    c.drawImage(im, s[0], s[1], s[2], s[3], -s[2] * k * 0.5, -s[3] * k * 0.5, s[2] * k, s[3] * k);
-    c.restore();
-    return true;
-  } catch (e) { return false; }
-}
+// (its thrown feather blade is js/talon.js drawFeather: the owner's ChatGPT sheet, 2026-12-09)
 
 // the flock: every flying minion is a small TALONHOST — the same authored
 // flip-book frames at a smaller scale; talons only, no feathers

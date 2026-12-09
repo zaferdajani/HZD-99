@@ -6478,7 +6478,7 @@ class Proj {
     // (measured off the drawn pixels by tests/sharp.cjs: lance 57 a side, fast feather 20, shard 16)
     if (this.glcFx === 'lance') return 44;
     if (this.glcFx === 'shard') return 8;
-    if (this.feather) return Math.abs(this.vx) + Math.abs(this.vy) > 460 ? 13 : 4;
+    if (this.feather) return 13;   // the blade drawn 40 long whatever its speed (js/talon.js TH.fea)
     // a generated shard (js/bossvfx.js) is drawn ~2.4 r from its middle to its point
     if (this.vfx === 'chime_shard') return this.r * 1.4;
     return 0;
@@ -13045,7 +13045,7 @@ function drawBat(c, e) {
 // guardian whose sheet happens to be in memory.
 const BOSS_ART = {
   glitch: 'beastParts',      // NULLFANG      — the lion
-  brood: 'eagleParts',       // TALONHOST     — the eagle
+  brood: 'th_run',           // TALONHOST     — the robot peregrine (js/talon.js)
   zero: 'glaciereParts',     // GLACIERE      — the unicorn
   atlas: 'dragonParts',      // FURNACE CHOIR — the dragon
   prism: 'prismParts',       // PRISM PROWLER — the cat
@@ -13530,7 +13530,10 @@ class Boss {
     this.faceVis = this.face;
     this.bores = []; this.hymn = null; this.prison = null;
     this.windT = 0; this.overdriveT = 0;
-    if (kind === 'brood') { this.y = 60; this.homeY = 60; }
+    // TALONHOST WAKES ON THE GROUND (2026-12-09): a falcon perched in mid-air is a falcon floating; it sleeps on the
+    // arena's floor, wakes there (its awake sheet is planted), and climbs to its hunting height (homeY) on its first
+    // wingbeats — the old body hung from a ceiling cable at homeY from the first frame
+    if (kind === 'brood') { this.homeY = 60; this.y = G.roomDef ? (G.roomDef.h - 2) * TILE - s.h : 60; }
     if (kind === 'atlas') { this.nestX = this.x + s.w / 2; this.nestFootY = y; }
     if (kind === 'mother') { this.y = 110; this.x = G.roomDef.w * TILE / 2 - s.w / 2; }
     // recorded AFTER the per-kind placement, or the flyers get sent back to a
@@ -14772,7 +14775,7 @@ class Boss {
             // (prey that stops to mend itself is prey that has stopped: she stoops on a cat that is healing)
             const mending = player && (player.healT || 0) > 0;
             const which = mending ? 'stoop' : since >= 5 ? 'rest'
-              : bossDraw(this, [['volley', middle ? 1.2 : 0.2], ['swoop', middle ? 0.2 : 2.6], ['stoop', (middle ? 5.2 : 3.0) * (p2s ? 1.3 : 1)], ['rest', since >= 4 ? 0.5 : 0]]);
+              : bossDraw(this, [['volley', middle ? 1.8 : 0.2], ['swoop', middle ? 0.2 : 2.6], ['stoop', (middle ? 5.2 : 3.0) * (p2s ? 1.3 : 1)], ['rest', since >= 4 ? 0.5 : 0]]);
             this.sinceRest = which === 'rest' ? 0 : since + 1;
             if (which === 'rest') { this.st = 'rest'; this.t = bossRest(this, 0.9); }
             else if (which === 'stoop') { this.st = 'stoopclimb'; this.t = TALON_STOOP.climb[p2s ? 1 : 0]; this.stoopN = p2s ? 2 : 1; this.stoopX = px; sfx('roar_eagle'); }
@@ -16196,7 +16199,8 @@ class Boss {
         // own parts — wings first, then the head, then the body drops
         if (typeof drawFurnace === 'function') drawFurnace(c, this);
       } else if (this.kind === 'brood') {
-        if (typeof drawEagle === 'function') drawEagle(c, this);
+        // the robot peregrine falls as itself (js/talon.js); never the old eagle
+        if (!(typeof drawTalon === 'function' && drawTalon(c, this))) drawBossHold(c, this);
       } else if (!(typeof drawBeast === 'function' && drawBeast(c, this))) {
         // NEVER THE DRILLER. This used to fall back to the legacy procedural
         // NULL-SEEKER — a drill-nosed walker off driller_12x6.png — whenever
@@ -16298,7 +16302,7 @@ class Boss {
     if (!heroWorld && this.kind === 'zero' && typeof drawGlaciere === 'function' && drawGlaciere(c, this)) { c.restore(); return; }
     if (!heroWorld && this.kind === 'atlas' && typeof drawFurnace === 'function' && drawFurnace(c, this)) { c.restore(); return; }
     if (!heroWorld && this.kind === 'glitch' && typeof drawBeast === 'function' && drawBeast(c, this)) { c.restore(); return; }
-    if (!heroWorld && this.kind === 'brood' && typeof drawEagle === 'function' && drawEagle(c, this)) { c.restore(); return; }
+    if (!heroWorld && this.kind === 'brood' && typeof drawTalon === 'function' && drawTalon(c, this)) { c.restore(); return; }
     if (!heroWorld && this.kind === 'prism' && typeof drawPrism === 'function' && drawPrism(c, this)) { c.restore(); return; }
     if (!heroWorld && this.kind === 'mother' && typeof drawMother === 'function' && drawMother(c, this)) { c.restore(); return; }
     // NEVER THE WRONG BODY. Every guardian's authored art streams in on demand,
