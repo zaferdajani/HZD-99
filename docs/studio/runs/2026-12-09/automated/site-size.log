@@ -1,0 +1,17 @@
+
+── site-size  — the published site (what _config.yml leaves for Pages' Jekyll build) is under its budget and far under GitHub's 1 GB, the archive and the studio folders are not in it, every published asset is named by what the site runs, and both publishers ship the same tree
+── site-size — the published site is what the game needs, under its budget
+ok   A  the published site is under 360 MB  2008 files, 326.2 MB
+ok   A  and well under GitHub's 1 GB guideline for a Pages artifact  326.2 MB
+ok   B  the archive (assets/source), the studio's folders and the sources are not published  []
+ok   B  the pages that are played are published
+ok   C  every published file under assets/ is named by what the site runs (1993 files)
+ok   D  every published file outside assets/ is a page, the worker, a crawler file, the reader's or a pack  []
+ok   E  the Actions route stages its artifact from _config.yml (tools/site-files.cjs --stage)
+ok   E  every file the Actions route hashes into release.json (tools/stamp-pages.cjs) is published  []
+ok   E  the legacy route's live check samples only published files
+
+OK — 2008 files, 326.2 MB published
+   (site-size: 11.2 s)
+
+all 1 harnesses ran

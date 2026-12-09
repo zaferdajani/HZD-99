@@ -1,0 +1,6 @@
+
+── script-route  — the story script draws the route the game plays
+PASS script-route: forge < CHIME < TALLYMAN < NULLFANG in the script, TALLYMAN does not send the player backwards, and reward unlocks match
+   (script-route: 0.1 s)
+
+all 1 harnesses ran

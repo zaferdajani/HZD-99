@@ -98,6 +98,7 @@ const SUITE = [
   ['boss-roomassets-contract', 'boss arenas preload every authored motion strip before a late attack asks for it', {noBrowser:true}],
   ['caption-sequence-contract', 'scene captions are a lossless one-at-a-time FIFO and NULLFANG waits for his line', {noBrowser:true}],
   ['landing-release-contract', 'production URLs hide the studio Landing Points tool; the QA harness opts in explicitly', {noBrowser:true}],
+  ['landing-story-order-contract', 'Landing Points follows CHIME to TALLYMAN to NULLFANG, then offers optional Alpha', {noBrowser:true}],
   ['tallyman-walk-contract', 'a purified moving TALLYMAN uses the authored fallback walk instead of sliding a kneeling pose', {noBrowser:true}],
   ['art-ledger-status', 'art ledger status matches shipped asset and production-source evidence', {noBrowser:true}],
   ['combat-impact-contract', 'armor, protected contacts, charged weight and bounded combat ledger', {noBrowser:true}],

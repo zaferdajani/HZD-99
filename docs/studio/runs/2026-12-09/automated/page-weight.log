@@ -1,0 +1,10 @@
+
+── page-weight  — the built page carries the code and not its notes: no whole-line comment, every code line in order, under 2.4 MB to download
+ok   A. whole-line comments are not in the page  24286 comment lines in the sources; leaked 0
+ok   B. every code line of the sources is in the page, in order  6773 lines checked; missing 0
+ok   C. the robot game's page downloads in under 2.4 MB  2.04 MB gzip
+
+all passed
+   (page-weight: 1.7 s)
+
+all 1 harnesses ran

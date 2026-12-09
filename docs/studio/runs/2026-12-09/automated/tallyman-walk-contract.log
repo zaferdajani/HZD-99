@@ -1,0 +1,6 @@
+
+── tallyman-walk-contract  — a purified moving TALLYMAN uses the authored fallback walk instead of sliding a kneeling pose
+PASS moving purified TALLYMAN walks even when the rig is cold or unavailable
+   (tallyman-walk-contract: 0.1 s)
+
+all 1 harnesses ran

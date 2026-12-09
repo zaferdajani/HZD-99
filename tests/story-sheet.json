@@ -327,8 +327,7 @@
    "id": "chime",
    "room": "A9",
    "requires": [
-    "crystal",
-    "bossGlitch"
+    "crystal"
    ],
    "sets": [
     "bossChime"
@@ -372,7 +371,7 @@
     "sageTame_GA1D",
     "chimeRevealed"
    ],
-   "speaker": "The Meadow Sage",
+   "speaker": "TALLYMAN, the Eye's agent",
    "knows": "Its calling betrayed hidden survivors; NULLFANG still resists; the bell that wrote the order back into him is already silent — go to his enclosure. (Older saves that reach it in another order hear the line for that order.)",
    "pointer": "CHIME's last note: 'names TALLYMAN, below the quarry' (chime_keeper); Ratchet: 'Its keeper waits below the quarry' (sl_ratchet_bell); op_o_sage; gh_sage at the lair door; the quarry's ring is dark until the bell is silent (ring_bell_seal)",
    "lines": [
@@ -419,22 +418,6 @@
     "the Sage"
    ],
    "key": "sl_ratchet_forged"
-  },
-  {
-   "id": "alpha",
-   "room": "A10",
-   "requires": [
-    "crystal",
-    "bossGlitch"
-   ],
-   "sets": [
-    "alpha",
-    "bossAlpha"
-   ],
-   "speaker": "THE ALPHA (no words)",
-   "knows": "Optional: the pack follows its guardian; the white blade releases it.",
-   "pointer": "Ratchet's optional errand at the forge (q_ask_alpha_pack); the den's marked entrance in the hub (alpha_den)",
-   "lines": []
   },
   {
    "id": "break",
@@ -495,6 +478,22 @@
     "b_glitch",
     "pure_beast"
    ]
+  },
+  {
+   "id": "alpha",
+   "room": "A10",
+   "requires": [
+    "crystal",
+    "bossGlitch"
+   ],
+   "sets": [
+    "alpha",
+    "bossAlpha"
+   ],
+   "speaker": "THE ALPHA (no words)",
+   "knows": "Optional: after NULLFANG is purified, the pack follows its guardian; the white blade purifies it.",
+   "pointer": "Ratchet's post-NULLFANG optional errand at the forge (q_ask_alpha_pack); the den's marked entrance in the hub (alpha_den)",
+   "lines": []
   },
   {
    "id": "conduits_line",
