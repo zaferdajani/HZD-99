@@ -68,6 +68,11 @@ function why(f) {
   if (f.startsWith('assets/video/light/')) return pub.has('assets/video/' + path.basename(f)) && named(js, stem) ? 'light' : null;
   if (/^assets\/(music|video)\/[^/]+$/.test(f)) return named(js, stem) ? 'key' : null;
   if (/^assets\/vox\/[^/]+$/.test(f)) return named(js, stem.replace(/\d+$/, '')) ? 'voice' : null;
+  // glyphs.js names every numbered pad image through a bounded 0..15 loop. The
+  // concrete names therefore do not occur in source even though each file is a
+  // member of the runtime lookup. Keep the orphan check aware of that contract.
+  if (/^assets\/ui\/prompts\/(?:ps|xb)_(?:[0-9]|1[0-5])\.png$/.test(f)
+      && /for \(let i = 0; i < 16; i\+\+\) ids\.push\('xb_' \+ i, 'ps_' \+ i\)/.test(js)) return 'pad-glyph';
   const m = f.match(/^assets\/manhua\/ch1\/clean\/p(\d+)\./); if (m) return clean.has(+m[1]) ? 'panel' : null;
   return direct(f) ? 'named' : null;
 }

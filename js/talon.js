@@ -138,7 +138,13 @@ function drawTalon(c, b) {
   const turning = Math.abs(fv) < 0.7;
   if (turning && !grounded && /^(run|walk)$/.test(mv)) cell = 0;
   const A = TH_ART, M = A.moves[mv], C = M.cells[Math.max(0, Math.min(M.n - 1, cell))];
-  const im = pure ? thPure(MEDIA_RAW[key]) : MEDIA_RAW[key], cw = (im.naturalWidth || im.width) / M.n, ch = im.naturalHeight || im.height, k = TH.K;
+  // The delivered sheets carry red infection light. TALONHOST is a guardian,
+  // so the shared authority requires purple while infected and blue once
+  // purified. Recolour only those hot red pixels at runtime; the source art,
+  // anatomy, alpha and every non-infection pixel remain untouched.
+  const raw = MEDIA_RAW[key];
+  const infected = typeof infEyeClass === 'function' && infEyeClass(b) === 'purple';
+  const im = pure ? thPure(raw) : (infected ? thInfected(raw) : raw), cw = (im.naturalWidth || im.width) / M.n, ch = im.naturalHeight || im.height, k = TH.K;
   const cx = b.x + b.w / 2;
   let rx, ry;
   if (grounded) {
@@ -164,6 +170,8 @@ function drawTalon(c, b) {
   const sx = (fv > 0 ? -1 : 1) * Math.max(0.35, Math.abs(fv));
   c.scale(sx, 1);
   c.drawImage(im, cell * cw, 0, cw, ch, -A.ax * k, -A.ay * k, A.cw * k, A.ch * k);
+  if (!pure && typeof infEyeArt === 'function')
+    infEyeArt(c, key, cell, -A.ax * k, -A.ay * k, A.cw * k, A.ch * k);
   c.restore();
   T.drawn = { key, cell, x: rx, y: ry, flip: fv > 0, grounded: !!grounded };
   if (typeof G !== 'undefined') G.lastStrip = key + ':' + cell;
@@ -173,6 +181,29 @@ function drawTalon(c, b) {
 // PURIFIED: the infection's red (its eye, the cracks down its neck) turned to the calm blue its far eye already has —
 // the light the owner's sheet gives it once purified (sheet.end, frames 5-8), on the sheets that move
 const TH_PURE = new Map();
+const TH_INFECTED = new Map();
+function thInfected(im) {
+  if (!im || !im.naturalWidth) return im;
+  if (TH_INFECTED.has(im)) return TH_INFECTED.get(im);
+  let out = im;
+  try {
+    const cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    const x = cv.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+    const id = x.getImageData(0, 0, cv.width, cv.height), d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      if (d[i + 3] && r > 110 && r > g * 1.7 && r > b * 1.6) {
+        const v = r / 255;
+        d[i] = 155 * v + 20; d[i + 1] = 62 * v + 10; d[i + 2] = 255 * v;
+      }
+    }
+    x.putImageData(id, 0, 0);
+    cv.naturalWidth = cv.width; cv.naturalHeight = cv.height;
+    out = cv;
+  } catch (e) { out = im; }
+  TH_INFECTED.set(im, out);
+  return out;
+}
 function thPure(im) {
   if (!im || !im.naturalWidth) return im;
   if (TH_PURE.has(im)) return TH_PURE.get(im);

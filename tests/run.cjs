@@ -86,6 +86,12 @@ function servedCheck(when) {
 }
 
 const SUITE = [
+  ['quest-payment-contract', 'quest hand-ins persist rewards, items and unique rewards atomically', {noBrowser:true}],
+  ['alpha-bow-persist-contract', 'Alpha covenant ceremony persists once per save', {noBrowser:true}],
+  ['talon-eye-contract', 'TALONHOST maps every authored eye cell into guardian-purple finite trail authority', {noBrowser:true}],
+  ['alpha-order-contract', 'optional Alpha is offered only after NULLFANG and its physical den gate enforces the lead', {noBrowser:true}],
+  ['landing-release-contract', 'production URLs hide the studio Landing Points tool; the QA harness opts in explicitly', {noBrowser:true}],
+  ['landing-story-order-contract', 'Landing Points follows CHIME to TALLYMAN to NULLFANG, then offers optional Alpha', {noBrowser:true}],
   ['combat-impact-contract', 'armor, protected contacts, charged weight and bounded combat ledger', {noBrowser:true}],
   ['combat-impact-browser', 'rendered hit flash and finite hardware particles, charged weight, equipped stats and ledger export'],
   ['purification-controls', 'mobile hold/cancel, focus-loss safety and restored save'],
