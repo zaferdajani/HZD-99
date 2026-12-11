@@ -2,11 +2,12 @@
 // and punishes only where she is open — talons in the floor, the rest on the floor, the crash, the break.
 // Reads the boss as it was 250 ms ago (the gauntlet's REACT), like a person.
 module.exports = { boss: 'brood', bot: `(bo, P, ctx) => {
-  const pc = P.x + P.w / 2, bc = bo.cx(), dx = bc - pc;
+  const s = ctx.seen; if (!s) return;
+  const pc = P.x + P.w / 2, dx = s.cx - pc;
   for (const k of ['ArrowLeft', 'ArrowRight', 'ShiftLeft', 'KeyC']) keys[k] = 0;
-  const open = /^(stoopland|rest|restlow|cffloor|daze)$/.test(bo.st) || bo.hp <= 1;
+  const open = /^(stoopland|rest|restlow|cffloor|daze)$/.test(s.st);
   if (open) { keys[dx > 0 ? 'ArrowRight' : 'ArrowLeft'] = Math.abs(dx) > 40 ? 1 : 0; if (Math.abs(dx) < 120) keysP.KeyX = 1; return; }
-  if (bo.st === 'stoopclimb' || bo.st === 'stoop') {
+  if (s.st === 'stoopclimb' || s.st === 'stoop') {
     // THE ANSWER TO THE STOOP: keep running, the long way across the floor. She follows a beat behind (she has to
     // climb and turn over her prey), so when she locks the cat is already past the line she drops down.
     const W = G.roomDef.w * TILE;

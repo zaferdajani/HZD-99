@@ -89,6 +89,7 @@ const SUITE = [
   ['quest-payment-contract', 'quest hand-ins persist rewards, items and unique rewards atomically', {noBrowser:true}],
   ['alpha-bow-persist-contract', 'Alpha covenant ceremony persists once per save', {noBrowser:true}],
   ['talon-eye-contract', 'TALONHOST maps every authored eye cell into guardian-purple finite trail authority', {noBrowser:true}],
+  ['talon-reader-latency-contract', 'TALONHOST reader decisions use only the 250 ms delayed boss snapshot', {noBrowser:true}],
   ['alpha-order-contract', 'optional Alpha is offered only after NULLFANG and its physical den gate enforces the lead', {noBrowser:true}],
   ['landing-release-contract', 'production URLs hide the studio Landing Points tool; the QA harness opts in explicitly', {noBrowser:true}],
   ['landing-story-order-contract', 'Landing Points follows CHIME to TALLYMAN to NULLFANG, then offers optional Alpha', {noBrowser:true}],
