@@ -18,6 +18,7 @@ leaving the obsolete TALONHOST eagle film available to migrated gallery saves. T
 | Production base | `65d38310f0f05ae8e5e02919fe2d0443acc22f91` (`main`, `origin/main`, `origin/odyssey`) |
 | Previous review | `origin/codex/studio-review-2026-12-11` at `700f2ee048290db38446103c7c79fca7f20bb6a7` |
 | Review branch | `codex/studio-review-2026-12-12` |
+| Published review commit | `5c0063f930766c430ac0d0344b5b4b96bb01f169` (branch publication; later report-only updates may advance the ref) |
 | Carried Dec 10/11 fixes | local commits `0a35db11`, `1e5519f8` (not integrated on production) |
 | New bounded-fix commit | `0b46a4e394d9d19d1e598d335086da9f4ebcdd53` |
 | Build | pass: four HTML variants; `www/` 304.5 MB |
