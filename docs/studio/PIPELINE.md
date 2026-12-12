@@ -38,8 +38,9 @@ deploy them automatically; Claude integrates using the generated handoff.
    intermediate checks only. Missing tools, timeout, missing tests and unknown test
    names are failures/blocked evidence, never passes. Save all logs and hashes.
 3. **Player journey:** fresh save, ordinary input, wake through chapter-two teaser.
-   Record objective changes, deaths, confusion, pickups, pod, repair, forge, Sage,
-   CHIME, lion and every cave. No injected inventory/flags/teleports in the campaign
+   Record objective changes, deaths, confusion, pickups, pod and repair, then verify
+   marble/forge → GRAVEHORN → CHIME → TALLYMAN → NULLFANG → post-NULLFANG optional
+   Alpha and every cave. No injected inventory/flags/teleports in the campaign
    evidence. Staged tests are useful separately. Exercise keyboard and phone touch.
 4. **Studio review:** all roles inspect relevant source and actual frames/footage.
    Compare hero/pack/Alpha at gameplay scale; inspect all pose states, grounded feet,

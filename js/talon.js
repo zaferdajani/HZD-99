@@ -36,7 +36,7 @@ function thPose(b) {
   const since = t - T.t0;
   const prog = (dur) => dur > 0 ? Math.max(0, Math.min(1, since / dur)) : 1;
   if (G.purification && G.purification.b === b) {
-    // held down while she lays her paw on it: the red going out of it
+    // held down under the raised-sword ritual while the infected optic goes dark
     return ['end', 2 + (Math.floor((G.purification.clock || 0) * 1.5) % 3), 1];
   }
   // THE PURIFIED FALCON AT HOME (game.js PET_HOMES: it lives on in the aerie): standing, breathing, looking about —

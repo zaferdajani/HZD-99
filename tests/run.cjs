@@ -86,6 +86,7 @@ function servedCheck(when) {
 }
 
 const SUITE = [
+  ['studio-authority-contract', 'active studio and rebuild handoff preserve canonical first-kingdom order, eye trails and TALONHOST sword purification', {noBrowser:true}],
   ['quest-payment-contract', 'quest hand-ins persist rewards, items and unique rewards atomically', {noBrowser:true}],
   ['alpha-bow-persist-contract', 'Alpha covenant ceremony persists once per save', {noBrowser:true}],
   ['talon-eye-contract', 'TALONHOST maps every authored eye cell into guardian-purple finite trail authority', {noBrowser:true}],
