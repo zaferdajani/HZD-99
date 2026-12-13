@@ -20,7 +20,7 @@ delivery gate.
 | Last intact prior review | `origin/codex/studio-review-2026-12-11` at `700f2ee048290db38446103c7c79fca7f20bb6a7` |
 | Unsafe branch | `origin/codex/studio-review-2026-12-12` at `09a26ddc38b2b476fc804eae018fc2c611932718` — **blacklist** |
 | Review branch | `codex/studio-review-2026-12-13` |
-| Verified remote head | `REMOTE_HEAD_PENDING` |
+| Verified remote content commit | `c79aeda1cb016ce20ed122e099a67a6b4ccebd4e` |
 | Upstream delta since Dec 12 | none; all production/integration aliases remain at the same base |
 | Build/pack | pass; four complete HTML variants; `www/` 304.5 MB |
 | Full inventory | 375 checks: 50 pass; 325 fail at browser launch because the Chromium payload is absent |
@@ -167,11 +167,27 @@ review lead, not an approved coordinate. Do not guess or regenerate art without 
 | `campaign-ch1` | attempted separately; fails before page creation; no continuous playthrough claim |
 | `git diff --check` | pass |
 
-Evidence is stored under `docs/studio/runs/2026-12-13/automated-complete` and `static-final`.
+Full local evidence was collected under `automated-complete` and `static-final`. The remote branch publishes both
+summaries/results plus the build, pack, continuous-campaign blocker and the key integrity/order logs. The exhaustive
+per-path publication proof is `remote-readback.md`.
 
 ## Remote publication readback
 
-`REMOTE_READBACK_PENDING`
+Fresh `git fetch` verification of the content tree published from latest `main` uses commit
+`c79aeda1cb016ce20ed122e099a67a6b4ccebd4e`. All 28 published paths matched their local blob OID, byte count and
+SHA-256. No first-byte warning/truncation marker was present; full-file OID equality also proves the late tails match.
+
+| Critical path | Remote bytes | Git blob | SHA-256 |
+|---|---:|---|---|
+| `js/game.js` | 1,179,550 | `d3d0ca657acb942fb64660fbddf6efca1240fd7d` | `2831a814cc6a680fe5d79ad22c696b1c3938f21c38f3f0fe24b1d04806e6dae9` |
+| `index.html` | 5,303,870 | `7fe80f18d4e6c16dc8caf7a0f69fc12c02ef9931` | `457e94f50cadc977bb6c81fbea8b5c9584eb149e109182140d7245fce445c758` |
+| `forge.html` | 5,323,595 | `e6f68791a93212061daddf9e2c2b2b9e011afba1` | `65072d41583771d8c09242979adc1a2802ab93bd080c95b29d7d989890125ca4` |
+| `odyssey.html` | 4,018,635 | `440c9956ba3277a3a0aedf0604589385bd6ea8b8` | `0f1785fbd97e36c89872e85ee3626ffdc6fc42d28ec908bd722f7daf1d6f90f5` |
+| `forge-odyssey.html` | 4,038,280 | `301fd69644f946d01222ca460505c9b7d0b2ce9b` | `3d2a33b0f85ff5232689c695164561ec2a6d008a5ba75c0a98fb626eb3528794` |
+
+The report/readback update is a small documentation-only child of that verified content commit; it is verified again
+after the branch ref moves. See `remote-readback.md` for every source, build, report, prompt, test and selected evidence
+path.
 
 ## Claude integration order
 
