@@ -42,7 +42,9 @@
 // baked here and tests/landing-points.cjs RE-DERIVES it from the build and
 // fails, printing the right table, the moment it drifts.
 // ===========================================================================
-const LP_ON = true;
+// REVIEW 2026-12-10: this state-skipping tool is explicit QA surface, never a
+// production title option. The browser harness opts in with ?qa=landing.
+const LP_ON = typeof location !== 'undefined' && /(?:\?|&)qa=landing(?:&|$)/.test(location.search);
 function lpOn() {
   return LP_ON && typeof gameLock === 'function' && gameLock() === 'robo';
 }
@@ -75,14 +77,18 @@ const LP_ROAD = [
   ['gravehorn', 'CV3', () => { lpSet('ghMet'); ghGone(lpBody('horn')); }],
   // entities.js: the stone broken (pl_cshard) and the marble in her bag (questTake)
   ['quarry', 'CV3', () => { lpSet('pl_cshard'); questTake('cshard'); }],
-  // quests.js questPay -> forgeCrystal (the blade, Ratchet to the camp), then his ask (alphaQuestOffer)
-  ['forge', 'A0B', () => { questPay(questById('ratchet_forge')); if (typeof alphaQuestOffer === 'function') alphaQuestOffer(); }],
+  // quests.js questPay -> forgeCrystal (the blade, Ratchet to the camp).
+  // Ratchet offers the optional Alpha errand only after NULLFANG is purified.
+  ['forge', 'A0B', () => questPay(questById('ratchet_forge'))],
   // story-opening.js: the break on the sage's road
   ['break', 'A2', () => lpSet('nfBreak')],
   ['chime', 'A9', () => G.onBossDead('chime')],
-  ['alpha', 'A10', () => G.onBossDead('alpha')],
   ['first_sage', 'GA1D', () => lpAgent()],
-  ['nullfang', 'A4', () => lpPurify('glitch')],
+  ['nullfang', 'A4', () => {
+    lpPurify('glitch');
+    if (typeof alphaQuestOffer === 'function') alphaQuestOffer();
+  }],
+  ['alpha', 'A10', () => G.onBossDead('alpha')],
   // game.js: the end-of-kingdom card, seen on the way into the Conduits
   ['conduits', 'B1', () => lpSet('k1End')],
   ['mono', 'B3B', () => lpWake('B3B|mono', 'batt')],
@@ -113,7 +119,7 @@ const LP_ROAD = [
 // ---- WHICH BEAT EACH POD COMES AFTER (derived; tests/landing-points.cjs) ----
 // [pod room, the LP_ROAD beat after which she first comes to it]
 const LP_PODS = [
-  ['A0B', 'wake'], ['CV2', 'meeting'], ['A8', 'break'], ['A10R', 'chime'], ['GA1', 'chime'], ['GA2', 'alpha'],
+  ['A0B', 'wake'], ['CV2', 'meeting'], ['A8', 'break'], ['GA1', 'chime'], ['A10R', 'nullfang'], ['GA2', 'alpha'],
   ['A3', 'first_sage'],
   ['V2', 'nullfang'], ['B3', 'conduits'], ['B7', 'mono'], ['GB1', 'ferry'], ['SW2', 'rivet'], ['SW8', 'rivet'],
   ['B5', 'undertow'],

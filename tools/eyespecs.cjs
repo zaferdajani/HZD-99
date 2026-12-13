@@ -207,6 +207,15 @@ module.exports = [
       ['mjLand', 10], ['mjGape', 16], ['mjDaze', 12], ['mjHurt', 10], ['mjBite', 16], ['mjLeap', 14],
       ['mjTail', 12], ['mjBellow', 14], ['mjDown', 12]].map(([k, n]) =>
     ({ key: k, cells: n, col: 'purple', rule: 'front', region: [0, 0, 0.3, 0.5], fill: true })),
+  // ---- TALONHOST: the authored peregrine sheets face LEFT. ------------------
+  // The source arrived with a compact red eye and red neck seams. The detector
+  // is restricted to the pale head mask nearest the beak so the seams are not
+  // mistaken for optics. Runtime recolours the infection to guardian purple;
+  // these anchors keep the finite smoke/glow attached to the actual eye.
+  ...[['th_idle', 8], ['th_walk', 8], ['th_run', 8], ['th_air', 8], ['th_awake', 8],
+      ['th_atk1', 8], ['th_atk2', 8], ['th_atk3', 16], ['th_special1', 8], ['th_bind', 8],
+      ['th_stuck', 8], ['th_hide', 8], ['th_hurt', 8], ['th_end', 8]].map(([k, n]) =>
+    ({ key: k, cells: n, col: 'red', rule: 'front', region: [0, 0, 0.48, 0.68], mask: 'light', maskL: 105, fill: true })),
   // ---- HOARFROST (Frost Peaks mini-boss, js/hoarfrost.js HF_ART): a griffin in profile, beak LEFT. Its eye is a few
   // near-white lavender pixels the colour search cannot tell from its feathers and seams, so every cell is found by
   // tools/hoarfrost-eyes.py (a small violet glow standing out from what is round it, on the head) and checked by eye

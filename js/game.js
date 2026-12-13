@@ -323,11 +323,14 @@ const G = {
     stopMusic(); sfx('dieSting');
     this.state = 'DEAD'; this.deadT = 1.8;
   },
-  grantRelic(id) {
+  grantRelic(id, stored) {
     if (!this.save.relics) this.save.relics = [];
-    if (this.save.relics.indexOf(id) >= 0) return;
-    this.save.relics.push(id);
-    persist(); sfx('win');
+    const had = this.save.relics.indexOf(id) >= 0;
+    if (had && !stored) return;
+    if (stored && !had) return;
+    if (!had) this.save.relics.push(id);
+    if (!stored) persist();
+    sfx('win');
     loadoutTagCard(showItem(t('rl_' + id), t('rl_' + id + 'd')), 'relic', id);
   },
   maybeDropRelic(x, y) {
@@ -3211,13 +3214,14 @@ const NPC_GIFT = {
 // is its code hook — when the film asset lands it plays from here, and until
 // then the moment is the flash, the sting and the card. The grant itself
 // never waits on the art.
-function forgeCrystal() {
-  if (!grantWeapon('single')) return;
+function forgeCrystal(stored) {
+  if (!stored && !grantWeapon('single')) return;
+  if (stored && !(G.save && G.save.flags && G.save.flags.crystal)) return;
   // ...and the trader packs his tools for the camp by the lion's door: the
   // next time a room is loaded he stands there, not here (npcPlaced). He says
   // so as he hands the job over (sl_ratchet_moving), never silently.
   if (typeof revisedStory === 'function' && revisedStory()) G.save.flags.ratchetCamp = 1;
-  persist();
+  if (!stored) persist();
   sfx('chargeReady');
   G.flash = Math.max(G.flash, 0.6);
   if (typeof cam !== 'undefined') cam.shake = Math.max(cam.shake, 6);
@@ -3230,11 +3234,9 @@ function forgeCrystal() {
   // fallback when the clip cannot run, so the grant never waits on a codec.
   if (PURIFY_VID.gift) {
     purifyPreload('gift');
-    if (startPurifyCut('gift')) { G.cutEnd = () => alphaQuestOffer(); return; }
+    if (startPurifyCut('gift')) return;
   }
-  const card = showItem(t('i_crystal'), t('i_crystald'));
-  if (card) card.onEnd = () => alphaQuestOffer();
-  else if (G.dialog) G.dialog.onEnd = () => alphaQuestOffer();
+  showItem(t('i_crystal'), t('i_crystald'));
 }
 function doInteract(s) {
   if (!s && typeof monoNearTarget === 'function') s = monoNearTarget();
@@ -3350,7 +3352,7 @@ function doInteract(s) {
     }
     const q = typeof questFor === 'function' ? questFor(s.extra) : null;
     let lines = t('d_' + s.extra).slice();
-    if (s.extra === 'ratchet' && !isHero() && G.save.flags.crystal && !G.save.flags.alphaLead && !G.save.flags.alpha) {
+    if (s.extra === 'ratchet' && !isHero() && G.save.flags.crystal && G.save.flags.bossGlitch && !G.save.flags.alphaLead && !G.save.flags.alpha) {
       G.save.flags.alphaLead = 1; qSet('alpha_pack', 'active'); lines = lines.concat(t('q_ask_alpha_pack')); persist();
     }
     // WHAT THIS PERSON IS FOR. The trader trades; the Oracle opens the Trials.
@@ -6282,7 +6284,9 @@ const PURIFY_VID = {
   meet: 'assets/video/meet.mp4',
   gift: 'assets/video/sword_forge.mp4',
   glitch: 'assets/video/purify_glitch.mp4', // NULLFANG      - the lion
-  brood: 'assets/video/purify_brood.mp4',   // TALONHOST     - the eagle
+  // TALONHOST deliberately has no movie here. purify_brood.mp4 is a retired
+  // eagle-only clip with no hero, raised sword or virus extraction; the live
+  // fight uses the shared in-engine sword ritual until reviewed replacement art lands.
   zero: 'assets/video/purify_zero.mp4',     // GLACIERE      - the unicorn
   atlas: 'assets/video/purify_atlas.mp4',   // FURNACE CHOIR - the dragon
   prism: 'assets/video/purify_prism.mp4',   // PRISM PROWLER - the cat
@@ -6500,7 +6504,7 @@ function purifyPreloadNear(id) {
 // path (G.reel) that hands its ending to the comic or the win screen; putting
 // one behind a menu row would need that path to learn where it came from. They
 // are noted here so the omission is a decision rather than an oversight.
-const FILM_GALLERY = ['revive', 'meet', 'gift', 'glitch', 'brood', 'zero', 'atlas', 'prism'];
+const FILM_GALLERY = ['revive', 'meet', 'gift', 'glitch', 'zero', 'atlas', 'prism'];
 // SEEN IS RECORDED WHERE THE FILM ACTUALLY STARTS, not where it is triggered
 // from — every path into a film goes through startPurifyCut, including the
 // gallery itself, so there is exactly one place this can be missed.
@@ -6516,7 +6520,7 @@ function filmHas(kind) { return !!(G.save && G.save.films && G.save.films[kind])
 // already written in all five languages (b_glitch and friends) — so the gallery
 // borrows them rather than adding a second set to keep in sync, which is how
 // two names for one creature drift apart.
-const FILM_BOSS = { glitch: 1, brood: 1, zero: 1, atlas: 1, prism: 1 };
+const FILM_BOSS = { glitch: 1, zero: 1, atlas: 1, prism: 1 };
 function filmTitle(k) { return t(FILM_BOSS[k] ? 'b_' + k : 'film_' + k); }
 // one geometry, read by the drawing AND by the tap targets — the pause menu's
 // lesson, which cost a release in which the phone selected the wrong row
@@ -13125,6 +13129,14 @@ function gateHere() {
 function gateEnter() {
   const G2 = gateHere();
   if (!G2 || G.gateWalk) return false;
+  // Alpha is an optional, authored lead after NULLFANG — not a sword-only
+  // shortcut.  Gate only the two forward legs so a player already inside can
+  // always retreat, and completed saves can always revisit the route.
+  const alphaForward = (G.roomId === 'A2' && G2.to === 'A10R') || (G.roomId === 'A10R' && G2.to === 'A10');
+  if (alphaForward && !isHero() && !G.save.flags.alphaLead && !G.save.flags.alpha) {
+    G.toast(t('alpha_den_locked'));
+    return false;
+  }
   if ((G2.to === 'A10' || G2.to === 'A10R') && G.roomId !== 'A10' && !isHero() && !G.save.flags.crystal) { G.toast(t('story_need_blade')); return false; }
   const storyHint = typeof openingGateHint === 'function' ? openingGateHint(G2.to) : '';
   if (storyHint) {G.toast(storyHint);return false;}

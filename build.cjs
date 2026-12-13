@@ -57,7 +57,11 @@ const files = require('./source-files.json').map(f => stripLineComments(fs.readF
 }
 let roomAssets='null'; try{roomAssets=fs.readFileSync('assets/roomassets.json','utf8').trim();}catch(e){}
 // where every hostile body's eyes are, per cell of its art (tools/eyemap.cjs) — the infection's eye smoke anchors to it
-let eyeMap='{}'; try{eyeMap=fs.readFileSync('assets/eyes.json','utf8').trim();}catch(e){}
+let eyeMap='{}'; try{
+  const base=JSON.parse(fs.readFileSync('assets/eyes.json','utf8'));
+  let talon={}; try{talon=JSON.parse(fs.readFileSync('assets/eyes-talon.json','utf8'));}catch(e){}
+  eyeMap=JSON.stringify(Object.assign({},base,talon));
+}catch(e){}
 // how far each hostile body is DRAWN beyond its hurt box (tools/bodybox.cjs) — js/solid.js builds the box she cannot walk into from it
 let bodyBox='{}'; try{bodyBox=fs.readFileSync('assets/bodybox.json','utf8').trim();}catch(e){}
 let lowres='null'; try{lowres=fs.readFileSync('assets/lowres/index.json','utf8').trim();}catch(e){}

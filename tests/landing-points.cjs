@@ -30,7 +30,7 @@
 const { chromium, devices } = require('playwright');
 const fs = require('fs'), path = require('path');
 const SHEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'story-sheet.json'), 'utf8'));
-const URL = 'http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html';
+const URL = 'http://127.0.0.1:' + (process.env.TEST_PORT || 8220) + '/index.html?qa=landing';
 const fails = [];
 const check = (name, ok, info) => { console.log('  ' + (ok ? 'ok   ' : 'FAIL ') + name + (info == null || info === '' ? '' : '  ' + info)); if (!ok) fails.push(name); };
 console.log('── landing-points — every pod, loaded as the story would have her there');

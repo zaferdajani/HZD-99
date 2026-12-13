@@ -1490,6 +1490,7 @@ ru: {
 // Draft 2 story text. Control bindings belong to contextual prompts, not speech.
 const STORY_DRAFT2_TEXT = {
   en: {
+    alpha_den_locked: 'The howl has no trail yet. Ratchet may know why the wolves have gathered.',
     tut_kill: 'Stop the winch', tut_kill_h: 'Dodge the arm, then strike during recovery',
     story_pack_first: 'Buy the volt pack first. It powers repair and the quarry burst.',
     sl_ratchet_forged: 'The maintenance passage beside the marble quarry leads to the first Sage. Clear their binding before you face the guardian.',
@@ -1512,6 +1513,7 @@ const STORY_DRAFT2_TEXT = {
     i_cshard: 'Raw marble', i_cshardd: 'A rounded nodule freed from the host rock. Bring the material to Ratchet; it is not yet a blade.',
   },
   ar: {
+    alpha_den_locked: 'لا أثر يقود إلى العواء بعد. قد يعرف راتشيت لماذا تجمّعت الذئاب.',
     tut_kill: 'أوقف الرافعة', tut_kill_h: 'تفادَ الذراع واضرب أثناء توقفها',
     story_pack_first: 'اشترِ حزمة الطاقة أولاً. إنها تشغّل الإصلاح ودفعة المحجر.',
     sl_ratchet_forged: 'ممرّ الصيانة بجانب محجر الرخام يقود إلى الحكيم الأول. حرّره من القيد قبل مواجهة الحارس.',
@@ -1827,6 +1829,7 @@ const STORY_ORDER_TEXT = {
     intro2: 'ثم اختطف روبوت شرير أغنية الأم… وأجابت آلة بعد آلة.',
   },
   tr: {
+    alpha_den_locked: 'Ulumanın izi henüz yok. Kurtların neden toplandığını Ratchet biliyor olabilir.',
     d_patch_forge: ['İki arındırıcı kılıç mı? Ver bakalım.', 'Dökümhane çeliğinden bir bağlayıcı: artık tek silah. Fırlat, geri döner.'],
     nf_break1_road: 'NULLFANG ağılından yol boyunca gelir ve durur. Mor ondan çekilir. Sana bakıyor ve onu hiçbir şey sürmüyor.',
     rl_sigil3d: 'Dökümhane kulesinde bir çıkıntıda saklı. Eski kasanın son mührü.',
@@ -1917,6 +1920,7 @@ const STORY_ORDER_TEXT = {
     intro2: 'Sonra kötü bir robot Anne’nin şarkısını kaçırdı… ve makine makine ardına cevap verdi.',
   },
   zh: {
+    alpha_den_locked: '嚎声尚未留下可循的踪迹。Ratchet 或许知道狼群为何聚集。',
     d_patch_forge: ['两把净化之剑？给我。', '用铸造厂的钢铸一个连接器：现在它们合而为一。掷出去，它会回来。'],
     nf_break1_road: 'NULLFANG沿着道路从围栏那边走来，停下了。他身上的紫光褪去。他看着你，没有任何东西在驱使他。',
     rl_sigil3d: '藏在铸造厂高塔的一处岩架上。旧金库的最后一枚封印。',
@@ -2007,6 +2011,7 @@ const STORY_ORDER_TEXT = {
     intro2: '后来，一个邪恶的机器人劫持了母亲的歌……机器一台接一台地回应了。',
   },
   ru: {
+    alpha_den_locked: 'След воя ещё не найден. Возможно, Рэтчет знает, почему собрались волки.',
     d_patch_forge: ['Два очищающих клинка? Давай сюда.', 'Соединитель из стали литейной: теперь это одно оружие. Брось — оно вернётся.'],
     nf_break1_road: 'NULLFANG выходит на дорогу от своего загона и останавливается. Фиолетовое уходит из него. Он смотрит на тебя, и ничто им не управляет.',
     rl_sigil3d: 'Спрятана на уступе в башне Литейной. Последняя печать старого хранилища.',

@@ -4,9 +4,11 @@ You are building a complete, shippable 2D side-scrolling action metroidvania cal
 **VibeSolutions**. A working version already exists, and it is attached: the zip `CLAWBYTE_REBUILD_PACK` holds
 the playable game, its full source, every image, sound and film it uses, its approved character designs, its story
 and design documents, and its test suite. **Your job is to rebuild this exact game — the same story, world, cast,
-fights, controls, numbers, look and sound — on your platform.** Where this prompt and the attached game disagree,
-**the attached game is the truth** (open `game/index.html` through any static web server and play it). Where the
-game and a design document disagree, the game wins too: documents describe intent, some of it not built yet.
+fights, controls, numbers, look and sound — on your platform.** The latest owner correction and
+`references/docs/STORY_CANON.md` are authoritative for story, order and character identity; the attached game is
+evidence of what is currently implemented, including known legacy defects. When they disagree, preserve the owner
+correction, record the implementation gap and port only mechanics that do not reverse canon. If the named rebuild
+pack is not attached, stop and request that exact pack instead of inventing the `game/` or `references/` paths.
 
 Reference qualities for feel: *Hollow Knight / Silksong* and *Prince of Persia: The Lost Crown* — atmosphere, depth,
 musical continuity, smooth responsive movement. Never copy their characters, melodies or art.
@@ -70,6 +72,7 @@ and wakes its ring) → **TALLYMAN, the kingdom's AGENT** (purifying him gives t
 map screen opens only now) → **NULLFANG, the Meadow Sage**, the lion. Every mini-boss before the agent speaks of
 him: the suspense builds toward the agent, and the agent comes right before the sage. THE ALPHA (wolf king) and
 LEASH (the agent who worked his pack) are optional side fights.
+Canonical spine: **GRAVEHORN → CHIME → TALLYMAN → NULLFANG → optional post-NULLFANG Alpha**.
 
 **Agents** are robed machines of the Eye — one per kingdom, each with a **dark name**, its own look (never a copy of
 the last), one and a half to two times her height, each holding a **fragment** the quest needs. They too are
@@ -171,8 +174,9 @@ lifts her onto it). The full room table with every tile is `game/js/world.js` (+
 **How one place leads to the next is never a generic door**: each kingdom has its own passages (a split between
 roots, a vine curtain, a broken grate, a waterfall she walks through, a crack glowing with heat, a crack in blue ice,
 a web she cuts, a membrane that peels open…). **Machine ring gates** appear only where a sage or agent opens the way,
-standing level on their own pads. Behind every guardian's lair, once it is beaten, a ring opens a 3-room **grotto**:
-a grotto (scrap and a Cradle), a tunnel (a terminal), and a deep chamber where the kingdom's **agent** waits.
+standing level on their own pads. Grotto topology is kingdom-specific, never a universal guardian-then-agent rule.
+In Scrap Meadows the agent TALLYMAN comes immediately before guardian NULLFANG. Elsewhere, where the room data says
+so, a defeated guardian may open a 3-room grotto: a scrap/Cradle room, a terminal tunnel and a deep chamber.
 
 Play order and what binds it:
 
@@ -180,11 +184,13 @@ Play order and what binds it:
    banana clumps, moss over chassis, cable roots, warm teal light. Chapters: the Sleep Storage and the city edge
    (W1, W2: the city gate, a one-way ring into A0) → Ratchet's workshop (A0B) → the Junk Jungle (A1–A3; Old Servo
    in A1) → the Quarry and the **Marble Cave** (CV1–CV3: a loose floor breaks into it; GRAVEHORN; the raw marble
-   freed by a Volt Burst) → the Wolf Grounds (A10: THE ALPHA) → the bell (A9: CHIME) → the agent's grottos (GA1D
-   TALLYMAN, GA2D LEASH) → **the Sage's Clearing (A4)**: a clearing walled by giant steel banana leaves where the lion
+   freed by a Volt Burst) → the bell (A9: CHIME) → the agent's grotto (GA1D: TALLYMAN) → **the Sage's Clearing
+   (A4)**: a clearing walled by giant steel banana leaves where the lion
    hides and bursts out of the leaves. NULLFANG, purified, walks to a door grown over with metal vines in his arena
    and **roars the vines off**; it leads to the frontier road (A14, two pits that need the dash) and on to the
-   Conduits. Caves under the jungle: root hollows with hunting cheetahs, the marble cave, the wolves' den.
+   Conduits. Only after NULLFANG is purified does the optional Wolf King side quest open: the Wolf Grounds
+   (A10: THE ALPHA) and LEASH (GA2D). Caves under the jungle: root hollows with hunting cheetahs, the marble cave,
+   the wolves' den.
 2. **B — DATA CONDUITS** (20 rooms). The kingdom of water and cable: cable canyons above, sewers and cisterns below,
    the **Drowned Swamp** where the city's drains come out (SW1–SW8), waterfalls into the dark. CARRIER the courier
    drone (B8); the ferryman **Bilge** (a frog robot on a raft in SW1: 600 scrap or his errand); piranhas in the
@@ -241,10 +247,10 @@ through.
 |---|---|---|---|---|
 | 1 | **GRAVEHORN** | armoured robot rhino, the Eye's soldier · construct boss · CV3 (quarry cave) | horn missile that homes then LOCKS — his head is bare while the horn is away; charge (wall impact stuns him); horn toss up close (2 cores, parried by striking); phase 2 both horns fly, double kick behind him. Fought with claws and the Burst only | driven off, not purified; the horn-star "Shard Volley" arm; warns her of the agent |
 | 2 | **CHIME** | tuning-fork construct · mini-boss · A9 | note close, ring far; plated while acting, open in a 0.6 s rest; 3 hits in 1.1 s = the PEAL | a cell; names TALLYMAN |
-| 3 | **THE ALPHA** | wolf king · optional mini-boss (tamed) · A10 | howl (calls betas), stunning roar, corkscrew leap (its spin on a miss is the opening), claw rake, bite | THE PACK arm; every wolf friendly |
-| 4 | **TALLYMAN** | agent (counts everything; beads) · GA1D | the agent duel (below) | **Fragment 1: THE MAP** |
-| 5 | **LEASH** | agent who turned the pack · GA2D | the agent duel | repair kit, scrap |
-| 6 | **NULLFANG** | the robot lion, **Meadow Sage** · guardian · A4 | ambush from the leaves; lunge-swipe from 215 px; greed bite at 950 px/s; rake behind; rears when she is above; null bolts; floor shocks; 3 phases; 300–400 ms openings; dazed at 7 grouped blows | a life; FireDash; Glitch Fang; the vine door |
+| 3 | **TALLYMAN** | agent (counts everything; beads) · GA1D | the agent duel (below) | **Fragment 1: THE MAP** |
+| 4 | **NULLFANG** | the robot lion, **Meadow Sage** · guardian · A4 | ambush from the leaves; lunge-swipe from 215 px; greed bite at 950 px/s; rake behind; rears when she is above; null bolts; floor shocks; 3 phases; 300–400 ms openings; dazed at 7 grouped blows | a life; FireDash; Glitch Fang; the vine door; unlocks the optional Alpha quest |
+| 5 | **THE ALPHA** | wolf king · optional post-NULLFANG mini-boss (tamed) · A10 | howl (calls betas), stunning roar, corkscrew leap (its spin on a miss is the opening), claw rake, bite | THE PACK arm; every wolf friendly |
+| 6 | **LEASH** | optional post-NULLFANG agent who turned the pack · GA2D | the agent duel | repair kit, scrap |
 | 7 | **CARRIER** | courier drone construct · B8 | parcel toss, route lunge | Vault Sigil I |
 | 8 | **MIREJAW** | robot crocodile · mini-boss · SW3 (swamp) | submerged ambush (boil + eyes lock 0.8 s); death-roll drag (2 cores); phase-2 tail slam; inside the jaws when beached, belly in the air | Sigil II; his skin |
 | 9 | **UNDERTOW** | agent · GB1D | the agent duel | Sigil III, IQ |
@@ -356,6 +362,12 @@ Power Cells wake powered-down robots along the way; each woken one gives a gift 
 8. **Few words; a picture or a film only at the key moments** — no comic panel where a film already tells it.
 9. Boss arenas are painted places (NULLFANG's lair under the banana leaves, TALONHOST's aerie on a broken relay mast
    above the clouds), the painting is her floor, and its ledges are perches she can stand on.
+10. **Preserve the existing infection-eye system; do not regenerate completed character art.** Rank-and-file
+    infected creatures have red optics; Alpha, sages, minibosses and bosses have purple optics. Every emitter uses
+    its validated per-frame eye anchor and emits smoke only while its body travels. Trails live 1.125–1.875 seconds,
+    never bridge turns or teleports, stop or clear on cure/removal/room change, and are capped at 90/170/260/320
+    particles by quality tier. Reduced-motion keeps the eye glow but emits no smoke. Extend the existing eye maps
+    and pixel-gated tests for missing poses instead of replacing approved art.
 
 Plates: `references/characters/` (approved designs), the shipped strips in `game/assets/characters/`, the rooms in
 `game/assets/backgrounds/` and `references/rooms_by_fight/`. Full rules: `references/docs/ART_BIBLE.md`.
@@ -376,7 +388,10 @@ Plates: `references/characters/` (approved designs), the shipped strips in `game
   (`references/docs/SOUND_BIBLE.md` measures it). Her voice barks (`game/assets/vox/`) are short; the long charged cry
   plays only for a real charged attack.
 - **Films** (`game/assets/video/`, AI-generated video): the 9-shot opening (intro1–8, 6b), Ratchet waking, the sword
-  forge, the first meeting, each guardian's purification (purify_*), and the ending reel (end_*).
+  forge, the first meeting, reviewed guardian purification films, and the ending reel (end_*). Do **not** use
+  `purify_brood.mp4`: it is a legacy eagle-only clip and does not show HZD-99 raising the sword, gathering white
+  flakes, slashing, or drawing black-red virus energy into the blade. TALONHOST uses the shared in-engine sword
+  ritual until a reviewed sword/aura/extraction film replaces it.
 
 ---
 
@@ -387,8 +402,9 @@ Plates: `references/characters/` (approved designs), the shipped strips in `game
 (film), gives a spare cell and the marble errand; the Cradle lesson. 5. A trap bites; buy the **Volt Pack**; learn to
 heal; a Burst frees her. 6. Old Servo woken (A1). 7. The corridor: NULLFANG swipes and leaves (A2). 8. A loose floor
 → the quarry → the beacon → **GRAVEHORN** names the Eye → the marble freed by a Burst. 9. Ratchet forges **THE
-PURIFIER** (film) and moves to the camp. 10. NULLFANG's break scene → **CHIME** → (THE ALPHA, optional) →
-**TALLYMAN** (the map) → **NULLFANG** purified (film; his oath; the dash) → the vine door to the Conduits.
+PURIFIER** (film) and moves to the camp. 10. NULLFANG's break scene → **CHIME** → **TALLYMAN** (the map) →
+**NULLFANG** purified (film; his oath; the dash) → optional post-NULLFANG side quest: **THE ALPHA** and LEASH →
+the vine door to the Conduits.
 11. Conduits: Mono → CARRIER → the ferry → Rivet → **MIREJAW** → the Hide Shirt → **UNDERTOW** → the vault → Kerf →
 **PRISM PROWLER** (the second sword). 12. Foundry: **FURNACE CHOIR** → the connector (the joined blade).
 13. Back to the aerie: **TALONHOST** (double jump) → Archives: **GLACIERE** (the Kernel Key). 14. The Hum: WAXWARD →
