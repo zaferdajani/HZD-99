@@ -17,11 +17,12 @@ Do not use `codex/studio-review-2026-12-12`; its large source/build files are tr
 | Production/integration base | `65d38310d53dab0c387f5a7648b7454fd722008e` (`main`, `origin/main`, `origin/odyssey`, Claude migration alias) |
 | Previous verified review | `origin/codex/studio-review-2026-12-13` at `2ce8ba3844cb52f505c3c3a282a0048bdc25d7c9`; content `c79aeda1cb016ce20ed122e099a67a6b4ccebd4e` |
 | Unsafe review | `origin/codex/studio-review-2026-12-12` at `09a26ddc38b2b476fc804eae018fc2c611932718` — blacklist |
-| Review branch | `codex/studio-review-2026-12-14`, clean descendant of `origin/main` |
+| Review branch | `codex/studio-review-2026-12-14`, clean descendant of `origin/main`; verified complete content commit `55fe40721202ab9dded8a1315a78f872118f0304` |
 | Upstream delta | none; current pre-fix tree exactly matched December 13 (`81b9340e00216bd46b0fd903330517f752f93386`) |
 | Source/build | four HTML variants rebuilt; app web package 304.5 MB |
 | Full audit | 376 recorded checks: 50 pass, 326 fail; one pre-fix FFmpeg-package failure plus 325 browser-launch failures |
 | Final static subset | 44 recorded checks: 41 pass, 3 browser-dependent hero harnesses fail despite incorrect `noBrowser` labels; 38/38 genuinely browser-free named contracts pass |
+| Remote readback | reviewed local tree and remote content tree both `aef8d2b20cbf519aa409a7a991ce4d3fe87b1eb0`; 25/25 changed files pass marker scan; see `remote-readback.md` |
 | Integrated / deployed | **no / no** |
 
 The 15 responsibilities were instantiated in six read-only groups: story/cinema (roles 1/6/9), player/UI (2/15),
@@ -49,7 +50,7 @@ verdict below; grouping is not a claim of human staffing.
 | 4 | Encounter Designer | HOLD P1 | Authored moves exist, but shared boss fallback can damage through full-body overlap outside active contact windows. |
 | 5 | Boss Designer | HOLD P1 | NULLFANG/Alpha/TALONHOST have distinct kits; TALONHOST still collapses to 35% width mid-turn. |
 | 6 | Campaign Mission Director | HOLD P1 | Review source states the canonical order; stale parity documents and absent continuous playthrough prevent certification. |
-| 7 | Mission Producer | HOLD P1 | Branch lineage is safe and deduplicated; browser, device and remote-readback gates remain mandatory. |
+| 7 | Mission Producer | HOLD P1 | Branch lineage and byte-complete remote publication are verified; browser and device gates remain mandatory. |
 | 8 | Character Artist | HOLD P1 | Native sheets are detailed, distinct and pose-rich; live starts/stops/turns/contacts/landings remain unapproved. |
 | 9 | Cinematic Director | HOLD P1 | Manhwa edition is WIP, no page is fully certified, and replayable NULLFANG captions use the wrong verb in five locales. |
 | 10 | VFX Artist | HOLD P1 | Finite red/purple trail source is bounded; four eye-map gaps and a newly explicit cure-cleanup contract conflict remain. |
@@ -151,7 +152,8 @@ grounded feet, scale pumping, optical occlusion and finite trail endings were no
 | final explicit static subset | 44 recorded checks: 41 pass / 3 fail at missing `/opt/pw-browsers/chromium`; 38/38 genuinely browser-free named contracts pass |
 
 Detailed local evidence is under `automated-complete` and `static-final`. Only summaries/results and key logs are
-published; browser launch failure is repeated, not 331 distinct gameplay regressions.
+published; browser launch failure is repeated, not 331 distinct gameplay regressions. Remote publication evidence is
+in `remote-readback.md`.
 
 ## Release/integration order
 
