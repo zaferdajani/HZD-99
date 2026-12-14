@@ -1,7 +1,15 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
-const ffmpeg = require('ffmpeg-static');
+// CI normally supplies the locked ffmpeg-static binary. Some review runners
+// deliberately block its post-install download while still providing the same
+// decoder as a system tool; use that explicit fallback so pixel validation is
+// not mistaken for an art failure when only the package payload is absent.
+let ffmpeg;
+try { ffmpeg = require('ffmpeg-static'); } catch (e) {
+  ffmpeg = ['/usr/bin/ffmpeg', '/usr/local/bin/ffmpeg'].find(file => fs.existsSync(file));
+  if (!ffmpeg) throw e;
+}
 
 const eyes = JSON.parse(fs.readFileSync('assets/eyes-talon.json', 'utf8'));
 const artSrc = fs.readFileSync('js/talon-art.js', 'utf8');

@@ -144,6 +144,16 @@ function migrateStory(save) {
   const f = save.flags = save.flags || {};
   save.items = save.items || {};
   save.quests = save.quests || {};
+  // THE AERIE GREW, BUT A CUT WALL STAYS CUT. B4 used to be 32 tiles wide and
+  // its secret wall occupied columns 28-29, rows 11-14. The authored Aerie is
+  // 46 wide and its replacement wall is columns 42-43, rows 11-12. Preserve
+  // each corresponding opening without deleting the old keys: deletion would
+  // make a downgrade unsafe, while copying is idempotent and lets partial old
+  // saves remain partial instead of inventing progress.
+  const br = save.broken = save.broken || {};
+  for (let y = 11; y <= 12; y++) for (let x = 28; x <= 29; x++) {
+    if (br['B4:' + x + ',' + y]) br['B4:' + (x + 14) + ',' + y] = 1;
+  }
   const legacy = !((save.storyVersion | 0) >= 2);
   // RATCHET'S ONE FLAG. Either old waking (den or camp) is the one waking.
   const awake = !!(f['on_A0B|ratchet'] || f['on_A3|ratchet'] || f.ratchetRepaired);

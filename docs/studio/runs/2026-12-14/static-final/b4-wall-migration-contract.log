@@ -1,0 +1,6 @@
+
+── b4-wall-migration-contract  — an old save that broke TALONHOST's former B4 wall keeps the corresponding Aerie route open after widening, reload and repeated migration
+PASS B4 legacy wall openings migrate to the widened Aerie and survive reload
+   (b4-wall-migration-contract: 0.1 s)
+
+all 1 harnesses ran
