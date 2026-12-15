@@ -5,8 +5,8 @@ Do not merge or deploy production. Never use `codex/studio-review-2026-12-12`; i
 separately replay December 10–14: the verified December 15 branch carries the safe intended review history once.
 
 Read first: `AGENTS.md`, `CLAUDE.md`, `docs/DEVELOPMENT_AUTHORITY.md`, `docs/STORY_CANON.md`,
-`docs/studio/PIPELINE.md`, `docs/studio/runs/2026-12-15/REPORT.md`, its final `remote-readback.md`, and
-`docs/handoff/REBUILD_PROMPT.md`.
+`docs/studio/PIPELINE.md`, `docs/studio/runs/2026-12-15/REPORT.md`, its final `remote-readback.md` and
+`remote-readback.tsv`, plus `docs/handoff/REBUILD_PROMPT.md`.
 
 Before integrating, fetch the branch and verify its final remote HEAD, ancestry from `main`, complete tree, blob OID,
 byte count and SHA-256 for every cumulative main-to-head changed path against `remote-readback.md`. Reject any mismatch,

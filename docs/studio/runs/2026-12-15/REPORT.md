@@ -17,12 +17,17 @@ Never integrate `codex/studio-review-2026-12-12`; its large files are truncated.
 |---|---|
 | Production/integration | `65d38310d53dab0c387f5a7648b7454fd722008e` for `main`, `odyssey` and `claude/clawbyte-repo-migration-byhyl8` |
 | Previous verified review | `codex/studio-review-2026-12-14` at `4e742d653f92a19d7fb2cb03dc78b0794dc0882c`, tree `5a4fd0ccad88a394989d1dc25e54a82223cc89bb` |
-| Review branch | `codex/studio-review-2026-12-15`, descended from the verified December 14 head and therefore from `main` |
+| Review branch | `codex/studio-review-2026-12-15`, remote content commit `8d4bf65b6d1d71d153ed5f6768dde8e89a135619`, tree `a21b495100c370f303e0f0ab2593e1650cd83282` |
 | Upstream delta | none; no branch newer than the December 14 review exists |
 | Source/build | four HTML variants rebuilt; app package 2,037 assets + two pages, 304.5 MB |
 | Full audit | 377 recorded checks: 52 pass / 325 fail; every failure is blocked at the missing Chromium payload before page creation |
 | Final static subset | 45 recorded checks: 42 pass / 3 fail; 41/41 genuinely browser-free named contracts pass; three mislabeled hero tests launch the missing browser |
 | Integrated / deployed | **no / no** |
+
+The published content tree was fetched back and matched the local content tree exactly. The cumulative main-to-content
+ledger covers 113 paths / 21,372,420 bytes with Git blob IDs, byte counts, SHA-256 and clean prefix-marker scans in
+`remote-readback.tsv`; `remote-readback.md` records the method and large-file proof. The final branch head is the
+documentation-only successor containing those ledgers and this report update, so its SHA is not self-embedded.
 
 The 15 responsibilities were instantiated in six read-only groups: story/cinema (1/6/9), player/UI (2/15),
 quest/NPC (3/13/14), combat/boss (4/5/12), art/VFX (8/10), and world/producer (7/11). Verdicts remain separate.
@@ -144,6 +149,8 @@ tail endings were not approved in consecutive 960×540 frames because the render
 | authority/Alpha/Landing/B4/TALONHOST impacted contracts | pass |
 | `python -m unittest tools.studio.test_audit` | 4/4 pass |
 | `git diff --check` | pass |
+| remote content-tree comparison | pass; local and fetched remote tree `a21b495100c370f303e0f0ab2593e1650cd83282` |
+| cumulative remote read-back | pass; 113 paths / 21,372,420 bytes / 0 prefix truncation markers |
 | full `tools/studio/audit.py` | 377 checks: 52 pass / 325 fail at missing `/usr/lib/chromium/chromium` before page creation |
 | `campaign-ch1` | attempted separately within full audit; browser-launch blocker; no gameplay performed |
 | final explicit `noBrowser` subset | 45 checks: 42 pass / 3 mislabeled hero-browser failures; 41/41 genuinely browser-free named contracts pass |
