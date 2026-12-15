@@ -88,6 +88,7 @@ function servedCheck(when) {
 const SUITE = [
   ['review-artifact-integrity-contract', 'review branches retain complete source and all four generated HTML variants before remote hash readback', {noBrowser:true}],
   ['studio-authority-contract', 'active studio and rebuild handoff preserve canonical first-kingdom order, eye trails and TALONHOST sword purification', {noBrowser:true}],
+  ['story-authority-contract', 'human story order matches runtime and all five manhwa locales use purification terminology', {noBrowser:true}],
   ['quest-payment-contract', 'quest hand-ins persist rewards, items and unique rewards atomically', {noBrowser:true}],
   ['alpha-bow-persist-contract', 'Alpha covenant ceremony persists once per save', {noBrowser:true}],
   ['talon-eye-contract', 'TALONHOST maps every authored eye cell into guardian-purple finite trail authority', {noBrowser:true}],
