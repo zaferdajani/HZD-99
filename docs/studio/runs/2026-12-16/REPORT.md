@@ -24,6 +24,13 @@ be truncated. Production was not affected.
 | Final bounded subset | 18/18 pass, including build/server identity and every impacted browser-free contract |
 | Integrated / deployed | **no / no** |
 
+Remote content commit `60e05b24dce1500945a5d4f8441e3dc7d4be48ba`
+was fetched back and matched local content tree
+`476bbc9eceb855df3eeea993d570500134b29a96` exactly. The cumulative
+`main`→content ledger covers 521 paths / 26,316,333 bytes with zero prefix
+truncation markers. The first upload's four shortened HTML blobs were rejected
+and repaired before this PASS.
+
 The 15 responsibilities were instantiated in six read-only groups:
 story/cinema (1/6/9), player/UI (2/15), quest/NPC (3/13/14), combat/boss
 (4/5/12), art/VFX (8/10), and world/producer (7/11). Each verdict remains
