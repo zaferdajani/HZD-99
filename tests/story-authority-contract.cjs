@@ -7,13 +7,17 @@ const root = path.join(__dirname, '..');
 const human = fs.readFileSync(path.join(root, 'docs/STORY_SHEET.md'), 'utf8');
 const machine = require('./story-sheet.json');
 const manhwa = fs.readFileSync(path.join(root, 'js/text-manhwa.js'), 'utf8');
+const script = fs.readFileSync(path.join(root, 'docs/STORY_SCRIPT.md'), 'utf8');
+const caves = fs.readFileSync(path.join(root, 'docs/CAVES_CH1.md'), 'utf8');
+const parity = fs.readFileSync(path.join(root, 'docs/COMIC_PARITY_AUDIT.md'), 'utf8');
+const panels = fs.readFileSync(path.join(root, 'js/panels.js'), 'utf8');
 
 function fail(message) {
   console.error('FAIL story authority: ' + message);
   process.exit(1);
 }
 
-const core = ['gravehorn', 'chime', 'first_sage', 'nullfang', 'alpha'];
+const core = ['gravehorn', 'quarry', 'forge', 'chime', 'first_sage', 'nullfang', 'alpha'];
 const machineCore = machine.beats.map(beat => beat.id).filter(id => core.includes(id));
 if (machineCore.join('>') !== core.join('>')) fail('machine story order drifted: ' + machineCore.join(' > '));
 
@@ -46,4 +50,21 @@ for (let i = 0; i < localeChecks.length; i++) {
   if (group.some(value => check.forbidden.test(value))) fail(check.name + ' still says free/liberate in a replay string');
 }
 
-console.log('PASS story authority: human core order matches runtime and all five manhwa locales say purify');
+const route = 'GRAVEHORN → raw marble → forge';
+for (const [name, text] of [['story script', script], ['comic parity audit', parity]]) {
+  if (!text.includes(route) || !/CHIME → TALLYMAN → NULLFANG → optional Alpha/.test(text)) {
+    fail(name + ' omits the canonical Chapter One route');
+  }
+}
+if (!caves.includes('staged integration evidence') || !caves.includes('not an uninterrupted ordinary-input')) {
+  fail('cave ledger overstates staged evidence');
+}
+if (!/defeat GRAVEHORN[\s\S]{0,240}raw marble[\s\S]{0,240}forge the Purifier[\s\S]{0,240}silence CHIME[\s\S]{0,240}TALLYMAN[\s\S]{0,240}NULLFANG/.test(caves)) {
+  fail('cave ledger route drifted');
+}
+const panelChime = panels.indexOf("{ id: 'chime'");
+const panelAgent = panels.indexOf("{ id: 'sage'");
+if (panelChime < 0 || panelAgent < 0 || panelChime > panelAgent) fail('panel library puts legacy sage event before CHIME');
+if (!panels.includes('TALLYMAN purified (sageTame_GA1D, legacy flag)')) fail('panel library misidentifies TALLYMAN');
+
+console.log('PASS story authority: runtime, story, caves, comic audit and panel library preserve the canonical route');

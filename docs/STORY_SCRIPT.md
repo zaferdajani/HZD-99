@@ -12,6 +12,16 @@ changes here in the same commit.
 file is the *play-through* of that canon. When they conflict, the canon wins and
 this file is wrong — say so in §8 and fix the game.
 
+**Current Chapter One route (authority correction, 2026-12-16).** The ordered
+source of truth is `docs/STORY_SHEET.md` and `tests/story-sheet.json`:
+
+> **GRAVEHORN → raw marble → forge the Purifier → CHIME → TALLYMAN → NULLFANG → optional Alpha**
+
+TALLYMAN is an **Agent of the Eye**, not the Meadow Sage. `sage`, `free`,
+`tame`, and `cleanse` may remain in legacy save keys and symbols, but
+player-facing story language is **PURIFY**. The detailed September-era
+subsection numbering below is editorial, not permission to reverse this route.
+
 **Opening re-synced 2026-11-14 (owner: "do all of them, 1 to 7", after the hook
 review).** §2.2–§2.5 changed: there is a first fight on the road BEFORE the gates
 (a slag mite); NULLFANG is glimpsed down the road the moment she is through them;
@@ -366,10 +376,10 @@ her chassis; the shard falling; her aura coming on in the dark.
 The forging film plays (*The Forging*). The card:
 > **THE PURIFIER** — *Ratchet forged this glowing white sword from the cave marble. It neutralizes the virus and frees infected robots. Its handle can later connect to another weapon.*
 
-He offers the optional Alpha errand (§2.14). From now on he stands at the camp (A3), not
-in the den — the same machine, awake on the same battery. His standing line there:
-*The maintenance passage beside the marble quarry leads to the Sage's keeper. Clear their
-binding before you face the guardian.*
+From now on he stands at the camp (A3), not in the den — the same machine,
+awake on the same battery. He sends her to CHIME first; its last note names
+TALLYMAN below the quarry. The optional Alpha errand is offered only after
+NULLFANG has been purified (§2.14).
 **Story.** The first sword is shaped, not found. The blade is now the only thing that
 can free anything: sages, the Alpha and every guardian refuse claws (§2.16).
 
@@ -384,37 +394,33 @@ can free anything: sages, the Alpha and every guardian refuse claws (§2.16).
   forge, Ratchet: *There is a shaft under the meadow nobody has stood in since the
   fall. See it for me.* → *You stood in it. Nobody has, in a long time. Here.*
 
-### 2.12 The maintenance door and the first sage's keeper — GA1T, GA1D (the blade's first work)
+### 2.12 The maintenance door and TALLYMAN — GA1T, GA1D (after CHIME)
 
 **Where.** Not behind the lair. **Beside the quarry.** The moment she carries the
-forged blade, a maintenance door opens in the wall of CV3, one room from the pillar she
-cut it out of — a tunnel with a terminal and a bat, and past it a deep chamber where a
-sage kneels. It needs the blade and nothing else: the guardian's reward is never a
-prerequisite for the thing that makes the guardian winnable.
+forged blade, a maintenance ring appears in the wall of CV3, one room from the
+pillar she cut it out of. While CHIME rings, the ring is dark and refuses entry.
+After CHIME is silent, it opens into a tunnel with a terminal and a bat, and
+past it a deep chamber where TALLYMAN, the Eye's Agent, kneels.
 **What happens.** The tunnel's log is the sage's own prologue:
 > *One of the wise ones counted our dead from the meadow above. We carried it under when the counting stopped making sense — but its ears were too good, and the song found it even in the rock.*
 > *We could not silence it and we would not end it. We sealed it in the deep chamber. It kneels there still, counting the other way.*
 > *If you carry clean light, go in to it. It kept one cell charged through everything. It always said somebody would come.*
 
-In the chamber: *The sage kneels — the song holds its body together. Broken, but not
-CLEAN.* Claws do nothing: *Claws cannot cleanse the song. The PURIFIER can.* Four cuts
+In the chamber, TALLYMAN kneels and the song holds its body together. Claws do
+nothing; the PURIFIER is required. Four cuts
 of the white blade and the halo goes from black to blue:
-> **A SAGE, PURIFIED** — *The song lets go. The sage remembers everything — and gives what it kept for whoever would come with clean light.*
-> **THE MEADOW KEEPER** — *It counted every machine that fell in the scrap fields — and kept one power cell safe for whoever came with clean light.* (+1 Power Cell)
+> **TALLYMAN, PURIFIED** — *The song lets go. The Agent remembers everything — and gives what it kept for whoever would come with clean light.*
 
-**And then it tells her why she keeps losing.** The revelation is the kingdom's hinge
-and it fires the moment she stands up in that chamber:
+**And then it tells her what its calling did.** The revelation fires after
+CHIME is already silent:
 > *I called for the ones who had not answered. The order made me call louder.*
 > *Every answer told it where another survivor was hiding.*
-> *NULLFANG, our Sage, is still resisting. But CHIME writes the command back whenever he breaks it.*
-> *Take the climb above the meadow. Silence that bell, then return to his enclosure. I will keep this end quiet.*
+> *NULLFANG, the Meadow Sage, is still resisting. The bell that wrote the command back into him is silent now.*
+> *Go to his enclosure past the camp. I will keep this end quiet.*
 
-**What it says is what is true when she stands up** (`sageRevealLines`). The climb is
-open from the hub, so a player can silence the bell first; the sage then says instead:
-*NULLFANG is still resisting — and the bell that wrote the command back into him is
-already silent. You did that.* / *Go to his enclosure past the camp. With the bell
-quiet, the binding will not come back. I will keep this end quiet.* (An old save that
-freed the lion first hears *NULLFANG is free…* with or without the bell.)
+**What it says is what is true when she stands up** (`sageRevealLines`). Current
+saves cannot enter until CHIME is silent; legacy saves receive conditional lines
+without changing the current route.
 
 **And the promise is kept as it is made.** Whatever is still hunting her in the
 chamber stands down at the moment the halo turns — cyan sensors, no more contact —
@@ -422,20 +428,17 @@ and the whole of that sage's network stays quiet from then on: the tunnel she wa
 in through is not the tunnel she walks back out of. One sage closes one end; the next
 cave and the meadow above are exactly as they were. (Comic p26.)
 
-Ratchet, after (at the camp now): *Word crawls up even from the deaf places: a sage knelt down there
-and STOOD UP clean. My forge did that. You did that. Prices still stand, mind.*
-**Story.** The sword's first work is a rescue, not a kill — and the rescue is what
-hands her the plan. The sage is not a trophy behind a boss; it is the informant that
-makes the boss beatable. It also names the enemy properly for the first time: NULLFANG
-is fighting the order, and something else keeps rewriting it into him.
-**Panels.** The door in the quarry wall; the tunnel log; the black halo; four cuts;
-the halo turning blue; the sage's hand pointing up at the climb.
+Ratchet, after (at the camp now), acknowledges that TALLYMAN stood up clean.
+**Story.** The Agent is not a trophy behind a boss; its purification exposes
+what its calling did and points her back to NULLFANG.
+**Panels.** The ring in the quarry wall; the tunnel log; the black halo; four
+cuts; the halo turning blue; TALLYMAN pointing toward NULLFANG's enclosure.
 
-### 2.13 The Chime — A8, A9, A11 (the Eye's first construct)
+### 2.13 The Chime — A8, A9, A11 (played before §2.12 TALLYMAN)
 
-**Where.** The climb above the hub, and an arena at the top. She goes because the sage
-sent her, not because the map ran out of rooms — though the climb is open from the
-start, and a player who rings it first is told so by the sage (§2.12).
+**Where.** The climb above the hub, and an arena at the top. Ratchet sends her
+there after forging. The climb opens with the blade; CHIME must fall before the
+maintenance ring admits her to TALLYMAN (§2.12).
 **What happens.** *CHIME — it is singing at you.* It hovers, rings, sings a note,
 falls. It is destroyed, not tamed: *Destroyed. There was nobody in it.* It leaves the
 Power Cell it was built around. Behind its wall: a secret coin and the scrap its
@@ -446,10 +449,10 @@ Eye does not build monsters; it builds instruments. Five of them, one per kingdo
 And this one is a repeater: while it rings, NULLFANG's binding is rewritten as fast as
 he breaks it. Silence is the first thing she ever takes away from the Eye.
 
-### 2.14 The Alpha's den — A10
+### 2.14 The Alpha's den — A10 (optional, post-NULLFANG)
 
-**Where.** On the road, not off it: the first fight you can lose. Hulk middens at both
-ends of a clean floor.
+**Where.** An optional den that Ratchet points out only after NULLFANG is
+purified. It never sits between the forge and the Chapter One guardian route.
 **What happens.** *THE ALPHA — the pack answers to this.* Three hundred points of wolf.
 There is no fork here; taming is the only ending. *THE PACK IS YOURS — It yielded.
 Every wolf in the machine world knows it now — they will not raise a tooth to you
@@ -468,7 +471,7 @@ floor, a vault of spikes that needs the dash (a Star Fragment at the end). Above
 camp, the climb to the Data Conduits — the Meadows' only way out, its hatch jammed
 until NULLFANG is free: *The conduit hatch above the camp is jammed by NULLFANG's
 binding. Free the lion before you climb.*
-**And once, in the window between the sage and the bell, he comes out on his own.**
+**And once, in the window after the forge but before CHIME, he comes out on his own.**
 It happens where the sage sends her: in the hub, at the foot of the climb above the
 meadow (A2, west end) — *NULLFANG comes along the road from his enclosure and stops.
 The purple goes out of him. He is looking at you, and nothing is driving it.* — or, for
@@ -478,13 +481,11 @@ out of him — the same authored veins running clean that the purifier will one 
 permanent. Then *a bell answers from above the meadow. The order is written back into
 him, and he turns away.* He does not speak; he never has. Nothing is taken from her and
 nothing holds her controls. It happens once, and only after the corridor meeting.
-**Why it is here.** This is the sage's sentence happening in front of her instead of
-being quoted at her: he is resisting, and something else keeps winning. It is also why the
-climb above the meadow stops being an errand. (Comic p29; `flags.nfBreak`.)
+**Why it is here.** NULLFANG is resisting, and something else keeps winning.
+(Comic p29; `flags.nfBreak`.)
 
 **Story.** Ratchet's standing lines follow the story's order (`ratchetStandingKey`):
-the blade (*The maintenance passage beside the marble quarry leads to the first
-Sage…*) → the sage (*Word crawls up even from the deaf places…*) → the sage AND the bell:
+the blade → CHIME → TALLYMAN →
 *It threw you once. The corridor still has the dent. Go and put one in it.* → the lion
 free: *The lion is quiet, and the hatch over my camp unjammed with him. That climb goes
 up into the Data Conduits. Go on — I'll keep the stall open.* Between milestones, the
@@ -497,9 +498,9 @@ back. Your husk was still warm when I passed it.*
 **Where.** The end of the kingdom — and the last thing she does in it. The lair refuses
 her until the story is ready, saying what is missing at the door, in order: *Bring raw
 marble from the cave beneath the meadow to Ratchet. You need his cleansing blade.* →
-*The Sage's keeper knows the binding. Take the maintenance door beside the marble quarry and
-free them first.* → *CHIME keeps restoring the order. Take the climb above the meadow
-and silence the bell before returning to NULLFANG.*
+*CHIME keeps restoring the order. Take the climb above the meadow and silence
+the bell.* → *Its Agent waits below the quarry. Purify TALLYMAN before returning
+to NULLFANG.*
 **What happens.** *NULLFANG, THE MEADOW SAGE.* *It remembers the corridor.* Two
 phases — at half health it stalks faster, crouches shorter, chains its leaps. It is
 the one guardian that can be dazed: *⚡ NULLFANG is reeling — hit it NOW.* When it is
@@ -764,15 +765,13 @@ These are not fixed by this document. Each needs a ruling, and the game will fol
    The game still has Old Servo say *since the Null Core began broadcasting*, calls
    MOTHER-V *the Null Core*, and ends on *The Null Core dissolves*. Proposal: keep the
    name as MOTHER-V's housing and change Servo's line to *since the Song went wrong*.
-4. **Sages after guardians — SETTLED, 2026-09-30, by what is built.** The old
+4. **Chapter One Agent order — CORRECTED, 2026-12-16.** The old
    disagreement was that every sage knelt behind its guardian's lair, so the Meadow
    Sage could only be reached after NULLFANG fell. That is no longer what the game
-   does. A maintenance door opens in the quarry wall (CV3 ⟷ GA1T) the moment she
-   carries the forged blade — `gateDoorsAll` gates it on `crystal` alone, and the
-   guardian's own reward is never a prerequisite. The route is therefore
-   **blade → Sage → CHIME → NULLFANG**, and `openingGateHint('A4')` says so in three
-   lines, in that order, at the lair's door. The sage is the informant who makes the
-   guardian winnable, not a trophy for having beaten it; the guardian's fall opens the
+   does. A maintenance ring appears in the quarry wall (CV3 ⟷ GA1T) with the
+   forged blade, but `gateDoorsAll` locks it on `bossChime`. The route is
+   therefore **GRAVEHORN → raw marble → forge → CHIME → TALLYMAN → NULLFANG →
+   optional Alpha**. TALLYMAN is an Agent, not the Meadow Sage; the guardian's fall opens the
    grotto at the *other* end of the same tunnel, closing the loop (§2.12, §2.16).
    The comic set in `assets/manhua/revised-2026-09/` already draws this order; the
    superseded `assets/manhua/ch1/` set does not, and is not what ships.

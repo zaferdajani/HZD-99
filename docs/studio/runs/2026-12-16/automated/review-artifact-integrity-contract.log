@@ -1,0 +1,6 @@
+
+── review-artifact-integrity-contract  — review branches retain complete source and all four generated HTML variants before remote hash readback
+PASS review artifact integrity: full game source, four complete builds and mandatory remote hash readback
+   (review-artifact-integrity-contract: 0.2 s)
+
+all 1 harnesses ran

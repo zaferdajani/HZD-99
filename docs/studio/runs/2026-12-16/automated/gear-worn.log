@@ -1,0 +1,101 @@
+
+── gear-worn  — the owner's movement kit ON her in every move, behind a switch that stays off (js/gearworn.js, tools/gearfit.cjs): idle/walk/run fitted, every unfitted cell logged and drawn plain, planted boot soles on the ground, the far boot behind her, no pack when she faces us, the shirt only on her torso plate; OFF pixel-identical to no gear code, ON changes no box or hitbox; exhaust only with its input
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-T9y772 --remote-debugging-pipe --no-startup-window
+<launched> pid=8290
+[pid=8290][err] /usr/bin/chromium: 9: [: 5225697280: unexpected operator
+[pid=8290][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+Call log:
+[2m  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-T9y772 --remote-debugging-pipe --no-startup-window[22m
+[2m  - <launched> pid=8290[22m
+[2m  - [pid=8290][err] /usr/bin/chromium: 9: [: 5225697280: unexpected operator[22m
+[2m  - [pid=8290][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found[22m
+[2m  - [pid=8290] <gracefully close start>[22m
+[2m  - [pid=8290] <kill>[22m
+[2m  - [pid=8290] <will force kill>[22m
+[2m  - [pid=8290] exception while trying to kill process: Error: kill ESRCH[22m
+[2m  - [pid=8290] <process did exit: exitCode=127, signal=null>[22m
+[2m  - [pid=8290] starting temporary directories cleanup[22m
+[2m  - [pid=8290] finished temporary directories cleanup[22m
+[2m  - [pid=8290] <gracefully close end>[22m
+
+    at /workspace/scratch/b4e9aa23d77e/hzd16/tests/gear-worn.cjs:55:34
+    at Object.<anonymous> (/workspace/scratch/b4e9aa23d77e/hzd16/tests/gear-worn.cjs:287:3) {
+  log: [
+    '  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-T9y772 --remote-debugging-pipe --no-startup-window',
+    '  - <launched> pid=8290',
+    '  - [pid=8290][err] /usr/bin/chromium: 9: [: 5225697280: unexpected operator',
+    '  - [pid=8290][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found',
+    '  - [pid=8290] <gracefully close start>',
+    '  - [pid=8290] <kill>',
+    '  - [pid=8290] <will force kill>',
+    '  - [pid=8290] exception while trying to kill process: Error: kill ESRCH',
+    '  - [pid=8290] <process did exit: exitCode=127, signal=null>',
+    '  - [pid=8290] starting temporary directories cleanup',
+    '  - [pid=8290] finished temporary directories cleanup',
+    '  - [pid=8290] <gracefully close end>'
+  ]
+}
+
+Node.js v24.24.0
+FAILED: ── gear-worn — the kit in place of what it covers, in motion, behind its switch
+ok   A  every idle, walk and run cell is fitted, or draws its nearest fitted neighbour  {"carried":["gaitWalk:4","gaitRun:13"]}
+ok      every cell it cannot fit is written in its log  []
+ok      ...and draws the nearest fitted cell of its strip, never a pop to the plain hero  {"carried":88,"popped":[]}
+ok      the air, dash, skid and wall moves are fitted  3/4 4/8 3/4 4/6 4/4 4/4 20/24
+ok      a fitted cell has a boot covering all of each foot, a cut and a torso  []
+ok   D  no pack on a cell where she faces us, or on her standing strips  []
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-T9y772 --remote-debugging-pipe --no-startup-window
+<launched> pid=8290
+[pid=8290][err] /usr/bin/chromium: 9: [: 5225697280: unexpected operator
+[pid=8290][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+Call log:
+[2m  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-T9y772 --remote-debugging-pipe --no-startup-window[22m
+[2m  - <launched> pid=8290[22m
+[2m  - [pid=8290][err] /usr/bin/chromium: 9: [: 5225697280: unexpected operator[22m
+[2m  - [pid=8290][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found[22m
+[2m  - [pid=8290] <gracefully close start>[22m
+[2m  - [pid=8290] <kill>[22m
+[2m  - [pid=8290] <will force kill>[22m
+[2m  - [pid=8290] exception while trying to kill process: Error: kill ESRCH[22m
+[2m  - [pid=8290] <process did exit: exitCode=127, signal=null>[22m
+[2m  - [pid=8290] starting temporary directories cleanup[22m
+[2m  - [pid=8290] finished temporary directories cleanup[22m
+[2m  - [pid=8290] <gracefully close end>[22m
+
+    at /workspace/scratch/b4e9aa23d77e/hzd16/tests/gear-worn.cjs:55:34
+    at Object.<anonymous> (/workspace/scratch/b4e9aa23d77e/hzd16/tests/gear-worn.cjs:287:3) {
+  log: [
+    '  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-T9y772 --remote-debugging-pipe --no-startup-window',
+    '  - <launched> pid=8290',
+    '  - [pid=8290][err] /usr/bin/chromium: 9: [: 5225697280: unexpected operator',
+    '  - [pid=8290][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found',
+    '  - [pid=8290] <gracefully close start>',
+    '  - [pid=8290] <kill>',
+    '  - [pid=8290] <will force kill>',
+    '  - [pid=8290] exception while trying to kill process: Error: kill ESRCH',
+    '  - [pid=8290] <process did exit: exitCode=127, signal=null>',
+    '  - [pid=8290] starting temporary directories cleanup',
+    '  - [pid=8290] finished temporary directories cleanup',
+    '  - [pid=8290] <gracefully close end>'
+  ]
+}
+
+Node.js v24.24.0
+
+   (gear-worn: 0.5 s)
+
+1 harness(es) failed

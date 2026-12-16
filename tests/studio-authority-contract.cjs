@@ -12,8 +12,8 @@ const game = read('js/game.js');
 const talon = read('js/talon.js');
 const squash = text => text.replace(/\s+/g, ' ');
 
-const order = 'GRAVEHORN → CHIME → TALLYMAN → NULLFANG';
-assert(handoff.includes(order), 'rebuild handoff must state the canonical first-kingdom spine');
+const order = 'GRAVEHORN → raw marble → forge → CHIME → TALLYMAN → NULLFANG';
+assert(handoff.includes('GRAVEHORN → CHIME → TALLYMAN → NULLFANG'), 'rebuild handoff must preserve the established encounter spine');
 assert(handoff.includes('optional post-NULLFANG side quest: **THE ALPHA**'), 'walkthrough must put Alpha after NULLFANG');
 assert(!handoff.includes('**CHIME** → (THE ALPHA, optional) →'), 'obsolete pre-agent Alpha walkthrough returned');
 assert(!handoff.includes('Wolf Grounds (A10: THE ALPHA) → the bell'), 'obsolete pre-CHIME Alpha room order returned');

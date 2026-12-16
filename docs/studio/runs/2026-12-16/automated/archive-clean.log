@@ -1,0 +1,11 @@
+
+── archive-clean  — only the art he agreed on and the game uses is kept: nothing refused, superseded, trial, draft, before or review under assets/, and no comic page the game never shows
+FAILED: ── archive-clean — only the art he agreed on and the game uses is kept
+ok   A  nothing kept that was refused, superseded, a trial, a draft, a "before" or a review  []
+FAIL B  every comic page shipped is one the game or the reader shows  ["assets/manhua/ch1/game/sage_bell.webp"]
+
+FAILED: 1
+Command failed: node /workspace/scratch/b4e9aa23d77e/hzd16/tests/archive-clean.cjs
+   (archive-clean: 0.6 s)
+
+1 harness(es) failed

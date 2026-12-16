@@ -207,22 +207,6 @@ const PANEL_SEQ = [
       { ref: 'game: break_a', src: PANEL_GAME('break_a'), crop: PG_FULL, cap: 'pc_b_stop', move: 'in', focus: [0.6, 0.45] },
       { ref: 'game: break_b', src: PANEL_GAME('break_b'), crop: PG_FULL, cap: 'pc_b_bell', move: 'in', focus: [0.55, 0.4] },
     ] },
-  { id: 'sage', title: 'pn_s_sage', room: 'GA1D', prefetch: ['GA1T', 'GA1D'],
-    event: 'the first Sage cleansed (sageTame_GA1D), after its gift card and revelation',
-    when: f => !!f.sageTame_GA1D,
-    past: f => !!f.sageTame_GA1D,
-    panels: [
-      { ref: 'game: s_ring', src: PANEL_GAME('s_ring'), crop: [0, 0, 1600, 679], cap: 'pc_knelt', move: 'in', focus: [0.3, 0.5] },
-      { ref: 'p26 panel 1', src: PANEL_CLEAN(26), crop: [52, 42, 1096, 310], cap: 'pc_cuts', move: 'right', focus: [0.5, 0.5] },
-      { ref: 'game: s_cleanse', src: PANEL_GAME('s_cleanse'), crop: [0, 0, 1600, 893], cap: 'pc_letgo', move: 'in', focus: [0.6, 0.4] },
-      { ref: 'game: s_cell', src: PANEL_GAME('s_cell'), crop: [0, 0, 1600, 679], cap: 'pc_cell', move: 'in', focus: [0.65, 0.5] },
-      // THE REVELATION — why she keeps losing, and where to go. The bell
-      // panel is only true while the bell still rings (sageRevealLines says
-      // the same thing in words).
-      { ref: 'game: sage_rev', src: PANEL_GAME('sage_rev'), crop: PG_FULL, cap: 'pc_s_point', move: 'in', focus: [0.7, 0.35] },
-      { ref: 'game: sage_bell', src: PANEL_GAME('sage_bell'), crop: [0, 0, 1600, 679], cap: 'pc_s_bell', move: 'out', focus: [0.4, 0.4],
-        cond: (s, f) => !f.bossChime },
-    ] },
   { id: 'chime', title: 'pn_s_chime', room: 'A9', prefetch: ['A8', 'A9'],
     event: 'CHIME silenced (bossChime), once its cell is paid',
     when: f => !!f.bossChime,
@@ -231,6 +215,19 @@ const PANEL_SEQ = [
       { ref: 'p20 panel 2', src: PANEL_CLEAN(20), crop: [425, 49, 725, 505], cap: 'pc_singing', move: 'in', focus: [0.5, 0.4] },
       { ref: 'p20 panel 4', src: PANEL_CLEAN(20), crop: [425, 1091, 725, 298], cap: 'pc_nobody', move: 'in', focus: [0.45, 0.6] },
       { ref: 'game: c_bell', src: PANEL_GAME('c_bell'), crop: [0, 0, 1600, 679], cap: 'pc_made', move: 'in', focus: [0.45, 0.5] },
+    ] },
+  // `sage` is a legacy save identifier. This event is TALLYMAN, an Agent of
+  // the Eye, and it occurs only after CHIME has been silenced.
+  { id: 'sage', title: 'pn_s_sage', room: 'GA1D', prefetch: ['GA1T', 'GA1D'],
+    event: 'TALLYMAN purified (sageTame_GA1D, legacy flag), after CHIME and its gift card',
+    when: f => !!f.sageTame_GA1D,
+    past: f => !!f.sageTame_GA1D,
+    panels: [
+      { ref: 'game: s_ring', src: PANEL_GAME('s_ring'), crop: [0, 0, 1600, 679], cap: 'pc_knelt', move: 'in', focus: [0.3, 0.5] },
+      { ref: 'p26 panel 1', src: PANEL_CLEAN(26), crop: [52, 42, 1096, 310], cap: 'pc_cuts', move: 'right', focus: [0.5, 0.5] },
+      { ref: 'game: s_cleanse', src: PANEL_GAME('s_cleanse'), crop: [0, 0, 1600, 893], cap: 'pc_letgo', move: 'in', focus: [0.6, 0.4] },
+      { ref: 'game: s_cell', src: PANEL_GAME('s_cell'), crop: [0, 0, 1600, 679], cap: 'pc_cell', move: 'in', focus: [0.65, 0.5] },
+      { ref: 'game: sage_rev', src: PANEL_GAME('sage_rev'), crop: PG_FULL, cap: 'pc_s_point', move: 'in', focus: [0.7, 0.35] },
     ] },
   // NOT PLAYED IN THE ROOM ANY MORE (owner, 2026-11-16, at its last page:
   // "there's no need for this comic afterwards. You've already showed the
@@ -280,7 +277,7 @@ function panelsSeq(id) { return PANEL_SEQ.find(s => s.id === id) || null; }
 // The save's own record, created on first sight of a save. A sequence whose
 // event this save had ALREADY passed is marked past, not played: a player who
 // loads a long run on this build is not handed every story beat as a recap.
-const PANEL_V1 = ['bay', 'gate', 'ratchet', 'cave', 'forge', 'meet', 'sage', 'chime', 'free', 'ch2'];
+const PANEL_V1 = ['bay', 'gate', 'ratchet', 'cave', 'forge', 'meet', 'chime', 'sage', 'free', 'ch2'];
 function panelsState() {
   const sv = G.save;
   if (!sv) return null;
@@ -342,7 +339,7 @@ function panelsSafe() {
   // Any live machine within 600 px horizontally — a bat on the cave ceiling
   // three hundred pixels up, a crawler half a room away — held the page shut,
   // so in the quarry the marble's pages never opened at the marble: they
-  // waited for a calm visit and played after the forge and the first Sage,
+  // waited for a calm visit and played after the forge and TALLYMAN,
   // out of story order. The pages pause the world; what matters is whether
   // something is close enough to be mid-strike when it resumes.
   const pcx = player.x + player.w / 2, pcy = player.y + player.h / 2;
