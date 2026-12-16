@@ -81,7 +81,7 @@ fail if these authorities drift again.
 | 4 | Encounter Designer | HOLD P1 | Shared boss full-AABB damage can remain active during non-contact states outside scattered exclusions. |
 | 5 | Boss Designer | HOLD P1 | Kits and purification are authored; TALONHOST still compresses to 35% width while turning. |
 | 6 | Campaign Mission Director | HOLD P1, narrowed | Human route and panel ordering are corrected and contract-guarded here; uninterrupted route and page-level parity remain absent. |
-| 7 | Mission Producer | HOLD P1 | Safe lineage/build; continuous browser/device evidence and final remote readback remain release gates. |
+| 7 | Mission Producer | HOLD P1 | Safe lineage/build/readback; continuous browser/device evidence and a future integration-branch readback remain release gates. |
 | 8 | Character Artist | HOLD P1 | Native hero/Alpha/pack/TALONHOST art is strong; starts, stops, contacts, turns, and landings remain unapproved in live gameplay. |
 | 9 | Cinematic Director | HOLD P1 | Replay chronology is corrected without new art; all manhwa episodes remain draft/WIP with no fully certified page. |
 | 10 | VFX Artist | HOLD P1 | Finite red/purple trails are bounded; `wolfRoll12`, `agTallyHitHigh`, and `agTallyHitLow` lack measured eye anchors. |
