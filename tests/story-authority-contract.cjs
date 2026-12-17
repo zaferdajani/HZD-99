@@ -10,6 +10,10 @@ const manhwa = fs.readFileSync(path.join(root, 'js/text-manhwa.js'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'docs/STORY_SCRIPT.md'), 'utf8');
 const caves = fs.readFileSync(path.join(root, 'docs/CAVES_CH1.md'), 'utf8');
 const parity = fs.readFileSync(path.join(root, 'docs/COMIC_PARITY_AUDIT.md'), 'utf8');
+const canon = fs.readFileSync(path.join(root, 'docs/STORY_CANON.md'), 'utf8');
+const manhuaDoc = fs.readFileSync(path.join(root, 'docs/MANHUA.md'), 'utf8');
+const campaign = fs.readFileSync(path.join(root, 'tests/campaign-ch1.cjs'), 'utf8');
+const comicManifest = require('../assets/manhua/chapters.json');
 const panels = fs.readFileSync(path.join(root, 'js/panels.js'), 'utf8');
 
 function fail(message) {
@@ -55,6 +59,46 @@ for (const [name, text] of [['story script', script], ['comic parity audit', par
   if (!text.includes(route) || !/CHIME → TALLYMAN → NULLFANG → optional Alpha/.test(text)) {
     fail(name + ' omits the canonical Chapter One route');
   }
+}
+const intro = campaign.slice(0, campaign.indexOf('// THE EVIDENCE RULES'));
+if (!/CHIME[\s\S]*TALLYMAN, the Agent[\s\S]*NULLFANG/.test(intro) || /first Sage/.test(intro)) {
+  fail('continuous-campaign certificate header states the obsolete Agent/CHIME order');
+}
+const missionChime = campaign.indexOf("mission('chime'");
+const missionAgent = campaign.indexOf("mission('sage'");
+const missionLion = campaign.indexOf("mission('lion'");
+if (missionChime < 0 || missionAgent < 0 || missionLion < 0 || !(missionChime < missionAgent && missionAgent < missionLion)) {
+  fail('continuous-campaign mission declarations drifted from CHIME → TALLYMAN → NULLFANG');
+}
+if (!/owner, 2026-11-20; supersedes the 2026-09-19 purchase/.test(canon)
+    || !/thanks is the permanent volt pack/.test(canon)
+    || /first item HZD-99 buys/.test(canon)) {
+  fail('story canon does not preserve the later Volt Pack gift ruling');
+}
+if (!script.includes("Take my Volt Pack. It's yours.")
+    || !script.includes('Hits fill your ring. Spend it: heal, or burst.')
+    || /The seven chamber sages/.test(script)) {
+  fail('story script still carries purchase-era pack or Sage/Agent authority');
+}
+
+const pageNo = slide => +(slide.src.match(/page-(\d+)\./) || [0, 0])[1];
+const chapterForPage = n => comicManifest.chapters.find(ch => ch.slides.some(slide => pageNo(slide) === n));
+const chimeDraft = chapterForPage(30);
+const agentDraft = chapterForPage(23);
+const workshopDraft = chapterForPage(13);
+if (!chimeDraft || !agentDraft || !workshopDraft) fail('expected draft manhua pages are missing from the manifest');
+const chimeAt = comicManifest.chapters.indexOf(chimeDraft);
+const agentAt = comicManifest.chapters.indexOf(agentDraft);
+if (agentAt < chimeAt && [agentDraft, chimeDraft].some(ch => ch.status !== 'draft')) {
+  fail('obsolete TALLYMAN-before-CHIME manifest order was published');
+}
+if (/already obeys|already right/i.test(manhuaDoc + '\n' + parity)
+    || !/draft reward set (?:is not|does not)/i.test(manhuaDoc)
+    || !/draft reward set does not/i.test(parity)) {
+  fail('manhua authorities conceal the unresolved draft order');
+}
+if (/Sage is under the lion's enclosure/.test(JSON.stringify(workshopDraft)) && workshopDraft.status !== 'draft') {
+  fail('obsolete Sage-under-lion page was published');
 }
 if (!caves.includes('staged integration evidence') || !caves.includes('not an uninterrupted ordinary-input')) {
   fail('cave ledger overstates staged evidence');

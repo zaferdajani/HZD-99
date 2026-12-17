@@ -1,0 +1,6 @@
+
+── talon-reader-latency-contract  — TALONHOST reader decisions use only the 250 ms delayed boss snapshot
+PASS TALONHOST reader decisions use only the 250 ms delayed boss snapshot
+   (talon-reader-latency-contract: 0.1 s)
+
+all 1 harnesses ran

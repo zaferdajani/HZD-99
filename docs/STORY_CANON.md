@@ -282,15 +282,16 @@ A Null Core/archive may remain as infrastructure or a runtime identifier. The
 old claim that an archive independently decided to remove free will is superseded
 by the evil robot hijacking Mother's song.
 
-## The volt pack (owner, 2026-09-19)
+## The volt pack (owner, 2026-11-20; supersedes the 2026-09-19 purchase)
 
-Healing and the supercharge are not innate. The first item HZD-99 buys from
-Ratchet's shop — the volt pack (the first Volt Cell in the list) — wires both:
-the ability to spend her charge mending a core, and the ability to spend it on
-the Volt Burst. Until it is bought, the ring of charge at the top fills from
-hits and cannot be spent, and holding ATTACK is an ordinary attack. The card at
-purchase tells the player both things. Ratchet's waking speech points her to
-the pack; it no longer hands the repair protocol over as his gift.
+Healing and the supercharge are not innate. After HZD-99 restores Ratchet's
+battery, his thanks is the permanent volt pack: one forward-moving handoff,
+without sending her outside to strike the winch and return to buy it. It wires
+both the ability to spend charge mending a core and the Volt Burst. Until the
+handoff, the charge ring may fill but cannot be spent and holding ATTACK remains
+an ordinary attack. Ratchet's waking exchange and the pack card explain both
+verbs. The shop may sell later supplies, but it must not sell or gate the first
+volt pack.
 
 ## The manhua is the reference (owner, 2026-09-19)
 

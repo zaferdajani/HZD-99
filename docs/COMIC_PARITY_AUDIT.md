@@ -86,13 +86,16 @@ this order — the script had the Sage behind the lair and CHIME before it, and 
 document out of step. `docs/MANHUA.md` marks the ch1 redraw's pages p20–p26 STALE with
 their new section mapping; refiring them is the STORY session's, with owner review.
 
-**The shipped reward set already obeys it.** In `assets/manhua/revised-2026-09/` the
-Sage is pages 23–26 and CHIME is pages 30–32, and `chapter-one-guardian` unlocks only
-on `first-sage` + `chime-silenced` + `nullfang-freed`. No slide order changes here.
-The remaining work on pages 27–32 is staging, not sequence — which is why they stay
-`draft`. Page 29's staging landed with this ruling: NULLFANG's brief lucidity is
-implemented and tested. Cooperative cable movement (27, 28, 32) and the literal
-case-opening (31) still have no game behind them.
+**The draft reward set does not yet obey it.** In
+`assets/manhua/revised-2026-09/`, the legacy “Sage” pages 23–26 precede CHIME
+pages 30–32. `assets/manhua/chapters.json` preserves that sequence and obsolete
+purchase-era pages 12–13. All affected chapters remain `draft`, which prevents
+the runtime library from offering them, but draft status is not parity. Before
+publication, redraw or exclude the contradictory pages, order CHIME before
+TALLYMAN, name TALLYMAN as an Agent, and depict Ratchet's Volt Pack gift rather
+than a purchase. Page 29's NULLFANG staging is implemented and tested;
+cooperative cable movement (27, 28, 32) and the literal case-opening (31) still
+have no game behind them.
 
 ## Production rules for the replacements
 

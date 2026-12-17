@@ -1,0 +1,39 @@
+
+── ios-ready  — the Xcode project, icon and privacy manifest meet the App Store's checks; every Ogg has an AAC copy and an iPhone is handed it
+Error: ENOENT: no such file or directory, open '/workspace/scratch/b4e9aa23d77e/hzd17/ios/App/App/Info.plist'
+    at Object.readFileSync (node:fs:487:20)
+    at read (/workspace/scratch/b4e9aa23d77e/hzd17/tests/ios-ready.cjs:11:59)
+    at plist (/workspace/scratch/b4e9aa23d77e/hzd17/tests/ios-ready.cjs:16:34)
+    at /workspace/scratch/b4e9aa23d77e/hzd17/tests/ios-ready.cjs:19:16
+    at Object.<anonymous> (/workspace/scratch/b4e9aa23d77e/hzd17/tests/ios-ready.cjs:102:3)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/scratch/b4e9aa23d77e/hzd17/ios/App/App/Info.plist'
+}
+FAILED: ── ios-ready — the Xcode project, the icon, the privacy manifest, and sound an iPhone can decode
+Error: ENOENT: no such file or directory, open '/workspace/scratch/b4e9aa23d77e/hzd17/ios/App/App/Info.plist'
+    at Object.readFileSync (node:fs:487:20)
+    at read (/workspace/scratch/b4e9aa23d77e/hzd17/tests/ios-ready.cjs:11:59)
+    at plist (/workspace/scratch/b4e9aa23d77e/hzd17/tests/ios-ready.cjs:16:34)
+    at /workspace/scratch/b4e9aa23d77e/hzd17/tests/ios-ready.cjs:19:16
+    at Object.<anonymous> (/workspace/scratch/b4e9aa23d77e/hzd17/tests/ios-ready.cjs:102:3)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/scratch/b4e9aa23d77e/hzd17/ios/App/App/Info.plist'
+}
+
+   (ios-ready: 0.4 s)
+
+1 harness(es) failed

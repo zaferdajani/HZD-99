@@ -22,13 +22,12 @@ TALLYMAN is an **Agent of the Eye**, not the Meadow Sage. `sage`, `free`,
 player-facing story language is **PURIFY**. The detailed September-era
 subsection numbering below is editorial, not permission to reverse this route.
 
-**Opening re-synced 2026-11-14 (owner: "do all of them, 1 to 7", after the hook
-review).** §2.2–§2.5 changed: there is a first fight on the road BEFORE the gates
-(a slag mite); NULLFANG is glimpsed down the road the moment she is through them;
-a lit chest sits out of reach over the street; the letter is one page; Ratchet
-wakes in two lines; the yard winch is struck — and bites — BEFORE the Volt Pack is
-offered, so the pack is bought for a reason and the first heal mends a real wound.
-The rest of Ratchet's explanation is said only to a player who comes back and asks.
+**Opening re-synced 2026-11-20.** §2.2–§2.5 now moves forward once: after HZD-99
+restores Ratchet's battery, he gives her the permanent Volt Pack as thanks and
+explains its two verbs. There is no trip outside to be bitten and no return to
+buy it. The spare cell, Cradle lesson, winch, monument and meadow follow. This
+supersedes the November 14 purchase loop. The rest of Ratchet's explanation is
+said only to a player who comes back and asks.
 The hub's hatch (§2.7–§2.8) does not exist — no crack, no light — until NULLFANG
 has been met on the crest.
 
@@ -40,9 +39,9 @@ what they know and who points the player there. Lines quoted here are the Englis
 of what the robot world actually shows (`t()` resolves `STORY_ORDER_TEXT`, then the
 Oct-4 and Draft-2 tables, then `I18N`).
 
-**Owner's direction folded in (2026-09-19):** the volt pack. HZD-99 cannot heal or
-supercharge when she wakes. The first thing she ever buys, Ratchet's volt pack,
-wires both. Until then the ring of charge at the top of the screen fills and
+**Owner's direction folded in (2026-11-20):** HZD-99 cannot heal or supercharge
+when she wakes. Ratchet gives her the permanent Volt Pack after she restores his
+battery; that one handoff wires both. Until then the charge ring can fill but
 cannot be spent. §2.5 is that scene.
 
 ---
@@ -61,7 +60,7 @@ cannot be spent. §2.5 is that scene.
 | **Patch-7** | The Foundry's repair unit. | Copper-domed unit at a hearth. | C5B, the Forge |
 | **The Nine-Lives Sage** | On its ninth life. Knows GLACIERE, the Archives' sentinel, guards the Kernel Key. | A sage in a carrel; the one warm floor in a frozen kingdom. | D1B |
 | **Lumen** | The Lost Nymph. Glows harder when afraid; always glowing. | A small luminous unit whose glow keeps one pocket of the Nest clean. | E1B, the Hollow |
-| **The seven chamber sages** | The kingdoms' protectors, kneeling under the Song two rooms behind each guardian. | Kneeling figures with a black halo and an ember rim while infected; the halo goes blue when purified. | Every G\*D deep chamber |
+| **The Eye's chamber Agents** | Limited robed Agents made to manipulate each kingdom; each carries a different fragment. They are not Sages. | Distinct kneeling machines, one and a half to two times HZD-99's height, with a corrupted optic while infected and a purified form afterward. | The authored G\*D deep chambers |
 | **NULLFANG** | **The Meadow Sage** — the lion who kept the Meadows, and its guardian. A virus-infected robot lion with whelps. | Lion-frame, red light behind the eyes. | A2 (the meeting), A4 (the fight) |
 | **GRAVEHORN** | *First Soldier of the Eye* (owner, 2026-10-11). Not infected by accident — the Eye's own heavy trooper, posted on the raw marble so the blade that cures is never made. Not cured, not killed: beaten, he backs into the rock and swears the Eye will come. The first voice to NAME the Eye. | A huge armoured robot rhinoceros, gunmetal and blackened bronze, hazard-red stripes, one red eye per side in a deep brow slot; two horns in sockets that leave his head as missiles and fly back (ART_QUEUE §2bf). Phase two: armour blown open, molten red cracks, both horns lit. | CV3, on the marble |
 | **THE ALPHA** | Leader of the wolf pack. Not a guardian; not the Eye's. | A great wolf-frame with the pack behind it. | A10 |
@@ -215,49 +214,31 @@ not immune. There is one Ratchet and one revival.
 the bridge; his eyes coming up; the marble on its cord; the spare cell in her paw; the
 pod in the wall and the word SAVED.
 
-### 2.5 The volt pack — A0B and the street (the pitch, the counter, the two verbs)
+### 2.5 The volt pack — A0B and the street (one gift, two verbs)
 
-**Where.** Ratchet's counter, then the street outside his door.
-**What happens (order changed 2026-11-14: need before teach).**
-1. **Strike the winch** — out of the den (*Back outside — stand at the den door and press
-   ↑*), to the yard winch jammed across the road: *Its infected arm blocks the road —
-   strike it with X and see what comes loose.* Every blow knocks scrap out of its housing
-   (twelve in all — the pack's own price). On the third blow **it bites back**: an arc up
-   the arm and into her, one core gone, and she is thrown clear. *It bit back — claws
-   only scratch it. Ratchet may have something that stops it.* It never takes her last
-   core and claws never break it.
-2. **The Volt Pack** — *Go back into the booth and press E at Ratchet — he has what stops
-   the winch.* Two lines, then the counter:
-   > *It bit you? Claws only scratch that winch. My Volt Pack is what stops it: hold F to mend a core, hold X and let go for a Volt Burst.*
-   > *It is yours for good, for 12 scrap — about what you just knocked out of it.*
+**Where.** Ratchet's booth, then the street outside his door.
+**What happens (owner, 2026-11-20: one forward-moving handoff).**
+1. **Ratchet gives the Volt Pack** immediately after he wakes and names the marble
+   errand. It costs no scrap and opens no counter:
+   > *Take my Volt Pack. It's yours.*
+   > *Hits fill your ring. Spend it: heal, or burst.*
+2. **The pack card** shows both current controls and the ring. Ownership, healing
+   and Burst are saved before the presentation; closing it cannot lose the gift.
+3. **The spare cell** follows, visibly named for Old Servo. Ratchet does not send
+   HZD-99 backward for another battery or purchase.
+4. **Use the Cradle** — the lesson chip points at the booth's save/recharge chair.
+5. **Try the two verbs** — ordinary combat fills the ring; the tutorial asks for a
+   mend only when a core is missing, then teaches a held ATTACK and release against
+   the winch. Claws do not clear the arm; the Volt Burst does.
+6. **The monument** stands just beyond the winch on the same forward screen.
+7. **Into the meadow** — the road east leads to the Scrap Meadows.
 
-   (If she left the scrap lying in the road he makes up the difference: *You are short?
-   Take the rest for fixing me. Scrap is the money down here: broken machines leave it
-   behind.*) **Ratchet's Emporium** opens on the marked row — *BUY THIS FIRST* · **Volt
-   Pack · permanent** — *Wires healing and the Volt Burst into you. Bought once, yours for
-   good.* (12). Every other row reads *After the Volt Pack.* She buys it. The card, with
-   the demo window showing both verbs:
-   > **Volt Pack (permanent)** — *Ratchet’s charger, wired into you for good. Hold F to spend volts mending a core. Hold X and let go to spend them on a Volt Burst.*
-
-   From then on the same row is **Volt Refill** — *Refills your volts to full*, a
-   consumable.
-3. **Mend a core** — *The winch cost you a core — stand still and hold F to mend it.* The
-   wound is the winch's own; nothing is scripted to hurt her for the lesson.
-4. **Volt Burst** — *Back to the winch — hold X, let go: the burst stops what claws only
-   scratch.* The winch shudders and stops (disabled, not destroyed: the blade can cleanse
-   it later), and its arm lifts clear of the road.
-5. **The monument** — the Mind Node stands just past the winch, on the same screen as the
-   booth door: *Press E at the monument and solve its puzzle — puzzles earn IQ for
-   skills.*
-6. **Into the meadow** — *The road east leads to the Scrap Meadows.*
-**Story — the owner's rule, drawn this way.** She wakes with no way to spend what she
-knocks out of other machines. She finds that out on the winch: her claws scratch it,
-it pays her in scrap and it hurts her. Ratchet's pack is the answer to all three — one
-purchase, two verbs — and it is named for what it is: a permanent charger, not a refill.
-The burst is what the marble in the cave needs.
-**Panels.** Her claws on the winch and the scrap flying; the arc that throws her back;
-the counter and the marked row; the pack going into her back; the core mending; the
-burst and the arm lifting; the monument's riddle; the road east.
+**Story — the owner's rule, drawn this way.** Ratchet answers the battery HZD-99
+gave him with the power system she needs. It is a permanent gift, not a surprise
+purchase or a reason to backtrack. One handoff teaches two verbs; the Burst later
+extracts the raw marble.
+**Panels.** Ratchet hands over the pack; its ring and two controls; the spare cell;
+the Cradle confirmation; the winch yielding to the Burst; the monument; the road east.
 
 ### 2.6 The meadow — A1 (Old Servo, the first fight)
 
@@ -374,14 +355,15 @@ her chassis; the shard falling; her aura coming on in the dark.
 > *When the blade is done I'm taking my tools to the camp by the lion's enclosure. That is where this ends. Find me there.*
 
 The forging film plays (*The Forging*). The card:
-> **THE PURIFIER** — *Ratchet forged this glowing white sword from the cave marble. It neutralizes the virus and frees infected robots. Its handle can later connect to another weapon.*
+> **THE PURIFIER** — *Ratchet forged this glowing white sword from the cave marble. It neutralizes the virus and purifies infected robots. Its handle can later connect to another weapon.*
 
 From now on he stands at the camp (A3), not in the den — the same machine,
 awake on the same battery. He sends her to CHIME first; its last note names
 TALLYMAN below the quarry. The optional Alpha errand is offered only after
 NULLFANG has been purified (§2.14).
 **Story.** The first sword is shaped, not found. The blade is now the only thing that
-can free anything: sages, the Alpha and every guardian refuse claws (§2.16).
+can purify infected machines: Agents and Sages refuse claws (§2.16). The optional
+Alpha is defeated and tamed through its own covenant rather than a Sage ritual.
 
 ### 2.11 The wings of the meadow — A6, A13, A7 (optional)
 

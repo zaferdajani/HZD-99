@@ -154,11 +154,14 @@ wall, and p26 gains the revelation the game actually fires when the sage stands 
 The pages are not deleted and not refired here: refiring is the STORY session's, with
 the owner reviewing each page, per `docs/MANHUA_SESSION.md`.
 
-**The reward set is already right.** `assets/manhua/revised-2026-09/` (the 32 pages the
-reader and `assets/manhua/chapters.json` ship) draws the Sage at p23–p26 *before* CHIME
-at p30–p32, and `chapter-one-guardian` unlocks only on `first-sage` + `chime-silenced` +
-`nullfang-freed`. Nothing in the shipped reward contradicts the route; it was the script
-and the ch1 redraw that were out of step.
+**The draft reward set is not route-certified.** `assets/manhua/revised-2026-09/`
+and `assets/manhua/chapters.json` still place the legacy “Sage” episode at
+p23–p26 before CHIME at p30–p32. The manifest also retains obsolete purchase-era
+pages p12–p13, including the claim that a Sage is under the lion's enclosure.
+Every affected episode remains `draft`, so the runtime library does not unlock it;
+do not publish those chapters until CHIME precedes TALLYMAN, the Agent/Sage identity
+is corrected, and the Volt Pack gift is redrawn. Keep the existing images as source
+evidence rather than relabeling contradictory actions as approved.
 
 **Keyed 2026-09-19 (second edition).** The first edition was keyed the same morning when the owner found the live reader empty; he refused it on the live page and the second edition replaced every page that afternoon. Review still happens on the live page: a page he refuses goes back to FIRED here and is refired; nothing else changes.
 

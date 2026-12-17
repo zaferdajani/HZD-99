@@ -7,9 +7,9 @@
 //   wake → move/jump → city gate → Ratchet's booth → letter → drawer battery →
 //   repair board → explanation → pod → Volt Pack → heal/strike/burst → monument
 //   → meadow & Old Servo → A2 landmark → quarry A5 → CV1 → CV1B → CV2 → CV3 →
-//   raw marble → Ratchet forges the Purifier → maintenance passage → GA1T →
-//   the first Sage cleansed (GA1D) → CHIME (A8 → A9) → NULLFANG (A3 → A4)
-//   cleansed → the climb above the camp → the chapter-two teaser.
+//   GRAVEHORN → raw marble → Ratchet forges the Purifier → CHIME (A8 → A9) →
+//   maintenance passage → GA1T → TALLYMAN, the Agent, purified (GA1D) →
+//   NULLFANG (A3 → A4) purified → the chapter-two teaser.
 //
 // THE EVIDENCE RULES, and why they are the whole point of this file. Every
 // other chapter-one harness STAGES its beat: it writes the save to the moment
@@ -1079,7 +1079,7 @@ mission('forge', s => s.flags.includes('crystal'), async s => {
   if (s.room !== 'A0B') { await travel(s, 'A0B'); return; }
   await talkTo(s, 'ratchet', 'hand over the raw marble');
 });
-// 5. THE FIRST SAGE — the maintenance passage beside the quarry, GA1T, GA1D
+// 5. CHIME — the bell on the climb above the meadow (A8 -> A9)
 // before a fight, a player low on cores tops up at the last pod on the way
 // (the game says it: "This pod saves your progress and recharges you")
 async function readyFor(s, pod, bossRoom) {
@@ -1093,7 +1093,6 @@ async function readyFor(s, pod, bossRoom) {
   await restAt(s);
   return false;
 }
-// 6. CHIME — the bell on the climb above the meadow (A8 -> A9)
 mission('chime', s => s.flags.includes('bossChime'), async s => {
   // (NULLFANG's break has no pages in the game since 2026-11-20 — the owner
   // chose the key moments — so there is nothing to wait for on the road)
@@ -1101,7 +1100,8 @@ mission('chime', s => s.flags.includes('bossChime'), async s => {
   if (s.room !== 'A9') { await travel(s, 'A9'); return; }
   await bossFight(s);
 });
-// THE AGENT, right before NULLFANG (owner, 2026-11-25): its ring wakes when the bell is silent
+// 6. TALLYMAN, THE AGENT — right before NULLFANG (owner, 2026-11-25):
+// the maintenance ring wakes only after the bell is silent
 mission('sage', s => s.flags.includes('sageTame_GA1D'), async s => {
   if (!(await readyFor(s, 'CV2', 'GA1D'))) return;
   if (s.room !== 'GA1D') { await travel(s, 'GA1D'); return; }

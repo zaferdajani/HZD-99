@@ -1,0 +1,50 @@
+
+── archive-clean  — only the art he agreed on and the game uses is kept: nothing refused, superseded, trial, draft, before or review under assets/, and no comic page the game never shows
+node:fs:1634
+  const result = binding.readdir(
+                         ^
+
+Error: ENOENT: no such file or directory, scandir '/workspace/scratch/b4e9aa23d77e/hzd17/manhua'
+    at Object.readdirSync (node:fs:1634:26)
+    at Object.<anonymous> (/workspace/scratch/b4e9aa23d77e/hzd17/tests/archive-clean.cjs:21:66)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'scandir',
+  path: '/workspace/scratch/b4e9aa23d77e/hzd17/manhua'
+}
+
+Node.js v24.24.0
+FAILED: ── archive-clean — only the art he agreed on and the game uses is kept
+ok   A  nothing kept that was refused, superseded, a trial, a draft, a "before" or a review  []
+node:fs:1634
+  const result = binding.readdir(
+                         ^
+
+Error: ENOENT: no such file or directory, scandir '/workspace/scratch/b4e9aa23d77e/hzd17/manhua'
+    at Object.readdirSync (node:fs:1634:26)
+    at Object.<anonymous> (/workspace/scratch/b4e9aa23d77e/hzd17/tests/archive-clean.cjs:21:66)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'scandir',
+  path: '/workspace/scratch/b4e9aa23d77e/hzd17/manhua'
+}
+
+Node.js v24.24.0
+
+   (archive-clean: 0.2 s)
+
+1 harness(es) failed
