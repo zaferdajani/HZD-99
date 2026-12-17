@@ -26,6 +26,11 @@ be truncated. This review descends from the verified December 16 branch.
 | Continuous ordinary-input campaign | **not run**: Chromium payload is absent, so no page was created |
 | Integrated / deployed | **no / no** |
 
+Remote content commit `a65d0ba7b68c2c08de27948c21e1d8ce92c6fb36`
+was fetched back and matched local content tree
+`1af5a6cdb5888743937a0ffaf9c19c3b43943e9e` exactly. The parent-to-content
+ledger covers 440 paths / 5,094,995 bytes with zero prefix truncation markers.
+
 The 15 responsibilities were instantiated in six read-only groups:
 story/cinema (1/6/9), player/UI (2/15), quest/NPC (3/13/14), combat/boss
 (4/5/12), art/VFX (8/10), and world/producer (7/11). Each role retains an
