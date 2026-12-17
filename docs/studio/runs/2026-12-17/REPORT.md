@@ -26,10 +26,10 @@ be truncated. This review descends from the verified December 16 branch.
 | Continuous ordinary-input campaign | **not run**: Chromium payload is absent, so no page was created |
 | Integrated / deployed | **no / no** |
 
-Remote content commit `a65d0ba7b68c2c08de27948c21e1d8ce92c6fb36`
+Remote content commit `bf74c929066c147426feeda63e9723ef17854f77`
 was fetched back and matched local content tree
-`1af5a6cdb5888743937a0ffaf9c19c3b43943e9e` exactly. The parent-to-content
-ledger covers 440 paths / 5,094,995 bytes with zero prefix truncation markers.
+`58117cee507f72ec126c6c44fb4be0eb28daf2a0` exactly. The parent-to-content
+ledger covers 442 paths / 5,177,004 bytes with zero prefix truncation markers.
 
 The 15 responsibilities were instantiated in six read-only groups:
 story/cinema (1/6/9), player/UI (2/15), quest/NPC (3/13/14), combat/boss

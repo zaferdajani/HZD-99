@@ -9,10 +9,10 @@ through `origin` and its tree equals the locally committed content tree exactly.
 |---|---|
 | Production `main` | `65d38310d53dab0c387f5a7648b7454fd722008e` |
 | Parent review | `650f6950bc422f09311b4b1289bae61c5694da54` |
-| Remote content commit | `a65d0ba7b68c2c08de27948c21e1d8ce92c6fb36` |
-| Remote/local content tree | `1af5a6cdb5888743937a0ffaf9c19c3b43943e9e` |
-| Parent→content paths | 440 |
-| Bytes read back | 5,094,995 |
+| Remote content commit | `bf74c929066c147426feeda63e9723ef17854f77` |
+| Remote/local content tree | `58117cee507f72ec126c6c44fb4be0eb28daf2a0` |
+| Parent→content paths | 442 |
+| Bytes read back | 5,177,004 |
 | Prefix truncation markers | 0 |
 | Tree comparison | exact |
 
@@ -34,13 +34,16 @@ the authority. Its parent must be the content commit above.
 
 1. Created `codex/studio-review-2026-12-17` from the exact verified December 16
    head.
-2. Uploaded all 440 changed report, authority, contract, and evidence files
+2. Uploaded all 442 changed report, authority, contract, readback, and evidence
+   files
    while preserving the parent tree.
 3. Created remote content commit
-   `a65d0ba7b68c2c08de27948c21e1d8ce92c6fb36` and fetched it through `origin`.
+   `bf74c929066c147426feeda63e9723ef17854f77` and fetched it through `origin`.
 4. Compared the fetched tree with the local content tree; both are
-   `1af5a6cdb5888743937a0ffaf9c19c3b43943e9e`.
-5. Recorded status, mode, Git blob OID, bytes, SHA-256, and prefix marker result
+   `58117cee507f72ec126c6c44fb4be0eb28daf2a0`.
+5. Normalized two trailing spaces in generated `platform.log`, republished,
+   fetched, and rechecked before closing the ledger.
+6. Recorded status, mode, Git blob OID, bytes, SHA-256, and prefix marker result
    for every parent-to-content changed path in `remote-readback.tsv`.
 
 This certifies transfer integrity only. It does not convert browser-blocked,
