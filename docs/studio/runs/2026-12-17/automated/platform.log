@@ -39,9 +39,9 @@ Call log:
   ]
 }
 FAILED: ── platform — one build, four platforms, no divergence
-  ok   index.html: the packaged page is the web page  
+  ok   index.html: the packaged page is the web page
   ok   index.html: and the app does not register a worker
-  ok   odyssey.html: the packaged page is the web page  
+  ok   odyssey.html: the packaged page is the web page
   ok   odyssey.html: and the app does not register a worker
 browserType.launch: Target page, context or browser has been closed
 Browser logs:
