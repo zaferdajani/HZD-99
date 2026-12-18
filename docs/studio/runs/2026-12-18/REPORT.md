@@ -30,6 +30,11 @@ The 15 responsibilities were instantiated in six independent read-only groups:
 story/cinema (1/6/9), player/UI (2/15), quest/NPC (3/13/14), combat/boss
 (4/5/12), art/VFX (8/10), and world/producer (7/11).
 
+Remote content commit `0d37a76821a7e2ae61df111c09757b6f70c12b93`
+was fetched back and matched the local content tree
+`cfcfdd776833a9090133421e01061c6b4aed40df` exactly. The parent-to-content
+ledger covers 441 paths / 4,981,668 bytes with zero prefix-truncation markers.
+
 ## What changed in this review
 
 1. Swept remaining active authority files so Ratchet **gives** HZD-99 the
@@ -185,6 +190,7 @@ manifest integrity. It does not certify narrative parity or publication quality.
 | final explicit browser-free subset | 50 unique checks pass |
 | `tests/aerie.cjs` | not runnable here; browser missing; strengthened test is expected to expose the current two-perch runtime |
 | `git diff --check` | rerun at publication |
+| fetched remote tree/readback ledger | pass: exact tree match, 441 paths, 4,981,668 bytes, zero warning-prefix markers |
 
 ## Implemented / tested / inspected / integrated / deployed
 
