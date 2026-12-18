@@ -8699,6 +8699,11 @@ class Enemy {
       return;
     }
     this.anim += dt; this.hurtT -= dt;
+    // the hide's own window (js/types.js dealDmg sets turnedT=0.25 on a turned
+    // blow, read by Player's volt gate): ungated here exactly as Boss decays
+    // its own copy, or the sage/smoker's first turned hit latches true for
+    // the rest of the fight and nothing it takes afterward buys a heal.
+    if (this.turnedT > 0) this.turnedT -= dt;
     if(typeof sageDuelTick==='function')sageDuelTick(this,dt);
     // a pack wolf's own clocks, and the blow that rolls it (js/wolfhunt.js)
     if (typeof wolfFrame === 'function') wolfFrame(this, dt);
@@ -13611,6 +13616,16 @@ class Boss {
         padRumble(0.4, 0.55, 200);
     }
     if (this.shieldT > 0) this.shieldT -= dt;          // shorted plating recovers
+    // THE HIDE'S OWN WINDOW NEVER CLOSED (owner, 2026-12-18: "hitting the
+    // bosses isn't giving me any... power to energy to heal"). turnedT is
+    // set to 0.25 the instant a blow is turned (types.js dealDmg) so that
+    // ONE blow doesn't buy a heal — but nothing anywhere ever counted it
+    // back down, so the first turned hit of a fight latched true forever,
+    // and every hit after it, turned or clean, paid zero volts for the
+    // rest of the fight (js/entities.js Player's swing/swirl volt gate
+    // reads turnedT > 0.2). A real opening a few seconds later could never
+    // buy a heal either. Decremented here like every other boss timer.
+    if (this.turnedT > 0) this.turnedT -= dt;
     if (this.deathAnimT > 0) this.deathAnimT -= dt;   // the collapse plays out
     if (this.dead) {
       // THE DEATH SCENE: the wreck does not go quietly — secondary
