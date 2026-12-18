@@ -114,13 +114,18 @@ session whose script it is.
 | p07 (§2.4, the note) | the two-page tag | **one page**: *"Mother's song is infected. I pulled my own battery before it could take me. It is in the toolbox beside this chair — wire it back in, and there may still be hope. — R."* — and the cell is HIS battery, from the red toolbox on the den floor at his left (owner, 2026-11-15: a toolbox on the floor, never a drawer and never the work table), not one she carried |
 | p08 (§2.4, the kit, the cradle, the pack) | Ratchet explains the cradle and pitches the volt pack on waking | he wakes with **two lines** and hands her the spare cell for Old Servo. No cradle speech. **No pack pitch here** — she has not yet met the thing the pack answers |
 | p09 (§2.4, the errand) | five balloons of history and instructions | the errand is one line inside the two above. The history (the necklace stone, her sleeping through the broadcast) is **two lines for whoever comes back and asks** |
-| p10 (§2.5, the volt pack) | the shop, then the two verbs | **need before teach**: she strikes the jammed winch, on the third blow **it bites back** and takes a core, and only then does Ratchet sell the pack — *"It bit you? Claws only scratch that winch."* She mends the core the winch cost her, then bursts the winch still |
+| p10 (§2.5, the volt pack) | the shop, then the two verbs | **superseded by the November 20 gift**: redraw this as Ratchet handing over the permanent pack immediately after restoration. His two short lines teach that hits fill its ring and the charge can mend a core or power a Volt Burst. No price, counter, winch backtrack or purchase. |
 | p12 (§2.6, Old Servo) | captioned "the first fight" | it is no longer her first; the caption is the only thing wrong |
 
 p11 and p13 onward are untouched by this ruling (p20–p24 remain stale under THE ROUTE
 RULING below).
 
-### THE ROUTE RULING (2026-09-30) — the sage comes before the bell
+### HISTORICAL ROUTE RULING (2026-09-30) — superseded November 25
+
+This block records why the older pages were staged as they were. It is not the
+current route authority. The current order is **GRAVEHORN → raw marble → forge
+→ CHIME → TALLYMAN → NULLFANG → optional Alpha**, as stated in the draft warning
+below and enforced by `tests/story-authority-contract.cjs`.
 
 `docs/STORY_SCRIPT.md` §2.12–§2.16 were rewritten this day because they did not
 describe the game. The script ran *CHIME → Alpha → camp → NULLFANG → the sage behind
@@ -138,11 +143,11 @@ openingGateHint('A4'):
   + chime  → ""   (the lair opens)
 ```
 
-So the canonical order, in the script and in every page drawn from it, is
+At that time, the order used for the script and pages was
 
-> **blade → the Sage (through the quarry's maintenance door) → CHIME → NULLFANG**
+> **historical, superseded: blade → the Sage → CHIME → NULLFANG**
 
-and the reasons are the story's, not the level graph's: the sage is the informant who
+The historical reasons were story-facing, not only level-graph-facing: the Sage was the informant who
 explains why NULLFANG cannot stay free (*CHIME writes the command back whenever he
 breaks it*), so silencing the bell is an errand she is *sent* on rather than the next
 room along. The guardian's fall then opens the grotto (GA1) at the **far end of the

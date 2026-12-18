@@ -47,8 +47,10 @@ storage; sleep, not innate immunity, explains her survival. Ratchet's inherited
 marble was an ancient gift to his ancestor and protected his sanity. Find his own
 hidden battery and restore it. Retrieve raw rounded marble, never a found blade;
 Ratchet shapes that material into the first cleansing sword. Each survivor has a
-distinct credible escape. Preserve purchase-before-heal/Burst, two separate
-swords and a separately acquired connector. The sword can cure any infected
+distinct credible escape. The September draft originally placed a purchase
+before heal/Burst; the owner's November 20 Volt Pack gift ruling below
+supersedes that purchase loop. Preserve two separate swords and a separately
+acquired connector. The sword can cure any infected
 robot; reaching bindings and interrupting relays supply encounter difficulty.
 
 The accepted draft supplies the Eye's motive, survivor histories, pre-guardian

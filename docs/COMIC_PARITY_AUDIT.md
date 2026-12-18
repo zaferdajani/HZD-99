@@ -9,7 +9,8 @@ automatically awarded as finished content.
 ## Fixed gameplay and verified behavior
 
 The workshop battery must be found and cannot be spent on Servo. Ratchet grants
-a separate spare exactly once. The repair/Burst pack must be bought. The quarry
+a separate spare exactly once and gives HZD-99 the permanent repair/Burst pack
+as thanks on waking; the old purchase/backtrack is superseded. The quarry
 contains raw rounded marble; Ratchet forges the blade. Ordinary machines can be
 disabled and later cleansed without repeated payouts. The modular yard winch
 has a telegraphed attack and persistent disabled/cleansed states. The first
@@ -36,7 +37,7 @@ drawings alone do not.
 | 9 | Find Ratchet's own cell | Cell rules pass; drawer/pulley geometry and installation staging need matching. |
 | 10 | Ratchet wakes | Match shutter, spanner, wrist release and spoken timing. |
 | 11 | Pendant and receiver isolation | Pendant protection is canon; implement or redraw physical receiver disconnection. |
-| 12 | Buy the pack and learn its cost | Purchase and abilities pass; match wrist repair and pack appearance panel by panel. |
+| 12 | Receive the Volt Pack gift | Redraw the obsolete purchase as Ratchet's one-way gift; match wrist handoff, repair/Burst explanation and pack appearance panel by panel. |
 | 13 | Inherited marble and cave directions | Canon preserved; verify prop scale, map geography and current route. |
 | 14 | Restore Servo | Spare-cell restoration passes; rigging/pulley assistance is not staged. |
 | 15 | Guardian warning | Playable dodgeable encounter exists; align movement, damage and shelter geometry. |

@@ -171,18 +171,17 @@
     "on_A0B|ratchet"
    ],
    "sets": [
-    "heal"
+    "heal",
+    "pack",
+    "tutBuy"
    ],
    "when": "ratchetAwake",
    "speaker": "Ratchet",
-   "knows": "The ring of charge cannot be spent yet; the Volt Pack wires healing and the Volt Burst, permanently; the burst is what cracks raw marble; it costs 12 scrap, which he pays her for the repair; scrap is what broken machines leave behind.",
-   "pointer": "After the pod: tutorial chip The Volt Pack — press E at Ratchet (op_pack); the counter opens on 'Volt Pack · permanent', marked BUY THIS FIRST",
+   "knows": "Ratchet gives HZD-99 the permanent Volt Pack as thanks immediately after she restores him. Hits fill its ring; she spends that charge to mend a core or release a Volt Burst, which later cracks raw marble. No scrap or purchase gates this gift.",
+   "pointer": "The same forward-moving restoration exchange; no shop, counter, winch backtrack or second visit",
    "lines": [
-    "op_p1",
-    "op_p2",
-    "op_p3",
-    "op_p4",
-    "op_scrapd",
+    "op_gift1",
+    "op_gift2",
     "i_packd"
    ]
   },

@@ -2,7 +2,7 @@
 // needs a wider screen, needs so much interaction"). B4 is built on the owner's painting (js/aerie.js).
 //   A  the room is wider (46 tiles, it was 32) and drawn from the painting, backdrop and ground both
 //   B  the ground she walks is the painted deck: the surface within 8 px of the painted line across the room
-//   C  both dishes are perches: she lands in each and her feet are on its painted rim (within 8 px)
+//   C  all three painted perches are solid: low-left dish, high centre girder, middle far-right dish
 //   D  from B3 and from B5 she arrives standing, never inside the deck (the raised deck at the wall to B5)
 //   E  the wall to B5 is there to break, and nothing of the tile layer's ground shows over the painting
 //   node tests/aerie.cjs      (needs the repo served on TEST_PORT, default 8220)
@@ -37,7 +37,7 @@ const check = (n, ok, d) => { console.log('  ' + (ok ? 'ok  ' : 'FAIL') + ' ' + 
       const d = Math.abs(cur.y[i] - aerieDeckY(x)); if (d > worst) { worst = d; at = x; }
     }
     out.B = { worst: Math.round(worst), at };
-    // C — each dish: drop her onto its middle from above, step, read her feet
+    // C — each commissioned perch: drop her onto its middle from above, step, read her feet
     out.C = aerieDishes().map(([x0, x1, y]) => {
       player.x = (x0 + x1) / 2 - player.w / 2; player.y = y - 140; player.vx = 0; player.vy = 0;
       step(120);
@@ -64,7 +64,8 @@ const check = (n, ok, d) => { console.log('  ' + (ok ? 'ok  ' : 'FAIL') + ' ' + 
   });
   check('A  B4 is 46 tiles wide (it was 32) and drawn on the painting (backdrop and ground)', r.A.w === 46 && r.A.on && r.A.plateDraws >= 2, r.A);
   check('B  the ground she walks is the painted deck (within 8 px across the room)', r.B.worst <= 8, r.B);
-  for (const [i, d] of r.C.entries()) check('C  dish ' + (i + 1) + ' is a perch: she stands on its painted rim (within 8 px)', d.on && Math.abs(d.feet - d.rim) <= 8, d);
+  check('C  the commissioned arena exposes all three painted perches', r.C.length === 3, { perches: r.C.length });
+  for (const [i, d] of r.C.entries()) check('C  perch ' + (i + 1) + ' is solid: she stands on its painted rim (within 8 px)', d.on && Math.abs(d.feet - d.rim) <= 8, d);
   for (const k in r.D) check('D  from ' + k + ' she arrives standing, never inside the deck', r.D[k].room === 'B4' && !r.D[k].inRock && !r.D[k].after.inRock, r.D[k]);
   check('E  the wall to B5 is there to break', r.E.walls >= 4, r.E);
   check('E  no page errors', errs.length === 0 && !r.drawErr, errs.slice(0, 3).concat(r.drawErr ? [r.drawErr] : []));

@@ -1,0 +1,3416 @@
+{
+  "started_utc": "2026-12-18T08:59:54.165383+00:00",
+  "base_commit": "0b175aa645c26a3b6100fc6fb03874869f51cc59",
+  "dirty_at_start": "",
+  "profile": "full",
+  "results": [
+    {
+      "name": "build",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.176788,
+      "timeout_seconds": 180,
+      "log": "build.log",
+      "sha256": "9d574962604e34cb6cf639738381abf3ca71f4aee877123c89759825238d272d"
+    },
+    {
+      "name": "pack",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.676892,
+      "timeout_seconds": 180,
+      "log": "pack.log",
+      "sha256": "1bf63e4d98dfa3362e7be48690ce9ea7e0df099c54a57d06daaf1e6ddf0a59c3"
+    },
+    {
+      "name": "server-identity",
+      "when": "start",
+      "status": "pass",
+      "files": {
+        "index.html": "32a458bfa598cd0a723c122871e54f0d2f78fd4e0c9a080c1a89b238c6435daa",
+        "odyssey.html": "85098a9c20a903fbd95ad6fe663228165765b2c48820d45e307672ccac74350b",
+        "sw.js": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+        "assets/eyes.json": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+        "assets/lowres/alBite.webp": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67"
+      }
+    },
+    {
+      "name": "review-artifact-integrity-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.165207,
+      "timeout_seconds": 480,
+      "log": "review-artifact-integrity-contract.log",
+      "sha256": "033291a541358924654d16a3d22d11e08a6589508a3b19349997f3a3392ab3f9"
+    },
+    {
+      "name": "studio-authority-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164763,
+      "timeout_seconds": 480,
+      "log": "studio-authority-contract.log",
+      "sha256": "d5bfbd3fe9b328ed6b525b0a060556a88a308100e9a27fd6d7df600f07056385"
+    },
+    {
+      "name": "story-authority-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164934,
+      "timeout_seconds": 480,
+      "log": "story-authority-contract.log",
+      "sha256": "4363b2d4f091cfc37cb5577eae029d2d02a8349d7450457cce4c1514e6f0f51b"
+    },
+    {
+      "name": "quest-payment-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.1645,
+      "timeout_seconds": 480,
+      "log": "quest-payment-contract.log",
+      "sha256": "0f0950cdf15f88e78f7ee46e343fd6f778a7fee278e4e22b8e374b91d8807db6"
+    },
+    {
+      "name": "alpha-bow-persist-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164539,
+      "timeout_seconds": 480,
+      "log": "alpha-bow-persist-contract.log",
+      "sha256": "58214fe331eeae95e2e6e41d99c580317b5591210acdf692ead755a9b3016e5d"
+    },
+    {
+      "name": "talon-eye-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.125463,
+      "timeout_seconds": 480,
+      "log": "talon-eye-contract.log",
+      "sha256": "66f731a86019650686db3828eb6f49725604a3d370d5c4a40aabcfef399e0228"
+    },
+    {
+      "name": "talon-reader-latency-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.216585,
+      "timeout_seconds": 480,
+      "log": "talon-reader-latency-contract.log",
+      "sha256": "caf8d43f78e3c887c27790d07c62dc437f9d3552d5a41e921d8f2880fdc9be61"
+    },
+    {
+      "name": "alpha-order-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164976,
+      "timeout_seconds": 480,
+      "log": "alpha-order-contract.log",
+      "sha256": "97f2bd1abc5d460e658ca99b3b46d20c5de352d37cdc1b2d3d530e0cd672fb05"
+    },
+    {
+      "name": "landing-release-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164962,
+      "timeout_seconds": 480,
+      "log": "landing-release-contract.log",
+      "sha256": "ce67a97309161c171ba6117e572e7f6943031f06061e8c2afac30ef1ac138db9"
+    },
+    {
+      "name": "landing-story-order-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.114476,
+      "timeout_seconds": 480,
+      "log": "landing-story-order-contract.log",
+      "sha256": "27ec435e1728f832a01a003b9d93999b02b35bf135725b16724acb9f46d6e523"
+    },
+    {
+      "name": "combat-impact-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164455,
+      "timeout_seconds": 480,
+      "log": "combat-impact-contract.log",
+      "sha256": "05aba05fc6f6147fa8fc44184910cd7f9f81afae80aa5a17856cdd7693d8a50a"
+    },
+    {
+      "name": "combat-impact-browser",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.766153,
+      "timeout_seconds": 480,
+      "log": "combat-impact-browser.log",
+      "sha256": "6ce4294b8e3a86b6c6243e1162d09f127f0ff8b38a545cf32eeab627dca68706"
+    },
+    {
+      "name": "purification-controls",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.766639,
+      "timeout_seconds": 480,
+      "log": "purification-controls.log",
+      "sha256": "43ca85f441b4442b5d1cd73546a31d43232d06d01f415e0b95bf1412768461ed"
+    },
+    {
+      "name": "purification",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667315,
+      "timeout_seconds": 480,
+      "log": "purification.log",
+      "sha256": "f544d3b6d9086d2ce76e72c7ae7555307822f0b763ba3af59eb936227dfb8202"
+    },
+    {
+      "name": "combat-impact-input",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.767887,
+      "timeout_seconds": 480,
+      "log": "combat-impact-input.log",
+      "sha256": "170fb8a4526c1363b32e9690c4a3184e134cdb63ed4157e39b3dafffb9b7c19c"
+    },
+    {
+      "name": "wrist-release",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.817125,
+      "timeout_seconds": 480,
+      "log": "wrist-release.log",
+      "sha256": "17f883886e9d1c082c89b5242d6838e4d5d57f2f0a228ff0cc8b37782ce81e2c"
+    },
+    {
+      "name": "repair-browser",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718733,
+      "timeout_seconds": 480,
+      "log": "repair-browser.log",
+      "sha256": "20602b194e4cd24502acf68dc248d52446d9d19b6bfd911235b36fbc13ef52ab"
+    },
+    {
+      "name": "repair-lifecycle",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164713,
+      "timeout_seconds": 480,
+      "log": "repair-lifecycle.log",
+      "sha256": "0e15e559d14bbaec11d9f9e5d10a1841677ab33250332688551a7c3c9de2b5fe"
+    },
+    {
+      "name": "lion-studio",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.617032,
+      "timeout_seconds": 480,
+      "log": "lion-studio.log",
+      "sha256": "3f00d52eabc5e8fea92f5b6d905e2fc530044664d120e0aa588911440623af6b"
+    },
+    {
+      "name": "lion-motion",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.767558,
+      "timeout_seconds": 480,
+      "log": "lion-motion.log",
+      "sha256": "ceb7af6761f648ac5d1d77b06d7e2ad1f0346c2ab3c2fae25b124b2bbf0b5e26"
+    },
+    {
+      "name": "boss-hitfeel",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667647,
+      "timeout_seconds": 1080,
+      "log": "boss-hitfeel.log",
+      "sha256": "42705213fbd30f26617f774c4e1d57ceba68123e4085690cdc8ee992ec935e1d"
+    },
+    {
+      "name": "first-foe",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.727511,
+      "timeout_seconds": 480,
+      "log": "first-foe.log",
+      "sha256": "df8c32455aa1703a4fe49be74092b235c816ce4b0d95a23ae97d086ca6959303"
+    },
+    {
+      "name": "gear-how",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.881673,
+      "timeout_seconds": 480,
+      "log": "gear-how.log",
+      "sha256": "f5c75e980359abf6b60267c9cd23426c27780430c3ecc69276533882be2124cd"
+    },
+    {
+      "name": "alpha-run",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.920167,
+      "timeout_seconds": 480,
+      "log": "alpha-run.log",
+      "sha256": "2e98407f961f38ad5e5dd880715d29bccfc40ae141c3b69f10ee745002b7170b"
+    },
+    {
+      "name": "pure-gift",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.868343,
+      "timeout_seconds": 480,
+      "log": "pure-gift.log",
+      "sha256": "6d06a7d88cbe3b58e0a52a14a191f30b7b84728f3699fbc035583a09a8d2379f"
+    },
+    {
+      "name": "ring-pads",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666116,
+      "timeout_seconds": 480,
+      "log": "ring-pads.log",
+      "sha256": "a0dabc767ddd3a22eb51e321239b6b81e0486006dee7106ded20c2fc7e6809b9"
+    },
+    {
+      "name": "ring-wake",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667443,
+      "timeout_seconds": 480,
+      "log": "ring-wake.log",
+      "sha256": "5ed74d245f41379c9e9f265576acc886745b1864ba65e335626ab8845c46b3b0"
+    },
+    {
+      "name": "shop-ask",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.821368,
+      "timeout_seconds": 480,
+      "log": "shop-ask.log",
+      "sha256": "4428ff2492d7f4d324e223b75e8dd5a66a49baa36e82ae5cd3efe248961c7882"
+    },
+    {
+      "name": "turn-roar",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.617211,
+      "timeout_seconds": 480,
+      "log": "turn-roar.log",
+      "sha256": "f3ff369f160ad2c21daece9659f48e46945fce524d2f7bdde1f7919bdb108f80"
+    },
+    {
+      "name": "map-read",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.669062,
+      "timeout_seconds": 480,
+      "log": "map-read.log",
+      "sha256": "b4d6c72dd1ac5bd9620f580b0ba55995fef3d13ea652814735e7e72695583697"
+    },
+    {
+      "name": "fired-art",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.67059,
+      "timeout_seconds": 480,
+      "log": "fired-art.log",
+      "sha256": "262937b0de25a55b91f464c5daa8acfc8a5fd49bbef5052fe02bba898c0fe49a"
+    },
+    {
+      "name": "agent-rig",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.769814,
+      "timeout_seconds": 480,
+      "log": "agent-rig.log",
+      "sha256": "ab4706ee3f0584b88b06f43156a25b19555ee82d2ecd4dd56799ee3ccdb4ba5f"
+    },
+    {
+      "name": "pod-door",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.76717,
+      "timeout_seconds": 480,
+      "log": "pod-door.log",
+      "sha256": "327a005bccf20002be2c2c19280c3178cee2596dd806de6a5268ab8048a650d0"
+    },
+    {
+      "name": "voice-heard",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.874301,
+      "timeout_seconds": 480,
+      "log": "voice-heard.log",
+      "sha256": "3226b7c64250c7321d0d5880ec6d2697d4a4b0c878baad4c3de80a8fd8d59f56"
+    },
+    {
+      "name": "panel-continuity",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.521296,
+      "timeout_seconds": 480,
+      "log": "panel-continuity.log",
+      "sha256": "c73c0793b8c004745f575bcd1fb0c185dd8983d3b04232c113018df26a32bd09"
+    },
+    {
+      "name": "media-container",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.517804,
+      "timeout_seconds": 480,
+      "log": "media-container.log",
+      "sha256": "807282a8e9f5ff441f8f7bbb44e22022bb3fee5258468c19d6cd62c3ed195df0"
+    },
+    {
+      "name": "sharp",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.029398,
+      "timeout_seconds": 480,
+      "log": "sharp.log",
+      "sha256": "874076f0e277cc49615de9fdf83083fd622f70944ad0e9611cfd434b031201d0"
+    },
+    {
+      "name": "no-rim-baked",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.769161,
+      "timeout_seconds": 480,
+      "log": "no-rim-baked.log",
+      "sha256": "625272efcd13f24c0074884a90e37fa13e454af508c10fa9a0a7f4d2a9ea7f2c"
+    },
+    {
+      "name": "no-body-light",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.866768,
+      "timeout_seconds": 480,
+      "log": "no-body-light.log",
+      "sha256": "8da05bbe2d8c566d6f3446de4779486b7c1bed81adb02acb8ccdd2c621282b5b"
+    },
+    {
+      "name": "boss-handoff",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.869659,
+      "timeout_seconds": 780,
+      "log": "boss-handoff.log",
+      "sha256": "9aed80cac80b1903d069c5ae9bfd0bfe9952bf7b4acdb9669644d9a98967cdec"
+    },
+    {
+      "name": "gh-read",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.767651,
+      "timeout_seconds": 1080,
+      "log": "gh-read.log",
+      "sha256": "851e48824e3329861fb6908def8a2f93dd4e2eabfc08f4929e1dd20502cacfbb"
+    },
+    {
+      "name": "no-comic-fx",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.977408,
+      "timeout_seconds": 480,
+      "log": "no-comic-fx.log",
+      "sha256": "d11f91e02375706b1ac5865f8309604dd63e4e74a8c172fc1a9d48f3da3df4a4"
+    },
+    {
+      "name": "palm-ledges",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718662,
+      "timeout_seconds": 480,
+      "log": "palm-ledges.log",
+      "sha256": "742004caa208c38bf0692a3b26e31539a7a54170928bcda654cfc19bc06722c0"
+    },
+    {
+      "name": "insects",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.770139,
+      "timeout_seconds": 480,
+      "log": "insects.log",
+      "sha256": "e432189e0b110df2cb059e672202b18acc2397bde2aba530a0bf65c9bc7186d9"
+    },
+    {
+      "name": "grass",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.61591,
+      "timeout_seconds": 480,
+      "log": "grass.log",
+      "sha256": "fe1196e5b5cda5e2acd5b22ba346173ffae0f1622d1a46e65e2bed3edff38a12"
+    },
+    {
+      "name": "ground-seamless",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.671818,
+      "timeout_seconds": 480,
+      "log": "ground-seamless.log",
+      "sha256": "ec3b52228f71a3f5d857d83d7b5c310b3b48c7430a2a878bd36e75ea5c217dda"
+    },
+    {
+      "name": "kingdom-ground",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.774379,
+      "timeout_seconds": 600,
+      "log": "kingdom-ground.log",
+      "sha256": "1664e538848883118b3d3c78a1043c6615262aa57cd2d43313f3ca6c0250af69"
+    },
+    {
+      "name": "palm-trunk",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.818341,
+      "timeout_seconds": 480,
+      "log": "palm-trunk.log",
+      "sha256": "2d87e9d6a8c935c834554ec4ab18c8e26d5a4720863d3a35190a3f9a10a88e15"
+    },
+    {
+      "name": "marble-glint",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.670941,
+      "timeout_seconds": 480,
+      "log": "marble-glint.log",
+      "sha256": "6f1ed16f74cdbcd3bd49610aeab44eefa7e5f740065486c9e84ccd0990728f9d"
+    },
+    {
+      "name": "pod-strike",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.823963,
+      "timeout_seconds": 480,
+      "log": "pod-strike.log",
+      "sha256": "d00133deb77d5f83930ff7018f0338652a197970f1a062b87aa901e951ff0756"
+    },
+    {
+      "name": "qual-default",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.66622,
+      "timeout_seconds": 480,
+      "log": "qual-default.log",
+      "sha256": "ef39accbd9b1641fa6cbeae8974d30c444bf838c9ad2d6fcc8595a177e244a18"
+    },
+    {
+      "name": "glaciere-perch",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.619421,
+      "timeout_seconds": 480,
+      "log": "glaciere-perch.log",
+      "sha256": "bec504bc49a081148fe8150ad6c143608cb74ccc206a9ac1177d8fcb4e5d2bc2"
+    },
+    {
+      "name": "glaciere-thunder",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.722649,
+      "timeout_seconds": 480,
+      "log": "glaciere-thunder.log",
+      "sha256": "fac335e7d67be1b397e6f5e7998967770e6f7881b912632f8a73ff6d812972eb"
+    },
+    {
+      "name": "boss-vfx",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.868431,
+      "timeout_seconds": 480,
+      "log": "boss-vfx.log",
+      "sha256": "d644a079ae07d30cf0af8aaf01330b52913d386b825759d2df081bfa6ccfb45e"
+    },
+    {
+      "name": "boss-ladder",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.716495,
+      "timeout_seconds": 3780,
+      "log": "boss-ladder.log",
+      "sha256": "c5847743c9eb088f6b96fb1c65e3a0e7761c3e1ef2d5c57ef06a3f23c0838758"
+    },
+    {
+      "name": "arena-ground",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.773682,
+      "timeout_seconds": 600,
+      "log": "arena-ground.log",
+      "sha256": "8bce66fbae9839a49b00a30371e0d053e35fa116027591e2cc8e4ff417ecebc8"
+    },
+    {
+      "name": "roar-hold",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666386,
+      "timeout_seconds": 480,
+      "log": "roar-hold.log",
+      "sha256": "ee22063d7634b4f729cf6d078d9e07433c5c704453df864fc24b6ccb268159e1"
+    },
+    {
+      "name": "howl-pace",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666802,
+      "timeout_seconds": 600,
+      "log": "howl-pace.log",
+      "sha256": "44a7831b91f1457ff2bb062692e1bbdfb5a5621587f61b268db1aa45a0adfe69"
+    },
+    {
+      "name": "alpha-reach",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.769467,
+      "timeout_seconds": 480,
+      "log": "alpha-reach.log",
+      "sha256": "5b5634a8bd9e2056f10cd31fbc0e4b9f4844c284ed9a8c91bb00127f43956c74"
+    },
+    {
+      "name": "juice",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667038,
+      "timeout_seconds": 1080,
+      "log": "juice.log",
+      "sha256": "00a519c3f22ed4d0925747359618712c06666a1374c993662996b169c5976cfc"
+    },
+    {
+      "name": "fight-foley",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.66596,
+      "timeout_seconds": 600,
+      "log": "fight-foley.log",
+      "sha256": "4951ebd8deeff35e3c65e3892456ee06a6db2233dc4b15829c4f33ef0dd8c55a"
+    },
+    {
+      "name": "ground-fx",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.769224,
+      "timeout_seconds": 480,
+      "log": "ground-fx.log",
+      "sha256": "054635c9999a4e8fa9b0825600484cdf5b7fcd3cc5d602e35dc30bc7d741ead8"
+    },
+    {
+      "name": "foe-bar",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.716548,
+      "timeout_seconds": 600,
+      "log": "foe-bar.log",
+      "sha256": "4eef900a1d0b25dad3f1c9a82183edbb82f3356cbfc61a93613749d1dd9bd039"
+    },
+    {
+      "name": "hit-count",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.768769,
+      "timeout_seconds": 1980,
+      "log": "hit-count.log",
+      "sha256": "1b4086206210816536b2dd79dd6752c25db11691c177068d9c6eb8a073c63012"
+    },
+    {
+      "name": "slow-line",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.716334,
+      "timeout_seconds": 480,
+      "log": "slow-line.log",
+      "sha256": "2a67980884cc046486578b7cff2557d13b58c8f2bb99752d1b795b452caca3f2"
+    },
+    {
+      "name": "touch-wake",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.719434,
+      "timeout_seconds": 480,
+      "log": "touch-wake.log",
+      "sha256": "880801132f696c9a1f497c498a13c56daed3a1025f56430bac16b6ec6fd5405c"
+    },
+    {
+      "name": "rotate",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.766479,
+      "timeout_seconds": 480,
+      "log": "rotate.log",
+      "sha256": "2614a68b18205914610270bf62ef58ec2627ef91343f8577a0bcfcc005651d26"
+    },
+    {
+      "name": "archive-clean",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.465878,
+      "timeout_seconds": 480,
+      "log": "archive-clean.log",
+      "sha256": "6b8bb604eab11bac6d20a01e00ca74bd1f53e415cec7537d3ef3c101393e3756"
+    },
+    {
+      "name": "site-size",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 8.010073,
+      "timeout_seconds": 480,
+      "log": "site-size.log",
+      "sha256": "a06fb80a11a38993745a9e83506d55f2382eaf0d22dc3bd004264ce1709e846a"
+    },
+    {
+      "name": "weapon-canon",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164897,
+      "timeout_seconds": 480,
+      "log": "weapon-canon.log",
+      "sha256": "a7cd0ee17dc01d240c8e0daf3ec24dbc07ed5d2a9dfec92a23efdc74cd538ebd"
+    },
+    {
+      "name": "ledger",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.417102,
+      "timeout_seconds": 480,
+      "log": "ledger.log",
+      "sha256": "3a007c368af3c947d28b90e7de144105e9d761fbce30dca3ede9e990cda3c9fa"
+    },
+    {
+      "name": "gravehorn-ground",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.722325,
+      "timeout_seconds": 600,
+      "log": "gravehorn-ground.log",
+      "sha256": "6f55841ecaf42c26967132fdb5ba7dc1a014cbce09ce724ba00419bf9763c531"
+    },
+    {
+      "name": "cheetah-hunt",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.732681,
+      "timeout_seconds": 480,
+      "log": "cheetah-hunt.log",
+      "sha256": "900d46f0b400f0453a883670518f76421126c1a7b05c16d3d979f5227f598554"
+    },
+    {
+      "name": "seam-backdrop",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.671105,
+      "timeout_seconds": 480,
+      "log": "seam-backdrop.log",
+      "sha256": "971c54cd4602452063a08f3572edb0cf6d8a4dd50545304cc8956b3bfb9ad8d0"
+    },
+    {
+      "name": "sword-edge",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.717771,
+      "timeout_seconds": 480,
+      "log": "sword-edge.log",
+      "sha256": "b676e5860b3f23bfbd8e2bbfcc58ae9b04159989093da68f52de0a997ea82f58"
+    },
+    {
+      "name": "marble-seat",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.770979,
+      "timeout_seconds": 480,
+      "log": "marble-seat.log",
+      "sha256": "58c767920b77691bb007eab20647aee676c11b6421507ea2cbc64b32296b59b4"
+    },
+    {
+      "name": "boss-skill",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.669472,
+      "timeout_seconds": 1080,
+      "log": "boss-skill.log",
+      "sha256": "5ba0f421c2a029fbb4c990b1bf595b0c588f2040b72f6e6d858d1322b773fe23"
+    },
+    {
+      "name": "ring-gate",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666284,
+      "timeout_seconds": 480,
+      "log": "ring-gate.log",
+      "sha256": "9951f2a86e734b10d03ae64c49b8f8c515592aba517cad27ff06b57315eb98cc"
+    },
+    {
+      "name": "bound-cue",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.82884,
+      "timeout_seconds": 480,
+      "log": "bound-cue.log",
+      "sha256": "64ea2478ff52dd26a3a0ac9e3e26e87be4ef2e324f43817006c43b8d8771dc07"
+    },
+    {
+      "name": "decode-ahead",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.71806,
+      "timeout_seconds": 480,
+      "log": "decode-ahead.log",
+      "sha256": "12a0a08d11ca2400613954f6f90f83e377b5938cfbec7fd13c7dd775737eb031"
+    },
+    {
+      "name": "plunge",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.66916,
+      "timeout_seconds": 480,
+      "log": "plunge.log",
+      "sha256": "bee1734d2b43f29f08ad052c26a38a4f399d02fecad9caffca13db3eef38e6f6"
+    },
+    {
+      "name": "boss-fx",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.873831,
+      "timeout_seconds": 1080,
+      "log": "boss-fx.log",
+      "sha256": "095a86809ae315acf680a0edb4d6bf3245209a5db3f061b8d82df5cb256b6e56"
+    },
+    {
+      "name": "alpha-kit",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667403,
+      "timeout_seconds": 600,
+      "log": "alpha-kit.log",
+      "sha256": "f26d585b97e7f74696d6f6f60d3f185abc7e829cc72de667142ff6ebbad25821"
+    },
+    {
+      "name": "wolf-mind",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666253,
+      "timeout_seconds": 480,
+      "log": "wolf-mind.log",
+      "sha256": "2fa58cee37ff0957528c045a435dbf178f6eaf2a7eca5f9199461ea2db6a191e"
+    },
+    {
+      "name": "wolf-hunt",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.769254,
+      "timeout_seconds": 600,
+      "log": "wolf-hunt.log",
+      "sha256": "ce1b9f689911c408f5c5a08f7e3fef5b2884796b073ed2f43e620d19f86a7797"
+    },
+    {
+      "name": "solid-enemies",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.717859,
+      "timeout_seconds": 600,
+      "log": "solid-enemies.log",
+      "sha256": "dcb3ad36ee61c6599d7b24f584ec4c236026fa0df89a2ca727c5cd41b8b86915"
+    },
+    {
+      "name": "solid-bodies",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.676869,
+      "timeout_seconds": 480,
+      "log": "solid-bodies.log",
+      "sha256": "a6eeac327d75dee7d70adf964286b0f676abf3d87ef054935d3f88de2b26fcb9"
+    },
+    {
+      "name": "ios-ready",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 61.045944,
+      "timeout_seconds": 480,
+      "log": "ios-ready.log",
+      "sha256": "39de34fed9078a1eb724130013cb1e3b59e3b8f000c2421bc9cbf97dc6c11445"
+    },
+    {
+      "name": "story-opening",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.165787,
+      "timeout_seconds": 480,
+      "log": "story-opening.log",
+      "sha256": "4d24a76bfb865353e0a32ea3d3c82d8211f11b54c1b43e9ea163bde3fd349460"
+    },
+    {
+      "name": "story-order",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.920105,
+      "timeout_seconds": 480,
+      "log": "story-order.log",
+      "sha256": "5f8c9fa4902f90c81c9f436db56d228e752fbc618a935c9d44934a453ab0b998"
+    },
+    {
+      "name": "hum-world",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.976262,
+      "timeout_seconds": 480,
+      "log": "hum-world.log",
+      "sha256": "e923114d6fd9886794bcee57b06aafa5d7fd4f7353fa70a01a7cd5494c9d3994"
+    },
+    {
+      "name": "caves-ch1",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.917772,
+      "timeout_seconds": 480,
+      "log": "caves-ch1.log",
+      "sha256": "975281377eefc94544e79fcd00cf64cdca4ed42faea42fcdbfa6fae9ec5df9ed"
+    },
+    {
+      "name": "survey-a7",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.780124,
+      "timeout_seconds": 480,
+      "log": "survey-a7.log",
+      "sha256": "44c5dfe723dff8f81825f809d4439aa429cf10b36291e48e79009f143616cd0b"
+    },
+    {
+      "name": "den-gate",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.971569,
+      "timeout_seconds": 480,
+      "log": "den-gate.log",
+      "sha256": "fcc0bb1e8fe3e325139e37882c7ba0ce9be4987f211be9b04e26813b5ec8d0d1"
+    },
+    {
+      "name": "comic-rewards",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.868771,
+      "timeout_seconds": 480,
+      "log": "comic-rewards.log",
+      "sha256": "3fa7e6234b80b2f47c4f98beae56eb640280e607b34ca431dcb9dbd0400c668c"
+    },
+    {
+      "name": "story-battery",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.074777,
+      "timeout_seconds": 480,
+      "log": "story-battery.log",
+      "sha256": "89929606fb685aa0238778f3d78b967047ed164cb48a0b6d9da8bc2af3c41400"
+    },
+    {
+      "name": "story-rescue",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718098,
+      "timeout_seconds": 480,
+      "log": "story-rescue.log",
+      "sha256": "56f9a811d6ac35e9248b83bb8bcfcb5641b2832c2f9628d28b84c757df785b78"
+    },
+    {
+      "name": "story-meeting",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.8165,
+      "timeout_seconds": 480,
+      "log": "story-meeting.log",
+      "sha256": "9cde40eb2813726599b144cfbafb564b68467e5915627affe5cdd4a928844a1d"
+    },
+    {
+      "name": "first-sage-route",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.816816,
+      "timeout_seconds": 480,
+      "log": "first-sage-route.log",
+      "sha256": "a76fac174ba929f0d2574ff73403d4555245196a071564cee524f427824e5127"
+    },
+    {
+      "name": "script-route",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164438,
+      "timeout_seconds": 480,
+      "log": "script-route.log",
+      "sha256": "65aa2ad3ae93bc0b689e33d6cfd53a4ec34911c17ecb218667d76158d6f840e6"
+    },
+    {
+      "name": "guardian-break",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.923067,
+      "timeout_seconds": 480,
+      "log": "guardian-break.log",
+      "sha256": "88f28908fc92fcb0104e763611103ed5765b439b2e223d08eb067ba04e5331cf"
+    },
+    {
+      "name": "sage-quiet",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.774354,
+      "timeout_seconds": 480,
+      "log": "sage-quiet.log",
+      "sha256": "75980fdfeeadbdb05c0c8e6a01d6f1241ab6bcf950e1606cb652295afdc2bae1"
+    },
+    {
+      "name": "mobile-platform",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.617394,
+      "timeout_seconds": 480,
+      "log": "mobile-platform.log",
+      "sha256": "f032fc1a4fac36a3e70aa7170d19d24518da531b8fbaa73b3f7ab6bdf31fbeb3"
+    },
+    {
+      "name": "gesture-input",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666527,
+      "timeout_seconds": 480,
+      "log": "gesture-input.log",
+      "sha256": "81b92d8b6b5dfc7e6215a61b941affcd1d912f5e76db42ad63f6f7b534d6850d"
+    },
+    {
+      "name": "input-contract",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.616105,
+      "timeout_seconds": 480,
+      "log": "input-contract.log",
+      "sha256": "e692ce26c326a5adf57fde1742b2dc0c99aeef4f4829556a81f29ad6f835880a"
+    },
+    {
+      "name": "winch-integration",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.665979,
+      "timeout_seconds": 480,
+      "log": "winch-integration.log",
+      "sha256": "b0a629a1e35afc44b816d2e69ab4e41b9d4e1a30f1dc83202c16eb3b62828b21"
+    },
+    {
+      "name": "winch-purpose",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.716279,
+      "timeout_seconds": 480,
+      "log": "winch-purpose.log",
+      "sha256": "24f706f7173361f616557c2eb7a548b64a1a5e19b470bfe11385aa13fd03ffe5"
+    },
+    {
+      "name": "manhwa-reader",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667883,
+      "timeout_seconds": 480,
+      "log": "manhwa-reader.log",
+      "sha256": "143294c389880000b1ea1c7305b5c42f834b6e5d0f65eb6bf904af9a22096eaf"
+    },
+    {
+      "name": "panels",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.719029,
+      "timeout_seconds": 480,
+      "log": "panels.log",
+      "sha256": "9702bbb23f5c4f6264bc9af79573c2109364870002c3f79a375d00dc5e77b76f"
+    },
+    {
+      "name": "entrance-integration",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.875126,
+      "timeout_seconds": 480,
+      "log": "entrance-integration.log",
+      "sha256": "9364f2647e8fc39ae6a1b46aaaf85ff4d3698c1450f9f2a8ce0497d3ac954492"
+    },
+    {
+      "name": "hero-cache-regression",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.818993,
+      "timeout_seconds": 480,
+      "log": "hero-cache-regression.log",
+      "sha256": "280a7d939091cbe198c3662976c23e5b274f31774e13aa377ec37a39d6a72eaf"
+    },
+    {
+      "name": "scratch-visual",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.979592,
+      "timeout_seconds": 480,
+      "log": "scratch-visual.log",
+      "sha256": "0f7b111254f1bc8e194eb436e84dbce409ffbe6adf910dc10e625babb17da82f"
+    },
+    {
+      "name": "scratch-reach",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.216594,
+      "timeout_seconds": 480,
+      "log": "scratch-reach.log",
+      "sha256": "ffa2216e547011a907c1f1157f4281ea6fbe184744575951a7803f5a49de6d39"
+    },
+    {
+      "name": "hero-move-coverage",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.819429,
+      "timeout_seconds": 480,
+      "log": "hero-move-coverage.log",
+      "sha256": "23ee1357e67de4cd5fce8bc4e2500aa1d77a47fc6464941e8b7383d94ad0a12e"
+    },
+    {
+      "name": "hero-feedback",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164635,
+      "timeout_seconds": 480,
+      "log": "hero-feedback.log",
+      "sha256": "be52f8a8e5e29cdc98e5981886e34eeea486fd8e36e71c43627e40eef3b065f0"
+    },
+    {
+      "name": "hero-delivery",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.769756,
+      "timeout_seconds": 480,
+      "log": "hero-delivery.log",
+      "sha256": "801b12914450942eb5ccb371c6ffb6156d62697fbfdcbfe0e1fa47c37566eba0"
+    },
+    {
+      "name": "hero-frame-alpha",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.673663,
+      "timeout_seconds": 480,
+      "log": "hero-frame-alpha.log",
+      "sha256": "2110cacb23b9a02f13471c2b3adccdc9e794448db6c9d8e25e05abb18395f7bc"
+    },
+    {
+      "name": "hero-alpha",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.467253,
+      "timeout_seconds": 480,
+      "log": "hero-alpha.log",
+      "sha256": "99ffdc86decab77aa1f70a4d6b7b645c15c2771c5894886e19a61ed93aee7dec"
+    },
+    {
+      "name": "tutorial-controller",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164437,
+      "timeout_seconds": 480,
+      "log": "tutorial-controller.log",
+      "sha256": "b15e9c8d93aa7f4bcc7887dcbd4d1c1a785244fe4adc0691f89db7c6d13cf5a7"
+    },
+    {
+      "name": "offline-release",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.165013,
+      "timeout_seconds": 480,
+      "log": "offline-release.log",
+      "sha256": "e95b1b36733610861291a45e8d26a0576adfbdd35eb275b98c41c8477bb4c42d"
+    },
+    {
+      "name": "release-polish",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.724842,
+      "timeout_seconds": 480,
+      "log": "release-polish.log",
+      "sha256": "da3678e792d58d602306a52b942233556a6b734f472412d46736b317e28be747"
+    },
+    {
+      "name": "chapter-one",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.66762,
+      "timeout_seconds": 480,
+      "log": "chapter-one.log",
+      "sha256": "c718fac0763c4e834ee0edc4c518f073a7fbb5618a015ea78a18061343016e68"
+    },
+    {
+      "name": "sage-specials",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164813,
+      "timeout_seconds": 480,
+      "log": "sage-specials.log",
+      "sha256": "83e612131a12629c96e0d4c864d2083d28b6422fec599b54fbaa1a841f810d20"
+    },
+    {
+      "name": "tutorial-clarity",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164434,
+      "timeout_seconds": 480,
+      "log": "tutorial-clarity.log",
+      "sha256": "d38d462670977c2eb01a793c0d5ab18551c99cee4a49bb64646728ddecf391ff"
+    },
+    {
+      "name": "story-progression",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164558,
+      "timeout_seconds": 480,
+      "log": "story-progression.log",
+      "sha256": "6816c053e1b610eedcd5e9d82ebd39c833240870d66cb344d6f0f535ed57cab0"
+    },
+    {
+      "name": "input-focus",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164367,
+      "timeout_seconds": 480,
+      "log": "input-focus.log",
+      "sha256": "2644ee90d30e50f6f0c093c9c6ca8a22be440c3abe617426d14bf4de28a13b44"
+    },
+    {
+      "name": "voice-handoff",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164484,
+      "timeout_seconds": 480,
+      "log": "voice-handoff.log",
+      "sha256": "53a90d21b5e2fd75a38aa43fbb2b721a533e64ce7c93735d50e8012c305bf384"
+    },
+    {
+      "name": "desktop-protocol",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164956,
+      "timeout_seconds": 480,
+      "log": "desktop-protocol.log",
+      "sha256": "72ab3995559ccdd043452f8db0db369292a565081c937fb13e23ce592cae07a4"
+    },
+    {
+      "name": "cave-passage",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.76915,
+      "timeout_seconds": 480,
+      "log": "cave-passage.log",
+      "sha256": "b73ab8ae4728573deac12e7be3bce5ca4759c74ab0af92bd60f55ed9d38e4947"
+    },
+    {
+      "name": "cave-ground",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.567456,
+      "timeout_seconds": 480,
+      "log": "cave-ground.log",
+      "sha256": "8af799d3ed59b52c53bb2c36f12d77f01a7664c3081d357fc34c7b7cae7b39c3"
+    },
+    {
+      "name": "seam-route",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164387,
+      "timeout_seconds": 480,
+      "log": "seam-route.log",
+      "sha256": "63acaf57fdd59a7562520ff81ea78758ce00dc8466d56589e7c0eda92a216de8"
+    },
+    {
+      "name": "b4-wall-migration-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.16443,
+      "timeout_seconds": 480,
+      "log": "b4-wall-migration-contract.log",
+      "sha256": "a8c9b844d9affe4a76769072ee73ef99fdcf6498fc11ac13484579dc0b2aafaf"
+    },
+    {
+      "name": "shadow-ground",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.217192,
+      "timeout_seconds": 480,
+      "log": "shadow-ground.log",
+      "sha256": "73da52a301ef0e3abb066462991eb76cb477de26399f190aa61b89ad78b5aefc"
+    },
+    {
+      "name": "visual-depth",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.885944,
+      "timeout_seconds": 480,
+      "log": "visual-depth.log",
+      "sha256": "21e3c866d26d028bde528d6f529f9e0545812204b76fea4e4c45898ea67797a8"
+    },
+    {
+      "name": "dialogue-audio",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.168454,
+      "timeout_seconds": 480,
+      "log": "dialogue-audio.log",
+      "sha256": "044a47d071898fdcae0e5e6948eded494d07a6eb7cab2f5f58f75aaecdc86563"
+    },
+    {
+      "name": "weapons",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.315185,
+      "timeout_seconds": 480,
+      "log": "weapons.log",
+      "sha256": "bcd5241bfea20d19c43456d8fed284b03058547d134f0433fa62ca4f77435fea"
+    },
+    {
+      "name": "gear",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.165789,
+      "timeout_seconds": 480,
+      "log": "gear.log",
+      "sha256": "800676a9991c4b59349b0e3fa5f38a48c00a1404cab6f2b60e8165168577bd83"
+    },
+    {
+      "name": "motion-sampling",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.26548,
+      "timeout_seconds": 480,
+      "log": "motion-sampling.log",
+      "sha256": "0f0d61bbfb0a51d4888af715427d96a75fe9b0ceaaa9a84c77632b7922956796"
+    },
+    {
+      "name": "combo-routing",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.265799,
+      "timeout_seconds": 480,
+      "log": "combo-routing.log",
+      "sha256": "9f5db0bd7427473dbccdd2d46425f91476c746c39a5caacf9c55506d67dceb38"
+    },
+    {
+      "name": "regress",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.732782,
+      "timeout_seconds": 480,
+      "log": "regress.log",
+      "sha256": "84776c34574994a670d8be910c71d39f3195458a8728a2707a28d084499966df"
+    },
+    {
+      "name": "wake",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.723849,
+      "timeout_seconds": 480,
+      "log": "wake.log",
+      "sha256": "1b8d3c0bbf8af95f1595a6b3f5024f91c51ef9c7dbb5193e9b2f287a21db793a"
+    },
+    {
+      "name": "wake-room",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.773807,
+      "timeout_seconds": 480,
+      "log": "wake-room.log",
+      "sha256": "ad626ec410a39f83a2bf66aa0b7af9ea415eadbc418dea518a42a3a13374b076"
+    },
+    {
+      "name": "lesson",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.075605,
+      "timeout_seconds": 480,
+      "log": "lesson.log",
+      "sha256": "2d3efd7f108afd6b6613e1023632097d3796b846d71f819c8aa24ccc9d9e9a41"
+    },
+    {
+      "name": "nodes",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.768703,
+      "timeout_seconds": 480,
+      "log": "nodes.log",
+      "sha256": "1e2965e6adf8b1d96ba8f2790ce15d89807ee71b584b10575adde29d47304e43"
+    },
+    {
+      "name": "memnode-retry",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718142,
+      "timeout_seconds": 480,
+      "log": "memnode-retry.log",
+      "sha256": "7bb219be283695745f0ab5223c33d119efbb97048f4a6297b108a7f595eb12f4"
+    },
+    {
+      "name": "denfloor",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.81772,
+      "timeout_seconds": 480,
+      "log": "denfloor.log",
+      "sha256": "1328e25b2e038f0e024c69ab5db1d431b1a7d25696e9ab6de1391f9af0c4cdba"
+    },
+    {
+      "name": "cadence",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.721667,
+      "timeout_seconds": 480,
+      "log": "cadence.log",
+      "sha256": "43a47993b53083e8bf3da6f62466535079de6342063b7b18372d5a85af9aa84d"
+    },
+    {
+      "name": "glimpse",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.735027,
+      "timeout_seconds": 480,
+      "log": "glimpse.log",
+      "sha256": "c4cb4dc05166b528c4f1d1633b23eff05f53fa01b94667bb0bbfcdeadd497a8f"
+    },
+    {
+      "name": "pet-motion",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.769662,
+      "timeout_seconds": 480,
+      "log": "pet-motion.log",
+      "sha256": "4c1e09461af59b0106ed0bd3176f34189996fc570212f8bb725dee5e41664db8"
+    },
+    {
+      "name": "fight-seal",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.768311,
+      "timeout_seconds": 480,
+      "log": "fight-seal.log",
+      "sha256": "e0dd0807c0bc993a34938d16819de7da5e8bd2d4c457abe143e431418185fb3f"
+    },
+    {
+      "name": "pack-call",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.825163,
+      "timeout_seconds": 480,
+      "log": "pack-call.log",
+      "sha256": "d66c7dac65f7f14dc26d2d72722f22a3b9f443a565c823b54f54531284c21da8"
+    },
+    {
+      "name": "alpha-bow",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.771983,
+      "timeout_seconds": 480,
+      "log": "alpha-bow.log",
+      "sha256": "769e5f597200bef1d8c8b98c7542dde97372e6b48930c2b157343b99981d2629"
+    },
+    {
+      "name": "wolf-mount",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.767253,
+      "timeout_seconds": 480,
+      "log": "wolf-mount.log",
+      "sha256": "0fdb009e2277fa54fb875b8770b37654cd58f29504cbc96a3f434eea119fda5c"
+    },
+    {
+      "name": "alpha-call",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.77221,
+      "timeout_seconds": 480,
+      "log": "alpha-call.log",
+      "sha256": "9793fcf33869898d407f9e5db666d2d08f9a1ccac3f4cd2cf0e6dafc8d8c111d"
+    },
+    {
+      "name": "pack-follow",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.71951,
+      "timeout_seconds": 480,
+      "log": "pack-follow.log",
+      "sha256": "7aa0b047053251bf5275d6447965433be583a94826d7dead6cf7b1b50062d16f"
+    },
+    {
+      "name": "pack-bite",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.771426,
+      "timeout_seconds": 780,
+      "log": "pack-bite.log",
+      "sha256": "c9c58ea240f45c4d3c7e4bbb36f9ce4012a6f53f4fe5372ca1c909ea40536612"
+    },
+    {
+      "name": "arm-lesson",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.925183,
+      "timeout_seconds": 480,
+      "log": "arm-lesson.log",
+      "sha256": "a0fa2785b7ddb1fc52733ea550ce900256f8853009587311cb78c989bab75dda"
+    },
+    {
+      "name": "pack-tree",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.72382,
+      "timeout_seconds": 480,
+      "log": "pack-tree.log",
+      "sha256": "03e39b88965d839546509e96c36f6a116476caf1fb0f0d9eed7829128130f182"
+    },
+    {
+      "name": "neural-tree",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.82277,
+      "timeout_seconds": 480,
+      "log": "neural-tree.log",
+      "sha256": "02250030adb83686733b27e7ade70512b8610dac5dac708eaa96d05bd74fb666"
+    },
+    {
+      "name": "gear-look",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.917503,
+      "timeout_seconds": 480,
+      "log": "gear-look.log",
+      "sha256": "8372cb34471ee0d19faf35c9cde1853b28d06421a54935fdaffe8210c654a609"
+    },
+    {
+      "name": "gear-worn",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.982711,
+      "timeout_seconds": 480,
+      "log": "gear-worn.log",
+      "sha256": "117ece4b36cc5f2226dd1dbbb82ec4f2a92f7532ceda95d9eaeda751f3895236"
+    },
+    {
+      "name": "char-menu",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.875046,
+      "timeout_seconds": 480,
+      "log": "char-menu.log",
+      "sha256": "fecca069fa762960d2044d4d49db58363a41ca3e00e771b1f03cb4bf245c5776"
+    },
+    {
+      "name": "one-scope",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.071589,
+      "timeout_seconds": 480,
+      "log": "one-scope.log",
+      "sha256": "7d8f08711d7d38b71f7b3c7b21993aa650ca63af4310574ba7344a4a0a67ae0b"
+    },
+    {
+      "name": "venom",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.97119,
+      "timeout_seconds": 480,
+      "log": "venom.log",
+      "sha256": "0cd36e022642e167b41b8c0ae5960bafe1616516abeff165dc1d98f4463861ad"
+    },
+    {
+      "name": "pack-prices",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.919503,
+      "timeout_seconds": 480,
+      "log": "pack-prices.log",
+      "sha256": "c3c759e68dd772ebded306bf429def103f64e5cfcb2351633509c16304168f5f"
+    },
+    {
+      "name": "tallyman",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.928472,
+      "timeout_seconds": 480,
+      "log": "tallyman.log",
+      "sha256": "6fca9ddf2d45092e1d0faa8c684585b16f7e811a4a175243238c082006fe39d1"
+    },
+    {
+      "name": "hero-still",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.716746,
+      "timeout_seconds": 480,
+      "log": "hero-still.log",
+      "sha256": "e64f77c87a60c8918c98606c1e6a4290bb5828dc5034de499b34f85c4179e567"
+    },
+    {
+      "name": "ch2-road",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.71642,
+      "timeout_seconds": 480,
+      "log": "ch2-road.log",
+      "sha256": "9d38e0e221d104a439184d6ada80e8bb55dd2298e0d40735e437f9061036346a"
+    },
+    {
+      "name": "city-gate",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.877591,
+      "timeout_seconds": 480,
+      "log": "city-gate.log",
+      "sha256": "c4f0f085c7da8f6adf538fbf2ad1a3179c4753dd831d8374754c12c4e3febaa2"
+    },
+    {
+      "name": "nf-break",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.870669,
+      "timeout_seconds": 480,
+      "log": "nf-break.log",
+      "sha256": "1b10e68a9a191f7ae53b9f9e90ae1587ea9d76867735463d59764063b3591137"
+    },
+    {
+      "name": "nf-dash",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.973468,
+      "timeout_seconds": 480,
+      "log": "nf-dash.log",
+      "sha256": "c0680db9f35c6b5198099f991beb2a564cdaf12c8fbda6110e999c63ec34463d"
+    },
+    {
+      "name": "boss-cam",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.926596,
+      "timeout_seconds": 780,
+      "log": "boss-cam.log",
+      "sha256": "eec38177dceeceb85463c9d5f35b9e3f86af5b82238afa9052a02790c02f5c2d"
+    },
+    {
+      "name": "nf-ambush",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.820326,
+      "timeout_seconds": 480,
+      "log": "nf-ambush.log",
+      "sha256": "1abcc9e8df87d8cd97746c28196107033678662ecb12c28ba8642150f31dd1e9"
+    },
+    {
+      "name": "nf-phase2",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.716886,
+      "timeout_seconds": 480,
+      "log": "nf-phase2.log",
+      "sha256": "5ee5e1be50273a15bd8618892965547e15179f91a3cec83579a899f88e7e8c32"
+    },
+    {
+      "name": "mire-ferry",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718858,
+      "timeout_seconds": 480,
+      "log": "mire-ferry.log",
+      "sha256": "cf0762795e6e25d311873a4533759baba184fdea0b8fac4f9e2bb25029fcf0a1"
+    },
+    {
+      "name": "water",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.818176,
+      "timeout_seconds": 480,
+      "log": "water.log",
+      "sha256": "927f3c02a857dbdc0b3467b9b01e9d6cc6a78f583e3e0ebffd6250c4affd08ac"
+    },
+    {
+      "name": "piranha",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.817471,
+      "timeout_seconds": 480,
+      "log": "piranha.log",
+      "sha256": "361fe05300d8394e0074cf4ae36e4d003c9c099f77aa756345a0b6dcb282c6d0"
+    },
+    {
+      "name": "mirejaw",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.8717,
+      "timeout_seconds": 480,
+      "log": "mirejaw.log",
+      "sha256": "5f65b615741bb7ec8fa0152795e70681296152d49cf2767b91794068a36e856b"
+    },
+    {
+      "name": "hoarfrost",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.970088,
+      "timeout_seconds": 480,
+      "log": "hoarfrost.log",
+      "sha256": "74de88041a988b9a980a5d4eee0f4d20ecef14439da3f7fc1aa7c052f1f227d1"
+    },
+    {
+      "name": "spider-cave",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.973079,
+      "timeout_seconds": 480,
+      "log": "spider-cave.log",
+      "sha256": "05fd7f14b4350d074593c9f93686863554b668d5ac2de8244b932f7e308a6da2"
+    },
+    {
+      "name": "kingdom-beasts",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.032686,
+      "timeout_seconds": 480,
+      "log": "kingdom-beasts.log",
+      "sha256": "4379b67b54a9a7fb943aba08aa9b2e7c5ba0d86e6c87cd25ca94922ca46fa56f"
+    },
+    {
+      "name": "prompt-paste",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.516764,
+      "timeout_seconds": 480,
+      "log": "prompt-paste.log",
+      "sha256": "127af9a49a5e97630386bb33e0cac56b1cdf52c6565523a40b24b6a214fac851"
+    },
+    {
+      "name": "grade",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.028315,
+      "timeout_seconds": 600,
+      "log": "grade.log",
+      "sha256": "82da9d09c463634f4bfdd9a6f471c88a8c865b163a085c3b55d680c569a3c57e"
+    },
+    {
+      "name": "spiderparts",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.817095,
+      "timeout_seconds": 480,
+      "log": "spiderparts.log",
+      "sha256": "51a9a4ac13592bacdbe4167b59ac145e20baa9856d2444aa60a7fed31bfe3d93"
+    },
+    {
+      "name": "webs",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.817183,
+      "timeout_seconds": 480,
+      "log": "webs.log",
+      "sha256": "5e6523b65ab118670c1f67be90b8c6b7993328539edb3cbe6a981fdafa2dd359"
+    },
+    {
+      "name": "venomspire-motion",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.982169,
+      "timeout_seconds": 480,
+      "log": "venomspire-motion.log",
+      "sha256": "f686a5a12890ca51b2c212a2e0ce14d008d23df783c723abec419f35c17d7c4f"
+    },
+    {
+      "name": "venomspire-art",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.818946,
+      "timeout_seconds": 480,
+      "log": "venomspire-art.log",
+      "sha256": "60eeaaf51f8285102cc6b67d1f0f0abc35b76be24b4781da145e5518016035a2"
+    },
+    {
+      "name": "hum-bosses",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.13713,
+      "timeout_seconds": 480,
+      "log": "hum-bosses.log",
+      "sha256": "c701c4424bc6801511a874474739a34c99441b59b695e3f8063ba44b39957ca2"
+    },
+    {
+      "name": "gate-step",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.023641,
+      "timeout_seconds": 480,
+      "log": "gate-step.log",
+      "sha256": "cb4e20de866b9961d445828336ddccb3a2900cbe434d89fa45f626a321f88126"
+    },
+    {
+      "name": "sewer",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.130461,
+      "timeout_seconds": 480,
+      "log": "sewer.log",
+      "sha256": "1714963d8f41a0ffb79d438e6f15409aeaa1e14a88f86c7db733821f2bbc0382"
+    },
+    {
+      "name": "species-moveset",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.025699,
+      "timeout_seconds": 480,
+      "log": "species-moveset.log",
+      "sha256": "4656a54a37546c085be5794cbea4ba5a30b0299aecbe6ea19519507cc23b37ba"
+    },
+    {
+      "name": "stand-ground",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.030366,
+      "timeout_seconds": 480,
+      "log": "stand-ground.log",
+      "sha256": "0ae7a15f59ddd63d0688dddd4696f2ec4ed44c77bb1a5b800642889b33989c85"
+    },
+    {
+      "name": "purify-stage",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.918622,
+      "timeout_seconds": 480,
+      "log": "purify-stage.log",
+      "sha256": "3251457722947271b75f19d0a62d2d849de68820deb4f3960f77e4d8136be4b7"
+    },
+    {
+      "name": "hit-voices",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.817862,
+      "timeout_seconds": 480,
+      "log": "hit-voices.log",
+      "sha256": "4949ccce9a969bc44f790b4fa248df086e4fb73d5d3694534215baa64981936b"
+    },
+    {
+      "name": "prize",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.766634,
+      "timeout_seconds": 480,
+      "log": "prize.log",
+      "sha256": "aaa93313f2c91a9ea122bc4767da18031b2a71fd7d1c633d6280991b2a42ab6a"
+    },
+    {
+      "name": "bossbench",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.719076,
+      "timeout_seconds": 480,
+      "log": "bossbench.log",
+      "sha256": "cd0d46ca70320c41b684c42f416229b41b1c08ac0188fe71973139cca9802c38"
+    },
+    {
+      "name": "grounded",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.923361,
+      "timeout_seconds": 480,
+      "log": "grounded.log",
+      "sha256": "2ec120fa5700ba2d20e4869f76e2da682a9808c4dbf6f9c85fabfc49827767c3"
+    },
+    {
+      "name": "dighub",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.766972,
+      "timeout_seconds": 480,
+      "log": "dighub.log",
+      "sha256": "19abf9e7710985b89545fc7714ac9a07d91199fec3d723a75a10f7aacc51555a"
+    },
+    {
+      "name": "camjump",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.922,
+      "timeout_seconds": 480,
+      "log": "camjump.log",
+      "sha256": "642445bd0c9a5921d04aeb08e124297dd95958b0713377ba0ee46f06feef8fd0"
+    },
+    {
+      "name": "padfeel",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.768446,
+      "timeout_seconds": 480,
+      "log": "padfeel.log",
+      "sha256": "009d20de6dcf9eac4e056bdaeec79ca0ad5182846a3c93d1604665d853953d21"
+    },
+    {
+      "name": "impatient",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.769246,
+      "timeout_seconds": 480,
+      "log": "impatient.log",
+      "sha256": "9853c045e8e7d937957e56c9a272d411baf200ef73723127f54a44486669d913"
+    },
+    {
+      "name": "text-budget",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.928736,
+      "timeout_seconds": 480,
+      "log": "text-budget.log",
+      "sha256": "b95220e14eaa333a205f02ead174406d243ff202d329d01520dbc197d7510a27"
+    },
+    {
+      "name": "route-arrow",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.872759,
+      "timeout_seconds": 480,
+      "log": "route-arrow.log",
+      "sha256": "be4f1c65327ec7a2beacea03770b6e4b925e3382dcc1c1dd9e25627fd59f172b"
+    },
+    {
+      "name": "lives",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.876418,
+      "timeout_seconds": 480,
+      "log": "lives.log",
+      "sha256": "e0a7b71de1739b986943254fb045a06fb5389e45ce765721932f20e0d543fd9b"
+    },
+    {
+      "name": "toolbox",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.871888,
+      "timeout_seconds": 480,
+      "log": "toolbox.log",
+      "sha256": "b1f9c1bd6421a595ed83c109c543c5f41ff2d8704dc14c19da4f9de9231cf670"
+    },
+    {
+      "name": "film",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.721212,
+      "timeout_seconds": 480,
+      "log": "film.log",
+      "sha256": "7c50c8d17e197a39ef1c38cc226ca3ef1a7875ced27971868075e469d50c9480"
+    },
+    {
+      "name": "filmflow",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.031383,
+      "timeout_seconds": 480,
+      "log": "filmflow.log",
+      "sha256": "9cb5621f0faa89ba5449aa00d06feb5bf1e230e06a83e206226b464d49b3407e"
+    },
+    {
+      "name": "cutskip",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.668649,
+      "timeout_seconds": 480,
+      "log": "cutskip.log",
+      "sha256": "9abccd23436201cbfef4ed4433f20282220618836bbf25c1923475fbd9ef4402"
+    },
+    {
+      "name": "frames",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.771009,
+      "timeout_seconds": 480,
+      "log": "frames.log",
+      "sha256": "85db8e2e6605c61bf93ddebb98b294b9c486d27d748c134dd9297cfc25ac6c6a"
+    },
+    {
+      "name": "whatplays",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.874843,
+      "timeout_seconds": 480,
+      "log": "whatplays.log",
+      "sha256": "e3d3147016e171dc3f1953c5f1955e55726a6e8fd0f7587c042272126d467327"
+    },
+    {
+      "name": "overlap",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.770168,
+      "timeout_seconds": 480,
+      "log": "overlap.log",
+      "sha256": "22cf2974a25470e076831749ae1d0f5f16f3852c042bba6dc43ee59ae632f9d5"
+    },
+    {
+      "name": "cuepitch",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.923522,
+      "timeout_seconds": 480,
+      "log": "cuepitch.log",
+      "sha256": "528804c0a83f566e796bef9c0703c1e9d0ac7f064f3f2959ae9a0f7b4bba73e2"
+    },
+    {
+      "name": "cues",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.767996,
+      "timeout_seconds": 480,
+      "log": "cues.log",
+      "sha256": "cf9202e209e4bb3403da012d787142fa34c7caedccfd9a68fc829271bb1a6e68"
+    },
+    {
+      "name": "herofoley",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.766287,
+      "timeout_seconds": 480,
+      "log": "herofoley.log",
+      "sha256": "4d69497c32fc7439c3defd88ea94274b0bb45632ee1153aa60d2d5c51dda5515"
+    },
+    {
+      "name": "feel",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.872486,
+      "timeout_seconds": 480,
+      "log": "feel.log",
+      "sha256": "b8f22dccf32acf5fcfc396a9d81e4ec4bee52d7380cc90b33fb290ffaa444530"
+    },
+    {
+      "name": "attacks",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.867331,
+      "timeout_seconds": 480,
+      "log": "attacks.log",
+      "sha256": "38d0bd0baa6eb5bef85e069498a42ff18ef17bf0846c3ece92221ecc09f98233"
+    },
+    {
+      "name": "credits",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.515839,
+      "timeout_seconds": 480,
+      "log": "credits.log",
+      "sha256": "75529ae892d452f2e3f0377420f419eabb4998f894c6effa459acce92db5d055"
+    },
+    {
+      "name": "brand",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.819114,
+      "timeout_seconds": 480,
+      "log": "brand.log",
+      "sha256": "3e6b6623d962b8a95d8338db724d9613c38ad2185eac1b0bd1432524bec2028b"
+    },
+    {
+      "name": "slashsnd",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.766714,
+      "timeout_seconds": 480,
+      "log": "slashsnd.log",
+      "sha256": "f318383a405e577348b58afe568ea91d91d51c340174fdbd820bebaf112815ae"
+    },
+    {
+      "name": "voxmeas",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.198412,
+      "timeout_seconds": 480,
+      "log": "voxmeas.log",
+      "sha256": "93fb15c0cd0013344c22624b9cb994d66d728740cc984f0ace1db689d47f81f8"
+    },
+    {
+      "name": "speed2",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.021342,
+      "timeout_seconds": 480,
+      "log": "speed2.log",
+      "sha256": "4d764f09f8db1c048f01517b8239a7a926d8dde311c888750831ac613fad5826"
+    },
+    {
+      "name": "saw",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.138102,
+      "timeout_seconds": 480,
+      "log": "saw.log",
+      "sha256": "0619ee8bb30532e4168ecf1234b9a367daf4752d804d54f800c3f55f46d30581"
+    },
+    {
+      "name": "boss-counters",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.771375,
+      "timeout_seconds": 480,
+      "log": "boss-counters.log",
+      "sha256": "cad6c099cd42252af45de12016ef13c5c3fcd48c6f9a5166e28e1db5fe1d2663"
+    },
+    {
+      "name": "combat",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.776192,
+      "timeout_seconds": 480,
+      "log": "combat.log",
+      "sha256": "810a9a823e57d13c27a3590d5cf79b3de4e2afb716ca1167258a74b6db719c0b"
+    },
+    {
+      "name": "pace",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.766681,
+      "timeout_seconds": 480,
+      "log": "pace.log",
+      "sha256": "32ba062215d162f25debc386e4641ec5fc543de89f198a84a8b1791cb2334829"
+    },
+    {
+      "name": "ceiling",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.92222,
+      "timeout_seconds": 480,
+      "log": "ceiling.log",
+      "sha256": "2186d5f7c184b45675504a75ac2b749e19bfeeac730492c708b8b45cb9a8e8e2"
+    },
+    {
+      "name": "ceillock",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.899826,
+      "timeout_seconds": 480,
+      "log": "ceillock.log",
+      "sha256": "04900c4f5ab1b874bbb0f86eca2e828ae41029da3e3bf0d8ed2c220ff92d6c74"
+    },
+    {
+      "name": "tutor",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.817575,
+      "timeout_seconds": 480,
+      "log": "tutor.log",
+      "sha256": "2f74e8af40df61acb1d0c0b8216e19b66cabaa1185dce8509a9fc499c23ad9ae"
+    },
+    {
+      "name": "tells",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.033233,
+      "timeout_seconds": 480,
+      "log": "tells.log",
+      "sha256": "73a57e96d69b0f39b4e433d024180121c2a65c4c13855776d36e4e9a9b7707f9"
+    },
+    {
+      "name": "boss-motion",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.822332,
+      "timeout_seconds": 480,
+      "log": "boss-motion.log",
+      "sha256": "e4f889333b24f2edaec80a6bc14810c2886f4277aac474cf2fbe7e511dbf12ad"
+    },
+    {
+      "name": "bosswindow",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.615737,
+      "timeout_seconds": 480,
+      "log": "bosswindow.log",
+      "sha256": "48ebe53f4aae051fea27771a46e88f42aa4c0d95a199774e8f28cadc799f5a31"
+    },
+    {
+      "name": "threat",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.921337,
+      "timeout_seconds": 480,
+      "log": "threat.log",
+      "sha256": "2240f8d9bb67e5909a8db7dfdbb46d3bc781b51c64d95d666b07b1fce9efb6d9"
+    },
+    {
+      "name": "errands",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.871066,
+      "timeout_seconds": 480,
+      "log": "errands.log",
+      "sha256": "592aee54f6480f1fd929a777632ff59bc771ada372b9a5270af826b93ae4bfde"
+    },
+    {
+      "name": "deadend",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.871925,
+      "timeout_seconds": 480,
+      "log": "deadend.log",
+      "sha256": "8d7e2c9d4ef974916a9c69fa0a0fefb182b7622062afb5b2cc360eb1a21195a6"
+    },
+    {
+      "name": "benchloop",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.668968,
+      "timeout_seconds": 480,
+      "log": "benchloop.log",
+      "sha256": "916d3aa7d3731372eab6546aaf2448800019b40e081b7e2c475efb1d61520a34"
+    },
+    {
+      "name": "padlife",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.665768,
+      "timeout_seconds": 480,
+      "log": "padlife.log",
+      "sha256": "70236628fcfc1787eb0a4dd737608f46956b3a8a877908a8a7af972120ce2ad0"
+    },
+    {
+      "name": "climbout",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.723204,
+      "timeout_seconds": 480,
+      "log": "climbout.log",
+      "sha256": "66ae303382b8e6363c44a2dcd5ae4ac5768040a328920236d30fa467f45fb895"
+    },
+    {
+      "name": "cover",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.716155,
+      "timeout_seconds": 480,
+      "log": "cover.log",
+      "sha256": "368c619b866ae4b19f3636b9af034ff1efb5f1089930aca782de82b5921a4bb4"
+    },
+    {
+      "name": "tap",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718344,
+      "timeout_seconds": 480,
+      "log": "tap.log",
+      "sha256": "b60f87e7f4c143cea38b2a755314b072988248e6f3dc0fe1120d2f1e4b360c22"
+    },
+    {
+      "name": "menu-close",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.691727,
+      "timeout_seconds": 480,
+      "log": "menu-close.log",
+      "sha256": "864c4840bfe237fa8b4a78b5a08268813ec2b2095e602cb791d77db51d637d07"
+    },
+    {
+      "name": "phone-hold",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.669257,
+      "timeout_seconds": 480,
+      "log": "phone-hold.log",
+      "sha256": "cf59f2f29221d3ada372c8b920c5cd79b1c4ae4db076eac4778949128855c0cc"
+    },
+    {
+      "name": "touch-gutter",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667044,
+      "timeout_seconds": 480,
+      "log": "touch-gutter.log",
+      "sha256": "db269e8b4213f20d5bc2d3335bd7386e6d4ce507019d835ab47e23fa5f522d37"
+    },
+    {
+      "name": "touch-menus",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718184,
+      "timeout_seconds": 480,
+      "log": "touch-menus.log",
+      "sha256": "e979675683b106354ff9dd45dca73acd4587e4d6a80cc64c392a40b9249339de"
+    },
+    {
+      "name": "keys-glyphs",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.622782,
+      "timeout_seconds": 480,
+      "log": "keys-glyphs.log",
+      "sha256": "22998455d1737c39afd20623746a4f80be0bb9e6773f1401023b1a4f5d339620"
+    },
+    {
+      "name": "prompt-read",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.620927,
+      "timeout_seconds": 480,
+      "log": "prompt-read.log",
+      "sha256": "1ff481fcd3ce063a1310193248601f7b42895b491a6dc24b066410f4a8c2d259"
+    },
+    {
+      "name": "puzzle-read",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.719541,
+      "timeout_seconds": 480,
+      "log": "puzzle-read.log",
+      "sha256": "21f020579d7af97c0d2759915a8996fedefe1ed62efd1e2b879c91d7bc81dc53"
+    },
+    {
+      "name": "textreveal",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.773241,
+      "timeout_seconds": 480,
+      "log": "textreveal.log",
+      "sha256": "90f73cebade88a7c33e71ce0eba142a9fc1907796394205ae74ac28f17a8410d"
+    },
+    {
+      "name": "text-rules",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667967,
+      "timeout_seconds": 480,
+      "log": "text-rules.log",
+      "sha256": "ec9ef1a61afc0bb49ed0003b7bbf17f6c2988a30405b2e117329eef7fc9c6a6e"
+    },
+    {
+      "name": "servo-presence",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.716421,
+      "timeout_seconds": 480,
+      "log": "servo-presence.log",
+      "sha256": "ee31fae72de0fb93d506d5e4df1d4ebe15f71eb1c4eb2a3327581c04fca54260"
+    },
+    {
+      "name": "bosspace",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.7197,
+      "timeout_seconds": 480,
+      "log": "bosspace.log",
+      "sha256": "1e9dba26c72eb2c9b2c3d24bafa31734a4bd3b8c73a6f19b475ce7760d36ee62"
+    },
+    {
+      "name": "daze",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.619628,
+      "timeout_seconds": 480,
+      "log": "daze.log",
+      "sha256": "c863c54774f2754f70b31340bc33226bcf004f2dfa1ae31bb92176f3ae744baa"
+    },
+    {
+      "name": "openings",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.769226,
+      "timeout_seconds": 480,
+      "log": "openings.log",
+      "sha256": "eb549c70035045f93186e6b86fbc0fed8446ccbb9cd51f40a25adf07185484cc"
+    },
+    {
+      "name": "guardians",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.669235,
+      "timeout_seconds": 480,
+      "log": "guardians.log",
+      "sha256": "449ce405047ca967916e493b13d01fe0a7585b305c43e5e91ad200d62bdc2197"
+    },
+    {
+      "name": "arc",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.619379,
+      "timeout_seconds": 480,
+      "log": "arc.log",
+      "sha256": "59b00604edf46f093a294517845667cf2d1235510c98c4754df815252fdf4cb9"
+    },
+    {
+      "name": "meet",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.719551,
+      "timeout_seconds": 480,
+      "log": "meet.log",
+      "sha256": "bbc5e3920c3340403d33d73eefd029ad23428a140463960e54512972628452e4"
+    },
+    {
+      "name": "secrets",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667514,
+      "timeout_seconds": 480,
+      "log": "secrets.log",
+      "sha256": "32bb5b0bd755cd4909bb2eabe5e20d04b07027f2f8498b746904ce99ebbc8477"
+    },
+    {
+      "name": "secrettell",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667267,
+      "timeout_seconds": 480,
+      "log": "secrettell.log",
+      "sha256": "4423b3a21713cbded9762df06fa377ca4f0d405d85a1ad6e6df6733b57c538cf"
+    },
+    {
+      "name": "tails",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.087833,
+      "timeout_seconds": 480,
+      "log": "tails.log",
+      "sha256": "480dc1452386cb78740ab33ab4cb39ff621b42a721f1681dc9a9fe91a81ba90d"
+    },
+    {
+      "name": "kingdom",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.669371,
+      "timeout_seconds": 480,
+      "log": "kingdom.log",
+      "sha256": "e90f2a933b70d27b5b86f1481e6fb7f807777aa30993f18ec9b81f61d4632cdb"
+    },
+    {
+      "name": "artbible",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666875,
+      "timeout_seconds": 480,
+      "log": "artbible.log",
+      "sha256": "be8e3106b2b18bee1fa31f4852c3b87d9863baea7a8f9402f859f3bd549e7aa6"
+    },
+    {
+      "name": "grammar",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718295,
+      "timeout_seconds": 480,
+      "log": "grammar.log",
+      "sha256": "9d61201591ddb1af924fc78d3e6ee4bab1ddd1d0dd3eda4821bdc527e5ff7a1b"
+    },
+    {
+      "name": "battery",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718515,
+      "timeout_seconds": 480,
+      "log": "battery.log",
+      "sha256": "25b9402f00b9396d82d4e7eaafb859e81be6fff28e060ff36e8e326113aa7916"
+    },
+    {
+      "name": "minis",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.923488,
+      "timeout_seconds": 480,
+      "log": "minis.log",
+      "sha256": "66ce5308205bd36fb60747410f9750d81ff134ce7ea3fa22032b2e2eef4e5b10"
+    },
+    {
+      "name": "hzdvox",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.917726,
+      "timeout_seconds": 480,
+      "log": "hzdvox.log",
+      "sha256": "51cd0acf5e01ea9696e71aa52a06f08f716e5ed85ecc5790a4b45e0c572c31f2"
+    },
+    {
+      "name": "wolves",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.872159,
+      "timeout_seconds": 480,
+      "log": "wolves.log",
+      "sha256": "afa94ed662c487d73324eaa2e79549ba8e7dd71df9b6c8015f34875591741e94"
+    },
+    {
+      "name": "gravehorn",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.871203,
+      "timeout_seconds": 480,
+      "log": "gravehorn.log",
+      "sha256": "c60c3cac1334439e25956bcd461ebd8d1da57cd568442941a723579566ab7850"
+    },
+    {
+      "name": "vfx-primitives",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.365957,
+      "timeout_seconds": 480,
+      "log": "vfx-primitives.log",
+      "sha256": "cc2ffd0de18db8c59467ab20afd060003e38c59d50049728bfe08cd715d3cb60"
+    },
+    {
+      "name": "furnace",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.674628,
+      "timeout_seconds": 480,
+      "log": "furnace.log",
+      "sha256": "fd2e16b170847e390d55e082a1b81fb33d69cc83e907092fe842a00bb04bb442"
+    },
+    {
+      "name": "retired",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.977721,
+      "timeout_seconds": 480,
+      "log": "retired.log",
+      "sha256": "ef3cf915b200707b8a6427dba9641394eb4201833aa2b12f841ad1f0f879fc3b"
+    },
+    {
+      "name": "gait",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.818487,
+      "timeout_seconds": 480,
+      "log": "gait.log",
+      "sha256": "95ed107ad60d2d0ef0ba52cd74aab97cfbcde28d779f5c96cfd4b68c34fc8521"
+    },
+    {
+      "name": "motion",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.927333,
+      "timeout_seconds": 480,
+      "log": "motion.log",
+      "sha256": "a0bb76dc37033db8362380aa27056dc35ca44655c5d2ed84dded8e43e2330ebd"
+    },
+    {
+      "name": "tinker",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.717676,
+      "timeout_seconds": 480,
+      "log": "tinker.log",
+      "sha256": "b7404c6dc0782ce72f83d47903851314a24b662b6cd07619bf662e8bb29d4f3a"
+    },
+    {
+      "name": "folk",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667954,
+      "timeout_seconds": 480,
+      "log": "folk.log",
+      "sha256": "d02f0a33f7d131f291b9071158a826417495d23e86806719d05b9ede78f55910"
+    },
+    {
+      "name": "rubble",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.770633,
+      "timeout_seconds": 480,
+      "log": "rubble.log",
+      "sha256": "a3736db2a774082d80f85039f95a70dab71fe074d52d8f6085fe0ddb9ff8fc55"
+    },
+    {
+      "name": "cavedark",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.634655,
+      "timeout_seconds": 480,
+      "log": "cavedark.log",
+      "sha256": "4a6861aa619908a4056bf2cb9568d1c1b6f2c4f3fcb0be75e90e11314ac19f5a"
+    },
+    {
+      "name": "terrainrun",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.616022,
+      "timeout_seconds": 480,
+      "log": "terrainrun.log",
+      "sha256": "445e70d704cdad39f80f07ba5bcf278f13a40266c96474abbf1a8c5fff8acdad"
+    },
+    {
+      "name": "enemygait",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666739,
+      "timeout_seconds": 480,
+      "log": "enemygait.log",
+      "sha256": "2e99d5b0671d91317dd86147c84c848daf507b2994f654bacd73e16d55b2c8f6"
+    },
+    {
+      "name": "infection-eyes",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.566023,
+      "timeout_seconds": 480,
+      "log": "infection-eyes.log",
+      "sha256": "6d857c4edc4eb5e158f06853f2ee1f328e35fee5dba5cc698c8a84f97da9aec8"
+    },
+    {
+      "name": "infection-roster",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.717107,
+      "timeout_seconds": 420,
+      "log": "infection-roster.log",
+      "sha256": "6d9e4a33adf1c26a920f0f1a04e8a8297b0e98132176a6bcd5a700591ce6193b"
+    },
+    {
+      "name": "infection-poses",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.775524,
+      "timeout_seconds": 600,
+      "log": "infection-poses.log",
+      "sha256": "40a6d2483e54453c775d2694a1af3bd322970829046050cc60c1dbe773493ced"
+    },
+    {
+      "name": "reach",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.61651,
+      "timeout_seconds": 480,
+      "log": "reach.log",
+      "sha256": "39b9795f6f6b758359d298983b153d7f5290ec30b22dea36c4df506c7dc1b8c3"
+    },
+    {
+      "name": "gatecue",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.618697,
+      "timeout_seconds": 480,
+      "log": "gatecue.log",
+      "sha256": "5147b65753affaf6b5d80ec5a020708d66601a15dbec83e4c1187904ac6a067c"
+    },
+    {
+      "name": "cuefamily",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666175,
+      "timeout_seconds": 480,
+      "log": "cuefamily.log",
+      "sha256": "14347130b0bd2f4a1abc8c124ea7b451c62d96c488f8e5ddc57720201cc24547"
+    },
+    {
+      "name": "shopread",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.615914,
+      "timeout_seconds": 480,
+      "log": "shopread.log",
+      "sha256": "651b6fa2afb16fa79928b6edebbc31b8135a959aa27c06d89ecdc940f8eae199"
+    },
+    {
+      "name": "beacon",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.618012,
+      "timeout_seconds": 480,
+      "log": "beacon.log",
+      "sha256": "16a375ce582ae391fd163a5843670a32a538927e946490ef526ffacfee4740b7"
+    },
+    {
+      "name": "doorway",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666325,
+      "timeout_seconds": 480,
+      "log": "doorway.log",
+      "sha256": "aa75a63163cc710785f933b98594b206bfc7d7dca94dd55351cdcd9f7ff6b6ac"
+    },
+    {
+      "name": "cross",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.768682,
+      "timeout_seconds": 480,
+      "log": "cross.log",
+      "sha256": "b67502c888218a00568284d3e3feae51fb4e7d1662e470932db7a07903219cd2"
+    },
+    {
+      "name": "look",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.819346,
+      "timeout_seconds": 480,
+      "log": "look.log",
+      "sha256": "4f4d8814bc63faca5f1877f4d92e70b6512540773f8910e5cd3d71f5f0d31591"
+    },
+    {
+      "name": "seam",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.870626,
+      "timeout_seconds": 480,
+      "log": "seam.log",
+      "sha256": "c170327bf538b1c7d3e03d0ade0615f58aa7c617f87ef4d429dd7eb5c253da79"
+    },
+    {
+      "name": "vlink",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.871085,
+      "timeout_seconds": 480,
+      "log": "vlink.log",
+      "sha256": "8d4046593feebe980a4a73203b5d9406ee2b860dac94c2ffbb7d9f9def142d5a"
+    },
+    {
+      "name": "seam-look",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.819104,
+      "timeout_seconds": 480,
+      "log": "seam-look.log",
+      "sha256": "bc861202cc236a895846802c5b0e4546a0d1e41f02290c242c5caf322112df58"
+    },
+    {
+      "name": "roomcache",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.034675,
+      "timeout_seconds": 480,
+      "log": "roomcache.log",
+      "sha256": "11d36b134d8a5534f9b633e2145f5ca9ea3d322bea2067c15728d9ee0bfecba9"
+    },
+    {
+      "name": "mapgrid",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.82314,
+      "timeout_seconds": 480,
+      "log": "mapgrid.log",
+      "sha256": "5a0beacfaeaf199d991a92b1a9f2ed30fe316d9f9f5dc26388667644a0176151"
+    },
+    {
+      "name": "mapexits",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.823566,
+      "timeout_seconds": 480,
+      "log": "mapexits.log",
+      "sha256": "ba7ff7ce6aa821c8604b8098b5d305510e2fa61be23da1256b61654608ae79ed"
+    },
+    {
+      "name": "shaftfit",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666953,
+      "timeout_seconds": 480,
+      "log": "shaftfit.log",
+      "sha256": "c5d673b3f89dd91beaff343f204b46923a9e26c0795b15008e9675f15abcad80"
+    },
+    {
+      "name": "glowcost",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.08287,
+      "timeout_seconds": 480,
+      "log": "glowcost.log",
+      "sha256": "dfaaafbddb760a8f1e14593febb21e31ea41917698c757a63c6fd879434c1b38"
+    },
+    {
+      "name": "meadow",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.868166,
+      "timeout_seconds": 480,
+      "log": "meadow.log",
+      "sha256": "a8bc8aeffa337e411ee4dd29afb014406a1ba749a3bea826b9f743f4878b04bd"
+    },
+    {
+      "name": "drawclock",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.770084,
+      "timeout_seconds": 480,
+      "log": "drawclock.log",
+      "sha256": "3c4320e6bab7a8f255f4ee654abe36e344d0095eb0cbff7e8d3aa68fdce893c9"
+    },
+    {
+      "name": "guard",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.410737,
+      "timeout_seconds": 480,
+      "log": "guard.log",
+      "sha256": "dcc8a6097a68fbba48e17de55dfd49350a9cf384f729ae4856c7b95520da31c3"
+    },
+    {
+      "name": "shield",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.821172,
+      "timeout_seconds": 480,
+      "log": "shield.log",
+      "sha256": "80e0bccc58727266c8b2c96f90d82c430ba9c619610f21a9e64f17450523d07a"
+    },
+    {
+      "name": "airattack",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.967824,
+      "timeout_seconds": 480,
+      "log": "airattack.log",
+      "sha256": "95f8ffddbfc3a031822676b2318df657603a417a3f85685183ebd46eb615643e"
+    },
+    {
+      "name": "grapple",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.872857,
+      "timeout_seconds": 480,
+      "log": "grapple.log",
+      "sha256": "07b7293e68d919c8edd0919f59b638d1cf4c41d36fb39a411542b013755ca8b7"
+    },
+    {
+      "name": "grapple-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.164496,
+      "timeout_seconds": 480,
+      "log": "grapple-contract.log",
+      "sha256": "7c721a72da07456da64e4880da4dc844a9717bd38ba29db323b16a3437da6f5b"
+    },
+    {
+      "name": "reel-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.67366,
+      "timeout_seconds": 480,
+      "log": "reel-contract.log",
+      "sha256": "c36da7bcf90ec9a4e90a3fd28b5951643a2b3c84ba985aab44e4716e3ffef47b"
+    },
+    {
+      "name": "hitshape",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.922389,
+      "timeout_seconds": 480,
+      "log": "hitshape.log",
+      "sha256": "fce4e3f44a79927cab99efa33030f302fcd0574d4ddc7743e07143d818b1e1ef"
+    },
+    {
+      "name": "slashlayer",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.147356,
+      "timeout_seconds": 480,
+      "log": "slashlayer.log",
+      "sha256": "98d726bcc693784edb69ad718fbd3e55f3d9aa5886fd81455eb9924b6d64fe45"
+    },
+    {
+      "name": "crestfight",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.822837,
+      "timeout_seconds": 480,
+      "log": "crestfight.log",
+      "sha256": "7983617e51cfc02adace4d79e8108c9028ed677399487882d5b05ec4f421025a"
+    },
+    {
+      "name": "face",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.873088,
+      "timeout_seconds": 480,
+      "log": "face.log",
+      "sha256": "76d5f5c5c05baf04d560b21f3825c8630edace864399371d8251075040ef2ef3"
+    },
+    {
+      "name": "glide",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.030369,
+      "timeout_seconds": 480,
+      "log": "glide.log",
+      "sha256": "aa36998a61e79646e5a92681d5793b0759c07c48a52763ffd00a65e12ad4d078"
+    },
+    {
+      "name": "dmglog",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.772344,
+      "timeout_seconds": 480,
+      "log": "dmglog.log",
+      "sha256": "04713de61c5e70eefcf57d3f4b7614fd40bcda433626332987433aaf47082e35"
+    },
+    {
+      "name": "loadout",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.820805,
+      "timeout_seconds": 480,
+      "log": "loadout.log",
+      "sha256": "f3b73eff04e8024c0055b832641cfd3e84c64f38ea55433f79c68490bc6627e0"
+    },
+    {
+      "name": "soar",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.719438,
+      "timeout_seconds": 480,
+      "log": "soar.log",
+      "sha256": "3061064244af251583a3ab4c6b78e566b9c2b407a20eb8d03463024951124a7b"
+    },
+    {
+      "name": "shopscale",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718731,
+      "timeout_seconds": 480,
+      "log": "shopscale.log",
+      "sha256": "70e58c818496d75b8cd119fef9fbd7003f0c8fa71713923873cf7259364e0c42"
+    },
+    {
+      "name": "foescale",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.875522,
+      "timeout_seconds": 480,
+      "log": "foescale.log",
+      "sha256": "a1b34a7897d29e3a2645e8f7021111fd4ab75818ea04f0a49da1e76f070220f7"
+    },
+    {
+      "name": "enemy-sight",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.817568,
+      "timeout_seconds": 480,
+      "log": "enemy-sight.log",
+      "sha256": "f8a9785690bb9df9919d47f9d4f421c25bd2da1fb25929f66a5441f52ac636c1"
+    },
+    {
+      "name": "hum-foes",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.830936,
+      "timeout_seconds": 1080,
+      "log": "hum-foes.log",
+      "sha256": "ac0084566ac8883cd8c73f9844c5b6184e2e390f62ce1cb5e90df126f1932759"
+    },
+    {
+      "name": "contrast",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.86921,
+      "timeout_seconds": 600,
+      "log": "contrast.log",
+      "sha256": "365de2c90f61b0603fcdd422c8df58e2c4a8fb8e09b9c3bfd15ba80da70a694b"
+    },
+    {
+      "name": "foelevel",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.81707,
+      "timeout_seconds": 480,
+      "log": "foelevel.log",
+      "sha256": "f0f718662ab6b6798f0723948dfcebc9b71f0d25b1f809502862fd1af798cdbe"
+    },
+    {
+      "name": "scrapmoves",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.869066,
+      "timeout_seconds": 480,
+      "log": "scrapmoves.log",
+      "sha256": "74c7459218dd762f17601686793095f2c64b17303afe0a77a31c212bdff910ef"
+    },
+    {
+      "name": "conduits",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.767083,
+      "timeout_seconds": 480,
+      "log": "conduits.log",
+      "sha256": "133554eece60e3e5e74c9058d17a435d7bc367d0d92f1851c3dc44b945a2edeb"
+    },
+    {
+      "name": "foundry",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.085822,
+      "timeout_seconds": 480,
+      "log": "foundry.log",
+      "sha256": "deebcc6f2b74b0d5b4a2b5bbc8ade0e9a7ed091cb1b95deb091efb0c1637720e"
+    },
+    {
+      "name": "archives",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.92878,
+      "timeout_seconds": 480,
+      "log": "archives.log",
+      "sha256": "c3131720d99b025efe5e28742afa427934925c664772bf397b6c714470642370"
+    },
+    {
+      "name": "nestmoves",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.819603,
+      "timeout_seconds": 480,
+      "log": "nestmoves.log",
+      "sha256": "2b571cc5129b026dd9e5e4a0294702c470cdf15ab3b3e030cf0349ff40240edb"
+    },
+    {
+      "name": "cachemoves",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.87617,
+      "timeout_seconds": 480,
+      "log": "cachemoves.log",
+      "sha256": "87711a37bd3e31e0b9e82ee7ce99521c754c3333627e23fa050c7f961fa6ef8c"
+    },
+    {
+      "name": "cacheroster",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718262,
+      "timeout_seconds": 480,
+      "log": "cacheroster.log",
+      "sha256": "d3f258073161faa253c9935f5ddbf1c4b76ca6dc61b019cd5780893979c6caf2"
+    },
+    {
+      "name": "npcstrip",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.925043,
+      "timeout_seconds": 480,
+      "log": "npcstrip.log",
+      "sha256": "b77dd3c75bdd75d21bbe38ae34487adeec28f53e21b2aba5e7b5eff76ecd707e"
+    },
+    {
+      "name": "opening",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.720171,
+      "timeout_seconds": 480,
+      "log": "opening.log",
+      "sha256": "6ef4a349b539ccc408bb1dfb19469dcb07a378065f593d444d2e95c08f52963d"
+    },
+    {
+      "name": "opening-order",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.673455,
+      "timeout_seconds": 1080,
+      "log": "opening-order.log",
+      "sha256": "8a41c7a1ac9dea540d082442ba3d241235b3c5ee468a48d8349122921ae78718"
+    },
+    {
+      "name": "campaign-ch1",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.825772,
+      "timeout_seconds": 3780,
+      "log": "campaign-ch1.log",
+      "sha256": "74095197cfd99681a0ce5a02341299e824c22aaccda18ff40249d3d260c63910"
+    },
+    {
+      "name": "campaign-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.517568,
+      "timeout_seconds": 480,
+      "log": "campaign-contract.log",
+      "sha256": "014ebc69e151faacaa98494d18039ee523bd9321032d175fecc963f4dfcf6aca"
+    },
+    {
+      "name": "hero",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.87541,
+      "timeout_seconds": 480,
+      "log": "hero.log",
+      "sha256": "5d0d759096095cbf861430363f4844a323874e0181f4f9136bc0be5633358456"
+    },
+    {
+      "name": "preload",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.026547,
+      "timeout_seconds": 480,
+      "log": "preload.log",
+      "sha256": "f413fc283d28b791abd19ecdf1ca669b44611607b1fa0200df0b42b18f68190d"
+    },
+    {
+      "name": "boot",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.868505,
+      "timeout_seconds": 480,
+      "log": "boot.log",
+      "sha256": "572e375ef456835dc17fc15f4b692102f6a1e2e01129d15972742c13af9b1f54"
+    },
+    {
+      "name": "lowres",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.881512,
+      "timeout_seconds": 480,
+      "log": "lowres.log",
+      "sha256": "0d8333a754129e145d8bf87d4a8fa8ba4a8521b96e1078407aec83d89ae8a613"
+    },
+    {
+      "name": "demo",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.719064,
+      "timeout_seconds": 480,
+      "log": "demo.log",
+      "sha256": "8b4c2868966d62a578769d76d746e99fc5005e2b28da4946f4340060c66485f0"
+    },
+    {
+      "name": "k2-door",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667875,
+      "timeout_seconds": 480,
+      "log": "k2-door.log",
+      "sha256": "ebe7510935f448a7f4a6c1281c38c7f5e8c5313614ee36b68dea626dfa74ca70"
+    },
+    {
+      "name": "k1-lair",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.834608,
+      "timeout_seconds": 480,
+      "log": "k1-lair.log",
+      "sha256": "bedd6b499b2dbed21b48ad83913cff68210792012ecf2d0ecd3a6d0c77fec9da"
+    },
+    {
+      "name": "nf-turn",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.718925,
+      "timeout_seconds": 480,
+      "log": "nf-turn.log",
+      "sha256": "d55573ba9714dceb6630c364cf51a7a75d71349f3c62119000fffc622cdb775e"
+    },
+    {
+      "name": "ground-shadow",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.773768,
+      "timeout_seconds": 480,
+      "log": "ground-shadow.log",
+      "sha256": "5d03254ee6672558b545c9b150615b7ea28ffe39b3c7a936cfbf1f019dc0ecd3"
+    },
+    {
+      "name": "connector-forge",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.031134,
+      "timeout_seconds": 480,
+      "log": "connector-forge.log",
+      "sha256": "eed52e6c8308f2a8ed2da4807650c4ead1f5cd1567808f23b0782a3023c3dd64"
+    },
+    {
+      "name": "page-weight",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.474581,
+      "timeout_seconds": 480,
+      "log": "page-weight.log",
+      "sha256": "749e55529cda7756e21482b738f04a351dd54c54421e7e41454760ccb671caf6"
+    },
+    {
+      "name": "no-standin",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.716856,
+      "timeout_seconds": 480,
+      "log": "no-standin.log",
+      "sha256": "e243f7d15950e00566788930d54477aa224f00785ecb24ec81f22dff0317d3ec"
+    },
+    {
+      "name": "one-plate",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.767681,
+      "timeout_seconds": 480,
+      "log": "one-plate.log",
+      "sha256": "5a1ec8b85da838ef75593a443577832ad4634fa3bacce5f1ae020061582e29a9"
+    },
+    {
+      "name": "fresh-phone",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.820685,
+      "timeout_seconds": 480,
+      "log": "fresh-phone.log",
+      "sha256": "4936f7afae4e25c527de7b0d80b042a9ecb06d0824dff23fcc50862afbb6086f"
+    },
+    {
+      "name": "twin",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.77701,
+      "timeout_seconds": 480,
+      "log": "twin.log",
+      "sha256": "426939d607c9a04b8ec1ff8ce654d7d58adae0ad700ee7fcccccce6a8218cda5"
+    },
+    {
+      "name": "crystal",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.630145,
+      "timeout_seconds": 480,
+      "log": "crystal.log",
+      "sha256": "6ea55b425a55c8758dda128b924a9974beed8a355405512030ff7b8459ad031a"
+    },
+    {
+      "name": "sage-motion",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.896592,
+      "timeout_seconds": 480,
+      "log": "sage-motion.log",
+      "sha256": "1fd0da59fcc59a000c481b886638a50111e00c28d206c890645d698cc21a3d27"
+    },
+    {
+      "name": "sage",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.817868,
+      "timeout_seconds": 480,
+      "log": "sage.log",
+      "sha256": "17a607104a8aa27cbde62f2ec4e9e2dccfc177d8a62ef3e6861b02688403214c"
+    },
+    {
+      "name": "kingdom1",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.776644,
+      "timeout_seconds": 480,
+      "log": "kingdom1.log",
+      "sha256": "546907147d2b5db81a5bb8ae0f919b4aeb61f00d01385dc18ca265348fbd006d"
+    },
+    {
+      "name": "memnote",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.716241,
+      "timeout_seconds": 480,
+      "log": "memnote.log",
+      "sha256": "d3163dc8a204ed7d1d321d09f181819036e17bffdc914777be5564acd4faa10d"
+    },
+    {
+      "name": "platform",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.870347,
+      "timeout_seconds": 480,
+      "log": "platform.log",
+      "sha256": "27103243ac64da88cb3fe8c40f25e1402875d90361c72fa0c9dea52ec87536d5"
+    },
+    {
+      "name": "packs",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.772463,
+      "timeout_seconds": 480,
+      "log": "packs.log",
+      "sha256": "125bb34df543869513af30ddb85834724b4a26f601bf88fd2ed088e70a8e0b4d"
+    },
+    {
+      "name": "warp",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.767166,
+      "timeout_seconds": 480,
+      "log": "warp.log",
+      "sha256": "60a971bef4a6d19d558877bd013478b6d990590cc0acbbe974f78adfa05dfec1"
+    },
+    {
+      "name": "talonhost",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.7756,
+      "timeout_seconds": 1080,
+      "log": "talonhost.log",
+      "sha256": "7b51c88c05b464a20305a0173d1f43c81ae7efbd9866a08716870c5d60fe8563"
+    },
+    {
+      "name": "boomerang",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.770221,
+      "timeout_seconds": 300,
+      "log": "boomerang.log",
+      "sha256": "1bf1fa2c31ea5932d8de4b0afd5e98c091b5d1692a6c6d4618d09e18e7403268"
+    },
+    {
+      "name": "talon-art",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.717101,
+      "timeout_seconds": 360,
+      "log": "talon-art.log",
+      "sha256": "2b76e7e0dc811a25eeaffdc6d378cfdb5b39e2a42a9c8228c04a01286122bfdf"
+    },
+    {
+      "name": "aerie",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.771308,
+      "timeout_seconds": 360,
+      "log": "aerie.log",
+      "sha256": "f8f8a86edec9cfdcb5298b6ee4c1b65e269237a4fd335703d072224da8601023"
+    },
+    {
+      "name": "ferry-talk",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.817936,
+      "timeout_seconds": 300,
+      "log": "ferry-talk.log",
+      "sha256": "182dd6bfacd801e5c05ec3fe0fb516ee5751cafa9c6a3550c8d7190e9be3610b"
+    },
+    {
+      "name": "fight-art",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.669497,
+      "timeout_seconds": 780,
+      "log": "fight-art.log",
+      "sha256": "1c2ff775c92324ccdbd711ae90c5480cae354006b8c5850201bce7c92984c0df"
+    },
+    {
+      "name": "landing-fights",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.877727,
+      "timeout_seconds": 780,
+      "log": "landing-fights.log",
+      "sha256": "1f44fbce9d48e820c450a4d6ffe2323c324eacde3d2990436bc6894b3472ec5e"
+    },
+    {
+      "name": "landing-points",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.672003,
+      "timeout_seconds": 780,
+      "log": "landing-points.log",
+      "sha256": "d52e335f1640fbe03af7511c63a58c9d4a7dd6554dbda25387fd0fc75e97dbf8"
+    },
+    {
+      "name": "denlight",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.666657,
+      "timeout_seconds": 480,
+      "log": "denlight.log",
+      "sha256": "2b0bf2e9f6323c37d377a663c42e645a406ef924ccd0116f3253afad2a25c3c2"
+    },
+    {
+      "name": "bake3d",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 1.120838,
+      "timeout_seconds": 480,
+      "log": "bake3d.log",
+      "sha256": "409d3fe215a181e6468a1ce675268e06edadb24dfcb3b5e70660d9bc4ced8520"
+    },
+    {
+      "name": "forge",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667929,
+      "timeout_seconds": 480,
+      "log": "forge.log",
+      "sha256": "bc6615a6e46fa5962141332240733949e77caabdadb6170c79c17ecf5d571e7d"
+    },
+    {
+      "name": "cat-fair",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.71993,
+      "timeout_seconds": 480,
+      "log": "cat-fair.log",
+      "sha256": "43093cbcbd99e32c9140fa8235fca00a6f2600b1ac456a434b4f24c88ac7410d"
+    },
+    {
+      "name": "hazard-reset",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.717608,
+      "timeout_seconds": 480,
+      "log": "hazard-reset.log",
+      "sha256": "155b2f1952f953b22674a30e9e17d34bf5a293852cd44c51d4be8257ece098c5"
+    },
+    {
+      "name": "fair-hits",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.61583,
+      "timeout_seconds": 480,
+      "log": "fair-hits.log",
+      "sha256": "f1a79ddd20950af4fc5ca0ca9b08dfb95516cb3368996a690205a59215583903"
+    },
+    {
+      "name": "guard-fair",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.618487,
+      "timeout_seconds": 480,
+      "log": "guard-fair.log",
+      "sha256": "fa033623b2d3d8311747ef1c5c246e0fc7922b91258e92995ee516a2d241f8df"
+    },
+    {
+      "name": "checkpoint",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.772459,
+      "timeout_seconds": 480,
+      "log": "checkpoint.log",
+      "sha256": "51c38b88b66d8251a1097537a46059b8a016740b4a294964d6d17e4adcffc362"
+    },
+    {
+      "name": "slump",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.816824,
+      "timeout_seconds": 480,
+      "log": "slump.log",
+      "sha256": "a03499624df66ebc951bfa5f55cd6912ef44d470cfd8a7395805f022edffc7f4"
+    },
+    {
+      "name": "perch-cam",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.723165,
+      "timeout_seconds": 480,
+      "log": "perch-cam.log",
+      "sha256": "bd6ee1fcb303a9285c6a9b8292265877a02cb24c7c13b486368c9cf1ff4ee272"
+    },
+    {
+      "name": "archives-climb",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.667859,
+      "timeout_seconds": 480,
+      "log": "archives-climb.log",
+      "sha256": "7ba3048a2609c0ea1a32ced281408709fa61d3740a81660e9f2de04d908a51e5"
+    },
+    {
+      "name": "mem-trim",
+      "status": "fail",
+      "exit_code": 1,
+      "seconds": 0.769646,
+      "timeout_seconds": 780,
+      "log": "mem-trim.log",
+      "sha256": "a7f567c536807007a1398ff1999b362df0c4eb6f086cca6dd4da44457529592b"
+    },
+    {
+      "name": "server-identity",
+      "when": "end",
+      "status": "pass",
+      "files": {
+        "index.html": "32a458bfa598cd0a723c122871e54f0d2f78fd4e0c9a080c1a89b238c6435daa",
+        "odyssey.html": "85098a9c20a903fbd95ad6fe663228165765b2c48820d45e307672ccac74350b",
+        "sw.js": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+        "assets/eyes.json": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+        "assets/lowres/alBite.webp": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67"
+      }
+    }
+  ],
+  "limitations": [
+    "Most harnesses stage saves or positions. campaign-ch1 is the only uninterrupted real-input playthrough, and only when this run includes it.",
+    "The opening phone check uses a mobile viewport with keyboard traversal; it is not a full touch-control playthrough.",
+    "Visual quality and all 15 role reviews require separate signed findings."
+  ],
+  "server_sha256": "32a458bfa598cd0a723c122871e54f0d2f78fd4e0c9a080c1a89b238c6435daa",
+  "complete_requested_scope": true,
+  "passed": false,
+  "finished_utc": "2026-12-18T09:05:41.857110+00:00"
+}

@@ -1,0 +1,6 @@
+
+── landing-release-contract  — production URLs hide the studio Landing Points tool; the QA harness opts in explicitly
+PASS production URLs hide Landing Points and the QA harness opts in explicitly
+   (landing-release-contract: 0.1 s)
+
+all 1 harnesses ran

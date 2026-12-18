@@ -1,0 +1,105 @@
+
+── ios-ready  — the Xcode project, icon and privacy manifest meet the App Store's checks; every Ogg has an AAC copy and an iPhone is handed it
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-kj1FqA --remote-debugging-pipe --no-startup-window
+<launched> pid=5350
+[pid=5350][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator
+[pid=5350][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+Call log:
+[2m  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-kj1FqA --remote-debugging-pipe --no-startup-window[22m
+[2m  - <launched> pid=5350[22m
+[2m  - [pid=5350][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator[22m
+[2m  - [pid=5350][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found[22m
+[2m  - [pid=5350] <gracefully close start>[22m
+[2m  - [pid=5350] <kill>[22m
+[2m  - [pid=5350] <will force kill>[22m
+[2m  - [pid=5350] exception while trying to kill process: Error: kill ESRCH[22m
+[2m  - [pid=5350] <process did exit: exitCode=127, signal=null>[22m
+[2m  - [pid=5350] starting temporary directories cleanup[22m
+[2m  - [pid=5350] finished temporary directories cleanup[22m
+[2m  - [pid=5350] <gracefully close end>[22m
+
+    at /workspace/scratch/b4e9aa23d77e/hzd18/tests/ios-ready.cjs:68:34
+    at Object.<anonymous> (/workspace/scratch/b4e9aa23d77e/hzd18/tests/ios-ready.cjs:102:3) {
+  log: [
+    '  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-kj1FqA --remote-debugging-pipe --no-startup-window',
+    '  - <launched> pid=5350',
+    '  - [pid=5350][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator',
+    '  - [pid=5350][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found',
+    '  - [pid=5350] <gracefully close start>',
+    '  - [pid=5350] <kill>',
+    '  - [pid=5350] <will force kill>',
+    '  - [pid=5350] exception while trying to kill process: Error: kill ESRCH',
+    '  - [pid=5350] <process did exit: exitCode=127, signal=null>',
+    '  - [pid=5350] starting temporary directories cleanup',
+    '  - [pid=5350] finished temporary directories cleanup',
+    '  - [pid=5350] <gracefully close end>'
+  ]
+}
+FAILED: ── ios-ready — the Xcode project, the icon, the privacy manifest, and sound an iPhone can decode
+  ok   one bundle id, the same in the project and the Capacitor config  io.github.zaferdajani.clawbyte
+  ok   the app version is the package version, three numbers  1.0.0 / 1.0.0
+  ok   iOS 14 or later everywhere (the art is WebP, which WKWebView decodes from 14)  project 14, pods 14
+  ok   UISupportedInterfaceOrientations is landscape only  UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight
+  ok   UISupportedInterfaceOrientations~ipad is landscape only  UIInterfaceOrientationLandscapeLeft,UIInterfaceOrientationLandscapeRight
+  ok   full screen is required (an iPad app that will not rotate must say so)
+  ok   export compliance is answered: no non-exempt encryption
+  ok   64-bit only (armv7 is refused)
+  ok   the display name is the game's
+  ok   no usage-description keys: the app asks for no camera, microphone, location, photos or tracking
+  ok   a privacy manifest ships in the app target
+  ok   ...declaring no tracking and no collected data
+  ok   the storyboard opens the game's own view controller
+  ok   ...which lets the score and the opening film start without a tap
+  ok   ...keeps the edges for the touch controls and the screen awake
+  ok   the App Store icon is 1024 square with no alpha channel  1024x1024 colour type 2
+  ok   ...and is the game's art, not the template's placeholder  3% near-white
+  ok   ...derived from the archived master
+  ok   the launch image is the game's too, opaque
+  ok   RULE ONE: Android wears the same icon
+  ok   every Ogg the game plays has its AAC copy, and the index is current  375 files
+  ok   ...each one AAC and the same length as its source (within 90 ms of codec padding)  worst 35 ms
+browserType.launch: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-kj1FqA --remote-debugging-pipe --no-startup-window
+<launched> pid=5350
+[pid=5350][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator
+[pid=5350][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+Call log:
+[2m  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-kj1FqA --remote-debugging-pipe --no-startup-window[22m
+[2m  - <launched> pid=5350[22m
+[2m  - [pid=5350][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator[22m
+[2m  - [pid=5350][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found[22m
+[2m  - [pid=5350] <gracefully close start>[22m
+[2m  - [pid=5350] <kill>[22m
+[2m  - [pid=5350] <will force kill>[22m
+[2m  - [pid=5350] exception while trying to kill process: Error: kill ESRCH[22m
+[2m  - [pid=5350] <process did exit: exitCode=127, signal=null>[22m
+[2m  - [pid=5350] starting temporary directories cleanup[22m
+[2m  - [pid=5350] finished temporary directories cleanup[22m
+[2m  - [pid=5350] <gracefully close end>[22m
+
+    at /workspace/scratch/b4e9aa23d77e/hzd18/tests/ios-ready.cjs:68:34
+    at Object.<anonymous> (/workspace/scratch/b4e9aa23d77e/hzd18/tests/ios-ready.cjs:102:3) {
+  log: [
+    '  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-kj1FqA --remote-debugging-pipe --no-startup-window',
+    '  - <launched> pid=5350',
+    '  - [pid=5350][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator',
+    '  - [pid=5350][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found',
+    '  - [pid=5350] <gracefully close start>',
+    '  - [pid=5350] <kill>',
+    '  - [pid=5350] <will force kill>',
+    '  - [pid=5350] exception while trying to kill process: Error: kill ESRCH',
+    '  - [pid=5350] <process did exit: exitCode=127, signal=null>',
+    '  - [pid=5350] starting temporary directories cleanup',
+    '  - [pid=5350] finished temporary directories cleanup',
+    '  - [pid=5350] <gracefully close end>'
+  ]
+}
+
+   (ios-ready: 60.7 s)
+
+1 harness(es) failed

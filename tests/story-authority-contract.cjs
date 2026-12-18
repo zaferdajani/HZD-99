@@ -36,6 +36,18 @@ if (!/^\|\s*14b\s*\|\s*bell_line\s*\|/m.test(human)) fail('human sheet omits the
 const breakRow = human.split('\n').find(line => /^\|\s*18\s*\|\s*break\s*\|/.test(line));
 if (!breakRow || !breakRow.includes('`crystal`') || breakRow.includes('`sageTame_GA1D`')) fail('human NULLFANG break requirements drifted from runtime');
 
+const packBeat = machine.beats.find(beat => beat.id === 'volt_pack');
+const packRow = human.split('\n').find(line => /^\|\s*5\s*\|\s*volt_pack\s*\|/.test(line));
+if (!packBeat || !/gives HZD-99 the permanent Volt Pack as thanks/.test(packBeat.knows)
+    || !['heal', 'pack', 'tutBuy'].every(flag => packBeat.sets.includes(flag))
+    || /12 scrap|BUY THIS FIRST|counter opens|costs?\b/i.test(packBeat.knows + ' ' + packBeat.pointer)) {
+  fail('machine story sheet still carries the obsolete Volt Pack purchase');
+}
+if (!packRow || !/gives HZD-99 the permanent Volt Pack as thanks/.test(packRow)
+    || /12 scrap|BUY THIS FIRST|counter opens|costs?\b/i.test(packRow)) {
+  fail('human story sheet still carries the obsolete Volt Pack purchase');
+}
+
 const values = [...manhwa.matchAll(/(?:pn_s_free|pc_blade|pc_oath):\s*'((?:\\.|[^'])*)'/g)].map(match => match[1]);
 if (values.length !== 15) fail('expected 15 visible purification strings, found ' + values.length);
 
@@ -79,6 +91,15 @@ if (!script.includes("Take my Volt Pack. It's yours.")
     || !script.includes('Hits fill your ring. Spend it: heal, or burst.')
     || /The seven chamber sages/.test(script)) {
   fail('story script still carries purchase-era pack or Sage/Agent authority');
+}
+if (/Preserve purchase-before-heal\/Burst/.test(canon)
+    || /repair\/Burst pack must be bought|Buy the pack and learn its cost|Purchase and abilities pass/.test(parity)
+    || /only then does Ratchet sell the pack|THE ROUTE RULING \(2026-09-30\) — the sage comes before the bell|So the canonical order[\s\S]{0,160}blade → the Sage/.test(manhuaDoc)) {
+  fail('active story/manhwa authority still presents the superseded purchase or route as current');
+}
+if (!/HISTORICAL ROUTE RULING \(2026-09-30\) — superseded November 25/.test(manhuaDoc)
+    || !/current order is \*\*GRAVEHORN → raw marble → forge\s*→ CHIME → TALLYMAN → NULLFANG → optional Alpha\*\*/.test(manhuaDoc)) {
+  fail('manhua history is not clearly separated from the current route authority');
 }
 
 const pageNo = slide => +(slide.src.match(/page-(\d+)\./) || [0, 0])[1];
