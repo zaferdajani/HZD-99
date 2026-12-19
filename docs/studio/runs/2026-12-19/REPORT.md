@@ -38,6 +38,14 @@ The 15 senior responsibilities were instantiated in six independent read-only
 groups: story/cinema (1/6/9), player/UI (2/15), quest/NPC (3/13/14),
 combat/boss (4/5/12), art/VFX (8/10), and world/producer (7/11).
 
+Remote content commit `0413d66452335621e4789a4a2d80946db3f6af1c`
+was fetched back and matched the local content tree
+`b0a6dfdb7051cc239a609a764741244f08168d94` exactly. The parent-to-content
+ledger covers 441 paths / 24,564,906 bytes with zero byte-count/SHA-256
+mismatches and zero conflict/prefix-truncation markers. A temporary corrupt
+API-upload commit was removed by force-with-lease before this readback and is
+not reachable from the published branch.
+
 ## What changed in this review
 
 1. Added `combatTurnWindowStep(e, dt)` with a zero clamp and routed Enemy/Sage
