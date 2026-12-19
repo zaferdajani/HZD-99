@@ -56,4 +56,28 @@ for(const mode of ['claws','single','dual','joined']) { ctx.G.save.weaponMode=mo
 assert.deepEqual(values,[19,27,32,38]);
 ctx.G.save.weaponMode='claws'; assert.equal(run('player.attackDmg("burst")'),61);
 assert.ok(run('player.attackDmg("burst") >= 2 * player.attackDmg("slash")'));
+
+// A turned plate denies the one deflected blow, then must reopen Volt earning
+// at every supported simulation rate. Exercise the real helper directly so a
+// future refactor cannot hide a rate-dependent latch behind a browser harness.
+for (const hz of [30, 60, 120]) {
+  run('var tw={turnedT:.25}; player.volts=0');
+  run('if (!((tw.turnedT||0)>.2)) player.gainVolts(11)');
+  assert.equal(run('player.volts'), 0, hz + ' Hz: turned blow buys no Volt');
+  for (let i=0; i<Math.ceil(.25*hz)+1; i++) run(`combatTurnWindowStep(tw,${1/hz})`);
+  assert.equal(run('tw.turnedT'), 0, hz + ' Hz: turned window clamps closed');
+  run('if (!((tw.turnedT||0)>.2)) player.gainVolts(11)');
+  assert.equal(run('player.volts'), 11, hz + ' Hz: next clean blow buys exactly 11 Volt');
+}
+
+const entitiesSrc=fs.readFileSync(path.join(__dirname,'../js/entities.js'),'utf8');
+const enemyUpdate=entitiesSrc.slice(entitiesSrc.indexOf('class Enemy'), entitiesSrc.indexOf('class Boss'));
+const bossClass=entitiesSrc.slice(entitiesSrc.indexOf('class Boss'));
+const bossUpdate=bossClass.slice(bossClass.indexOf('  update(dt) {'));
+assert.ok(enemyUpdate.includes('combatTurnWindowStep(this, dt)'),
+  'Enemy/Sage path must decay the turned window');
+const bossDecay=bossUpdate.indexOf('combatTurnWindowStep(this, dt)');
+assert.ok(bossDecay >= 0 && bossDecay < bossUpdate.indexOf("this.kind === 'mirejaw'")
+  && bossDecay < bossUpdate.indexOf("this.kind === 'horn'"),
+  'Boss decay must run before GRAVEHORN and MIREJAW early returns');
 console.log('PASS production combat: damage/armor, protected targets, charged contact, bounded effects/log, weapon progression');

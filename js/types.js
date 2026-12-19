@@ -380,6 +380,16 @@ function dealDmg(e, dm, atkEl, x, y, noPenalty, move) {
   return out;
 }
 
+// A TURNED BLOW IS A WINDOW, NOT A FIGHT-LONG LATCH. `dealDmg` stamps .25 s
+// when armour turns a hit; the Player's Volt gate deliberately rejects that
+// one hit while `turnedT > .2`. Every body that can own a hide calls this
+// before its specialised update can return, including GRAVEHORN and MIREJAW.
+// Clamp at zero so the gate is identical at 30, 60 and 120 Hz.
+function combatTurnWindowStep(e, dt) {
+  if (e && (e.turnedT || 0) > 0) e.turnedT = Math.max(0, e.turnedT - dt);
+  return e ? (e.turnedT || 0) : 0;
+}
+
 // ---------------------------------------------------------------------------
 // The Song. HZD-99 is a repair unit, so her signature is a diagnostic tool: the
 // fabricators were tuned by tone, and mimics have no idea what music is.

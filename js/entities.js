@@ -8699,6 +8699,7 @@ class Enemy {
       return;
     }
     this.anim += dt; this.hurtT -= dt;
+    combatTurnWindowStep(this, dt);
     if(typeof sageDuelTick==='function')sageDuelTick(this,dt);
     // a pack wolf's own clocks, and the blow that rolls it (js/wolfhunt.js)
     if (typeof wolfFrame === 'function') wolfFrame(this, dt);
@@ -13565,6 +13566,10 @@ class Boss {
   }
   update(dt) {
     this.anim += dt; this.hurtT -= dt;
+    // This must precede every specialised early return below. GRAVEHORN and
+    // MIREJAW both own turned hides, so counting it down only in the ordinary
+    // Boss path leaves their first deflection latched for the whole fight.
+    combatTurnWindowStep(this, dt);
     if (typeof bossMotionBegin === 'function') bossMotionBegin(this, dt);
     const lionMotion = this.kind === 'glitch' && !this.meet;
     if (lionMotion) beastMotionBegin(this);
