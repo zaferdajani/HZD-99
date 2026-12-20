@@ -86,6 +86,7 @@ function servedCheck(when) {
 }
 
 const SUITE = [
+  ['language-root-contract', 'language changes keep the document language, direction and canvas name synchronized', {noBrowser:true}],
   ['review-artifact-integrity-contract', 'review branches retain complete source and all four generated HTML variants before remote hash readback', {noBrowser:true}],
   ['studio-authority-contract', 'active studio and rebuild handoff preserve canonical first-kingdom order, eye trails and TALONHOST sword purification', {noBrowser:true}],
   ['story-authority-contract', 'human story order matches runtime and all five manhwa locales use purification terminology', {noBrowser:true}],

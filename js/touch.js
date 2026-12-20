@@ -463,7 +463,7 @@ function tapMenu(x, y) {
     if (i >= 0 && i < LANGS.length && Math.abs(y - (210 + i * 52)) <= 24) {
       // tap a row to select it, tap the highlighted row again to confirm & close
       if (i === G.langIdx) tPress('VOK');
-      else { G.langIdx = i; LANG = LANGS[i].id; saveMeta(); sfx('ui'); }
+      else { G.langIdx = i; setLanguage(LANGS[i].id); saveMeta(); sfx('ui'); }
     }
   } else if (st === 'DIFF') {
     const i = Math.floor((y - 150) / 105);

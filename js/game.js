@@ -527,7 +527,7 @@ function loadMeta() {
   try {
     const m = JSON.parse(localStorage.getItem(META_KEY));
     if (m) {
-      LANG = m.lang || 'en'; MUTED = !!m.muted; MUSIC_ON = m.music !== false;
+      setLanguage(m.lang || 'en'); MUTED = !!m.muted; MUSIC_ON = m.music !== false;
       // a screen setting belongs to the SCREEN, so it rides in meta with the
       // language and the mute rather than in the save — it must survive a new
       // game, and it must not travel to a different device with one
@@ -4187,8 +4187,8 @@ function openLangSel(back) {
   G.state = 'LANGSEL';
 }
 function updateLangSel() {
-  if (inP('DOWN')) { G.langIdx = (G.langIdx + 1) % LANGS.length; LANG = LANGS[G.langIdx].id; saveMeta(); sfx('ui'); }
-  if (inP('UP')) { G.langIdx = (G.langIdx + LANGS.length - 1) % LANGS.length; LANG = LANGS[G.langIdx].id; saveMeta(); sfx('ui'); }
+  if (inP('DOWN')) { G.langIdx = (G.langIdx + 1) % LANGS.length; setLanguage(LANGS[G.langIdx].id); saveMeta(); sfx('ui'); }
+  if (inP('UP')) { G.langIdx = (G.langIdx + LANGS.length - 1) % LANGS.length; setLanguage(LANGS[G.langIdx].id); saveMeta(); sfx('ui'); }
   if (inP('OK') || inP('BACK')) { sfx('ok'); saveMeta(); G.state = G.langBack || 'MENU'; }
 }
 function updateDiff() {

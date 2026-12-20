@@ -11,8 +11,24 @@ window.LANGS = [
 ];
 function langName(id) { const l = LANGS.find(x => x.id === id); return l ? l.name : id; }
 function isRTL() { const l = LANGS.find(x => x.id === LANG); return !!(l && l.rtl); }
+// Keep the browser's accessibility tree in the same language as the canvas.
+// The game used to update only its own LANG variable, leaving screen readers
+// and bidirectional text selection stuck in English/LTR after a live change.
+function syncDocumentLanguage() {
+  if (typeof document === 'undefined' || !document.documentElement) return;
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = isRTL() ? 'rtl' : 'ltr';
+  const gameCanvas = document.getElementById && document.getElementById('cv');
+  if (gameCanvas) gameCanvas.setAttribute('aria-label', t('game_canvas'));
+}
+function setLanguage(id) {
+  LANG = LANGS.some(x => x.id === id) ? id : 'en';
+  syncDocumentLanguage();
+  return LANG;
+}
 const I18N = {
 en: {
+  game_canvas: 'CLAWBYTE game canvas',
   save_ok: 'Progress saved', save_failed: 'Progress could not be saved. Check browser storage before closing.',
   nf_rematch: 'It remembers the corridor.',
   film_meet: 'The Corridor',
@@ -530,6 +546,7 @@ en: {
   map_ctl: '{MOVE} / drag pan   ·   wheel / {JUMP} · {ATK} zoom   ·   {INT} fit   ·   {CLAW} recentre   ·   {MAP} close',
 },
 ar: {
+  game_canvas: 'لوحة لعبة CLAWBYTE',
   save_ok: 'تم حفظ التقدم', save_failed: 'تعذر حفظ التقدم. تحقق من مساحة المتصفح قبل الإغلاق.',
   nf_rematch: 'إنه يتذكّر الممرّ.',
   film_meet: 'الممرّ',
@@ -1004,6 +1021,7 @@ ar: {
   map_ctl: '{MOVE} أو السحب للتحريك · العجلة أو {JUMP} · {ATK} تقريب · {INT} ملء الشاشة · {CLAW} توسيط · {MAP} إغلاق',
 },
 tr: {
+  game_canvas: 'CLAWBYTE oyun alanı',
   // MIS-01: Ratchet's survey errand (see the English block)
   q_ask_ratchet_deep: 'Çayırın altında, çöküşten beri kimsenin inmediği bir kuyu var. Ocakçılar ölçümlerini dibinde bıraktı. Benim için oku.',
   q_goal_ratchet_deep: 'Derin kuyunun dibindeki ocakçı ölçümünü oku — merkezin altındaki mağarada kırılgan zeminden aşağı in.',
@@ -1165,6 +1183,7 @@ tr: {
   vault_hint: '{INT} — Mühürlü Kasa', door_locked: 'Mühürlü. Daha büyük bir güç onu kapalı tutuyor.',
 },
 zh: {
+  game_canvas: 'CLAWBYTE 游戏画布',
   // MIS-01: Ratchet's survey errand (see the English block)
   q_ask_ratchet_deep: '草原底下有一口竖井，自从陷落以来没人下去过。采石工把勘测记录留在了井底。替我读一读。',
   q_goal_ratchet_deep: '读取深井底部采石工的勘测记录——从中枢下方洞穴里的脆裂地面往下走。',
@@ -1326,6 +1345,7 @@ zh: {
   vault_hint: '{INT} — 封印宝库', door_locked: '已封印。更强大的力量将它锁住。',
 },
 ru: {
+  game_canvas: 'Игровое поле CLAWBYTE',
   // MIS-01: Ratchet's survey errand (see the English block)
   q_ask_ratchet_deep: 'Под лугом есть шахта, куда никто не спускался с самого падения. Каменотёсы оставили на дне свою разведку. Прочти её для меня.',
   q_goal_ratchet_deep: 'Прочти разведку каменотёсов на дне глубокой шахты — вниз через хрупкий пол в пещере под узлом.',
@@ -2140,6 +2160,7 @@ function t(k) {
   const v = (I18N[LANG] && I18N[LANG][k]) != null ? I18N[LANG][k] : I18N.en[k];
   return v != null ? v : k;
 }
+syncDocumentLanguage();
 // A NEW ARM TEACHES ITSELF (js/armlesson.js, owner 2026-11-27): the lesson chip's
 // two words after the arm's name, and the card's line in HER controls — {CAST}
 // and {ARM} are filled from the device she holds (ctlFill), never "V or K".
