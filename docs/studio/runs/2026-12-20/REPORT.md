@@ -37,6 +37,7 @@ No asset was regenerated. No production branch was merged or deployed.
 | Production / integration | `main`, `odyssey`, `claude/clawbyte-repo-migration-byhyl8` = `ba96616eaef24c12aa9a3b1a0f6a62272960a218` |
 | Previous verified review | `codex/studio-review-2026-12-19` = `d3d3493b561e13d125ab3b303e9c7c7a0a84475e` |
 | Review branch | `codex/studio-review-2026-12-20`, based once on the verified December 19 head |
+| Remote content commit / tree | `a62f0d72035a21c27645a97ca60fb8daf933d11e` / `b7a7bed83a7e2703d9a2bf6f764fe2ea0da1d500`; fetched tree exactly matched local |
 | Production / integration delta | none |
 | Install | `npm ci` passed: 161 packages; `ffmpeg-static` install script remained withheld |
 | Build / package | all four HTML outputs built; app package = 2,036 assets + 2 pages, 304.3 MB |
@@ -216,4 +217,9 @@ publication readiness.
   animation, eye-anchor, or audio-ownership defects.
 - Never integrate `codex/studio-review-2026-12-12`; its large files are known
   to be truncated.
+
+The parent-to-content readback covers 16 changed paths / 20,559,292 bytes.
+Every uploaded blob's Git SHA matched the local Git blob before the tree was
+created, and the fetched remote tree matched the local content tree exactly.
+`REMOTE_READBACK.md` and `remote-readback.tsv` retain the byte/SHA-256 ledger.
 
