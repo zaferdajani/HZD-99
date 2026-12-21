@@ -87,6 +87,11 @@ if (!/owner, 2026-11-20; supersedes the 2026-09-19 purchase/.test(canon)
     || /first item HZD-99 buys/.test(canon)) {
   fail('story canon does not preserve the later Volt Pack gift ruling');
 }
+if (/Unsung is killed, not purified, like (?:its|the) agents/i.test(canon)
+    || !/They are still PURIFIED, not killed/.test(canon)
+    || !/Unsung is killed, not purified; unlike the\s+agents, his ending is final/.test(canon)) {
+  fail('story canon contradicts the purified-Agent and final-Unsung rulings');
+}
 if (!script.includes("Take my Volt Pack. It's yours.")
     || !script.includes('Hits fill your ring. Spend it: heal, or burst.')
     || /The seven chamber sages/.test(script)) {

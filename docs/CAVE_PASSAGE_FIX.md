@@ -25,7 +25,8 @@ y=256, where the real floor begins at y=416. At CV1 tile14 and CV2 tile48 it
 read y=160 instead of y=512. This was a collision problem as well as a visual
 one: the resulting curve is also the surface the character stands on.
 
-`tests/cave-ground.cjs` checks 1,006 columns across all 25 cave rooms.
+`tests/cave-ground.cjs` checks every declared floor column across all 25 cave
+rooms (1,004 columns in the current world data).
 `tests/seam-route.cjs` checks reciprocal doors, quest order, retained exits,
 the save point, entrance clearance and prop spacing.
 `tests/cave-passage.cjs` drives the real player beneath all four crystal-cave
