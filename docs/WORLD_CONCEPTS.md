@@ -161,7 +161,7 @@ A hidden seam of crystal at the far end of the conduits: geodes, mine shafts and
 
 One kingdom of every kind of insect, made in plate and hinge: the hive whose bees carried Mother's song, the forest floor of giant metal leaves where the beetles live, the mantis's glasshouse of machine orchids, the wasps' paper catacomb, the spiders' cave of silk, and at its heart the scorpion's spire in a desert of scrap sand.
 
-**The journey.** She is let into the hive, goes down to the forest floor among the beetles, faces the mantis in the glasshouse, descends into the wasp catacomb to the hornet queen, crosses the spider cave to the black widow, meets the smoke-keeper agent, and frees the scorpion sage. The scorpion was one of the sages who went down with the Song.
+**The journey.** She is let into the hive, goes down to the forest floor among the beetles, faces the mantis in the glasshouse, descends into the wasp catacomb to the hornet queen, crosses the spider cave to the black widow, meets the Eye's agent SMOKER, and frees the scorpion sage. The scorpion was one of the sages who went down with the Song.
 
 | chapter | the place | its fight |
 |---|---|---|

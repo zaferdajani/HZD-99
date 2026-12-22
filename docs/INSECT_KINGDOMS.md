@@ -84,7 +84,7 @@ Real guard bees plug the hive's entrance with their own heads.
 - **Weak point:** it turns its back to lay each wall, and its abdomen is open
   for that beat. Blows to the front ring off its plated head.
 - **Gives:** the first HIVE SEAL. Beaten, it says the hive no longer keeps
-  its own door: *the smoke-keeper does*.
+  its own door: *the Eye's agent SMOKER does*.
 
 ### Mini-boss 2 — DRONEMASS, the swarm
 One enemy made of a hundred drones.

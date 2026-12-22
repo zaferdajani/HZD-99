@@ -439,7 +439,7 @@ purified. It never sits between the forge and the Chapter One guardian route.
 There is no fork here; taming is the only ending. *THE PACK IS YOURS — It yielded.
 Every wolf in the machine world knows it now — they will not raise a tooth to you
 again.* A Power Cell, sixty scrap, and every wolf in every room turns friendly. A cave
-mouth opens in the den: the Pack Sage's grotto (*It ran with the wolves before the
+mouth opens in the den: LEASH's grotto, the Eye's wolf-pack agent (*It ran with the wolves before the
 song. It gives what a pack values: mending, and something for the road.*)
 **Story.** The first thing she wins is not a kill. The pack was never the Song's; it
 was a pack, and it answers to whoever stands.

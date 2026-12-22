@@ -66,7 +66,7 @@ No vertical link anywhere leads into A4; its only exit is L.
 | **A11** behind CHIME's wall | A9's hollow west wall | a hidden pocket | **coin relic** | `sr_coin` | — |
 | **A12** cellar under the camp | A3's brittle floor | a spike pit only the dash crosses (NULLFANG's gift) | **star relic** | `sr_star` | the reason to come back with the dash |
 | **A13** under the vent climb | A6's west hollow wall | the Deaf watch log (terminal 21): they watched Servo on the gantries; his receiver was already unplugged, his cell ran dry | **story evidence** (points at Servo's cell) + coin | `sr_coin` | — |
-| **A10 / GA2 / GA2T / GA2D** the Alpha's den (optional) | A2's depth door; Ratchet's offer appears only after NULLFANG (`bossGlitch`) | the Alpha; behind it the wardens' cache: a rest pod, the wardens' route ledger (terminal 22), the Pack Sage | **the pack becomes friendly** (every wolf, everywhere) + cell + 60 scrap; the Pack Sage's mending kit + 80 scrap | `alpha`, `bossAlpha`, `sageTame_GA2D` | never required; the road A2 → A3 → A4 does not pass it |
+| **A10 / GA2 / GA2T / GA2D** the Alpha's den (optional) | A2's depth door; Ratchet's offer appears only after NULLFANG (`bossGlitch`) | the Alpha; behind it the wardens' cache: a rest pod, the wardens' route ledger (terminal 22), LEASH — the Eye's wolf-pack agent | **the pack becomes friendly** (every wolf, everywhere) + cell + 60 scrap; LEASH's mending kit + 80 scrap | `alpha`, `bossAlpha`, `sageTame_GA2D` | never required; the road A2 → A3 → A4 does not pass it |
 
 ### Errands remember early finds
 

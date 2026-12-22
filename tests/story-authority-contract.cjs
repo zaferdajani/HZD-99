@@ -7,6 +7,7 @@ const root = path.join(__dirname, '..');
 const human = fs.readFileSync(path.join(root, 'docs/STORY_SHEET.md'), 'utf8');
 const machine = require('./story-sheet.json');
 const manhwa = fs.readFileSync(path.join(root, 'js/text-manhwa.js'), 'utf8');
+const lite = fs.readFileSync(path.join(root, 'js/text-lite.js'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'docs/STORY_SCRIPT.md'), 'utf8');
 const caves = fs.readFileSync(path.join(root, 'docs/CAVES_CH1.md'), 'utf8');
 const parity = fs.readFileSync(path.join(root, 'docs/COMIC_PARITY_AUDIT.md'), 'utf8');
@@ -15,6 +16,12 @@ const manhuaDoc = fs.readFileSync(path.join(root, 'docs/MANHUA.md'), 'utf8');
 const campaign = fs.readFileSync(path.join(root, 'tests/campaign-ch1.cjs'), 'utf8');
 const comicManifest = require('../assets/manhua/chapters.json');
 const panels = fs.readFileSync(path.join(root, 'js/panels.js'), 'utf8');
+const humWorld = fs.readFileSync(path.join(root, 'js/hum-world.js'), 'utf8');
+const humBosses = fs.readFileSync(path.join(root, 'js/hum-bosses.js'), 'utf8');
+const humRoad = fs.readFileSync(path.join(root, 'js/hum-road.js'), 'utf8');
+const smoker = fs.readFileSync(path.join(root, 'js/smoker.js'), 'utf8');
+const insectKingdoms = fs.readFileSync(path.join(root, 'docs/INSECT_KINGDOMS.md'), 'utf8');
+const worldConcepts = fs.readFileSync(path.join(root, 'docs/WORLD_CONCEPTS.md'), 'utf8');
 
 function fail(message) {
   console.error('FAIL story authority: ' + message);
@@ -64,6 +71,29 @@ for (let i = 0; i < localeChecks.length; i++) {
   const check = localeChecks[i];
   if (group.some(value => !check.required.test(value))) fail(check.name + ' does not say purify in all three replay strings');
   if (group.some(value => check.forbidden.test(value))) fail(check.name + ' still says free/liberate in a replay string');
+}
+
+const ratchetAgentLines = lite.split('\n').filter(line => line.includes('sl_ratchet_bell:'));
+if (ratchetAgentLines.length !== 5
+    || ratchetAgentLines.some(line => !/agent|عميل|ajan|特工|агент/i.test(line))
+    || ratchetAgentLines.some(line => /keeper|guardian|حارس|bekçi|看守|хранител/i.test(line))) {
+  fail('Ratchet post-CHIME hint does not name the Eye\'s agent in all five locales');
+}
+const humAgentSource = [humWorld, humBosses, humRoad, smoker].join('\n');
+const humAgentLines = humAgentSource.split('\n').filter(line => /hum_smoke_door:|hum_seal1d:|hum_wick_wake2:|sg_t_GF1Dd:/.test(line));
+const humRouteLines = humRoad.split('\n').filter(line => line.includes('hum_wick_need:'));
+if (humAgentLines.length !== 20
+    || humAgentLines.some(line => !/agent|عميل|ajan|特工|агент/i.test(line))
+    || humAgentLines.some(line => /smoke-keeper|حارس|bekçi|看守|守烟者|烟守者|хранител/i.test(line))
+    || humRouteLines.length !== 5
+    || humRouteLines.some(line => /smoke-keeper|حارس|bekçi|看守|守烟者|烟守者|хранител/i.test(line))) {
+  fail('Hum runtime does not identify SMOKER as the Eye\'s agent in all five locales');
+}
+const activeAgentAuthority = [human, JSON.stringify(machine), script, caves, insectKingdoms, worldConcepts].join('\n');
+if (/Pack Sage|smoke-keeper|duman bekçisi|守烟者|烟守者|хранитель дыма/i.test(activeAgentAuthority)
+    || !/LEASH's grotto, the Eye's wolf-pack agent/.test(script)
+    || !/Eye's agent SMOKER/.test(activeAgentAuthority)) {
+  fail('active story authority retains a superseded Sage/keeper identity for an Eye agent');
 }
 
 const route = 'GRAVEHORN → raw marble → forge';
@@ -128,6 +158,9 @@ if (/Sage is under the lion's enclosure/.test(JSON.stringify(workshopDraft)) && 
 }
 if (!caves.includes('staged integration evidence') || !caves.includes('not an uninterrupted ordinary-input')) {
   fail('cave ledger overstates staged evidence');
+}
+if (/Pack Sage/i.test(caves) || !/LEASH — the Eye's wolf-pack agent/.test(caves)) {
+  fail('Alpha-den cave authority misidentifies LEASH as a Sage');
 }
 if (!/defeat GRAVEHORN[\s\S]{0,240}raw marble[\s\S]{0,240}forge the Purifier[\s\S]{0,240}silence CHIME[\s\S]{0,240}TALLYMAN[\s\S]{0,240}NULLFANG/.test(caves)) {
   fail('cave ledger route drifted');

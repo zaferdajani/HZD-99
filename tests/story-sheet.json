@@ -332,7 +332,7 @@
     "bossChime"
    ],
    "speaker": "CHIME (no words)",
-   "knows": "It is the Eye's instrument with nobody in it; while it rings, NULLFANG's binding is rewritten and the agent's ring stays dark. Its last note names its keeper, TALLYMAN, below the quarry.",
+   "knows": "It is the Eye's instrument with nobody in it; while it rings, NULLFANG's binding is rewritten and the agent's ring stays dark. Its last note names TALLYMAN, the Eye's agent, below the quarry.",
    "pointer": "Ratchet: 'Now go silence CHIME, the bell above' (sl_ratchet_forged); op_o_chime; gh_chime at the lair door; the climb opens with the forged blade (gate_chime_ward before it)",
    "lines": [
     "chime_keeper"
@@ -351,7 +351,7 @@
    "sets": [],
    "when": "ratchetSays",
    "speaker": "Ratchet (at the camp)",
-   "knows": "The bell is quiet; its keeper waits below the quarry.",
+   "knows": "The bell is quiet; the Eye's agent waits below the quarry.",
    "pointer": "The camp is on the road down from the climb to the quarry",
    "lines": [
     "@ratchetStanding"
@@ -372,7 +372,7 @@
    ],
    "speaker": "TALLYMAN, the Eye's agent",
    "knows": "Its calling betrayed hidden survivors; NULLFANG still resists; the bell that wrote the order back into him is already silent — go to his enclosure. (Older saves that reach it in another order hear the line for that order.)",
-   "pointer": "CHIME's last note: 'names TALLYMAN, below the quarry' (chime_keeper); Ratchet: 'Its keeper waits below the quarry' (sl_ratchet_bell); op_o_sage; gh_sage at the lair door; the quarry's ring is dark until the bell is silent (ring_bell_seal)",
+   "pointer": "CHIME's last note: 'names TALLYMAN, below the quarry' (chime_keeper); Ratchet: 'The Eye's agent waits below the quarry' (sl_ratchet_bell); op_o_sage; gh_sage at the lair door; the quarry's ring is dark until the bell is silent (ring_bell_seal)",
    "lines": [
     "@sageReveal"
    ],
@@ -845,7 +845,7 @@
     "humSeal1"
    ],
    "speaker": "WAXWARD (no words)",
-   "knows": "The hive's guard bee; beaten, it gives the first hive seal and says the smoke-keeper holds the hive's door.",
+   "knows": "The hive's guard bee; beaten, it gives the first hive seal and says the Eye's agent SMOKER holds the hive's door.",
    "pointer": "The road itself: the overhang road and the comb gallery (F1 -> F2) lead only to its hall",
    "lines": [],
    "introduces": []

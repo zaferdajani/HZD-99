@@ -669,9 +669,9 @@ function smokerDraw(c, e) {
 // ---- his words, in the five languages -------------------------------------------------
 if (typeof TEXT_LAYERS !== 'undefined') TEXT_LAYERS.push({
   robo: true,
-  en: { sg_t_GF1D: 'SMOKER — THE CARRIER NOTE', sg_t_GF1Dd: 'The Eye\'s smoke-keeper kept the hive dull and still. Purified, he gives up the bar of the song the hive carried: the map shows you where it is still pure.' },
-  ar: { sg_t_GF1D: 'المُدخِّن — نغمة الحاملات', sg_t_GF1Dd: 'حارس دخان العين أبقى الخلية خاملة ساكنة. بعد تطهيره يسلّم مقطع الأغنية الذي حملته الخلية: الخريطة تريكِ أين ما زالت نقية.' },
-  tr: { sg_t_GF1D: 'TÜTSÜCÜ — TAŞIYICI NOTA', sg_t_GF1Dd: 'Göz\'ün duman bekçisi kovanı uyuşuk ve sessiz tuttu. Arındırılınca kovanın taşıdığı şarkı ölçüsünü verir: harita, şarkının hâlâ saf olduğu yerleri gösterir.' },
-  zh: { sg_t_GF1D: '熏烟者 — 传颂之音', sg_t_GF1Dd: '天眼的守烟者让蜂巢昏沉而静默。净化后，他交出蜂巢传颂的那一段歌：地图会告诉你歌声仍然纯净的地方。' },
-  ru: { sg_t_GF1D: 'ДЫМАРЬ — НОТА НОСИТЕЛЕЙ', sg_t_GF1Dd: 'Хранитель дыма Ока держал улей сонным и тихим. Очищенный, он отдаёт такт песни, которую нёс улей: карта покажет, где она ещё чиста.' },
+  en: { sg_t_GF1D: 'SMOKER — THE CARRIER NOTE', sg_t_GF1Dd: 'The Eye\'s agent SMOKER kept the hive dull and still. Purified, he gives up the bar of the song the hive carried: the map shows you where it is still pure.' },
+  ar: { sg_t_GF1D: 'المُدخِّن — نغمة الحاملات', sg_t_GF1Dd: 'عميل العين SMOKER أبقى الخلية خاملة ساكنة. بعد تطهيره يسلّم مقطع الأغنية الذي حملته الخلية: الخريطة تريكِ أين ما زالت نقية.' },
+  tr: { sg_t_GF1D: 'TÜTSÜCÜ — TAŞIYICI NOTA', sg_t_GF1Dd: 'Göz\'ün ajanı SMOKER kovanı uyuşuk ve sessiz tuttu. Arındırılınca kovanın taşıdığı şarkı ölçüsünü verir: harita, şarkının hâlâ saf olduğu yerleri gösterir.' },
+  zh: { sg_t_GF1D: '熏烟者 — 传颂之音', sg_t_GF1Dd: '「眼」的特工 SMOKER 让蜂巢昏沉而静默。净化后，他交出蜂巢传颂的那一段歌：地图会告诉你歌声仍然纯净的地方。' },
+  ru: { sg_t_GF1D: 'ДЫМАРЬ — НОТА НОСИТЕЛЕЙ', sg_t_GF1Dd: 'Агент Ока SMOKER держал улей сонным и тихим. Очищенный, он отдаёт такт песни, которую нёс улей: карта покажет, где она ещё чиста.' },
 });
