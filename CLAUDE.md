@@ -78,3 +78,32 @@ Rooms, doors: skill `terrain-doors`.
 Assets: skill `platform-delivery`. Art: skills `art-bible`, `art-prompts`.
 Moves: skill `rig-animation`. Fights: skills `combat-design`, `boss-*`.
 His orders: `docs/OWNER_ORDERS.md`. History: `docs/SESSION_FLEET.md`.
+
+## The gamedev skill pack (`gamedev-skills/awesome-gamedev-agent-skills`)
+
+Installed 2026-12-23. Load `router` first for any gamedev task outside
+this file's own skills — it reads the request and hands off to one of
+the 82 skills under `.claude/skills/`.
+
+**HZD-99 has no engine** (`project.godot`, Unity's `Assets/`, `.uproject`,
+`go.mod`+ebiten, `Cargo.toml`+bevy, phaser/pixi/three imports — none of
+these exist here; `router`'s own engine-detection table says so). It is
+a hand-built vanilla Canvas2D game. So every ENGINE-SPECIFIC skill in
+the pack (`godot-*`, `unity-*`, `unreal-*`, `roblox-*`, `bevy-ecs`,
+`defold-core`, `love2d-core`, `pygame-core`, `phaser-*`, `pixijs-*`,
+`threejs-*`, `ebitengine-game`) is dead weight here and must never be
+followed literally — there is no Godot node tree or Unity GameObject to
+apply its advice to.
+
+The ENGINE-NEUTRAL skills are the ones that actually apply, each to its
+own aspect of this specific codebase, and each still has to be read
+against this file's own ledger above (his standing corrections outrank
+a generic skill's default advice every time):
+`game-feel` `camera-systems` `game-visuals` `game-ai`
+`ai-behavior-trees-utility-ai` `platformer` `level-design`
+`physics-tuning` `input-systems` `performance-optimization`
+`audio-design` `game-ui-ux` `save-systems` `dialogue-systems` `rpg`
+`puzzle` `shader-programming` (math only — no shader language here)
+`create-game-assets` (QA checklist only — art generation stays
+Higgsfield-only, per the ledger) `web-game-playtest` (cross-check
+against `tests/`, never a replacement for it) `game-docs`.
