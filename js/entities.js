@@ -607,6 +607,18 @@ function contactShadow(c, cx, feetY, w, alpha) {
 const JUMP_V = 920;        // apex 201 px = 6.28 tiles, with the float below
 const JUMP_FLOAT = 150;    // |vy| under this and gravity goes soft: the hang
 const JUMP_CUT = 280;      // a released button still leaves a usable hop
+// TUNNEL-SAFE TERMINAL FALL SPEED (gamedev skill pack audit, `platformer`'s
+// "falling through thin floors" gotcha, 2026-12-23). moveEnt's vertical
+// resolver is a discrete per-SIM_STEP check, not a sweep: it only tests the
+// tile row her feet land ON after the step, not every row crossed. That is
+// provably tunnel-proof against a one-tile-thick floor only while a single
+// step moves her at most one tile (TILE / SIM_STEP = 32 / (1/30) = 960 px/s).
+// The two uncapped fall states here used 980 and 1020 — both over that line,
+// so a long enough fall could in principle skip clean through a thin floor
+// on an unlucky frame. Nobody has reported it; the margin was simply never
+// checked against the tile grid before. A hair under the line for float
+// safety, and ~2-6% slower terminal fall is not something a player feels.
+const TERMINAL_VY = 950;
 // (16 until 2026-11-16 — half a tile. But a body that climbs a tile (STEP_UP,
 // 34 px) and may only step DOWN half of one is a body that walks up a heap and
 // cannot come off it: it reached the crest of the hulk between it and her and
@@ -2448,7 +2460,7 @@ class Player {
     }
     if (this.rechargeT > 0) {
       this.rechargeT -= dt; this.anim += dt;
-      this.vx = 0; this.vy = Math.min(this.vy + 2300 * dt, 980);
+      this.vx = 0; this.vy = Math.min(this.vy + 2300 * dt, TERMINAL_VY);
       moveEnt(this, dt);
       return;
     }
@@ -2608,7 +2620,7 @@ class Player {
       let grav = this.vy < 0 ? 2150 : 3050;
       if (!this.on && Math.abs(this.vy) < JUMP_FLOAT) grav *= 0.55;
       if ((G.lowGravT || 0) > 0) grav *= 0.32;   // NULL GRAVITY field
-      this.vy = Math.min(this.vy + grav * dt, 1020);
+      this.vy = Math.min(this.vy + grav * dt, TERMINAL_VY);
       // THE GLIDE caps the fall once the double jump is spent (js/glide.js)
       if (typeof glideStep === 'function') glideStep(this, dt);
       // THE T-CROSSING CARRY (set in applyTransition): while her feet are
