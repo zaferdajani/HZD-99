@@ -266,7 +266,7 @@ through.
 | 19 | **WAXWARD** | guard bee · mini-boss · F3 | rams, then builds wax walls; phase 2 lift and slam; abdomen glands while it builds; a back-sting punishes greed | Hive Seal I |
 | 20 | **REDACTOR** | agent (strikes out names) · GD1D | the agent duel | scrap, IQ |
 | 21 | **WIDOWLOOM** | black widow · the spider cave's boss · F5 | drops on a thread and bites; strings thread walls; silk floor and wrap; cut the thread and she falls open; phase 2 floor stab | Hive Seal II |
-| 22 | **SMOKER** | agent, the smoke-keeper · GF1D | a smoke bank that fills half the room; censer lash, swing, puff, hook; strike the censer and he is bare 1.9 s | Carrier Note |
+| 22 | **SMOKER** | the Eye's agent · GF1D | a smoke bank that fills half the room; censer lash, swing, puff, hook; strike the censer and he is bare 1.9 s | Carrier Note |
 | 23 | **VENOMSPIRE** | robot scorpion, **the Hum's sage** · F7 | tail strike (stinger stuck = tail-base joint open), pincer grab, claw sweep, rear lash; burrows in stage 2; stage 3 fury triple-stab and sand sweep | a life; The Stinger (venom on the blade, via Wick) |
 | 24 | **MOTHER-V** | the shell around Mother, final boss · E3 | NULL WAVE; MOTHER'S SONG (mirrored inputs); DATA CORRUPTION (the HUD lies); TOTAL NULL (dark; the Song buys 3 s of sight); plates shatter per phase band | the ending |
 | 25 | **THE LENS** | construct · E6 (post-game) | focus beam, lunge | a cell |

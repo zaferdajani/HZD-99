@@ -22,6 +22,8 @@ const humRoad = fs.readFileSync(path.join(root, 'js/hum-road.js'), 'utf8');
 const smoker = fs.readFileSync(path.join(root, 'js/smoker.js'), 'utf8');
 const insectKingdoms = fs.readFileSync(path.join(root, 'docs/INSECT_KINGDOMS.md'), 'utf8');
 const worldConcepts = fs.readFileSync(path.join(root, 'docs/WORLD_CONCEPTS.md'), 'utf8');
+const rebuildPrompt = fs.readFileSync(path.join(root, 'docs/handoff/REBUILD_PROMPT.md'), 'utf8');
+const castLogbook = fs.readFileSync(path.join(root, 'docs/logbook/cast.json'), 'utf8');
 
 function fail(message) {
   console.error('FAIL story authority: ' + message);
@@ -89,9 +91,11 @@ if (humAgentLines.length !== 20
     || humRouteLines.some(line => /smoke-keeper|حارس|bekçi|看守|守烟者|烟守者|хранител/i.test(line))) {
   fail('Hum runtime does not identify SMOKER as the Eye\'s agent in all five locales');
 }
-const activeAgentAuthority = [human, JSON.stringify(machine), script, caves, insectKingdoms, worldConcepts].join('\n');
+const activeAgentAuthority = [human, JSON.stringify(machine), script, caves, insectKingdoms, worldConcepts, rebuildPrompt, castLogbook].join('\n');
 if (/Pack Sage|smoke-keeper|duman bekçisi|守烟者|烟守者|хранитель дыма/i.test(activeAgentAuthority)
     || !/LEASH's grotto, the Eye's wolf-pack agent/.test(script)
+    || !/\*\*SMOKER\*\* \| the Eye's agent/.test(rebuildPrompt)
+    || !/meets the Eye's agent SMOKER, and purifies the scorpion sage/.test(castLogbook)
     || !/Eye's agent SMOKER/.test(activeAgentAuthority)) {
   fail('active story authority retains a superseded Sage/keeper identity for an Eye agent');
 }
