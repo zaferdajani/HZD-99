@@ -1013,7 +1013,13 @@ function drawParts(c) {
   // Canvas2D shadowBlur is a per-draw blur with no batching. Six hundred glowing
   // particles is six hundred blurs, and on a phone that alone is the frame.
   const glowOK = typeof QUAL === 'undefined' || QUAL.glow;
-  for (const p of (partsFx.length ? parts.concat(partsFx) : parts)) {
+  // `parts.concat(partsFx)` allocated a fresh array every frame any juice-fx
+  // particle was alive — which is most of any fight (js/juice.js wraps whole
+  // combat bursts in PARTS_FX). One array per frame, 60 times a second, is
+  // exactly the per-frame-allocation GC-spike pattern the `performance-
+  // optimization` skill names: fixed by drawing the two lists in turn instead
+  // of concatenating them (owner's tablet-stutter report, 2026-12-18).
+  function drawOnePart(p) {
     c.globalAlpha = Math.max(0, p.life / p.life0);
     // A SPARK IS A STREAK. A glowing particle was a square with a shadowBlur:
     // a blurred dot that looks the same at any speed, and one Canvas blur each.
@@ -1029,7 +1035,7 @@ function drawParts(c) {
       c.strokeStyle = '#ffffff'; c.globalAlpha *= 0.85; c.lineWidth = Math.max(0.8, p.size * 0.34);
       c.beginPath(); c.moveTo(p.x - ux * len * 0.45, p.y - uy * len * 0.45); c.lineTo(p.x, p.y); c.stroke();
       c.restore();
-      continue;
+      return;
     }
     if (p.glow && glowOK) { c.shadowColor = p.color; c.shadowBlur = 10; }
     c.fillStyle = p.color;
@@ -1071,6 +1077,8 @@ function drawParts(c) {
     } else c.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
     c.shadowBlur = 0;
   }
+  for (const p of parts) drawOnePart(p);
+  for (const p of partsFx) drawOnePart(p);
   c.globalAlpha = 1;
 }
 

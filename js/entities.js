@@ -3921,7 +3921,11 @@ class Player {
     if (hasSkill('reflex') && typeof bossVfx === 'function') bossVfx('sk_reflex', this.x + this.w / 2, this.y + this.h * 0.45, { h: 110, flip: this.face < 0 });
     if (typeof combatLog === 'function') combatLog(this, d, Math.min(this.cores + d, d), src || 'incoming', 'hero-hit');
     this.hurtPoseT = guarded ? 0.15 : 0.3;   // limbs flail for a beat while the knockback carries her
-    cam.shake = guarded ? 4 : 9; sfx(guarded ? 'block' : 'hurt');
+    // Math.max, like every other cam.shake write in the game: a bare assignment here
+    // let a small guarded-hit shake (4) cut off a bigger shake still decaying from a
+    // split second earlier (a boss slam she then walked into), snapping the camera
+    // still instead of letting it settle (game-feel skill's trauma-additive pattern).
+    cam.shake = Math.max(cam.shake, guarded ? 4 : 9); sfx(guarded ? 'block' : 'hurt');
     if (typeof padRumble === 'function') padRumble(guarded ? 0.5 : 0.85, guarded ? 0.3 : 0.5, guarded ? 140 : 240);
     // (no ring round her as she is hit: THE LEDGER, "remove the ring")
     G.flash = Math.max(G.flash, guarded ? 0.2 : 0.4);
