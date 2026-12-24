@@ -41,8 +41,20 @@ const { chromium } = require('playwright');
       const sage = (G.enemies || []).find(e => e && e.kind === 'sage');
       if (!sage) throw Error('no sage in the chamber');
       const company = others();
+      const resident = G.enemies.find(e => !e.dead && e.actorRole === 'infected-person');
+      if (!resident || !resident.storyKey) throw Error('no persistent infected-person fixture in GA1D');
+      const residentKey = resident.storyKey;
+      resident.tr = [[0, 0], [1, 0], [2, 0]]; // stage an old hostile body smear
       sageTame(sage);
       const afterMoment = hostiles();
+      const bodySmearAfter = resident.tr.length;
+      const departureStarted = !!resident.goHomeStart;
+      for (let i = 0; i < 330; i++) resident.update(1 / 60);
+      const residentStayed = !resident.dead && resident.calm && resident.goHomeAlpha == null;
+      const saved = JSON.parse(localStorage.getItem(saveKeyFor(G.save.theme)));
+      const individualRescue = saved.rescues?.[residentKey] === 'rescued';
+      startGame(saved); loadRoom('GA1D');
+      const residentReloaded = G.enemies.some(e => e.storyKey === residentKey && e.calm && !e.dead);
 
       // PERSISTENCE: a fresh load of every room in the network.
       const net = {};
@@ -58,6 +70,7 @@ const { chromium } = require('playwright');
       const meadow = hostiles();
 
       return { before, beforeTunnel, company, afterMoment, net, otherNet, meadow,
+               bodySmearAfter, departureStarted, residentStayed, individualRescue, residentReloaded,
                flagged: !!G.save.flags.sageTame_GA1D };
     });
 
@@ -65,6 +78,11 @@ const { chromium } = require('playwright');
     assert(r.beforeTunnel > 0, 'so must the tunnel');
     assert(r.company > 0, 'the sage must have company for the shutdown to be visible');
     assert.equal(r.afterMoment, 0, 'everything still hunting her stands down as the halo turns');
+    assert.deepEqual(
+      [r.departureStarted, r.residentStayed, r.individualRescue, r.residentReloaded, r.bodySmearAfter],
+      [false, true, false, true, 0],
+      'a zone-calm resident stays after 5.5 s and a real save reload, without a personal departure or frozen hostile body smear',
+    );
     for (const room of ['GA1', 'GA1T', 'GA1D']) {
       assert.equal(r.net[room].hostile, 0, room + ' is still hostile after the sage stood up');
     }

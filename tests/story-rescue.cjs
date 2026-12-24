@@ -29,6 +29,14 @@ const {chromium}=require('playwright');
  const pay=14+((PURE_GIFTS.find(g=>g[0]===1)||[0,'scrap',0])[2]);
  check('cure pays once',G.save.scrap===scrap+pay&&G.save.coresMax===cores0);G.dialog=null;G.state='PLAY';e.finishCleanse();e.die(1,0);check('repeated actions cannot duplicate reward or destroy friend',G.save.scrap===scrap+pay&&G.save.coresMax===cores0&&!e.dead);
  const before=player.cores;player.x=e.x;player.y=e.y;e.update(0.016);check('rescued contact is safe',player.cores===before);
+ const wrecksBeforeDeparture=G.wrecks.length;
+ for(let i=0;i<120;i++)e.update(1/60);
+ check('personal rescue lingers without fading',!e.dead&&e.goHomeAlpha==null);
+ for(let i=0;i<120;i++)e.update(1/60);
+ const fade=e.goHomeAlpha;check('personal rescue fades before leaving',!e.dead&&fade>0&&fade<1);
+ e.update(1/60);check('personal fade decreases in the next frame',e.goHomeAlpha<fade);
+ for(let i=0;i<75&&!e.dead;i++)e.update(1/60);
+ check('personal rescue leaves without a wreck',e.dead&&e.goHomeAlpha===0&&G.wrecks.length===wrecksBeforeDeparture);
  persist();saved=JSON.parse(localStorage.getItem(saveKeyFor(G.save.theme)));startGame(saved);stage('A1');e=G.enemies.find(e=>e.storyKey===key);
  // she freed this one herself and it went home (owner, 2026-12-18: "they should
  // fade, go to their families, live happily ever after") — it never comes back,
