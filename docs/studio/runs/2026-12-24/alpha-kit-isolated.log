@@ -1,0 +1,38 @@
+
+── alpha-kit  — the Wolf King's own moves: the rend runs the ground and is jumped, the fury follows the midpoint and throws without hurting, a fury leap's quake is painted where it lands, and every old move wears an effect and a sound
+── alpha-kit — the rend, the fury, the quake, and what every old move wears now
+  ok   A. the middle distance takes turns: the leap, then the rend  coil > rendwarn > coil > rendwarn
+  ok      the rend is warned for TELL_SWIPE, aimed at her, in its own voice  0.517 s (0.5); heard alpha_rendwarn,alpha_rend
+  ok      it tears along the ground and takes ONE core from a girl who stands in it  1 wave, 1 core, logged 1
+  ok      a girl in the air when it arrives is not touched — and it runs its whole reach under her  cores lost 0, ran 293 px
+  ok      ...and it has an END: past its reach she is safe on the floor  cores lost 0, ran 293 px
+  ok      it ends in a rest, like every blow beside it  rest 0.63 s
+  ok   B. above half health there is no fury  state while above half: roarwarn
+  ok      at half the midpoint stagger is still hers, and the blow in progress is finished first  staggered 1.52 s, then the roar, then furywarn
+  ok      it is warned for TELL_HEAVY, in its own voice  0.700 s (0.7); heard alpha_furywarn,alpha_fury
+  ok      the roar THROWS her and does not hurt her  thrown 100 px, cores lost 0
+  ok      ...with the light of it, and a wave through the room instead of drawn rings — and no light round him  gather; on his body: nothing; 3 waves, 0 stroked rings
+  ok      it rests afterwards, and it happens once  rest 0.60 s, again 0
+  ok      from then on it leaves its ghosts behind it when it moves fast  4 ghosts in a leap
+  ok   C. without the fury a landed leap shakes nothing  ended turn, cores lost 0
+  ok      a fury leap that lands takes a core from a girl standing inside 120 px of it  ended turn, cores 1, quake logged 1
+  ok      ...the spot was painted from the coil, and it landed there  painted 784, landed 770
+  ok      in the air over the same spot she is not touched  ended turn, cores lost 0
+  ok      and past its reach she is safe on the floor  ended turn, cores lost 0
+  ok   D. the claw draws its arc and has its own sound  rest>clawwarn>claw>rest | fx slash | tell_alpha,alpha_claw
+  ok      the bite snaps its generated jaws in front of the muzzle (no flash on its head)  rest>bitewarn>bite>rest | fx vfx:alpha_bite | tell_alpha,alpha_snap
+  ok      the roar cracks the ground it stands on, with no ring laid on the floor (owner 2026-11-20: "the yellow circle ... underneath it ... so bad"), and its wave ends where its stun does  rest>roarwarn>roar>rest | fx cracks | waves 262
+  ok      the howl goes through the room (no pillar of light out of him), and the pack it calls arrives hunting  rest>broodcall>howl>rest | fx vfx:alpha_land | 2 waves | 2 wolves
+  ok      ...and the howl is a wave through the room, not rings drawn on it  2 waves, 0 stroked rings
+  ok   E. the howl bends the picture as it passes, for most of a second and a half  110 frames bent, up to 8 sub-rings in one frame (low detail, the default: one front of 4 sub-rings by design, js/ripple.js; 16 at high)
+  ok      it pushes her back one step and costs her nothing  pushed 21 px, cores lost 0
+  ok      the frame is nudged when it reaches her, and the screen trembles under the note  10 frames nudged, 37 frames trembling
+  ok      ...and it ends: nothing is left bending the room afterwards  0 waves left after 3 s
+  ok      reduced motion keeps the wave and the step back, and drops the bend and the nudge  131 frames alive, 0 bent, 0 nudged, pushed 21
+  ok      and the art probe sees none of it  0 frames bent
+  ok   no page errors  
+
+alpha-kit: all checks passed
+   (alpha-kit: 39.7 s)
+
+all 1 harnesses ran

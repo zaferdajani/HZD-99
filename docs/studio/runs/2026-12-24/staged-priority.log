@@ -1,0 +1,175 @@
+
+── combat-impact-contract  — armor, protected contacts, charged weight and bounded combat ledger
+PASS production combat: damage/armor, protected targets, charged contact, bounded effects/log, weapon progression
+   (combat-impact-contract: 0.2 s)
+
+── combat-impact-browser  — rendered hit flash and finite hardware particles, charged weight, equipped stats and ledger export
+PASS staged real renderer: white silhouette/expiry, metal count/lifetime/cap, charged recoil/stop, protected actors, all special values, downloadable ledger
+   (combat-impact-browser: 15.2 s)
+
+── purification  — deliberate guardian rescue hold, cancellation, choreography and protected rewards
+{
+  state: 'DIALOG',
+  pure: true,
+  dead: true,
+  paid: true,
+  ledger: {
+    led: 'L',
+    trail: '',
+    tally: { L: 1, R: 0, X: 0 },
+    nodes: [ [Object] ],
+    seen: { 'U-CSDDQY': 1 },
+    kills: 0,
+    forks: 1
+  },
+  hidden: true,
+  ritual: false
+}
+PASS deliberate hold, cancellation, all guardian gates, staged choreography, single reward and restored actor
+   (purification: 33.3 s)
+
+── lion-motion  — Nullfang in the real loop: the filmed turn, committed launches, one spot and one colour across takes, the shader effects layer
+── lion-motion — NULLFANG turns, commits, stands on one spot and wears one colour
+  ok   the filmed turn is delivered and decodes  {"turn":true,"idle":true}
+  ok   a change of facing plays one turn take, and only it — toward her, the painted turn through his face  31 frames of ["beastStudioTurnFront"]
+  ok   ...start to finish, in order, to the far side  cells 0→15
+  ok   ...as a body the whole way round, never a sliver  smallest frame 7571 px
+  ok   drawing the turn does not advance it
+  ok   phase one: no leap leaves the ground mid-turn or backwards  12 launches
+  ok   phase one: no wind-up begins while the body is still turning  30 wind-ups
+  ok   phase one: the body does not step sideways at a cut between states  73 cuts, worst 8.6 px (recover→idle)
+  ok   phase one: no single frame of one take flashes between two others  0 flashes []
+  ok   phase two: no leap leaves the ground mid-turn or backwards  10 launches
+  ok   phase two: no wind-up begins while the body is still turning  27 wind-ups
+  ok   phase two: the body does not step sideways at a cut between states  67 cuts, worst -7.9 px (recover→idle)
+  ok   phase two: no single frame of one take flashes between two others  0 flashes []
+  ok   crossing under the coil makes it re-plant, then leap at her — on the ground, facing her  {"launchAt":92,"face":1,"vis":1,"vx":353,"st":"pounce","tellMs":1550}
+  ok   ...and that buys her warning, not a free miss  1550 ms of coil
+  ok   danced around twice, it answers with the roar  {"roarAt":63,"crossings":2}
+  ok   a pounce that lands beside her goes straight into the paw  [["recover",367],["swipewarn",517],["swipe",250]]
+  ok   ...after an opening she can use, and with the whole tell  367 ms open, 517 ms tell
+  ok   struck, it steps back from the blow  21.3 px
+  ok   ...the plate rings
+  ok   ...the body flashes twice, long enough to see  110 ms
+  ok   ...and scrap scatters, mostly the way the blow went  10 pieces, 8 away
+  ok   ...but a blow never moves a wind-up  0 px
+  ok   its paw lands on her and the world stops for it  {"stop":0.13,"frames":8,"src":"glitch.swipe"}
+  ok   ...it rings: the clash, under her own cry  ["tell_glitch","whiff","hurt","clash"]
+  ok   ...her body flashes  230 ms, 2 → 1188 white px
+  ok   ...and then she is thrown back from the blow, with no key held  -64.4 px
+  ok   phase one: it never turns away from her on its own  0 times
+  ok   phase two: it never turns away from her on its own  0 times
+  ok   a fight she fights back in: it never turns away from her on its own  0 times (1 roars, 4 coils, 15 crossings)
+  ok   a fight she fights back in still has pounces in it, not a string of roars  {"away":0,"roars":1,"crossings":15,"coils":4}
+  ok   walled in by the ground with her beyond it, it never turns its back and never roars at nothing  {"flips":0,"roars":0,"coilAt":35,"y":456}
+  ok   ...it coils and leaps out  coil at frame 35
+  ok   stalk: the table stands the lion where its take does  ax 1.7 vs anchor 1.71
+  ok   stalk: one exposure from its first cell to its last  4% swing
+  ok   stalk: the same plating colour as the stalk  117,104,99 (Δ0.0)
+  ok   run: the table stands the lion where its take does  ax 8.2 vs anchor 8.19
+  ok   run: one exposure from its first cell to its last  4% swing
+  ok   run: the same plating colour as the stalk  116,103,98 (Δ1.0)
+  ok   idle: the table stands the lion where its take does  ax -6.9 vs anchor -6.88
+  ok   idle: one exposure from its first cell to its last  1% swing
+  ok   idle: the same plating colour as the stalk  116,103,98 (Δ1.1)
+  ok   swipe: the table stands the lion where its take does  ax 29.9 vs anchor 29.85
+  ok   swipe: one exposure from its first cell to its last  6% swing
+  ok   swipe: the same plating colour as the stalk  119,106,100 (Δ1.6)
+  ok   crouch: the table stands the lion where its take does  ax 25.7 vs anchor 25.7
+  ok   crouch: one exposure from its first cell to its last  5% swing
+  ok   crouch: the same plating colour as the stalk  116,103,98 (Δ1.2)
+  ok   daze: the table stands the lion where its take does  ax -9 vs anchor -8.97
+  ok   daze: one exposure from its first cell to its last  5% swing
+  ok   daze: the same plating colour as the stalk  118,105,99 (Δ0.4)
+  ok   roar: the table stands the lion where its take does  ax 3.1 vs anchor 3.1
+  ok   roar: one exposure from its first cell to its last  2% swing
+  ok   roar: the same plating colour as the stalk  116,104,98 (Δ1.0)
+  ok   the shader effects layer comes up  {"ok":true,"err":null}
+  ok   ...and stands down by itself on a software GPU (this browser has no graphics card)  false
+  ok   the swipe throws its claws  ["slash"]
+  ok   the landing cracks the ground and sends a wave along it  ["ground","cracks","flash"]
+  ok   drawing never advances an effect or a ring  3 quads
+  ok   the art probe hides the layer
+  ok   with no GPU layer the Canvas fallback still draws, and no ring is made round a body  {"on":false,"err":null} rings 0
+  ok   no page errors  
+
+lion-motion: all checks passed
+   (lion-motion: 51.3 s)
+
+── alpha-run  — the road to the Wolf King: the den's mouth opens onto the Run and the Run onto his floor, and back; at least six wolves posted along it; three hulks and a tooth-pit; she crosses on her feet and a plain jump; a wolf comes over a hulk after her; his arena is untouched
+── alpha-run  — the road to the Wolf King: wolves, hulks, a tooth-pit, and a way through on her feet
+ok   A  meadow -> the Run -> his floor, and back the way she came  ["A10R","A10","A10R","A2"]
+ok   B  a lot of wolves on the road, all posted between the two mouths and off both doorsteps  {"n":8,"between":8,"grounded":8}
+ok      ...every one standing on ground (none grown into a hulk)  {"n":8,"between":8,"grounded":8}
+ok   C  at least three hulks two tiles or more, and a tooth-pit  {"hulks":"16-21 x3, 29-34 x3, 40-44 x3, 53-56 x2","teeth":4}
+ok      ...each a heap: the ground never steps more than a tile a column  largest step 1
+ok   D  she crosses all of it on her feet and a plain jump  {"reached":true,"frames":341,"secs":5.7,"rescued":0,"djump":false,"dash":false,"wolfOver":489,"hulk":{"from":16,"to":21,"high":3},"wolfAt":21,"nearest":119}
+ok      ...and a wolf comes over the tallest hulk after her  {"frames":489,"hulk":{"from":16,"to":21,"high":3},"wolfAtTile":21,"nearestPx":119}
+ok   E  his arena is as it was: the fighting floor is clear  {"clear":true,"boss":"alpha","w":46}
+ok   a save point stands at the END of the road, by his door and not IN it, with no wolf between it and him  {"at":59,"fromInner":8,"wolvesPast":0}
+ok   the Run is on the map  [-1,-1,2,1]
+ok   no page errors  []
+
+OK — he is reached, not walked in on
+   (alpha-run: 5.4 s)
+
+── ground-fx  — what runs along the floor runs on it: the agent's fire waves and ember ring, the Wolf King's rends and NULLFANG's shocks ride the surface over a rolling meadow, and every generated floor strip is drawn lying along the curve
+── ground-fx — every ground effect travels on the ground and lies along it
+ok      (the stretch of floor: it rolls by 78 px over 300 px)  {"x":224,"rolls":78}
+ok   A  the agent's ground wave rides the surface, over ground that rises and falls  {"samples":70,"worst":0,"travel":78}
+ok      ...and so do its ember ring's two crests  {"samples":136,"worst":0,"travel":75}
+ok   B  the Wolf King's rend waves ride it  {"samples":40,"worst":0,"travel":69}
+ok      ...and NULLFANG's floor shocks  {"samples":68,"worst":0,"travel":78}
+ok   C  every generated floor strip lies along the curve, its light one height over the ground where the ground does not keep one  {"alpha_land":{"cols":57,"lightOverGround":1.5,"ground":27.9},"agent_wave":{"cols":43,"lightOverGround":1.3,"ground":30.5},"nf_shock":{"cols":41,"lightOverGround":4.6,"ground":25.8}}
+ok   D  no page errors  []
+
+OK — what runs on the ground follows it
+   (ground-fx: 6.7 s)
+
+── alpha-kit  — the Wolf King's own moves: the rend runs the ground and is jumped, the fury follows the midpoint and throws without hurting, a fury leap's quake is painted where it lands, and every old move wears an effect and a sound
+── alpha-kit — the rend, the fury, the quake, and what every old move wears now
+  ok   A. the middle distance takes turns: the leap, then the rend  coil > rendwarn > coil > rendwarn
+  ok      the rend is warned for TELL_SWIPE, aimed at her, in its own voice  0.517 s (0.5); heard alpha_rendwarn,alpha_rend
+  ok      it tears along the ground and takes ONE core from a girl who stands in it  1 wave, 1 core, logged 1
+  ok      a girl in the air when it arrives is not touched — and it runs its whole reach under her  cores lost 0, ran 293 px
+  ok      ...and it has an END: past its reach she is safe on the floor  cores lost 0, ran 293 px
+  ok      it ends in a rest, like every blow beside it  rest 0.63 s
+  ok   B. above half health there is no fury  state while above half: roarwarn
+  ok      at half the midpoint stagger is still hers, and the blow in progress is finished first  staggered 1.52 s, then the roar, then furywarn
+  ok      it is warned for TELL_HEAVY, in its own voice  0.700 s (0.7); heard alpha_furywarn,alpha_fury
+  ok      the roar THROWS her and does not hurt her  thrown 100 px, cores lost 0
+  ok      ...with the light of it, and a wave through the room instead of drawn rings — and no light round him  gather; on his body: nothing; 3 waves, 0 stroked rings
+  ok      it rests afterwards, and it happens once  rest 0.60 s, again 0
+  ok      from then on it leaves its ghosts behind it when it moves fast  4 ghosts in a leap
+  ok   C. without the fury a landed leap shakes nothing  ended turn, cores lost 0
+  ok      a fury leap that lands takes a core from a girl standing inside 120 px of it  ended turn, cores 1, quake logged 1
+  ok      ...the spot was painted from the coil, and it landed there  painted 784, landed 770
+  ok      in the air over the same spot she is not touched  ended turn, cores lost 0
+  ok      and past its reach she is safe on the floor  ended turn, cores lost 0
+  ok   D. the claw draws its arc and has its own sound  rest>clawwarn>claw>rest | fx slash | tell_alpha,alpha_claw
+  ok      the bite snaps its generated jaws in front of the muzzle (no flash on its head)  rest>bitewarn>bite>rest | fx vfx:alpha_bite | tell_alpha,alpha_snap
+  ok      the roar cracks the ground it stands on, with no ring laid on the floor (owner 2026-11-20: "the yellow circle ... underneath it ... so bad"), and its wave ends where its stun does  rest>roarwarn>roar>rest | fx cracks | waves 262
+  ok      the howl goes through the room (no pillar of light out of him), and the pack it calls arrives hunting  rest>broodcall>howl>rest | fx vfx:alpha_land | 2 waves | 2 wolves
+  ok      ...and the howl is a wave through the room, not rings drawn on it  2 waves, 0 stroked rings
+  ok   E. the howl bends the picture as it passes, for most of a second and a half  110 frames bent, up to 8 sub-rings in one frame (low detail, the default: one front of 4 sub-rings by design, js/ripple.js; 16 at high)
+  ok      it pushes her back one step and costs her nothing  pushed 21 px, cores lost 0
+  ok      the frame is nudged when it reaches her, and the screen trembles under the note  10 frames nudged, 37 frames trembling
+  ok      ...and it ends: nothing is left bending the room afterwards  0 waves left after 3 s
+  ok      reduced motion keeps the wave and the step back, and drops the bend and the nudge  131 frames alive, 0 bent, 0 nudged, pushed 21
+  ok      and the art probe sees none of it  0 frames bent
+  ok   no page errors  
+
+alpha-kit: all checks passed
+   (alpha-kit: 22.9 s)
+
+── speed2  — movement speed is identical from 12 to 144 fps
+{"fps":144,"seconds":0.5,"simulated":0.4999999999999937,"travel":169.9999999999984,"expected":170,"velocity":340,"state":"PLAY"}
+{"fps":120,"seconds":0.5,"simulated":0.4999999999999953,"travel":169.99999999999898,"expected":170,"velocity":340,"state":"PLAY"}
+{"fps":60,"seconds":0.5,"simulated":0.5000000000000018,"travel":170.00000000000045,"expected":170,"velocity":340,"state":"PLAY"}
+{"fps":30,"seconds":0.5,"simulated":0.499999999999999,"travel":169.99999999999972,"expected":170,"velocity":340,"state":"PLAY"}
+{"fps":20,"seconds":0.5,"simulated":0.49999999999999994,"travel":170,"expected":170,"velocity":340,"state":"PLAY"}
+{"fps":12,"seconds":0.5,"simulated":0.49999999999999956,"travel":169.99999999999955,"expected":170,"velocity":340,"state":"PLAY"}
+PASS actual mainLoop preserves travel speed at 12, 20, 30, 60, 120 and 144 fps
+   (speed2: 3.2 s)
+
+── terrainrun  — irregularity is not elevation: she runs it, and so do they

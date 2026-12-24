@@ -1,0 +1,116 @@
+{
+  "started_utc": "2026-12-24T08:53:55.206265+00:00",
+  "base_commit": "78656098f641ea0dbc2ca9a74c1a524c9724bf84",
+  "dirty_at_start": "M forge-odyssey.html\n M forge.html\n M index.html\n M js/entities.js\n M odyssey.html\n M tests/sage-quiet.cjs\n M tests/story-rescue.cjs",
+  "profile": "subset",
+  "results": [
+    {
+      "name": "build",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 5.104213,
+      "timeout_seconds": 180,
+      "log": "build.log",
+      "sha256": "433f9a9cbc1da12e1e8b919f8c6a30ea9a15dd4bd704c6c4eed3ba91bd74ab9d"
+    },
+    {
+      "name": "pack",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.504857,
+      "timeout_seconds": 180,
+      "log": "pack.log",
+      "sha256": "85e09a4e199451284b7a31c3e0fe88f1d6e4908f03f4b39fe660fe5d71d24696"
+    },
+    {
+      "name": "server-identity",
+      "when": "start",
+      "status": "pass",
+      "files": {
+        "index.html": "95bb938bfa3d524b5e7c55e754794e7634b74aea34be4791ebb8b219bdfc332f",
+        "odyssey.html": "d5189a6d4c6a925132af039eb2081ed358d6f2c0574a73b1cd45bd455acedd7a",
+        "sw.js": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+        "assets/eyes.json": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+        "assets/lowres/alBite.webp": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67"
+      }
+    },
+    {
+      "name": "story-rescue",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 4.020933,
+      "timeout_seconds": 480,
+      "log": "story-rescue.log",
+      "sha256": "da816aa872f24b039dce3a8360cc6ab1726472d0019d6fb512c484da3c0aa3f6"
+    },
+    {
+      "name": "sage-quiet",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 4.880441,
+      "timeout_seconds": 480,
+      "log": "sage-quiet.log",
+      "sha256": "d56ef9a1361a8370beb3a9e7eb1bb9044ee0716c58af478ea20e9a6a6520caf8"
+    },
+    {
+      "name": "story-order",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 8.613404,
+      "timeout_seconds": 480,
+      "log": "story-order.log",
+      "sha256": "fe9bb6def7afcc2b4b4a03ef874cf5668b59ca02180c5a2e27830e211e39f3a3"
+    },
+    {
+      "name": "caves-ch1",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 5.386471,
+      "timeout_seconds": 480,
+      "log": "caves-ch1.log",
+      "sha256": "3cb8f3f636096f45be97f7bc341cb9d1a8bc6aee10c14f42290f111bd021828d"
+    },
+    {
+      "name": "cave-ground",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.074267,
+      "timeout_seconds": 480,
+      "log": "cave-ground.log",
+      "sha256": "0df171f9957473d42bd91a51558c6955af4a37fdca75a127a511cc4c38fcef9f"
+    },
+    {
+      "name": "tutorial-clarity",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.269094,
+      "timeout_seconds": 480,
+      "log": "tutorial-clarity.log",
+      "sha256": "d38d462670977c2eb01a793c0d5ab18551c99cee4a49bb64646728ddecf391ff"
+    },
+    {
+      "name": "opening",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 6.568628,
+      "timeout_seconds": 480,
+      "log": "opening.log",
+      "sha256": "55bcf9ffdd2f3345f361253c7c9cf909645d51094b82ad65a1181ab697f67391"
+    },
+    {
+      "name": "opening-order",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 351.426939,
+      "timeout_seconds": 1080,
+      "log": "opening-order.log",
+      "sha256": "2392de430f8f1805432940cf08d5c2bde221dbd10768d67824c7084d963603bc"
+    }
+  ],
+  "limitations": [
+    "Most harnesses stage saves or positions. campaign-ch1 is the only uninterrupted real-input playthrough, and only when this run includes it.",
+    "The opening phone check uses a mobile viewport with keyboard traversal; it is not a full touch-control playthrough.",
+    "Visual quality and all 15 role reviews require separate signed findings."
+  ],
+  "server_sha256": "95bb938bfa3d524b5e7c55e754794e7634b74aea34be4791ebb8b219bdfc332f"
+}

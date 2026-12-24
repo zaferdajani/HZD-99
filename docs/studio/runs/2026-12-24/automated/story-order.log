@@ -1,0 +1,70 @@
+
+── story-order  — the story sheet walked through the real build: beat order, gates, named things, migration
+── story-order — the story sheet, walked through the real build
+  ok   the sheet: every beat has room, speaker, what they know and who points there  45 beats
+  ok   every ordered-story line exists, in the same shape, in all 5 languages  44 keys
+  ok   greedy: no beat is possible before its required flags  44 beats in order
+  ok   greedy: every beat on the sheet can be reached  all
+  ok   greedy: no line names something she has not met  clean
+  ok   sage route: no beat is possible before its required flags  44 beats in order
+  ok   sage route: every beat on the sheet can be reached  all
+  ok   sage route: no line names something she has not met  clean
+  ok   the route passes the break on the way to the bell (the hub, under the climb)  break fired in A2
+  ok   ...and in canon order: forge < bell < agent < NULLFANG < Conduits  wake > gates > ratchet_note > ratchet_wake > volt_pack > servo > meeting > dent_before_forge > way_down > beacon > gravehorn > quarry > forge > forged_line > break > chime > bell_line > alpha > first_sage > rematch_line > nullfang > conduits_line > conduits > mono > carrier > ferry > rivet > mirejaw > shell > undertow > vault > kerf > prowler > furnace > connector > talonhost > archives_sage > glaciere > hum_ring > waxward > widowloom > smoker > venomspire > mother
+  ok   the bell, silenced, names the agent: "Its last note names TALLYMAN, below the quarry."  Its last note names TALLYMAN, below the quarry.
+  ok   GRAVEHORN, beaten, warns of the Eye's hand in this kingdom  This isn't over. / The Eye's hand rules this kingdom. It has counted you.
+  ok   migration: an old save becomes the current story version  3
+  ok   migration: the camp waking is Ratchet's one waking (one flag, no second revival)  {"tut":1,"woke":1,"on_A3|ratchet":1,"crystal":1,"nfMeet":1,"sageTame_GA1D":1,"bossGlitch":1,"on_A0B|ratchet":1,"ratchetRepaired":1,"ratchetSpareGiven":1,"heal":1,"ratchetCamp":1,"chimeRevealed":1,"nfBreak":1}
+  ok   migration: nothing earned is stripped (blade, sage, lion, cell kept)
+  ok   migration: nothing is paid twice (no Draft 2 spare, forge errand closed, pack kept)
+  ok   migration: beats the old route passed are not replayed
+  ok   migration runs once (a migrated save is left as it is)
+  ok   migration: the drawer cell she already took is his cell again (no locked workshop)  {"ratchetCell":1}
+  ok   migration: ...or, every cell spent, the drawer holds it again
+  ok   migration leaves NOSTOS saves alone
+  ok   the way to the Conduits is NULLFANG's door, shut and grown over before he is free  {"d":"A14","locked":true,"vines":true,"asleep":false,"line":"k2_door_vines"}
+  ok   ...and it says why, in the player's language  k2_door_vines: Metal vines hold it shut
+  ok   ...freed, he still has to wake it: the vines hold until he roars them off  {"d":"A14","locked":false,"vines":true,"asleep":true,"line":"k2_door_vines"}
+  ok   ...woken, the vines are gone and the door is open  {"d":"A14","locked":false,"vines":false,"asleep":false,"line":"k2_door_vines"}
+  ok   ...and the frontier road beyond it crosses into the Conduits (B1)  B1
+  ok   ...while the camp has no way up any more (the climb is NOSTOS's only)  {"L":"A2","R":"A4","B":"A12"}
+  ok   without the forged blade a guardian cannot be freed (the song holds it)  hp 18 dead false tamed false
+  ok   ...and nothing is written to the braid for a fork never reached
+  ok   with the blade the blow prompts deliberate purification, without paying early  state PURIFY forks 0
+  ok   a new run: Ratchet stands in his workshop, and nowhere else  {"den":1,"camp":0,"campLive":null,"campKey":null}
+  ok   after the forge he has moved to the camp — one body, still awake on the one waking  {"den":0,"camp":1,"campLive":true,"campKey":"A0B|ratchet"}
+  ok   handing over the marble, he says he is moving to the camp  2 lines
+  ok   ...and the forge moves him
+  ok   Ratchet does not send claws at NULLFANG before the forge  sl_ratchet_dent,sl_ratchet_forged
+  ok   ...he does once the sage is free and the bell silent
+  ok   ...and after the lion, he points to the lion's door and the Conduits beyond it
+  ok   the first sage says "silence that bell" only while the bell still rings
+  ok   NULLFANG's break happens on the sage's route, under the climb in the hub
+  ok   ...never before he has been met, and never after the bell
+  ok   B5's east side does not walk around the three-sigil vault  {"to":null,"inside":true}
+  ok   ...and opens with the vault  V1
+  ok   the CARRIER and MIREJAW carry the first two seals  {"carrier":"sigil1","mirejaw":"sigil2"}
+  ok   ...and UNDERTOW, purified, gives back the third  sigil3
+  ok   the robot world keeps no seal on the Foundry ledge
+  ok   the purified Prowler gives the second sword  dual
+  ok   a cull counts from the moment it was accepted, not from the start of the run  0 then 6
+  ok   the survey errand counts once she READS the survey after being asked — standing in the shaft is not enough  before false standing false read true
+  ok   an errand's object lies in the world from the start until it is handed in  before true during true after false
+  ok   ...a coil found before Servo asks is handed over on the ask, in his own words  Mrrow. Little frame. Nothing your size has come back up that corridor. My receiver was unp
+  ok   ...and an errand accepted on an older save keeps its progress
+  ok   Ratchet names the keyboard's own heal and attack keys (as their pictures) and no placeholder survives  It bit you? My Volt Pack stops it. Yours for 12 scrap. Short? Here, take the rest. Volt Pack (permanent) — Hold F: heal. Hold X, let go: burst.
+  ok   ...and, on a remapped controller, the button she bound  It bit you? My Volt Pack stops it. Yours for 12 scrap. Short? Here, take the rest. Volt Pack (permanent) — Hold xb_3△: heal. Hold xb_2□, let go: burst.
+  ok   GLACIERE's title is not the sword's name  GLACIERE, THE FROZEN SENTINEL
+  ok   the Archives sage names GLACIERE, not a different "Archivist"
+  ok   the free chapter counts the guardians that are actually left  5: Five kingdoms, five more guardians and Mother's hijacked song are waiting in the full game.
+  ok   Mono does not blame MOTHER for the order
+  ok   the Prowler was never infected, and nothing says it was
+  ok   Kerf never split a purifier in two
+  ok   the finale purifies MOTHER — no "Null Core" is killed  MOTHER-V, THE HIJACKED SONG MOTHER-V is purified. Her song is silent, and it is her own again. What remains is the Eye t
+  ok   ...and is truthful about the Eye: exposed, not defeated
+  ok   marble, not crystal, in the quarry's own words
+
+OK — every beat in its order, every gate says why, every line names only what she has met
+   (story-order: 7.1 s)
+
+all 1 harnesses ran

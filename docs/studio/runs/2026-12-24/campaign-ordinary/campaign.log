@@ -1,0 +1,257 @@
+[00:04] BOOT cleared browser storage; difficulty row 0; video off
+[00:04] ROOM - -> 
+[00:04] STATE null -> MENU
+[00:04] FRAMES median 17 ms -> planner step 1/60, game time 1.00x wall
+[00:04] MENU choose "newgame"
+[00:05] STATE MENU -> CUT
+[00:49] STATE CUT -> DIFF
+[00:49] DIFFICULTY row 0 chosen through the menu (the easiest preset — disclosed assist)
+[00:49] FRAME 000-difficulty.png
+[00:50] ROOM - -> W1  at x=481
+[00:50] STATE DIFF -> PLAY
+[00:50] OBJECTIVE "Reach the city gates"
+[00:50] CHIP move | Move | 
+[00:50] FLAG +k2Road
+[00:50] SAVEPOINT null -> W1
+[00:50] WEAPON null -> claws
+[00:50]   . W1 x=481 y=435 vx=0 on cores=7/7 volts=33 tut=move/MOVE@-1 mission=undefined held=
+[00:58]   . W1 x=481 y=435 vx=0 on cores=7/7 volts=33 tut=move/MOVE@-1 mission=undefined held=
+[01:00] FLAG +wrUnplug
+[01:01] FLAG +woke
+[01:01] MISSION opening (objective: "Reach the city gates")
+[01:03] CHIP out | Leave | 
+[01:03] FLAG +tutI
+[01:03] FLAG +tutId
+[01:07] ROOM W1 -> W2  at x=19
+[01:07] CHIP out | The city gates | 
+[01:07]   . W2 x=19 y=437 vx=0 on cores=7/7 volts=33 tut=out/MOVE@960 mission=opening held=
+[01:08] FRAMES median 83 ms -> planner step 1/30, game time 0.75x wall
+[01:08] PACE sim 55.6 s per 60 s wall (pace dial / slow frames)
+[01:08] CHIP jump | Jump | 
+[01:12] CHIP claw | Strike | 
+[01:14] FLAG +firstKill
+[01:15] CHIP gate | The city gates | 
+[01:15]   . W2 x=936 y=398 vx=0 on cores=7/7 volts=52 tut=gate/UP@960 mission=opening held=
+[01:15] FLAG +gateOpened
+[01:18] ROOM W2 -> A0  at x=40
+[01:18] OBJECTIVE "Find Ratchet's booth"
+[01:19] CHIP booth | Ratchet's booth | 
+[01:24] ROOM A0 -> A0B  at x=103
+[01:24] OBJECTIVE "Wake Ratchet"
+[01:24] SAVEPOINT W1 -> A0B
+[01:24]   . A0B x=103 y=427 vx=0 on cores=7/7 volts=52 tut=booth/null@-1 mission=opening held=
+[01:25] CHIP note | Read the letter | 
+[01:27] STATE PLAY -> PANELS
+[01:27] MANHWA letter panel 1/5
+[01:27] CHIP note |  | 
+[01:28] MANHWA letter panel 2/5
+[01:29] MANHWA letter panel 3/5
+[01:31] MANHWA letter panel 4/5
+[01:32]   . A0B x=608 y=436 vx=0 on cores=7/7 volts=52 tut=note/null@-1 mission=opening held= near=npc:ratchet
+[01:32] MANHWA letter panel 5/5
+[01:34] STATE PANELS -> PLAY
+[01:34] CHIP note | Read the letter | 
+[01:34] FLAG +opNote
+[01:35] CHIP drawer | Open the toolbox | 
+[01:37] STATE PLAY -> DIALOG
+[01:37] CHIP drawer |  | 
+[01:37] FLAG +ch_A0B_1
+[01:37] SAY ACQUIRED: "Ratchet's battery — From his toolbox. Put it back in his chest." [card repairBattery]
+[01:37] ITEMS {"ratchetCell":1}
+[01:38] STATE DIALOG -> PLAY
+[01:38] CHIP drawer | Open the toolbox | 
+[01:39] CHIP repair | Restore his battery | 
+[01:40] STATE PLAY -> DIALOG
+[01:40] CHIP repair |  | 
+[01:40] SAY Ratchet: "Wire his battery back in."
+[01:40]   . A0B x=472 y=434 vx=0 on cores=7/7 volts=52 tut=repair/null@-1 mission=opening held= near=npc:ratchet
+[01:41] STATE DIALOG -> REPAIR
+[01:42] FRAME 001-repair-board.png
+[01:42] REPAIR board: "Place Ratchet’s own battery in the empty socket." 0 / 4 focus=piece:cell
+[01:42] REPAIR take piece:cell ("Place Ratchet’s own battery in the empty socket.")
+[01:43] REPAIR place on target:socket (the hint names "battery socket")
+[01:43] REPAIR take piece:positive ("Connect the amber positive wire to the + terminal.")
+[01:44] REPAIR place on target:plus (the hint names "+ terminal")
+[01:44] REPAIR take piece:negative ("Connect the blue ground wire to the − terminal.")
+[01:45] REPAIR place on target:minus (the hint names "− terminal")
+[01:45] REPAIR take piece:bridge ("Lay the copper bridge across the two posts of the relay.")
+[01:46] REPAIR place on target:relay (the hint names "relay")
+[01:47] REPAIR power
+[01:48] STATE REPAIR -> CUT
+[01:48] OBJECTIVE "Use Ratchet’s pod"
+[01:48] FLAG +on_A0B|ratchet
+[01:48] FLAG +ratchetRepaired
+[01:48] FLAG +ratchetReleasePending
+[01:48] ITEMS {}
+[01:48]   . A0B x=472 y=434 vx=0 on cores=7/7 volts=52 tut=repair/null@-1 mission=opening held= near=npc:ratchet
+[01:56] STATE CUT -> RATCHET_RELEASE
+[01:57]   . A0B x=492 y=434 vx=0 on cores=7/7 volts=52 tut=repair/null@-1 mission=opening held= near=npc:ratchet
+[01:58] STATE RATCHET_RELEASE -> DIALOG
+[01:58] FLAG +ratchetReleased
+[01:58] SAY Ratchet: "Thank you, little one. I'm Ratchet."
+[01:59] SAY Ratchet: "Bring me marble. I'll forge you a sword."
+[02:01] SAY Ratchet: "Take my Volt Pack. It's yours."
+[02:02] SAY Ratchet: "Hits fill your ring. Spend it: heal, or burst."
+[02:04] FLAG +opTold
+[02:04] FLAG +heal
+[02:04] FLAG +pack
+[02:04] FLAG +tutBuy
+[02:04] FLAG +ratchetSpareGiven
+[02:04] SAY ACQUIRED: "Volt Pack (permanent) — Hold key_fF: heal. Hold key_xX, let go: burst."
+[02:04] ITEMS {"batt":1}
+[02:05]   . A0B x=472 y=434 vx=0 on cores=7/7 volts=99 tut=repair/null@-1 mission=opening held= near=npc:ratchet
+[02:05] SAY ACQUIRED: "Spare Power Cell — For Old Servo, in the meadow." [card spareCell]
+[02:07] STATE DIALOG -> PLAY
+[02:07] CHIP repair | Restore his battery | 
+[02:08] CHIP pod | Use the pod | 
+[02:10] FRAMES median 117 ms -> planner step 1/30, game time 0.76x wall
+[02:10] PACE sim 50.2 s per 60 s wall (pace dial / slow frames)
+[02:12] OBJECTIVE "Try out the Volt Pack"
+[02:12] FLAG +opPod
+[02:13]   . A0B x=866 y=425 vx=0 on cores=7/7 volts=99 tut=pod/INT@912 mission=opening held= near=bench:null
+[02:13] CHIP atk | Back outside | 
+[02:14] CHIP pack | The Volt Pack | 
+[02:15] CHIP heal | Mend a core | 
+[02:15] HEAL: holding heal
+[02:17] CHIP burst | Back outside | 
+[02:20] ROOM A0B -> A0  at x=387
+[02:20] CHIP burst | Volt Burst | 
+[02:21]   . A0 x=458 y=436 vx=340 on cores=7/7 volts=99 tut=burst/MOVE@656 mission=opening held=ArrowRight
+[02:21] BURST: holding attack
+[02:23] FLAG +winchKnock
+[02:23] FLAG +burstDone
+[02:23] FLAG +opBurst
+[02:23] FLAG +sawScrap
+[02:23] SCRAP 0 -> 12
+[02:23] OBJECTIVE "Solve the monument’s puzzle"
+[02:23] CHIP node | The monument | 
+[02:25] STATE PLAY -> TRIAL
+[02:25] CHIP node |  | 
+[02:29]   . A0 x=841 y=422 vx=243 on cores=7/7 volts=93 tut=node/null@-1 mission=opening held= near=riddle:8
+[02:29] FRAME 002-monument-puzzle.png
+[02:29] PUZZLE memory: the monument played 3 notes; answering
+[02:31] STATE TRIAL -> PLAY
+[02:31] CHIP node | The monument | 
+[02:31] TOAST Solved!  +10 IQ
+[02:31] FLAG +rd_n8
+[02:31] OBJECTIVE "Go east"
+[02:31] CHIP go | Into the meadow | 
+[02:35] ROOM A0 -> A1  at x=16
+[02:35] OBJECTIVE "Cross the meadow east"
+[02:35] CHIP (none)
+[02:35] FLAG +tut
+[02:35] MISSION DONE opening
+[02:36] FRAME 003-done-opening.png
+[02:36] MISSION servo (objective: "Cross the meadow east")
+[02:37] PLAN room A1: 92 standable tiles, 1416 moves (265 ms)
+[02:37]   . A1 x=78 y=429 vx=250 on cores=7/7 volts=93 mission=servo held=ArrowRight
+[02:37] INTERACT servo (wake him with the spare Power Cell)
+[02:38] STATE PLAY -> DIALOG
+[02:38] FLAG +sc_A1_3
+[02:38] SAY Old Servo: "You give him Ratchet's cell."
+[02:38] SCRAP 12 -> 27
+[02:39] STATE DIALOG -> PLAY
+[02:39] FLAG +on_A1|servo
+[02:39] FLAG +servoIntro
+[02:39] ITEMS {}
+[02:39] INTERACT servo (wake him with the spare Power Cell)
+[02:39] STATE PLAY -> DIALOG
+[02:39] SAY Old Servo: "Mrrow… power! I'm Old Servo. Thank Ratchet for me."
+[02:40] SAY Old Servo: "The marble? Break the loose floor east of here."
+[02:42] SAY Old Servo: "My coil fell in the gantries. Bring it — 60 scrap, 10 IQ!"
+[02:43] FLAG +servoMet
+[02:43] SAY "Errand taken"
+[02:44] STATE DIALOG -> PLAY
+[02:44] MISSION DONE servo
+[02:45] FRAME 004-done-servo.png
+[02:45] MISSION first-meeting (objective: "Cross the meadow east")
+[02:46]   . A1 x=284 y=437 vx=300 on cores=7/7 volts=93 mission=first-meeting held=ArrowRight
+[02:46] FIGHT crawler (hp 26) in A1
+[02:46] TOAST New skill ready — press key_tT — Neural Tree: Sharp Mind
+[02:50] FIGHT guard (hp 78) in A1
+[02:50] FLAG +sc_A1_4
+[02:50] SCRAP 27 -> 45
+[02:54]   . A1 x=1132 y=428 vx=340 on cores=7/7 volts=99 mission=first-meeting held=ArrowRight threat={"k":"guard","x":1226,"y":400,"w":90,"h":66,"hp":78,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":-0.03326666666667238,"lu":-0.013333333333333301,"wd":0.3833666666666785,"pl":false,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[02:54] FIGHT guard (hp 57) in A1
+[02:58] FIGHT guard (hp 57) in A1
+[03:02]   . A1 x=890 y=426 vx=98 on cores=7/7 volts=99 mission=first-meeting held= threat={"k":"guard","x":990,"y":400,"w":90,"h":66,"hp":36,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":-70,"co":-0.016700000000011567,"lu":-0.013266666666643362,"wd":-0.016566666666631563,"pl":true,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[03:03] FIGHT guard (hp 36) in A1
+[03:07] FIGHT guard (hp 36) in A1
+[03:10]   . A1 x=501 y=437 vx=-300 on cores=7/7 volts=99 mission=first-meeting held=ArrowLeft threat={"k":"guard","x":615,"y":400,"w":90,"h":66,"hp":36,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":0.30000000000000004,"lu":-0.013333333333333301,"wd":-0.016666666666666517,"pl":true,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[03:12] FRAMES median 133 ms -> planner step 1/30, game time 0.83x wall
+[03:12] PACE sim 58.0 s per 60 s wall (pace dial / slow frames)
+[03:12] FIGHT guard (hp 36) in A1
+[03:16] FIGHT guard (hp 36) in A1
+[03:18]   . A1 x=162 y=428 vx=0 on cores=7/7 volts=99 mission=first-meeting held= threat={"k":"guard","x":194,"y":398,"w":90,"h":66,"hp":33,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":-0.016700000000011532,"lu":-0.02996666666665499,"wd":-0.016733333333327244,"pl":true,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null} near=npc:servo
+[03:22] FIGHT guard (hp 33) in A1
+[03:27]   . A1 x=587 y=436 vx=0 on cores=7/7 volts=99 mission=first-meeting held= threat={"k":"guard","x":622,"y":402,"w":90,"h":66,"hp":33,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":-0.016633333333321572,"lu":-0.013333333333333301,"wd":-0.01679999999998818,"pl":true,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null} near=rescue:null
+[03:27] FIGHT guard (hp 33) in A1
+[03:31] FIGHT guard (hp 33) in A1
+[03:35]   . A1 x=588 y=436 vx=340 on cores=7/7 volts=99 mission=first-meeting held=ArrowRight near=rescue:null
+[03:39] ROOM A1 -> A2  at x=33
+[03:40] OBJECTIVE "Find the raw marble"
+[03:40] FLAG +nfMeet
+[03:40] MEET NULLFANG drops in as she enters A2 (fall): watching
+[03:41] FRAME 005-nullfang-meet.png
+[03:42] FLAG +sc_A2_4
+[03:42] SCRAP 45 -> 57
+[03:42] STATE PLAY -> PANELS
+[03:42] MANHWA meet panel 1/3
+[03:43]   . A2 x=81 y=429 vx=0 on cores=7/7 volts=99 mission=first-meeting held=
+[03:43] MANHWA meet panel 2/3
+[03:44] MANHWA meet panel 3/3
+[03:46] STATE PANELS -> PLAY
+[03:46] MEET he turns away from her and goes
+[03:47] FRAME 006-nullfang-meet-turn.png
+[03:47] TOAST Look east: the floor is cracking
+[03:47] MISSION DONE first-meeting
+[03:49] FRAME 007-done-first-meeting.png
+[03:49] MISSION marble (objective: "Find the raw marble")
+[03:49] PLAN room A2: 108 standable tiles, 1650 moves (180 ms)
+[03:50] DOWN-STRIKE at the loose floor (tiles 12-14)
+[03:53] ROOM A2 -> A5  at x=439
+[03:53] FLAG +taughtBreak
+[03:53] FLAG +taughtFloor
+[03:53]   . A5 x=439 y=60 vx=230 on cores=7/7 volts=99 mission=marble held=
+[03:53] PLAN room A5: 58 standable tiles, 790 moves (85 ms)
+[03:54] FLAG +pgMarks
+[03:56] TOAST Strike the rock — key_xX
+[03:57] RUBBLE strike (hp 6)
+[03:57] RUBBLE strike (hp 5)
+[03:58] FLAG +sc_A5_5
+[03:58] SCRAP 57 -> 87
+[03:58] RUBBLE strike (hp 4)
+[03:59] RUBBLE strike (hp 3)
+[03:59] RUBBLE strike (hp 2)
+[04:00] RUBBLE strike (hp 1)
+[04:01]   . A5 x=1023 y=444 vx=340 air cores=7/7 volts=99 mission=marble held=ArrowRight
+[04:01] RUBBLE strike (hp 1)
+[04:02] FLAG +rubbleA5
+[04:02] DOOR up at 1106 -> CV1
+[04:05] ROOM A5 -> CV1  at x=167
+[04:05] PLAN room CV1: 63 standable tiles, 749 moves (91 ms)
+[04:09]   . CV1 x=596 y=382 vx=340 air cores=7/7 volts=99 mission=marble held=ArrowRight+Space
+[04:15] FRAMES median 183 ms -> planner step 1/30, game time 0.62x wall
+[04:15] PACE sim 51.0 s per 60 s wall (pace dial / slow frames)
+[04:15] TOAST Strike the rock — key_xX
+[04:15] HURT 7 -> 6 in CV1 by cat.bite [crawler was {"d":313,"dx":227,"cr":0,"air":false,"lt":0,"co":0,"lu":0,"wd":0,"vx":-136,"sheOn":false,"held":""}] (nearest crawler at 34 px)
+[04:15] FIGHT crawler (hp 83) in CV1
+[04:17]   . CV1 x=1196 y=462 vx=-300 on cores=6/7 volts=99 mission=marble held=ArrowLeft threat={"k":"crawler","x":1044,"y":482,"w":42,"h":30,"hp":39,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":-88,"co":-0.033333333333333236,"lu":0,"wd":0.11666666666666681,"pl":false,"dir":1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[04:19] TOAST Hold key_fF to repair
+[04:19] FIGHT crawler (hp 39) in CV1
+[04:24] FIGHT crawler (hp 39) in CV1
+[04:26]   . CV1 x=780 y=468 vx=0 on cores=6/7 volts=99 mission=marble held= threat={"k":"crawler","x":870,"y":461,"w":42,"h":30,"hp":17,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":124,"co":-0.033333333333333236,"lu":-0.0033333333333332577,"wd":0.4833333333333334,"pl":false,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[04:28] FIGHT crawler (hp 17) in CV1
+[04:32] FIGHT crawler (hp 17) in CV1
+[04:34]   . CV1 x=1013 y=234 vx=50 air cores=6/7 volts=99 mission=marble held=
+[04:36] FIGHT crawler (hp 17) in CV1
+[04:41] FIGHT crawler (hp 17) in CV1
+[04:42]   . CV1 x=826 y=456 vx=0 on cores=6/7 volts=99 mission=marble held=ArrowLeft threat={"k":"crawler","x":747,"y":463,"w":42,"h":30,"hp":17,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":-68,"co":-0.033333333333333236,"lu":-0.0033333333333332577,"wd":-0.016666666666666517,"pl":false,"dir":1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[04:45] FIGHT crawler (hp 17) in CV1
+[04:50]   . CV1 x=889 y=277 vx=-50 air cores=6/7 volts=99 mission=marble held=
+[04:52] FIGHT crawler (hp 17) in CV1
+[04:58]   . CV1 x=1145 y=476 vx=-300 on cores=6/7 volts=99 mission=marble held=ArrowLeft
+[05:00] RUBBLE strike (hp 4)
+[05:02] FRAME 008-end.png
+[05:02] MANHWA seen: letter, meet
+[05:02] RESULT timeout  wall 05:02  deaths 0  missions opening,servo,first-meeting  stuck 0  page errors 0

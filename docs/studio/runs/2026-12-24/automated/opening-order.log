@@ -1,0 +1,63 @@
+
+── opening-order  — the opening played with real input in the owner's order, desktop and phone, to Old Servo
+── opening-order — the opening, played in the owner's order with real input
+
+  [desktop] steps: move -> out -> jump -> claw -> gate -> booth -> note -> drawer -> repair -> pod -> atk -> pack -> heal -> burst -> node -> go   end: A1
+  ok   desktop: the opening reaches the meadow  A1
+  ok   desktop: every step, in the owner's order  move,out,jump,claw,gate,booth,note,drawer,repair,pod,atk,pack,heal,burst,node,go
+  ok   desktop: once the pod is used she goes out to the winch and is never sent back into the den  A0B -> A0 -> A1
+  ok   desktop: every prompt names one control  []
+  ok   desktop: every hint names her real controls (nothing left unfilled)  []
+  ok   the letter is read before the battery is found  0 < 6
+  ok   ...his battery has its own card, with its art  Ratchet's battery — From his toolbox. Put it back in his chest.
+  ok   ...and he wakes after the repair, and says who he is  8
+
+    THE HOOK  first kill {"t":25.2,"words":0,"pages":0}  through the gates {"t":29.6,"words":0,"pages":0}  NULLFANG seen undefined  the winch bites undefined  the meadow {"t":84.2,"words":102,"pages":9}
+
+  ok   THE HOOK: her first kill is inside two minutes, with not a word read  {"t":25.2,"words":0,"pages":0}
+  ok   THE HOOK: NULLFANG is NOT shown on the opening road (the A2 meeting is his first appearance)
+  ok   THE HOOK: the whole opening reaches the meadow in under 330 words of dialogue and cards  {"t":84.2,"words":102,"pages":9}
+  ok   her first kill is on the road, before the gates and before anyone speaks  {"claw":3,"gate":4,"before":true}
+  ok   he wakes in four short lines: who he is, the errand (marble, a sword), and the Volt Pack he gives her, with its ring and its two uses  Thank you, little one. I'm Ratchet. Bring me marble. I'll forge you a sword. Take my Volt Pack. It's yours. Hits fill your ring. Spend it: heal, or burst.
+  ok   the spare Power Cell is handed over with a card that names Servo  Spare Power Cell — For Old Servo, in the meadow.
+  ok   ...and no further page sends her to the pod: its chip does  -1
+  ok   the pod saves first: the save point is in the den before she is sent out to the winch  {"step":"atk","room":"A0B","scrap":4,"bench":"A0B"}
+  ok   ...and the save is confirmed on screen
+  ok   the Volt Pack is his gift on waking, said over the pack at work — before the spare cell, the pod and the winch  Take my Volt Pack. It's yours.
+  ok   ...no trip out to the winch and back: no counter opens, no "it bit you" pitch, nothing to pay  {"shop":null,"scrapAtShop":null}
+  ok   ...and its card shows the two verbs with her controls (each key its own picture, js/glyphs.js)  Volt Pack (permanent) — Hold key_fF: heal. Hold key_xX, let go: burst.
+  ok   desktop: the Volt Pack costs her nothing, and no room scrap is gathered for it  {"scrapAtShop":null,"pickups":0}
+  ok   desktop: the monument is east of the booth door, within one screen, before the way out  {"node":880,"door":399.36,"exit":2016,"screen":631.578947368421,"winch":596}
+  ok   desktop: ...and the winch stands between them, on the road  {"node":880,"door":399.36,"exit":2016,"screen":631.578947368421,"winch":596}
+  ok   desktop: no two overlays at once  []
+  ok   desktop: the goal line never sits on the lesson chip  []
+  ok   desktop: Servo is switched off on arrival, drawn bigger than her, and standing on the floor  {"live":false,"cells":1,"k":1.75,"drawnH":98,"heroH":36,"onFloor":true}
+  ok   desktop: the spare cell wakes him  {"live":true,"q":"active","cells":0}
+  ok   Servo introduces himself, explains the way to the marble, and names the coil task and its reward  ["You give him Ratchet's cell.","Mrrow… power! I'm Old Servo. Thank Ratchet for me.","The marble? Break the loose floor east of here.","My coil fell in the gantries. Bring it — 60 scrap, 10 IQ!","Errand taken"]
+  ok   ...a repeat visit is not the intro again  ["Mrrow. Little frame. Nothing your size has come back up that corridor.","My receiver was unplugged inside the shielded lift housing when the song changed.","I spent the last charge holding the bridge for the workers. Counted them across. Kept counting after the motor stopped.","Ratchet sent a spare? Tell him the last passenger got home.","Bring me: a shaken-loose coil","The coil is up in the gantries — the climb starts right behind me.","(not yet)"]
+  ok   ...and the coil coming home is answered and paid  {"q":"done","scrap":60,"joy":2.1833666666666813,"spin":true}
+  ok   desktop: the coil errand is taken
+  ok   desktop: no page errors  []
+  shots: 42 in tests/out/opening-order/
+
+  [phone] steps: move -> out -> jump -> claw -> gate -> booth -> note -> drawer -> repair -> pod -> atk -> pack -> heal -> burst -> node -> go   end: A1
+  ok   phone: the opening reaches the meadow  A1
+  ok   phone: every step, in the owner's order  move,out,jump,claw,gate,booth,note,drawer,repair,pod,atk,pack,heal,burst,node,go
+  ok   phone: once the pod is used she goes out to the winch and is never sent back into the den  A0B -> A0 -> A1
+  ok   phone: every prompt names one control  []
+  ok   phone: every hint names her real controls (nothing left unfilled)  []
+  ok   phone: the Volt Pack costs her nothing, and no room scrap is gathered for it  {"scrapAtShop":null,"pickups":0}
+  ok   phone: the monument is east of the booth door, within one screen, before the way out  {"node":880,"door":399.36,"exit":2016,"screen":631.578947368421,"winch":596}
+  ok   phone: ...and the winch stands between them, on the road  {"node":880,"door":399.36,"exit":2016,"screen":631.578947368421,"winch":596}
+  ok   phone: no two overlays at once  []
+  ok   phone: the goal line never sits on the lesson chip  []
+  ok   phone: Servo is switched off on arrival, drawn bigger than her, and standing on the floor  {"live":false,"cells":1,"k":1.75,"drawnH":98,"heroH":36,"onFloor":true}
+  ok   phone: the spare cell wakes him  {"live":true,"q":"active","cells":0}
+  ok   phone: the coil errand is taken
+  ok   phone: no page errors  []
+  shots: 41 in tests/out/opening-order/
+
+OK — one step at a time, in order, forward, to the meadow and Old Servo
+   (opening-order: 350.7 s)
+
+all 1 harnesses ran

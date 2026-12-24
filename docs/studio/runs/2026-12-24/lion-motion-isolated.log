@@ -1,0 +1,70 @@
+
+── lion-motion  — Nullfang in the real loop: the filmed turn, committed launches, one spot and one colour across takes, the shader effects layer
+── lion-motion — NULLFANG turns, commits, stands on one spot and wears one colour
+  ok   the filmed turn is delivered and decodes  {"turn":true,"idle":true}
+  ok   a change of facing plays one turn take, and only it — toward her, the painted turn through his face  31 frames of ["beastStudioTurnFront"]
+  ok   ...start to finish, in order, to the far side  cells 0→15
+  ok   ...as a body the whole way round, never a sliver  smallest frame 7571 px
+  ok   drawing the turn does not advance it
+  ok   phase one: no leap leaves the ground mid-turn or backwards  12 launches
+  ok   phase one: no wind-up begins while the body is still turning  30 wind-ups
+  ok   phase one: the body does not step sideways at a cut between states  73 cuts, worst 8.6 px (recover→idle)
+  ok   phase one: no single frame of one take flashes between two others  0 flashes []
+  ok   phase two: no leap leaves the ground mid-turn or backwards  10 launches
+  ok   phase two: no wind-up begins while the body is still turning  27 wind-ups
+  ok   phase two: the body does not step sideways at a cut between states  67 cuts, worst -7.9 px (recover→idle)
+  ok   phase two: no single frame of one take flashes between two others  0 flashes []
+  ok   crossing under the coil makes it re-plant, then leap at her — on the ground, facing her  {"launchAt":92,"face":1,"vis":1,"vx":353,"st":"pounce","tellMs":1550}
+  ok   ...and that buys her warning, not a free miss  1550 ms of coil
+  ok   danced around twice, it answers with the roar  {"roarAt":63,"crossings":2}
+  ok   a pounce that lands beside her goes straight into the paw  [["recover",367],["swipewarn",517],["swipe",250]]
+  ok   ...after an opening she can use, and with the whole tell  367 ms open, 517 ms tell
+  ok   struck, it steps back from the blow  21.3 px
+  ok   ...the plate rings
+  ok   ...the body flashes twice, long enough to see  110 ms
+  ok   ...and scrap scatters, mostly the way the blow went  10 pieces, 8 away
+  ok   ...but a blow never moves a wind-up  0 px
+  ok   its paw lands on her and the world stops for it  {"stop":0.13,"frames":8,"src":"glitch.swipe"}
+  ok   ...it rings: the clash, under her own cry  ["tell_glitch","whiff","hurt","clash"]
+  ok   ...her body flashes  230 ms, 2 → 1188 white px
+  ok   ...and then she is thrown back from the blow, with no key held  -64.4 px
+  ok   phase one: it never turns away from her on its own  0 times
+  ok   phase two: it never turns away from her on its own  0 times
+  ok   a fight she fights back in: it never turns away from her on its own  0 times (1 roars, 4 coils, 15 crossings)
+  ok   a fight she fights back in still has pounces in it, not a string of roars  {"away":0,"roars":1,"crossings":15,"coils":4}
+  ok   walled in by the ground with her beyond it, it never turns its back and never roars at nothing  {"flips":0,"roars":0,"coilAt":35,"y":456}
+  ok   ...it coils and leaps out  coil at frame 35
+  ok   stalk: the table stands the lion where its take does  ax 1.7 vs anchor 1.71
+  ok   stalk: one exposure from its first cell to its last  4% swing
+  ok   stalk: the same plating colour as the stalk  117,104,99 (Δ0.0)
+  ok   run: the table stands the lion where its take does  ax 8.2 vs anchor 8.19
+  ok   run: one exposure from its first cell to its last  4% swing
+  ok   run: the same plating colour as the stalk  116,103,98 (Δ1.0)
+  ok   idle: the table stands the lion where its take does  ax -6.9 vs anchor -6.88
+  ok   idle: one exposure from its first cell to its last  1% swing
+  ok   idle: the same plating colour as the stalk  116,103,98 (Δ1.1)
+  ok   swipe: the table stands the lion where its take does  ax 29.9 vs anchor 29.85
+  ok   swipe: one exposure from its first cell to its last  6% swing
+  ok   swipe: the same plating colour as the stalk  119,106,100 (Δ1.6)
+  ok   crouch: the table stands the lion where its take does  ax 25.7 vs anchor 25.7
+  ok   crouch: one exposure from its first cell to its last  5% swing
+  ok   crouch: the same plating colour as the stalk  116,103,98 (Δ1.2)
+  ok   daze: the table stands the lion where its take does  ax -9 vs anchor -8.97
+  ok   daze: one exposure from its first cell to its last  5% swing
+  ok   daze: the same plating colour as the stalk  118,105,99 (Δ0.4)
+  ok   roar: the table stands the lion where its take does  ax 3.1 vs anchor 3.1
+  ok   roar: one exposure from its first cell to its last  2% swing
+  ok   roar: the same plating colour as the stalk  116,104,98 (Δ1.0)
+  ok   the shader effects layer comes up  {"ok":true,"err":null}
+  ok   ...and stands down by itself on a software GPU (this browser has no graphics card)  false
+  ok   the swipe throws its claws  ["slash"]
+  ok   the landing cracks the ground and sends a wave along it  ["ground","cracks","flash"]
+  ok   drawing never advances an effect or a ring  3 quads
+  ok   the art probe hides the layer
+  ok   with no GPU layer the Canvas fallback still draws, and no ring is made round a body  {"on":false,"err":null} rings 0
+  ok   no page errors  
+
+lion-motion: all checks passed
+   (lion-motion: 66.2 s)
+
+all 1 harnesses ran
