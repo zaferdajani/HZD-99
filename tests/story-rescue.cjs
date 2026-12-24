@@ -28,9 +28,12 @@ const {chromium}=require('playwright');
  // (2026-11-16: a purification pays 14 scrap; since 2026-11-20 the FIRST one's gift is scrap too, never a life — owner: "extra lives should be only rewarded when you defeat a sage"; js/entities.js PURE_GIFTS)
  const pay=14+((PURE_GIFTS.find(g=>g[0]===1)||[0,'scrap',0])[2]);
  check('cure pays once',G.save.scrap===scrap+pay&&G.save.coresMax===cores0);G.dialog=null;G.state='PLAY';e.finishCleanse();e.die(1,0);check('repeated actions cannot duplicate reward or destroy friend',G.save.scrap===scrap+pay&&G.save.coresMax===cores0&&!e.dead);
- persist();saved=JSON.parse(localStorage.getItem(saveKeyFor(G.save.theme)));startGame(saved);stage('A1');e=G.enemies.find(e=>e.storyKey===key);
- check('rescued person persists in room after reload',e&&e.rescued&&e.calm&&!e.dead);
  const before=player.cores;player.x=e.x;player.y=e.y;e.update(0.016);check('rescued contact is safe',player.cores===before);
+ persist();saved=JSON.parse(localStorage.getItem(saveKeyFor(G.save.theme)));startGame(saved);stage('A1');e=G.enemies.find(e=>e.storyKey===key);
+ // she freed this one herself and it went home (owner, 2026-12-18: "they should
+ // fade, go to their families, live happily ever after") — it never comes back,
+ // unlike a cleansed fixture (js/winch.js) or an ambient-calm population.
+ check('rescued person does not return home',!e&&G.save.rescues[key]==='rescued');
  const legacy=newSave(1);delete legacy.storyVersion;legacy.time=99;legacy.flags.woke=legacy.flags.tut=1;startGame(legacy);stage('A1');e=G.enemies.find(e=>e.kind==='crawler');e.die(1,0);check('legacy encounters preserved',e.dead&&!e.storyKey);
  return checks;
  });assert.deepEqual(errors,[]);console.log('PASS',checks);

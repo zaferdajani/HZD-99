@@ -8573,6 +8573,10 @@ function flierPatrol(e, dt, cx, cy) {
     e.perchT = e.perched ? FLY_PERCH_T : FLY_HOVER_T;
   }
 }
+// SHE WATCHES THEM GO (owner, 2026-12-18): a personally-freed infected-person
+// potters in view this long before starting to leave — the reward's only
+// feedback, per the existing calm-walk comment — then fades over this long.
+const GO_HOME_LINGER = 3.5, GO_HOME_FADE = 1.5;
 class Enemy {
   constructor(kind, x, y) {
     const k = EKIND[kind];
@@ -8760,6 +8764,25 @@ class Enemy {
     // choosing LEFT, and it has to be visible from across the room.
     if (this.calm) {
       this.stagT = 0; this.hypnoT = 1e9;
+      // SHE FREED THIS ONE WITH HER OWN HAND, NOT THE ZONE AROUND HER (owner,
+      // 2026-12-18: "remove the purified enemies... when they are purified,
+      // they should fade, go to their families, live happily ever after").
+      // Pottering where she can see it is the whole point of the calm walk —
+      // the reward's only feedback — so it keeps doing that for a while, then
+      // fades and leaves for good. It never comes back: game.js loadRoom
+      // skips spawning any body whose storyKey is already 'rescued' in the
+      // save, the same way a 'gone' room entity is skipped. Ambient calm (a
+      // cured ZONE's wildlife, sageQuietHere, the infection-level chance) has
+      // no storyKey written to G.save.rescues and is untouched by this — that
+      // population is meant to stay, or the cure reads as an empty room
+      // instead of a peaceful one.
+      if (this.goHomeStart) {
+        this.goHomeT = (this.goHomeT == null ? GO_HOME_LINGER : this.goHomeT) - dt;
+        if (this.goHomeT <= 0) {
+          this.goHomeAlpha = Math.max(0, (this.goHomeAlpha == null ? 1 : this.goHomeAlpha) - dt / GO_HOME_FADE);
+          if (this.goHomeAlpha <= 0) { this.dead = true; return; }
+        }
+      }
       this.t -= dt;
       if (this.t <= 0) { this.dir = -this.dir || 1; this.t = rnd(1.6, 4.2); }
       // pottering is still walking: it stops, turns and sets off (enemyGait)
@@ -10129,7 +10152,7 @@ class Enemy {
     const states = G.save.rescues || (G.save.rescues = {});
     if (states[this.storyKey] === 'rescued') return;
     states[this.storyKey] = 'rescued';
-    this.disabled = false; this.rescued = true; this.calm = true;
+    this.disabled = false; this.rescued = true; this.calm = true; this.goHomeStart = true;
     this.hp = EKIND[this.kind].hp; this.hypnoT = 1e9; this.cleanseT = 0;
     if (typeof questKill === 'function') questKill(this.kind);
     bankScrap(14); player.gainVolts(12);
@@ -12810,7 +12833,7 @@ function sageTame(e) {
     // the ones that were people are freed with it — even one the Braid had
     // already calmed — and wear the cure's circle
     if (o.actorRole === 'infected-person' && !o.rescued) {
-      o.rescued = true; o.disabled = false;
+      o.rescued = true; o.disabled = false; o.goHomeStart = true;
       if (typeof cleanseBegin === 'function') cleanseBegin(o.x, o.y, o.w, o.h, 'pg_freed', null, true);
     }
     o.calm = true; o.hypnoT = 1e9;

@@ -228,7 +228,17 @@ function foeDrawDown(c, e) {
   e.draw(c);
   c.restore();
 }
+// A PERSONAL RESCUE FADES OUT (js/entities.js, goHomeAlpha): the one place
+// every enemy and the guardian are drawn, so the fade covers every path below
+// (down, silhouette-read, stencil) without touching any of them.
 function foeDraw(c, e) {
+  const fa = e && e.goHomeAlpha != null ? e.goHomeAlpha : 1;
+  if (fa <= 0) return;
+  if (fa >= 1) { foeDrawInner(c, e); return; }
+  c.save(); c.globalAlpha *= fa;
+  try { foeDrawInner(c, e); } finally { c.restore(); }
+}
+function foeDrawInner(c, e) {
   if (e && e.disabled) { foeDrawDown(c, e); return; }
   if (!foeReadOn(e)) { c.save(); if (e && e.purified && !isHero() && ['glitch','brood','atlas','zero','prism'].includes(e.kind)) c.filter = 'sepia(1) saturate(1.8) brightness(1.08)'; e.draw(c); c.restore(); return; }
   const m = c.getTransform();

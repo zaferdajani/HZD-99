@@ -1609,6 +1609,15 @@ function loadRoom(id) {
       const k = EKIND[kind];
       const storyKey = !isHero() && G.save.storyVersion >= 2 ? id + ':' + i + ':' + kind : null;
       const rescueState = storyKey && G.save.rescues && G.save.rescues[storyKey];
+      // SHE FREED THIS ONE HERSELF, AND IT WENT HOME (owner, 2026-12-18).
+      // Only an individually-rescued PERSON leaves for good — a cleansed
+      // mechanism (the yard winch, actorRole 'empty-construct') is a fixture,
+      // not someone with a family, and keeps re-appearing in its safe mode
+      // exactly as before. The ambient-calm population below (the Braid's
+      // `keep`/`calmC`, a purified sage's own quiet zone) never writes
+      // 'rescued' to the save for an individual storyKey, so it is untouched:
+      // that population is meant to stay, or a cured zone reads as empty.
+      if (rescueState === 'rescued' && STORY_ACTOR_ROLES[kind] === 'infected-person') return;
       // THE BRAID decides who is even here. A kingdom you have cured wakes fewer
       // machines and wakes some of them calm; a HOLLOW world barely wakes at all.
       const U = typeof universe === 'function' ? universe() : null;
