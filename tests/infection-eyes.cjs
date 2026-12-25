@@ -160,9 +160,15 @@ const { chromium } = require('playwright');
     n.body.st = 'stalk'; n.body.meet = false;
     for (let i = 0; i < 40; i++) __frame(n.body, -3, 0);
     out.lion = { red: infEyeStats().red, purple: infEyeStats().purple, eye: n.body._eyeN };
-    // a purified lion is a friend: no smoke at all
+    // Stage the cured state, then exercise the real restoration callback.
+    const lionBefore = infEyeParticles(n.body).length, lionBorn = n.body._eyeBorn;
     n.body.purified = true;
-    for (let i = 0; i < 60 * 2.2; i++) __frame(n.body, -3, 0);
+    purificationRestoreStage();
+    const lionImmediate = infEyeParticles(n.body).length;
+    for (let i = 0; i < 12; i++) __frame(n.body, -3, 0);
+    out.lionCure = { before: lionBefore, immediate: lionImmediate, mid: infEyeParticles(n.body).length,
+      newBorn: n.body._eyeBorn - lionBorn, glow: n.body._eyeN > 0 && n.body._eyeDraw === infEyeStats().frame };
+    for (let i = 12; i < 113; i++) __frame(n.body, -3, 0);
     out.lionPure = infEyeStats().live;
 
     // ---- 7b: bounded on a phone ---------------------------------------------------
@@ -206,7 +212,10 @@ const { chromium } = require('playwright');
   check('a room change clears everything', R.room.preRoom > 0 && R.room.after === 0, JSON.stringify(R.room));
   check('the Alpha burns purple', R.alpha.purple > 5 && R.alpha.red === 0 && R.alpha.eye > 0, JSON.stringify(R.alpha));
   check('NULLFANG burns purple', R.lion.purple > 5 && R.lion.red === 0 && R.lion.eye > 0, JSON.stringify(R.lion));
-  check('...and once freed, the lion smokes no more', R.lionPure === 0, R.lionPure + ' left');
+  check('guardian restore keeps born wisps but stops the infected glow and new smoke',
+    R.lionCure.before > 0 && R.lionCure.immediate === R.lionCure.before && R.lionCure.mid > 0
+    && R.lionCure.newBorn === 0 && !R.lionCure.glow, JSON.stringify(R.lionCure));
+  check('...and a restored lion has no wisps after the lifetime cap', R.lionPure === 0, R.lionPure + ' left');
   check('on a phone the smoke is bounded', R.cap.live <= R.cap.cap && R.cap.cap <= 100, JSON.stringify(R.cap));
   check('MOTHER-V reports her eight lenses, purple, and her smoke stays inside the phone budget',
     R.mother.eyes === 8 && R.mother.max === 8 && R.mother.max <= R.mother.bodyMax && R.mother.purple > 5 && R.mother.red === 0

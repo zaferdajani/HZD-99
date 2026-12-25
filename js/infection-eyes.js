@@ -255,9 +255,14 @@ function infEyeKill(i) {
 function infEyeKillOwner(e) {
   for (let i = INF_LIVE - 1; i >= 0; i--) if (INF_OWN[i] === e) infEyeKill(i);
 }
+// A cure stops the eye now, not the wisps that already left it.
+// Keep the owner tracked so room/removal cleanup still applies.
+function infEyeStopEmission(e) {
+  if (e) { e._eyeP = null; e._eyeN = 0; }
+}
 function infEyeClearOwner(e) {
   infEyeKillOwner(e);
-  if (e) { e._eyeP = null; e._eyeN = 0; }
+  infEyeStopEmission(e);
   INF_OWNERS.delete(e);
 }
 function infEyeClearAll() {

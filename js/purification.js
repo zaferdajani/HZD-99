@@ -94,7 +94,7 @@ function purificationCamClamp() {
 }
 function purificationRestoreStage() {
  G.impact=null;G.flash=0;G.hitStop=0;cam.shake=0;
- if(G.boss){G.boss.impactUntil=0;infEyeClearOwner(G.boss);}
+ if(G.boss){G.boss.impactUntil=0;infEyeStopEmission(G.boss);}
 }
 function purificationFinish(p) {
  if (p.committed) return; p.committed = true;

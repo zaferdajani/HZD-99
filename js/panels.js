@@ -216,10 +216,10 @@ const PANEL_SEQ = [
       { ref: 'p26 panel 1', src: PANEL_CLEAN(26), crop: [52, 42, 1096, 310], cap: 'pc_cuts', move: 'right', focus: [0.5, 0.5] },
       { ref: 'game: s_cleanse', src: PANEL_GAME('s_cleanse'), crop: [0, 0, 1600, 893], cap: 'pc_letgo', move: 'in', focus: [0.6, 0.4] },
       { ref: 'game: s_cell', src: PANEL_GAME('s_cell'), crop: [0, 0, 1600, 679], cap: 'pc_cell', move: 'in', focus: [0.65, 0.5] },
-      // THE REVELATION — why she keeps losing, and where to go. The bell
-      // panel is only true while the bell still rings (sageRevealLines says
-      // the same thing in words).
-      { ref: 'game: sage_rev', src: PANEL_GAME('sage_rev'), crop: PG_FULL, cap: 'pc_s_point', move: 'in', focus: [0.7, 0.35] },
+      // These two legacy directions are only true before CHIME. After the
+      // bell, the Agent's spoken revelation already sends her to NULLFANG.
+      { ref: 'game: sage_rev', src: PANEL_GAME('sage_rev'), crop: PG_FULL, cap: 'pc_s_point', move: 'in', focus: [0.7, 0.35],
+        cond: (s, f) => !f.bossChime },
       { ref: 'game: sage_bell', src: PANEL_GAME('sage_bell'), crop: [0, 0, 1600, 679], cap: 'pc_s_bell', move: 'out', focus: [0.4, 0.4],
         cond: (s, f) => !f.bossChime },
     ] },
