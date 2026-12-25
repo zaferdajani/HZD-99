@@ -1,0 +1,4 @@
+desktop 960 540 A4 {"boss":"glitch","pose":"swipewarn","eye":"purple","anchors":1,"afterChime":["pc_knelt","pc_cuts","pc_letgo","pc_cell"],"beforeChime":["pc_knelt","pc_cuts","pc_letgo","pc_cell","pc_s_point","pc_s_bell"]}
+desktop 960 540 A10 {"boss":"alpha","pose":"prowl","eye":"purple","anchors":1,"afterChime":["pc_knelt","pc_cuts","pc_letgo","pc_cell"],"beforeChime":["pc_knelt","pc_cuts","pc_letgo","pc_cell","pc_s_point","pc_s_bell"]}
+phone 844 390 A4 {"boss":"glitch","pose":"swipewarn","eye":"purple","anchors":1,"afterChime":["pc_knelt","pc_cuts","pc_letgo","pc_cell"],"beforeChime":["pc_knelt","pc_cuts","pc_letgo","pc_cell","pc_s_point","pc_s_bell"]}
+phone 844 390 A10 {"boss":"alpha","pose":"prowl","eye":"purple","anchors":1,"afterChime":["pc_knelt","pc_cuts","pc_letgo","pc_cell"],"beforeChime":["pc_knelt","pc_cuts","pc_letgo","pc_cell","pc_s_point","pc_s_bell"]}

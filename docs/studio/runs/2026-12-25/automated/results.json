@@ -1,0 +1,203 @@
+{
+  "started_utc": "2026-12-25T08:25:17.373593+00:00",
+  "base_commit": "28df086c3bb7c2641016f35d6373d6621d51f9e0",
+  "dirty_at_start": "M forge-odyssey.html\n M forge.html\n M index.html\n M js/infection-eyes.js\n M js/panels.js\n M js/purification.js\n M odyssey.html\n M tests/infection-eyes.cjs\n M tests/run.cjs\n?? tests/studio-transitions-contract.cjs",
+  "profile": "subset",
+  "results": [
+    {
+      "name": "build",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 3.143512,
+      "timeout_seconds": 180,
+      "log": "build.log",
+      "sha256": "433f9a9cbc1da12e1e8b919f8c6a30ea9a15dd4bd704c6c4eed3ba91bd74ab9d"
+    },
+    {
+      "name": "pack",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.480487,
+      "timeout_seconds": 180,
+      "log": "pack.log",
+      "sha256": "85e09a4e199451284b7a31c3e0fe88f1d6e4908f03f4b39fe660fe5d71d24696"
+    },
+    {
+      "name": "server-identity",
+      "when": "start",
+      "status": "pass",
+      "files": {
+        "index.html": "d527a2181a50df4b1e1057920989e890ecf484113f86f1e59711ec179926f488",
+        "odyssey.html": "70c62a8da3c2b3d607970eaff4115dfd30b1322d71e0136575a2a0486170d095",
+        "sw.js": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+        "assets/eyes.json": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+        "assets/lowres/alBite.webp": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67"
+      }
+    },
+    {
+      "name": "studio-transitions-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.266711,
+      "timeout_seconds": 480,
+      "log": "studio-transitions-contract.log",
+      "sha256": "94d865189e3ae1631e1aad70ae02813ee4fb8f6de91b58d800067ba194181608"
+    },
+    {
+      "name": "infection-eyes",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 119.865194,
+      "timeout_seconds": 480,
+      "log": "infection-eyes.log",
+      "sha256": "4b0d3e4f329d8cb85f35335ddd6071c98986af8f12ff57c4669c368a314b2de3"
+    },
+    {
+      "name": "sage-quiet",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 6.694502,
+      "timeout_seconds": 480,
+      "log": "sage-quiet.log",
+      "sha256": "dbaeb64d009cfaded9a40dcbcd98dc583c44e5863e4045c5615a217266b2ba8d"
+    },
+    {
+      "name": "story-rescue",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 6.236641,
+      "timeout_seconds": 480,
+      "log": "story-rescue.log",
+      "sha256": "36c258255e92682794f847e8d0a588753b0ba7bb29e64f95dce3633421838df6"
+    },
+    {
+      "name": "caves-ch1",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 6.533056,
+      "timeout_seconds": 480,
+      "log": "caves-ch1.log",
+      "sha256": "734111cf210c0dc12afb226229503d1765d88a953e76e54b99f2e9956ffc4535"
+    },
+    {
+      "name": "cave-ground",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.915653,
+      "timeout_seconds": 480,
+      "log": "cave-ground.log",
+      "sha256": "b40b08a7013e5e1ae52698b166e63452fbe8ec85b7ffe6da3f406e944638aa58"
+    },
+    {
+      "name": "tutorial-clarity",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.625354,
+      "timeout_seconds": 480,
+      "log": "tutorial-clarity.log",
+      "sha256": "371880c0ed9388c401835b48a93e96c47c5beff75f44712bb3ca5f35c959b1dd"
+    },
+    {
+      "name": "story-order",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 7.737668,
+      "timeout_seconds": 480,
+      "log": "story-order.log",
+      "sha256": "8bcc72b9851fb4a76f884b7115d545fc17e1957dc7ea8715c7e69e1a88c1d413"
+    },
+    {
+      "name": "panel-continuity",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.601669,
+      "timeout_seconds": 480,
+      "log": "panel-continuity.log",
+      "sha256": "f39d16ca005bdad3017ad111a36725288f9e05a3686a303ca6aee553794d9c03"
+    },
+    {
+      "name": "opening",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 16.382431,
+      "timeout_seconds": 480,
+      "log": "opening.log",
+      "sha256": "f4b2adbfd6729d9cf3d42869cba5132a6c1dcde0070b106a7854b3d7f30b4fdf"
+    },
+    {
+      "name": "purification",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 44.785794,
+      "timeout_seconds": 480,
+      "log": "purification.log",
+      "sha256": "dd8af4b6994e5dcb0bee8312ab1770a9ca9fe0ae53cb566731c518db59688e5f"
+    },
+    {
+      "name": "lion-motion",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 81.618842,
+      "timeout_seconds": 480,
+      "log": "lion-motion.log",
+      "sha256": "15f17cddb510b31a8b8ab2eb8b91139216dee8d3d1753e12a16a5419cd26f4e4"
+    },
+    {
+      "name": "alpha-kit",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 39.896174,
+      "timeout_seconds": 600,
+      "log": "alpha-kit.log",
+      "sha256": "a81514645c00a626fe035dd2ac75d0e12519a1b5c41220c82657991f87d85bc6"
+    },
+    {
+      "name": "combat-impact-contract",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.522526,
+      "timeout_seconds": 480,
+      "log": "combat-impact-contract.log",
+      "sha256": "e24d21f7694363dbf7d6294031bfe55dee0e17246ea6a10669d42f3499e11e37"
+    },
+    {
+      "name": "speed2",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 7.709503,
+      "timeout_seconds": 480,
+      "log": "speed2.log",
+      "sha256": "45e7791164170c8f552705861a16eba9f3609e7037bddcd2d75b52fcf9debe00"
+    },
+    {
+      "name": "platform",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 7.333467,
+      "timeout_seconds": 480,
+      "log": "platform.log",
+      "sha256": "580bd2c2baf1017caa3e398b749d31e2e2a3ccec040fe8db54615ad2884a6675"
+    },
+    {
+      "name": "server-identity",
+      "when": "end",
+      "status": "pass",
+      "files": {
+        "index.html": "d527a2181a50df4b1e1057920989e890ecf484113f86f1e59711ec179926f488",
+        "odyssey.html": "70c62a8da3c2b3d607970eaff4115dfd30b1322d71e0136575a2a0486170d095",
+        "sw.js": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+        "assets/eyes.json": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+        "assets/lowres/alBite.webp": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67"
+      }
+    }
+  ],
+  "limitations": [
+    "Most harnesses stage saves or positions. campaign-ch1 is the only uninterrupted real-input playthrough, and only when this run includes it.",
+    "The opening phone check uses a mobile viewport with keyboard traversal; it is not a full touch-control playthrough.",
+    "Visual quality and all 15 role reviews require separate signed findings."
+  ],
+  "server_sha256": "d527a2181a50df4b1e1057920989e890ecf484113f86f1e59711ec179926f488",
+  "complete_requested_scope": true,
+  "passed": true,
+  "finished_utc": "2026-12-25T08:31:12.954346+00:00"
+}

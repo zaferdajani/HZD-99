@@ -1,0 +1,8 @@
+
+── studio-transitions-contract  — guardian eye fade, removal cleanup and CHIME-aware TALLYMAN panels
+guardian restore: 1,1,1,0,1,true,true,true,1,0,false
+TALLYMAN panel order: pc_knelt,pc_cuts,pc_letgo,pc_cell | pc_knelt,pc_cuts,pc_letgo,pc_cell,pc_s_point,pc_s_bell
+PASS studio transitions: bounded guardian fade and no obsolete post-CHIME direction
+   (studio-transitions-contract: 0.1 s)
+
+all 1 harnesses ran
