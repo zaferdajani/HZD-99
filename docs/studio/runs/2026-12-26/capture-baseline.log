@@ -1,0 +1,26 @@
+served index sha256 d527a2181a50df4b1e1057920989e890ecf484113f86f1e59711ec179926f488
+desktop 960 540 A10 { kind: 'alpha', pose: 'prowl', color: 'purple', anchors: 1 }
+desktop 960 540 A4 { kind: 'glitch', pose: 'swipewarn', color: 'purple', anchors: 1 }
+desktop {"ultra":320,"low":320,"reduced":{"live":320,"anchors":1,"cls":"purple"},"restored":320,"tests":[{"device":"keys","lang":"ar","expected":"key_j","drawn":true,"raw":[" أو زر التفاعل","اترك الزر ثم اضغط مطوّلاً على "],"aria":"اترك الزر ثم اضغط مطوّلاً على J أو زر التفاعل"},{"device":"keys","lang":"tr","expected":"key_j","drawn":true,"raw":["Bırak, sonra "," veya bu düğmeyi basılı tut"],"aria":"Bırak, sonra J veya bu düğmeyi basılı tut"},{"device":"keys","lang":"zh","expected":"key_j","drawn":true,"raw":["松开后按住 "," 或此按钮"],"aria":"松开后按住 J 或此按钮"},{"device":"keys","lang":"ru","expected":"key_j","drawn":true,"raw":["Отпустите, затем удерживайте "," или эту кнопку"],"aria":"Отпустите, затем удерживайте J или эту кнопку"},{"device":"keys","lang":"en","expected":"key_j","drawn":true,"raw":["Release, then hold "," or this button"],"aria":"Release, then hold J or this button"},{"device":"xbox","lang":"ar","expected":"xb_5","drawn":true,"raw":[" أو زر التفاعل","اترك الزر ثم اضغط مطوّلاً على "],"aria":"اترك الزر ثم اضغط مطوّلاً على RB أو زر التفاعل"},{"device":"xbox","lang":"tr","expected":"xb_5","drawn":true,"raw":["Bırak, sonra "," veya bu düğmeyi basılı tut"],"aria":"Bırak, sonra RB veya bu düğmeyi basılı tut"},{"device":"xbox","lang":"zh","expected":"xb_5","drawn":true,"raw":["松开后按住 "," 或此按钮"],"aria":"松开后按住 RB 或此按钮"},{"device":"xbox","lang":"ru","expected":"xb_5","drawn":true,"raw":["Отпустите, затем удерживайте "," или эту кнопку"],"aria":"Отпустите, затем удерживайте RB или эту кнопку"},{"device":"xbox","lang":"en","expected":"xb_5","drawn":true,"raw":["Release, then hold "," or this button"],"aria":"Release, then hold RB or this button"},{"device":"ps","lang":"ar","expected":"ps_4","drawn":true,"raw":[" أو زر التفاعل","اترك الزر ثم اضغط مطوّلاً على "],"aria":"اترك الزر ثم اضغط مطوّلاً على L1 أو زر التفاعل"},{"device":"ps","lang":"tr","expected":"ps_4","drawn":true,"raw":["Bırak, sonra "," veya bu düğmeyi basılı tut"],"aria":"Bırak, sonra L1 veya bu düğmeyi basılı tut"},{"device":"ps","lang":"zh","expected":"ps_4","drawn":true,"raw":["松开后按住 "," 或此按钮"],"aria":"松开后按住 L1 或此按钮"},{"device":"ps","lang":"ru","expected":"ps_4","drawn":true,"raw":["Отпустите, затем удерживайте "," или эту кнопку"],"aria":"Отпустите, затем удерживайте L1 или эту кнопку"},{"device":"ps","lang":"en","expected":"ps_4","drawn":true,"raw":["Release, then hold "," or this button"],"aria":"Release, then hold L1 or this button"}]}
+phone 844 390 A10 { kind: 'alpha', pose: 'prowl', color: 'purple', anchors: 1 }
+phone 844 390 A4 { kind: 'glitch', pose: 'swipewarn', color: 'purple', anchors: 1 }
+phone {"ultra":320,"low":320,"reduced":{"live":320,"anchors":1,"cls":"purple"},"restored":320,"tests":[{"device":"touch","lang":"ar","expected":"touch_tap","drawn":false,"raw":[" أو زر التفاعل","اترك الزر ثم اضغط مطوّلاً على "],"aria":"اترك الزر ثم اضغط مطوّلاً على  أو زر التفاعل"},{"device":"touch","lang":"tr","expected":"touch_tap","drawn":false,"raw":["Bırak, sonra "," veya bu düğmeyi basılı tut"],"aria":"Bırak, sonra  veya bu düğmeyi basılı tut"},{"device":"touch","lang":"zh","expected":"touch_tap","drawn":false,"raw":["松开后按住 "," 或此按钮"],"aria":"松开后按住  或此按钮"},{"device":"touch","lang":"ru","expected":"touch_tap","drawn":false,"raw":["Отпустите, затем удерживайте "," или эту кнопку"],"aria":"Отпустите, затем удерживайте  или эту кнопку"},{"device":"touch","lang":"en","expected":"touch_tap","drawn":false,"raw":["Release, then hold "," or this button"],"aria":"Release, then hold  or this button"}]}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'desktop: expected 320 → 90 → 0 → 0 wisps',
++   'phone: expected 320 → 90 → 0 → 0 wisps',
++   'touch/ar: not one accessible hold instruction: اترك الزر ثم اضغط مطوّلاً على  أو زر التفاعل',
++   'touch/en: not one accessible hold instruction: Release, then hold  or this button'
++ ]
+- []
+
+    at /workspace/scratch/b4e9aa23d77e/hzd26/docs/studio/runs/2026-12-26/capture-staged.cjs:116:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

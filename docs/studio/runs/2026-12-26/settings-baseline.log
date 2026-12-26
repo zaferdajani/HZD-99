@@ -1,0 +1,30 @@
+eye settings: {"ultra":320,"low":320,"oldestKept":0,"option":{"live":320,"calls":322,"last":["purple-glow","purple-core"],"reset":false},"os":{"live":320,"calls":322,"last":["purple-glow","purple-core"]},"resumed":{"live":320,"calls":322,"last":["purple-glow","purple-core"]},"updateOnly":320}
+FAIL strict quality cap both before render and on simulation step Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    320,
++   320,
++   0,
++   320
+-   90,
+-   230,
+-   90
+  ]
+
+FAIL options and OS preference clear smoke/debt, keep glow, and do not replay old wisps Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   calls: 322,
+-   calls: 2,
+    last: [
+      'purple-glow',
+      'purple-core'
+    ],
++   live: 320,
++   reset: false
+-   live: 0,
+-   reset: true
+  }
+

@@ -1,0 +1,172 @@
+{
+  "ratchet": [
+    {
+      "write": 1,
+      "cell": 0,
+      "openedDrawer": true,
+      "boardParts": 4,
+      "awake": false,
+      "repaired": false,
+      "release": false,
+      "told": false,
+      "pack": false,
+      "spare": 0,
+      "nextDialogue": [
+        "op_letter3"
+      ],
+      "afterPodDialogue": null
+    },
+    {
+      "write": 2,
+      "cell": 0,
+      "openedDrawer": true,
+      "boardParts": 4,
+      "awake": true,
+      "repaired": false,
+      "release": false,
+      "told": false,
+      "pack": false,
+      "spare": 0,
+      "nextDialogue": [
+        "op_r1",
+        "op_r2",
+        "op_gift1",
+        "op_gift2"
+      ],
+      "afterPodDialogue": null
+    },
+    {
+      "write": 3,
+      "cell": 0,
+      "openedDrawer": true,
+      "boardParts": 4,
+      "awake": true,
+      "repaired": true,
+      "release": true,
+      "told": false,
+      "pack": false,
+      "spare": 0,
+      "nextDialogue": [
+        "op_r1",
+        "op_r2",
+        "op_gift1",
+        "op_gift2"
+      ],
+      "afterPodDialogue": null
+    },
+    {
+      "write": 4,
+      "cell": 0,
+      "openedDrawer": true,
+      "boardParts": 4,
+      "awake": true,
+      "repaired": true,
+      "release": true,
+      "told": true,
+      "pack": false,
+      "spare": 0,
+      "nextDialogue": [
+        "op_r_pod"
+      ],
+      "afterPodDialogue": [
+        "op_p1",
+        "op_p2",
+        "op_p4"
+      ]
+    },
+    {
+      "write": 5,
+      "cell": 0,
+      "openedDrawer": true,
+      "boardParts": 4,
+      "awake": true,
+      "repaired": true,
+      "release": true,
+      "told": true,
+      "pack": true,
+      "spare": 0,
+      "nextDialogue": [
+        "op_r_pod"
+      ],
+      "afterPodDialogue": [
+        "op_r3",
+        "op_r4"
+      ]
+    },
+    {
+      "write": 6,
+      "cell": 0,
+      "openedDrawer": true,
+      "boardParts": 4,
+      "awake": true,
+      "repaired": true,
+      "release": true,
+      "told": true,
+      "pack": true,
+      "spare": 1,
+      "nextDialogue": [
+        "op_r_pod"
+      ],
+      "afterPodDialogue": [
+        "op_r3",
+        "op_r4"
+      ]
+    }
+  ],
+  "servo": [
+    {
+      "write": 1,
+      "spare": 0,
+      "awake": false,
+      "introOwed": false,
+      "handled": true,
+      "nextDialogue": [
+        "op_sv_dark"
+      ]
+    },
+    {
+      "write": 2,
+      "spare": 0,
+      "awake": true,
+      "introOwed": false,
+      "handled": false,
+      "nextDialogue": null
+    },
+    {
+      "write": 3,
+      "spare": 0,
+      "awake": true,
+      "introOwed": true,
+      "handled": true,
+      "nextDialogue": [
+        "op_sv1",
+        "op_sv2",
+        "op_sv3"
+      ]
+    }
+  ],
+  "forge": [
+    {
+      "write": 1,
+      "quest": "done",
+      "bag": false,
+      "extractedMarble": true,
+      "marbleEligible": false,
+      "blade": false,
+      "camp": false,
+      "nextRatchetQuest": "ratchet_deep",
+      "lionGate": "gh_marble"
+    },
+    {
+      "write": 2,
+      "quest": "done",
+      "bag": false,
+      "extractedMarble": true,
+      "marbleEligible": false,
+      "blade": true,
+      "camp": true,
+      "nextRatchetQuest": "ratchet_deep",
+      "lionGate": "gh_chime"
+    }
+  ]
+}

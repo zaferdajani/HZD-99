@@ -1,0 +1,108 @@
+
+── den-gate  — the lion's den and the bell, every entrance, dash/jump bypass and save/load, before and after their milestones
+── den-gate — the lair and the bell, every way in, before and after
+
+  ok   A3's east seam holds at every stage before the lair opens — walk, running jump, dash, air dash  16 runs, none in A4
+  ok   ...and she is stopped at the ward's face, short of the seam — not at an invisible edge  furthest reach 1594 of 1664
+  ok   ...with the staged lion on screen (the break), the seam still holds  {"inA4":false,"fight":false,"broke":true}
+  ok   the grotto (GA1) has no door into the lair before the lion is free — no prompt, no walk  doors:  / room GA1
+  ok   ...and it is built once he is
+  ok   ...but not once the chamber behind it is finished: a ring leads somewhere new or is not there
+  ok   no vertical link anywhere leads into the lair, and the lair has one way in  vlinks  exits L
+  ok   Continue, respawn and a stored save never start her inside the lair or the bell's chamber  A0B->A0B/A0B/A0B A10R->A10R/A10R/A10R A3->A3/A3/A3 A8->A8/A8/A8 CV2->CV2/CV2/CV2 GA1->GA1/GA1/GA1 GA2->GA2/GA2/GA2 A4->A3/A3/A3 A9->A9/A9/A9 A9 (before the blade)->A3/A3/A3
+  ok   ...a real bench keeps its own room (A3, CV2, GA1 …)
+  ok   ...and once the lair is open a save parked there is left alone  A4
+  ok   the bell's climb (A8 -> A9) is shut until the blade is forged (the bell before the agent)
+  ok   ...and climbable once she is
+  ok   the corridor meeting's staged lion takes no blow and cannot be freed early  {"staged":true,"dealt":0,"dead":false,"hp":true,"glitch":false}
+  ok   ...nor is there a lion to strike in the break (it is heard from the lair, not staged on the road)  {"staged":false}
+  ok   with the blade, the Sage and the bell, she walks east into the lair and NULLFANG wakes  {"inA4":true,"fight":true,"room":"A4","boss":"glitch"}
+  ok   through the lion's door after the lion, the frontier road closes the chapter and queues no comic mid-room; the teaser is B1's doorway  {"early":0,"calls":[],"flag":true,"b1":"ch2"}
+  ok   the chapter's goal follows the owner's order: pack, east to the first meeting, marble, quarry, Ratchet, CHIME, the agent, the enclosure, NULLFANG, through his door  pg_goal_pack > pg_goal_cross > pg_goal_marble > pg_goal_quarry > pg_goal_return > pg_goal_chime > pg_goal_sage > pg_goal_east > pg_goal_lion > pg_goal_up
+  ok   ...in all five languages
+
+OK — the den opens to the chapter, and to nothing else
+   (den-gate: 3.4 s)
+
+── pet-motion  — a freed guardian moves like itself: no answer tips, squashes or lifts its picture, the lion roars his own take, and no bloom, ring or halo rings a purified body
+ok   no freed guardian answers by tipping, squashing or lifting its whole picture
+ok   ...the lion no longer flops: his answers are a roar, a lean and a bonk  ["roar","lean","bonk"]
+ok   ...and his roar is his own filmed roar take  ["beastStudioRoar#11"]
+ok   no bloom of light round a pet  0
+ok   no rings round a purified body  0
+ok   a purified cheetah walks its four-legged walk  {"n":3,"rescued":true,"poses":{"rest":8,"walkA":250,"walkB":42},"haloArcs":0}
+ok   ...and wears no halo over its head  0
+ok   no page errors
+
+OK — a freed guardian moves like itself, and no light rings it
+   (pet-motion: 2.3 s)
+
+── textreveal  — words typed at a reading pace, paged, read before they turn, one overlay at a time
+── textreveal — words at a reading pace, pages, one overlay at a time
+
+  ok   1. the page types out over time  11 -> 24 of 152
+  ok   2. the first press reveals the whole page...  {"done":true,"pg":0,"i":0,"len":152,"pg0":152}
+  ok   ...and does not turn it
+  ok   ...a second, separate press turns it  {"pg":1,"i":0,"state":"DIALOG"}
+  ok   3. attack mashed every frame for 3 s turns nothing  {"pg":0,"i":0,"done":true}
+  ok   ...mashed every 100 ms for 3 s turns nothing  {"pg":0,"i":0}
+  ok   ...held for 3 s turns nothing  {"pg":0,"i":0}
+  ok   ...a deliberate press after a pause does  {"pg":1,"i":0}
+  ok   ...a swing landing as the box opens is eaten by the grace  {"i":0}
+  ok   4. a long speech is cut into pages  3 pages
+  ok   ...of at most four lines, none a lone stray line  3..3
+  ok   ...every line inside the box  548 <= 548
+  ok   ...with nothing lost between pages
+  ok   ...and read through to the end it closes  6 presses
+  ok   long tokens after ordinary text fit and retain every character
+  ok   5. Chinese wraps inside the box  4 lines, widest 546
+  ok   ...and no line starts with closing punctuation
+  ok   6. Arabic is typed whole words at a time
+  ok   ...drawn right-aligned at the column's right edge, right to left  {"n":2,"aligns":["right"],"xs":[724]}
+  ok   7. a card raised mid-conversation waits: the conversation stays  {"stillConv":true,"queued":1,"cardReturned":true,"order":"conv,card","together":false,"end":"PLAY","assignKept":true,"shopCard":{"state":"DIALOG","ret":"SHOP"},"shopBack":"SHOP"}
+  ok   ...both appear, in order  conv,card
+  ok   ...never together
+  ok   ...a dialogue assigned over an open one waits its turn
+  ok   ...a card bought in the shop hands back to the shop  {"state":"DIALOG","ret":"SHOP"} -> SHOP
+  ok   8. Instant shows the page at once
+  ok   ...Reduced motion does too, whatever the speed
+  ok   ...and Slow does not
+  ok   9. a story line is a card, not a toast  {"state":"DIALOG","note":true,"toasts":0,"after60":true,"closed":"PLAY"}
+  ok   ...still there after sixty seconds untouched
+  ok   ...and closes when read
+  ok   ...a locked door's instruction is a card the first time
+  ok   ...and a reminder after it was acknowledged  {"state":"PLAY","toast":true,"acked":true}
+  ok   ...a long toast lives long enough to read  24.9 s
+  ok   ...a scene's narration is a caption that leaves her the controls  {"state":"PLAY","cap":true,"toasts":0,"typing":true,"at4":true,"stacked":true,"gone":true}
+  ok   ...typed out first (the scene waits on that)
+  ok   ...then held on screen until read
+  ok   ...a second line stacks under it rather than replacing it
+  ok   ...then it goes
+  ok   10. a shop refusal is said inside the shop  {"msg":"Not enough scrap","drawn":true}
+  ok   11. the world is frozen under a story card  {"state":"DIALOG","player":true,"foe":true,"time":true}
+  ok   12. pause carries Text speed and Reduced motion
+  ok   ...and with a phone's rows the menu keeps a readable pitch  18 rows at 26 px
+  ok   ...RIGHT and OK cycle the speed and the row stays open  {"tspd":true,"rmot":true,"pitch":26,"rows":18,"afterRight":"fast","afterOk":"instant","stillPause":true,"rmToggled":true,"persisted":true}
+  ok   ...Reduced motion toggles
+  ok   ...and both persist in the save
+  ok   13. the held still waits twenty seconds for its reader  {"i":0,"state":"CINE","done":true,"firstPress":{"i":0,"done":true},"secondPress":1}
+  ok   ...the first press finishes the caption without turning the shot  {"i":0,"done":true}
+  ok   ...the next press turns it  1
+  ok   no page errors  
+
+OK — every page is typed, read and turned on purpose, and nothing takes the screen over anything else
+   (textreveal: 2.2 s)
+
+── campaign-contract  — chapter-one campaign certification fails closed for missing, late, partial and error-bearing evidence
+ok   clean complete route certifies  {"result":"complete","certified":true,"missing":[],"missed":[],"orderErrors":[],"pageErrors":0,"full":true}
+  ok   missing required sage pages fails  {"result":"complete-without-required-panels","certified":false,"missing":["sage"],"missed":[],"orderErrors":[],"pageErrors":0,"full":true}
+  ok   a timed-out story beat fails  {"result":"complete-with-missed-panels","certified":false,"missing":[],"missed":["meet"],"orderErrors":[],"pageErrors":0,"full":true}
+  ok   a page error fails  {"result":"complete-with-page-errors","certified":false,"missing":[],"missed":[],"orderErrors":[],"pageErrors":1,"full":true}
+  ok   a late corridor meeting fails chronology  {"result":"complete-with-panel-order-errors","certified":false,"missing":[],"missed":[],"orderErrors":["chime"],"pageErrors":0,"full":true}
+  ok   restored segment is diagnostic, never a full certificate  {"result":"partial-diagnostic","certified":false,"missing":[],"missed":[],"orderErrors":[],"pageErrors":0,"full":false}
+  ok   developer stop is diagnostic, never a full certificate  {"result":"partial-diagnostic","certified":false,"missing":[],"missed":[],"orderErrors":[],"pageErrors":0,"full":false}
+
+all campaign certificate checks passed
+   (campaign-contract: 0.4 s)
+
+all 4 harnesses ran

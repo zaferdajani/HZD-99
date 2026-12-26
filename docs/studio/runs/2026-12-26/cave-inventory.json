@@ -1,0 +1,1292 @@
+{
+  "html": "f7c94a2c76e29b5dc729987298b4d51e3b4bf75762f690fee52cafd72cc336b9",
+  "note": "Staged room loads and direct terminal interactions. No payout by static/exit presence.",
+  "generated": [
+    "CV1",
+    "CV1B",
+    "CV2",
+    "CV3",
+    "GA1",
+    "GA1T",
+    "GA1D",
+    "GA2",
+    "GA2T",
+    "GA2D",
+    "GB1",
+    "GB1T",
+    "GB1D",
+    "GC1",
+    "GC1T",
+    "GC1D",
+    "GD1",
+    "GD1T",
+    "GD1D",
+    "GX1",
+    "GX1T",
+    "GX1D",
+    "GE1",
+    "GE1T",
+    "GE1D"
+  ],
+  "adjacent": [
+    "A5",
+    "A7",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "FS1",
+    "FS2",
+    "FS3",
+    "SW6",
+    "SW7",
+    "SW8"
+  ],
+  "rooms": [
+    {
+      "state": "pre-forge",
+      "id": "CV1",
+      "actual": "CV1",
+      "kind": "cave",
+      "statics": [
+        "chest:core"
+      ],
+      "logs": [],
+      "enemies": [
+        "crawler"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "R": "CV2"
+      },
+      "rings": [
+        {
+          "to": "A5",
+          "blocked": false
+        },
+        {
+          "to": "CV1B",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "CV1B",
+      "actual": "CV1B",
+      "kind": "cave",
+      "statics": [
+        "chest:core",
+        "term:survey"
+      ],
+      "logs": [
+        {
+          "id": "survey",
+          "lines": [
+            "QUARRY SURVEY. Follow the chalk marks.",
+            "The raw marble: end of the third gallery."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": [
+            "CV1",
+            "CV1B",
+            "CV2",
+            "CV3"
+          ]
+        }
+      ],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {},
+      "rings": [
+        {
+          "to": "CV1",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "CV2",
+      "actual": "CV2",
+      "kind": "cave",
+      "statics": [
+        "bench",
+        "term:5"
+      ],
+      "logs": [
+        {
+          "id": 5,
+          "lines": [
+            "LOG // THE DEAF SYSTEM",
+            "When the song came, the broken were the lucky ones. Cracked receivers, stripped antennae, factory rejects — every unit whose ears were dead heard NOTHING. And nothing is what saved them.",
+            "They went under. Into the rock, where the signal dies. They rebuilt down here — a system of the deaf, wired by touch and light. No radio. No song.",
+            "The caves do not connect to each other. That is not a flaw. A tunnel the song cannot walk is a tunnel worth keeping short."
+          ],
+          "recorded": true,
+          "beacon": true,
+          "charted": []
+        }
+      ],
+      "enemies": [
+        "bat",
+        "crawler",
+        "hopper"
+      ],
+      "count": 4,
+      "boss": null,
+      "exits": {
+        "L": "CV1",
+        "R": "CV3"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "CV3",
+      "actual": "CV3",
+      "kind": "cave",
+      "statics": [
+        "pillar:cshard"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": "horn",
+      "exits": {
+        "L": "CV2"
+      },
+      "rings": [
+        {
+          "to": "GA1T",
+          "blocked": true
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GA1",
+      "actual": "GA1",
+      "kind": "cave",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "GA1T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GA1T",
+      "actual": "GA1T",
+      "kind": "cave",
+      "statics": [
+        "term:6"
+      ],
+      "logs": [
+        {
+          "id": 6,
+          "lines": [
+            "LOG // MEADOW REFUGE — first cut after the fall",
+            "One of the wise ones counted our dead from the meadow above. We carried it under when the counting stopped making sense — but its ears were too good, and the song found it even in the rock.",
+            "We could not silence it and we would not end it. We sealed it in the deep chamber. It kneels there still, counting the other way.",
+            "If you carry clean light, go in to it. It kept one cell charged through everything. It always said somebody would come."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": []
+        }
+      ],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "L": "GA1",
+        "R": "GA1D"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GA1D",
+      "actual": "GA1D",
+      "kind": "cave",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "TALLYMAN — THE FIRST FRAGMENT: THE MAP",
+        "bat"
+      ],
+      "count": 2,
+      "boss": null,
+      "exits": {
+        "L": "GA1T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GA2",
+      "actual": "GA2",
+      "kind": "cave",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "GA2T"
+      },
+      "rings": [
+        {
+          "to": "A10",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GA2T",
+      "actual": "GA2T",
+      "kind": "cave",
+      "statics": [
+        "term:22"
+      ],
+      "logs": [
+        {
+          "id": 22,
+          "lines": [
+            "LEDGER // WARDENS' ROUTE",
+            "Night shift walked home by the pack: 41. Lost: 0. The Alpha keeps the den; the den keeps the old supply cache.",
+            "If the wolves ever turn on us, it is not them. Look for what is singing to their leader."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": []
+        }
+      ],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "L": "GA2",
+        "R": "GA2D"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GA2D",
+      "actual": "GA2D",
+      "kind": "cave",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "LEASH — THE SECOND FRAGMENT",
+        "bat"
+      ],
+      "count": 2,
+      "boss": null,
+      "exits": {
+        "L": "GA2T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GB1",
+      "actual": "GB1",
+      "kind": "sewer override",
+      "statics": [
+        "bench",
+        "swsmith"
+      ],
+      "logs": [],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "R": {
+          "to": "GB1T",
+          "flag": "shellMade",
+          "or": [
+            "sageTame_GB1D"
+          ],
+          "why": "sw_smith_wait"
+        }
+      },
+      "rings": [
+        {
+          "to": "B4",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GB1T",
+      "actual": "GB1T",
+      "kind": "sewer override",
+      "statics": [
+        "term:5"
+      ],
+      "logs": [
+        {
+          "id": 5,
+          "lines": [
+            "LOG // THE DEAF SYSTEM",
+            "When the song came, the broken were the lucky ones. Cracked receivers, stripped antennae, factory rejects — every unit whose ears were dead heard NOTHING. And nothing is what saved them.",
+            "They went under. Into the rock, where the signal dies. They rebuilt down here — a system of the deaf, wired by touch and light. No radio. No song.",
+            "The caves do not connect to each other. That is not a flaw. A tunnel the song cannot walk is a tunnel worth keeping short."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": []
+        }
+      ],
+      "enemies": [
+        "bat",
+        "hopper"
+      ],
+      "count": 3,
+      "boss": null,
+      "exits": {
+        "L": "GB1",
+        "R": "GB1D"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GB1D",
+      "actual": "GB1D",
+      "kind": "sewer override",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "UNDERTOW — A FRAGMENT OF THE CANALS",
+        "bat"
+      ],
+      "count": 2,
+      "boss": null,
+      "exits": {
+        "L": "GB1T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GC1",
+      "actual": "GC1",
+      "kind": "cave",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "GC1T"
+      },
+      "rings": [
+        {
+          "to": "C3",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GC1T",
+      "actual": "GC1T",
+      "kind": "cave",
+      "statics": [
+        "term:5"
+      ],
+      "logs": [
+        {
+          "id": 5,
+          "lines": [
+            "LOG // THE DEAF SYSTEM",
+            "When the song came, the broken were the lucky ones. Cracked receivers, stripped antennae, factory rejects — every unit whose ears were dead heard NOTHING. And nothing is what saved them.",
+            "They went under. Into the rock, where the signal dies. They rebuilt down here — a system of the deaf, wired by touch and light. No radio. No song.",
+            "The caves do not connect to each other. That is not a flaw. A tunnel the song cannot walk is a tunnel worth keeping short."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": []
+        }
+      ],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "L": "GC1",
+        "R": "GC1D"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GC1D",
+      "actual": "GC1D",
+      "kind": "cave",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "SLAGFATHER — A FRAGMENT OF THE FOUNDRY",
+        "bat"
+      ],
+      "count": 2,
+      "boss": null,
+      "exits": {
+        "L": "GC1T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GD1",
+      "actual": "GD1",
+      "kind": "cave",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "GD1T"
+      },
+      "rings": [
+        {
+          "to": "D3",
+          "blocked": false
+        },
+        {
+          "to": "F1",
+          "blocked": true
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GD1T",
+      "actual": "GD1T",
+      "kind": "cave",
+      "statics": [
+        "term:5"
+      ],
+      "logs": [
+        {
+          "id": 5,
+          "lines": [
+            "LOG // THE DEAF SYSTEM",
+            "When the song came, the broken were the lucky ones. Cracked receivers, stripped antennae, factory rejects — every unit whose ears were dead heard NOTHING. And nothing is what saved them.",
+            "They went under. Into the rock, where the signal dies. They rebuilt down here — a system of the deaf, wired by touch and light. No radio. No song.",
+            "The caves do not connect to each other. That is not a flaw. A tunnel the song cannot walk is a tunnel worth keeping short."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": []
+        }
+      ],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "L": "GD1",
+        "R": "GD1D"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GD1D",
+      "actual": "GD1D",
+      "kind": "cave",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "REDACTOR — A FRAGMENT OF THE ARCHIVES",
+        "bat"
+      ],
+      "count": 2,
+      "boss": null,
+      "exits": {
+        "L": "GD1T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GX1",
+      "actual": "GX1",
+      "kind": "cave",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "GX1T"
+      },
+      "rings": [
+        {
+          "to": "X1",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GX1T",
+      "actual": "GX1T",
+      "kind": "cave",
+      "statics": [
+        "term:5"
+      ],
+      "logs": [
+        {
+          "id": 5,
+          "lines": [
+            "LOG // THE DEAF SYSTEM",
+            "When the song came, the broken were the lucky ones. Cracked receivers, stripped antennae, factory rejects — every unit whose ears were dead heard NOTHING. And nothing is what saved them.",
+            "They went under. Into the rock, where the signal dies. They rebuilt down here — a system of the deaf, wired by touch and light. No radio. No song.",
+            "The caves do not connect to each other. That is not a flaw. A tunnel the song cannot walk is a tunnel worth keeping short."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": []
+        }
+      ],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "L": "GX1",
+        "R": "GX1D"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GX1D",
+      "actual": "GX1D",
+      "kind": "cave",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "LAPIDARY — A FRAGMENT OF THE CACHE",
+        "bat"
+      ],
+      "count": 2,
+      "boss": null,
+      "exits": {
+        "L": "GX1T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GE1",
+      "actual": "GE1",
+      "kind": "cave",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "GE1T"
+      },
+      "rings": [
+        {
+          "to": "E3",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GE1T",
+      "actual": "GE1T",
+      "kind": "cave",
+      "statics": [
+        "term:5"
+      ],
+      "logs": [
+        {
+          "id": 5,
+          "lines": [
+            "LOG // THE DEAF SYSTEM",
+            "When the song came, the broken were the lucky ones. Cracked receivers, stripped antennae, factory rejects — every unit whose ears were dead heard NOTHING. And nothing is what saved them.",
+            "They went under. Into the rock, where the signal dies. They rebuilt down here — a system of the deaf, wired by touch and light. No radio. No song.",
+            "The caves do not connect to each other. That is not a flaw. A tunnel the song cannot walk is a tunnel worth keeping short."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": []
+        }
+      ],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "L": "GE1",
+        "R": "GE1D"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "GE1D",
+      "actual": "GE1D",
+      "kind": "cave",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "PUPIL — THE LAST FRAGMENT",
+        "bat"
+      ],
+      "count": 2,
+      "boss": null,
+      "exits": {
+        "L": "GE1T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "A5",
+      "actual": "A5",
+      "kind": "adjacent",
+      "statics": [
+        "chest:magnet",
+        "riddle:0",
+        "term:1"
+      ],
+      "logs": [
+        {
+          "id": 1,
+          "lines": [
+            "MAINTENANCE LOG 0x2F: sub-hatch sealed after an anomalous signal. If found — do not answer it."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": []
+        }
+      ],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "T": "A2",
+        "B": "A7"
+      },
+      "rings": [
+        {
+          "to": "CV1",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "A7",
+      "actual": "A7",
+      "kind": "adjacent",
+      "statics": [
+        "term:20"
+      ],
+      "logs": [
+        {
+          "id": 20,
+          "lines": [
+            "SURVEY // QUARRY SHAFT 2",
+            "The white seam runs east beneath the hub and surfaces in the far cavern. Pillar stock only — anything thinner cannot hold a song out.",
+            "Road marked in chalk. Follow the arrows, not the noise."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": []
+        }
+      ],
+      "enemies": [
+        "blob",
+        "turret"
+      ],
+      "count": 3,
+      "boss": null,
+      "exits": {
+        "T": "A5"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "A10",
+      "actual": "A10",
+      "kind": "adjacent",
+      "statics": [],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": "alpha",
+      "exits": {},
+      "rings": [
+        {
+          "to": "A10R",
+          "blocked": false
+        },
+        {
+          "to": "GA2",
+          "blocked": true
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "A11",
+      "actual": "A11",
+      "kind": "adjacent",
+      "statics": [
+        "secret:coin"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "A9"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "A12",
+      "actual": "A12",
+      "kind": "adjacent",
+      "statics": [
+        "secret:star"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "T": "A3"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "A13",
+      "actual": "A13",
+      "kind": "adjacent",
+      "statics": [
+        "secret:coin",
+        "term:21"
+      ],
+      "logs": [
+        {
+          "id": 21,
+          "lines": [
+            "LOG // GANTRY WATCH",
+            "From this pocket we watched the old lineman on the gantries. He never turned toward the tower — his receiver was already unplugged.",
+            "His cell ran dry soon after. Whoever carries a spare can wake him."
+          ],
+          "recorded": true,
+          "beacon": false,
+          "charted": []
+        }
+      ],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "A6"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "FS1",
+      "actual": "FS1",
+      "kind": "adjacent",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "dangler",
+        "jumper",
+        "trapdoor"
+      ],
+      "count": 5,
+      "boss": null,
+      "exits": {
+        "L": "F4",
+        "R": "FS2"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "FS2",
+      "actual": "FS2",
+      "kind": "adjacent",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "huntsman",
+        "orbweaver",
+        "spiderling",
+        "trapdoor"
+      ],
+      "count": 4,
+      "boss": null,
+      "exits": {
+        "L": "FS1",
+        "R": "FS3"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "FS3",
+      "actual": "FS3",
+      "kind": "adjacent",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [
+        "dangler",
+        "huntsman",
+        "jumper",
+        "orbweaver",
+        "spiderling",
+        "trapdoor"
+      ],
+      "count": 7,
+      "boss": null,
+      "exits": {
+        "L": "FS2",
+        "R": "F5"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "SW6",
+      "actual": "SW6",
+      "kind": "adjacent",
+      "statics": [],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "L": "SW2",
+        "R": "SW7"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "SW7",
+      "actual": "SW7",
+      "kind": "adjacent",
+      "statics": [],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "L": "SW6",
+        "R": "SW8"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "pre-forge",
+      "id": "SW8",
+      "actual": "SW8",
+      "kind": "adjacent",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "L": "SW7",
+        "B": "SW3"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "forged-only",
+      "id": "CV3",
+      "actual": "CV3",
+      "kind": "cave",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "bat",
+        "crawler"
+      ],
+      "count": 4,
+      "boss": null,
+      "exits": {
+        "L": "CV2"
+      },
+      "rings": [
+        {
+          "to": "GA1T",
+          "blocked": true
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "forged-only",
+      "id": "GA1",
+      "actual": "GA1",
+      "kind": "cave",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "GA1T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "forged-only",
+      "id": "A10",
+      "actual": "A10",
+      "kind": "adjacent",
+      "statics": [],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": "alpha",
+      "exits": {},
+      "rings": [
+        {
+          "to": "A10R",
+          "blocked": false
+        },
+        {
+          "to": "GA2",
+          "blocked": true
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "forged-only",
+      "id": "GB1",
+      "actual": "GB1",
+      "kind": "sewer override",
+      "statics": [
+        "bench",
+        "swsmith"
+      ],
+      "logs": [],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "R": {
+          "to": "GB1T",
+          "flag": "shellMade",
+          "or": [
+            "sageTame_GB1D"
+          ],
+          "why": "sw_smith_wait"
+        }
+      },
+      "rings": [
+        {
+          "to": "B4",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "after-CHIME",
+      "id": "CV3",
+      "actual": "CV3",
+      "kind": "cave",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "bat",
+        "crawler"
+      ],
+      "count": 4,
+      "boss": null,
+      "exits": {
+        "L": "CV2"
+      },
+      "rings": [
+        {
+          "to": "GA1T",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "after-CHIME",
+      "id": "GA1",
+      "actual": "GA1",
+      "kind": "cave",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "GA1T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "after-CHIME",
+      "id": "A10",
+      "actual": "A10",
+      "kind": "adjacent",
+      "statics": [],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": "alpha",
+      "exits": {},
+      "rings": [
+        {
+          "to": "A10R",
+          "blocked": false
+        },
+        {
+          "to": "GA2",
+          "blocked": true
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "after-CHIME",
+      "id": "GB1",
+      "actual": "GB1",
+      "kind": "sewer override",
+      "statics": [
+        "bench",
+        "swsmith"
+      ],
+      "logs": [],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "R": {
+          "to": "GB1T",
+          "flag": "shellMade",
+          "or": [
+            "sageTame_GB1D"
+          ],
+          "why": "sw_smith_wait"
+        }
+      },
+      "rings": [
+        {
+          "to": "B4",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "after-NULLFANG",
+      "id": "CV3",
+      "actual": "CV3",
+      "kind": "cave",
+      "statics": [],
+      "logs": [],
+      "enemies": [
+        "bat",
+        "crawler"
+      ],
+      "count": 4,
+      "boss": null,
+      "exits": {
+        "L": "CV2"
+      },
+      "rings": [
+        {
+          "to": "GA1T",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "after-NULLFANG",
+      "id": "GA1",
+      "actual": "GA1",
+      "kind": "cave",
+      "statics": [
+        "bench"
+      ],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": null,
+      "exits": {
+        "R": "GA1T"
+      },
+      "rings": [],
+      "looseScrap": 0
+    },
+    {
+      "state": "after-NULLFANG",
+      "id": "A10",
+      "actual": "A10",
+      "kind": "adjacent",
+      "statics": [],
+      "logs": [],
+      "enemies": [],
+      "count": 0,
+      "boss": "alpha",
+      "exits": {},
+      "rings": [
+        {
+          "to": "A10R",
+          "blocked": false
+        },
+        {
+          "to": "GA2",
+          "blocked": true
+        }
+      ],
+      "looseScrap": 0
+    },
+    {
+      "state": "after-NULLFANG",
+      "id": "GB1",
+      "actual": "GB1",
+      "kind": "sewer override",
+      "statics": [
+        "bench",
+        "swsmith"
+      ],
+      "logs": [],
+      "enemies": [
+        "bat"
+      ],
+      "count": 1,
+      "boss": null,
+      "exits": {
+        "R": {
+          "to": "GB1T",
+          "flag": "shellMade",
+          "or": [
+            "sageTame_GB1D"
+          ],
+          "why": "sw_smith_wait"
+        }
+      },
+      "rings": [
+        {
+          "to": "B4",
+          "blocked": false
+        }
+      ],
+      "looseScrap": 0
+    }
+  ]
+}

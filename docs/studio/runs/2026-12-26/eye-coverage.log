@@ -1,0 +1,224 @@
+
+── infection-roster  — every hostile body and every guardian: an eye, its colour, on the head, facing, and the smoke born there
+FAILED: ── infection-roster — every hostile body, every guardian: an eye, the right colour, on the head, facing, and the smoke born there
+  time: sweep 0.4s, cast 100.3s (stage 0.3s, art wait 69.9s, frames 27.9s), wolf 0.8s (settle 0.8s), in-page total 101.5s, wall 101.5s
+  slow: lancer artwait 26.7s waiting []
+
+    turret            red    eye L -12,-27 | -12,-27  trail 22f/22 worst 0.0px  (A0)
+    crawler:wolf      red    eye L -36,-38 | 36,-38   trail 22f/22 worst 0.0px  (A1)
+    guard             red    eye L -48,-54 | 40,-53   trail 22f/22 worst 0.0px  (A1)
+    flier             red    eye L -11,13 | -11,11    trail 22f/22 worst 0.0px  (A6)
+    blob              red    eye L -19,-15 | 1,-13    trail 22f/22 worst 0.0px  (A7)
+    hopper:wolf       red    eye L -38,-33 | 38,-33   trail 22f/22 worst 0.0px  (A2)
+    BOSS:alpha        purple eye L -79,-68 | -79,-68  trail 22f/22 worst 0.0px  (A10)
+    BOSS:glitch       purple eye L -88,-40 | —        trail 10f/10 worst 0.0px  (A4)
+    surge             red    eye L 7,-12 | 8,-12      trail 22f/22 worst 0.0px  (B1)
+    bat               red    eye L -10,0 | -10,0      trail 22f/22 worst 0.0px  (V1)
+    hopper:cat        red    eye L -58,-47 | 58,-47   trail 22f/22 worst 0.0px  (V1)
+    BOSS:mirejaw      purple eye L -113,-18 | -113,-18 trail 22f/22 worst 0.0px  (SW3)
+    crawler:cat       red    eye L -57,-49 | 57,-49   trail 22f/22 worst 0.0px  (V2)
+    BOSS:prism        purple eye L -20,-27 | 20,-27   trail 22f/44 worst 0.0px  (X1)
+    kiln              red    eye L 0,-28 | 0,-28      trail 22f/22 worst 0.0px  (C1)
+    BOSS:atlas        purple eye L -71,-70 | 71,-70   trail 22f/22 worst 0.0px  (C3)
+    rime              red    eye L 0,-25 | 0,-25      trail 22f/22 worst 0.0px  (D2)
+    BOSS:zero         purple eye L -66,-87 | 66,-87   trail 21f/21 worst 0.0px  (D3)
+    BOSS:hoarfrost    purple eye L -96,-39 | -96,-39  trail 22f/22 worst 0.0px  (D7)
+    snare             red    eye L 2,-14 | 0,-15      trail 22f/22 worst 0.0px  (E1)
+    BOSS:mother       purple eye L 60,12 | 60,12      trail 20f/112 worst 0.0px  (E3)
+    BOSS:chime        purple eye L 5,-24 | 5,-24      trail 22f/22 worst 0.0px  (A9)
+    BOSS:horn         purple eye L -115,-35 | 115,-35 trail 22f/22 worst 0.0px  (CV3)
+    BOSS:carrier      purple eye L -26,5 | -26,5      trail 22f/22 worst 0.0px  (B8)
+    BOSS:moth         purple eye L 1,-12 | 1,-11      trail 22f/22 worst 0.0px  (C7)
+    BOSS:lattice      purple eye L 0,-30 | 0,-29      trail 22f/22 worst 0.0px  (D6)
+    BOSS:lens         purple eye L 4,-2 | 4,-1        trail 22f/22 worst 0.0px  (E6)
+    sage              purple eye L -13,-86 | -13,-86  trail 22f/44 worst 0.0px  (GA1D)
+    worker            red    eye L -14,-3 | 15,-4     trail 22f/22 worst 0.0px  (F1)
+    grub              red    eye L -23,9 | 23,9       trail 22f/22 worst 0.0px  (F2)
+    nurse             red    eye L -14,-4 | 15,-5     trail 22f/22 worst 0.0px  (F2)
+    BOSS:waxward      purple eye L -68,-32 | -68,-32  trail 22f/22 worst 0.0px  (F3)
+    lancer            red    eye L -15,-4 | 15,-4     trail 22f/22 worst 0.0px  (F4)
+    dangler           red    eye L -14,-3 | 14,-3     trail 22f/22 worst 0.0px  (F4)
+    spiderling        red    eye L -13,-2 | 13,-2     trail 22f/22 worst 0.0px  (F4)
+    jumper            red    eye L -26,-9 | 26,-9     trail 22f/22 worst 0.0px  (FS1)
+    trapdoor          red    eye L -23,30 | 23,30     trail 22f/22 worst 0.0px  (FS1)
+    orbweaver         red    eye L 0,13 | 0,13        trail 22f/22 worst 0.0px  (FS2)
+    huntsman          red    eye L -16,-4 | 16,-4     trail 22f/22 worst 0.0px  (FS2)
+    BOSS:widowloom    purple eye L -32,6 | -32,6      trail 22f/22 worst 0.0px  (F5)
+    BOSS:venomspire   purple eye L -154,-19 | -154,-19 trail 22f/22 worst 0.0px  (F7)
+
+  FAIL every hostile body the rooms place reports an eye (41 kinds)  BOSS:glitch
+  ok   ...red for the rank and file, purple for every guardian  18 guardians purple
+  ok   ...on the body, not off in the room  
+  ok   ...and not pasted at the centre of a creature that has a head  none
+  ok   a body drawn in profile carries its eye to the side it faces (19 in profile)  crawler:wolf guard blob hopper:wolf hopper:cat crawler:cat BOSS:prism BOSS:atlas BOSS:zero BOSS:horn worker grub nurse lancer dangler spiderling jumper trapdoor huntsman
+  ok   moving, every one of them smokes  all
+  ok   ...and the newest wisp is born at THAT frame's eye, every frame (within 6 px)  worst 0.0 px
+
+    wolf rest    -22.2, -27.7
+    wolf prowl   -23.3, -23.9
+    wolf gallop  -24.7, -25.8
+    wolf coil    -17.8, -10.2
+    wolf bite    -28.8, -14.8
+    wolf leap    -25.1, -12.3
+    wolf landing -24.6, -4.1
+    wolf recoil  -6.3, -42.3
+    wolf winded  -23, -5.8
+
+  ok   the wolf reports its eye in every state it has a picture for  9 states
+  ok   ...and the eye moves with the body: not one point pasted on all of them  9 distinct points in 9 states
+  ok   ...the crouch drops it and the recoil throws it up  rest y -27.7, coil y -10.2, recoil y -42.3
+  ok   no page errors  
+
+FAILED:
+  every hostile body the rooms place reports an eye (41 kinds) — BOSS:glitch
+Command failed: node /workspace/scratch/b4e9aa23d77e/hzd26/tests/infection-roster.cjs
+   (infection-roster: 103.0 s)
+
+── infection-poses  — every guardian, every drawn state, both facings: an eye on the art, never twice, never under the loading silhouette, the smoke born there
+FAILED: ── infection-poses — every guardian, every drawn state, both facings: an eye, on the body, the smoke born there
+    alpha staged (10 s)
+    glitch staged (20 s)
+    brood staged (25 s)
+    zero staged (33 s)
+    atlas staged (46 s)
+    prism staged (54 s)
+    mother staged (66 s)
+    chime staged (70 s)
+
+    alpha (A10)     purple
+      rest           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      prowl          eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      roarwarn       eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      roar           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      broodcall      eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      howl           eyes 111111  off-body  1.0px   trail 17f/17 worst 0.0px
+      coil           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      leap           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      recoil         eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      turn           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      clawwarn       eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      claw           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      bitewarn       eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      bite           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      clinch         eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      shake          eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      hurt           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+    glitch (A4)     purple
+      idle           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      stalk          eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      run            eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      swipewarn      eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      swipe          eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      rearwarn       eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      rearswipe      eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      crouch         eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      springwarn     eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      spring         eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      dive           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      pounce         eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      perch          eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      nullhop        eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      nullcharge     eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      nullend        eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      roar           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      land           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      recoil         eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      hurt           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      daze           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+    brood (B4)      purple
+      idle           eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      volley         eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      broodcall      eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      swoopwarn      eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      swoop          eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      rise           eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      restlow        eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      cffloor        eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      cfcrash        eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      hurt           eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      daze           eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+    zero (D3)       purple
+      idle           eyes 111111  off-body  1.9px   trail 13f/13 worst 0.0px
+      novawarn       eyes 111111  off-body  0.1px   trail 17f/17 worst 0.0px
+      shardwarn      eyes 111111  off-body  0.1px   trail 17f/17 worst 0.0px
+      orbs           eyes 111111  off-body  0.1px   trail 17f/17 worst 0.0px
+      lancewarn      eyes 111111  off-body  0.1px   trail 17f/17 worst 0.0px
+      dashwarn       eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      dash           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      azhush         eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      recover        eyes 111111  off-body  0.3px   trail 13f/13 worst 0.0px
+      hurt           eyes 111111  off-body  0.3px   trail 13f/13 worst 0.0px
+      daze           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+    atlas (C3)      purple
+      idle           eyes 111111  off-body  0.3px   trail 14f/14 worst 0.0px
+      walk           eyes 111111  off-body  0.3px   trail 14f/14 worst 0.0px
+      slamwarn       eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      forgebell      eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      meltwarn       eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      hymn           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      hurt           eyes 111111  off-body  0.3px   trail 14f/14 worst 0.0px
+      daze           eyes 111111  off-body  0.2px   trail 15f/15 worst 0.0px
+      lobwarn        eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      ventwarn       eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      vent           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      stagger        eyes 111111  off-body  0.2px   trail 15f/15 worst 0.0px
+      cooled         eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      sprawl         eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      dropcrouch     eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      rise           eyes 111111  off-body  0.3px   trail 13f/13 worst 0.0px
+      droplock       eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      dive           eyes 111111  off-body  1.4px   trail 17f/17 worst 0.0px
+    prism (X1)      purple
+      idle           eyes 222222  off-body  0.3px   trail 17f/34 worst 0.0px
+      aim            eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      beam           eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      pounce         eyes 122122  off-body  0.2px   trail 17f/34 worst 0.0px
+      dashslash      eyes 222222  off-body  0.3px   trail 17f/34 worst 0.0px
+      arcstorm       eyes 222222  off-body  0.3px   trail 17f/34 worst 0.0px
+      rest           eyes 222222  off-body  0.3px   trail 17f/34 worst 0.0px
+      hurt           eyes 222222  off-body  0.3px   trail 17f/34 worst 0.0px
+      daze           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      arcspin    gap eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      lsvanish   gap eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+      lsarrive   gap eyes 000000  off-body    —px   trail 0f/0 worst 0.0px
+    mother (E3)     purple
+      idle           eyes 888888  off-body  0.3px   trail 15f/86 worst 0.0px
+      nwcharge       eyes 888888  off-body  0.3px   trail 15f/86 worst 0.0px
+      msong          eyes 888888  off-body  0.3px   trail 15f/86 worst 0.0px
+      grabwarn       eyes 888888  off-body  0.3px   trail 15f/86 worst 0.0px
+      grab           eyes 888888  off-body  0.3px   trail 15f/86 worst 0.0px
+      beamwarn       eyes 888888  off-body  0.3px   trail 15f/86 worst 0.0px
+      recover        eyes 888888  off-body  0.3px   trail 15f/86 worst 0.0px
+      phase1         eyes 666666  off-body  0.3px   trail 15f/65 worst 0.0px
+      phase2         eyes 444444  off-body  0.3px   trail 15f/43 worst 0.0px
+      phase3         eyes 222222  off-body  0.3px   trail 15f/21 worst 0.0px
+      hurt           eyes 888888  off-body  0.3px   trail 15f/86 worst 0.0px
+      daze           eyes 888888  off-body  0.3px   trail 15f/86 worst 0.0px
+    chime (A9)      purple
+      rest           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      ringwarn       eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      ring           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      notewarn       eyes 111111  off-body  0.3px   trail 17f/17 worst 0.0px
+      note           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+      hurt           eyes 111111  off-body  0.2px   trail 17f/17 worst 0.0px
+
+  ok   every guardian is staged in its room (8 of 8)
+  ok   ...with its art loaded at full size
+  FAIL an eye is reported in every pose, early/mid/late, both facings (105 poses, 630 frames)  brood:idle [000000], brood:volley [000000], brood:broodcall [000000], brood:swoopwarn [000000], brood:swoop [000000], brood:rise [000000], brood:restlow [000000], brood:cffloor [000000], brood:cfcrash [000000], brood:hurt [000000], brood:daze [000000]
+  ok   ...and every eye sits on the drawn body (within 3 px of a solid pixel)  worst 1.9 px
+  ok   no eye is reported twice in one frame
+  ok   no guardian with its art loaded is drawn under the loading silhouette
+  FAIL moving in every pose, the eyes smoke  brood:idle 0f, brood:volley 0f, brood:broodcall 0f, brood:swoopwarn 0f, brood:swoop 0f, brood:rise 0f, brood:restlow 0f, brood:cffloor 0f, brood:cfcrash 0f, brood:hurt 0f, brood:daze 0f
+  ok   ...and every newest wisp is born at an eye of THAT frame (within 1 px)  worst 0.00 px
+  ok   the deliberate gaps report no eye (prism:arcspin prism:lsvanish prism:lsarrive)
+  ok   every guardian burns purple
+  ok   no page errors  
+  (70 s)
+
+FAILED:
+  an eye is reported in every pose, early/mid/late, both facings (105 poses, 630 frames) — brood:idle [000000], brood:volley [000000], brood:broodcall [000000], brood:swoopwarn [000000], brood:swoop [000000], brood:rise [000000], brood:restlow [000000], brood:cffloor [000000], brood:cfcrash [000000], brood:hurt [000000], brood:daze [000000]
+  moving in every pose, the eyes smoke — brood:idle 0f, brood:volley 0f, brood:broodcall 0f, brood:swoopwarn 0f, brood:swoop 0f, brood:rise 0f, brood:restlow 0f, brood:cffloor 0f, brood:cfcrash 0f, brood:hurt 0f, brood:daze 0f
+Command failed: node /workspace/scratch/b4e9aa23d77e/hzd26/tests/infection-poses.cjs
+   (infection-poses: 71.6 s)
+
+2 harness(es) failed
