@@ -169,7 +169,8 @@ function infEyeMark(c, lx, ly, e, tag) {
 // ago (in sim time) the eye passed that point.
 function infEyeLay(e, k, x, y, tag) {
   const P = e._eyeP;
-  if (!P || k >= P.x.length) return;
+  // The body can draw before a simulation step observes an OS/options change.
+  if (!P || k >= P.x.length || infEyeReduced()) return;
   // IT TURNED ROUND: the eye is on the other side of the head now. Joining the
   // old side to the new would lay a streak of smoke across the face, so the
   // trail starts again from here.
@@ -220,14 +221,16 @@ function infEyeArt(c, key, cell, dx, dy, dw, dh, tag) {
 // that when MIREJAW's eye was wired: his roll stopped coming in the same seeds)
 let INF_SEED = 0x2545f491;
 function infRnd() { INF_SEED = (INF_SEED * 1664525 + 1013904223) >>> 0; return INF_SEED / 4294967296; }
+function infEyeOldest() {
+  let i = 0, best = -1;
+  for (let k = 0; k < INF_LIVE; k++) { const a = INF_AGE[k] / INF_LIFE[k]; if (a > best) { best = a; i = k; } }
+  return i;
+}
 function infEyeSpawn(owner, x, y, purple, young) {
   const cap = infEyeCap();
   let i;
   if (INF_LIVE < cap) i = INF_LIVE++;
-  else {                                              // full: recycle the oldest
-    i = 0; let best = -1;
-    for (let k = 0; k < INF_LIVE; k++) { const a = INF_AGE[k] / INF_LIFE[k]; if (a > best) { best = a; i = k; } }
-  }
+  else i = infEyeOldest();                            // full: recycle the oldest
   INF_X[i] = x; INF_Y[i] = y; INF_Y0[i] = y;
   // a thread, not a spray: almost no initial velocity, a slow rise, a curl
   INF_VX[i] = (infRnd() - 0.5) * 6;
@@ -250,6 +253,20 @@ function infEyeKill(i) {
     INF_PURP[i] = INF_PURP[j]; INF_OWN[i] = INF_OWN[j];
   }
   INF_OWN[j] = null;
+}
+// Reconcile on both clocks: a paused frame can see a preference change before
+// the next simulation step. Keep anchors and owner tracking for steady glow.
+function infEyeSyncSettings() {
+  if (infEyeReduced()) {
+    while (INF_LIVE > 0) infEyeKill(INF_LIVE - 1);
+    for (const e of INF_OWNERS) {
+      e._eyeP = null; e._eyeBX = e._eyeBY = null; e._eyeMv = 0;
+    }
+    return false;
+  }
+  const cap = infEyeCap();
+  while (INF_LIVE > cap) infEyeKill(infEyeOldest());
+  return true;
 }
 // Drop every wisp a body left — a teleport, a removal. Room changes clear all.
 function infEyeKillOwner(e) {
@@ -281,7 +298,7 @@ function infEyeAlive(e) {
 // still infected, then ages and moves the smoke.
 function infEyeUpdate(dt) {
   if (!(dt > 0)) return;
-  const smoke = !infEyeReduced();
+  const smoke = infEyeSyncSettings();
   for (const e of INF_OWNERS) {
     // removed from the room: its wisps go with it
     if (!infEyeAlive(e)) { infEyeClearOwner(e); continue; }
@@ -359,6 +376,7 @@ function infEyeSprites() {
 // wisp crosses in front of the machine that left it the way smoke would.
 function infEyeDraw(c) {
   if (typeof document === 'undefined') return;
+  infEyeSyncSettings();
   const S = infEyeSprites();
   c.save();
   c.globalCompositeOperation = 'lighter';
