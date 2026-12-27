@@ -278,9 +278,35 @@ function questTake(item) {
   if (!wanted && t('pg_keep_it') !== 'pg_keep_it') G.toast(t('pg_keep_it'));
   persist();
 }
+// Forge is one durable hand-in. Serialize a candidate before touching the live
+// save so storage failure leaves a retryable marble and never plays the reward.
+function questPayForge(q) {
+  const save = G.save;
+  if (!save || qState(q.id) !== 'active' || !qDone(q) || save.flags.crystal) return false;
+  const next = { ...save, flags: { ...save.flags }, quests: { ...save.quests }, bag: { ...save.bag } };
+  delete next.bag[q.item];
+  next.quests[q.id] = 'done';
+  next.iq = (save.iq || 0) + (q.reward.iq || 0);
+  if (!grantWeapon('single', next)) return false;
+  if (typeof revisedStory === 'function' && revisedStory()) next.flags.ratchetCamp = 1;
+  if (!persist(next)) return false;
+  // Keep live map references used by queued dialogue and NPC scripts.
+  Object.assign(save.flags, next.flags);
+  Object.assign(save.quests, next.quests);
+  delete save.bag[q.item];
+  save.weaponVersion = next.weaponVersion;
+  save.weaponMode = next.weaponMode;
+  save.iq = next.iq;
+  if (typeof iqNudge === 'function') iqNudge();
+  sfx('win');
+  burst(player.x + player.w / 2, player.y, 24, '#ffd76a', 280, 0.8, 120, 4, true);
+  forgeCrystal();
+  return true;
+}
 // paid out by the NPC who asked, face to face
 function questPay(q) {
   const r = q.reward || {};
+  if (r.forge) return questPayForge(q);
   if (r.scrap) { G.save.scrap += r.scrap; G.toast('+' + r.scrap + ' ' + t('scrap')); }
   if (r.iq) { G.save.iq += r.iq; if (typeof iqNudge === 'function') iqNudge(); }
   if (r.relic && typeof G.grantRelic === 'function') G.grantRelic(r.relic);
@@ -290,9 +316,6 @@ function questPay(q) {
   qSet(q.id, 'done');
   sfx('win');
   burst(player.x + player.w / 2, player.y, 24, '#ffd76a', 280, 0.8, 120, 4, true);
-  // the forge is a REWARD KIND, not a special-cased NPC: any future quest can
-  // end in a making (see forgeCrystal in game.js — the cinematic's code hook)
-  if (r.forge && typeof forgeCrystal === 'function') forgeCrystal();
 }
 // how many are open, for the pause screen
 function questOpen() {

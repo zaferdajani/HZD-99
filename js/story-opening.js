@@ -140,6 +140,16 @@ function ctlFill(line) {
 // the old save already earned.
 function migrateStory(save) {
   if (!save || typeof save !== 'object' || save.theme === 'hero') return save;
+  // The old mid-hand-in save already paid IQ and consumed the marble. Repair
+  // that exact current-robo signature only; neither repay nor replay the film.
+  const earned = save.flags;
+  if (save.storyVersion === STORY_VERSION && earned && !earned.crystal &&
+      earned.bossHorn && earned.ghWon && earned.pl_cshard &&
+      save.quests?.ratchet_forge === 'done' && !save.bag?.cshard) {
+    earned.crystal = 1;
+    earned.ratchetCamp = 1;
+    save.weaponMode = 'single';
+  }
   if ((save.storyVersion | 0) >= STORY_VERSION) return save;
   const f = save.flags = save.flags || {};
   save.items = save.items || {};

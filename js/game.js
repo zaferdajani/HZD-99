@@ -460,8 +460,8 @@ let player = null;
 // ---------- persistence ----------
 // one save slot PER character, so the robo-cat and the hero playthroughs coexist
 function saveKeyFor(theme) { return SAVE_KEY + '_' + (theme || 'robo'); }
-function persist() {
-  if (!G.save) return false;
+function persist(snapshot = G.save) {
+  if (!snapshot) return false;
   persistPending = false;          // whatever was waiting is written by this one
   // The toast's deadline is on the SAME clock the frame is drawn on. It used to
   // be Date.now(), which draw then sampled directly — so a frame boundary that
@@ -472,7 +472,7 @@ function persist() {
   // clock nothing can freeze.
   const nowMs = (typeof performance !== 'undefined' ? performance.now() : Date.now());
   try {
-    localStorage.setItem(saveKeyFor(G.save.theme), JSON.stringify(G.save));
+    localStorage.setItem(saveKeyFor(snapshot.theme), JSON.stringify(snapshot));
     G.saveFeedback = { ok:true, until:nowMs+1700 };
     return true;
   } catch (e) {
@@ -3221,12 +3221,8 @@ const NPC_GIFT = {
 // then the moment is the flash, the sting and the card. The grant itself
 // never waits on the art.
 function forgeCrystal() {
-  if (!grantWeapon('single')) return;
-  // ...and the trader packs his tools for the camp by the lion's door: the
-  // next time a room is loaded he stands there, not here (npcPlaced). He says
-  // so as he hands the job over (sl_ratchet_moving), never silently.
-  if (typeof revisedStory === 'function' && revisedStory()) G.save.flags.ratchetCamp = 1;
-  persist();
+  // questPayForge has already committed the blade, quest and camp in one save.
+  if (!G.save || !G.save.flags.crystal) return;
   sfx('chargeReady');
   G.flash = Math.max(G.flash, 0.6);
   if (typeof cam !== 'undefined') cam.shake = Math.max(cam.shake, 6);

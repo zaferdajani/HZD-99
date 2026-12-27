@@ -184,6 +184,18 @@ the tier with `node tools/lowres.cjs && node build.cjs` whenever art changes.**
 `keys`/`keysP`, `parts`, `TOUCH`, `MUS`, `AC`, `LANG`. `G.save` is the only
 thing that persists; `persist()` writes it.
 
+The first Purifier hand-in (`quests.js:questPayForge`) writes a proposed
+snapshot through `persist(snapshot)` before changing the live quest, bag and
+weapon. A rejected local write does not consume or show a reward. Only the
+known current-version Ratchet forge gap is repaired at `migrateStory` read.
+`tests/studio-forge-save-contract.cjs` covers both paths.
+
+TALONHOST (`talon.js`) reports authored cells from `assets/eyes-talon.json`,
+merged into the built `EYE_MAP`. The existing strips retain their source
+pixels; purple infection is a cached draw-time variant, and the shared system
+owns wisps and cleanup. `tests/talon-eye-contract.cjs` validates the anchors
+against the approved strips; structural validation is not turn or performance QA.
+
 ## Rendering — and the correction worth making
 
 Mostly **procedural Canvas 2D**: characters, effects, terrain and UI are drawn
