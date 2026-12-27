@@ -1,0 +1,4 @@
+── one-scope — every top-level name in the one concatenated script is declared once
+ok   4030 top-level names across 129 files, each declared once
+
+OK — one scope, one name

@@ -1,0 +1,7 @@
+
+── studio-forge-save-contract  — atomic first-blade hand-in, rejected writes, duplicate callbacks and narrow reload recovery
+{"failed":{"memory":{"blade":false,"camp":false,"iq":20,"bag":true,"quest":"active"},"stored":{"blade":false,"camp":false,"iq":20,"bag":true,"quest":"active"},"cards":0,"writes":0,"identity":true},"normal":{"memory":{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"},"stored":{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"},"cards":1,"writes":[{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"}],"identity":true},"legacy":{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"},"retry":{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"},"negatives":[{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":20,"bag":true,"quest":"active"}]}
+PASS atomic forge, full failed-write rollback, one payout, conservative v3 reload recovery
+   (studio-forge-save-contract: 0.1 s)
+
+all 1 harnesses ran

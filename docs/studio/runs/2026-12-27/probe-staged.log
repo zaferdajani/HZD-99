@@ -1,0 +1,6 @@
+served index dfe2e037706336be488f2d788cfef696efc81c461d6d58c36b425d7980fec730
+desktop 960 540 {"face":-1,"flip":false,"strip":"th_atk1","eye":1,"begin":[641.69188,438.27144999999996],"end":[587.69188,438.27144999999996],"cls":"purple","smoke":23,"allPurple":true}
+desktop cure {"before":23,"immediate":23,"end":0,"glow":0,"newBirths":0,"restoredStrip":"th_idle"}
+phone 844 390 {"face":1,"flip":true,"strip":"th_atk1","eye":1,"begin":[830.3081199999999,438.27144999999996],"end":[884.3081199999999,438.27144999999996],"cls":"purple","smoke":23,"allPurple":true}
+phone cure {"before":23,"immediate":23,"end":0,"glow":0,"newBirths":0,"restoredStrip":"th_idle"}
+forge reload {"rejected":false,"failed":[[true,"active",false,false,20],[true,"active",false,false,20]],"retry":true,"duplicate":false,"committed":[false,"done",true,true,30],"reloaded":[false,"done",true,true,30]}

@@ -1,0 +1,16 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8220/index.html
+Call log:
+[2m  - navigating to "http://127.0.0.1:8220/index.html", waiting until "load"[22m
+
+    at /workspace/scratch/b4e9aa23d77e/hzd27/tests/infection-poses.cjs:88:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:8220/index.html", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.24.0

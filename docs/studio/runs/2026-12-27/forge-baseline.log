@@ -1,0 +1,58 @@
+{"failed":{"memory":{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"},"stored":{"blade":false,"camp":false,"iq":20,"bag":true,"quest":"active"},"cards":1,"writes":0,"identity":true},"normal":{"memory":{"blade":true,"camp":true,"iq":50,"bag":false,"quest":"done"},"stored":{"blade":true,"camp":true,"iq":50,"bag":false,"quest":"done"},"cards":3,"writes":[{"blade":true,"camp":true,"iq":40,"bag":false,"quest":"done"},{"blade":true,"camp":true,"iq":40,"bag":false,"quest":"done"},{"blade":true,"camp":true,"iq":50,"bag":false,"quest":"done"},{"blade":true,"camp":true,"iq":50,"bag":false,"quest":"done"}],"identity":true},"legacy":{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},"retry":{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},"negatives":[{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":20,"bag":true,"quest":"active"}]}
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   cards: 1,
+-   cards: 0,
+    identity: true,
+    memory: {
++     bag: false,
++     blade: true,
++     camp: true,
++     iq: 30,
++     quest: 'done'
+-     bag: true,
+-     blade: false,
+-     camp: false,
+-     iq: 20,
+-     quest: 'active'
+    },
+    stored: {
+      bag: true,
+      blade: false,
+      camp: false,
+
+    at Object.<anonymous> (/workspace/scratch/b4e9aa23d77e/hzd27/tests/studio-forge-save-contract.cjs:46:8)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    memory: { blade: true, camp: true, iq: 30, bag: false, quest: 'done' },
+    stored: { blade: false, camp: false, iq: 20, bag: true, quest: 'active' },
+    cards: 1,
+    writes: 0,
+    identity: true
+  },
+  expected: {
+    memory: { blade: false, camp: false, iq: 20, bag: true, quest: 'active' },
+    stored: { blade: false, camp: false, iq: 20, bag: true, quest: 'active' },
+    cards: 0,
+    writes: 0,
+    identity: true
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
