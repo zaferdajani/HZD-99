@@ -72,7 +72,7 @@ const TEXT_LITE = {
     cave_open: 'A cave opened ∩',
     conduits_open: 'A door waits under the vines',
     k2_door_vines: 'Metal vines hold it shut',
-    sl_ratchet_conduits: "Take the ring beneath his rock, then the frontier road to the Data Conduits.",
+    sl_ratchet_conduits: "Ring beneath his rock. Follow the frontier road to the Data Conduits.",
     pg_goal_up: "Through the lion's door",
     k1_end1: 'THE FIRST KINGDOM IS PURIFIED',
     k1_end2: 'The quest goes on.',
