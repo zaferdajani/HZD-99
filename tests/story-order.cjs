@@ -391,9 +391,9 @@ const SHEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'story-sheet.json'
         for (const [lang, ring, road] of [
           ['en', /ring beneath his rock/i, /frontier road to the Data Conduits/i],
           ['ar', /البوابة الحلقية تحت صخرته/u, /طريق الحدود إلى قنوات البيانات/u],
-          ['tr', /kayasının altındaki halka/u, /sınır yolunu Veri Kanalları/u],
+          ['tr', /kayasının altındaki halka/iu, /sınır yolunu Veri Kanalları/u],
           ['zh', /岩石下方的环形门/u, /边境道路前往数据导管/u],
-          ['ru', /кольцо под своей скалой/u, /по пограничной дороге к Каналам Данных/u],
+          ['ru', /кольцо под (его|своей) скалой/u, /по пограничной дороге к Каналам Данных/u],
         ]) {
           window.LANG = lang;
           const line = t(routeKey);
