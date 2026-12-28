@@ -1,0 +1,95 @@
+{
+  "started_utc": "2026-12-28T09:07:01.976512+00:00",
+  "base_commit": "869c4a0526a9774610415bfbf8b8cba83b76a503",
+  "dirty_at_start": "?? docs/studio/runs/2026-12-28/",
+  "profile": "subset",
+  "results": [
+    {
+      "name": "build",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 7.829593,
+      "timeout_seconds": 180,
+      "log": "build.log",
+      "sha256": "9d574962604e34cb6cf639738381abf3ca71f4aee877123c89759825238d272d"
+    },
+    {
+      "name": "pack",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 9.453624,
+      "timeout_seconds": 180,
+      "log": "pack.log",
+      "sha256": "321cd8b7e3d0e521cdd2bf8d6cb18b1e04bf50cc6eee51619e231b0a51f855af"
+    },
+    {
+      "name": "server-identity",
+      "when": "start",
+      "status": "pass",
+      "files": {
+        "index.html": "43616f2beb933ddb3b78ad5abd84f3467911303c232bfcb86415903ca0363d25",
+        "odyssey.html": "dfc429a938e00a806d656e3bdd7114d584c946aa43567794f5b46ae413c9722b",
+        "sw.js": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+        "assets/eyes.json": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+        "assets/lowres/alBite.webp": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67"
+      }
+    },
+    {
+      "name": "story-order",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 17.008354,
+      "timeout_seconds": 480,
+      "log": "story-order.log",
+      "sha256": "6f2c40e62a6b420777dca13ada859dbe7766c7945b64975e5fbfe655f5fa063b"
+    },
+    {
+      "name": "text-budget",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 32.922991,
+      "timeout_seconds": 480,
+      "log": "text-budget.log",
+      "sha256": "8611e4f3fdbdf99e4bc8d03962c6ea362bbdd5e2443f4d103aa8a429d70416a7"
+    },
+    {
+      "name": "textreveal",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 14.57342,
+      "timeout_seconds": 480,
+      "log": "textreveal.log",
+      "sha256": "d7e7e6b891113baa94102965f0e138459285d910579ae3aa4c6994bb144de14a"
+    },
+    {
+      "name": "platform",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 14.731403,
+      "timeout_seconds": 480,
+      "log": "platform.log",
+      "sha256": "53bec8cf1d6f0a99038bf8f5847a529e324b4daaa8df146b8c8c5cdaa24a1586"
+    },
+    {
+      "name": "server-identity",
+      "when": "end",
+      "status": "pass",
+      "files": {
+        "index.html": "43616f2beb933ddb3b78ad5abd84f3467911303c232bfcb86415903ca0363d25",
+        "odyssey.html": "dfc429a938e00a806d656e3bdd7114d584c946aa43567794f5b46ae413c9722b",
+        "sw.js": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+        "assets/eyes.json": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+        "assets/lowres/alBite.webp": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67"
+      }
+    }
+  ],
+  "limitations": [
+    "Most harnesses stage saves or positions. campaign-ch1 is the only uninterrupted real-input playthrough, and only when this run includes it.",
+    "The opening phone check uses a mobile viewport with keyboard traversal; it is not a full touch-control playthrough.",
+    "Visual quality and all 15 role reviews require separate signed findings."
+  ],
+  "server_sha256": "43616f2beb933ddb3b78ad5abd84f3467911303c232bfcb86415903ca0363d25",
+  "complete_requested_scope": true,
+  "passed": true,
+  "finished_utc": "2026-12-28T09:08:40.980058+00:00"
+}

@@ -1,0 +1,505 @@
+{
+  "dimensions": [
+    764,
+    65,
+    3056,
+    260
+  ],
+  "cases": 16,
+  "fails": [
+    {
+      "face": -1,
+      "cell": 0,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            0
+          ],
+          "found": [
+            373.9727102637291,
+            239.520947766304
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            0
+          ],
+          "found": [
+            373.9727102637291,
+            239.520947766304
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": -1,
+      "cell": 1,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            1
+          ],
+          "found": [
+            374.72376905679704,
+            264.18071147203443
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            1
+          ],
+          "found": [
+            374.72376905679704,
+            264.18071147203443
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": -1,
+      "cell": 2,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            2
+          ],
+          "found": [
+            377.9783571600914,
+            250.1609473347664
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            2
+          ],
+          "found": [
+            377.9783571600914,
+            250.1609473347664
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": -1,
+      "cell": 3,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            3
+          ],
+          "found": [
+            376.35106310844424,
+            242.52518293857574
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            3
+          ],
+          "found": [
+            376.35106310844424,
+            242.52518293857574
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": -1,
+      "cell": 4,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            4
+          ],
+          "found": [
+            376.35106310844424,
+            245.52941811084747
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            4
+          ],
+          "found": [
+            376.35106310844424,
+            245.52941811084747
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": -1,
+      "cell": 5,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            5
+          ],
+          "found": [
+            364.7096518158913,
+            233.63765388727188
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            5
+          ],
+          "found": [
+            364.7096518158913,
+            233.63765388727188
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": -1,
+      "cell": 6,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            6
+          ],
+          "found": [
+            385.7392980217934,
+            215.98777225017548
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            6
+          ],
+          "found": [
+            385.7392980217934,
+            215.98777225017548
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": -1,
+      "cell": 7,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            7
+          ],
+          "found": [
+            377.2272983670235,
+            244.90353578329086
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            7
+          ],
+          "found": [
+            377.2272983670235,
+            244.90353578329086
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": 1,
+      "cell": 0,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            0
+          ],
+          "found": [
+            590.0272897362709,
+            239.520947766304
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            0
+          ],
+          "found": [
+            590.0272897362709,
+            239.520947766304
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": 1,
+      "cell": 1,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            1
+          ],
+          "found": [
+            589.276230943203,
+            264.18071147203443
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            1
+          ],
+          "found": [
+            589.276230943203,
+            264.18071147203443
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": 1,
+      "cell": 2,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            2
+          ],
+          "found": [
+            586.0216428399086,
+            250.1609473347664
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            2
+          ],
+          "found": [
+            586.0216428399086,
+            250.1609473347664
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": 1,
+      "cell": 3,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            3
+          ],
+          "found": [
+            587.6489368915558,
+            242.52518293857574
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            3
+          ],
+          "found": [
+            587.6489368915558,
+            242.52518293857574
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": 1,
+      "cell": 4,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            4
+          ],
+          "found": [
+            587.6489368915558,
+            245.52941811084747
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            4
+          ],
+          "found": [
+            587.6489368915558,
+            245.52941811084747
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": 1,
+      "cell": 5,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            5
+          ],
+          "found": [
+            599.2903481841088,
+            233.63765388727188
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            5
+          ],
+          "found": [
+            599.2903481841088,
+            233.63765388727188
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": 1,
+      "cell": 6,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            6
+          ],
+          "found": [
+            578.2607019782066,
+            215.98777225017548
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            6
+          ],
+          "found": [
+            578.2607019782066,
+            215.98777225017548
+          ],
+          "d": 0
+        }
+      ]
+    },
+    {
+      "face": 1,
+      "cell": 7,
+      "eyes": [
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            7
+          ],
+          "found": [
+            586.7727016329766,
+            244.90353578329086
+          ],
+          "d": null
+        },
+        {
+          "ok": true,
+          "selected": [
+            "idle",
+            7
+          ],
+          "found": [
+            586.7727016329766,
+            244.90353578329086
+          ],
+          "d": 0
+        }
+      ]
+    }
+  ]
+}
+AssertionError [ERR_ASSERTION]: both tiers must draw under the same transformed optic at every idle cell
+
+16 !== 0
+
+    at /workspace/scratch/b4e9aa23d77e/hzd28/tests/furnace-preview-tier.cjs:69:12
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 16,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

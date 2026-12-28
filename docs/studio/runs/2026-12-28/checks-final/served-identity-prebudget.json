@@ -1,0 +1,32 @@
+{
+  "root": "/workspace/scratch/b4e9aa23d77e/hzd28-shallow",
+  "base": "http://127.0.0.1:8220/",
+  "takenAt": "2026-12-28T09:04:58.557Z",
+  "files": {
+    "index.html": {
+      "sha256": "e889a8b45b4137025a0900f3d639f142ed2a05926e36b9c0616058858924fa1f",
+      "bytes": 5305117,
+      "buildId": "e0d34b00e7b3"
+    },
+    "odyssey.html": {
+      "sha256": "700a1f94e953444ab35a7675872402ac3ea70a8a0bb4f29c9d8ff6c501b36ba7",
+      "bytes": 4019882,
+      "buildId": "e0d34b00e7b3"
+    },
+    "sw.js": {
+      "sha256": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+      "bytes": 2494,
+      "buildId": null
+    },
+    "assets/eyes.json": {
+      "sha256": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+      "bytes": 24954,
+      "buildId": null
+    },
+    "assets/lowres/alBite.webp": {
+      "sha256": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67",
+      "bytes": 22640,
+      "buildId": null
+    }
+  }
+}

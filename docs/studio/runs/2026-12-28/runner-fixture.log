@@ -1,0 +1,15 @@
+log FIGHT crawler (hp 25) in CV2
+hold ArrowRight
+log CRAWLER APPROACH RETRY 1: gap 47 px, no movement
+hold 
+tap KeyX 40
+log FIGHT crawler (hp 25) in CV2
+log CRAWLER APPROACH RETRY 2: gap 47 px, no movement
+hold 
+hold ArrowRight+Space
+tap KeyX 40
+hold 
+hold ArrowRight
+log HEAL (cores 3/7, volts 99, hold 2245 ms)
+hold 
+tap KeyF 2245

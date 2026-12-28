@@ -1,0 +1,24 @@
+
+── text-budget  — chapter one says less and shows more: short lines in five languages, no sentence on the chip, a ring for a held key, Ratchet over pictures
+FAILED: ok   the short telling exists in all five languages  164 lines
+FAIL no line is long: goal 5 words, pop-up 8, spoken 12, card 10, caption 10 (and the translations keep to it)  say sl_ratchet_conduits (14w): Take the ring beneath his rock, then the frontier road to the Data Conduits.
+ok   the verb is purify: no goal, pop-up or caption says free
+ok   it is what the robot world says  [["op_o_cross",true],["op_r_pod",true],["pure_beast",true],["pc_r_marble",true]]
+ok   a narration cut to nothing is no pop-up, and a reward keeps only its number  ["Solved!  +10 IQ"]
+ok   ...and a line cut to nothing is no blank page  2
+ok   the lesson chip is the key and its name, with no sentence under it  chip height 58 (one line 58, two lines 70)
+ok   ...and a held button wears a ring that fills  {"ring":true,"label":"Mend a core","action":"HEAL"}
+ok   pictures only at key moments: two in all of chapter one's talk (the goal, the first power)  [["op_r2","op_gift1"],["op_r2"]]
+ok   ...and the pod line is just said  null
+ok   ...and the Volt Pack he gives her over the pack at work, and only on the line about it  ["demo:pack",null]
+ok   ...and "bring me marble" over the drawn comic of it, framed as a comic and bigger  [null,"assets/manhua/ch1/game/r_marble.webp",true]
+ok   ...but the forge's thanks, whose film shows the forging, is said over no comic ("When there is a video no need for comic")  null
+ok   ...and "hits fill your ring" points at the ring on her screen  {"x":38,"y":66}
+ok   no page errors
+ok   NOSTOS is not given the robot world's short lines  {"hero":true,"cross":"op_o_cross","lite":"Cross the meadow east"}
+
+FAILED: no line is long: goal 5 words, pop-up 8, spoken 12, card 10, caption 10 (and the translations keep to it)
+Command failed: node /workspace/scratch/b4e9aa23d77e/hzd28-shallow/tests/text-budget.cjs
+   (text-budget: 19.6 s)
+
+1 harness(es) failed
