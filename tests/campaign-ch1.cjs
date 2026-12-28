@@ -7,9 +7,9 @@
 //   wake → move/jump → city gate → Ratchet's booth → letter → drawer battery →
 //   repair board → explanation → pod → Volt Pack → heal/strike/burst → monument
 //   → meadow & Old Servo → A2 landmark → quarry A5 → CV1 → CV1B → CV2 → CV3 →
-//   raw marble → Ratchet forges the Purifier → maintenance passage → GA1T →
-//   the first Sage cleansed (GA1D) → CHIME (A8 → A9) → NULLFANG (A3 → A4)
-//   cleansed → the climb above the camp → the chapter-two teaser.
+//   GRAVEHORN → raw marble → Ratchet forges the Purifier → CHIME (A8 → A9) →
+//   GA1T → TALLYMAN purified (GA1D) → NULLFANG purified (A3 → A4) →
+//   ring under the lion's rock → A14 → the chapter-two teaser.
 //
 // THE EVIDENCE RULES, and why they are the whole point of this file. Every
 // other chapter-one harness STAGES its beat: it writes the save to the moment
@@ -976,7 +976,42 @@ async function fight(s, e) {
     await tap('KeyX', 40); await sleep(90); await tap('KeyX', 40); await hold([]); await sleep(120); return;
   }
   if (s.p.face !== dir) { await hold([dir > 0 ? 'ArrowRight' : 'ArrowLeft']); await sleep(30); }
-  if (dist > 40) { if (pitAhead(s, dir)) { await hold([]); await sleep(60); return; } await hold([dir > 0 ? 'ArrowRight' : 'ArrowLeft']); await sleep(50); return; }
+  if (dist > 40) {
+    const toward = dir > 0 ? 'ArrowRight' : 'ArrowLeft';
+    // Walking can meet the crawler's body wall before the planner's 40 px
+    // strike decision. Don't spend the whole chapter holding one direction.
+    // Keep it a controller retry: read the last sample and press real keys.
+    const jam = e.k === 'crawler' && dist <= 75 && s.p.on && Math.abs(s.p.vx) < 5;
+    if (jam) {
+      const signature = [s.room, Math.round(s.p.x / 4), Math.round(e.x / 4), Math.round(e.hp)].join(':');
+      const now = Date.now();
+      if (R.crawlerRetry?.signature !== signature) R.crawlerRetry = { signature, since: now, tries: 0 };
+      const r = R.crawlerRetry;
+      if (now - r.since > 2500) {
+        r.since = now;
+        log('CRAWLER APPROACH RETRY ' + ++r.tries + ': gap ' + Math.round(dist) + ' px, no movement');
+        await hold([]);
+        if (r.tries === 1 && s.p.face === dir) {
+          await tap('KeyX', 40);
+        } else if (!pitAhead(s, dir)) {
+          await hold([toward, 'Space']);
+          await sleep(Math.max(160, Math.round(180 / Math.max(0.3, RATE))));
+          await tap('KeyX', 40);
+          await hold([]);
+        } else if (!wallBehind(s, -dir)) {
+          await backOff(s, -dir, 260);
+          await hold([]);
+        }
+        await sleep(120);
+        return;
+      }
+    } else {
+      R.crawlerRetry = null;
+    }
+    if (pitAhead(s, dir)) { await hold([]); await sleep(60); return; }
+    await hold([toward]); await sleep(50); return;
+  }
+  R.crawlerRetry = null;
   await hold([]);
   await tap('KeyX', 40); await sleep(170);
 }
@@ -994,8 +1029,11 @@ async function maybeHeal(s) {
   // the bell hears a mend inside 260 px whatever it is doing (CHIME_TOLL.mend) and answers it at once
   if (s.boss && !s.boss.dead && s.boss.k === 'chime' && s.boss.st !== 'dorm' && Math.abs(s.boss.cx - s.p.x - 12) < 300) return false;
   if ((s.p.cores <= 2 || (s.p.cores <= s.p.max - 3 && s.p.volts >= s.healCost + reserve)) && s.p.volts >= s.healCost && !threat(s) && s.p.on) {
-    log('HEAL (cores ' + s.p.cores + '/' + s.p.max + ', volts ' + Math.round(s.p.volts) + ')');
-    await hold([]); await page.keyboard.down('KeyF'); await sleep(1500); await page.keyboard.up('KeyF'); await sleep(150);
+    // Healing needs 0.85 simulated seconds. Keep the usual hold at full pace,
+    // but don't under-hold repeatedly when this browser is stepping slowly.
+    const holdMs = Math.max(1500, Math.ceil(1100 / Math.max(0.25, RATE)));
+    log('HEAL (cores ' + s.p.cores + '/' + s.p.max + ', volts ' + Math.round(s.p.volts) + ', hold ' + holdMs + ' ms)');
+    await hold([]); await tap('KeyF', holdMs); await sleep(150);
     return true;
   }
   return false;

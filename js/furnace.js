@@ -486,14 +486,21 @@ function drawFurnaceBody(c, b) {
     c.translate(cx, footY);
     if (b.dead && !b.purified) c.globalAlpha *= clamp(1 - ((fc.deadT || 0) - 2.0) / 0.9, 0, 1);
     c.scale(q[0] === 'turn' ? S : sgn * S, S);      // the turn's own cells already face where he is turning
-    const sx = q[1] * A.cw, dx = -A.ax, dy = -A.ay;
-    c.drawImage(im, sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch);
+    // Low-tier art has the same frames at a quarter of the source size.
+    // Sample in image pixels; keep the authored world geometry and eye fixed.
+    const cells = A.moves[q[0]].cells.length;
+    const sw = (im.naturalWidth || im.width) / cells, sh = im.naturalHeight || im.height;
+    const sx = q[1] * sw, dx = -A.ax, dy = -A.ay;
+    const full = sw === A.cw && sh === A.ch;
+    c.drawImage(im, sx, 0, sw, sh, dx, dy, A.cw, A.ch);
+    // Derived masks are cached per move and use full-size metadata. Do not
+    // cache a preview-sized mask that would outlive the actual preview.
     // an opening reads COOLED (the light gone out of the furnace); the meltdown reads white-hot — his own pixels
-    if (slumped && !b.dead) { c.save(); c.globalAlpha *= 0.85; c.drawImage(fcTint(q[0], im, false), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
-    if (wk > 0) { c.save(); c.globalAlpha *= Math.min(1, wk) * 0.5; c.drawImage(fcTint(q[0], im, true), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
+    if (full && slumped && !b.dead) { c.save(); c.globalAlpha *= 0.85; c.drawImage(fcTint(q[0], im, false), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
+    if (full && wk > 0) { c.save(); c.globalAlpha *= Math.min(1, wk) * 0.5; c.drawImage(fcTint(q[0], im, true), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
     // THE STOKING (ART_BIBLE §3.5): through every wind-up his own plates heat toward the warning amber, the
     // furnace drawn up before it is spent — his pixels pushed, nothing painted round him (ledger: no light round a body)
-    const tk = !b.dead ? fcTellK(b) : 0;
+    const tk = full && !b.dead ? fcTellK(b) : 0;
     if (tk > 0) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= Math.pow(tk, 0.6) * 0.3; c.drawImage(fcTint(q[0], im, 'stoke'), sx, 0, A.cw, A.ch, dx, dy, A.cw, A.ch); c.restore(); }
     // ...and as the fire comes due, the core blazes: rising through the wind-up, brightest in its last instant
     if (FC_FIRE[b.st] && tk > 0) {

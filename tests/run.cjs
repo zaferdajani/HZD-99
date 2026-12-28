@@ -358,6 +358,7 @@ const SUITE = [
   ['gravehorn', "GRAVEHORN: the entrance, every move told and opened, the charge jumped, the toss thrown and parried, twin horns, the kick from behind, the exit"],
   ['vfx-primitives', 'the VFX rule: no new circle, oval or painted glow added as a combat effect (docs/VFX_BLOCKED.md)'],
   ['furnace',   'FURNACE CHOIR: every move told and opened, the third hit answered by the bellows (and the parry that turns it), the phase-two drop, the veto list'],
+  ['furnace-preview-tier', 'FURNACE CHOIR keeps the same body and optic when the quarter-size preview upgrades'],
   ['retired',   'the deleted art stays deleted, and no creature wears another body while its art loads'],
   ['gait',      'she runs ON the ground: no bouncing, no falling plate mid-stride'],
   ['motion',    'the fired guardian plates are on screen, not just in the manifest'],

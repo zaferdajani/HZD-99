@@ -196,6 +196,12 @@ pixels; purple infection is a cached draw-time variant, and the shared system
 owns wisps and cleanup. `tests/talon-eye-contract.cjs` validates the anchors
 against the approved strips; structural validation is not turn or performance QA.
 
+FURNACE CHOIR (`furnace.js:drawFurnaceBody`) crops each slot in the loaded
+sheet's pixel dimensions. The world frame and optic stay in authored coordinates.
+Only full-size strips use derived body tint/core masks (cached by move), so the
+preview never poisons a full-size mask. `tests/furnace-preview-tier.cjs` renders
+both actual idle tiers in Chromium against the same measured optic points.
+
 ## Rendering — and the correction worth making
 
 Mostly **procedural Canvas 2D**: characters, effects, terrain and UI are drawn

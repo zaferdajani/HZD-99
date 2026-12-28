@@ -63,7 +63,7 @@ function npcPlaced(room, who) {
 // line was "go and put one in it" before the forge — sending a cat with claws
 // at the guardian his blade exists to free. It is only said once the sage and
 // the bell have made the lion winnable; before the forge the same dent earns
-// "not with claws". After the lion, he is the one who points up the climb.
+// "not with claws". After purification he points to the ring under the lion's rock.
 function ratchetStandingKey(f, tierKey) {
   if (!revisedStory()) {
     if (f.sageTame_GA1D) return 'sl_ratchet_sage';

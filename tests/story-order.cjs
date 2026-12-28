@@ -384,7 +384,22 @@ const SHEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'story-sheet.json'
         [K({ nfMeet: 1 }), K({ nfMeet: 1, crystal: 1 })].join(','));
       check('...he does once the sage is free and the bell silent',
         K({ nfMeet: 1, crystal: 1, sageTame_GA1D: 1, bossChime: 1 }) === 'sl_ratchet_rematch');
-      check('...and after the lion, he points to the lion\'s door and the Conduits beyond it', K({ bossGlitch: 1, crystal: 1 }) === 'sl_ratchet_conduits');
+      const routeKey = K({ bossGlitch: 1, crystal: 1 });
+      check('after the lion, Ratchet selects his Conduits directions', routeKey === 'sl_ratchet_conduits');
+      const oldLang = window.LANG;
+      try {
+        for (const [lang, ring, road] of [
+          ['en', /ring beneath his rock/i, /frontier road to the Data Conduits/i],
+          ['ar', /البوابة الحلقية تحت صخرته/u, /طريق الحدود إلى قنوات البيانات/u],
+          ['tr', /kayasının altındaki halka/u, /sınır yolunu Veri Kanalları/u],
+          ['zh', /岩石下方的环形门/u, /边境道路前往数据导管/u],
+          ['ru', /кольцо под своей скалой/u, /по пограничной дороге к Каналам Данных/u],
+        ]) {
+          window.LANG = lang;
+          const line = t(routeKey);
+          check('Ratchet names the rock ring and frontier road (' + lang + ')', ring.test(line) && road.test(line), line);
+        }
+      } finally { window.LANG = oldLang; }
       const bell = t('sg_rev4');
       check('the first sage says "silence that bell" only while the bell still rings',
         sageRevealLines({}).indexOf(bell) >= 0 && sageRevealLines({ bossChime: 1 }).indexOf(bell) < 0
