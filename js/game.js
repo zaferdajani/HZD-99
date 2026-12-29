@@ -3233,13 +3233,22 @@ function forgeCrystal() {
   // THE FORGING CINEMATIC — §1d, fired by the sister session against the
   // canon element. It plays through the purify-cut player; the card is the
   // fallback when the clip cannot run, so the grant never waits on a codec.
+  const forgeCard = () => {
+    const card = showItem(t('i_crystal'), t('i_crystald'));
+    if (card) card.onEnd = () => alphaQuestOffer();
+    else if (G.dialog) G.dialog.onEnd = () => alphaQuestOffer();
+  };
   if (PURIFY_VID.gift) {
     purifyPreload('gift');
-    if (startPurifyCut('gift')) { G.cutEnd = () => alphaQuestOffer(); return; }
+    if (startPurifyCut('gift')) {
+      G.cutEnd = cut => {
+        if (!cut || !cut.ran || cut.failed || cut.skipped) forgeCard();
+        else alphaQuestOffer();
+      };
+      return;
+    }
   }
-  const card = showItem(t('i_crystal'), t('i_crystald'));
-  if (card) card.onEnd = () => alphaQuestOffer();
-  else if (G.dialog) G.dialog.onEnd = () => alphaQuestOffer();
+  forgeCard();
 }
 function doInteract(s) {
   if (!s && typeof monoNearTarget === 'function') s = monoNearTarget();
@@ -6580,9 +6589,6 @@ function startPurifyCut(kind) {
   } catch (e) { snap = null; }
   G.cut = { kind, v, snap, t: 0, ph: 'in', hint: 0, failed: false, held: 0,
     authoredOutro: PURIFY_VID[kind] === 'assets/video/purify_glitch_ritual.mp4' };
-  // (a clip already at its start is not sought again: a seek drops it out of "ready" for a beat,
-  // and mid-reel that beat turned the dissolve between two moving shots into a hold on a still)
-  try { if (v.currentTime > 0.01) v.currentTime = 0; } catch (e) {}
   G.state = 'CUT';
   filmSee(kind);
   return true;
@@ -6640,18 +6646,11 @@ function endPurifyCut() {
         // and mid-reel "ready" means frames are buffered ahead (readyState 3):
         // waiting for "can play through" put a fade and a black hold between
         // every pair of shots that were already loaded
-        const pv = purifyPre[k];
-        if (purifyReady(k) || (pv && pv.readyState >= 3)) {
-          G.cut.ph = 'play'; G.cut.t = 0; G.cut.diss = CUT_XF;
-          if (ct.handover) G.cut.prevV = ct.v;              // still moving: dissolved under the new shot
-          const pr = G.cut.v.play();
-          if (pr && pr.catch) pr.catch(() => { if (G.cut) G.cut.failed = true; });
-        } else {
-          // not buffered yet: no fade to black and no dark hold — the last
-          // shot's final frame stays up (drawCut, ct.keep) until this one can
-          // play, then dissolves over it
-          G.cut.ph = 'hold'; G.cut.t = 0; G.cut.keep = true;
-          if (ct.handover) G.cut.prevV = ct.v;              // the outgoing shot keeps moving while this one readies
+        const next = G.cut;
+        next.ph = 'hold'; next.t = 0; next.keep = true;
+        if (ct.handover) next.prevV = ct.v;
+        if (cutRewindReady(next) && !next.v.error && (purifyReady(k) || next.v.readyState >= 3)) {
+          cutBeginPlayback(next);
         }
         return;
       }
@@ -6689,7 +6688,7 @@ function endPurifyCut() {
   // plays inside the wake sequence): one-shot, cleared before it runs so a
   // callback that starts another cut cannot re-fire itself.
   const chain = G.cutEnd;
-  if (chain) { G.cutEnd = null; chain(); }
+  if (chain) { G.cutEnd = null; chain(ct); }
 }
 // THE FIRST TAP BUYS SOUND, NOT A SKIP. The badge asks the player to touch the
 // screen so the score can start; if that same touch also skipped the opening,
@@ -6713,6 +6712,27 @@ const CUT_SKIP_HOLD = 0.8;
 // The next shot starts while this one still has CUT_XF seconds to run, and the two are dissolved
 // with BOTH moving — the outgoing picture is never a frozen still and there is never black between.
 const CUT_XF = 1.1;
+// A fresh cut must start at zero, including a successor already buffered.
+// A running patient cut coming back from buffering must resume, not rewind.
+function cutRewindReady(ct) {
+  const v = ct.v;
+  if (ct.ran) return !v.seeking;
+  if (v.seeking) return false;
+  if (Number.isFinite(v.currentTime) && v.currentTime <= 0.05) return true;
+  if (!ct.rewound && v.readyState >= 1) {
+    ct.rewound = true;
+    try { v.pause(); v.currentTime = 0; } catch (e) { ct.failed = true; }
+  }
+  return false; // even a synchronously updated timestamp is checked next frame
+}
+function cutBeginPlayback(ct) {
+  ct.ph = 'play'; ct.t = 0;
+  if (ct.keep) { ct.diss = CUT_XF; ct.keep = false; }
+  try {
+    const pr = ct.v.play();
+    if (pr && pr.catch) pr.catch(() => { if (G.cut === ct) ct.failed = true; });
+  } catch (e) { ct.failed = true; }
+}
 // the hold-to-skip line, in this player's own terms
 function cutSkipText() {
   if (typeof PAD !== 'undefined' && PAD && PAD.on) return t('cut_skip_pad');
@@ -6752,36 +6772,14 @@ function updateCut(dt) {
     return;
   }
   if (ct.ph === 'hold') {
-    // black. If the film still is not ready, we simply wait here — the dark
-    // reads as the moment before a memory surfaces, never as a stall.
     ct.held += dt;
-    if (purifyReady(ct.kind) || (ct.keep && v.readyState >= 3) || ct.held > (ct.patient ? 14 : 4)) {
-      // WAIT FOR THE REWIND TO LAND. Asking for currentTime = 0 and calling
-      // play() on the same frame is a RACE, and it is the one the owner kept
-      // losing: "the first story glitches most of the time, I need to replay it
-      // multiple times to force it to show from the beginning."
-      //
-      // The opening is where it bites hardest, because the very tap that starts
-      // it is also the gesture that primes every clip in the game, and priming
-      // IS a play(). purifyPrime's settle deliberately leaves the live cut
-      // alone — correct, or it would pause the film it just started — so clip
-      // one arrives here already running, at whatever position the prime
-      // reached. A seek is asynchronous: request it, call play() immediately,
-      // and the browser resumes from the OLD position. On screen that is the
-      // film starting somewhere in its middle.
-      //
-      // So the rewind is now a state, not a statement. Ask once, stay in the
-      // dark until the clip is actually at the start, and only then play. The
-      // hold timeout above still bounds it, so a browser that will not seek
-      // falls through exactly as it did before instead of hanging.
-      if (v.currentTime > 0.05) {
-        if (!ct.rewound) { ct.rewound = true; try { v.pause(); v.currentTime = 0; } catch (e) {} }
-        return;                                  // still seeking — hold the black
-      }
-      const pr = v.play();
-      if (pr && pr.catch) pr.catch(() => { if (G.cut === ct) ct.failed = true; });
-      ct.ph = 'play'; ct.t = 0;
-      if (ct.keep) { ct.diss = CUT_XF; ct.keep = false; }
+    const ready = !ct.failed && !v.error && cutRewindReady(ct);
+    if (ready && (purifyReady(ct.kind) || ((ct.keep || ct.ran) && v.readyState >= 3))) {
+      cutBeginPlayback(ct);
+    } else if (ct.failed || v.error || ct.held >= (ct.patient ? 14 : 4)) {
+      // The deadline includes asynchronous seeking. An unplayable shot uses
+      // the existing fallback/continuation, never a playback at a stale time.
+      ct.failed = true; ct.ph = 'out'; ct.t = 0;
     }
     return;
   }
@@ -6842,6 +6840,7 @@ function updateCut(dt) {
         && (!capRead(ct.cr) || ct.capNext) && !(G.reel && G.reel.length)
         && (ct.capHold = (ct.capHold || 0) + dt) < 45) return;
     if (dead || ct.stall > 1.5 || ct.t > cap) {
+      if (v.error || (!dead && (ct.stall > 1.5 || ct.t > cap))) ct.failed = true;
       ct.ph = 'out'; ct.t = 0;
       // mid-reel the outgoing shot barely dips: the next one is already coming
       ct.quick = !!(G.reel && G.reel.length);
@@ -6906,7 +6905,7 @@ function drawCut() {
     c.restore();
   }
   const v = ct.v;
-  if (v && v.videoWidth) {
+  if (v && v.videoWidth && (!ct.failed || ct.ran)) {
     // letterbox the film inside the frame — never crop the authored art
     const k = Math.min(960 / v.videoWidth, 540 / v.videoHeight);
     const w = v.videoWidth * k, h = v.videoHeight * k;
