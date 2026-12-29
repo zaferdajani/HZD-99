@@ -1,0 +1,34 @@
+
+── purification-controls  — mobile hold/cancel, focus-loss safety and restored save
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 0.5166666666666666
+- 0
+
+    at /workspace/scratch/b4e9aa23d77e/hzd29/tests/purification-controls.cjs:10:121 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0.5166666666666666,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+FAILED: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 0.5166666666666666
+- 0
+
+    at /workspace/scratch/b4e9aa23d77e/hzd29/tests/purification-controls.cjs:10:121 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0.5166666666666666,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+   (purification-controls: 1.9 s)
+
+1 harness(es) failed

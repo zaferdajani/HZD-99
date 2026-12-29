@@ -1,0 +1,25 @@
+
+── ch2-road  — chapter two is played in order: the CARRIER, then the gallery ring it wakes down to UNDERTOW, then TALONHOST's hall; the arrow leads each step; a loading ring draws no stand-in
+ok   first the CARRIER: the goal names it and the arrow climbs to it  ["Climb to the CARRIER's nest","B2","B7"]
+ok   ...the hall is shut, and says why  UNDERTOW's drowned lock holds this door.
+ok   ...and the gallery's hatch is rusted shut  GB1!
+ok   the CARRIER down: the arrow goes to the hatch, and the hatch opens into the sewer  ["pg_goal_sewer","B6",["GB1"],"GB1"]
+ok   then the swamp: the arrow goes to the culvert in the long conduit  ["pg_goal_ferry",["SW1"],"SW1"]
+ok   ...and once the fare is paid, across the water to the crocodile  ["pg_goal_mire","SW2"]
+ok   with the skin, back down the hatch to Rivet  ["pg_goal_smith","B6","GB1"]
+ok   the shell made, the tunnel leads on to UNDERTOW  ["pg_goal_undertow","GB1T","GB1D"]
+ok   ...and the sewer has its way back out (the gallery's ring to the hall)  B4
+ok   three seals: the hall opens and the arrow goes on to the vault  ["pg_goal_vault",true,"B4"]
+ok   ...the vault opens the climb to the Prowler  ["pg_goal_prowler","X1"]
+ok   the Prowler purified: on to the Foundry  pg_goal_furnace
+ok   TALONHOST's hall is empty until she can throw
+ok   a save already past the eagle keeps its road
+ok   after the eagle the gallery ring is gone (it would lead nowhere new)  {"goal":null,"words":"","step":null,"doors":[],"hall":true,"why":"UNDERTOW's drowned lock holds this door."}
+ok   the goal lines are short  Climb to the CARRIER's nest | Cross the swamp: find Bilge | Hunt the swamp's crocodile | Open the old vault | Climb to the Prowler | Down to FURNACE CHOIR
+ok   a ring whose picture has not arrived stands in with no line stroked round it  0 strokes
+ok   no page errors
+
+OK — the second kingdom is played, in order, and pointed at
+   (ch2-road: 1.5 s)
+
+all 1 harnesses ran

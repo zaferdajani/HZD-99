@@ -1,0 +1,18 @@
+
+── cut-rewind-contract  — bounded cinematic rewind, correct reel start, and one-shot forge confirmation
+PASS gift non-rewinding {"steps":301,"state":"PLAY","plays":0,"seeks":1,"ends":1}
+PASS opening non-rewinding {"steps":900,"state":"CINE","plays":0,"seeks":1,"ends":0}
+PASS metadata-only seek {"steps":301,"state":"PLAY","plays":0,"seeks":1,"ends":1}
+PASS seek throws {"steps":61,"state":"PLAY","plays":0,"seeks":1,"ends":1}
+PASS failed unstarted cut never paints the stale video frame {"staleFramePainted":false}
+PASS seek can settle asynchronously at the first frame {"playedAt":[0]}
+PASS patient shot resumes after a stall, without rewinding earned playback {"resumedAt":[2.25]}
+PASS parked ready reel successor waits for rewind and preserves outgoing shot/caption {"playedAt":[0],"dissolve":1.1}
+PASS already-zero ready reel successor still starts immediately {"playedAt":[0]}
+PASS a rejected play promise does not poison a newer cut {"failed":false}
+PASS forge skip uses the right one-shot confirmation {"cards":1,"continuations":1}
+PASS forge error uses the right one-shot confirmation {"cards":1,"continuations":1}
+PASS forge natural uses the right one-shot confirmation {"cards":0,"continuations":1}
+   (cut-rewind-contract: 0.1 s)
+
+all 1 harnesses ran

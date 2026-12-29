@@ -1,0 +1,56 @@
+FAIL gift non-rewinding {"steps":986,"phase":"hold","state":"CUT","plays":0,"seeks":2,"ends":0}
+FAIL opening non-rewinding {"steps":986,"phase":"hold","state":"CUT","plays":0,"seeks":2,"ends":0}
+FAIL metadata-only seek {"steps":986,"phase":"hold","state":"CUT","plays":0,"seeks":2,"ends":0}
+FAIL seek throws {"steps":986,"phase":"hold","state":"CUT","plays":0,"seeks":2,"ends":0}
+FAIL failed unstarted cut never paints the stale video frame Expected values to be strictly equal:
++ actual - expected
+
++ {
++   attempt: 0,
++   currentTime: [Getter/Setter: 1.25],
++   land: [Function: land],
++   pause: [Function: pause],
++   paused: false,
++   play: [Function: play],
++   positions: [],
++   readyState: 4,
++   seeking: false,
++   videoHeight: 540,
++   videoWidth: 960
++ }
+- undefined
+
+FAIL seek can settle asynchronously at the first frame Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   0
++ ]
+- []
+
+FAIL patient shot resumes after a stall, without rewinding earned playback Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   2.25
+- ]
+
+FAIL parked ready reel successor waits for rewind and preserves outgoing shot/caption Expected values to be strictly equal:
+
+'play' !== 'hold'
+
+PASS already-zero ready reel successor still starts immediately {"playedAt":[0]}
+FAIL a rejected play promise does not poison a newer cut Expected values to be strictly equal:
+
+true !== false
+
+FAIL forge skip uses the right one-shot confirmation Expected values to be strictly equal:
+
+0 !== 1
+
+FAIL forge error uses the right one-shot confirmation Expected values to be strictly equal:
+
+0 !== 1
+
+PASS forge natural uses the right one-shot confirmation {"cards":0,"continuations":1}
