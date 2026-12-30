@@ -1,0 +1,25 @@
+{"touch":false,"langs":[{"before":false,"hits":[{"toast":["PARRY! Guard as the green glint lands"],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"}],"guardText":"PARRY! Guard as the green glint lands"},{"before":false,"hits":[{"toast":["صدّ! احتمي حين يهبط الوميض الأخضر"],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"}],"guardText":"صدّ! احتمي حين يهبط الوميض الأخضر"},{"before":false,"hits":[{"toast":["SAVUŞTUR! Yeşil parıltı inerken savun"],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"}],"guardText":"SAVUŞTUR! Yeşil parıltı inerken savun"},{"before":false,"hits":[{"toast":["格挡！绿光落下时防御"],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"}],"guardText":"格挡！绿光落下时防御"},{"before":false,"hits":[{"toast":["ПАРИРУЙ! Блокируй, когда падает зелёный блик"],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"}],"guardText":"ПАРИРУЙ! Блокируй, когда падает зелёный блик"}],"reversed":{"before":true,"hits":[{"toast":["PARRY! Guard as the green glint lands"],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"}],"guardText":"PARRY! Guard as the green glint lands"},"legacy":{"before":false,"hits":[{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"strike","counter":true,"boss":"stagger"},{"toast":[],"strike":false,"guard":true,"encounter":true,"logged":"guard","counter":true,"boss":"stagger"}],"guardText":"PARRY! Guard as the green glint lands"}}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
+-     'Parry! Your strike turned the horn toss.'
+-   ],
+-   [],
+-   [
+      'PARRY! Guard as the green glint lands'
+    ],
+    [],
++   [],
++   []
+  ]
+
+    at /workspace/scratch/b4e9aa23d77e/hzd30b/tests/parry-feedback.cjs:76:16 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
