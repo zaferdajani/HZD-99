@@ -72,7 +72,8 @@ function pgSurveyChart() {
   const ch = G.save.charted = G.save.charted || {};
   for (const id of ['CV1', 'CV1B', 'CV2', 'CV3']) ch[id] = 1;
   if (typeof persistSoon === 'function') persistSoon();
-  G.toast(t('pg_survey'));
+  // The survey is saved now, but the first Agent still owns map access.
+  G.toast(t(mapUnlocked() ? 'pg_survey' : 'pg_survey_saved'));
   if (typeof sfx === 'function') sfx('chargeReady');
   return true;
 }

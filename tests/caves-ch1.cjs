@@ -113,7 +113,7 @@ const check = (name, ok, detail) => {
     const c0 = G.save.coresMax || 4;
     if (core) { doInteract(core); drain(); }
     out.cv1 = { chest: !!core, cores: (G.save.coresMax || 4) - c0, full: player.cores === player.maxCores() };
-    // ---- CV1B: the survey pod charts the quarry ------------------------
+    // ---- CV1B: the terminal saves the chart, not the Agent's map -------
     fresh({ rubbleA5: 1, rubbleCV1B: 1 }); loadRoom('CV1B'); quiet();
     // (the survey is a terminal she READS since 2026-11-15; it was a save pod,
     // and save points now stand only near critical places)
@@ -121,9 +121,7 @@ const check = (name, ok, detail) => {
     const cv1bPod = !!G.statics.find(s => s.type === 'bench');
     if (survey) doInteract(survey); drain(); G.recharge = null;
     progressTick(1 / 60);
-    out.cv1b = { charted: Object.keys(G.save.charted || {}).sort().join(','), said: toasts().indexOf(t('pg_survey')) >= 0, term: !!survey, pod: cv1bPod };
-    try { G.state = 'MAP'; drawMap(); out.cv1b.map = true; } catch (e) { out.cv1b.map = String(e); }
-    G.state = 'PLAY';
+    out.cv1b = { charted: Object.keys(G.save.charted || {}).sort().join(','), said: toasts().includes(t('pg_survey_saved')), term: !!survey, pod: cv1bPod, locked: !mapUnlocked() };
     // ---- CV2: the beacon's log ------------------------------------------
     fresh({ rubbleA5: 1 }); loadRoom('CV2'); quiet();
     const t5 = G.statics.find(s => s.type === 'term');
@@ -232,8 +230,8 @@ const check = (name, ok, detail) => {
     r.a7.visitActive && r.a7.visitAsk.indexOf(r.a7.earlyLine) < 0, r.a7.visitAsk.slice(0, 90));
   // (lives are a sage's, 2026-11-20: the pocket is a scrap cache now)
   check('CV1: the pocket chest is a cache of scrap, not a life', r.cv1.chest && r.cv1.cores === 0, JSON.stringify(r.cv1));
-  check('CV1B: reading the quarrymen\'s survey charts the quarry onto the map — and it is not a save point',
-    r.cv1b.term && !r.cv1b.pod && r.cv1b.charted === 'CV1,CV1B,CV2,CV3' && r.cv1b.said && r.cv1b.map === true, JSON.stringify(r.cv1b));
+  check('CV1B: the terminal saves four quarry rooms without unlocking the map or acting as a save point',
+    r.cv1b.term && !r.cv1b.pod && r.cv1b.charted === 'CV1,CV1B,CV2,CV3' && r.cv1b.said && r.cv1b.locked, JSON.stringify(r.cv1b));
   check('CV2: the beacon\'s log answers the call', r.cv2.beacon);
   check('CV3: the marble is there to quarry, and the passage is not yet open (its ring stands dark)', r.cv3.pillar && r.cv3.doorBefore.indexOf('GA1T') < 0, JSON.stringify(r.cv3));
   check('...after the forge, while the bell still rings, the passage ring stays dark and no marks lead to it', r.cv3.forgedOnly.door.indexOf('GA1T') < 0 && !r.cv3.forgedOnly.phase, JSON.stringify(r.cv3.forgedOnly));
