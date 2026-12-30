@@ -95,7 +95,13 @@ function parryClash(p, foe, how) {
     foe.windedT = Math.max(foe.windedT || 0, PARRY_STAGGER);
     foe.lungeT = 0; foe.coilT = 0; foe.kbT = 0.2; foe.vx = away * 220;
   }
-  if (G.save && G.save.flags && !G.save.flags.parryTold) { G.save.flags.parryTold = 1; if (G.toast) G.toast(t('parry_told')); }
+  // The horn clash is earned by striking, before the quarry route grants
+  // Guard. Acknowledge it without spending the separate first-Guard lesson.
+  const flag = how === 'strike' ? 'parryStrikeTold' : 'parryTold';
+  if (G.save && G.save.flags && !G.save.flags[flag]) {
+    G.save.flags[flag] = 1;
+    if (G.toast) G.toast(t(how === 'strike' ? 'parry_strike_told' : 'parry_told'));
+  }
 }
 
 // The ATTACK press while the counter is open. Returns true if it took the press
@@ -188,6 +194,14 @@ function drawParryFx(c, p) {
   }
 }
 function parryFxStep(dt) { if (G.parryFx && (G.parryFx.t -= dt) <= 0) G.parryFx = null; }
+
+TEXT_LAYERS.push({
+  en: { parry_strike_told: 'Parry! Your strike turned the horn toss.' },
+  ar: { parry_strike_told: 'صدّ ناجح! ضربتكِ ردّت هجمة القرن.' },
+  tr: { parry_strike_told: 'Savuşturdun! Vuruşun boynuz darbesini geri çevirdi.' },
+  zh: { parry_strike_told: '成功弹反！你的攻击化解了角挑。' },
+  ru: { parry_strike_told: 'Парирование! Твой удар отбил бросок рогом.' },
+});
 
 TEXT_LAYERS.push({
   robo: true,

@@ -398,6 +398,7 @@ const SUITE = [
   ['meadow',    'the greenery keeps its colour all the way to the screen'],
   ['drawclock', 'a frozen clock freezes the frame: draw never reads the wall clock'],
   ['guard',     'she braces, and bracing costs the hit its push'],
+  ['parry-feedback', 'the horn-strike confirmation never consumes or shows the first Guard lesson'],
   ['shield',    'the brace holds, the plate has a side, the hymn can be jumped'],
   ['airattack', 'a strike in the air is its own move, once it has one'],
   ['grapple',   'the grappling claw: walls, enemies, aim assist, and everything that outranks it'],
