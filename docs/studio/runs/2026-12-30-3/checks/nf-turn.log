@@ -1,0 +1,6 @@
+
+── nf-turn  — NULLFANG turns as the lion turns: every turn on the ground is the filmed take, never the side view squeezed and mirrored
+FAILED: spawnSync node ETIMEDOUT
+   (nf-turn: 300.2 s)
+
+1 harness(es) failed
