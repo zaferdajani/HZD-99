@@ -1,0 +1,16 @@
+ratchet-gift-save 0
+story-order 0
+battery 0
+textreveal 0
+caves-ch1 0
+den-gate 0
+infection-eyes 0
+lion-motion 0
+alpha-kit 0
+panel-continuity 0
+story-rescue 0
+sage-quiet 0
+nf-turn 1
+infection-roster 1
+filmflow 1
+opening-order 0
