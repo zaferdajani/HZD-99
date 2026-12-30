@@ -13,7 +13,7 @@
 // and purpose, and each is introduced before or as it is handed over:
 //   RATCHET'S BATTERY   his own, in the toolbox on his den floor; the repair board installs it
 //   SPARE POWER CELL    handed over after the repair, for Old Servo
-//   VOLT PACK           bought once, permanent: healing and the Volt Burst
+//   VOLT PACK           Ratchet's permanent repair gift: healing and the Volt Burst
 //   VOLT REFILL         the same counter row afterwards, a consumable
 //
 // Ratchet's waking explanation carries the marble (owner's order, item 4):
@@ -135,12 +135,19 @@ function opRatchet(s) {
     });
     return true;
   }
-  // the explanation is the errand's ask: a save that already holds the errand
-  // (an older opening gave it) has heard its story and is not told it twice
+  if(f.ratchetReleasePending&&!f.ratchetReleased&&typeof ratchetReleaseStart==='function'&&ratchetReleaseStart(s,()=>opRatchet(s)))return true;
+  // Older builds could persist the forge ask (then the Pack) but not the
+  // spare. Only repair that specific opening shape while Servo is still dark.
+  if (opInterruptedGift(G.save)) {
+    if (f.heal) opCommitGift(G.save, true);
+    else opExplain(s, true);
+    return true;
+  }
+  // The explanation is the errand's ask. Older saves that already heard it
+  // are not told twice, except for the interrupted handoff above.
   if (!f.opTold && ((typeof qState === 'function' && qState('ratchet_forge') !== 'none') || f.crystal)) {
     f.opTold = 1; persist();
   }
-  if(f.ratchetReleasePending&&!f.ratchetReleased&&typeof ratchetReleaseStart==='function'&&ratchetReleaseStart(s,()=>opRatchet(s)))return true;
   if (!f.opTold) { opExplain(s); return true; }
   // (a save whose walk is already behind her is not sent back to the pod)
   if (!f.opPod && !f.tut) { opSay(t('n_ratchet'), ['op_r_pod'], 'ratchet'); return true; }
@@ -198,8 +205,40 @@ function opRatchetRestored(s) {
 // the card he hands her says in its own words who the cell is for. The pod is
 // the lesson chip's to point at; the rest of his story waits for whoever comes
 // back and asks (opRatchet, flags.opLore).
-function opExplain(s) {
-  const f = G.save.flags;
+function opInterruptedGift(save) {
+  const f = save.flags, q = save.quests || {};
+  return opOn() && f['on_A0B|ratchet'] && f.ratchetRepaired && f.opTold
+    && q.ratchet_forge === 'active' && !f.crystal && !f.pl_cshard && !(save.bag && save.bag.cshard)
+    && !f.ratchetSpareGiven && !invCount('batt')
+    && !f['on_A1|servo'] && !f.servoIntro && !f.servoMet && !q.servo_coil && !q.servo_swarm
+    && ((f.heal && f.pack && f.tutBuy) || (!f.heal && !f.pack && !f.tutBuy));
+}
+function opCommitGift(save, repair = false) {
+  if (G.save !== save || (repair ? !opInterruptedGift(save) : save.flags.opTold)) return;
+  const next = { ...save, flags: { ...save.flags }, quests: { ...save.quests }, items: { ...save.items } };
+  const f = next.flags, gift = !f.heal, spare = !f.ratchetSpareGiven;
+  f.opTold = 1;
+  // A fetch quest has no progress counter to snapshot (see questSnap).
+  if (!next.quests.ratchet_forge || next.quests.ratchet_forge === 'none') next.quests.ratchet_forge = 'active';
+  if (gift) { f.heal = 1; f.pack = 1; f.tutBuy = 1; }
+  if (spare) {
+    f.ratchetSpareGiven = 1;
+    next.items.batt = (next.items.batt || 0) + 1;
+  }
+  if (!persist(next)) { G.toast(t('op_gift_retry')); return; }
+  // Publish only after the whole handoff is durable; the existing card queue
+  // may save again, but it can never expose a partial handoff.
+  Object.assign(save.flags, next.flags);
+  Object.assign(save.quests ||= {}, next.quests);
+  Object.assign(save.items ||= {}, next.items);
+  if (gift) {
+    if (player && typeof player.voltMax === 'function') player.volts = player.voltMax();
+    opPackCard();
+  }
+  if (spare) opCard('op_spare', 'op_spared', opArt('cell'), null, null);
+}
+function opExplain(s, repair = false) {
+  const save = G.save;
   // HIS THANKS IS THE VOLT PACK (owner, 2026-11-20: "When I gave Ratchet his
   // battery back as a gift, he should give me the power cell instead of me
   // having to go back outside, hit the machine, coming back inside, get the
@@ -208,24 +247,9 @@ function opExplain(s) {
   // card. Now he hands it over on waking, and says in one line what it does
   // and where its charge is: the ring under her cores, which her hits fill.
   // The lessons that were the purchase ('atk', 'pack') finish themselves.
-  const gift = !f.heal;
+  const gift = !save.flags.heal;
   const keys = gift ? ['op_r1', 'op_r2', 'op_gift1', 'op_gift2'] : ['op_r1', 'op_r2'];
-  opSay(t('n_ratchet'), keys, 'ratchet', () => {
-    f.opTold = 1;
-    // the errand is given here, so the goal line names it from now on
-    if (typeof qState === 'function' && qState('ratchet_forge') === 'none') qSet('ratchet_forge', 'active');
-    if (gift) {
-      f.heal = 1; f.pack = 1; f.tutBuy = 1;
-      if (player && typeof player.voltMax === 'function') player.volts = player.voltMax();
-    }
-    persist();
-    if (gift) opPackCard();
-    if (!f.ratchetSpareGiven) {
-      f.ratchetSpareGiven = 1;
-      invAdd('batt');
-      opCard('op_spare', 'op_spared', opArt('cell'), null, null);
-    }
-  });
+  opSay(t('n_ratchet'), keys, 'ratchet', () => opCommitGift(save, repair));
 }
 // THE VOLT PACK, pitched before it is sold: what it does, why she needs it,
 // what it costs — and then the scrap to pay with, handed over for the repair,
