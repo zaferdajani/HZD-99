@@ -1,0 +1,7 @@
+99674f514b052e53fc57bb006acdf69f69430d83c91d5a9ea0bca85bb1b60e04  assets/video/purify_glitch_ritual.mp4
+stream|codec_name=h264|duration=13.250000
+stream|codec_name=aac|duration=13.250000
+format|duration=13.250000
+[silencedetect @ 0x7f1f7c003400] silence_start: 12.189063
+[silencedetect @ 0x7f1f7c003400] silence_end: 13.28 | silence_duration: 1.090938
+[blackdetect @ 0x7f1f70003400] black_start:12.875 black_end:13.208333 black_duration:0.333333

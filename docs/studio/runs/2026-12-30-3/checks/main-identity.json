@@ -1,0 +1,32 @@
+{
+  "root": "/workspace/scratch/b4e9aa23d77e/hzd30-main-pin",
+  "base": "http://127.0.0.1:8225/",
+  "takenAt": "2026-12-30T10:26:34.692Z",
+  "files": {
+    "index.html": {
+      "sha256": "eff7438766884872db41325f3c0d474d77d26b0cc2d0039721bd74fc1ef24762",
+      "bytes": 5299139,
+      "buildId": "0b5a41359a5d"
+    },
+    "odyssey.html": {
+      "sha256": "43f793df1b27aef2cdf747e92ce05efd13b45111cb7cb56e8bd1cd0c1300b583",
+      "bytes": 4013904,
+      "buildId": "0b5a41359a5d"
+    },
+    "sw.js": {
+      "sha256": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+      "bytes": 2494,
+      "buildId": null
+    },
+    "assets/eyes.json": {
+      "sha256": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+      "bytes": 24954,
+      "buildId": null
+    },
+    "assets/lowres/alBite.webp": {
+      "sha256": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67",
+      "bytes": 22640,
+      "buildId": null
+    }
+  }
+}

@@ -1,0 +1,51 @@
+
+── studio-transitions-contract  — guardian eye fade, removal cleanup and CHIME-aware TALLYMAN panels
+guardian restore: 1,1,1,0,1,true,true,true,1,0,false
+TALLYMAN panel order: pc_knelt,pc_cuts,pc_letgo,pc_cell | pc_knelt,pc_cuts,pc_letgo,pc_cell,pc_s_point,pc_s_bell
+PASS studio transitions: bounded guardian fade and no obsolete post-CHIME direction
+   (studio-transitions-contract: 0.2 s)
+
+── studio-settings-contract  — eye trail budgets and reduced-motion settings apply mid-trail without dropping optic glow
+eye settings: {"ultra":320,"low":90,"oldestKept":230,"option":{"live":0,"calls":2,"last":["purple-glow","purple-core"],"reset":true},"os":{"live":0,"calls":2,"last":["purple-glow","purple-core"]},"resumed":{"live":0,"calls":2,"last":["purple-glow","purple-core"]},"updateOnly":90}
+PASS strict quality cap both before render and on simulation step
+PASS options and OS preference clear smoke/debt, keep glow, and do not replay old wisps
+   (studio-settings-contract: 0.1 s)
+
+── studio-forge-save-contract  — atomic first-blade hand-in, rejected writes, duplicate callbacks and narrow reload recovery
+{"failed":{"memory":{"blade":false,"camp":false,"iq":20,"bag":true,"quest":"active"},"stored":{"blade":false,"camp":false,"iq":20,"bag":true,"quest":"active"},"cards":0,"writes":0,"identity":true},"normal":{"memory":{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"},"stored":{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"},"cards":1,"writes":[{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"}],"identity":true},"legacy":{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"},"retry":{"blade":true,"camp":true,"iq":30,"bag":false,"quest":"done"},"negatives":[{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":30,"bag":false,"quest":"done"},{"blade":false,"camp":false,"iq":20,"bag":true,"quest":"active"}]}
+PASS atomic forge, full failed-write rollback, one payout, conservative v3 reload recovery
+   (studio-forge-save-contract: 0.1 s)
+
+── cut-rewind-contract  — bounded cinematic rewind, correct reel start, and one-shot forge confirmation
+PASS gift non-rewinding {"steps":301,"state":"PLAY","plays":0,"seeks":1,"ends":1}
+PASS opening non-rewinding {"steps":900,"state":"CINE","plays":0,"seeks":1,"ends":0}
+PASS metadata-only seek {"steps":301,"state":"PLAY","plays":0,"seeks":1,"ends":1}
+PASS seek throws {"steps":61,"state":"PLAY","plays":0,"seeks":1,"ends":1}
+PASS failed unstarted cut never paints the stale video frame {"staleFramePainted":false}
+PASS seek can settle asynchronously at the first frame {"playedAt":[0]}
+PASS patient shot resumes after a stall, without rewinding earned playback {"resumedAt":[2.25]}
+PASS parked ready reel successor waits for rewind and preserves outgoing shot/caption {"playedAt":[0],"dissolve":1.1}
+PASS already-zero ready reel successor still starts immediately {"playedAt":[0]}
+PASS a rejected play promise does not poison a newer cut {"failed":false}
+PASS forge skip uses the right one-shot confirmation {"cards":1,"continuations":1}
+PASS forge error uses the right one-shot confirmation {"cards":1,"continuations":1}
+PASS forge natural uses the right one-shot confirmation {"cards":0,"continuations":1}
+   (cut-rewind-contract: 0.3 s)
+
+── talon-eye-contract  — 120 pixel-validated approved TALONHOST optic anchors and guardian color
+PASS TALONHOST has 120 pixel-validated eye anchors, guardian-purple remap and shared finite trail reporting
+   (talon-eye-contract: 6.2 s)
+
+── campaign-contract  — chapter-one campaign certification fails closed for missing, late, partial and error-bearing evidence
+ok   clean complete route certifies  {"result":"complete","certified":true,"missing":[],"missed":[],"orderErrors":[],"pageErrors":0,"full":true}
+  ok   missing required sage pages fails  {"result":"complete-without-required-panels","certified":false,"missing":["sage"],"missed":[],"orderErrors":[],"pageErrors":0,"full":true}
+  ok   a timed-out story beat fails  {"result":"complete-with-missed-panels","certified":false,"missing":[],"missed":["meet"],"orderErrors":[],"pageErrors":0,"full":true}
+  ok   a page error fails  {"result":"complete-with-page-errors","certified":false,"missing":[],"missed":[],"orderErrors":[],"pageErrors":1,"full":true}
+  ok   a late corridor meeting fails chronology  {"result":"complete-with-panel-order-errors","certified":false,"missing":[],"missed":[],"orderErrors":["chime"],"pageErrors":0,"full":true}
+  ok   restored segment is diagnostic, never a full certificate  {"result":"partial-diagnostic","certified":false,"missing":[],"missed":[],"orderErrors":[],"pageErrors":0,"full":false}
+  ok   developer stop is diagnostic, never a full certificate  {"result":"partial-diagnostic","certified":false,"missing":[],"missed":[],"orderErrors":[],"pageErrors":0,"full":false}
+
+all campaign certificate checks passed
+   (campaign-contract: 1.6 s)
+
+all 6 harnesses ran

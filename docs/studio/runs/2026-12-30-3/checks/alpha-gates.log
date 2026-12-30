@@ -1,0 +1,16 @@
+{"phase":"no blade","from":"A2","dest":"A10R","here":"A10R","genericLock":false,"entered":false,"gateWalk":null}
+{"phase":"no blade","from":"A10R","dest":"A10","here":"A10","genericLock":false,"entered":false,"gateWalk":null}
+{"phase":"no blade","from":"A10","dest":"A10R","here":"A10R","genericLock":false,"entered":true,"gateWalk":"A10R"}
+{"phase":"no blade","from":"A10R","dest":"A2","here":"A2","genericLock":false,"entered":true,"gateWalk":"A2"}
+{"phase":"blade only; not offered, not purified","from":"A2","dest":"A10R","here":"A10R","genericLock":false,"entered":true,"gateWalk":"A10R"}
+{"phase":"blade only; not offered, not purified","from":"A10R","dest":"A10","here":"A10","genericLock":false,"entered":true,"gateWalk":"A10"}
+{"phase":"blade only; not offered, not purified","from":"A10","dest":"A10R","here":"A10R","genericLock":false,"entered":true,"gateWalk":"A10R"}
+{"phase":"blade only; not offered, not purified","from":"A10R","dest":"A2","here":"A2","genericLock":false,"entered":true,"gateWalk":"A2"}
+{"phase":"blade; already offered, not purified","from":"A2","dest":"A10R","here":"A10R","genericLock":false,"entered":true,"gateWalk":"A10R"}
+{"phase":"blade; already offered, not purified","from":"A10R","dest":"A10","here":"A10","genericLock":false,"entered":true,"gateWalk":"A10"}
+{"phase":"blade; already offered, not purified","from":"A10","dest":"A10R","here":"A10R","genericLock":false,"entered":true,"gateWalk":"A10R"}
+{"phase":"blade; already offered, not purified","from":"A10R","dest":"A2","here":"A2","genericLock":false,"entered":true,"gateWalk":"A2"}
+{"phase":"blade, offered and purified","from":"A2","dest":"A10R","here":"A10R","genericLock":false,"entered":true,"gateWalk":"A10R"}
+{"phase":"blade, offered and purified","from":"A10R","dest":"A10","here":"A10","genericLock":false,"entered":true,"gateWalk":"A10"}
+{"phase":"blade, offered and purified","from":"A10","dest":"A10R","here":"A10R","genericLock":false,"entered":true,"gateWalk":"A10R"}
+{"phase":"blade, offered and purified","from":"A10R","dest":"A2","here":"A2","genericLock":false,"entered":true,"gateWalk":"A2"}
