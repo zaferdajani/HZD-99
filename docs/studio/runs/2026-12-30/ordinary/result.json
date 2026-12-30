@@ -1,0 +1,63 @@
+{
+ "result": "timeout",
+ "certified": false,
+ "missingPanels": [
+  "chime",
+  "sage",
+  "ch2"
+ ],
+ "panelOrderErrors": [],
+ "wall": "20:01",
+ "deaths": 4,
+ "missions": [
+  "opening",
+  "servo",
+  "first-meeting",
+  "marble",
+  "forge"
+ ],
+ "rooms": [
+  "",
+  "W1",
+  "W2",
+  "A0",
+  "A0B",
+  "A0",
+  "A1",
+  "A2",
+  "A5",
+  "CV1",
+  "CV1B",
+  "CV1",
+  "CV2",
+  "CV3",
+  "CV2",
+  "CV3",
+  "CV2",
+  "CV3",
+  "CV2",
+  "CV3",
+  "CV2",
+  "CV1",
+  "A5",
+  "A2",
+  "A1",
+  "A0",
+  "A0B",
+  "A0",
+  "A1",
+  "A2",
+  "CV2",
+  "CV1",
+  "A5"
+ ],
+ "panelsSeen": [
+  "letter",
+  "meet"
+ ],
+ "panelsMissed": [],
+ "difficulty": 0,
+ "segment": null,
+ "stopAt": null,
+ "errors": []
+}

@@ -1,0 +1,16 @@
+
+── touch-wake  — on a phone, both builds: a page opened without focus, or that lost it to the address bar, still answers the first tap; a hidden page stays suspended
+── touch-wake — a phone tap always reaches the game
+ok   CLAWBYTE  A  opened without focus: a tap reaches the game  {"before":{"state":"MENU","susp":true},"after":{"state":"LANGSEL","susp":false}}
+ok   CLAWBYTE  A  no page errors  []
+ok   CLAWBYTE  B  focus lost after load: a tap reaches the game  {"before":{"state":"MENU","susp":true},"after":{"state":"LANGSEL","susp":false}}
+ok   CLAWBYTE  B  no page errors  []
+ok   NOSTOS  A  opened without focus: a tap reaches the game  {"before":{"state":"MENU","susp":true},"after":{"state":"LANGSEL","susp":false}}
+ok   NOSTOS  A  no page errors  []
+ok   NOSTOS  B  focus lost after load: a tap reaches the game  {"before":{"state":"MENU","susp":true},"after":{"state":"LANGSEL","susp":false}}
+ok   NOSTOS  B  no page errors  []
+ok   CLAWBYTE  C  a hidden page stays suspended  {"suspended":true}
+all ok
+   (touch-wake: 24.6 s)
+
+all 1 harnesses ran

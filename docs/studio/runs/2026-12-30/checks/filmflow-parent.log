@@ -1,0 +1,10 @@
+  shots: intro1 intro2 intro3 intro4 intro5 intro6 intro6b intro7 intro8
+  ok   all nine shots play, the scorpion after the guardians  9 / 9
+  ok   the line the two sage shots share is typed once, not twice  true
+  ok   no frame of black between two shots
+  ok   the picture never stops between shots for more than 0.25 s  worst 0.00 s  []
+  FAIL every change of shot is a dissolve of 0.8 s or more, both shots moving (never a cut)  {"intro2":1.03,"intro3":0.87,"intro4":1.05,"intro5":0.9,"intro6":1.05,"intro6b":1.02,"intro7":1.07,"intro8":0.57}
+  ok   no shot but the last freezes on its caption
+  ok   no page errors
+
+FAIL — every change of shot is a dissolve of 0.8 s or more, both shots moving (never a cut)

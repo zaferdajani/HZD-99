@@ -1,0 +1,107 @@
+[
+  {
+    "st": "idle",
+    "offset": 0,
+    "after": "idle",
+    "hits": [
+      {
+        "src": "chime.body",
+        "amount": 1,
+        "lost": 1
+      }
+    ],
+    "shots": 0
+  },
+  {
+    "st": "ringwarn",
+    "offset": 0,
+    "after": "ringwarn",
+    "hits": [
+      {
+        "src": "chime.body",
+        "amount": 1,
+        "lost": 1
+      }
+    ],
+    "shots": 0
+  },
+  {
+    "st": "notewarn",
+    "offset": 0,
+    "after": "notewarn",
+    "hits": [
+      {
+        "src": "chime.body",
+        "amount": 1,
+        "lost": 1
+      }
+    ],
+    "shots": 0
+  },
+  {
+    "st": "tollwarn",
+    "offset": 0,
+    "after": "tollwarn",
+    "hits": [
+      {
+        "src": "chime.body",
+        "amount": 1,
+        "lost": 1
+      }
+    ],
+    "shots": 0
+  },
+  {
+    "st": "rest",
+    "offset": 0,
+    "after": "rest",
+    "hits": [
+      {
+        "src": "chime.body",
+        "amount": 1,
+        "lost": 1
+      }
+    ],
+    "shots": 0
+  },
+  {
+    "st": "toll",
+    "offset": 0,
+    "after": "tollrest",
+    "hits": [
+      {
+        "src": "chime.toll",
+        "amount": 2,
+        "lost": 2
+      }
+    ],
+    "shots": 0
+  },
+  {
+    "st": "tollrest",
+    "offset": 0,
+    "after": "tollrest",
+    "hits": [],
+    "shots": 0
+  },
+  {
+    "st": "toll",
+    "offset": 63,
+    "after": "tollrest",
+    "hits": [
+      {
+        "src": "chime.toll",
+        "amount": 2,
+        "lost": 2
+      }
+    ],
+    "shots": 0
+  },
+  {
+    "st": "toll",
+    "offset": 65,
+    "after": "tollrest",
+    "hits": [],
+    "shots": 0
+  }
+]

@@ -1,0 +1,893 @@
+[00:03] BOOT cleared browser storage; difficulty row 0; video off
+[00:03] ROOM - -> 
+[00:03] STATE null -> MENU
+[00:03] FRAMES median 17 ms -> planner step 1/60, game time 1.00x wall
+[00:03] MENU choose "newgame"
+[00:04] STATE MENU -> CUT
+[00:51] STATE CUT -> DIFF
+[00:51] DIFFICULTY row 0 chosen through the menu (the easiest preset — disclosed assist)
+[00:51] FRAME 000-difficulty.png
+[00:52] ROOM - -> W1  at x=481
+[00:52] STATE DIFF -> PLAY
+[00:52] OBJECTIVE "Reach the city gates"
+[00:52] CHIP move | Move | 
+[00:52] FLAG +k2Road
+[00:52] SAVEPOINT null -> W1
+[00:52] WEAPON null -> claws
+[00:52]   . W1 x=481 y=435 vx=0 on cores=7/7 volts=33 tut=move/MOVE@-1 mission=undefined held=
+[01:00]   . W1 x=481 y=435 vx=0 on cores=7/7 volts=33 tut=move/MOVE@-1 mission=undefined held=
+[01:04] FRAMES median 133 ms -> planner step 1/30, game time 0.76x wall
+[01:04] PACE sim 51.1 s per 60 s wall (pace dial / slow frames)
+[01:05] FLAG +wrUnplug
+[01:06] FLAG +woke
+[01:06] MISSION opening (objective: "Reach the city gates")
+[01:08] CHIP out | Leave | 
+[01:08] FLAG +tutI
+[01:08] FLAG +tutId
+[01:09]   . W1 x=829 y=323 vx=340 air cores=7/7 volts=33 tut=out/MOVE@912 mission=opening held=ArrowRight
+[01:11] ROOM W1 -> W2  at x=11
+[01:11] CHIP out | The city gates | 
+[01:12] CHIP jump | Jump | 
+[01:17]   . W2 x=494 y=342 vx=50 on cores=7/7 volts=33 tut=jump/JUMP@416 mission=opening held=
+[01:18] CHIP claw | Strike | 
+[01:21] FLAG +firstKill
+[01:22] CHIP gate | The city gates | 
+[01:24] FLAG +gateOpened
+[01:25]   . W2 x=948 y=400 vx=0 on cores=7/7 volts=52 tut=gate/UP@960 mission=opening held=
+[01:26] ROOM W2 -> A0  at x=40
+[01:26] OBJECTIVE "Find Ratchet's booth"
+[01:27] CHIP booth | Ratchet's booth | 
+[01:35] ROOM A0 -> A0B  at x=103
+[01:35] OBJECTIVE "Wake Ratchet"
+[01:35] SAVEPOINT W1 -> A0B
+[01:35]   . A0B x=103 y=427 vx=0 on cores=7/7 volts=52 tut=booth/null@-1 mission=opening held=
+[01:35] CHIP note | Read the letter | 
+[01:38] STATE PLAY -> PANELS
+[01:38] MANHWA letter panel 1/5
+[01:38] CHIP note |  | 
+[01:39] MANHWA letter panel 2/5
+[01:40] MANHWA letter panel 3/5
+[01:42] MANHWA letter panel 4/5
+[01:43]   . A0B x=546 y=436 vx=0 on cores=7/7 volts=52 tut=note/null@-1 mission=opening held= near=npc:ratchet
+[01:43] MANHWA letter panel 5/5
+[01:45] STATE PANELS -> PLAY
+[01:45] CHIP note | Read the letter | 
+[01:45] FLAG +opNote
+[01:45] STATE PLAY -> DIALOG
+[01:45] CHIP note |  | 
+[01:45] SAY Ratchet's letter: "“My battery is in the toolbox beside this chair. Seat it, connect the positive wire, then the ground, and bridge the relay. If you are reading this, there may still be hope. — R.”"
+[01:46] STATE DIALOG -> PLAY
+[01:46] CHIP note | Read the letter | 
+[01:47] CHIP drawer | Open the toolbox | 
+[01:48] STATE PLAY -> DIALOG
+[01:48] CHIP drawer |  | 
+[01:48] FLAG +ch_A0B_1
+[01:48] SAY ACQUIRED: "Ratchet's battery — From his toolbox. Put it back in his chest." [card repairBattery]
+[01:48] ITEMS {"ratchetCell":1}
+[01:49] STATE DIALOG -> PLAY
+[01:49] CHIP drawer | Open the toolbox | 
+[01:49] STATE PLAY -> DIALOG
+[01:49] CHIP drawer |  | 
+[01:49] SAY Ratchet: "Wire his battery back in."
+[01:50] STATE DIALOG -> REPAIR
+[01:51] FRAME 001-repair-board.png
+[01:51] REPAIR board: "Place Ratchet’s own battery in the empty socket." 0 / 4 focus=piece:cell
+[01:51] REPAIR take piece:cell ("Place Ratchet’s own battery in the empty socket.")
+[01:51]   . A0B x=472 y=435 vx=0 on cores=7/7 volts=52 tut=drawer/null@-1 mission=opening held= near=npc:ratchet
+[01:52] REPAIR place on target:socket (the hint names "battery socket")
+[01:52] REPAIR take piece:positive ("Connect the amber positive wire to the + terminal.")
+[01:53] REPAIR place on target:plus (the hint names "+ terminal")
+[01:54] REPAIR take piece:negative ("Connect the blue ground wire to the − terminal.")
+[01:55] REPAIR place on target:minus (the hint names "− terminal")
+[01:55] REPAIR take piece:bridge ("Lay the copper bridge across the two posts of the relay.")
+[01:57] REPAIR place on target:relay (the hint names "relay")
+[01:57] REPAIR power
+[02:00]   . A0B x=472 y=435 vx=0 on cores=7/7 volts=52 tut=drawer/null@-1 mission=opening held= near=npc:ratchet
+[02:00] STATE REPAIR -> CUT
+[02:00] OBJECTIVE "Use Ratchet’s pod"
+[02:00] FLAG +on_A0B|ratchet
+[02:00] FLAG +ratchetRepaired
+[02:00] FLAG +ratchetReleasePending
+[02:00] ITEMS {}
+[02:07] FRAMES median 100 ms -> planner step 1/30, game time 0.74x wall
+[02:07] PACE sim 41.3 s per 60 s wall (pace dial / slow frames)
+[02:08]   . A0B x=472 y=435 vx=0 on cores=7/7 volts=52 tut=drawer/null@-1 mission=opening held= near=npc:ratchet
+[02:09] STATE CUT -> RATCHET_RELEASE
+[02:11] STATE RATCHET_RELEASE -> DIALOG
+[02:11] FLAG +ratchetReleased
+[02:11] SAY Ratchet: "Thank you, little one. I'm Ratchet."
+[02:13] SAY Ratchet: "Bring me marble. I'll forge you a sword."
+[02:14] SAY Ratchet: "Take my Volt Pack. It's yours."
+[02:15] SAY Ratchet: "Hits fill your ring. Spend it: heal, or burst."
+[02:16]   . A0B x=472 y=435 vx=0 on cores=7/7 volts=52 tut=drawer/null@-1 mission=opening held= near=npc:ratchet
+[02:16] FLAG +opTold
+[02:16] FLAG +heal
+[02:16] FLAG +pack
+[02:16] FLAG +tutBuy
+[02:16] FLAG +ratchetSpareGiven
+[02:16] SAY ACQUIRED: "Volt Pack (permanent) — Hold key_fF: heal. Hold key_xX, let go: burst."
+[02:16] ITEMS {"batt":1}
+[02:18] SAY ACQUIRED: "Spare Power Cell — For Old Servo, in the meadow." [card spareCell]
+[02:19] STATE DIALOG -> PLAY
+[02:19] CHIP drawer | Open the toolbox | 
+[02:20] CHIP repair | Restore his battery | 
+[02:21] STATE PLAY -> DIALOG
+[02:21] CHIP repair |  | 
+[02:21] SAY Ratchet: "My pod saves you and heals you."
+[02:22] STATE DIALOG -> PLAY
+[02:22] CHIP repair | Restore his battery | 
+[02:23] CHIP pod | Use the pod | 
+[02:24]   . A0B x=881 y=425 vx=0 on cores=7/7 volts=99 tut=pod/INT@912 mission=opening held= near=bench:null
+[02:27] OBJECTIVE "Try out the Volt Pack"
+[02:27] FLAG +opPod
+[02:28] CHIP atk | Back outside | 
+[02:29] CHIP pack | The Volt Pack | 
+[02:31] CHIP heal | Mend a core | 
+[02:31] HEAL: holding heal
+[02:33] CHIP burst | Back outside | 
+[02:33]   . A0B x=866 y=425 vx=0 on cores=7/7 volts=99 tut=burst/MOVE@115 mission=opening held= near=bench:null
+[02:39] ROOM A0B -> A0  at x=387
+[02:39] CHIP burst | Volt Burst | 
+[02:39] BURST: holding attack
+[02:41] FLAG +winchKnock
+[02:41] FLAG +burstDone
+[02:41] FLAG +opBurst
+[02:41] FLAG +sawScrap
+[02:41] SCRAP 0 -> 12
+[02:41]   . A0 x=552 y=434 vx=0 on cores=7/7 volts=93 tut=burst/ATK@-1 mission=opening held= near=rescue:null
+[02:42] OBJECTIVE "Solve the monument’s puzzle"
+[02:42] CHIP node | The monument | 
+[02:45] STATE PLAY -> TRIAL
+[02:45] CHIP node |  | 
+[02:49]   . A0 x=829 y=421 vx=0 on cores=7/7 volts=93 tut=node/null@-1 mission=opening held= near=riddle:8
+[02:51] FRAME 002-monument-puzzle.png
+[02:51] PUZZLE memory: the monument played 3 notes; answering
+[02:53] STATE TRIAL -> PLAY
+[02:53] CHIP node | The monument | 
+[02:53] TOAST Solved!  +10 IQ
+[02:53] FLAG +rd_n8
+[02:53] OBJECTIVE "Go east"
+[02:53] CHIP go | Into the meadow | 
+[02:57]   . A0 x=1757 y=254 vx=340 air cores=7/7 volts=93 tut=go/MOVE@2000 mission=opening held=ArrowRight
+[02:58] ROOM A0 -> A1  at x=33
+[02:58] OBJECTIVE "Cross the meadow east"
+[02:58] CHIP (none)
+[02:58] FLAG +tut
+[02:58] MISSION DONE opening
+[03:00] FRAME 003-done-opening.png
+[03:00] MISSION servo (objective: "Cross the meadow east")
+[03:00] PLAN room A1: 92 standable tiles, 1416 moves (170 ms)
+[03:01] FLAG +sc_A1_3
+[03:01] SCRAP 12 -> 27
+[03:01] INTERACT servo (wake him with the spare Power Cell)
+[03:02] STATE PLAY -> DIALOG
+[03:02] SAY Old Servo: "You give him Ratchet's cell."
+[03:03] STATE DIALOG -> PLAY
+[03:03] FLAG +on_A1|servo
+[03:03] FLAG +servoIntro
+[03:03] ITEMS {}
+[03:03] INTERACT servo (wake him with the spare Power Cell)
+[03:04] STATE PLAY -> DIALOG
+[03:04] SAY Old Servo: "Mrrow… power! I'm Old Servo. Thank Ratchet for me."
+[03:05] SAY Old Servo: "The marble? Break the loose floor east of here."
+[03:05]   . A1 x=264 y=435 vx=0 on cores=7/7 volts=93 mission=servo held= near=npc:servo
+[03:06] SAY Old Servo: "My coil fell in the gantries. Bring it — 60 scrap, 10 IQ!"
+[03:10] FRAMES median 200 ms -> planner step 1/30, game time 0.81x wall
+[03:10] PACE sim 45.7 s per 60 s wall (pace dial / slow frames)
+[03:10] FLAG +servoMet
+[03:10] SAY "Errand taken"
+[03:11] STATE DIALOG -> PLAY
+[03:11] MISSION DONE servo
+[03:11] FRAME 004-done-servo.png
+[03:11] MISSION first-meeting (objective: "Cross the meadow east")
+[03:12] FIGHT crawler (hp 26) in A1
+[03:13] TOAST New skill ready — press key_tT — Neural Tree: Sharp Mind
+[03:13]   . A1 x=507 y=434 vx=300 on cores=7/7 volts=99 mission=first-meeting held=ArrowRight threat={"k":"crawler","x":631,"y":448,"w":28,"h":20,"hp":2,"mech":null,"calm":false,"st":null,"wt":0,"mind":"display","feint":false,"vx":44,"co":0,"lu":0,"wd":0,"pl":false,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[03:14] FIGHT guard (hp 75) in A1
+[03:19] FIGHT guard (hp 51) in A1
+[03:21]   . A1 x=417 y=433 vx=50 on cores=7/7 volts=99 mission=first-meeting held= threat={"k":"guard","x":466,"y":407,"w":90,"h":66,"hp":51,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":0.4,"lu":-0.02996666666665499,"wd":-0.03329999999998819,"pl":true,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[03:23] FIGHT guard (hp 51) in A1
+[03:27] FIGHT guard (hp 9) in A1
+[03:28] TOAST Hold key_fF to repair
+[03:28] HURT 7 -> 6 in A1 by guard.body [guard was {"d":85,"dx":84,"cr":0,"air":false,"lt":0,"co":-0.03,"lu":0.22,"wd":0,"vx":0,"sheOn":true,"held":"ArrowLeft"}] (nearest guard at 23 px)
+[03:30]   . A1 x=597 y=437 vx=340 on cores=6/7 volts=99 mission=first-meeting held=ArrowRight
+[03:32] FLAG +sc_A1_4
+[03:32] SCRAP 27 -> 45
+[03:34] ROOM A1 -> A2  at x=53
+[03:35] OBJECTIVE "Find the raw marble"
+[03:35] FLAG +nfMeet
+[03:35] MEET NULLFANG drops in as she enters A2 (fall): watching
+[03:36] FRAME 005-nullfang-meet.png
+[03:37] FLAG +sc_A2_4
+[03:37] SCRAP 45 -> 57
+[03:38] STATE PLAY -> PANELS
+[03:38] MANHWA meet panel 1/3
+[03:38]   . A2 x=53 y=434 vx=0 on cores=6/7 volts=99 mission=first-meeting held=
+[03:38] MANHWA meet panel 2/3
+[03:40] MANHWA meet panel 3/3
+[03:43] STATE PANELS -> PLAY
+[03:43] MEET he turns away from her and goes
+[03:44] FRAME 006-nullfang-meet-turn.png
+[03:45] TOAST Look east: the floor is cracking
+[03:45] MISSION DONE first-meeting
+[03:45] FRAME 007-done-first-meeting.png
+[03:46] MISSION marble (objective: "Find the raw marble")
+[03:46] PLAN room A2: 108 standable tiles, 1650 moves (339 ms)
+[03:46]   . A2 x=73 y=429 vx=300 on cores=6/7 volts=99 mission=marble held=ArrowRight
+[03:48] FIGHT crawler (hp 26) in A2
+[03:51] DOWN-STRIKE at the loose floor (tiles 12-14)
+[03:53] FLAG +taughtBreak
+[03:53] FLAG +taughtFloor
+[03:53] PLAN room A2: 105 standable tiles, 1578 moves (94 ms)
+[03:55]   . A2 x=375 y=432 vx=340 air cores=6/7 volts=99 mission=marble held=ArrowRight
+[03:55] PLAN room A5: 58 standable tiles, 790 moves (147 ms)
+[03:56] ROOM A2 -> A5  at x=567
+[03:56] FLAG +pgMarks
+[03:57] TOAST Strike the rock — key_xX
+[03:58] RUBBLE strike (hp 6)
+[03:58] RUBBLE strike (hp 5)
+[03:59] RUBBLE strike (hp 4)
+[04:00] RUBBLE strike (hp 3)
+[04:01] RUBBLE strike (hp 3)
+[04:02] RUBBLE strike (hp 2)
+[04:03]   . A5 x=994 y=436 vx=0 on cores=6/7 volts=99 mission=marble held=
+[04:03] RUBBLE strike (hp 2)
+[04:04] RUBBLE strike (hp 1)
+[04:05] RUBBLE strike (hp 1)
+[04:06] FLAG +rubbleA5
+[04:06] DOOR up at 1106 -> CV1
+[04:09] ROOM A5 -> CV1  at x=167
+[04:10] PLAN room CV1: 63 standable tiles, 749 moves (30 ms)
+[04:11]   . CV1 x=187 y=476 vx=300 on cores=6/7 volts=99 mission=marble held=ArrowRight
+[04:13] FRAMES median 150 ms -> planner step 1/30, game time 0.72x wall
+[04:13] PACE sim 51.2 s per 60 s wall (pace dial / slow frames)
+[04:16] TOAST Strike the rock — key_xX
+[04:17] FIGHT crawler (hp 47) in CV1
+[04:18] HURT 6 -> 5 in CV1 by cat.bite [crawler was {"d":155,"dx":155,"cr":0,"air":false,"lt":0,"co":0,"lu":0,"wd":0,"vx":0,"sheOn":true,"held":""}] (nearest crawler at 39 px)
+[04:19]   . CV1 x=1034 y=476 vx=300 on cores=5/7 volts=99 mission=marble held=ArrowRight threat={"k":"crawler","x":1143,"y":482,"w":42,"h":30,"hp":25,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":57,"co":-0.033333333333333236,"lu":0,"wd":0.55,"pl":false,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[04:21] FIGHT crawler (hp 25) in CV1
+[04:24] FLAG +sc_CV1_2
+[04:24] SCRAP 57 -> 72
+[04:25] FIGHT crawler (hp 25) in CV1
+[04:27]   . CV1 x=1179 y=401 vx=0 air cores=5/7 volts=99 mission=marble held= threat={"k":"crawler","x":1124,"y":482,"w":42,"h":30,"hp":25,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":-0.033333333333333236,"lu":-0.0033333333333332577,"wd":0.55,"pl":false,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[04:29] FIGHT crawler (hp 3) in CV1
+[04:34] FIGHT crawler (hp 3) in CV1
+[04:35]   . CV1 x=772 y=465 vx=0 on cores=5/7 volts=99 mission=marble held= threat={"k":"crawler","x":830,"y":460,"w":42,"h":30,"hp":3,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":-0.033333333333333236,"lu":-0.0033333333333332577,"wd":0.45000000000000007,"pl":false,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[04:38] FIGHT crawler (hp 3) in CV1
+[04:42] FIGHT crawler (hp 3) in CV1
+[04:43]   . CV1 x=805 y=463 vx=0 on cores=5/7 volts=99 mission=marble held=ArrowRight threat={"k":"crawler","x":864,"y":463,"w":42,"h":30,"hp":3,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":-0.033333333333333236,"lu":-0.0033333333333332577,"wd":0.3500000000000001,"pl":false,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[04:46] FIGHT crawler (hp 3) in CV1
+[04:50] FIGHT crawler (hp 3) in CV1
+[04:51]   . CV1 x=956 y=451 vx=0 on cores=5/7 volts=99 mission=marble held=ArrowLeft threat={"k":"crawler","x":879,"y":458,"w":42,"h":30,"hp":3,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":-0.033333333333333236,"lu":-0.0033333333333332577,"wd":-0.016666666666666517,"pl":false,"dir":1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[04:54] FIGHT crawler (hp 3) in CV1
+[05:00]   . CV1 x=1224 y=440 vx=0 on cores=5/7 volts=99 mission=marble held=Space
+[05:00] RUBBLE strike (hp 4)
+[05:01] RUBBLE strike (hp 3)
+[05:03] RUBBLE strike (hp 2)
+[05:04] RUBBLE strike (hp 1)
+[05:05] FLAG +rubbleCV1B
+[05:06] DOOR up at 1111 -> CV1B
+[05:08]   . CV1 x=1099 y=476 vx=0 on cores=5/7 volts=99 mission=marble held=
+[05:11] ROOM CV1 -> CV1B  at x=142
+[05:12] PLAN room CV1B: 40 standable tiles, 478 moves (58 ms)
+[05:15] FRAMES median 150 ms -> planner step 1/30, game time 0.58x wall
+[05:15] PACE sim 37.7 s per 60 s wall (pace dial / slow frames)
+[05:16]   . CV1B x=318 y=359 vx=340 air cores=5/7 volts=99 mission=marble held=ArrowRight+Space
+[05:23] FLAG +sc_CV1B_4
+[05:23] SCRAP 72 -> 102
+[05:23] READ the survey in CV1B
+[05:24] STATE PLAY -> DIALOG
+[05:24] TOAST Quarry chart saved. It will appear once you unlock the map.
+[05:24] FLAG +termRead
+[05:24] FLAG +pgSurvey
+[05:24] SAY …: "QUARRY SURVEY. Follow the chalk marks."
+[05:24]   . CV1B x=600 y=468 vx=-243 on cores=5/7 volts=99 mission=marble held= near=term:survey
+[05:25] SAY …: "The raw marble: end of the third gallery."
+[05:27] STATE DIALOG -> PLAY
+[05:27] READY: before CV3 (cores 5/7, save point A0B) — resting at the pod in CV2 first
+[05:33]   . CV1B x=135 y=476 vx=-340 on cores=5/7 volts=99 mission=marble held=ArrowLeft
+[05:33] DOOR up at 154 -> CV1
+[05:37] ROOM CV1B -> CV1  at x=1099
+[05:37] PLAN room CV1: 63 standable tiles, 749 moves (43 ms)
+[05:41]   . CV1 x=1335 y=230 vx=340 air cores=5/7 volts=99 mission=marble held=ArrowRight+Space
+[05:49] PLAN room CV2: 73 standable tiles, 880 moves (91 ms)
+[05:50] ROOM CV1 -> CV2  at x=117
+[05:50]   . CV2 x=117 y=454 vx=-310 on cores=5/7 volts=99 mission=marble held=
+[05:57] FLAG +sc_CV2_7
+[05:57] SCRAP 102 -> 132
+[05:59]   . CV2 x=609 y=295 vx=340 air cores=5/7 volts=99 mission=marble held=ArrowRight+Space
+[06:01] FIGHT hopper (hp 56) in CV2
+[06:02] HURT 5 -> 4 in CV2 by hopper.body [hopper was {"d":65,"dx":-31,"cr":-0.03,"air":true,"lt":-0.01,"co":0,"lu":0,"wd":0,"vx":283,"sheOn":true,"held":""}] (nearest hopper at 36 px)
+[06:05] FIGHT hopper (hp 35) in CV2
+[06:07]   . CV2 x=418 y=465 vx=0 on cores=4/7 volts=99 mission=marble held=ArrowLeft threat={"k":"hopper","x":341,"y":462,"w":39,"h":36,"hp":35,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":-55,"co":0,"lu":0,"wd":0,"pl":false,"dir":1,"cr":-0.0166333333333216,"wa":false,"vy":0,"lt":-0.013333333333333273,"sg":null}
+[06:10] FIGHT hopper (hp 35) in CV2
+[06:14] FIGHT hopper (hp 35) in CV2
+[06:14] HEAL (cores 4/7, volts 99, hold 1500 ms)
+[06:16]   . CV2 x=639 y=380 vx=0 on cores=5/7 volts=66 mission=marble held=
+[06:19] FRAMES median 183 ms -> planner step 1/30, game time 0.75x wall
+[06:19] PACE sim 33.5 s per 60 s wall (pace dial / slow frames)
+[06:19] HURT 5 -> 4 in CV2 by hopper.landing [hopper was {"d":149,"dx":124,"cr":0.1,"air":false,"lt":-0.01,"co":0,"lu":0,"wd":0,"vx":0,"sheOn":true,"held":"ArrowLeft"}] (nearest hopper at 95 px)
+[06:19] FIGHT hopper (hp 35) in CV2
+[06:22] HURT 4 -> 3 in CV2 by hopper.body [hopper was {"d":82,"dx":80,"cr":-0.03,"air":true,"lt":-0.01,"co":0,"lu":0,"wd":0,"vx":-283,"sheOn":true,"held":""}] (nearest hopper at 59 px)
+[06:25]   . CV2 x=597 y=378 vx=0 on cores=3/7 volts=88 mission=marble held= near=rescue:null
+[06:25] HEAL (cores 3/7, volts 88, hold 1693 ms)
+[06:27] HEAL (cores 3/7, volts 88, hold 1760 ms)
+[06:33] FIGHT crawler (hp 52) in CV2
+[06:33]   . CV2 x=816 y=460 vx=-300 on cores=4/7 volts=55 mission=marble held=ArrowLeft threat={"k":"crawler","x":930,"y":441,"w":42,"h":30,"hp":52,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":0.03333333333333343,"lu":0,"wd":0,"pl":false,"dir":-1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null} near=term:5
+[06:37] FIGHT crawler (hp 52) in CV2
+[06:38] FIGHT hopper (hp 109) in CV2
+[06:41]   . CV2 x=1078 y=468 vx=0 on cores=4/7 volts=55 mission=marble held= threat={"k":"hopper","x":946,"y":432,"w":39,"h":36,"hp":109,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":240,"co":0,"lu":0,"wd":0,"pl":false,"dir":1,"cr":-0.033333333333333236,"wa":true,"vy":-560,"lt":-0.013333333333333273,"sg":null}
+[06:42] FIGHT hopper (hp 109) in CV2
+[06:43] HURT 4 -> 3 in CV2 by hopper.body [hopper was {"d":68,"dx":7,"cr":-0.03,"air":true,"lt":-0.01,"co":0,"lu":0,"wd":0,"vx":30,"sheOn":true,"held":""}] (nearest hopper at 112 px)
+[06:44] FIGHT crawler (hp 52) in CV2
+[06:46] FIGHT hopper (hp 109) in CV2
+[06:49]   . CV2 x=930 y=438 vx=0 on cores=3/7 volts=66 mission=marble held=ArrowLeft threat={"k":"hopper","x":854,"y":458,"w":39,"h":36,"hp":109,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":-55,"co":0,"lu":0,"wd":0,"pl":false,"dir":1,"cr":-0.033333333333333236,"wa":false,"vy":0,"lt":-0.013333333333333273,"sg":null}
+[06:50] FIGHT hopper (hp 109) in CV2
+[06:53] HURT 3 -> 2 in CV2 by cat.bite [hopper was {"d":96,"dx":82,"cr":-0.03,"air":true,"lt":-0.01,"co":0,"lu":0,"wd":0,"vx":515,"sheOn":true,"held":""}] (nearest crawler at 36 px)
+[06:53] FIGHT crawler (hp 30) in CV2
+[06:57] FIGHT hopper (hp 109) in CV2
+[06:59] HURT 2 -> 1 in CV2 by hopper.body [hopper was {"d":60,"dx":41,"cr":-0.03,"air":true,"lt":-0.01,"co":0,"lu":0,"wd":0,"vx":-540,"sheOn":true,"held":""}] (nearest hopper at 98 px)
+[06:59]   . CV2 x=914 y=444 vx=0 on cores=1/7 volts=99 mission=marble held= threat={"k":"hopper","x":810,"y":460,"w":39,"h":36,"hp":88,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":-184,"co":0,"lu":0,"wd":0,"pl":false,"dir":1,"cr":-0.033333333333333236,"wa":false,"vy":0,"lt":0.05333333333333339,"sg":null}
+[07:01] FIGHT hopper (hp 88) in CV2
+[07:07]   . CV2 x=1103 y=460 vx=0 on cores=1/7 volts=99 mission=marble held= threat={"k":"hopper","x":971,"y":434,"w":39,"h":36,"hp":88,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":0,"lu":0,"wd":0,"pl":false,"dir":1,"cr":0.03333333333333343,"wa":false,"vy":0,"lt":-0.013333333333333273,"sg":null}
+[07:07] FIGHT hopper (hp 88) in CV2
+[07:11] FIGHT hopper (hp 67) in CV2
+[07:12] HEAL (cores 1/7, volts 99, hold 1766 ms)
+[07:15] HEAL (cores 2/7, volts 66, hold 1791 ms)
+[07:17]   . CV2 x=708 y=463 vx=0 on cores=3/7 volts=33 mission=marble held= threat={"k":"hopper","x":731,"y":412,"w":39,"h":36,"hp":67,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":-540,"co":0,"lu":0,"wd":0,"pl":false,"dir":-1,"cr":-0.033333333333333236,"wa":true,"vy":307,"lt":-0.013333333333333273,"sg":null}
+[07:17] FIGHT hopper (hp 67) in CV2
+[07:18] HURT 3 -> 2 in CV2 by hopper.body [hopper was {"d":59,"dx":31,"cr":-0.03,"air":true,"lt":-0.01,"co":0,"lu":0,"wd":0,"vx":-540,"sheOn":true,"held":""}] (nearest hopper at 60 px)
+[07:21] FRAMES median 150 ms -> planner step 1/30, game time 0.59x wall
+[07:21] PACE sim 33.7 s per 60 s wall (pace dial / slow frames)
+[07:21] FIGHT hopper (hp 46) in CV2
+[07:24] HEAL (cores 2/7, volts 44, hold 1877 ms)
+[07:26]   . CV2 x=472 y=463 vx=0 on cores=2/7 volts=44 mission=marble held=
+[07:26] HEAL (cores 2/7, volts 44, hold 1951 ms)
+[07:32] FIGHT hopper (hp 46) in CV2
+[07:35]   . CV2 x=797 y=464 vx=0 on cores=3/7 volts=22 mission=marble held= threat={"k":"hopper","x":739,"y":458,"w":39,"h":36,"hp":25,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":0,"lu":0,"wd":0,"pl":false,"dir":1,"cr":0.4,"wa":false,"vy":0,"lt":-0.013333333333333273,"sg":null} near=rescue:null
+[07:36] FIGHT hopper (hp 25) in CV2
+[07:44]   . CV2 x=1582 y=462 vx=0 on cores=3/7 volts=33 mission=marble held=
+[07:49] SAVEPOINT A0B -> CV2
+[07:49] REST at the pod in CV2 (cores 3/7, volts 33)
+[07:50] HEAL (cores 3/7, volts 99, hold 1845 ms)
+[07:52]   . CV2 x=1892 y=461 vx=0 on cores=6/7 volts=99 mission=marble held= near=bench:null
+[07:54] TOAST Saved
+[07:56] ROOM CV2 -> CV3  at x=10
+[08:00]   . CV3 x=10 y=444 vx=0 on cores=7/7 volts=99 mission=marble held=
+[08:01] GRAVEHORN p1 st=dorm hp=247 front=true dSnout=884 | cores 7/7 volts 99
+[08:04] GRAVEHORN p1 st=ghwake hp=247 front=true dSnout=496 | cores 7/7 volts 99
+[08:07] GRAVEHORN p1 st=ghwake hp=247 front=true dSnout=370 | cores 7/7 volts 99
+[08:08] STATE PLAY -> DIALOG
+[08:08] OBJECTIVE "Drive off GRAVEHORN"
+[08:08] FLAG +ghMet
+[08:08] SAY GRAVEHORN: "So, the little cleaner woke up."
+[08:08]   . CV3 x=396 y=467 vx=0 on cores=7/7 volts=99 mission=marble held=
+[08:10] SAY GRAVEHORN: "I am GRAVEHORN, soldier of the Eye."
+[08:11] SAY GRAVEHORN: "The Eye stole your Mother's Song."
+[08:12] SAY GRAVEHORN: "The marble stays buried. So will you."
+[08:14] STATE DIALOG -> PLAY
+[08:14] GRAVEHORN p1 st=ghbellow hp=247 front=true dSnout=345 | cores 7/7 volts 99
+[08:16] GRAVEHORN tells chargewarn
+[08:17]   . CV3 x=561 y=465 vx=0 on cores=7/7 volts=99 mission=marble held=
+[08:17] GRAVEHORN p1 st=chargewarn hp=247 front=true dSnout=180 | cores 7/7 volts 99
+[08:17] GRAVEHORN charge: jump at 0.33 s to contact
+[08:20] GRAVEHORN p1 st=skid hp=247 front=false dSnout=525 | cores 7/7 volts 99
+[08:24] FRAMES median 200 ms -> planner step 1/30, game time 0.62x wall
+[08:24] PACE sim 35.3 s per 60 s wall (pace dial / slow frames)
+[08:24] GRAVEHORN p1 st=recover hp=247 front=false dSnout=302 | cores 7/7 volts 99
+[08:25] TOAST Hit the horn as it rises
+[08:25] FLAG +ghParryTold
+[08:25]   . CV3 x=269 y=467 vx=0 on cores=7/7 volts=99 mission=marble held=ArrowLeft
+[08:25] GRAVEHORN tells tossprep
+[08:25] GRAVEHORN toss: strike the horn (parry) at t=0.08
+[08:26] FLAG +parryTold
+[08:27] GRAVEHORN p1 st=stagger hp=239 front=true dSnout=39 | cores 7/7 volts 99
+[08:30] GRAVEHORN p1 st=idle hp=199 front=true dSnout=16 | cores 7/7 volts 99
+[08:31] GRAVEHORN tells hornprep
+[08:33]   . CV3 x=429 y=463 vx=340 on cores=7/7 volts=99 mission=marble held=ArrowRight
+[08:34] TOAST PARRY! Guard as the green glint lands
+[08:34] GRAVEHORN p1 st=hornless hp=199 front=true dSnout=322 | cores 7/7 volts 99
+[08:37] FLAG +ghHeadTold
+[08:37] GRAVEHORN p1 st=hornless hp=143 front=true dSnout=25 | cores 7/7 volts 99
+[08:39] GRAVEHORN tells tossprep
+[08:40] GRAVEHORN toss: strike the horn (parry) at t=0.05
+[08:41] HURT 7 -> 5 in CV3 by horn.toss (nearest horn/toss at 156 px)
+[08:41] GRAVEHORN p1 st=toss hp=93 front=true dSnout=6 DIZZY | cores 5/7 volts 99
+[08:41] TOAST Hit his head!
+[08:41]   . CV3 x=379 y=360 vx=538 air cores=5/7 volts=99 mission=marble held=ArrowRight
+[08:43] GRAVEHORN tells chargewarn
+[08:44] GRAVEHORN p1 st=chargewarn hp=93 front=true dSnout=351 | cores 5/7 volts 99
+[08:46] GRAVEHORN charge: jump at 0.34 s to contact
+[08:47] GRAVEHORN p1 st=rush hp=93 front=false dSnout=412 | cores 5/7 volts 99
+[08:49]   . CV3 x=867 y=458 vx=340 on cores=5/7 volts=99 mission=marble held=ArrowRight
+[08:51] GRAVEHORN p1 st=tossprep hp=53 front=true dSnout=4 | cores 5/7 volts 99
+[08:51] GRAVEHORN tells tossprep
+[08:52] HURT 5 -> 3 in CV3 by horn.toss (nearest horn/toss at 125 px)
+[08:54] HEAL (cores 3/7, volts 99, hold 2032 ms)
+[08:57] HEAL (cores 3/7, volts 99, hold 2005 ms)
+[08:59]   . CV3 x=580 y=435 vx=-498 air cores=3/7 volts=66 mission=marble held=
+[08:59] GRAVEHORN p1 st=rush hp=53 front=true dSnout=19 | cores 3/7 volts 66
+[09:01] HEAL (cores 3/7, volts 66, hold 2363 ms)
+[09:05] HEAL (cores 3/7, volts 66, hold 2437 ms)
+[09:08]   . CV3 x=597 y=469 vx=0 on cores=3/7 volts=66 mission=marble held=
+[09:08] HEAL (cores 3/7, volts 66, hold 2558 ms)
+[09:12] GRAVEHORN p1 st=hornless hp=53 front=true dSnout=268 | cores 4/7 volts 33
+[09:15] GRAVEHORN p1 st=kneel hp=1 front=true dSnout=1 | cores 4/7 volts 33
+[09:16]   . CV3 x=318 y=462 vx=0 on cores=4/7 volts=33 mission=marble held=
+[09:17] STATE PLAY -> DIALOG
+[09:17] SAY GRAVEHORN: "Enough. The Eye built me for war."
+[09:18] STATE DIALOG -> PLAY
+[09:18] GRAVEHORN p1 st=rage hp=1 front=true dSnout=1 | cores 4/7 volts 33
+[09:21] GRAVEHORN p2 st=idle hp=247 front=true dSnout=199 | cores 4/7 volts 33
+[09:24] GRAVEHORN p2 st=walk hp=247 front=true dSnout=129 | cores 4/7 volts 33
+[09:25]   . CV3 x=580 y=468 vx=10 on cores=4/7 volts=33 mission=marble held=
+[09:28] FRAMES median 167 ms -> planner step 1/30, game time 0.60x wall
+[09:28] PACE sim 29.2 s per 60 s wall (pace dial / slow frames)
+[09:28] GRAVEHORN p2 st=walk hp=247 front=true dSnout=119 | cores 4/7 volts 33
+[09:28] HURT 4 -> 2 in CV3 by horn.toss (nearest horn/tossrecover at 497 px)
+[09:28] HEAL (cores 2/7, volts 33, hold 1860 ms)
+[09:31] HEAL (cores 2/7, volts 33, hold 1903 ms)
+[09:34]   . CV3 x=928 y=461 vx=0 on cores=2/7 volts=33 mission=marble held=
+[09:34] HEAL (cores 2/7, volts 33, hold 1998 ms)
+[09:36] GRAVEHORN p2 st=hornless hp=247 front=true dSnout=475 | cores 2/7 volts 0
+[09:40] GRAVEHORN p2 st=hornless hp=199 front=true dSnout=14 | cores 2/7 volts 0
+[09:42]   . CV3 x=544 y=468 vx=50 on cores=2/7 volts=0 mission=marble held=
+[09:42] GRAVEHORN tells tossprep
+[09:43] STATE PLAY -> DEAD
+[09:43] DEATH #1 in CV3 (save deaths 1)
+[09:43] HURT 2 -> 0 in CV3 by horn.toss (nearest horn/toss at 184 px)
+[09:43] SCRAP 132 -> 0
+[09:46] ROOM CV3 -> CV2  at x=1882
+[09:46] STATE DEAD -> PLAY
+[09:46] TOAST Your husk keeps your scrap. Go get it.  (Scrap Meadows)
+[09:47] STUCK trying to reach exit R toward CV3 in CV2 at x=1882,y=462
+[09:49] FRAME 008-stuck-CV2.png
+[09:50]   . CV2 x=1779 y=447 vx=-50 air cores=7/7 volts=33 mission=marble held= near=rescue:null
+[09:54] PLAN room CV3: 56 standable tiles, 717 moves (78 ms)
+[09:54] ROOM CV2 -> CV3  at x=10
+[09:58]   . CV3 x=10 y=444 vx=0 on cores=7/7 volts=33 mission=marble held=
+[09:59] GRAVEHORN p1 st=dorm hp=247 front=true dSnout=884 | cores 7/7 volts 33
+[10:02] GRAVEHORN p1 st=dorm hp=247 front=true dSnout=694 | cores 7/7 volts 33
+[10:06] GRAVEHORN p1 st=ghwake hp=247 front=true dSnout=479 | cores 7/7 volts 33
+[10:07]   . CV3 x=396 y=467 vx=0 on cores=7/7 volts=33 mission=marble held=
+[10:09] GRAVEHORN p1 st=ghwake hp=247 front=true dSnout=417 | cores 7/7 volts 33
+[10:12] GRAVEHORN p1 st=ghwake hp=247 front=true dSnout=346 | cores 7/7 volts 33
+[10:12] STATE PLAY -> DIALOG
+[10:12] SAY GRAVEHORN: "Back again, cleaner? The stone is still mine."
+[10:15] STATE DIALOG -> PLAY
+[10:15]   . CV3 x=396 y=467 vx=0 on cores=7/7 volts=33 mission=marble held=
+[10:15] GRAVEHORN p1 st=ghbellow hp=247 front=true dSnout=345 | cores 7/7 volts 33
+[10:19] GRAVEHORN p1 st=idle hp=247 front=true dSnout=325 | cores 7/7 volts 33
+[10:19] GRAVEHORN tells chargewarn
+[10:22] GRAVEHORN p1 st=chargewarn hp=247 front=true dSnout=174 | cores 7/7 volts 33
+[10:23]   . CV3 x=567 y=467 vx=0 on cores=7/7 volts=33 mission=marble held=
+[10:23] GRAVEHORN charge: jump at 0.38 s to contact
+[10:25] FIGHT WATCHDOG: no progress in 25 s — stepping back to come in again
+[10:25] TOAST Husk reclaimed!  +132
+[10:25] SCRAP 0 -> 132
+[10:25] GRAVEHORN p1 st=skid hp=247 front=false dSnout=623 | cores 7/7 volts 33
+[10:29] FRAMES median 117 ms -> planner step 1/30, game time 0.71x wall
+[10:29] PACE sim 26.8 s per 60 s wall (pace dial / slow frames)
+[10:29] GRAVEHORN p1 st=turn hp=247 front=true dSnout=82 | cores 7/7 volts 33
+[10:31]   . CV3 x=871 y=458 vx=-340 on cores=7/7 volts=33 mission=marble held=ArrowLeft
+[10:32] GRAVEHORN p1 st=hornless hp=247 front=true dSnout=269 | cores 7/7 volts 33
+[10:36] GRAVEHORN p1 st=hornless hp=191 front=true dSnout=12 | cores 7/7 volts 55
+[10:40]   . CV3 x=317 y=462 vx=0 on cores=7/7 volts=99 mission=marble held=
+[10:40] GRAVEHORN p1 st=idle hp=81 front=true dSnout=3 | cores 7/7 volts 99
+[10:43] GRAVEHORN p1 st=chargewarn hp=81 front=true dSnout=170 | cores 7/7 volts 99
+[10:43] GRAVEHORN tells chargewarn
+[10:44] GRAVEHORN charge: jump at 0.15 s to contact
+[10:45] HURT 7 -> 6 in CV3 by horn.charge (nearest horn/rush at 106 px)
+[10:45] GRAVEHORN charge: jump at 0.21 s to contact
+[10:46] GRAVEHORN p1 st=skid hp=81 front=false dSnout=535 | cores 6/7 volts 99
+[10:48]   . CV3 x=866 y=458 vx=-300 on cores=6/7 volts=99 mission=marble held=ArrowLeft
+[10:50] GRAVEHORN p1 st=idle hp=81 front=true dSnout=68 | cores 6/7 volts 99
+[10:50] GRAVEHORN tells hornprep
+[10:53] GRAVEHORN p1 st=hornless hp=81 front=true dSnout=108 | cores 6/7 volts 99
+[10:57]   . CV3 x=879 y=457 vx=0 on cores=6/7 volts=99 mission=marble held=
+[10:57] GRAVEHORN p1 st=kneel hp=1 front=true dSnout=19 | cores 6/7 volts 99
+[10:57] STATE PLAY -> DIALOG
+[10:57] SAY GRAVEHORN: "Enough. The Eye built me for war."
+[10:59] STATE DIALOG -> PLAY
+[11:00] GRAVEHORN p2 st=rage hp=57 front=true dSnout=123 | cores 6/7 volts 99
+[11:03] GRAVEHORN p2 st=walk hp=247 front=true dSnout=193 | cores 6/7 volts 99
+[11:05]   . CV3 x=521 y=464 vx=-50 on cores=6/7 volts=99 mission=marble held=
+[11:05] GRAVEHORN tells chargewarn
+[11:06] GRAVEHORN p2 st=chargewarn hp=247 front=true dSnout=96 | cores 6/7 volts 99
+[11:06] GRAVEHORN charge: jump at 0.18 s to contact
+[11:07] HURT 6 -> 5 in CV3 by horn.charge (nearest horn/rush at 110 px)
+[11:09] GRAVEHORN p2 st=chargewarn hp=247 front=true dSnout=204 | cores 5/7 volts 99
+[11:09] GRAVEHORN tells chargewarn
+[11:10] GRAVEHORN charge: jump at 0.25 s to contact
+[11:11] HURT 5 -> 4 in CV3 by horn.charge (nearest horn/rush at 115 px)
+[11:11] HEAL (cores 4/7, volts 99, hold 1500 ms)
+[11:13]   . CV3 x=438 y=466 vx=0 on cores=5/7 volts=66 mission=marble held=
+[11:13] GRAVEHORN p2 st=turn hp=247 front=true dSnout=369 | cores 5/7 volts 66
+[11:14] GRAVEHORN tells hornprep
+[11:16] HURT 5 -> 4 in CV3 by horn.missile (nearest horn/hornless at 406 px)
+[11:16] HEAL (cores 4/7, volts 66, hold 1500 ms)
+[11:18] GRAVEHORN p2 st=hornless hp=247 front=true dSnout=314 | cores 5/7 volts 33
+[11:21] GRAVEHORN tells tossprep
+[11:21] HURT 5 -> 3 in CV3 by horn.toss (nearest horn/toss at 130 px)
+[11:21] GRAVEHORN p2 st=toss hp=207 front=true dSnout=25 DIZZY | cores 3/7 volts 55
+[11:21]   . CV3 x=743 y=360 vx=-577 air cores=3/7 volts=55 mission=marble held=ArrowLeft
+[11:23] GRAVEHORN tells hornprep
+[11:24] GRAVEHORN p2 st=hornprep hp=207 front=true dSnout=445 | cores 3/7 volts 55
+[11:26] HURT 3 -> 2 in CV3 by horn.missile (nearest horn/hornless at 532 px)
+[11:26] HEAL (cores 2/7, volts 55, hold 1523 ms)
+[11:28] GRAVEHORN p2 st=hornless hp=207 front=true dSnout=444 | cores 3/7 volts 22
+[11:29] HURT 3 -> 2 in CV3 by horn.return (nearest horn/hornless at 585 px)
+[11:29]   . CV3 x=500 y=469 vx=340 on cores=2/7 volts=22 mission=marble held=ArrowRight
+[11:31] FRAMES median 150 ms -> planner step 1/30, game time 0.75x wall
+[11:31] PACE sim 40.2 s per 60 s wall (pace dial / slow frames)
+[11:32] GRAVEHORN p2 st=hornseat hp=207 front=true dSnout=11 | cores 2/7 volts 22
+[11:34] HEAL (cores 2/7, volts 44, hold 1596 ms)
+[11:36] STATE PLAY -> DEAD
+[11:36] DEATH #2 in CV3 (save deaths 2)
+[11:36] HURT 2 -> 0 in CV3 by horn.toss (nearest horn/toss at 171 px)
+[11:36] SCRAP 132 -> 0
+[11:37]   . CV3 x=812 y=462 vx=-640 air cores=0/7 volts=44 mission=marble held=
+[11:39] ROOM CV3 -> CV2  at x=1882
+[11:39] STATE DEAD -> PLAY
+[11:39] TOAST Your husk keeps your scrap. Go get it.  (Scrap Meadows)
+[11:39] PLAN room CV2: 73 standable tiles, 880 moves (59 ms)
+[11:41] ROOM CV2 -> CV3  at x=10
+[11:45] GRAVEHORN p1 st=dorm hp=247 front=true dSnout=884 | cores 7/7 volts 33
+[11:46]   . CV3 x=30 y=459 vx=300 on cores=7/7 volts=33 mission=marble held=ArrowRight
+[11:48] GRAVEHORN p1 st=ghwake hp=247 front=true dSnout=440 | cores 7/7 volts 33
+[11:51] STATE PLAY -> DIALOG
+[11:51] SAY GRAVEHORN: "Back again, cleaner? The stone is still mine."
+[11:52] STATE DIALOG -> PLAY
+[11:52] GRAVEHORN p1 st=ghbellow hp=247 front=true dSnout=345 | cores 7/7 volts 33
+[11:54]   . CV3 x=396 y=467 vx=0 on cores=7/7 volts=33 mission=marble held=
+[11:55] GRAVEHORN p1 st=idle hp=247 front=true dSnout=345 | cores 7/7 volts 33
+[11:56] GRAVEHORN tells chargewarn
+[11:58] GRAVEHORN charge: jump at 0.38 s to contact
+[11:59] GRAVEHORN p1 st=rush hp=247 front=false dSnout=163 | cores 7/7 volts 33
+[12:02]   . CV3 x=338 y=463 vx=50 on cores=7/7 volts=33 mission=marble held=
+[12:02] GRAVEHORN p1 st=turn hp=247 front=true dSnout=37 | cores 7/7 volts 33
+[12:03] GRAVEHORN tells tossprep
+[12:05] HURT 7 -> 5 in CV3 by horn.toss (nearest horn/toss at 222 px)
+[12:05] GRAVEHORN p1 st=toss hp=247 front=true dSnout=101 DIZZY | cores 5/7 volts 33
+[12:08] GRAVEHORN p1 st=hornprep hp=247 front=true dSnout=462 | cores 5/7 volts 33
+[12:08] GRAVEHORN tells hornprep
+[12:10]   . CV3 x=714 y=470 vx=0 on cores=5/7 volts=33 mission=marble held=
+[12:10] FIGHT WATCHDOG: no progress in 25 s — stepping back to come in again
+[12:12] GRAVEHORN p1 st=hornless hp=247 front=true dSnout=530 | cores 5/7 volts 33
+[12:16] GRAVEHORN p1 st=idle hp=207 front=true dSnout=22 | cores 5/7 volts 55
+[12:16] GRAVEHORN tells tossprep
+[12:17] HURT 5 -> 3 in CV3 by horn.toss (nearest horn/toss at 128 px)
+[12:18]   . CV3 x=456 y=374 vx=310 air cores=3/7 volts=55 mission=marble held=ArrowRight
+[12:19] GRAVEHORN p1 st=tossrecover hp=207 front=true dSnout=193 DIZZY | cores 3/7 volts 55
+[12:21] GRAVEHORN tells chargewarn
+[12:22] GRAVEHORN p1 st=chargewarn hp=207 front=true dSnout=298 | cores 3/7 volts 55
+[12:23] GRAVEHORN charge: jump at 0.34 s to contact
+[12:25] GRAVEHORN p1 st=skid hp=207 front=false dSnout=442 | cores 3/7 volts 55
+[12:27]   . CV3 x=752 y=457 vx=340 on cores=3/7 volts=55 mission=marble held=ArrowRight
+[12:30] GRAVEHORN p1 st=idle hp=167 front=true dSnout=1 | cores 3/7 volts 77
+[12:30] GRAVEHORN tells hornprep
+[12:31] HEAL (cores 3/7, volts 77, hold 2100 ms)
+[12:34] HURT 3 -> 2 in CV3 by horn.missile (nearest horn/hornless at 319 px)
+[12:36] FRAMES median 150 ms -> planner step 1/30, game time 0.53x wall
+[12:36] PACE sim 34.3 s per 60 s wall (pace dial / slow frames)
+[12:36] HEAL (cores 2/7, volts 77, hold 2093 ms)
+[12:38]   . CV3 x=666 y=463 vx=0 on cores=3/7 volts=44 mission=marble held=
+[12:38] GRAVEHORN p1 st=walk hp=167 front=true dSnout=65 | cores 3/7 volts 44
+[12:39] GRAVEHORN tells tossprep
+[12:40] HURT 3 -> 1 in CV3 by horn.toss (nearest horn/toss at 203 px)
+[12:41] HEAL (cores 1/7, volts 44, hold 1664 ms)
+[12:43] GRAVEHORN p1 st=rush hp=167 front=true dSnout=216 | cores 2/7 volts 11
+[12:43] GRAVEHORN charge: jump at 0.32 s to contact
+[12:43] HURT 2 -> 1 in CV3 by horn.charge (nearest horn/rush at 87 px)
+[12:46] GRAVEHORN p1 st=stunned hp=93 front=false dSnout=276 | cores 1/7 volts 11
+[12:47] STATE PLAY -> DEAD
+[12:47] DEATH #3 in CV3 (save deaths 3)
+[12:47] HURT 1 -> 0 in CV3 by horn.rock (nearest horn/stunned at 133 px)
+[12:47]   . CV3 x=234 y=460 vx=338 on cores=0/7 volts=11 mission=marble held=
+[12:51] ROOM CV3 -> CV2  at x=1882
+[12:51] STATE DEAD -> PLAY
+[12:51] TOAST Your husk keeps your scrap. Go get it.  (Scrap Meadows)
+[12:51] STUCK trying to reach exit R toward CV3 in CV2 at x=1882,y=462
+[12:52] FRAME 009-stuck-CV2.png
+[12:55]   . CV2 x=1990 y=461 vx=50 on cores=7/7 volts=33 mission=marble held=
+[12:57] PLAN room CV3: 56 standable tiles, 717 moves (101 ms)
+[12:57] no way from CV2 to CV3
+[12:58] ROOM CV2 -> CV3  at x=10
+[13:02] GRAVEHORN p1 st=dorm hp=247 front=true dSnout=884 | cores 7/7 volts 33
+[13:03]   . CV3 x=166 y=459 vx=340 on cores=7/7 volts=33 mission=marble held=ArrowRight
+[13:04] TOAST Husk reclaimed!  +0
+[13:05] GRAVEHORN p1 st=dorm hp=247 front=true dSnout=524 | cores 7/7 volts 33
+[13:08] GRAVEHORN p1 st=ghwake hp=247 front=true dSnout=432 | cores 7/7 volts 33
+[13:11]   . CV3 x=396 y=467 vx=0 on cores=7/7 volts=33 mission=marble held=
+[13:12] STATE PLAY -> DIALOG
+[13:13] STATE DIALOG -> PLAY
+[13:13] GRAVEHORN p1 st=ghbellow hp=247 front=true dSnout=345 | cores 7/7 volts 33
+[13:16] GRAVEHORN p1 st=idle hp=247 front=true dSnout=325 | cores 7/7 volts 33
+[13:17] GRAVEHORN tells hornprep
+[13:19] GRAVEHORN p1 st=hornless hp=247 front=true dSnout=257 | cores 7/7 volts 33
+[13:19]   . CV3 x=518 y=465 vx=340 on cores=7/7 volts=33 mission=marble held=ArrowRight
+[13:24] GRAVEHORN p1 st=idle hp=135 front=true dSnout=19 | cores 7/7 volts 77
+[13:26] GRAVEHORN tells chargewarn
+[13:27] GRAVEHORN charge: jump at 0.09 s to contact
+[13:27] HURT 7 -> 6 in CV3 by horn.charge (nearest horn/rush at 132 px)
+[13:27] GRAVEHORN p1 st=rush hp=135 front=true dSnout=20 | cores 6/7 volts 77
+[13:27]   . CV3 x=461 y=408 vx=-400 air cores=6/7 volts=77 mission=marble held=
+[13:31] GRAVEHORN p1 st=idle hp=95 front=true dSnout=1 | cores 6/7 volts 99
+[13:32] GRAVEHORN tells tossprep
+[13:32] HURT 6 -> 4 in CV3 by horn.toss (nearest horn/toss at 172 px)
+[13:33] HEAL (cores 4/7, volts 99, hold 1500 ms)
+[13:35] HEAL (cores 4/7, volts 99, hold 1500 ms)
+[13:37]   . CV3 x=560 y=448 vx=519 air cores=4/7 volts=66 mission=marble held=
+[13:40] FRAMES median 183 ms -> planner step 1/30, game time 0.72x wall
+[13:40] PACE sim 37.0 s per 60 s wall (pace dial / slow frames)
+[13:40] GRAVEHORN p1 st=rush hp=95 front=true dSnout=14 | cores 4/7 volts 66
+[13:41] HEAL (cores 4/7, volts 66, hold 1586 ms)
+[13:43] GRAVEHORN tells hornprep
+[13:43] GRAVEHORN p1 st=hornprep hp=95 front=true dSnout=198 | cores 5/7 volts 33
+[13:45]   . CV3 x=649 y=462 vx=340 on cores=5/7 volts=33 mission=marble held=ArrowRight
+[13:47] GRAVEHORN p1 st=hornless hp=39 front=true dSnout=6 | cores 5/7 volts 55
+[13:50] STATE PLAY -> DIALOG
+[13:50] SAY GRAVEHORN: "Enough. The Eye built me for war."
+[13:51] STATE DIALOG -> PLAY
+[13:51] GRAVEHORN p1 st=rage hp=1 front=true dSnout=10 | cores 5/7 volts 77
+[13:54]   . CV3 x=666 y=463 vx=0 on cores=5/7 volts=77 mission=marble held=
+[13:54] GRAVEHORN p2 st=idle hp=247 front=true dSnout=194 | cores 5/7 volts 77
+[13:58] GRAVEHORN p2 st=walk hp=247 front=true dSnout=155 | cores 5/7 volts 77
+[13:59] GRAVEHORN tells tossprep
+[13:59] GRAVEHORN toss: strike the horn (parry) at t=0.05
+[14:01] GRAVEHORN p2 st=stagger hp=209 front=true dSnout=134 | cores 5/7 volts 88
+[14:02]   . CV3 x=636 y=463 vx=300 on cores=5/7 volts=88 mission=marble held=ArrowRight
+[14:03] GRAVEHORN tells hornprep
+[14:04] HURT 5 -> 4 in CV3 by horn.missile (nearest horn/hornless at 417 px)
+[14:04] HEAL (cores 4/7, volts 88, hold 1548 ms)
+[14:06] HEAL (cores 4/7, volts 88, hold 1558 ms)
+[14:08] GRAVEHORN p2 st=hornless hp=209 front=true dSnout=323 | cores 5/7 volts 55
+[14:10]   . CV3 x=632 y=464 vx=50 on cores=5/7 volts=55 mission=marble held=
+[14:11] GRAVEHORN tells chargewarn
+[14:12] GRAVEHORN p2 st=rush hp=209 front=true dSnout=67 | cores 5/7 volts 55
+[14:12] GRAVEHORN charge: jump at 0.13 s to contact
+[14:13] HURT 5 -> 4 in CV3 by horn.charge (nearest horn/rush at 120 px)
+[14:14] GRAVEHORN tells chargewarn
+[14:15] GRAVEHORN p2 st=chargewarn hp=209 front=true dSnout=220 | cores 4/7 volts 55
+[14:16] GRAVEHORN charge: jump at 0.28 s to contact
+[14:17] HURT 4 -> 3 in CV3 by horn.charge (nearest horn/rush at 60 px)
+[14:18] GRAVEHORN p2 st=skid hp=209 front=false dSnout=503 | cores 3/7 volts 55
+[14:18]   . CV3 x=543 y=468 vx=300 on cores=3/7 volts=55 mission=marble held=ArrowRight
+[14:21] GRAVEHORN tells kickprep
+[14:21] GRAVEHORN p2 st=kickprep hp=209 front=false dSnout=371 | cores 3/7 volts 55
+[14:23] GRAVEHORN tells chargewarn
+[14:24] GRAVEHORN p2 st=chargewarn hp=209 front=true dSnout=33 | cores 3/7 volts 55
+[14:24] GRAVEHORN charge: jump at 0.04 s to contact
+[14:25] HURT 3 -> 2 in CV3 by horn.charge (nearest horn/rush at 178 px)
+[14:26] HEAL (cores 2/7, volts 55, hold 1500 ms)
+[14:28]   . CV3 x=603 y=469 vx=0 on cores=3/7 volts=22 mission=marble held=
+[14:28] FIGHT WATCHDOG: no progress in 25 s — stepping back to come in again
+[14:29] GRAVEHORN p2 st=rush hp=209 front=true dSnout=355 | cores 3/7 volts 22
+[14:29] GRAVEHORN charge: jump at 0.33 s to contact
+[14:32] GRAVEHORN p2 st=recover hp=209 front=false dSnout=418 | cores 3/7 volts 22
+[14:32] GRAVEHORN tells kickprep
+[14:35] GRAVEHORN p2 st=idle hp=209 front=true dSnout=141 | cores 3/7 volts 22
+[14:36]   . CV3 x=1070 y=472 vx=50 on cores=3/7 volts=22 mission=marble held=
+[14:36] GRAVEHORN tells tossprep
+[14:36] GRAVEHORN toss: strike the horn (parry) at t=0.08
+[14:38] GRAVEHORN p2 st=idle hp=155 front=true dSnout=12 | cores 3/7 volts 22
+[14:39] GRAVEHORN tells hornprep
+[14:42] FRAMES median 150 ms -> planner step 1/30, game time 0.77x wall
+[14:42] PACE sim 39.7 s per 60 s wall (pace dial / slow frames)
+[14:42] GRAVEHORN p2 st=hornless hp=155 front=true dSnout=243 | cores 3/7 volts 22
+[14:42] HURT 3 -> 2 in CV3 by horn.missile (nearest horn/hornless at 131 px)
+[14:45]   . CV3 x=1146 y=476 vx=0 on cores=2/7 volts=22 mission=marble held=
+[14:46] GRAVEHORN p2 st=hornseat hp=69 front=true dSnout=12 | cores 2/7 volts 22
+[14:47] GRAVEHORN tells tossprep
+[14:47] GRAVEHORN toss: strike the horn (parry) at t=0.08
+[14:49] GRAVEHORN p2 st=beaten hp=1 front=true dSnout=10 | cores 2/7 volts 22
+[14:50] STATE PLAY -> DIALOG
+[14:50] SAY GRAVEHORN: "This isn't over."
+[14:51] SAY GRAVEHORN: "The Eye's hand rules this kingdom. It has counted you."
+[14:53] STATE DIALOG -> PLAY
+[14:53]   . CV3 x=1239 y=473 vx=0 on cores=2/7 volts=22 mission=marble held=
+[14:53] GRAVEHORN p2 st=retreat hp=1 front=true dSnout=4 | cores 2/7 volts 22
+[14:56] GRAVEHORN p2 st=retreat hp=1 front=true dSnout=106 | cores 2/7 volts 22
+[14:58] STATE PLAY -> DIALOG
+[14:58] OBJECTIVE "Find the raw marble"
+[14:58] FLAG +bossHorn
+[14:58] FLAG +ghWon
+[14:58] SAY ACQUIRED: "SCRAPPLATE — Shard Volley — One horn-star, straight. Ratchet adds more.  —  key_vV fires it, key_sS changes suit"
+[15:00] STATE DIALOG -> PLAY
+[15:01]   . CV3 x=1361 y=461 vx=340 on cores=2/7 volts=22 mission=marble held=ArrowRight
+[15:02] SCRAP 0 -> 26
+[15:02] SCRAP 26 -> 61
+[15:03] SCRAP 61 -> 90
+[15:09]   . CV3 x=1535 y=466 vx=-50 on cores=2/7 volts=27 mission=marble held=
+[15:12] HEAL (cores 2/7, volts 33, hold 1587 ms)
+[15:14] STUCK trying to reach the marble pillar in CV3 at x=1604,y=462
+[15:16] FRAME 010-stuck-CV3.png
+[15:17]   . CV3 x=1672 y=417 vx=0 air cores=3/7 volts=7 mission=marble held= near=pillar:cshard
+[15:25]   . CV3 x=1549 y=468 vx=250 on cores=3/7 volts=27 mission=marble held=ArrowRight
+[15:27] STUCK trying to reach the marble pillar in CV3 at x=1578,y=464
+[15:28] FRAME 011-stuck-CV3.png
+[15:33]   . CV3 x=1535 y=466 vx=-50 on cores=3/7 volts=33 mission=marble held=
+[15:39] STUCK trying to reach the marble pillar in CV3 at x=1657,y=462
+[15:41] FRAME 012-stuck-CV3.png
+[15:42]   . CV3 x=1672 y=461 vx=0 on cores=3/7 volts=33 mission=marble held= near=pillar:cshard
+[15:44] FRAMES median 133 ms -> planner step 1/30, game time 0.82x wall
+[15:44] PACE sim 43.8 s per 60 s wall (pace dial / slow frames)
+[15:47] PILLAR: a plain strike first
+[15:49] FRAME 013-pillar-claws.png
+[15:49] TOAST The marble: hold ATTACK, then let go.
+[15:50]   . CV3 x=1567 y=467 vx=340 on cores=3/7 volts=33 mission=marble held=ArrowRight
+[15:52] STUCK trying to reach the marble pillar in CV3 at x=1535,y=466
+[15:53] FRAME 014-stuck-CV3.png
+[15:56] PILLAR: Volt Burst (hold attack, release)
+[15:58] OBJECTIVE "Bring Ratchet the marble"
+[15:58] TOAST The marble: hold ATTACK, then let go.
+[15:58] FLAG +pl_cshard
+[15:58] BAG cshard
+[15:58] MISSION DONE marble
+[15:59] FRAME 015-done-marble.png
+[15:59] MISSION forge (objective: "Bring Ratchet the marble")
+[15:59]   . CV3 x=1658 y=462 vx=-250 on cores=3/7 volts=14 mission=forge held=ArrowLeft
+[16:00] TOAST ACQUIRED — raw cave marble
+[16:04] TOAST Errand ready — go back
+[16:06] ROOM CV3 -> CV2  at x=1977
+[16:06] PLAN room CV2: 73 standable tiles, 880 moves (68 ms)
+[16:08]   . CV2 x=1684 y=355 vx=-340 air cores=3/7 volts=29 mission=forge held=ArrowLeft+Space
+[16:13] FIGHT hopper (hp 100) in CV2
+[16:16]   . CV2 x=1274 y=463 vx=0 on cores=3/7 volts=29 mission=forge held=ArrowRight threat={"k":"hopper","x":1334,"y":460,"w":39,"h":36,"hp":100,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":0,"lu":0,"wd":0,"pl":false,"dir":-1,"cr":-0.033333333333333236,"wa":false,"vy":0,"lt":-0.013333333333333273,"sg":null}
+[16:17] FIGHT hopper (hp 100) in CV2
+[16:21] FIGHT hopper (hp 100) in CV2
+[16:24]   . CV2 x=1362 y=444 vx=0 on cores=3/7 volts=29 mission=forge held=ArrowRight threat={"k":"hopper","x":1422,"y":460,"w":39,"h":36,"hp":100,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":0,"lu":0,"wd":0,"pl":false,"dir":-1,"cr":-0.033333333333333236,"wa":false,"vy":0,"lt":-0.013333333333333273,"sg":null}
+[16:26] HURT 3 -> 2 in CV2 by hopper.body [hopper was {"d":69,"dx":67,"cr":-0.03,"air":true,"lt":-0.01,"co":0,"lu":0,"wd":0,"vx":-317,"sheOn":true,"held":""}] (nearest hopper at 62 px)
+[16:26] FIGHT hopper (hp 79) in CV2
+[16:29] TOAST A hollow wall…
+[16:29] FLAG +heardHollow
+[16:30] HEAL (cores 2/7, volts 40, hold 1748 ms)
+[16:33]   . CV2 x=1407 y=453 vx=0 on cores=3/7 volts=7 mission=forge held= threat={"k":"hopper","x":1585,"y":464,"w":39,"h":36,"hp":79,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":-70,"co":0,"lu":0,"wd":0,"pl":false,"dir":-1,"cr":-0.033333333333333236,"wa":false,"vy":0,"lt":-0.013333333333333273,"sg":null}
+[16:33] FIGHT hopper (hp 79) in CV2
+[16:37] FIGHT hopper (hp 79) in CV2
+[16:41]   . CV2 x=1592 y=465 vx=0 on cores=3/7 volts=7 mission=forge held=ArrowRight threat={"k":"hopper","x":1652,"y":462,"w":39,"h":36,"hp":79,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":0,"lu":0,"wd":0,"pl":false,"dir":-1,"cr":0.13333333333333341,"wa":false,"vy":0,"lt":-0.030066666666689897,"sg":null}
+[16:41] FIGHT hopper (hp 79) in CV2
+[16:46] FRAMES median 100 ms -> planner step 1/30, game time 0.82x wall
+[16:46] PACE sim 44.9 s per 60 s wall (pace dial / slow frames)
+[16:46] FIGHT hopper (hp 79) in CV2
+[16:49]   . CV2 x=503 y=444 vx=-340 on cores=3/7 volts=7 mission=forge held=ArrowLeft
+[16:51] ROOM CV2 -> CV1  at x=1726
+[16:52] PLAN room CV1: 63 standable tiles, 749 moves (42 ms)
+[16:57]   . CV1 x=884 y=265 vx=-340 air cores=3/7 volts=8 mission=forge held=ArrowLeft
+[17:05]   . CV1 x=461 y=468 vx=300 on cores=3/7 volts=21 mission=forge held=ArrowRight
+[17:11] HEAL (cores 3/7, volts 33, hold 1620 ms)
+[17:14]   . CV1 x=510 y=465 vx=0 on cores=4/7 volts=2 mission=forge held=
+[17:14] STUCK trying to reach door to A5 in CV1 at x=510,y=465
+[17:15] FRAME 016-stuck-CV1.png
+[17:21] DOOR up at 179 -> A5
+[17:22]   . CV1 x=167 y=476 vx=0 on cores=4/7 volts=22 mission=forge held=
+[17:23] ROOM CV1 -> A5  at x=1094
+[17:24] PLAN room A5: 58 standable tiles, 790 moves (39 ms)
+[17:26] FLAG +sc_A5_5
+[17:26] SCRAP 90 -> 120
+[17:27] FLAG +sc_A5_4
+[17:27] SCRAP 120 -> 158
+[17:29] FLAG +sc_A5_3
+[17:29] SCRAP 158 -> 203
+[17:30]   . A5 x=355 y=151 vx=50 air cores=4/7 volts=32 mission=forge held=Space
+[17:31] PLAN room A2: 105 standable tiles, 1578 moves (115 ms)
+[17:32] ROOM A5 -> A2  at x=476
+[17:32] HEAL (cores 4/7, volts 33, hold 1500 ms)
+[17:38] PLAN room A1: 92 standable tiles, 1416 moves (54 ms)
+[17:38] ROOM A2 -> A1  at x=1650
+[17:38]   . A1 x=1650 y=431 vx=-340 on cores=5/7 volts=0 mission=forge held=
+[17:44] PLAN room A0: 82 standable tiles, 1195 moves (68 ms)
+[17:44] no way from A1 to A0
+[17:45] ROOM A1 -> A0  at x=1753
+[17:47] FRAMES median 50 ms -> planner step 1/30, game time 0.87x wall
+[17:47] PACE sim 46.9 s per 60 s wall (pace dial / slow frames)
+[17:47]   . A0 x=1289 y=377 vx=-340 on cores=5/7 volts=4 mission=forge held=ArrowLeft
+[17:50] DOOR up at 399 -> A0B
+[17:52] ROOM A0 -> A0B  at x=103
+[17:53] PLAN room A0B: 31 standable tiles, 392 moves (16 ms)
+[17:54] INTERACT ratchet (hand over the raw marble)
+[17:55] STATE PLAY -> DIALOG
+[17:55] FLAG +deathsSeen
+[17:55] FLAG +said
+[17:55] SAY Ratchet: "You came back. Good."
+[17:55]   . A0B x=472 y=433 vx=0 on cores=5/7 volts=14 mission=forge held= near=npc:ratchet
+[17:56] SAY Ratchet: "Not with claws. Bring me the marble first."
+[17:57] SAY Ratchet: "You found it! Cut the song out — never them."
+[17:58] SAY Ratchet: "Find me at the camp by the lion."
+[17:59] STATE DIALOG -> CUT
+[17:59] OBJECTIVE "Silence the bell"
+[17:59] FLAG +crystal
+[17:59] FLAG +ratchetCamp
+[17:59] BAG 
+[17:59] WEAPON claws -> single
+[18:03]   . A0B x=472 y=433 vx=0 on cores=5/7 volts=14 mission=forge held= near=npc:ratchet
+[18:08] STATE CUT -> DIALOG
+[18:08] FLAG +alphaLead
+[18:08] SAY Ratchet: "The wolves' Alpha howls the sick song now."
+[18:10] SAY Ratchet: "Purify it, and the pack is yours. Its den is marked."
+[18:11] STATE DIALOG -> SHOP
+[18:11]   . A0B x=472 y=433 vx=0 on cores=5/7 volts=14 mission=forge held= near=npc:ratchet
+[18:12] FRAME 017-counter.png
+[18:12] SHOP leave
+[18:13] STATE SHOP -> PLAY
+[18:13] MISSION DONE forge
+[18:14] FRAME 018-done-forge.png
+[18:14] MISSION chime (objective: "Silence the bell")
+[18:14] READY: before A9 (cores 5/7, save point CV2) — resting at the pod in A3 first
+[18:15] DOOR up at 115 -> A0
+[18:17] ROOM A0B -> A0  at x=387
+[18:17] TOAST Purify the ones you beat.
+[18:17] FLAG +pgBound
+[18:17] FLAG +pgBoundN
+[18:17] PLAN room A0: 82 standable tiles, 1195 moves (49 ms)
+[18:19]   . A0 x=883 y=424 vx=340 on cores=5/7 volts=21 mission=chime held=ArrowRight
+[18:26] ROOM A0 -> A1  at x=27
+[18:27] TOAST Purify the ones you beat.
+[18:27] PLAN room A1: 92 standable tiles, 1416 moves (113 ms)
+[18:28]   . A1 x=96 y=347 vx=340 air cores=5/7 volts=33 mission=chime held=ArrowRight+Space
+[18:33] ROOM A1 -> A2  at x=21
+[18:34] FLAG +nfBreak
+[18:34] BEAT NULLFANG's break plays in A2 — watching
+[18:35] FRAME 019-nullfang-break.png
+[18:36]   . A2 x=59 y=432 vx=0 on cores=5/7 volts=33 mission=chime held=
+[18:39] PLAN room A2: 105 standable tiles, 1578 moves (56 ms)
+[18:44] TOAST Back to safe ground.
+[18:44] FLAG +hzTold
+[18:44] HURT 5 -> 4 in A2 by hazard.teeth [crawler was {"d":73,"dx":-73,"cr":0,"air":false,"lt":0,"co":0,"lu":0,"wd":0,"vx":0,"sheOn":true,"held":""}] (nearest crawler at 119 px)
+[18:44]   . A2 x=762 y=452 vx=0 on cores=4/7 volts=33 mission=chime held=
+[18:44] HEAL (cores 4/7, volts 33, hold 1500 ms)
+[18:46] FIGHT flier (hp 21) in A2
+[18:48] FRAMES median 83 ms -> planner step 1/30, game time 0.93x wall
+[18:48] PACE sim 56.1 s per 60 s wall (pace dial / slow frames)
+[18:48] HEAL (cores 4/7, volts 33, hold 1500 ms)
+[18:50] FLAG +sc_A2_5
+[18:50] SCRAP 203 -> 221
+[18:50] FIGHT flier (hp 21) in A2
+[18:52] HURT 4 -> 3 in A2 by hazard.teeth [crawler was {"d":75,"dx":-75,"cr":0,"air":false,"lt":0,"co":0,"lu":0,"wd":0,"vx":0,"sheOn":true,"held":""}] (nearest crawler at 117 px)
+[18:52]   . A2 x=761 y=448 vx=0 on cores=3/7 volts=0 mission=chime held=
+[18:55] FIGHT guard (hp 78) in A2
+[18:55] FIGHT flier (hp 21) in A2
+[18:59] HURT 3 -> 2 in A2 by guard.body [guard was {"d":95,"dx":14,"cr":0,"air":false,"lt":0,"co":0,"lu":0,"wd":0,"vx":26,"sheOn":false,"held":"ArrowRight"}] (nearest guard at 56 px)
+[18:59] FIGHT guard (hp 78) in A2
+[18:59] FIGHT hopper (hp 31) in A2
+[18:59] FIGHT guard (hp 73) in A2
+[19:00]   . A2 x=1742 y=426 vx=340 on cores=2/7 volts=11 mission=chime held=ArrowRight threat={"k":"guard","x":1532,"y":406,"w":90,"h":66,"hp":73,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":0,"co":-0.03316666666666659,"lu":-0.013333333333333315,"wd":0.9332666666665269,"pl":false,"dir":1,"cr":0,"wa":false,"vy":0,"lt":0,"sg":null}
+[19:01] FIGHT flier (hp 21) in A2
+[19:03] FIGHT guard (hp 35) in A2
+[19:04] FIGHT flier (hp 21) in A2
+[19:05] FIGHT guard (hp 35) in A2
+[19:06] HURT 2 -> 1 in A2 by hazard.teeth [hopper was {"d":86,"dx":86,"cr":-0.02,"air":false,"lt":-0.03,"co":0,"lu":0,"wd":0,"vx":0,"sheOn":true,"held":"ArrowLeft"}] (nearest hopper at 109 px)
+[19:07] FIGHT flier (hp 21) in A2
+[19:08]   . A2 x=1546 y=229 vx=0 air cores=1/7 volts=22 mission=chime held= threat={"k":"flier","x":1691,"y":265,"w":26,"h":22,"hp":21,"mech":null,"calm":false,"st":null,"wt":0,"mind":null,"feint":false,"vx":-81,"co":0,"lu":0,"wd":0,"pl":false,"dir":-1,"cr":0,"wa":false,"vy":-109,"lt":0,"sg":null}
+[19:10] HEAL (cores 1/7, volts 33, hold 1500 ms)
+[19:12] FIGHT flier (hp 21) in A2
+[19:13] HURT 2 -> 1 in A2 by flier.body [flier was {"d":121,"dx":-9,"cr":0,"air":false,"lt":0,"co":0,"lu":0,"wd":0,"vx":0,"sheOn":true,"held":""}] (nearest flier at 228 px)
+[19:16] STATE PLAY -> DEAD
+[19:16] DEATH #4 in A2 (save deaths 4)
+[19:16] HURT 1 -> 0 in A2 by hazard.teeth [flier was {"d":181,"dx":-23,"cr":0,"air":false,"lt":0,"co":0,"lu":0,"wd":0,"vx":-77,"sheOn":true,"held":""}] (nearest flier at 183 px)
+[19:16] SCRAP 221 -> 0
+[19:16]   . A2 x=1268 y=449 vx=250 on cores=0/7 volts=0 mission=chime held=
+[19:19] ROOM A2 -> CV2  at x=1882
+[19:19] STATE DEAD -> PLAY
+[19:19] TOAST Your husk keeps your scrap. Go get it.  (Scrap Meadows)
+[19:19] PLAN room CV2: 73 standable tiles, 880 moves (101 ms)
+[19:24]   . CV2 x=1495 y=464 vx=-50 on cores=7/7 volts=33 mission=chime held=
+[19:27] FIGHT hopper (hp 57) in CV2
+[19:28] HURT 7 -> 6 in CV2 by hopper.body [hopper was {"d":101,"dx":-77,"cr":-0.03,"air":true,"lt":0,"co":0,"lu":0,"wd":0,"vx":174,"sheOn":true,"held":""}] (nearest hopper at 43 px)
+[19:31] FIGHT hopper (hp 19) in CV2
+[19:33]   . CV2 x=1027 y=455 vx=-340 on cores=6/7 volts=44 mission=chime held=ArrowLeft
+[19:41]   . CV2 x=307 y=463 vx=-50 on cores=6/7 volts=44 mission=chime held=Space
+[19:43] PLAN room CV1: 63 standable tiles, 749 moves (33 ms)
+[19:43] STUCK trying to reach exit L toward CV1 in CV2 at x=9,y=444
+[19:43] FRAME 020-stuck-CV2.png
+[19:45] ROOM CV2 -> CV1  at x=1318
+[19:50] FRAMES median 133 ms -> planner step 1/30, game time 0.77x wall
+[19:50] PACE sim 48.7 s per 60 s wall (pace dial / slow frames)
+[19:51]   . CV1 x=511 y=465 vx=-50 on cores=6/7 volts=44 mission=chime held=Space
+[19:53] DOOR up at 179 -> A5
+[19:56] ROOM CV1 -> A5  at x=1094
+[19:56] PLAN room A5: 58 standable tiles, 790 moves (84 ms)
+[19:59]   . A5 x=515 y=433 vx=-250 on cores=6/7 volts=44 mission=chime held=ArrowLeft near=riddle:null
+[20:01] FRAME 021-end.png
+[20:01] MANHWA seen: letter, meet
+[20:01] RESULT timeout  wall 20:01  deaths 4  missions opening,servo,first-meeting,marble,forge  stuck 8  page errors 0

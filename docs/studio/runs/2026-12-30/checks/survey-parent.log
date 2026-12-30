@@ -1,0 +1,24 @@
+{"touch":false,"rooms":["CV1","CV2","CV3"],"result":{"langResults":[["en",{"before":false,"after":false,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"The quarry is on your map.","repeat":false},{"before":true,"after":true,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"The quarry is on your map.","repeat":false}],["ar",{"before":false,"after":false,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"المحجر على خريطتكِ الآن.","repeat":false},{"before":true,"after":true,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"المحجر على خريطتكِ الآن.","repeat":false}],["tr",{"before":false,"after":false,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"Taş ocağı artık haritanda.","repeat":false},{"before":true,"after":true,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"Taş ocağı artık haritanda.","repeat":false}],["zh",{"before":false,"after":false,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"采石场已标在地图上。","repeat":false},{"before":true,"after":true,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"采石场已标在地图上。","repeat":false}],["ru",{"before":false,"after":false,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"Карьер теперь на карте.","repeat":false},{"before":true,"after":true,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"Карьер теперь на карте.","repeat":false}]],"now":{"before":false,"after":false,"saved":["CV1","CV1B","CV2","CV3"],"first":true,"toast":"The quarry is on your map.","repeat":false}}}
+AssertionError [ERR_ASSERTION]: en
++ actual - expected
+... Skipped lines
+
+  {
+    after: false,
+    before: false,
+    first: true,
+    repeat: false,
+...
+    ],
++   toast: 'The quarry is on your map.'
+-   toast: 'Quarry chart saved. It will appear once you unlock the map.'
+  }
+
+    at /workspace/scratch/b4e9aa23d77e/hzd30/tests/survey-map-controls.cjs:88:16 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
