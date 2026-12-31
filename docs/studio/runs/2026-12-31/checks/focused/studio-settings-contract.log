@@ -1,0 +1,8 @@
+
+── studio-settings-contract  — eye trail budgets and reduced-motion settings apply mid-trail without dropping optic glow
+eye settings: {"ultra":320,"low":90,"oldestKept":230,"option":{"live":0,"calls":2,"last":["purple-glow","purple-core"],"reset":true},"os":{"live":0,"calls":2,"last":["purple-glow","purple-core"]},"resumed":{"live":0,"calls":2,"last":["purple-glow","purple-core"]},"updateOnly":90}
+PASS strict quality cap both before render and on simulation step
+PASS options and OS preference clear smoke/debt, keep glow, and do not replay old wisps
+   (studio-settings-contract: 0.1 s)
+
+all 1 harnesses ran

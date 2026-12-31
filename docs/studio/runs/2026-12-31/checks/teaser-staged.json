@@ -1,0 +1,34 @@
+{
+  "build": "1888a5d4f663",
+  "room": "B1",
+  "state": "PANELS",
+  "visible": 0,
+  "loaded": true,
+  "cards": [
+    {
+      "ref": "game: hatch",
+      "cap": "pt_hatch",
+      "src": "assets/manhua/ch1/game/hatch.webp"
+    },
+    {
+      "ref": "game: ch2_a",
+      "cap": "pt_behind",
+      "src": "assets/manhua/ch1/game/ch2_a.webp"
+    },
+    {
+      "ref": "game: ch2_b",
+      "cap": "pt_keeper",
+      "src": "assets/manhua/ch1/game/ch2_b.webp"
+    },
+    {
+      "ref": "game: ch2_c",
+      "cap": "pt_talons",
+      "src": "assets/manhua/ch1/game/ch2_c.webp"
+    },
+    {
+      "ref": "title card",
+      "cap": "pt_title",
+      "src": null
+    }
+  ]
+}

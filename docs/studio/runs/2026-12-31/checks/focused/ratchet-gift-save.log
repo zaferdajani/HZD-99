@@ -1,0 +1,14 @@
+
+── ratchet-gift-save  — atomic Ratchet gift, failed-write retry and narrow recovery of old partial opening saves
+ok denied complete write leaves no partial live or durable reward and shows localized retry  {"live":{"told":false,"pack":false,"spare":false,"count":0,"forge":"none"},"disk":{"told":false,"pack":false,"spare":false,"count":0,"forge":"none"},"volts":0.25,"writes":[{"told":true,"pack":true,"spare":true,"count":1,"forge":"active","accepted":false}],"retry":true}
+ok retry commits all fields before the Pack and separate Servo card  {"live":{"told":true,"pack":true,"spare":true,"count":1,"forge":"active"},"disk":{"told":true,"pack":true,"spare":true,"count":1,"forge":"active"},"cards":["Volt Pack (permanent)","Spare Power Cell"],"volts":3,"writes":[{"told":true,"pack":true,"spare":true,"count":1,"forge":"active","accepted":true},{"told":true,"pack":true,"spare":true,"count":1,"forge":"active","accepted":true},{"told":true,"pack":true,"spare":true,"count":1,"forge":"active","accepted":true}]}
+ok completed callback cannot write or grant again  {"additionalWrites":0}
+ok reapproach after reload can save lore but cannot regrant the gifts  {"live":{"told":true,"pack":true,"spare":true,"count":1,"forge":"active"},"cards":[],"loreWrites":1}
+ok refused spare-only recovery leaves legacy save unchanged  {"live":{"told":true,"pack":true,"spare":false,"count":0,"forge":"active"},"disk":{"told":true,"pack":true,"spare":false,"count":0,"forge":"active"},"cards":[],"writes":[{"told":true,"pack":true,"spare":true,"count":1,"forge":"active","accepted":false}]}
+ok old Pack-only save recovers one spare without refill or repeat Pack card  {"disk":{"told":true,"pack":true,"spare":true,"count":1,"forge":"active"},"cards":["Spare Power Cell"],"volts":0.25}
+ok old quest-only save recovers both gifts through dialogue  {"disk":{"told":true,"pack":true,"spare":true,"count":1,"forge":"active"},"cards":["Volt Pack (permanent)","Spare Power Cell"]}
+ok does not grant on collected/spent, powered, advanced, unrepaired or inactive paths  {"cases":12,"changed":[]}
+ok old dialogue cannot award to a replaced save  {"writes":[]}
+   (ratchet-gift-save: 1.2 s)
+
+all 1 harnesses ran

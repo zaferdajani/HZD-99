@@ -1,0 +1,81 @@
+{
+  "fixture": "STAGED_CHIME_CONTACT_AND_NOTE",
+  "hits": {
+    "build": "1888a5d4f663",
+    "cases": {
+      "idle": {
+        "lost": 1,
+        "state": "idle",
+        "logged": {
+          "chime.body": 1
+        }
+      },
+      "rest": {
+        "lost": 1,
+        "state": "rest",
+        "logged": {
+          "chime.body": 1
+        }
+      },
+      "notewarn": {
+        "lost": 1,
+        "state": "notewarn",
+        "logged": {
+          "chime.body": 1
+        }
+      },
+      "ringwarn": {
+        "lost": 1,
+        "state": "ringwarn",
+        "logged": {
+          "chime.body": 1
+        }
+      },
+      "tollwarn": {
+        "lost": 1,
+        "state": "tollwarn",
+        "logged": {
+          "chime.body": 1
+        }
+      },
+      "tollrest": {
+        "lost": 0,
+        "state": "tollrest",
+        "logged": {}
+      },
+      "land-0": {
+        "lost": 2,
+        "state": "tollrest",
+        "logged": {
+          "chime.toll": 1
+        }
+      },
+      "land-63": {
+        "lost": 2,
+        "state": "tollrest",
+        "logged": {
+          "chime.toll": 1
+        }
+      },
+      "land-65": {
+        "lost": 0,
+        "state": "tollrest",
+        "logged": {}
+      },
+      "noteImpact": {
+        "lost": 1,
+        "state": "note",
+        "logged": {
+          "unknown": 1
+        },
+        "shardSrc": [
+          null,
+          null,
+          null
+        ],
+        "shards": 3
+      }
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,6 @@
+{"ready":["beastStudioTurnFront","beastStudioTurnBack"],"facing":"toward","requests":["beastStudioTurn"],"pose":null}
+{"ready":["beastStudioTurnFront","beastStudioTurnBack"],"facing":"away","requests":["beastStudioTurn"],"pose":null}
+{"ready":["beastStudioTurn"],"facing":"toward","requests":["beastStudioTurnFront"],"pose":{"key":"beastStudioTurn","cell":12,"cells":24}}
+{"ready":["beastStudioTurn"],"facing":"away","requests":["beastStudioTurnBack"],"pose":{"key":"beastStudioTurn","cell":12,"cells":24}}
+{"ready":["beastStudioTurn","beastStudioTurnFront","beastStudioTurnBack"],"facing":"toward","requests":[],"pose":{"key":"beastStudioTurnFront","cell":8,"cells":16}}
+{"ready":["beastStudioTurn","beastStudioTurnFront","beastStudioTurnBack"],"facing":"away","requests":[],"pose":{"key":"beastStudioTurnBack","cell":8,"cells":16}}
