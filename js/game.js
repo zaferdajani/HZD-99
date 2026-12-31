@@ -3378,6 +3378,7 @@ function doInteract(s) {
       : s.extra === 'mono' ? () => trialOpen()
       : s.extra === 'patch' && typeof ptTinkerSells === 'function' && ptTinkerSells() ? () => shopOpen(true, 'patch') : null;
     let after = base;
+    let questHandIn = false;
     if (q) {
       const st = qState(q.id);
       let qAct = null;
@@ -3391,6 +3392,7 @@ function doInteract(s) {
         // later quest dialogue"). The thing is already in her bag, or she has
         // already stood where they wanted her to stand: they say so, and pay.
         lines = questEarlyLines(q);
+        questHandIn = true;
         qAct = () => { qSet(q.id, 'active'); questPay(q); };
       } else if (st === 'none') {
         // AN ASK MAY BE SEVERAL SHORT BEATS. It used to be one string, so the
@@ -3401,6 +3403,7 @@ function doInteract(s) {
         qAct = () => { qSet(q.id, 'active'); G.toast(t('q_taken')); sfx('ok'); };
       } else if (qDone(q)) {
         lines = [t('q_thanks_' + q.id) || t('q_thanks')];
+        questHandIn = true;
         // the forge is also where he leaves for the camp, and he says so
         if (q.id === 'ratchet_forge' && typeof revisedStory === 'function' && revisedStory())
           lines.push(t('sl_ratchet_moving'));
@@ -3457,9 +3460,7 @@ function doInteract(s) {
       let k = 'sl_' + s.extra + '_' + standingTier();
       let backLine = null;               // "you came back" leads even the standing line
       if (s.extra === 'ratchet') {
-        // forged → sage → bell → lion, in the story's order (and the corridor's
-        // dent only becomes "go and put one in it" once the lion is winnable):
-        // ratchetStandingKey in js/story-opening.js
+        // Use Ratchet's own milestones (js/story-opening.js), not the global tier.
         if (typeof ratchetStandingKey === 'function') k = ratchetStandingKey(G.save.flags, k);
         // "YOU CAME BACK" — the underdog sentence, said by the one who passed
         // the husk. Once per death, keyed on the count so it never repeats
@@ -3481,7 +3482,10 @@ function doInteract(s) {
       // trader's own arc moves, the key changes and he says the new one.
       const sl = t(k);
       const said = G.save.flags.said || (G.save.flags.said = {});
-      if (sl && sl !== k && !said[k]) {
+      // Keep the reminder for a player who still needs the marble. On a real
+      // hand-in it contradicts the thanks and must not count as heard.
+      const staleMarbleAsk = questHandIn && q.id === 'ratchet_forge' && k === 'sl_ratchet_dent';
+      if (!staleMarbleAsk && sl && sl !== k && !said[k]) {
         said[k] = 1;
         if (typeof persist === 'function') persist();
         lines = [sl].concat(lines);
