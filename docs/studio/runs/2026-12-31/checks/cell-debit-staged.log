@@ -1,0 +1,3 @@
+{"id":"ratchet","before":{"cell":1,"awake":false,"next":false},"writes":[{"cell":0,"awake":false,"next":false,"reject":false},{"cell":0,"awake":true,"next":false,"reject":true},{"cell":0,"awake":true,"next":true,"reject":true},{"cell":0,"awake":true,"next":true,"reject":true}],"live":{"cell":0,"awake":true,"next":true},"reloaded":{"cell":0,"awake":false,"next":false}}
+{"id":"servo","before":{"cell":1,"awake":false,"next":false},"writes":[{"cell":0,"awake":false,"next":false,"reject":false},{"cell":0,"awake":true,"next":false,"reject":true},{"cell":0,"awake":true,"next":true,"reject":true}],"live":{"cell":0,"awake":true,"next":true},"reloaded":{"cell":0,"awake":false,"next":false}}
+Reproduced both split-debit cases. Staged fault injection, not routine gameplay.

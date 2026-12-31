@@ -1,0 +1,15 @@
+
+── pet-motion  — a freed guardian moves like itself: no answer tips, squashes or lifts its picture, the lion roars his own take, and no bloom, ring or halo rings a purified body
+ok   no freed guardian answers by tipping, squashing or lifting its whole picture
+ok   ...the lion no longer flops: his answers are a roar, a lean and a bonk  ["roar","lean","bonk"]
+ok   ...and his roar is his own filmed roar take  ["beastStudioRoar#11"]
+ok   no bloom of light round a pet  0
+ok   no rings round a purified body  0
+ok   a purified cheetah walks its four-legged walk  {"n":3,"rescued":true,"poses":{"rest":202,"walkA":49,"walkB":49},"haloArcs":0}
+ok   ...and wears no halo over its head  0
+ok   no page errors
+
+OK — a freed guardian moves like itself, and no light rings it
+   (pet-motion: 2.0 s)
+
+all 1 harnesses ran

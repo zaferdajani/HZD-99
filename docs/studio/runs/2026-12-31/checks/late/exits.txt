@@ -1,0 +1,4 @@
+purify-stage 0
+pet-motion 0
+k1-lair 1
+one-scope 0

@@ -1,0 +1,72 @@
+
+── k1-lair  — the lion's lair: he wakes on his rock, lands on her ground and fights; the door under the same rock; the wide painting at every camera limit
+FAILED: ok   A4 opens with him asleep ON the rock: dorm, the lair holding him, his paws on the rock's top  {"st":"dorm","feet":[0,0]}
+ok   ...the rock is HIGH over the floor (the higher rock): higher than any jump of hers, not a ledge she stands on  400 px over the floor
+ok   the wake runs rest > wake > load > air > fore > hind > settle, then the fight's own roar and idle  rest>wake>load>air>fore>hind>settle>intro>idle
+ok   ...no comic in the lair (the A2 pages are not replayed)  panelsStart x0
+ok   ...nothing can hit him on the rock or in the drop  0 frames
+ok   ...in the air his nose, his velocity and the drawn facing agree on every sample  44 samples, 0 bad; [[0,-1,-1,"nfLairDrop"],[-778,-1,-1,"nfLairDrop"]]
+ok   ...the drop is drawn from his lair take (lair-drop), not a stand-in  nfLairDrop
+ok   ...FORE paws down first, then HIND: two contacts, the first further along his travel  [{"x":368,"y":475,"g":475,"w":150},{"x":425,"y":477,"g":477,"w":105}]
+ok   ...each contact's debris lies on the collision ground  [[475,475],[477,477]]
+ok   ...he stands on the collision ground when the fight starts  476 vs 476
+ok   ...the fight starts on its own contract: idle with the hand-off grace, once  {"hand":0.6,"woke":1}
+ok   ...heard: the leap, the fore paws' thud, the softer hind, the roar on the ground  awake,leap,land,step,roar,breath
+ok   a reload mid-wake starts him asleep on the rock again and does not hold her: she walks  {"mid":"wake","ph0":"rest","moved":561,"st":"intro","comic":false}
+ok   the near landing: toward her, inside near..far of the rock, clear of her, feet on the collision surface  {"name":"near","her":864,"x0":993,"x1":680,"run":313,"feet":477,"col":477,"gap":184,"toward":true}
+ok   the middle landing: toward her, inside near..far of the rock, clear of her, feet on the collision surface  {"name":"middle","her":576,"x0":993,"x1":806,"run":187,"feet":479,"col":479,"gap":230,"toward":true}
+ok   the far landing: toward her, inside near..far of the rock, clear of her, feet on the collision surface  {"name":"far","her":160,"x0":993,"x1":433,"run":560,"feet":476,"col":476,"gap":273,"toward":true}
+ok   ...three different landings: near comes down past her, middle and far in front of her (far the longer)  near 313 past, middle 187 before, far 560 before
+ok   the painted threshold is registered on the door and the collision floor  [0,0]
+ok   ...and the collision floor under the painted meadow is the plate's level ground (within 6 px) along the arena  [[4,-2],[12,1],[20,-1],[28,-2],[36,-1],[39,0]]
+ok   slow media: without his lair takes he still wakes (after the wait) and drops on the filmed pounce, facing his travel  {"wait":2.9,"keys":["beastStudioLeap"],"bad":0,"frames":44,"fought":"idle"}
+ok   the exit stands in the plate's socket, under the same rock he sleeps on  {"to":"A14","gx":1248,"mouth":[1115,1339],"rock":[918,1421],"rest":[993,77],"onFloor":true,"inAir":false,"key":"lairCurtain","vines":true,"locked":true,"covers":true,"depth":-65,"depthY":-140,"want":[-65,-140]}
+ok   ...its trigger is on the floor only (not from the air over it, never from the raised rock)  {"floor":true,"air":false}
+ok   ...before he is purified it is shut under the oblique curtain, which covers the whole ring  {"locked":true,"vines":true,"key":"lairCurtain","covers":true}
+ok   ...the walk in goes down the gate's own tunnel, toward its painted vanishing point (up the steps, into the mountain)  vanishing point -65,-140 px from the threshold (the gate's -65,-140)
+FAIL ...open, she walks in under the threshold rock (drawn in front of her) and comes out on the frontier road on its floor  {"went":true,"lip":300,"room":"A4","feet":476,"ground":476,"x":1248,"want":99}
+ok   an old save (door open, nfGlimpse set) opens on the open door at its new place: no curtain, no wake  {"vines":false,"locked":false,"asleep":false,"lair":false,"at":0.8863636363636364}
+ok   return anchor 1: from the frontier road (A14) she stands at the lair's door, on the floor  {"x":1248,"door":1248,"feet":476,"ground":476}
+ok   return anchor 2: from the keeper's grotto (GA1, an old robot save) she stands at the same door, on the floor  {"x":1248,"door":1248,"feet":476,"ground":476}
+ok   ...and the real walk back from A14 through the ring ends at the lair's door, standing  {"went":true,"room":"A4","x":1248,"door":1248,"on":true,"feet":476,"ground":476}
+FAIL the threshold from the camp (A3 -> A4) lands her on the lair's floor, walking or jumping in  {"walk":{"room":"A4","on":true,"feet":477,"ground":477,"x":10},"jump":{"room":"A4","on":false,"feet":438,"ground":477,"x":10}}
+ok   one continuous hedge along the floor: the one strip, its spans abutting, from the west wall to the threshold  {"n":12,"gap":0,"from":-62,"to":1138,"mouth":1115}
+ok   ...laid ONCE at one scale: no repeat (the bake is the strip's own width) and no stretch (its length over its height is the strip's, within 1%)  {"aspect":1.002,"bakeW":2048,"srcW":2048,"len":1200,"h":162}
+ok   ...and its drawn foot is on the floor along its whole length (the lowest leaf of each sampled column 12..20 px into the ground: the band's sink)  14,14,14,14,14,15,14,15,14,14,14,14
+ok   ...every tile stands in the ground (its foot sunk the same small depth below the highest ground under it)  16,16,16,16,16,16,16,16,16,16,16,16
+ok   ...over each of the six hiding places its leaves stand taller than his body (none of them in the tapers at its ends)  {"leaves":[101,107,104,121,82,75],"body":56}
+ok   in the tell only the chosen launch point's fronds bend  {"0":0,"1":0,"2":0.7,"3":0,"4":0,"5":0}
+ok   hidden in the hedge, nothing of him is drawn, not even his light (the frame is the same with him gone)  {"hidden":true,"region":331760,"px":0,"noise":0}
+FAIL ...and she, standing in the hedge beside him, is never under it (her own pixels unchanged with the cover pass off)  {"px":0,"diff":0,"noise":0}
+ok   ...in front of the bodies only the stretch of hedge round him, never the whole band  {"front":3,"all":12}
+ok   the hedge ends short of the ring: the door stands clear, nothing of it behind the door's surface  {"hedgeEnd":1138,"ringLeft":1148}
+ok   the lair is graded as his references: not under the starless sheet or the rot's violet, luminance >= 115 and warm share >= 0.40 on the wake beat  {"starless":1,"lum":119.6,"warm":0.699}
+ok   H1 a painted stair is not climbable: dropped over the passage painting she lands on the room's own ground  [[1000,0,true],[1180,0,true],[1360,0,true],[1540,0,true]]
+ok   H2 every real support sits on its painted top: each perch picture's grass line on its deck (within 2 px), as wide as the deck (160 px, within 1), no stem shaped in code  {"tops":[352,352],"crowns":[352,352],"widths":[160,160],"stems":0,"baked":0,"rock":true}
+ok   H3 reduced effects (the low tier and reduced motion): the plate, the gate and the hedge are drawn as they are  {"tier":"low","drew":{"plate":30,"gate":30,"hedge":360}}
+ok   H4 no primitive fallback: with the gate's and the curtain's pictures missing the door draws no arc, ellipse or radial light  {"arc":0,"ellipse":0,"radial":0}
+ok   I1 A3's grass is graded into the gloom (luminance 65..100, 06's dark side 81; the meadow card 152) with no violet roots; A2 keeps the meadow's  {"A3":{"lum":74.4,"violet":0},"A2":{"lum":138.8,"violet":0}}
+ok   I2 the gate is cut into his rock: 03's boulder is matted off (transparent) and its ring, boxes and steps kept  {"boulder":[0,0,0,0],"ring":[252,253,252,252]}
+ok   I3 the near jamb is only the pillar's inner face (from 03 px 414), so nothing standing beside the steps is cut  {"started":true,"room":"A14","from":414,"late":["brightness(0.033)","brightness(0.030)"],"tail":["0.96:brightness(0.054)","0.98:brightness(0.041)","0.99:brightness(0.033)","1:brightness(0.030)"]}
+ok   I4 ...and it darkens with the room at the end of the walk in  ["0.96:brightness(0.054)","0.98:brightness(0.041)","0.99:brightness(0.033)","1:brightness(0.030)"]
+ok   I5 the purified lion is whole in the frame when he roars at his stop by the door (his drawn body, 160 px either side of his middle)  {"atStop":true,"b":[1062,1146],"view":[781,1412]}
+ok   I6 his line is a spoken caption (31 px, a 0.9 band), one page in all five tongues  {"en":{"px":31,"band":0.9,"pages":1,"lines":1},"ar":{"px":31,"band":0.9,"pages":1,"lines":1},"tr":{"px":31,"band":0.9,"pages":1,"lines":1},"zh":{"px":31,"band":0.9,"pages":1,"lines":1},"ru":{"px":31,"band":0.9,"pages":1,"lines":1}}
+ok   K1 after his purification every word is read and gone, and never two notices on screen at once (every drawn frame)  {"done":true,"frames":1416,"multi":0,"lines":["NULLFANG is purified!","Glitch Fang — +8% claw damage","GRAPPLE CLAW online — press key_dD"]}
+ok   K2 ...no notice drawn over a card, beside the world's readout, or across a spoken line; the readout never drawn under a card  {"overCard":0,"withReadout":0,"overCap":0,"readoutUnderCard":0}
+ok   K3 ...few lines: his purification and what he gave (at most three, each said once), never the door twice over (the goal line names it)  {"lines":["NULLFANG is purified!","Glitch Fang — +8% claw damage","GRAPPLE CLAW online — press key_dD"],"cards":["EVOLUTION — MK-II Frame — Tougher armor.","Dash Jets — key_cC: dash forward.  In GEAR (key_wW).","Power Cell — Wakes a switched-off machine.","A LIFE, EARNED — A sage has fallen. One more core, for good.","NULLFANG'S OATH — Once a room, NULLFANG saves you from a killing blow."]}
+ok   L1 the Dash Jets chip is drawn in the lair where it was given  {"inRoom":19,"walk":0,"after":0,"room":"A14","lessonAfter":null,"walked":true,"done":{"lesson":null,"flag":true}}
+ok   L2 ...not over her walk through the door into the tunnel, and gone on the other side (no chip, no lesson)  {"inRoom":19,"walk":0,"after":0,"room":"A14","lessonAfter":null,"walked":true,"done":{"lesson":null,"flag":true}}
+ok   L3 ...and done in its room, it ticks and goes, remembered  {"lesson":null,"flag":true}
+ok   M1 the repair prompt and his line never overlap: their drawn boxes do not intersect on any frame  {"capFrames":319,"both":0,"over":0,"shownAfter":true,"raised":true,"text":"Hold key_fF to repair"}
+ok   M2 ...the prompt waits for the line and is shown whole once it has gone  {"capFrames":319,"both":0,"over":0,"shownAfter":true,"raised":true,"text":"Hold key_fF to repair"}
+ok   J1 the wide painting covers the view at both camera limits, in the fight's frame and after it, at 844x390 and 16:9: nothing uncovered west, east or above  {"phone":[{"state":"fight","end":"west","west":0,"east":0,"top":0,"intoStrip":0,"below":0,"draws":2,"mirrored":0,"suns":1,"wheelIn":true},{"state":"fight","end":"east","west":0,"east":0,"top":0,"intoStrip":0,"below":0,"draws":2,"mirrored":0},{"state":"calm","end":"west","west":0,"east":0,"top":0,"intoStrip":0,"below":0,"draws":2,"mirrored":0,"suns":1,"wheelIn":true},{"state":"calm","end":"east","west":0,"east":0,"top":0,"intoStrip":0,"below":0,"draws":2,"mirrored":0}],"16:9":[{"state":"fight","end":"west","west":0,"east":0,"top":0,"intoStrip":0,"below":0,"draws":2,"mirrored":0,"suns":1,"wheelIn":true},{"state":"fight","end":"east","west":0,"east":0,"top":0,"intoStrip":0,"below":0,"draws":2,"mirrored":0},{"state":"calm","end":"west","west":0,"east":0,"top":0,"intoStrip":0,"below":0,"draws":2,"mirrored":0,"suns":1,"wheelIn":true},{"state":"calm","end":"east","west":0,"east":0,"top":0,"intoStrip":0,"below":0,"draws":2,"mirrored":0}]}
+ok   J4 the added sky strip (streaks and blue blocks along its top) is never in view: the frame's top at or under the 01 painting's top, its foot on the painting  ["fight/west strip 0 below 0","fight/east strip 0 below 0","calm/west strip 0 below 0","calm/east strip 0 below 0","fight/west strip 0 below 0","fight/east strip 0 below 0","calm/west strip 0 below 0","calm/east strip 0 below 0"]
+ok   J2 ...drawn at its own place, never mirrored and never a second copy (each pass draws it once, with a positive transform)  ["2/0","2/0","2/0","2/0","2/0","2/0","2/0","2/0"]
+ok   J3 at the west limit there is ONE sun on screen and the ONE cart wheel in view  [{"state":"fight","suns":1,"wheel":true},{"state":"calm","suns":1,"wheel":true},{"state":"fight","suns":1,"wheel":true},{"state":"calm","suns":1,"wheel":true}]
+ok   no page errors
+
+FAILED: ...open, she walks in under the threshold rock (drawn in front of her) and comes out on the frontier road on its floor, the threshold from the camp (A3 -> A4) lands her on the lair's floor, walking or jumping in, ...and she, standing in the hedge beside him, is never under it (her own pixels unchanged with the cover pass off)
+Command failed: node /workspace/scratch/b4e9aa23d77e/hzd31/tests/k1-lair.cjs
+   (k1-lair: 274.7 s)
+
+1 harness(es) failed

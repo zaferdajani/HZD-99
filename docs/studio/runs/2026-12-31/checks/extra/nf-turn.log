@@ -1,0 +1,12 @@
+
+── nf-turn  — NULLFANG turns as the lion turns: every turn on the ground is the filmed take, never the side view squeezed and mirrored
+ok   A he turns many times in three minutes of the fight  turns 25
+ok   B every frame between his two sides is a cell of the filmed turn: never the side view squeezed and mirrored (the paper flip)  {}
+ok   C a turn plays its take cell by cell (at most two cells between frames)  largest step 1.5
+ok   D he turns through his FACE when he comes round to face her and through his BACK when he turns away — the painted turns, both seen, never the wrong way round  {"front":18,"back":7,"wrongWay":0,"filmedFallback":0}
+ok   no page errors
+
+OK — he turns as the lion turns, the whole way round
+   (nf-turn: 167.1 s)
+
+all 1 harnesses ran

@@ -1,0 +1,4 @@
+lion-motion 0
+infection-roster 1
+nf-turn 0
+opening-order 0

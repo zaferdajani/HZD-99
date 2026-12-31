@@ -1,0 +1,17 @@
+
+── purify-stage  — the purify scene from its worst case: he turns to her before the hold, the frame stays in the room, no ring of light and no neon seal, no blade drawn over her (the cross) but her own sword charge, a blade's length from his drawn head, and the words say purify in every language
+ok   she is not still reeling from the last blow  [0,0]
+ok   he turns to her before the hold, and faces her  {"face":1,"vis":1,"toward":1,"gap":169}
+ok   she stands a blade's length from his drawn head, not in it  169 px
+ok   the frame stays inside the room the whole scene  0 of 64 frames outside
+ok   no ring of light round anyone, and none can be made
+ok   no neon seal painted on the room's edge  0 strips
+ok   nothing draws a blade over her (the cross)  0 strokes
+ok   her sword is her own charge art, though she fought with her claws  19 frames
+ok   the words say purify, never free, in every language  ["Purify the guardian | The guardian is purified.","طهّر الحارس | تطهّر الحارس.","Muhafızı arındır | Muhafız arındı.","净化守护者 | 守护者已被净化。","Очистите стража | Страж очищен."]
+ok   no page errors
+
+OK — the purify scene: he faces her, she holds her own sword, the frame is clean
+   (purify-stage: 3.6 s)
+
+all 1 harnesses ran

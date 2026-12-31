@@ -1,0 +1,32 @@
+{
+  "root": "/tmp/hzd31.G1QPW0/parent-stage",
+  "base": "http://127.0.0.1:8220/",
+  "takenAt": "2026-12-31T09:15:57.590Z",
+  "files": {
+    "index.html": {
+      "sha256": "1a740f0735d94f371d3cd009203a561f42d10eb3388ff5160532b0ddbb6d2c04",
+      "bytes": 5308164,
+      "buildId": "704a048355e5"
+    },
+    "odyssey.html": {
+      "sha256": "db06678bcf26f4413181594cfabc5214b208ae0ef73275306009a84df0b57c8b",
+      "bytes": 4022929,
+      "buildId": "704a048355e5"
+    },
+    "sw.js": {
+      "sha256": "6e21a93cb091aefaad93b0d7572ba506f6c9f0cc4f8fc8bd40e2e18edf4ce4b5",
+      "bytes": 2494,
+      "buildId": null
+    },
+    "assets/eyes.json": {
+      "sha256": "caced2e280a39ca469b076e6faf1ee0635b81addfd5aa988e704cedaacd52589",
+      "bytes": 24954,
+      "buildId": null
+    },
+    "assets/lowres/alBite.webp": {
+      "sha256": "70757cef828aeb7747951072ce34e23dbff0f007987812197a865a34c46e9f67",
+      "bytes": 22640,
+      "buildId": null
+    }
+  }
+}
