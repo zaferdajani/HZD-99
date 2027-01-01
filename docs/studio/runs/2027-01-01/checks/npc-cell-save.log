@@ -1,0 +1,38 @@
+
+── npc-cell-save  — atomic Ratchet and Servo wake, write refusal, retry and stale continuations
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'DIALOG'
+- 'RATCHET_RELEASE'
+
+    at /workspace/scratch/b4e9aa23d77e/hzd01/tests/npc-cell-save.cjs:118:36 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'DIALOG',
+  expected: 'RATCHET_RELEASE',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+FAILED: {"id":"ratchet","denied":{"writes":[{"cell":0,"awake":true,"owed":true,"follow":true,"quest":"none","denied":true}],"memory":{"cell":1,"awake":false,"owed":false,"follow":false,"quest":"none"},"disk":{"cell":1,"awake":false,"owed":false,"follow":false,"quest":"none"},"feedback":false,"flash":0,"screen":"PLAY"},"retry":{"writes":[{"cell":0,"awake":true,"owed":true,"follow":true,"quest":"none","denied":false}],"memory":{"cell":0,"awake":true,"owed":true,"follow":true,"quest":"none"},"disk":{"cell":0,"awake":true,"owed":true,"follow":true,"quest":"none"},"feedback":true,"flash":0.22,"screen":"DIALOG"}}
+{"id":"servo","denied":{"writes":[{"cell":0,"awake":true,"owed":true,"follow":false,"quest":"none","denied":true}],"memory":{"cell":1,"awake":false,"owed":false,"follow":false,"quest":"none"},"disk":{"cell":1,"awake":false,"owed":false,"follow":false,"quest":"none"},"feedback":false,"flash":0,"screen":"PLAY"},"retry":{"writes":[{"cell":0,"awake":true,"owed":true,"follow":false,"quest":"none","denied":false}],"memory":{"cell":0,"awake":true,"owed":true,"follow":false,"quest":"none"},"disk":{"cell":0,"awake":true,"owed":true,"follow":false,"quest":"none"},"feedback":true,"flash":0.22,"screen":"PLAY"}}
+{"id":"servo-intro","denied":{"writes":[{"cell":0,"awake":true,"owed":false,"follow":true,"quest":"active","denied":true}],"memory":{"cell":0,"awake":true,"owed":true,"follow":false,"quest":"none"},"disk":{"cell":0,"awake":true,"owed":true,"follow":false,"quest":"none"},"feedback":false,"flash":0,"screen":"PLAY"},"retry":{"writes":[{"cell":0,"awake":true,"owed":false,"follow":true,"quest":"active","denied":false}],"memory":{"cell":0,"awake":true,"owed":false,"follow":true,"quest":"active"},"disk":{"cell":0,"awake":true,"owed":false,"follow":true,"quest":"active"},"feedback":true,"flash":0,"screen":"DIALOG"}}
+{"id":"servo-preservation","kept":{"writes":[{"cell":0,"awake":true,"owed":false,"follow":true,"quest":"done","denied":false}],"memory":{"cell":0,"awake":true,"owed":false,"follow":true,"quest":"done"},"disk":{"cell":0,"awake":true,"owed":false,"follow":true,"quest":"done"},"feedback":true,"flash":0.22,"screen":"PLAY"},"oldSession":{"writes":[],"memory":{"cell":1,"awake":false,"owed":false,"follow":false,"quest":"none"},"disk":{"cell":1,"awake":false,"owed":false,"follow":false,"quest":"none"},"feedback":true,"flash":0,"screen":"PLAY"},"oldPlacement":{"cell":1,"awake":false,"owed":false,"follow":false,"quest":"none"}}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'DIALOG'
+- 'RATCHET_RELEASE'
+
+    at /workspace/scratch/b4e9aa23d77e/hzd01/tests/npc-cell-save.cjs:118:36 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'DIALOG',
+  expected: 'RATCHET_RELEASE',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+   (npc-cell-save: 6.2 s)
+
+1 harness(es) failed

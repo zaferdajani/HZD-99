@@ -1,0 +1,81 @@
+{
+  "build": "3ede8c1a8af0",
+  "rows": [
+    {
+      "awarded": false,
+      "first": {
+        "room": "A11",
+        "coin": true,
+        "terminals": 0,
+        "before": 0,
+        "scrapBefore": 0,
+        "after": 1,
+        "scrapAfter": 0,
+        "receipt": true,
+        "rewardCard": true
+      },
+      "second": {
+        "room": "A13",
+        "coin": false,
+        "terminals": 1,
+        "before": 1,
+        "scrapBefore": 0,
+        "after": 1,
+        "scrapAfter": 0,
+        "receipt": true,
+        "rewardCard": false
+      }
+    },
+    {
+      "awarded": false,
+      "first": {
+        "room": "A13",
+        "coin": true,
+        "terminals": 1,
+        "before": 0,
+        "scrapBefore": 0,
+        "after": 1,
+        "scrapAfter": 0,
+        "receipt": true,
+        "rewardCard": true
+      },
+      "second": {
+        "room": "A11",
+        "coin": false,
+        "terminals": 0,
+        "before": 1,
+        "scrapBefore": 0,
+        "after": 1,
+        "scrapAfter": 0,
+        "receipt": true,
+        "rewardCard": false
+      }
+    },
+    {
+      "awarded": true,
+      "first": {
+        "room": "A11",
+        "coin": true,
+        "terminals": 0,
+        "before": 1,
+        "scrapBefore": 0,
+        "after": 1,
+        "scrapAfter": 0,
+        "receipt": true,
+        "rewardCard": false
+      },
+      "second": {
+        "room": "A13",
+        "coin": false,
+        "terminals": 1,
+        "before": 1,
+        "scrapBefore": 0,
+        "after": 1,
+        "scrapAfter": 0,
+        "receipt": true,
+        "rewardCard": false
+      }
+    }
+  ]
+}
+Reproduced shared coin suppression and a silent no-pay pickup after prior relic award (staged placement and reload).
