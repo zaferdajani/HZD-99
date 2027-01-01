@@ -129,9 +129,11 @@ function opRatchet(s) {
       return true;
     }
     // ...his battery in hand: one line, then the board (story-repair.js)
+    const save = G.save;
     f.opNote = 1;
     opSay(t('n_ratchet'), ['op_seat'], null, () => {
-      if (typeof repairOpen === 'function') repairOpen(s, () => opRatchetRestored(s));
+      if (save === G.save && G.roomId === 'A0B' && G.statics.includes(s) &&
+          typeof repairOpen === 'function') repairOpen(s, () => opRatchetRestored(s, save));
     });
     return true;
   }
@@ -178,14 +180,27 @@ function opRatchet(s) {
   }
   return false;
 }
+// Commit the cell, the wake and the owed scene as one durable opening beat.
+// Other NPCs and the older opening keep their existing charge paths.
+function opCommitWake(save, s, room, item, follow) {
+  if (save !== G.save || G.roomId !== room || !G.statics.includes(s) || npcLive(s) || invCount(item)<1) return false;
+  const key = 'on_' + npcKey(s);
+  const next = { ...save, items: { ...save.items }, flags: { ...save.flags, ...follow, [key]: 1 } };
+  if (--next.items[item] <= 0) delete next.items[item];
+  if (!persist(next)) { G.toast(t('op_wake_retry')); return false; }
+  // Preserve the live containers referenced by other opening callbacks.
+  if (next.items[item]) save.items[item] = next.items[item];
+  else delete save.items[item];
+  Object.assign(save.flags, follow, { [key]: 1 });
+  npcChargeFx(s);
+  return true;
+}
 // the repair board's power came up: his battery is in, and he wakes
-function opRatchetRestored(s) {
-  const f = G.save.flags;
-  if (!invTake('ratchetCell')) return;
-  npcCharge(s);
-  f.ratchetRepaired = 1; f.ratchetReleasePending=1; persist();
+function opRatchetRestored(s, save = G.save) {
+  if (!opCommitWake(save, s, 'A0B', 'ratchetCell', { ratchetRepaired: 1, ratchetReleasePending: 1 })) return;
   if(typeof mediaFetch==='function')mediaFetch('ratchetWristRelease',true);
   const go = () => {
+    if (save !== G.save || G.roomId !== 'A0B' || !G.statics.includes(s)) return;
     if(typeof ratchetReleaseStart==='function'&&ratchetReleaseStart(s,()=>opExplain(s)))return;
     opExplain(s);
   };
@@ -311,19 +326,16 @@ function opShopRow(it, y, sel) {
 // Ratchet sent for him, then awake with something to say about where she is
 // going and something to ask of her, and a different line every time after.
 function opServo(s) {
-  const f = G.save.flags;
+  const save = G.save, f = save.flags;
   if (!npcLive(s)) {
     if (invCount('batt') <= 0) { opSay(t('n_servo'), ['op_sv_dark'], null); return true; }
     opSay(t('n_servo'), ['op_sv_seat'], null, () => {
-      if (!invTake('batt')) return;
-      npcCharge(s);
-      f.servoIntro = 1;                      // his first say is owed (survives a reload)
-      persist();
+      if (!opCommitWake(save, s, 'A1', 'batt', { servoIntro: 1 })) return;
       OP.servoWake = 1.6;
       // nothing lands on her while she watches him come back
       if (player) player.iT = Math.max(player.iT || 0, 1.8);
       // the waking is SEEN before he speaks: eyes, sparks, the drum lamp
-      opLater(1.2, () => { if (f.servoIntro) opServoIntro(); });
+      opLater(1.2, () => opServoIntro(save));
     });
     return true;
   }
@@ -333,12 +345,20 @@ function opServo(s) {
   if (!f.servoMet) { f.servoMet = 1; persist(); }
   return false;
 }
-function opServoIntro() {
-  G.save.flags.servoIntro = 0;
+function opServoIntro(save = G.save) {
+  if (save !== G.save || G.roomId !== 'A1' || !save.flags.servoIntro) return;
   opSay(t('n_servo'), ['op_sv1', 'op_sv2', 'op_sv3'], 'servo', () => {
-    G.save.flags.servoMet = 1; persist();
-    if (typeof qState === 'function' && qState('servo_coil') === 'none') {
-      qSet('servo_coil', 'active'); G.toast(t('q_taken')); sfx('ok');
+    if (save !== G.save || G.roomId !== 'A1' || !save.flags.servoIntro) return;
+    const take = qState('servo_coil') === 'none';
+    const flags = { servoIntro: 0, servoMet: 1 };
+    const next = { ...save, flags: { ...save.flags, ...flags }, quests: { ...save.quests } };
+    // A fetch errand has no counter to snapshot (see questSnap).
+    if (take) next.quests.servo_coil = 'active';
+    if (!persist(next)) { G.toast(t('op_wake_retry')); return; }
+    Object.assign(save.flags, flags);
+    if (take) {
+      (save.quests ||= {}).servo_coil = 'active';
+      G.toast(t('q_taken')); sfx('ok');
     }
   });
 }

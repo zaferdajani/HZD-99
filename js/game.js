@@ -1301,6 +1301,9 @@ function npcLive(s) {
 function npcCharge(s) {
   G.save.flags['on_' + npcKey(s)] = 1;
   persist();
+  npcChargeFx(s);
+}
+function npcChargeFx(s) {
   const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
   sfx('powerUp'); sfx('chargeReady');
   G.flash = Math.max(G.flash || 0, 0.22);

@@ -91,6 +91,7 @@ const SUITE = [
   ['studio-forge-save-contract', 'atomic first-blade hand-in, rejected writes, duplicate callbacks and narrow reload recovery', {noBrowser:true}],
   ['ratchet-gift-save', 'atomic Ratchet gift, failed-write retry and narrow recovery of old partial opening saves'],
   ['forge-dialogue', 'Ratchet never asks for the marble while accepting it; real hand-in and empty-bag control in every language'],
+  ['npc-cell-save', 'atomic Ratchet and Servo wake, write refusal, retry and stale continuations'],
   ['cut-rewind-contract', 'bounded cinematic rewind, correct reel start, and one-shot forge confirmation', {noBrowser:true}],
   ['talon-eye-contract', '120 pixel-validated approved TALONHOST optic anchors and guardian color', {noBrowser:true}],
   ['combat-impact-contract', 'armor, protected contacts, charged weight and bounded combat ledger', {noBrowser:true}],
