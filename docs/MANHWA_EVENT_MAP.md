@@ -234,11 +234,10 @@ player's input rules.
 
 | # | Source asset | Crop [x, y, w, h] | Caption key | Caption (en) |
 |---|---|---|---|---|
-| 1 | `assets/manhua/ch1/game/hatch.webp` (game: hatch) | [0, 0, 1600, 1073] | `pt_hatch` | The hatch above the camp stood open. Ratchet stayed. NULLFANG watched her go. |
-| 2 | `assets/manhua/ch1/game/ch2_a.webp` (game: ch2_a) | [0, 0, 1600, 893] | `pt_behind` | The Scrap Meadows are behind her. The Data Conduits are not. |
-| 3 | `assets/manhua/ch1/game/ch2_b.webp` (game: ch2_b) | [0, 0, 1600, 893] | `pt_keeper` | Somewhere in the cables ANOTHER of the Eye's agents is waiting — UNDERTOW, who drowned the canals so that no one else could read them. |
-| 4 | `assets/manhua/ch1/game/ch2_c.webp` (game: ch2_c) | [0, 0, 1600, 893] | `pt_talons` | And above the dark lines, iron talons are waiting too. |
-| 5 | title card | — | `pt_title` | CHAPTER TWO — THE DATA CONDUITS |
+| 1 | `assets/manhua/ch1/game/ch2_a.webp` (game: ch2_a) | [0, 0, 1600, 893] | `pt_behind` | The Scrap Meadows are behind her. The Data Conduits are not. |
+| 2 | `assets/manhua/ch1/game/ch2_b.webp` (game: ch2_b) | [0, 0, 1600, 893] | `pt_keeper` | Somewhere in the cables ANOTHER of the Eye's agents is waiting — UNDERTOW, who drowned the canals so that no one else could read them. |
+| 3 | `assets/manhua/ch1/game/ch2_c.webp` (game: ch2_c) | [0, 0, 1600, 893] | `pt_talons` | And above the dark lines, iron talons are waiting too. |
+| 4 | title card | — | `pt_title` | CHAPTER TWO — THE DATA CONDUITS |
 
 ## Excluded panels, and why
 
@@ -260,7 +259,8 @@ player's input rules.
 | p24 top strip, right column, bottom strip | The fork ("if she ended it") does not exist under TAME_ONLY; the bottom strip opens a cave *in the lair*, but the game opens the grotto at the far end of the quarry tunnel. |
 | p25 panels 1–2, 4–6 | Panel 1 is the wrong entrance (a grotto behind the lair, STALE); panel 2's log is fine but is a wall of text better read in the game's own terminal; 4–6 are covered by p26's four cuts. |
 | p26 panels 4–5 | Ratchet's camp line and the lit map are a later beat / UI. |
-| p27 (all) | Ratchet is drawn off-model (visor face), and she walks into a ground-level tunnel while the game's way on is the climb through the camp's ceiling hatch. The teaser now opens on the game's own hatch panel and the Conduits panels. |
+| p27 (all) | Ratchet's visor face is off-model; the departure staging does not show the approved vine door and frontier road. |
+| `game/hatch` | Retired from the robot B1 auto-teaser: the 2026-11-25 route uses NULLFANG's vine door (A4) and A14, not Ratchet's ladder. The plate is retained; NOSTOS's physical route is unchanged. |
 
 ## THE EIGHT MISSING GROUPS — DRAWN (2026-10-10)
 
@@ -274,12 +274,12 @@ The audit's list, each now a sequence or part of one, played at its game event:
 | 4 | The sage explains CHIME's reinforcement | `sage` | `game/sage_rev`, `sage_bell` (bell panel only while it rings) | `sageTame_GA1D` |
 | 5 | The quarry maintenance door and tunnel | `passage` | `game/passage_a`, `passage_b` | first arrival in GA1T with the blade |
 | 6 | The on-model lion encounter and fight | `free` | `game/fight_a`, `fight_b` (+ clean p24 ×2); the corridor meeting is p14, on model | `bossGlitch` |
-| 7 | The camp-hatch departure | `ch2` | `game/hatch` | the climb above the camp |
-| 8 | Chapter two | `ch2` | `game/ch2_a` (the Conduits), `ch2_b` (UNDERTOW, the Conduits' agent, in the cable ring — re-fired 2026-11-17 with his own drowned figure, so it cannot be read as TALLYMAN), `ch2_c` (the talons — nothing else shown), then the title card | as above |
+| 7 | The camp-hatch departure (historical plate) | — | `game/hatch` (retained, not shown in the current robot route) | — |
+| 8 | Chapter two | `ch2` | `game/ch2_a` (the Conduits), `ch2_b` (UNDERTOW, the Conduits' agent, in the cable ring — re-fired 2026-11-17 with his own drowned figure, so it cannot be read as TALLYMAN), `ch2_c` (the talons — nothing else shown), then the title card | the B1 crossing after A4 and A14 |
 
 Old saves: a save made before these sequences existed is judged by what it has
 already done (`panelsState`, the `k` record) — it is not handed the marble or
-the hatch as a recap. The ten original sequences keep their verdicts.
+the frontier as a recap. The ten original sequences keep their verdicts.
 
 **What this is not.** It is a teaser, not a drawn chapter two: three panels of
 place and threat. The chapter-two manhwa itself is unmade.

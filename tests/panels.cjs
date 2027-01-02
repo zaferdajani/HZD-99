@@ -111,12 +111,12 @@ async function tapKey(page, code) {
       // (the wake's pages are gone: the wake is played, js/wakeroom.js, 2026-12-02 — checked below)
       const want = { letter: ['letter', 'l_song', 'l_marble', 'l_cell'],
         drawer: ['toolbox'], ratchet: ['r_cell', 'r_marble'], marble: ['marble_a', 'marble_b'], passage: ['passage_a', 'passage_b'],
-        break: ['break_a', 'break_b'], sage: ['sage_rev', 'sage_bell'], free: ['fight_a', 'fight_b'], ch2: ['hatch', 'ch2_a', 'ch2_b', 'ch2_c'] };
+        break: ['break_a', 'break_b'], sage: ['sage_rev', 'sage_bell'], free: ['fight_a', 'fight_b'] };
       const miss = [];
       for (const id in want) { const s = panelsSeq(id); for (const n of want[id]) if (!s || !s.panels.some(p => p.src === PANEL_GAME(n))) miss.push(id + ':' + n); }
       return miss;
     });
-    check('the marble, the maintenance door, the revelation, the break, the fight, the letter and the hatch are all in the map', !newSeq.length, newSeq.join(', '));
+    check('the marble, the maintenance door, the revelation, the break, the fight and the letter are all in the map', !newSeq.length, newSeq.join(', '));
     // KEY MOMENTS ONLY (owner, 2026-11-20, choosing which stay: "It's not
     // about oversaturating the game with images and videos. Certain key
     // moments require videos or images"). The gate, the toolbox, the cave
@@ -367,6 +367,15 @@ async function tapKey(page, code) {
     check('the chapter-two teaser plays over the crossing into the Data Conduits', tz, await page.evaluate(() => G.state + ' ' + (G.panels && G.panels.seq.id)));
     const uncB = await coverDone();
     check('...before a single frame of B1 is played', uncB === 0, uncB + ' frames');
+    const teaser = await page.evaluate(() => G.panels?.list.map(p =>
+      [p.ref, p.src, p.cap, p.title === true]));
+    const orderedTeaser = [
+      ['game: ch2_a', 'assets/manhua/ch1/game/ch2_a.webp', 'pt_behind', false],
+      ['game: ch2_b', 'assets/manhua/ch1/game/ch2_b.webp', 'pt_keeper', false],
+      ['game: ch2_c', 'assets/manhua/ch1/game/ch2_c.webp', 'pt_talons', false],
+      ['title card', null, 'pt_title', true],
+    ];
+    check('the actual teaser is geography, UNDERTOW, talons and then title (no old ladder)', JSON.stringify(teaser) === JSON.stringify(orderedTeaser), JSON.stringify(teaser));
     const last = await page.evaluate(() => { const P = G.panels; return P && P.list[P.list.length - 1].title === true; });
     check('the teaser ends on the chapter title card', last);
     await page.evaluate(() => { if (G.panels) { G.panels.ph = 'out'; G.panels.t = 1; } });
@@ -403,6 +412,14 @@ async function tapKey(page, code) {
     }, 6000);
     const atB1 = await page.evaluate(() => ({ room: G.roomId, on: player.on, feet: Math.round(player.y + player.h), st: G.state }));
     check('...and when it closes, she is standing in B1', landed && atB1.room === 'B1' && atB1.on, JSON.stringify(atB1));
+    const revisit = await page.evaluate(() => {
+      const saved = persist() && loadStored('robo');
+      if (!saved?.panels?.seen?.ch2) return { preserved: false };
+      startGame(saved); loadRoom('B1');
+      overlayClear(); G.dialog = G.cut = G.trans = G.meet = null; G.state = 'PLAY';
+      return { preserved: !!panelsState().seen.ch2, due: panelsDue()?.id || null };
+    });
+    check('the persisted B1 arrival does not queue the teaser again', revisit.preserved && revisit.due !== 'ch2', JSON.stringify(revisit));
     // A BEAT DUE IN A ROOM SHE LEAVES IS NOT LOST (2026-11-19): the bell falls,
     // she is still in the air when she leaves A9 — the bell's pages play over
     // the next doorway instead of never

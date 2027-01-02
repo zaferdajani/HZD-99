@@ -249,18 +249,14 @@ const PANEL_SEQ = [
       { ref: 'game: f_strike', src: PANEL_GAME('f_strike'), crop: [0, 0, 1600, 893], cap: null, move: 'in', focus: [0.6, 0.5] },
       { ref: 'game: f_walk', src: PANEL_GAME('f_walk'), crop: [0, 0, 1600, 1073], cap: 'pc_oath', move: 'in', focus: [0.55, 0.65] },
     ] },
-  // THE TEASER. As she climbs out of the Meadows: over the crossing into B1,
-  // with NULLFANG free. The hatch is her leaving; the three Conduits panels show the place, the
-  // keeper's outline and the talons — shapes and lights, no outcomes.
-  // AT THE CROSSING (owner, 2026-10-12: no comic in the middle of the game) —
-  // it used to open on a spot of the A3 climb, mid-room; now it IS the climb
-  // out of the Meadows, played over the crossing into B1.
+  // THE TEASER. The robot route leaves through NULLFANG's door and the frontier
+  // road (A4 -> A14 -> B1, owner 2026-11-25), not the old camp ladder.
+  // At the B1 crossing, show the Conduits, UNDERTOW and the talons, no outcomes.
   { id: 'ch2', title: 'pn_s_ch2', room: 'B1', teaser: true, prefetch: ['A3', 'A4', 'B1'],
     event: 'chapter-two teaser: NULLFANG free, played over her crossing into the Data Conduits (B1)',
     when: f => !!f.bossGlitch,
     past: (f, s) => !!f.bossGlitch && !!(s.visited && s.visited.B1),
     panels: [
-      { ref: 'game: hatch', src: PANEL_GAME('hatch'), crop: [0, 0, 1600, 1073], cap: 'pt_hatch', move: 'in', focus: [0.45, 0.3] },
       { ref: 'game: ch2_a', src: PANEL_GAME('ch2_a'), crop: PG_FULL, cap: 'pt_behind', move: 'in', focus: [0.75, 0.75] },
       { ref: 'game: ch2_b', src: PANEL_GAME('ch2_b'), crop: PG_FULL, cap: 'pt_keeper', move: 'in', focus: [0.5, 0.45] },
       { ref: 'game: ch2_c', src: PANEL_GAME('ch2_c'), crop: PG_FULL, cap: 'pt_talons', move: 'out', focus: [0.4, 0.4] },
@@ -293,7 +289,7 @@ function panelsState() {
   // A SEQUENCE THIS SAVE HAS NEVER HEARD OF (a build added it) is judged the
   // same way the whole record was on first sight: an event the save already
   // passed is marked past, so a long run loaded on a new build is not handed
-  // a recap of the marble or the hatch the moment it walks into the room.
+  // a recap of the marble or the frontier the moment it walks into the room.
   // A record without `k` was made by a build whose map held exactly these ten
   // sequences, every one of them judged when the record was created.
   if (!sv.panels.k) { sv.panels.k = {}; for (const id of PANEL_V1) sv.panels.k[id] = 1; }
