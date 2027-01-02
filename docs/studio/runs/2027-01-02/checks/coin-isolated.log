@@ -1,0 +1,30 @@
+{
+  "build": "3f865a45a1b8",
+  "before": {
+    "owned": 1,
+    "scrap": 0,
+    "receipt": false
+  },
+  "atPickup": {
+    "owned": 1,
+    "scrap": 0,
+    "receipt": true,
+    "physical": false,
+    "state": "PLAY"
+  },
+  "diskImmediate": {
+    "owned": 1,
+    "scrap": 0,
+    "receipt": false
+  },
+  "onward": {
+    "physical": false,
+    "terms": 1
+  },
+  "diskAfterCrossing": {
+    "owned": 1,
+    "scrap": 0,
+    "receipt": true
+  }
+}
+Confirmed on an isolated slot: no-pay pickup writes only in memory initially; normal crossing flush later persists the shared receipt.

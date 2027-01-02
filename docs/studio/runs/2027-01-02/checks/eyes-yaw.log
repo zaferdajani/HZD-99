@@ -1,0 +1,130 @@
+{
+  "data": {
+    "build": "3f865a45a1b8",
+    "kind": "glitch",
+    "keys": {
+      "beastStudioTurn": {
+        "ready": true,
+        "eyes": true
+      },
+      "beastStudioTurnFront": {
+        "ready": true,
+        "eyes": false
+      },
+      "beastStudioTurnBack": {
+        "ready": true,
+        "eyes": false
+      },
+      "beastStudioIdle": {
+        "ready": true,
+        "eyes": true
+      }
+    },
+    "rows": [
+      {
+        "method": "fixture",
+        "dir": -1,
+        "face": -1,
+        "faceVis": -1,
+        "turn": null,
+        "pose": {
+          "key": "beastStudioIdle",
+          "cell": 0,
+          "cells": 24,
+          "height": 341.3333333333333,
+          "ox": 9.2
+        },
+        "anchors": [
+          0.1819,
+          0.59
+        ],
+        "eyes": 1,
+        "eye": [
+          -88,
+          -40
+        ]
+      },
+      {
+        "method": "fixture",
+        "dir": 1,
+        "face": -1,
+        "faceVis": 1,
+        "turn": "beastStudioTurnFront",
+        "pose": {
+          "key": "beastStudioTurnFront",
+          "cell": 0,
+          "cells": 16,
+          "height": 341.3333333333333,
+          "ox": -0.9333333333333332
+        },
+        "anchors": null,
+        "eyes": 0,
+        "eye": null
+      },
+      {
+        "method": "settled",
+        "dir": -1,
+        "face": -1,
+        "faceVis": -1,
+        "turn": null,
+        "pose": {
+          "key": "beastStudioIdle",
+          "cell": 0,
+          "cells": 24,
+          "height": 341.3333333333333,
+          "ox": 9.2
+        },
+        "anchors": [
+          0.1819,
+          0.59
+        ],
+        "eyes": 1,
+        "eye": [
+          -88,
+          -40
+        ]
+      },
+      {
+        "method": "settled",
+        "dir": 1,
+        "face": 1,
+        "faceVis": 1,
+        "turn": null,
+        "pose": {
+          "key": "beastStudioIdle",
+          "cell": 0,
+          "cells": 24,
+          "height": 341.3333333333333,
+          "ox": 9.2
+        },
+        "anchors": [
+          0.1819,
+          0.59
+        ],
+        "eyes": 1,
+        "eye": [
+          88,
+          -40
+        ]
+      },
+      {
+        "method": "authored front turn",
+        "dir": -1,
+        "face": -1,
+        "faceVis": 0,
+        "turn": "beastStudioTurnFront",
+        "pose": {
+          "key": "beastStudioTurnFront",
+          "cell": 8,
+          "cells": 16,
+          "height": 341.3333333333333,
+          "ox": -0.9333333333333332
+        },
+        "anchors": null,
+        "eyes": 0,
+        "eye": null
+      }
+    ]
+  },
+  "errors": []
+}
